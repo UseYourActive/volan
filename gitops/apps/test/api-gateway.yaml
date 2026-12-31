@@ -8,7 +8,7 @@ spec:
   project: services
   source:
     repoURL: https://github.com/UseYourActive/volan
-    targetRevision: 653190d1cf519436749d8fb5c38ef114d07ecc9a
+    targetRevision: c3a36006289aae2aeaf6532e6a2ae009f76d2d40
     path: api-gateway/assembly-kubernetes/overlays/test
   destination: { server: "https://kubernetes.default.svc", namespace: volan-test }
   syncPolicy:
