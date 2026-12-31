@@ -9,6 +9,8 @@ One word for one thing, in tickets, code, pages and talks. When two teams mean d
 | Fill | What was filled into a car on one day: fuel, amount, kilometres and price. Charging an electric car is one too | The tank, or how much is in it |
 | Consumption | What a car uses for 100 km, for each fuel by itself, measured from one full fill to the next | What the car or its maker says |
 | Paper | Something of a car that ends on a day: insurance (Гражданска отговорност), technical inspection (ГТП), vignette, tax | A photo of it, which is an attachment |
+| Expense | What was spent on a car on one day besides fuel and papers: a repair, tyres, parking, a fine | A fill or a paper, which have their price themselves |
+| Service history | The expenses of a car for maintenance, repair and tyres: what was done, when and by whom | All its expenses; the reminders of the next service |
 | Reminder | The message before a paper ends | An alert, which is about something that happens now |
 | Trip | From starting to drive until parking | A route, which is a plan |
 | Device | What reports positions: a phone or a tracker | The car |

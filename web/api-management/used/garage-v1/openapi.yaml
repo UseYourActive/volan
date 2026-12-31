@@ -2,11 +2,12 @@ openapi: 3.0.3
 info:
   title: Garage
   version: 1.0.0
-  description: The cars of a person with their fills and papers, and the phones that hear about them. Every operation needs the role member and shows only what belongs to the caller.
+  description: The cars of a person with their fills, papers and expenses, and the phones that hear about them. Every operation needs the role member and shows only what belongs to the caller.
 tags:
   - name: Cars
   - name: Fills
   - name: Papers
+  - name: Expenses
   - name: Phones
   - name: AlertSettings
 security:
@@ -360,6 +361,115 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoPaper' }
         '409': { $ref: '#/components/responses/ArchivedCar' }
+  /garage/v1/cars/{carId}/expenses:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Expenses]
+      operationId: listExpenses
+      summary: The expenses of a car, newest first
+      description: On the same day the one added last is first. Also for an archived car. Papers and fills have their price themselves and are not here.
+      parameters:
+        - name: history
+          in: query
+          description: true shows only the service history, which is MAINTENANCE, REPAIR and TYRES; false shows every expense
+          schema: { type: boolean, default: false }
+        - name: after
+          in: query
+          description: The nextAfter of the page before
+          schema: { type: string, pattern: '^\d{4}-\d{2}-\d{2}_\d{1,18}$' }
+        - name: size
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          description: One page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ExpensePage' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+    post:
+      tags: [Expenses]
+      operationId: addExpense
+      summary: Add an expense
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: Made by the client for each click. A repeat with the same key returns the first expense; with other content, or after the expense was changed, it is refused with IDEMPOTENCY_KEY_REUSED.
+          schema: { type: string, minLength: 8, maxLength: 64 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ExpenseDetails' }
+      responses:
+        '201':
+          description: The expense was added, or had been added with this key before
+          headers:
+            Location:
+              description: The address of the expense, where it is changed and deleted
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Expense' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+        '409':
+          description: CAR_ARCHIVED or IDEMPOTENCY_KEY_REUSED
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+  /garage/v1/cars/{carId}/expenses/{expenseId}:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+      - name: expenseId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    put:
+      tags: [Expenses]
+      operationId: changeExpense
+      summary: Replace everything an expense says
+      description: A field that is left out becomes empty. It is safe to repeat.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ExpenseDetails' }
+      responses:
+        '200':
+          description: The expense as it is now, also when nothing differed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Expense' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoExpense' }
+        '409': { $ref: '#/components/responses/ArchivedCar' }
+    delete:
+      tags: [Expenses]
+      operationId: deleteExpense
+      summary: Delete an expense for good
+      responses:
+        '204':
+          description: The expense is deleted
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoExpense' }
+        '409': { $ref: '#/components/responses/ArchivedCar' }
   /garage/v1/phones/{phoneId}:
     parameters:
       - name: phoneId
@@ -430,7 +540,7 @@ components:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
     ArchivedCar:
-      description: CAR_ARCHIVED. The car is archived, so its fills and papers stay as they are
+      description: CAR_ARCHIVED. The car is archived, so its fills, papers and expenses stay as they are
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
@@ -448,6 +558,11 @@ components:
           schema: { $ref: '#/components/schemas/Problem' }
     PaperRefused:
       description: PAPER_ENDS_BEFORE_IT_BEGINS. validUntil is before validFrom; the same day is accepted
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    NoExpense:
+      description: CAR_NOT_FOUND or EXPENSE_NOT_FOUND. There is no such car or no such expense of this car, or it belongs to somebody else; the answer does not tell which
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
@@ -623,6 +738,71 @@ components:
         papers:
           type: array
           items: { $ref: '#/components/schemas/Paper' }
+        nextAfter: { type: string, description: Absent on the last page. Its form can change; only send it back }
+    ExpenseKind:
+      type: string
+      description: MAINTENANCE, REPAIR and TYRES are the service history
+      enum: [MAINTENANCE, REPAIR, TYRES, PARKING, TOLL, WASH, FINE, OTHER]
+    ExpenseDetails:
+      type: object
+      description: What the owner says about an expense, when it is added and when it is changed
+      required: [kind, spentOn, totalCents, title]
+      properties:
+        kind: { $ref: '#/components/schemas/ExpenseKind' }
+        spentOn:
+          type: string
+          format: date
+          description: Not before 1900 and not in the future, by the calendar in Bulgaria; both are refused with 400
+          example: '2026-05-02'
+        totalCents: { type: integer, format: int32, minimum: 0, maximum: 100000000, example: 18000 }
+        title:
+          type: string
+          description: What it was for. Not only spaces, and no control characters
+          minLength: 1
+          maxLength: 100
+          pattern: '^(?=.*\S)[^\x00-\x1F\x7F]*$'
+          example: Oil and filters
+        odometerKm:
+          type: integer
+          format: int32
+          description: What the car showed. It is not compared with the fills or other expenses
+          minimum: 0
+          maximum: 2000000
+          example: 123456
+        workshop:
+          type: string
+          description: Who did it. Spaces at the ends are removed; without anything left it is empty
+          maxLength: 80
+          pattern: '^[^\x00-\x1F\x7F]*$'
+          example: Example Garage
+        note:
+          type: string
+          description: Spaces at the ends are removed; without anything left there is no note. New lines and tabs are allowed, other control characters not
+          maxLength: 1000
+          pattern: '^[^\x00-\x08\x0B\x0C\x0E-\x1F\x7F]*$'
+          example: The brakes are next
+    Expense:
+      type: object
+      required: [expenseId, kind, spentOn, totalCents, title]
+      properties:
+        expenseId: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/ExpenseKind' }
+        spentOn:
+          type: string
+          format: date
+          example: '2026-05-02'
+        totalCents: { type: integer, format: int32, example: 18000 }
+        title: { type: string }
+        odometerKm: { type: integer, format: int32, description: Absent when it is not known }
+        workshop: { type: string, description: Absent when it is not known }
+        note: { type: string, description: Absent when there is none }
+    ExpensePage:
+      type: object
+      required: [expenses]
+      properties:
+        expenses:
+          type: array
+          items: { $ref: '#/components/schemas/Expense' }
         nextAfter: { type: string, description: Absent on the last page. Its form can change; only send it back }
     CarPage:
       type: object
