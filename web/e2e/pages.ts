@@ -30,6 +30,16 @@ export async function signIn(page: Page, person: string, to = 'cars'): Promise<v
   await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
 }
 
+/** No name of a field ends in dots because it is too long for the field. */
+export async function expectWholeNames(page: Page): Promise<void> {
+  const names = page.locator('mat-form-field label');
+  await expect(names.first()).toBeVisible();
+  const cut = await names.evaluateAll((all) =>
+    all.filter((name) => name.scrollWidth > name.clientWidth).map((name) => name.textContent),
+  );
+  expect(cut, 'names that are cut off').toEqual([]);
+}
+
 /** Until the wanted thing has the focus, as somebody without a mouse does it. */
 export async function tabTo(page: Page, wanted: Locator, steps = 15): Promise<void> {
   for (let i = 0; i < steps && !(await wanted.evaluate((e) => e === document.activeElement)); i++)

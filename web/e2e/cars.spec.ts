@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { looksRight, signIn, tabTo, test } from './pages';
+import { expectWholeNames, looksRight, signIn, tabTo, test } from './pages';
 
 const CALLS = '**/garage/v1/cars**';
 /** A browser reports every refused answer, and these tests ask for them. */
@@ -24,7 +24,7 @@ test('somebody adds a car and reads its name in the list, with the keyboard alon
   await expect(page.getByLabel('Name')).toBeFocused();
   for (const label of ['Number plate', 'Make', 'Model', 'Year', 'Fuel']) {
     await page.keyboard.press('Tab');
-    await expect(page.getByLabel(label, { exact: true })).toBeFocused();
+    await expect(page.getByLabel(`${label} (optional)`, { exact: true })).toBeFocused();
   }
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Add the car' })).toBeFocused();
@@ -49,6 +49,21 @@ test('somebody adds a car and reads its name in the list, with the keyboard alon
   await page.goto('/app/cars');
   await expect(page.getByRole('cell', { name })).toBeVisible();
   await expect(page.getByText('was added')).toBeHidden();
+});
+
+test('a screen reader hears which fields may stay empty, and nobody sees half of a name', async ({ page }) => {
+  await signIn(page, 'Ben', 'cars/new');
+  const expectNames = async (needed: string, optional: string[], word: string) => {
+    await expect(page.getByRole('textbox', { name: needed, exact: true })).toBeVisible();
+    for (const name of optional.slice(0, -1))
+      await expect(page.getByRole('textbox', { name: `${name} (${word})`, exact: true })).toBeVisible();
+    await expect(page.getByRole('combobox', { name: `${optional.at(-1)} (${word})`, exact: true })).toBeVisible();
+    await expectWholeNames(page);
+    await looksRight(page);
+  };
+  await expectNames('Name', ['Number plate', 'Make', 'Model', 'Year', 'Fuel'], 'optional');
+  await page.getByLabel('Language').selectOption('Български');
+  await expectNames('Име', ['Регистрационен номер', 'Марка', 'Модел', 'Година', 'Гориво'], 'по желание');
 });
 
 test('a long list comes in pages, also with the longest names', async ({ page }) => {
@@ -306,7 +321,7 @@ test('somebody opens a car, changes it and finds it changed after a reload, with
   await expect(page.getByRole('button', { name: 'Save the changes' })).toBeInViewport({ ratio: 1 });
   for (const label of ['Name', 'Number plate', 'Make', 'Model', 'Year']) {
     await page.keyboard.press('Tab');
-    await expect(page.getByLabel(label, { exact: label !== 'Name' })).toBeFocused();
+    await expect(page.getByLabel(label === 'Name' ? label : `${label} (optional)`)).toBeFocused();
     if (label === 'Number plate') await page.keyboard.type('test 002');
     if (label === 'Make') await page.keyboard.type('Toyota');
     if (label === 'Model') await page.keyboard.type('Corolla');
@@ -646,7 +661,7 @@ test('a second person on the same tab finds an empty form', async ({ page, conte
   await page.getByRole('link', { name: 'Ben' }).click();
   await expect(page.getByRole('heading', { name: 'Add a car' })).toBeVisible();
   for (const label of ['Name', 'Number plate', 'Make', 'Model', 'Year'])
-    await expect(page.getByLabel(label, { exact: label !== 'Name' })).toHaveValue('');
+    await expect(page.getByLabel(label === 'Name' ? label : `${label} (optional)`)).toHaveValue('');
   await expect(page.getByText(KEPT)).toBeHidden();
   expect(await drafts(page)).toEqual([]);
 });

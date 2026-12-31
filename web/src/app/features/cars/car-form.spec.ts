@@ -7,12 +7,14 @@ import { Language } from '../../core/texts/language';
 import { CarForm } from './car-form';
 
 const NEXT_YEAR = new Date().getUTCFullYear() + 1;
+/** Without the star of a field that is needed. */
+const nameOf = (label: Element) => label.textContent.replaceAll('*', '').trim();
 const LABELS = ['Name', 'Number plate', 'Make', 'Model', 'Year'] as const;
 
 describe('CarForm', () => {
-  const show = async (known?: Car) => {
+  const show = async (known?: Car, language = 'en') => {
     TestBed.configureTestingModule({ providers: [surroundings] });
-    TestBed.inject(Language).choose('en');
+    TestBed.inject(Language).choose(language);
     const fixture = TestBed.createComponent(CarForm);
     fixture.componentRef.setInput('button', 'Save');
     fixture.componentRef.setInput('car', known);
@@ -23,7 +25,7 @@ describe('CarForm', () => {
     document.body.append(page); // only what is in the page can have the focus
     const fuel = await TestbedHarnessEnvironment.loader(fixture).getHarness(MatSelectHarness);
     const field = (label: (typeof LABELS)[number]): HTMLInputElement => {
-      const its = [...page.querySelectorAll('label')].find((l) => l.textContent?.replaceAll('*', '').trim() === label);
+      const its = [...page.querySelectorAll('label')].find((l) => nameOf(l).replace(' (optional)', '') === label);
       return page.querySelector(`#${its?.htmlFor}`) as HTMLInputElement;
     };
     const type = (label: (typeof LABELS)[number], text: string) => {
@@ -46,6 +48,23 @@ describe('CarForm', () => {
     expect(sent).toEqual([
       { name: 'Family car', plate: 'TEST 001', make: 'Toyota', model: 'Corolla', year: 2015, fuel: 'LPG' },
     ]);
+  });
+
+  it.each([
+    [
+      'en',
+      ['Name', ...['Number plate', 'Make', 'Model', 'Year', 'Fuel'].map((name) => `${name} (optional)`)],
+      'Such as CB 1234 AB',
+    ],
+    [
+      'bg',
+      ['Име', ...['Регистрационен номер', 'Марка', 'Модел', 'Година', 'Гориво'].map((name) => `${name} (по желание)`)],
+      'Например \u0421\u0412 1234 \u0410\u0412', // the letters are Bulgarian ones
+    ],
+  ])('says in the name of a field that it may stay empty, and shows a plate: %s', async (language, names, plate) => {
+    const { page } = await show(undefined, language);
+    expect([...page.querySelectorAll('mat-label')].map(nameOf)).toEqual(names);
+    expect([...page.querySelectorAll('mat-hint')].map((hint) => hint.textContent)).toContain(plate);
   });
 
   it('leaves out what was emptied, also the fuel', async () => {
