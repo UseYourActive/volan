@@ -10,7 +10,7 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | ORD-004 | A customer MUST NOT learn anything about the order of another customer | `OrderResourceTest.aForeignOrderLooksLikeNoOrder` |
 | ORD-005 | A customer MUST be able to cancel an order that has not been shipped | `OrderResourceTest.aCancelledOrderTellsTheOthersOnce` |
 | ORD-006 | A shipped order MUST NOT be cancelled | `ShipmentSubscriberTest.aShippedOrderIsNotCancelled` |
-| ORD-007 | Every change MUST be told to the other services once and in order, also after a fault | `OutageTest.whileTheQueuesAreAwayCustomersNoticeNothingAndNoEventIsLost` |
+| ORD-007 | Every change of an order MUST be told to the other services once and in order, also after a fault | `OutageTest.whileTheQueuesAreAwayCustomersNoticeNothingAndNoEventIsLost` |
 | ORD-008 | 95 of 100 requests SHOULD be answered within 200 ms | `OrderLoadTest` |
 | ORD-009 | Cancelling SHOULD be possible to switch off within minutes, without a release | `OrderResourceTest.cancellingCanBeSwitchedOffAndOnWhileTheServiceRuns` |
 | CAR-001 | A member MUST NOT learn anything about the car of another person | `CarResourceTest.nobodySeesTheCarOfAnother` |
@@ -36,7 +36,7 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | Make, model, year and fuel of a car | A workshop asks for them, and the fuel decides the unit of a fill. All may be left out | As long as the car |
 | When a car was archived | Its owner sees since when it is out of use | Until it is brought back, or as long as the car; the event `CarArchived` with its moment stays in the outbox until 7 days after it was sent, also when the car is brought back or deleted before |
 | Whose car it is: the claim `sub` of the token, never a name or an address | Only this person may see it | As long as the car; the copies in the events about cars stay in the outbox until 7 days after they were sent, also when the car is deleted before |
-| Address of a phone: the registration token that Google gave the app on it | A message is sent to it to wake the phone up. Never a name or a model: they are not needed | Until the app forgets the phone, the address is new, another phone registers it, or 10 other phones of the person were seen later |
+| Address of a phone: the registration token that Google gave the app on it | To send it a message that wakes the phone up; none is sent yet. Never a name or a model: they are not needed | Until the app forgets the phone, the address is new, another phone registers it, or 10 other phones of the person were seen later |
 | The id of a phone, which the app makes up, and whose phone it is: the claim `sub` | The app changes and forgets its phone by the id; only messages for this person may go there | As long as the address |
 | When a phone was last seen | The one not seen longest goes when there are too many | As long as the address |
 
