@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:49:57.395Z",
+  "at": "2026-12-31T06:51:08.546Z",
   "limit": null,
   "tickets": [
     {
@@ -30,10 +30,10 @@
       "issue": 34,
       "title": "The client begins with the cars",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T06:49:13.477Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T06:51:08.546Z"
     },
     {
       "repo": "volan",
@@ -429,13 +429,13 @@
       "repo": "volan",
       "issue": 86,
       "title": "Each release brings the signed app",
-      "kind": "running",
-      "reason": "running: platform-engineer on PR #189",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
-        "PR #189 is being changed"
+        "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,189,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T06:43:17.534Z"
+      "state": "[\"next\",null,null,189,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T06:51:08.546Z"
     },
     {
       "repo": "volan",
@@ -494,10 +494,10 @@
       "issue": 110,
       "title": "Keep a new car that was typed when the sign-in runs out",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T06:49:13.477Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T06:51:08.546Z"
     },
     {
       "repo": "volan",
@@ -524,20 +524,20 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T06:49:13.477Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T06:51:08.546Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T06:49:13.477Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T06:51:08.546Z"
     },
     {
       "repo": "volan",
@@ -563,11 +563,14 @@
       "repo": "volan",
       "issue": 152,
       "title": "A script gives a realm that is there new values for Google, and loses nobody",
-      "kind": "pr",
-      "reason": "PR #190 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,190,null,null,null,null,null]",
-      "since": "2026-12-31T06:48:25.744Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"no-free-place\",null,null,190,null,null,null,null,null]",
+      "since": "2026-12-31T06:51:08.546Z"
     },
     {
       "repo": "volan",
@@ -603,11 +606,11 @@
       "repo": "volan",
       "issue": 191,
       "title": "The address of a blocked person without a link gets into the log of Keycloak",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for the ticket writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T06:48:25.744Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T06:51:08.546Z"
     }
   ]
 }
