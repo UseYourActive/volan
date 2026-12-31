@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T16:13:05.647Z",
+  "at": "2026-12-31T16:13:47.740Z",
   "limit": null,
   "tickets": [
     {
@@ -96,11 +96,14 @@
       "repo": "volan",
       "issue": 70,
       "title": "Sign in from the app through the browser of the phone",
-      "kind": "pr",
-      "reason": "PR #284 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,284,null,null,null,null,null]",
-      "since": "2026-12-31T16:10:17.602Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"no-free-place\",null,null,284,null,null,null,null,null]",
+      "since": "2026-12-31T16:13:47.740Z"
     },
     {
       "repo": "volan",
@@ -289,7 +292,7 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T16:12:17.304Z"
@@ -309,7 +312,7 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T16:12:17.304Z"
@@ -319,10 +322,10 @@
       "issue": 139,
       "title": "Decide how events travel on the free server",
       "kind": "pr",
-      "reason": "PR #311 is approved and waits to be merged; no ticket waits for its files",
+      "reason": "PR #311 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,311,null,null,null,null,null]",
-      "since": "2026-12-31T16:13:05.647Z"
+      "state": "[\"pr\",\"checks\",null,311,null,null,null,null,null]",
+      "since": "2026-12-31T16:13:47.740Z"
     },
     {
       "repo": "volan",
@@ -372,7 +375,7 @@
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T16:12:17.304Z"
@@ -639,6 +642,16 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[316],null,null,null]",
       "since": "2026-12-31T15:49:18.207Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 320,
+      "title": "A service reads the events of another one in order over HTTP, each with one effect",
+      "kind": "waits-for",
+      "reason": "waits for ticket #318",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[318],null,null,null]",
+      "since": "2026-12-31T16:13:47.740Z"
     }
   ]
 }
