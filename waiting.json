@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T12:57:13.545Z",
+  "at": "2026-12-31T12:57:57.039Z",
   "limit": null,
   "tickets": [
     {
@@ -379,7 +379,7 @@
       "issue": 153,
       "title": "Values of Google that come later reach the Keycloak on the laptop",
       "kind": "pr",
-      "reason": "PR #240 is approved and waits to be merged; 3 tickets wait for its files",
+      "reason": "PR #240 is approved and waits to be merged; 4 tickets wait for its files",
       "also": [],
       "state": "[\"pr\",\"approved\",null,240,null,null,null,null,null]",
       "since": "2026-12-31T12:50:18.201Z"
@@ -478,11 +478,11 @@
       "repo": "volan",
       "issue": 270,
       "title": "Improvements of the blueprint to look at (0.12.1)",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
+      "kind": "same-file",
+      "reason": "same file as PR #240: `tools/local/cluster.mjs`",
       "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T12:57:13.545Z"
+      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",240,null,null,null,null,null]",
+      "since": "2026-12-31T12:57:57.039Z"
     }
   ]
 }
