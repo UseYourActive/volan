@@ -12,3 +12,5 @@ configMapGenerator:
     envs: [settings.env]
   - name: sign-in-realm
     files: [realm-volan.json]
+  - name: sign-in-start
+    files: [start.sh]

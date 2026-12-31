@@ -9,6 +9,8 @@ One word for one thing, in tickets, code, pages and talks. When two teams mean d
 | Reminder | The message before a paper ends | An alert, which is about something that happens now |
 | Trip | From starting to drive until parking | A route, which is a plan |
 | Device | What reports positions: a phone or a tracker | The car |
+| Member | Somebody who was invited and may use Volan; the role `member` | Everybody with a Google account |
+| Invitation | The owner's yes to one address; without it nobody gets an account. It can be taken back | A mail: Volan sends none |
 | Order | What a customer wants to buy, from the click on. It has a number and never disappears | A basket, which nobody has decided on yet |
 | Place | The customer decides and must pay | Save |
 | Cancel | The customer does not want the order any more, before it is sent | Return, which happens after it arrived |
