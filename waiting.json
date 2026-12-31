@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T00:54:02.598Z",
+  "at": "2026-12-31T00:54:52.566Z",
   "limit": null,
   "tickets": [
     {
@@ -7,12 +7,12 @@
       "issue": 24,
       "title": "[deps] PostgreSQL 17 to 19 in all four places, not only in the compose file",
       "kind": "running",
-      "reason": "running: examiner on PR #59",
+      "reason": "running: security-reviewer on PR #59",
       "also": [
-        "next: security-reviewer starts for a review"
+        "PR #59 is being changed"
       ],
-      "state": "[\"running\",null,null,59,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T00:52:02.387Z"
+      "state": "[\"running\",null,null,59,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T00:54:52.566Z"
     },
     {
       "repo": "volan",
