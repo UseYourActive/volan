@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T14:16:55.674Z",
+  "at": "2026-12-31T14:20:53.031Z",
   "limit": null,
   "tickets": [
     {
@@ -16,11 +16,11 @@
       "repo": "volan",
       "issue": 45,
       "title": "What ends next, over all cars",
-      "kind": "same-file",
-      "reason": "same file as PR #275: `web/src/app/app.routes.ts`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/app.routes.ts\",275,null,null,null,null,null]",
-      "since": "2026-12-31T14:05:56.178Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T14:20:53.031Z"
     },
     {
       "repo": "volan",
@@ -44,23 +44,13 @@
     },
     {
       "repo": "volan",
-      "issue": 49,
-      "title": "Pages for fuel",
-      "kind": "pr",
-      "reason": "PR #275 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,275,null,null,null,null,null]",
-      "since": "2026-12-31T14:16:10.891Z"
-    },
-    {
-      "repo": "volan",
       "issue": 51,
       "title": "Pages for expenses and the service history",
-      "kind": "waits-for",
-      "reason": "waits for ticket #49",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[49],null,null,null]",
-      "since": "2026-12-31T13:04:12.156Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T14:20:53.031Z"
     },
     {
       "repo": "volan",
@@ -87,10 +77,10 @@
       "issue": 56,
       "title": "Add and open attachments in the client",
       "kind": "waits-for",
-      "reason": "waits for ticket #55, #49, #51",
+      "reason": "waits for ticket #55, #51",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[55,49,51],null,null,null]",
-      "since": "2026-12-31T12:43:14.073Z"
+      "state": "[\"waits-for\",null,null,null,null,[55,51],null,null,null]",
+      "since": "2026-12-31T14:20:53.031Z"
     },
     {
       "repo": "volan",
