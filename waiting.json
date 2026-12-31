@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T10:59:37.366Z",
+  "at": "2026-12-31T11:00:35.090Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 37,
       "title": "Drop the tables of the example",
-      "kind": "same-file",
-      "reason": "same file as PR #223: `services/garage/db-migration/common`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",223,null,null,null,null,null]",
-      "since": "2026-12-31T10:24:45.957Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T11:00:35.090Z"
     },
     {
       "repo": "volan",
@@ -26,11 +26,11 @@
       "repo": "volan",
       "issue": 43,
       "title": "Papers of a car in the service",
-      "kind": "same-file",
-      "reason": "same file as PR #223: `services/garage/db-migration/common`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",223,null,null,null,null,null]",
-      "since": "2026-12-31T10:24:45.957Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T11:00:35.090Z"
     },
     {
       "repo": "volan",
@@ -74,33 +74,23 @@
     },
     {
       "repo": "volan",
-      "issue": 48,
-      "title": "Fuel and consumption in the service",
-      "kind": "pr",
-      "reason": "PR #223 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,223,null,null,null,null,null]",
-      "since": "2026-12-31T10:54:01.306Z"
-    },
-    {
-      "repo": "volan",
       "issue": 49,
       "title": "Pages for fuel",
-      "kind": "waits-for",
-      "reason": "waits for ticket #48",
+      "kind": "same-file",
+      "reason": "same file as ticket #110: `web/src/app/features/orders/new-order-page.ts`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[48],null,null,null]",
-      "since": "2026-12-31T08:07:54.951Z"
+      "state": "[\"same-file\",null,\"web/src/app/features/orders/new-order-page.ts\",null,110,null,null,null,null]",
+      "since": "2026-12-31T11:00:35.090Z"
     },
     {
       "repo": "volan",
       "issue": 50,
       "title": "Expenses and service history in the service",
-      "kind": "same-file",
-      "reason": "same file as PR #223: `services/garage/db-migration/common`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",223,null,null,null,null,null]",
-      "since": "2026-12-31T10:24:45.957Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T11:00:35.090Z"
     },
     {
       "repo": "volan",
@@ -117,10 +107,10 @@
       "issue": 52,
       "title": "What a car costs: totals and cost per kilometre in the service",
       "kind": "waits-for",
-      "reason": "waits for ticket #43, #48, #50",
+      "reason": "waits for ticket #43, #50",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[43,48,50],null,null,null]",
-      "since": "2026-12-31T00:34:13.452Z"
+      "state": "[\"waits-for\",null,null,null,null,[43,50],null,null,null]",
+      "since": "2026-12-31T11:00:35.090Z"
     },
     {
       "repo": "volan",
@@ -137,10 +127,10 @@
       "issue": 55,
       "title": "Attachments: keep a photo or PDF of a paper or bill",
       "kind": "waits-for",
-      "reason": "waits for ticket #43, #48, #50",
+      "reason": "waits for ticket #43, #50",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[43,48,50],null,null,null]",
-      "since": "2026-12-31T02:15:27.083Z"
+      "state": "[\"waits-for\",null,null,null,null,[43,50],null,null,null]",
+      "since": "2026-12-31T11:00:35.090Z"
     },
     {
       "repo": "volan",
@@ -219,10 +209,10 @@
       "issue": 74,
       "title": "Fuel in the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #72, #48",
+      "reason": "waits for ticket #72",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[72,48],null,null,null]",
-      "since": "2026-12-31T00:47:54.114Z"
+      "state": "[\"waits-for\",null,null,null,null,[72],null,null,null]",
+      "since": "2026-12-31T11:00:35.090Z"
     },
     {
       "repo": "volan",
@@ -380,11 +370,11 @@
       "repo": "volan",
       "issue": 110,
       "title": "Keep a new car that was typed when the sign-in runs out",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "running",
+      "reason": "running: frontend-developer",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:47:54.047Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T11:00:35.090Z"
     },
     {
       "repo": "volan",
@@ -401,40 +391,40 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:47:54.047Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T11:00:35.090Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:47:54.047Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T11:00:35.090Z"
     },
     {
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:57:02.724Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T11:00:35.090Z"
     },
     {
       "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
-      "kind": "same-file",
-      "reason": "same file as PR #223: `api-gateway/routes.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",223,null,null,null,null,null]",
-      "since": "2026-12-31T10:24:45.957Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T11:00:35.090Z"
     },
     {
       "repo": "volan",
@@ -460,41 +450,31 @@
       "repo": "volan",
       "issue": 206,
       "title": "A valid token gets 503 quickly, not 401, while the keys of the sign-in are away",
-      "kind": "same-file",
-      "reason": "same file as PR #223: `services/garage/docs/requirements.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",223,null,null,null,null,null]",
-      "since": "2026-12-31T10:24:45.957Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T11:00:35.090Z"
     },
     {
       "repo": "volan",
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #110: `web/e2e/frame.spec.ts`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:47:54.047Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 230,
-      "title": "Decide whether jqwik gets an exception in the dependency review",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T10:57:50.382Z"
+      "state": "[\"same-file\",null,\"web/e2e/frame.spec.ts\",null,110,null,null,null,null]",
+      "since": "2026-12-31T11:00:35.090Z"
     },
     {
       "repo": "volan",
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:56:14.460Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T11:00:35.090Z"
     },
     {
       "repo": "volan",
@@ -511,10 +491,10 @@
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "waits-for",
-      "reason": "waits for ticket #232, #48",
+      "reason": "waits for ticket #232",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[232,48],null,null,null]",
-      "since": "2026-12-31T10:59:37.366Z"
+      "state": "[\"waits-for\",null,null,null,null,[232],null,null,null]",
+      "since": "2026-12-31T11:00:35.090Z"
     }
   ]
 }
