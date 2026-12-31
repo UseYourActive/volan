@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T08:22:01.695Z",
+  "at": "2026-12-31T08:25:31.330Z",
   "limit": null,
   "tickets": [
     {
@@ -218,11 +218,13 @@
       "repo": "volan",
       "issue": 66,
       "title": "Theme, texts and pictures of the app",
-      "kind": "pr",
-      "reason": "PR #207 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,207,null,null,null,null,null]",
-      "since": "2026-12-31T08:21:18.264Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
+      "also": [
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"no-free-place\",null,null,207,null,null,null,null,null]",
+      "since": "2026-12-31T08:25:31.330Z"
     },
     {
       "repo": "volan",
@@ -461,7 +463,7 @@
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T08:21:18.264Z"
@@ -511,7 +513,7 @@
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T08:22:01.695Z"
