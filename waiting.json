@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T12:22:35.054Z",
+  "at": "2026-12-31T12:23:20.923Z",
   "limit": null,
   "tickets": [
     {
@@ -154,10 +154,10 @@
       "issue": 70,
       "title": "Sign in from the app through the browser of the phone",
       "kind": "same-file",
-      "reason": "same file as PR #255: `tools/local/cluster.mjs`",
+      "reason": "same file as PR #240: `tools/local/cluster.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",255,null,null,null,null,null]",
-      "since": "2026-12-31T12:19:16.401Z"
+      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",240,null,null,null,null,null]",
+      "since": "2026-12-31T12:23:20.923Z"
     },
     {
       "repo": "volan",
@@ -346,20 +346,20 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "same-file",
-      "reason": "same file as PR #255: `tools/local/cluster.mjs`",
+      "reason": "same file as PR #240: `tools/local/plan.test.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",255,null,null,null,null,null]",
-      "since": "2026-12-31T12:19:16.401Z"
+      "state": "[\"same-file\",null,\"tools/local/plan.test.mjs\",240,null,null,null,null,null]",
+      "since": "2026-12-31T12:23:20.923Z"
     },
     {
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "same-file",
-      "reason": "same file as PR #255: `tools/site/site.test.mjs`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/site/site.test.mjs\",255,null,null,null,null,null]",
-      "since": "2026-12-31T12:17:46.361Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T12:23:20.923Z"
     },
     {
       "repo": "volan",
@@ -386,10 +386,10 @@
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
       "kind": "same-file",
-      "reason": "same file as PR #255: `api-gateway/tools/gateway/build.mjs`",
+      "reason": "same file as PR #250: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/tools/gateway/build.mjs\",255,null,null,null,null,null]",
-      "since": "2026-12-31T12:17:46.361Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",250,null,null,null,null,null]",
+      "since": "2026-12-31T12:23:20.923Z"
     },
     {
       "repo": "volan",
@@ -437,11 +437,11 @@
       "repo": "volan",
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
-      "kind": "same-file",
-      "reason": "same file as PR #255: `tools/checks/quick.mjs`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/checks/quick.mjs\",255,null,null,null,null,null]",
-      "since": "2026-12-31T12:17:46.361Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T12:23:20.923Z"
     },
     {
       "repo": "volan",
@@ -477,11 +477,11 @@
       "repo": "volan",
       "issue": 248,
       "title": "One analysis by SonarQube for the whole repository, with coverage",
-      "kind": "same-file",
-      "reason": "same file as PR #255: `tools/orchestrator/sonar-tickets.mjs`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/orchestrator/sonar-tickets.mjs\",255,null,null,null,null,null]",
-      "since": "2026-12-31T12:17:46.361Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T12:23:20.923Z"
     },
     {
       "repo": "volan",
