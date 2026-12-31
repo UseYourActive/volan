@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T12:25:05.063Z",
+  "at": "2026-12-31T12:25:55.331Z",
   "limit": null,
   "tickets": [
     {
@@ -497,91 +497,51 @@
       "repo": "volan",
       "issue": 254,
       "title": "Improvements of the blueprint to look at (0.11.0)",
-      "kind": "same-file",
-      "reason": "same file as PR #240: `tools/local/cluster.mjs`",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",240,null,null,null,null,null]",
-      "since": "2026-12-31T12:24:16.802Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 259,
-      "title": "Security: Clear-text logging of sensitive information (js/clear-text-logging)",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
-      "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T12:25:05.063Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T12:25:55.331Z"
     },
     {
       "repo": "volan",
       "issue": 260,
       "title": "Security: Potential file system race condition (js/file-system-race)",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T12:25:05.063Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 261,
-      "title": "Security: Missing regular expression anchor (js/regex/missing-regexp-anchor)",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
-      "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T12:25:05.063Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 262,
-      "title": "Security: Incomplete URL substring sanitization (js/incomplete-url-substring-sanitization)",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
-      "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T12:25:05.063Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 263,
-      "title": "Security: Bad HTML filtering regexp (js/bad-tag-filter)",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
-      "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T12:25:05.063Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T12:25:55.331Z"
     },
     {
       "repo": "volan",
       "issue": 264,
       "title": "Security: Log Injection (java/log-injection)",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T12:25:05.063Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T12:25:55.331Z"
     },
     {
       "repo": "volan",
       "issue": 265,
       "title": "Fix SonarQube rule java:S1845: Rename field \"seed\" to prevent any misunderstanding/clash with field \"SEED\".",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T12:25:05.063Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T12:25:55.331Z"
     },
     {
       "repo": "volan",
       "issue": 266,
       "title": "Fix SonarQube rule java:S5443: Make sure publicly writable directories are used safely here.",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T12:25:05.063Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T12:25:55.331Z"
     }
   ]
 }
