@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:50:07.160Z",
+  "at": "2026-12-31T18:51:18.131Z",
   "limit": null,
   "tickets": [
     {
@@ -346,16 +346,6 @@
     },
     {
       "repo": "volan",
-      "issue": 270,
-      "title": "Improvements of the blueprint to look at (0.12.1)",
-      "kind": "pr",
-      "reason": "PR #382 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,382,null,null,null,null,null]",
-      "since": "2026-12-31T18:49:23.311Z"
-    },
-    {
-      "repo": "volan",
       "issue": 286,
       "title": "The service saves only makes and models of the list",
       "kind": "same-file",
@@ -610,11 +600,11 @@
       "repo": "volan",
       "issue": 329,
       "title": "Fix SonarQube rule javascript:S2189: 'toMerge' is not modified in this loop.",
-      "kind": "pr",
-      "reason": "PR #384 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,384,null,null,null,null,null]",
-      "since": "2026-12-31T18:49:23.311Z"
+      "state": "[\"next\",null,null,384,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T18:51:18.131Z"
     },
     {
       "repo": "volan",
