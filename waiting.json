@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T14:33:01.974Z",
+  "at": "2026-12-31T14:34:05.372Z",
   "limit": null,
   "tickets": [
     {
@@ -416,7 +416,7 @@
       "kind": "running",
       "reason": "running: examiner on PR #274",
       "also": [
-        "no free place for its next run for a review"
+        "next: security-reviewer starts for a review"
       ],
       "state": "[\"running\",null,null,274,null,null,null,\"examiner\",null]",
       "since": "2026-12-31T14:33:01.974Z"
@@ -446,10 +446,10 @@
       "issue": 281,
       "title": "Fields that may stay empty say so, and the plate has a real-looking example",
       "kind": "same-file",
-      "reason": "same file as PR #276: `web/docs/design.md`",
+      "reason": "same file as PR #297: `web/docs/design.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/docs/design.md\",276,null,null,null,null,null]",
-      "since": "2026-12-31T13:23:11.437Z"
+      "state": "[\"same-file\",null,\"web/docs/design.md\",297,null,null,null,null,null]",
+      "since": "2026-12-31T14:34:05.372Z"
     },
     {
       "repo": "volan",
