@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T00:46:01.938Z",
+  "at": "2026-12-31T00:46:45.505Z",
   "limit": null,
   "tickets": [
     {
@@ -16,14 +16,14 @@
       "repo": "volan",
       "issue": 24,
       "title": "[deps] PostgreSQL 17 to 19 in all four places, not only in the compose file",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #59",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,59,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T00:46:01.938Z"
+      "state": "[\"running\",null,null,59,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T00:46:45.505Z"
     },
     {
       "repo": "volan",
