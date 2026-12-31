@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:24:06.544Z",
+  "at": "2026-12-31T06:24:58.681Z",
   "limit": null,
   "tickets": [
     {
@@ -18,13 +18,13 @@
       "repo": "volan",
       "issue": 32,
       "title": "Made-up cars in the test data generator",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: examiner starts for a review",
       "also": [
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,186,null,null,null,null,null]",
-      "since": "2026-12-31T06:20:05.793Z"
+      "state": "[\"next\",null,null,186,null,null,null,\"examiner\",\"run\"]",
+      "since": "2026-12-31T06:24:58.681Z"
     },
     {
       "repo": "volan",
@@ -573,10 +573,10 @@
       "issue": 150,
       "title": "Somebody who is refused gets from the page of Keycloak back to Volan, in their language",
       "kind": "pr",
-      "reason": "PR #183 is approved and waits to be merged; 3 tickets wait for its files",
+      "reason": "PR #183 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,183,null,null,null,null,null]",
-      "since": "2026-12-31T06:24:06.544Z"
+      "state": "[\"pr\",\"checks\",null,183,null,null,null,null,null]",
+      "since": "2026-12-31T06:24:58.681Z"
     },
     {
       "repo": "volan",
