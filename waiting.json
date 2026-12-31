@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T22:39:54.473Z",
+  "at": "2026-12-31T22:40:38.089Z",
   "limit": null,
   "tickets": [
     {
@@ -261,10 +261,10 @@
       "issue": 206,
       "title": "A valid token gets 503 quickly, not 401, while the keys of the sign-in are away",
       "kind": "pr",
-      "reason": "PR #417 is approved and waits to be merged; 2 tickets wait for its files",
+      "reason": "PR #417 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,417,null,null,null,null,null]",
-      "since": "2026-12-31T22:39:54.473Z"
+      "state": "[\"pr\",\"checks\",null,417,null,null,null,null,null]",
+      "since": "2026-12-31T22:40:38.089Z"
     },
     {
       "repo": "volan",
