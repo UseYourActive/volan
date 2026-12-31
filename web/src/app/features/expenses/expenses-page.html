@@ -1,0 +1,93 @@
+<p>
+  <a [routerLink]="['/cars', carId()]">{{ t().editCar.back }}</a>
+</p>
+<div class="title-row">
+  <h1>{{ t().expenses.title }}</h1>
+  @if (car.hasValue() && !car.value().archivedAt) {
+    <a matButton="filled" [routerLink]="['/cars', carId(), 'expenses', 'new']" [queryParams]="shown()">
+      {{ t().expenses.note }}
+    </a>
+  }
+</div>
+@if (car.hasValue()) {
+  <p class="car">{{ car.value().name }}</p>
+}
+<p role="status" class="done">{{ done() ? t().expenses[done()!] : '' }}</p>
+<nav [attr.aria-label]="t().expenses.shows">
+  <a [routerLink]="['/cars', carId(), 'expenses']" [attr.aria-current]="history() ? null : 'page'">{{
+    t().expenses.all.name
+  }}</a>
+  <a
+    [routerLink]="['/cars', carId(), 'expenses']"
+    [queryParams]="toHistory"
+    [attr.aria-current]="history() ? 'page' : null"
+    >{{ t().expenses.history.name }}</a
+  >
+</nav>
+@if (car.isLoading() || first.isLoading()) {
+  <app-loading [text]="t().expenses[list()].loading" />
+} @else if (failed()) {
+  <app-problem [error]="failed()" [canRepeat]="!missing()" (again)="again()" />
+} @else if (months().length) {
+  <div class="table-frame">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ t().expenses.expense }}</th>
+          <th scope="col" class="wide day">{{ t().expenses.day }}</th>
+          <th scope="col" class="wide workshop">{{ t().expenses.workshop }}</th>
+          <th scope="col" class="number wide">{{ t().expenses.kilometres }}</th>
+          <th scope="col" class="number">{{ t().expenses.price }}</th>
+        </tr>
+      </thead>
+      @for (month of months(); track month.key) {
+        <tbody>
+          <tr class="month">
+            <th scope="rowgroup">{{ month.name }}</th>
+            <td class="wide" colspan="3"></td>
+            <td class="sum">
+              <span>{{ month.sum }}</span>
+            </td>
+          </tr>
+          @for (row of month.rows; track row.expenseId) {
+            <tr>
+              <td class="what">
+                @if (car.value()?.archivedAt) {
+                  <span class="title">{{ row.title }}</span>
+                } @else {
+                  <a
+                    class="title"
+                    [routerLink]="['/cars', carId(), 'expenses', row.expenseId]"
+                    [queryParams]="shown()"
+                    >{{ row.title }}</a
+                  >
+                }
+                <p class="wide">{{ row.kind }}</p>
+                <!-- design D5.2 exception: the other values in lines on a phone, so that the price is seen without moving sideways -->
+                <p class="narrow">{{ row.when }}</p>
+                <p class="narrow">{{ row.who }}</p>
+                @if (row.note) {
+                  <p class="note">{{ row.note }}</p>
+                }
+              </td>
+              <td class="wide value">{{ row.day }}</td>
+              <td class="wide">{{ row.workshop }}</td>
+              <td class="number wide value">{{ row.kilometres }}</td>
+              <td class="number value">{{ row.price }}</td>
+            </tr>
+          }
+        </tbody>
+      }
+    </table>
+  </div>
+  <p role="status">{{ t().expenses.shown(count()) }}</p>
+  @if (problem()) {
+    <app-problem [error]="problem()" canRepeat (again)="showMore()" />
+  } @else if (hasMore()) {
+    <button matButton="outlined" type="button" [disabled]="loadingMore()" disabledInteractive (click)="showMore()">
+      {{ t().expenses.more }}
+    </button>
+  }
+} @else {
+  <p class="empty">{{ t().expenses[car.value()?.archivedAt ? 'emptyArchived' : 'empty'][list()] }}</p>
+}

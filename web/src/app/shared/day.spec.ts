@@ -1,4 +1,4 @@
-import { dayAfter, daysFrom, isDay, today, yearFrom } from './day';
+import { dayAfter, daysFrom, isDay, today, todayInBulgaria, yearFrom } from './day';
 
 describe('day', () => {
   afterEach(() => vi.useRealTimers());
@@ -24,6 +24,15 @@ describe('day', () => {
     expect(['1900-01-01', '2028-02-29', '9999-12-31'].every(isDay)).toBe(true);
     for (const wrong of [undefined, '', 'tomorrow', '2027-02-29', '2027-13-01', '1899-12-31', '0027-04-01', '2027-4-1'])
       expect(isDay(wrong), wrong).toBe(false);
+  });
+
+  it.each([
+    ['2026-12-30T21:59:00Z', '2026-12-30'],
+    ['2026-12-30T22:00:00Z', '2026-12-31'],
+    ['2026-07-01T21:00:00Z', '2026-07-02'],
+  ])('at %s it is %s in Bulgaria, wherever the person is', (now, day) => {
+    vi.useFakeTimers({ now: new Date(now) });
+    expect(todayInBulgaria()).toBe(day);
   });
 
   it('today is the day on the clock of the person, just after and just before midnight', () => {

@@ -91,5 +91,8 @@ describe('Language', () => {
     ]);
     language.choose('bg');
     expect(language.day('2027-03-31')).toBe('31 март 2027 г.');
+    expect(language.month('2026-12-01')).toBe('декември 2026 г.');
+    language.choose('en');
+    expect(language.month('2026-12-31')).toBe('December 2026');
   });
 });

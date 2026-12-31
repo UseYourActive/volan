@@ -39,6 +39,17 @@ dd {
   margin: 0;
 }
 
+/* The whole height of a finger */
+.expenses {
+  margin: 0 0 var(--space-3);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch);
+  }
+}
+
 .whole {
   white-space: nowrap;
 }

@@ -197,6 +197,59 @@ test('pictures of the fills of a car', async ({ page, devtools, allowed }, info)
   await take('delete-fill');
 });
 
+test('pictures of the expenses of a car', async ({ page, devtools, allowed }, info) => {
+  allowed.push(/Failed to load resource/); // the refused list
+  const take = camera(page, devtools, info);
+  await signIn(page, 'Anna', 'cars');
+  await page
+    .getByRole('link', { name: /^Old van/ })
+    .first()
+    .click();
+  await page.getByRole('link', { name: 'Expenses and service history' }).click();
+  await expect(page.getByText('20 expenses')).toBeVisible();
+  await take('expenses', true);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('expenses-dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.getByRole('link', { name: 'Service history', exact: true }).click();
+  await expect(page.getByRole('table')).toBeVisible();
+  await page.getByLabel('Language').selectOption('Български');
+  await take('history-bg');
+  await page.getByRole('link', { name: 'Запиши разход' }).click();
+  await expect(page.getByLabel('За какво е')).toBeVisible();
+  await take('new-expense-bg', true);
+  await page.getByRole('button', { name: 'Запиши разхода' }).click();
+  await expect(page.getByText('Изберете вида на разхода.')).toBeVisible();
+  await take('new-expense-wrong-bg', true);
+  await page.getByLabel('Език').selectOption('English');
+  await page.getByRole('combobox', { name: 'Kind' }).click();
+  await page.getByRole('option', { name: 'Repair' }).click();
+  await take('new-expense-repair', true);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('new-expense-repair-dark', true);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.getByRole('link', { name: 'Back to the expenses' }).click();
+  await page.getByRole('table').getByRole('link').first().click();
+  await expect(page.getByRole('button', { name: 'Delete the expense' })).toBeVisible();
+  await take('edit-expense', true);
+  await page.getByRole('button', { name: 'Delete the expense' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await take('delete-expense');
+  await page.getByRole('button', { name: 'Keep it' }).click();
+  await page.route('**/expenses?**', (route) =>
+    route.fulfill({ status: 503, contentType: 'application/problem+json', body: '{"code":"SYSTEM_UNAVAILABLE"}' }),
+  );
+  await page.getByRole('link', { name: 'Back to the expenses' }).click();
+  await expect(page.getByRole('alert')).toBeVisible();
+  await take('expenses-failed');
+  await page.unroute('**/expenses?**');
+  await page.goto('/app/cars');
+  await page.getByRole('link', { name: 'Trailer', exact: true }).first().click();
+  await page.getByRole('link', { name: 'Expenses and service history' }).click();
+  await expect(page.getByText('There are no expenses yet.')).toBeVisible();
+  await take('expenses-empty');
+});
+
 test('pictures of an archived car', async ({ page, devtools }, info) => {
   const take = camera(page, devtools, info);
   await signIn(page, 'Ben', 'cars/new');
