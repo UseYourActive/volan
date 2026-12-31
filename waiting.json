@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T23:09:34.588Z",
+  "at": "2026-12-31T23:10:40.470Z",
   "limit": null,
   "tickets": [
     {
@@ -57,12 +57,12 @@
       "issue": 71,
       "title": "The app shows what ends next and the cars, also without a connection",
       "kind": "running",
-      "reason": "running: examiner on PR #428",
+      "reason": "running: code-reviewer on PR #428",
       "also": [
         "PR #428 is being changed"
       ],
-      "state": "[\"running\",null,null,428,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T23:09:34.588Z"
+      "state": "[\"running\",null,null,428,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T23:10:40.470Z"
     },
     {
       "repo": "volan",
@@ -330,11 +330,13 @@
       "repo": "volan",
       "issue": 299,
       "title": "A menu at the side or at the bottom, and a page for signing in, in the new look",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,404,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T23:09:34.588Z"
+      "kind": "running",
+      "reason": "running: designer on PR #404",
+      "also": [
+        "PR #404 is being changed"
+      ],
+      "state": "[\"running\",null,null,404,null,null,null,\"designer\",null]",
+      "since": "2026-12-31T23:10:40.470Z"
     },
     {
       "repo": "volan",
