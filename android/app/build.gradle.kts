@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.kover)
+    alias(libs.plugins.ksp)
     alias(libs.plugins.openapi.generator)
 }
 
@@ -140,7 +141,10 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.coroutines.core)
     implementation(libs.okhttp)
+    implementation(libs.room.runtime)
     implementation(libs.serialization.json)
+
+    ksp(libs.room.compiler)
 
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.compose.ui.test.junit4)
