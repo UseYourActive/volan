@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:29:06.171Z",
+  "at": "2026-12-31T17:31:05.384Z",
   "limit": null,
   "tickets": [
     {
@@ -299,10 +299,10 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T17:19:50.527Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T17:31:05.384Z"
     },
     {
       "repo": "volan",
@@ -329,10 +329,10 @@
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T17:19:50.527Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T17:31:05.384Z"
     },
     {
       "repo": "volan",
@@ -351,10 +351,10 @@
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T17:19:50.527Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T17:31:05.384Z"
     },
     {
       "repo": "volan",
@@ -390,13 +390,11 @@
       "repo": "volan",
       "issue": 285,
       "title": "Lists of car makes and models in the service",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #309",
-      "also": [
-        "PR #309 is being changed"
-      ],
-      "state": "[\"running\",null,null,309,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T17:25:03.491Z"
+      "kind": "pr",
+      "reason": "PR #309 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,309,null,null,null,null,null]",
+      "since": "2026-12-31T17:31:05.384Z"
     },
     {
       "repo": "volan",
@@ -665,40 +663,40 @@
       "issue": 328,
       "title": "Fix SonarQube rule javascript:S2970: Complete this assertion; 'expect' doesn't assert anything by itself.",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T17:19:50.527Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T17:31:05.384Z"
     },
     {
       "repo": "volan",
       "issue": 329,
       "title": "Fix SonarQube rule javascript:S2189: 'toMerge' is not modified in this loop.",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T17:19:50.527Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T17:31:05.384Z"
     },
     {
       "repo": "volan",
       "issue": 330,
       "title": "Fix SonarQube rule jssecurity:S5131: Reflected XSS via unsanitized user input",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T17:19:50.527Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T17:31:05.384Z"
     },
     {
       "repo": "volan",
       "issue": 334,
       "title": "One car for several people",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for the ticket writer",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T17:20:48.643Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T17:31:05.384Z"
     },
     {
       "repo": "volan",
@@ -745,10 +743,10 @@
       "issue": 341,
       "title": "The web client reads CSV files, with their days, numbers and leva",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T17:19:50.527Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T17:31:05.384Z"
     },
     {
       "repo": "volan",
