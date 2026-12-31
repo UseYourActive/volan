@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T01:32:14.039Z",
+  "at": "2026-12-31T01:33:53.728Z",
   "limit": null,
   "tickets": [
     {
@@ -27,10 +27,10 @@
       "issue": 29,
       "title": "Add a car and see it in the list",
       "kind": "same-file",
-      "reason": "same file as ticket #40: `web/src/app/app.html`",
+      "reason": "same file as PR #104: `web/src/app/app.html`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/app.html\",null,40,null,null,null,null]",
-      "since": "2026-12-31T01:28:05.077Z"
+      "state": "[\"same-file\",null,\"web/src/app/app.html\",104,null,null,null,null,null]",
+      "since": "2026-12-31T01:33:53.728Z"
     },
     {
       "repo": "volan",
@@ -116,11 +116,14 @@
       "repo": "volan",
       "issue": 38,
       "title": "Keycloak gives the tokens that volan accepts",
-      "kind": "pr",
-      "reason": "PR #89 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,89,null,null,null,null,null]",
-      "since": "2026-12-31T01:28:05.077Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"next\",null,null,89,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T01:33:53.728Z"
     },
     {
       "repo": "volan",
@@ -136,11 +139,11 @@
       "repo": "volan",
       "issue": 40,
       "title": "The client leads to Google and says who may come in",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #104 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T01:28:52.544Z"
+      "state": "[\"pr\",\"checks\",null,104,null,null,null,null,null]",
+      "since": "2026-12-31T01:33:53.728Z"
     },
     {
       "repo": "volan",
@@ -666,11 +669,11 @@
       "repo": "volan",
       "issue": 102,
       "title": "[deps] Hold Quarkus 4 until it is a long-term version; take security patch 3.40.2.1 now",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T01:32:14.039Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T01:33:53.728Z"
     },
     {
       "repo": "volan",
@@ -681,6 +684,38 @@
       "also": [],
       "state": "[\"idea\",null,null,null,null,null,null,null,null]",
       "since": "2026-12-31T01:32:14.039Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 105,
+      "title": "A reload while the sign-in does not answer leaves an empty page",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T01:33:53.728Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 106,
+      "title": "Add to calendar: the button on the page of a car",
+      "kind": "same-file",
+      "reason": "same file as PR #104: `web/src/app/core/texts/en.ts`",
+      "also": [],
+      "state": "[\"same-file\",null,\"web/src/app/core/texts/en.ts\",104,null,null,null,null,null]",
+      "since": "2026-12-31T01:33:53.728Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 107,
+      "title": "Owner: try the calendar file in your calendars",
+      "kind": "waits-for",
+      "reason": "waits for ticket #106",
+      "also": [
+        "needs the owner"
+      ],
+      "state": "[\"waits-for\",null,null,null,null,[106],null,null,null]",
+      "since": "2026-12-31T01:33:53.728Z"
     }
   ]
 }
