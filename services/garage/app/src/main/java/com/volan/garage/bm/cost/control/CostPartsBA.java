@@ -42,7 +42,11 @@ public class CostPartsBA {
 
   private static CostPartDO ofPapers(final PaperCostDO cost) {
     return new CostPartDO(
-        CostKind.valueOf(cost.kind().name()), cost.month(), cost.totalCents(), null, null);
+        CostKind.valueOf(cost.kind().name()),
+        cost.month(),
+        cost.totalCents(),
+        cost.lowestKm(),
+        cost.highestKm());
   }
 
   private static CostPartDO ofFills(final FillCostDO cost) {

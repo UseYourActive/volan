@@ -16,7 +16,7 @@ One word for one thing, in tickets, code, pages and talks. When two teams mean d
 | Proposal | The days and the price that the rules in force give a new paper, before it is saved. The person can change them | A paper, or advice which insurer to choose |
 | Expense | What was spent on a car on one day besides fuel and papers: a repair, tyres, parking, a fine | A fill or a paper, which have their price themselves |
 | Service history | The expenses of a car for maintenance, repair and tyres: what was done, when and by whom | All its expenses; the reminders of the next service |
-| Cost per kilometre | What all papers, fills and expenses of a time cost, for the kilometres between the smallest and the largest reading in it; shown for 100 km. A paper counts with its full price on the day it begins | The consumption, which is fuel and not money; the loss of value, which nobody counts here |
+| Cost per kilometre | What all papers, fills and expenses of a time cost, for the kilometres between the smallest and the largest reading of fills, expenses and inspections in it; shown for 100 km. A paper counts with its full price on the day it begins | The consumption, which is fuel and not money; the loss of value, which nobody counts here |
 | Reminder | The message before a paper ends | An alert, which is about something that happens now |
 | Trip | From starting to drive until parking | A route, which is a plan |
 | Device | What reports positions: a phone or a tracker | The car |

@@ -1209,8 +1209,9 @@ components:
           type: integer
           format: int32
           description: >-
-            The largest less the smallest reading of the fills and expenses in the time. Absent with fewer than two
-            different readings
+            The largest less the smallest reading of the fills, expenses and inspections in the time. An inspection
+            counts on the day it was done, its validFrom, also a failed one. Absent with fewer than two different
+            readings
           example: 8000
         centsPer100Km:
           type: integer

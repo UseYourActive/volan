@@ -48,7 +48,8 @@ public class PaperBF {
 
   /**
    * What the papers of a car cost from one day to another, both included, added up by the database.
-   * A paper counts with its full price on the day it begins.
+   * A paper counts with its full price on the day it begins, and an inspection with its kilometres
+   * on the same day.
    */
   public List<PaperCostDO> costs(
       final UUID carId, final String ownerId, final LocalDate from, final LocalDate to) {
