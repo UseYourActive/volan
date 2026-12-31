@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T16:13:47.740Z",
+  "at": "2026-12-31T16:14:48.545Z",
   "limit": null,
   "tickets": [
     {
@@ -319,16 +319,6 @@
     },
     {
       "repo": "volan",
-      "issue": 139,
-      "title": "Decide how events travel on the free server",
-      "kind": "pr",
-      "reason": "PR #311 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,311,null,null,null,null,null]",
-      "since": "2026-12-31T16:13:47.740Z"
-    },
-    {
-      "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
       "kind": "same-file",
@@ -361,14 +351,13 @@
       "repo": "volan",
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #315",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
       "also": [
-        "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,315,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T16:12:17.304Z"
+      "state": "[\"no-free-place\",null,null,315,null,null,null,null,null]",
+      "since": "2026-12-31T16:14:48.545Z"
     },
     {
       "repo": "volan",
@@ -424,14 +413,13 @@
       "repo": "volan",
       "issue": 285,
       "title": "Lists of car makes and models in the service",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "running",
+      "reason": "running: examiner on PR #309",
       "also": [
-        "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,309,null,null,null,null,null]",
-      "since": "2026-12-31T16:12:17.304Z"
+      "state": "[\"running\",null,null,309,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T16:14:48.545Z"
     },
     {
       "repo": "volan",
@@ -595,33 +583,23 @@
     },
     {
       "repo": "volan",
-      "issue": 313,
-      "title": "A service can read the feed of another one, and failed events are put aside",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T16:11:29.812Z"
-    },
-    {
-      "repo": "volan",
       "issue": 314,
       "title": "Every environment uses the feed of events, without AWS",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for the ticket writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T15:44:39.939Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T16:14:48.545Z"
     },
     {
       "repo": "volan",
       "issue": 316,
       "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
-      "kind": "waits-for",
-      "reason": "waits for ticket #139",
+      "kind": "same-file",
+      "reason": "same file as PR #309: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[139],null,null,null]",
-      "since": "2026-12-31T15:49:18.207Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",309,null,null,null,null,null]",
+      "since": "2026-12-31T16:14:48.545Z"
     },
     {
       "repo": "volan",
@@ -652,6 +630,26 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[318],null,null,null]",
       "since": "2026-12-31T16:13:47.740Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 321,
+      "title": "An event that fails again and again is put aside, and only its own car waits",
+      "kind": "waits-for",
+      "reason": "waits for ticket #320",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[320],null,null,null]",
+      "since": "2026-12-31T16:14:48.545Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 322,
+      "title": "Events arrive once and in order also after garage, PostgreSQL and the reader were killed",
+      "kind": "waits-for",
+      "reason": "waits for ticket #320",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[320],null,null,null]",
+      "since": "2026-12-31T16:14:48.545Z"
     }
   ]
 }
