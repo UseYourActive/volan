@@ -72,6 +72,33 @@ class FlagsTest {
     assertThat(none.isOn("new-prices", false)).isFalse();
   }
 
+  @Test
+  void aFlagTheFileDoesNotKnowIsOneWarning() throws IOException {
+    final Flags flags = flags(file("on"), Duration.ZERO);
+
+    try (LogLines log = LogLines.of(Flags.class)) {
+      flags.isOn("misspelled", false);
+      assertThat(log.takeNew())
+          .containsExactly(
+              new LogLines.Line(
+                  LogLines.WARNING,
+                  "Flag misspelled cannot be read (FLAG_NOT_FOUND), so it counts as false"));
+
+      flags.isOn("misspelled", false);
+      assertThat(log.takeNew()).isEmpty();
+    }
+  }
+
+  @Test
+  void aKnownFlagIsNoWarning() throws IOException {
+    final Flags flags = flags(file("on"), Duration.ZERO);
+
+    try (LogLines log = LogLines.of(Flags.class)) {
+      assertThat(flags.isOn("new-prices", false)).isTrue();
+      assertThat(log.takeNew()).isEmpty();
+    }
+  }
+
   private Path file(final String variant) throws IOException {
     return Files.writeString(folder.resolve("flags.json"), content(variant));
   }

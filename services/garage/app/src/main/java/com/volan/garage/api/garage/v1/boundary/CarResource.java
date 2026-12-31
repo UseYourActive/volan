@@ -45,8 +45,8 @@ public class CarResource implements CarsApi {
   }
 
   @Override
-  public CarPage listCars(final Long after, final Integer size) {
-    final var page = cars.list(ownerId(), after, size);
+  public CarPage listCars(final Boolean archived, final Long after, final Integer size) {
+    final var page = cars.list(ownerId(), archived, after, size);
     return new CarPage()
         .cars(page.cars().stream().map(CarResource::toContract).toList())
         .nextAfter(page.nextAfter());
@@ -60,6 +60,16 @@ public class CarResource implements CarsApi {
   @Override
   public Car changeCar(final UUID carId, final CarDetails request) {
     return toContract(cars.change(carId, ownerId(), toDetails(request)));
+  }
+
+  @Override
+  public Car archiveCar(final UUID carId) {
+    return toContract(cars.archive(carId, ownerId()));
+  }
+
+  @Override
+  public void restoreCar(final UUID carId) {
+    cars.restore(carId, ownerId());
   }
 
   /** Not the name of the principal: that can be a mail address, which can change. */
@@ -81,6 +91,7 @@ public class CarResource implements CarsApi {
   private static Car toContract(final CarBE car) {
     final var details = car.details();
     final var fuel = details.fuel();
+    final var archivedAt = car.archivedAt();
     return new Car()
         .carId(car.id())
         .name(details.name())
@@ -92,6 +103,7 @@ public class CarResource implements CarsApi {
             fuel == null
                 ? null
                 : com.volan.garage.generated.contract.garage.v1.model.Fuel.fromValue(fuel.name()))
-        .createdAt(car.createdAt().atOffset(ZoneOffset.UTC));
+        .createdAt(car.createdAt().atOffset(ZoneOffset.UTC))
+        .archivedAt(archivedAt == null ? null : archivedAt.atOffset(ZoneOffset.UTC));
   }
 }

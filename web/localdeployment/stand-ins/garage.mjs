@@ -37,6 +37,15 @@ export function garage() {
     let who;
     try { who = JSON.parse(Buffer.from(/^Bearer [^.]+\.([^.]+)\./.exec(headers.authorization)[1], 'base64url')); } catch { return problem(401, 'NOT_SIGNED_IN'); }
     if (!who.realm_access?.roles.includes('member')) return problem(403, 'NOT_ALLOWED');
+    const archive = /^\/garage\/v1\/cars\/([^/]+)\/archive$/.exec(url.pathname);
+    if (archive) {
+      if (!['PUT', 'DELETE'].includes(method)) return problem(405, 'HTTP_405');
+      const mine = all.find((c) => c.owner === who.sub && c.car.carId === archive[1]);
+      if (!mine) return problem(404, 'CAR_NOT_FOUND');
+      const { archivedAt = new Date().toISOString(), ...inUse } = mine.car;
+      mine.car = method === 'PUT' ? { ...inUse, archivedAt } : inUse;
+      return method === 'PUT' ? ok(mine.car) : { status: 204, body: undefined };
+    }
     const one = /^\/garage\/v1\/cars\/([^/]+)$/.exec(url.pathname);
     if (one) {
       const mine = all.find((c) => c.owner === who.sub && c.car.carId === one[1]);
@@ -44,6 +53,7 @@ export function garage() {
       const said = method === 'PUT' ? read(body) : undefined;
       if (said === null) return problem(400, 'INVALID_REQUEST');
       if (!mine) return problem(404, 'CAR_NOT_FOUND');
+      if (said && mine.car.archivedAt) return problem(409, 'CAR_ARCHIVED');
       if (said) mine.car = { carId: mine.car.carId, ...said, createdAt: mine.car.createdAt };
       return ok(mine.car);
     }
@@ -51,7 +61,8 @@ export function garage() {
     if (method === 'GET') {
       const after = Number(url.searchParams.get('after') ?? all.length + 1);
       const size = Number(url.searchParams.get('size') ?? 20);
-      const mine = all.map((one, i) => ({ ...one, number: i + 1 })).filter((c) => c.owner === who.sub && c.number < after).reverse();
+      const archived = url.searchParams.get('archived') === 'true';
+      const mine = all.map((one, i) => ({ ...one, number: i + 1 })).filter((c) => c.owner === who.sub && !!c.car.archivedAt === archived && c.number < after).reverse();
       const page = mine.slice(0, size);
       return ok({ cars: page.map((c) => c.car), ...(mine.length > size ? { nextAfter: page.at(-1).number } : {}) });
     }

@@ -6,16 +6,28 @@
   }
 </p>
 <h1>{{ t().editCar.title }}</h1>
+<p #message role="status" tabindex="-1" class="restored">{{ restored() ? t().car.restored : '' }}</p>
 @if (car.isLoading()) {
   <app-loading [text]="t().car.loading" />
 } @else if (car.error()) {
   <app-problem [error]="car.error()" [canRepeat]="!missing()" (again)="car.reload()" />
 } @else if (car.hasValue()) {
+  @if (archived()) {
+    @if (problem()) {
+      <app-problem [error]="problem()" />
+    } @else {
+      <p>{{ t().problem.codes.CAR_ARCHIVED }}</p>
+    }
+    <button #offer matButton="filled" type="button" [disabled]="working()" disabledInteractive (click)="bringBack()">
+      {{ t().car.restore }}
+    </button>
+  }
   <app-car-form
+    [hidden]="archived()"
     [car]="car.value()"
     [button]="working() ? t().editCar.saving : t().editCar.save"
     [working]="working()"
-    [problem]="problem()"
+    [problem]="archived() ? undefined : problem()"
     (send)="save($event)"
   />
 }

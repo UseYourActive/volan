@@ -3,11 +3,13 @@ package com.volan.garage.testing;
 import static io.restassured.RestAssured.given;
 
 import com.volan.commons.test.TestIdentity;
+import com.volan.testdata.NewCar;
 import io.restassured.http.ContentType;
 import io.restassured.response.ValidatableResponse;
 import io.restassured.specification.RequestSpecification;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 /** What people do with their cars in the tests, in their words. */
 public final class CarSteps {
@@ -41,6 +43,19 @@ public final class CarSteps {
         .then();
   }
 
+  /** A car of the generator; what its owner does not say is left out. */
+  public static ValidatableResponse add(final RequestSpecification who, final NewCar car) {
+    final Map<String, Object> details = new HashMap<>();
+    details.put("name", car.name());
+    details.put("plate", car.plate());
+    details.put("make", car.make());
+    details.put("model", car.model());
+    details.put("year", car.year());
+    details.put("fuel", car.fuel());
+    details.values().removeIf(Objects::isNull);
+    return add(who, car.key().toString(), details);
+  }
+
   public static String addedCar(final String subject, final String key) {
     return add(member(subject), key, "Family car", "TEST 001")
         .statusCode(201)
@@ -57,7 +72,19 @@ public final class CarSteps {
     return who.contentType(ContentType.JSON).body(car).put(CARS + "/" + carId).then();
   }
 
+  public static ValidatableResponse archive(final RequestSpecification who, final Object carId) {
+    return who.put(CARS + "/" + carId + "/archive").then();
+  }
+
+  public static ValidatableResponse restore(final RequestSpecification who, final Object carId) {
+    return who.delete(CARS + "/" + carId + "/archive").then();
+  }
+
   public static ValidatableResponse list(final RequestSpecification who) {
     return who.get(CARS).then().statusCode(200);
+  }
+
+  public static ValidatableResponse listArchived(final RequestSpecification who) {
+    return who.get(CARS + "?archived=true").then().statusCode(200);
   }
 }

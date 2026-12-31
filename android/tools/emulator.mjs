@@ -23,7 +23,7 @@ const RESULTS = join(ANDROID, 'app', 'build', 'outputs', 'androidTest-results', 
 const NAME = 'volan';
 /** Far from 5554, where the emulators of Android Studio begin. */
 const PORT = 5580;
-const SERIAL = `emulator-${PORT}`;
+export const SERIAL = `emulator-${PORT}`;
 const GOOGLE = 'com.google.android.gms';
 /** One question to the phone may take this long; a phone that is starting sometimes never answers. */
 const ONE_QUESTION_MS = 10_000;
@@ -67,21 +67,21 @@ export function wrongWith({ tests, problems }) {
   return tests.some((t) => t.status === 'passed') ? null : 'No test ran on the emulator.';
 }
 
-function sdk(...path) {
+export function sdk(...path) {
   const home = process.env.ANDROID_HOME;
   if (!home) throw new Error('ANDROID_HOME does not say where the Android tools are.');
   return join(home, ...path);
 }
 /** The tools written in Java are scripts, which on Windows only a shell can start. */
 const script = (name) => sdk('cmdline-tools', 'latest', 'bin', process.platform === 'win32' ? `${name}.bat` : name);
-function call(command, args, options = {}) {
+export function call(command, args, options = {}) {
   const shell = /\.bat$/.test(command);
   const quoted = (text) => (shell ? `"${text}"` : text);
   const result = spawnSync(quoted(command), args.map(quoted), { encoding: 'utf8', shell, ...options });
   if (result.error && result.error.code !== 'ETIMEDOUT') throw result.error;
   return result;
 }
-function must(what, result) {
+export function must(what, result) {
   if (result.status !== 0) throw new Error(`${what} failed:\n${result.stdout ?? ''}${result.stderr ?? ''}`);
   return result;
 }
@@ -89,7 +89,7 @@ const adb = (...args) => call(sdk('platform-tools', 'adb'), ['-s', SERIAL, ...ar
 const settings = () => JSON.parse(readFileSync(join(ANDROID, 'tools', 'emulator.json'), 'utf8'));
 const environment = () => ({ ...process.env, ANDROID_AVD_HOME: FOLDER });
 
-async function install() {
+export async function install() {
   const { image } = settings();
   if (existsSync(sdk('emulator', 'package.xml')) && existsSync(sdk(...image.split(';'), 'package.xml'))) {
     console.log(`Already here: ${image}`);
@@ -117,7 +117,7 @@ function endAll(emulator) {
   else process.kill(-emulator.pid, 'SIGKILL');
 }
 
-async function start() {
+export async function start() {
   const { image, device, startMinutes } = settings();
   if (adb('get-state').status === 0) throw new Error(`${SERIAL} is already running. End it with: node tools/emulator.mjs stop`);
   rmSync(FOLDER, { recursive: true, force: true });
@@ -169,7 +169,7 @@ function crash() {
   console.log(lines.length ? lines.slice(0, 60).join('\n') : 'The log of the phone names no crash.');
 }
 
-function stop() {
+export function stop() {
   console.log(adb('emu', 'kill').status === 0 ? 'The emulator is stopped.' : 'No emulator to stop.');
 }
 

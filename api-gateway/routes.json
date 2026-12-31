@@ -8,6 +8,7 @@
     { "name": "order", "service": "garage", "methods": ["GET"], "path": "/orders/v1/orders/{id}" },
     { "name": "order-cancellation", "service": "garage", "methods": ["POST"], "path": "/orders/v1/orders/{id}/cancellation" },
     { "name": "cars", "service": "garage", "methods": ["GET", "POST"], "path": "/garage/v1/cars" },
-    { "name": "car", "service": "garage", "methods": ["GET", "PUT"], "path": "/garage/v1/cars/{carId}" }
+    { "name": "car", "service": "garage", "methods": ["GET", "PUT"], "path": "/garage/v1/cars/{carId}" },
+    { "name": "car-archive", "service": "garage", "methods": ["PUT", "DELETE"], "path": "/garage/v1/cars/{carId}/archive" }
   ]
 }

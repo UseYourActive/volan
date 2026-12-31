@@ -67,11 +67,11 @@ test('a long list comes in pages, also with the longest names', async ({ page })
 test('the menu leads to the cars and marks them, also in Bulgarian', async ({ page }) => {
   await signIn(page, 'Sam');
   await page.getByRole('link', { name: 'Your cars' }).click();
-  await expect(page.getByText('You have no cars yet. Add your first one.')).toBeVisible();
+  await expect(page.getByText('There is no car in your list. Add one.')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Your cars' })).toHaveAttribute('aria-current', 'page');
   await looksRight(page);
   await page.getByLabel('Language').selectOption('Български');
-  await expect(page.getByText('Все още нямате коли. Добавете първата.')).toBeVisible();
+  await expect(page.getByText('Няма коли в списъка ви. Добавете кола.')).toBeVisible();
   await looksRight(page);
   await page.getByRole('link', { name: 'Добави кола' }).click();
   await page.getByRole('button', { name: 'Добави колата' }).click();
@@ -88,7 +88,7 @@ test('while the answer is coming the page says so, and never that there are no c
   });
   await signIn(page, 'Anna', 'cars');
   await expect(page.getByRole('progressbar', { name: 'Loading your cars' })).toBeVisible();
-  await expect(page.getByText('You have no cars yet')).toBeHidden();
+  await expect(page.getByText('There is no car')).toBeHidden();
   await looksRight(page);
   answer();
   await expect(page.getByText('20 cars')).toBeVisible();
@@ -107,7 +107,7 @@ test('a failure is not an empty list, and can be repeated', async ({ page, allow
   const problem = page.getByRole('alert');
   await expect(problem).toContainText('The service is not available right now.');
   await expect(problem).toContainText('complaint-4711');
-  await expect(page.getByText('You have no cars yet')).toBeHidden();
+  await expect(page.getByText('There is no car')).toBeHidden();
   await looksRight(page);
 
   await page.unroute(CALLS);
@@ -140,9 +140,12 @@ test('an answer that got lost does not make a second car, and the form keeps wha
 
 const ONE_CAR = '**/garage/v1/cars/*';
 
+/** Steps enough for the links of a full page of cars: other tests add cars to the same list. */
+const PAST_A_LIST = 80;
+
 /** Until the wanted thing has the focus, as somebody without a mouse does it. */
-async function tabTo(page: Page, wanted: Locator): Promise<void> {
-  for (let i = 0; i < 15 && !(await wanted.evaluate((e) => e === document.activeElement)); i++)
+async function tabTo(page: Page, wanted: Locator, steps = 15): Promise<void> {
+  for (let i = 0; i < steps && !(await wanted.evaluate((e) => e === document.activeElement)); i++)
     await page.keyboard.press('Tab');
   await expect(wanted).toBeFocused();
 }
@@ -283,5 +286,115 @@ test('the car of somebody else and an unknown one do not exist', async ({ page, 
       await expect(page.getByRole('link', { name: 'Change the car' })).toBeHidden();
     }
   }
+  await looksRight(page);
+});
+
+test('somebody archives a car after a question and brings it back, with the keyboard alone', async ({ page }, info) => {
+  const name = `Sold car ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;
+  await addCar(page, name);
+  await tabTo(page, page.getByRole('link', { name }));
+  await page.keyboard.press('Enter');
+  const changes: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().endsWith('/archive')) changes.push(request.method());
+  });
+  const archive = page.getByRole('main').getByRole('button', { name: 'Archive the car' });
+  await tabTo(page, archive);
+  await page.keyboard.press('Enter');
+  const question = page.getByRole('dialog', { name: 'Archive this car?' });
+  await expect(question).toBeVisible();
+  await looksRight(page);
+  await page.keyboard.press('Escape');
+  await expect(question).toBeHidden();
+  await expect(archive).toBeFocused();
+  expect(changes, 'Escape changes nothing').toEqual([]);
+
+  await page.keyboard.press('Enter');
+  await tabTo(page, question.getByRole('button', { name: 'Archive the car' }));
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('The car is archived.')).toBeVisible();
+  const back = page.getByRole('button', { name: 'Bring back' });
+  await expect(back).toBeFocused();
+  await expect(page.getByRole('link', { name: 'Change the car' })).toBeHidden();
+  await looksRight(page);
+
+  await tabTo(page, page.getByRole('link', { name: 'All cars' }));
+  await page.keyboard.press('Enter');
+  const toArchived = page.getByRole('link', { name: 'Archived cars' });
+  await expect(toArchived).toBeVisible();
+  await expect(page.getByRole('link', { name })).toBeHidden();
+  await tabTo(page, toArchived, PAST_A_LIST);
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Archived cars' })).toBeVisible();
+  await expect(page).toHaveTitle('Archived cars – volan');
+  await expect(page.getByRole('link', { name })).toBeVisible();
+  await looksRight(page);
+
+  await tabTo(page, page.getByRole('link', { name }), PAST_A_LIST);
+  await page.keyboard.press('Enter');
+  await tabTo(page, back);
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('The car is back in your list.')).toBeVisible();
+  await expect(archive).toBeFocused();
+  await looksRight(page);
+  expect(changes).toEqual(['PUT', 'DELETE']);
+  await tabTo(page, page.getByRole('link', { name: 'All cars' }));
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('link', { name })).toBeVisible();
+});
+
+test('a car archived meanwhile is offered back instead of the form, and nothing typed is lost', async ({
+  page,
+  allowed,
+}, info) => {
+  allowed.push(REFUSED);
+  const name = `Sold car ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;
+  await addCar(page, name);
+  await page.getByRole('link', { name }).click();
+  await page.getByRole('link', { name: 'Change the car' }).click();
+  await page.getByLabel('Make').fill('Toyota');
+  // Another window does it: the same person, with the token of this one
+  await page.route(
+    ONE_CAR,
+    async (route) => {
+      const { authorization = '' } = await route.request().allHeaders();
+      await page.request.put(`${route.request().url()}/archive`, { headers: { authorization } });
+      await route.continue();
+    },
+    { times: 1 },
+  );
+  const refusal = page.waitForResponse((r) => r.request().method() === 'PUT');
+  await page.getByRole('button', { name: 'Save the changes' }).click();
+  expect((await refusal).status()).toBe(409);
+  await expect(page.getByRole('alert')).toContainText('This car is archived. Bring it back to change it.');
+  await expect(page.getByLabel('Make')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Bring back' })).toBeFocused();
+  await looksRight(page);
+
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('The car is back in your list.')).toBeFocused();
+  await expect(page.getByLabel('Make')).toHaveValue('Toyota');
+  await looksRight(page);
+  await page.getByRole('button', { name: 'Save the changes' }).click();
+  await expect(page.getByRole('definition')).toHaveText(['Toyota']);
+});
+
+test('an archived car in Bulgarian, with the longest name', async ({ page }, info) => {
+  const name = `${info.project.name}${crypto.randomUUID().replaceAll('-', '')}`.padEnd(60, 'x');
+  await addCar(page, name);
+  await page.getByRole('link', { name }).click();
+  await page.getByLabel('Language').selectOption('Български');
+  await page.getByRole('button', { name: 'Архивирай колата' }).click();
+  await expect(page.getByRole('dialog', { name: 'Да бъде ли архивирана колата?' })).toBeVisible();
+  await looksRight(page);
+  await page.getByRole('dialog').getByRole('button', { name: 'Архивирай колата' }).click();
+  await expect(page.getByText('Колата е архивирана.')).toBeVisible();
+  await looksRight(page);
+  await page.goto(`${page.url()}/edit`);
+  await expect(page.getByText('Тази кола е архивирана. Върнете я, за да я промените.')).toBeVisible();
+  await looksRight(page);
+  await page.goto('/app/cars/archived');
+  await expect(page.getByRole('heading', { name: 'Архивирани коли' })).toBeVisible();
+  await expect(page.getByRole('link', { name })).toBeVisible();
   await looksRight(page);
 });
