@@ -1,0 +1,36 @@
+{
+  "role": "security-reviewer",
+  "repo": "volan",
+  "issue": 63,
+  "pr": 157,
+  "reason": "review-needed",
+  "mode": "review",
+  "runId": 52910144518,
+  "attempt": 1,
+  "key": "plan",
+  "startedAt": "2026-12-31T05:40:42.000Z",
+  "finishedAt": "2026-12-31T05:44:37.657Z",
+  "durationMs": 235657,
+  "turns": 11,
+  "modelMs": 212101,
+  "tokens": {
+    "input": 12,
+    "output": 6166,
+    "cacheRead": 242873,
+    "cacheWrite": 41878,
+    "total": 290929
+  },
+  "costUsd": 0.5071838000000001,
+  "model": "claude-opus-5-6",
+  "phasesMs": {
+    "preparation": 8000,
+    "reading": 3955,
+    "changing": 16703,
+    "checking": 292130,
+    "handingIn": 13744
+  },
+  "failedCommands": 1,
+  "repeatedCommands": 0,
+  "timelineEstimated": false,
+  "result": "approved"
+}
