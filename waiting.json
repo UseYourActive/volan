@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T05:07:37.421Z",
+  "at": "2026-12-31T05:08:41.674Z",
   "limit": null,
   "tickets": [
     {
@@ -300,13 +300,11 @@
       "repo": "volan",
       "issue": 69,
       "title": "The played sign-in also serves the app",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #169",
-      "also": [
-        "no free place for its next run for a review"
-      ],
-      "state": "[\"running\",null,null,169,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T05:05:47.786Z"
+      "kind": "next",
+      "reason": "next: security-reviewer starts for a review",
+      "also": [],
+      "state": "[\"next\",null,null,169,null,null,null,\"security-reviewer\",\"run\"]",
+      "since": "2026-12-31T05:08:41.674Z"
     },
     {
       "repo": "volan",
