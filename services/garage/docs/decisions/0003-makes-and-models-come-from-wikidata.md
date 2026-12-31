@@ -16,7 +16,7 @@ Make and model of a car are chosen, not typed, so the service needs a list of th
 
 ## Decision
 
-The list was read from [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) (licence CC0) on 2026-12-31. It is in the script `V011.00__first_makes_and_models.sql`: 178 makes and 2,824 models. 169 makes and 2,259 models have the number of their entry in Wikidata.
+The list was read from [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) (licence CC0) on 2026-12-31. It is in the script `V011.00__first_makes_and_models.sql`: 178 makes and 2,818 models. 169 makes and 2,257 models have the number of their entry in Wikidata.
 
 Wikidata only proposed. This query, for the kinds `Q3231690` (car model) and `Q59773381` (car model series), gave 8,704 entries; names, brand (`P1716`), manufacturer (`P176`) and year were asked for in groups of 400, because one query for everything ends after 60 seconds:
 
@@ -39,19 +39,25 @@ To find cars with two names, the labels and other names of every number in Wikid
 
 | | Two names | Entries | Examples |
 | --- | --- | --- | --- |
-| 1 | Only one of them was used for new cars in Europe, the other is what the same car is called elsewhere | One, with the name used in Europe. Two when the other name also had different cars that are brought here | One: Honda Jazz and Fit, Nissan Navara and Frontier, Nissan 200SX and Silvia, Mitsubishi ASX and Outlander Sport, Kia Optima and K5. Two: Ford Kuga and Escape, Nissan Sunny and Sentra |
+| 1 | Only one of them was used for new cars in Europe, the other is what the same car is called elsewhere | One, with the name used in Europe. Two when the other name also had different cars that are brought here | One: Honda Jazz and Fit, Nissan Navara and Frontier, Mitsubishi ASX and Outlander Sport, Kia Optima and K5. Two: Ford Kuga and Escape, Nissan Sunny and Sentra |
 | 2 | One is the name or code of a family, the other the number or engine on its cars | One, with the family. Where no family is in the list, each number is an entry | One: Rover P6 and 2000, BMW 02 Series and 2002, Lada Samara and 2109, Ferrari 365 and Daytona. No family: Lada 2104 to 2107, Škoda 105 and 120, Mercedes-Benz 200 and 220 |
 | 3 | Europe used both at the same time for the same car, in different countries | One. Two when each name also had cars that the other never had | One: Renault Symbol and Thalia, Rover 100 and Metro, Mitsubishi Pajero and Shogun. Two: Ford Taunus and Cortina |
-| 4 | Different models, versions or bodies that were sold beside each other, or only one of the two is electric. An old generation that is sold out beside its successor does not count | Two | Audi A3 and S3, Fiat Bravo and Brava, Renault Espace and Grand Espace, Great Wall Hover and Hover H3, H5 and H6, Moskvich 3 and 3e, Renault 5 and 5 E-Tech Electric |
+| 4 | Different models, versions or bodies that were sold beside each other, or only one of the two is electric. An old generation that is sold out beside its successor does not count | Two | Audi A3 and S3, Fiat Bravo and Brava, Renault Espace and Grand Espace, Great Wall Hover and Hover H6, Great Wall Steed 5 and Steed 6, Moskvich 3 and 3e, Renault 5 and 5 E-Tech Electric |
 | 5 | The car was renamed, and nothing but the name changed that day | One, with the newer name or the better known one | Infiniti FX and QX70, Citroën C4 Picasso and C4 SpaceTourer, Volvo C40 and EC40, Ora Funky Cat and 03 |
-| 6 | The name changed with a facelift or with the generation that took the place of the old one, and one name is the other with a word or a sign added | One | Opel Crossland and Crossland X, Audi e-tron and Q8 e-tron, DS 4 and N°4, Fiat Punto and Grande Punto, Suzuki Vitara and Grand Vitara, Toyota Aygo and Aygo X, Toyota Corolla Verso and Verso, Volkswagen Beetle and New Beetle, Citroën C5 and C5 X |
+| 6 | The name changed with a facelift or with the generation that took the place of the old one, and one name is the other with a word or a sign added | One | Opel Crossland and Crossland X, Audi e-tron and Q8 e-tron, DS 4 and N°4, Fiat Punto and Grande Punto, Suzuki Vitara and Grand Vitara, Toyota Aygo and Aygo X, Toyota Corolla Verso and Verso, Volkswagen Beetle and New Beetle, Citroën C5 and C5 X, Chery Tiggo and Tiggo 3, Great Wall Hover, Hover H3 and Hover H5, Great Wall Steed and Steed 5, Alfa Romeo Alfetta GTV and GTV |
 | 7 | Every other pair: the name changed with a facelift or a generation and is a different one, also when only a letter or a number differs | Two: the car and its papers carry only one of them | Volkswagen Vento, Bora and Jetta, Hyundai Lantra and Elantra, Kia Magentis and Optima, Rover 200 and 25, Mercedes-Benz M-Class and GLE, Citroën GS and GSA, Chevrolet Kalos and Aveo, Jaguar Mark X and 420G |
 
-A name that a maker used again for a car of another kind is not a facelift or a successor: Mitsubishi Eclipse and Eclipse Cross, Opel Zafira and Zafira Life are two entries by row 7. An estate or a van that keeps the name of its model is a body and no entry: Dacia Logan MCV.
+A name that a maker used again for a car of another kind is not a facelift or a successor: Mitsubishi Eclipse and Eclipse Cross, Opel Zafira and Zafira Life, and the truck Opel Blitz and the small van Bedford Blitz are two entries by row 7. An estate or a van that keeps the name of its model is a body and no entry: Dacia Logan MCV, and the Fiat 147 Panorama from Brazil, which Europe bought as 127 Panorama.
 
-Four cases need a word:
+Four pairs are decided against the table, because it would mislead the owner or could not be undone: an entry can be added later, but never removed.
 
-- **Subaru XV and Crosstrek** are one entry, against row 7: Europe sold the first two generations as XV and the third as Crosstrek. North America called the earlier ones Crosstrek too (at first XV Crosstrek), and Wikidata has one entry for all. They are the only exception, because an entry can be added later, but never removed
+- **Subaru XV and Crosstrek** are one entry, against row 7: Europe sold the first two generations as XV and the third as Crosstrek. North America called the earlier ones Crosstrek too (at first XV Crosstrek), and Wikidata has one entry for all
+- **Nissan 200SX and Silvia** are one entry, against row 7: Europe sold the generation S12 as Silvia, and the two after it as 200SX. In Japan those two were called Silvia too, and they are brought here under that name, so for them both names are right
+- **Suzuki SX4 and S-Cross** are two entries, against row 6: the S-Cross was called SX4 S-Cross at first, and many count it as the second SX4. But Suzuki announced it as a new model and not as a replacement, and later dropped "SX4" from its name. The owner of one does not look for the other
+- **Hyundai S-Coupé and Coupé** are two entries, against row 6: the Coupé took the place of the S-Coupé in 1996, but it is a larger car on another base, and nobody calls one by the name of the other
+
+Three more cases need a word:
+
 - **Rover 3500** was the name of the P6 and of the SD1, and a search name belongs to one entry only. It is with the P6, whose cars were sold only as 2000, 2200 and 3500. The SD1 is known by its code and has 2300, 2400 and 2600
 - **Mitsubishi RVR** was the name of two cars. It is a search name of the Space Runner, because that is the RVR that is brought here from Japan; the later one is the ASX
 - **Lada Riva** is the name for export of the 2104, 2105 and 2107. These three stay, and Riva is a search name of the 2107, whose number in Wikidata has it too
