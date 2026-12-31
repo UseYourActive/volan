@@ -44,3 +44,5 @@ sequenceDiagram
 - **The answer gets lost:** the member presses again, the key is the same, and the same car comes back.
 - **The queue is away:** the event waits in the database and is sent when the queue is back, in order.
 - **An event arrives twice:** it has the same number, by which a receiver knows it. Nobody receives events yet.
+
+The queue is the one of AWS. On the free server there will be none: readers will fetch the events from the garage ([decision 0007](../decisions/0007-readers-fetch-events-over-http.md), not built yet).

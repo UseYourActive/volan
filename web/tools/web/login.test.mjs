@@ -44,7 +44,7 @@ function assertRefused({ status, body }) {
 }
 
 test('the app and a page of this computer get their code', async () => {
-  for (const back of [APP, 'com.volan.app.test:/signed-in', PAGE]) {
+  for (const back of [APP, 'com.volan.app.test:/signed-in', 'com.volan.app.shrunk:/signed-in', PAGE]) {
     const answer = await authorize({ redirect_uri: back });
     assert.equal(answer.status, 302);
     assert.equal(answer.headers.get('location'), `${back}?code=${codeOf(answer)}&state=made-up`);
@@ -61,7 +61,7 @@ test('nobody is sent to any other address with a code', async () => {
 });
 
 test('signing out leads back to the app, with its state, and to no other address', async () => {
-  for (const back of [APP, 'com.volan.app.test:/signed-in', PAGE]) {
+  for (const back of [APP, 'com.volan.app.test:/signed-in', 'com.volan.app.shrunk:/signed-in', PAGE]) {
     assert.equal((await get('/sign-out', { post_logout_redirect_uri: back })).headers.get('location'), back);
     assert.equal((await get('/sign-out', { post_logout_redirect_uri: back, state: 'x' })).headers.get('location'), `${back}?state=x`);
   }

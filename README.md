@@ -10,7 +10,7 @@ Everything of the project is in this repository: services, client, deployment, d
 | --- | --- |
 | [`services/`](services) | The business services, one folder each |
 | [`web/`](web/README.md) | The client in the browser |
-| [`android/`](android/README.md) | The Android app; so far it only shows its name |
+| [`android/`](android/README.md) | The Android app; so far people sign in with it |
 | [`commons/`](commons/README.md), [`test-data-generator/`](test-data-generator/README.md) | What all services share, for running and for testing |
 | [`api-gateway/`](api-gateway/README.md) | Which path leads to which service |
 | [`feature-flags/`](feature-flags/README.md) | What is switched on |
