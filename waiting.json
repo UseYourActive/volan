@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T03:07:26.956Z",
+  "at": "2026-12-31T03:08:15.597Z",
   "limit": null,
   "tickets": [
     {
@@ -256,11 +256,14 @@
       "repo": "volan",
       "issue": 62,
       "title": "The empty Android app with its checks",
-      "kind": "pr",
-      "reason": "PR #142 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,142,null,null,null,null,null]",
-      "since": "2026-12-31T03:00:38.820Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"next\",null,null,142,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T03:08:15.597Z"
     },
     {
       "repo": "volan",
@@ -588,11 +591,11 @@
       "repo": "volan",
       "issue": 112,
       "title": "[deps] Take the Quarkus security repair 3.40.2.1 and prove that ambiguous paths are refused",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T03:07:26.956Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T03:08:15.597Z"
     },
     {
       "repo": "volan",
@@ -608,11 +611,11 @@
       "repo": "volan",
       "issue": 127,
       "title": "Somebody who is refused stays on the page of Keycloak: correct #40, or lead them back to the client",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for the ticket writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T02:19:53.653Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T03:08:15.597Z"
     },
     {
       "repo": "volan",
@@ -698,11 +701,11 @@
       "repo": "volan",
       "issue": 147,
       "title": "[deps] Keep jOOQ at 3.20.3, the version quarkus-jooq 2.2.0 is paired with",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
+      "kind": "same-file",
+      "reason": "same file as PR #142: `.github/dependabot.yml`",
       "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T03:07:26.956Z"
+      "state": "[\"same-file\",null,\".github/dependabot.yml\",142,null,null,null,null,null]",
+      "since": "2026-12-31T03:08:15.597Z"
     }
   ]
 }
