@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T23:04:57.622Z",
+  "at": "2026-12-31T23:05:53.361Z",
   "limit": null,
   "tickets": [
     {
@@ -325,16 +325,6 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[292,294],null,null,null]",
       "since": "2026-12-31T19:59:22.695Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 296,
-      "title": "The kilometres of an inspection count for the cost per 100 km",
-      "kind": "pr",
-      "reason": "PR #423 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,423,null,null,null,null,null]",
-      "since": "2026-12-31T22:54:30.134Z"
     },
     {
       "repo": "volan",
