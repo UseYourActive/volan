@@ -47,8 +47,8 @@ class MessagingTest {
   void eventsArriveOnceInOrderAndAlsoAfterAFailure() {
     // GIVEN
     RequestId.start("complaint-4711");
-    append("OrderPlaced");
-    append("OrderShipped");
+    append("CarAdded");
+    append("CarArchived");
     RequestId.end();
     final List<EventEnvelope> handled = new CopyOnWriteArrayList<>();
     final AtomicInteger tries = new AtomicInteger();
@@ -68,16 +68,14 @@ class MessagingTest {
 
     // THEN the second one has waited for it
     await().atMost(Duration.ofSeconds(30)).until(() -> handled.size() >= 2);
-    assertThat(handled)
-        .extracting(EventEnvelope::type)
-        .containsExactly("OrderPlaced", "OrderShipped");
+    assertThat(handled).extracting(EventEnvelope::type).containsExactly("CarAdded", "CarArchived");
     assertThat(handled).extracting(EventEnvelope::requestId).containsOnly("complaint-4711");
     assertThat(waiting()).isZero();
   }
 
   @Test
   void withoutATransactionNothingIsAccepted() {
-    assertThatThrownBy(() -> outbox.append("OrderPlaced", "1", Map.of()))
+    assertThatThrownBy(() -> outbox.append("CarAdded", "1", Map.of()))
         .hasMessageContaining("ransaction");
   }
 
@@ -88,7 +86,7 @@ class MessagingTest {
                 QuarkusTransaction.requiringNew()
                     .run(
                         () -> {
-                          outbox.append("OrderPlaced", "1", Map.of());
+                          outbox.append("CarAdded", "1", Map.of());
                           throw new IllegalStateException("the change fails");
                         }))
         .isInstanceOf(IllegalStateException.class);
@@ -98,7 +96,7 @@ class MessagingTest {
 
   @Test
   void aSecondSenderDoesNothingWhileTheFirstOneWorks() {
-    append("OrderPlaced");
+    append("CarAdded");
 
     QuarkusTransaction.requiringNew()
         .run(
@@ -114,7 +112,7 @@ class MessagingTest {
   void theAgeOfTheOldestWaitingEventIsKnown() {
     assertThat(sender.oldestWaiting()).isZero();
 
-    append("OrderPlaced");
+    append("CarAdded");
     db.execute("UPDATE t_outbox SET occurred_at = occurred_at - interval '10 minutes'");
 
     assertThat(sender.oldestWaiting()).isBetween(Duration.ofMinutes(10), Duration.ofMinutes(11));
@@ -122,17 +120,17 @@ class MessagingTest {
 
   @Test
   void failedMessagesAreCountedBehindTheirQueue() {
-    final String dead = sqs.createQueue(q -> q.queueName("parcels-dlq")).queueUrl();
+    final String dead = sqs.createQueue(q -> q.queueName("papers-dlq")).queueUrl();
     final String queue =
         sqs.createQueue(
                 q ->
-                    q.queueName("parcels")
+                    q.queueName("papers")
                         .attributes(
                             Map.of(
                                 QueueAttributeName.REDRIVE_POLICY,
                                 """
                                 {"deadLetterTargetArn":\
-                                "arn:aws:sqs:eu-central-1:000000000000:parcels-dlq",\
+                                "arn:aws:sqs:eu-central-1:000000000000:papers-dlq",\
                                 "maxReceiveCount":"3"}""")))
             .queueUrl();
     assertThat(deadLetters.count(queue)).isZero();
@@ -152,7 +150,7 @@ class MessagingTest {
   }
 
   private void append(final String type) {
-    QuarkusTransaction.requiringNew().run(() -> outbox.append(type, "order-1", Map.of("total", 5)));
+    QuarkusTransaction.requiringNew().run(() -> outbox.append(type, "car-1", Map.of("doors", 5)));
   }
 
   private int waiting() {
