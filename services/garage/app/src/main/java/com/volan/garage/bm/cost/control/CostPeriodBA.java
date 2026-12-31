@@ -12,9 +12,6 @@ public class CostPeriodBA {
 
   private static final LocalDate EARLIEST = LocalDate.of(1900, 1, 1);
 
-  /** A year with more digits would not fit the form of a day in the contract. */
-  private static final LocalDate LATEST = LocalDate.of(9999, 12, 31);
-
   private static final int MONTHS_WHEN_NOBODY_SAYS = 12;
 
   private final Clock clock;
@@ -30,8 +27,8 @@ public class CostPeriodBA {
    * @param to null for today
    */
   public CostPeriodDO of(final LocalDate from, final LocalDate to) {
-    checkCalendar("from", from);
-    checkCalendar("to", to);
+    checkNotTooEarly("from", from);
+    checkNotTooEarly("to", to);
     final LocalDate last =
         to == null ? LocalDate.ofInstant(clock.instant(), config.timeZone()) : to;
     final LocalDate first = from == null ? monthsUpTo(last) : from;
@@ -50,9 +47,9 @@ public class CostPeriodBA {
     return last.plusDays(1).minusMonths(MONTHS_WHEN_NOBODY_SAYS);
   }
 
-  private static void checkCalendar(final String field, final LocalDate day) {
-    if (day != null && (day.isBefore(EARLIEST) || day.isAfter(LATEST))) {
-      throw new InvalidFieldException(field, "must be from " + EARLIEST + " to " + LATEST);
+  private static void checkNotTooEarly(final String field, final LocalDate day) {
+    if (day != null && day.isBefore(EARLIEST)) {
+      throw new InvalidFieldException(field, "must not be before " + EARLIEST);
     }
   }
 }
