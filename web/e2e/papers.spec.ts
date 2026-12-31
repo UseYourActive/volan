@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { expectWholeNames, looksRight, signIn, tabTo, test } from './pages';
+import { chooseLanguage, expectWholeNames, looksRight, signIn, tabTo, test } from './pages';
 
 const PAPERS = '**/garage/v1/cars/*/papers**';
 /** A browser reports every refused answer, and these tests ask for them. */
@@ -55,7 +55,7 @@ test('somebody adds, renews, corrects and deletes a paper, with the keyboard alo
   await tabTo(page, page.getByRole('link', { name: 'Add an insurance' }));
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Add a paper' })).toBeVisible();
-  await expect(page).toHaveTitle('Add a paper – volan');
+  await expect(page).toHaveTitle('Add a paper – Volan');
   await expect(page.getByLabel('First day')).toHaveValue('2026-12-31');
   await expect(page.getByLabel('Last day')).toHaveValue('2027-12-30');
   await expect(page.getByRole('button', { name: 'Add the paper' })).toBeInViewport({ ratio: 1 });
@@ -86,7 +86,7 @@ test('somebody adds, renews, corrects and deletes a paper, with the keyboard alo
   await tabTo(page, page.getByRole('link', { name: 'Renew the insurance' }), PAST_THE_PAGE);
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Renew a paper' })).toBeVisible();
-  await expect(page).toHaveTitle('Renew a paper – volan');
+  await expect(page).toHaveTitle('Renew a paper – Volan');
   await expect(page.getByRole('combobox', { name: 'Kind' })).toHaveText('Insurance');
   await expect(page.getByLabel('First day')).toHaveValue('2027-04-04');
   await expect(page.getByLabel('Last day')).toHaveValue('2028-04-03');
@@ -126,6 +126,8 @@ test('somebody adds, renews, corrects and deletes a paper, with the keyboard alo
   await expect(question).toBeHidden();
   await expect(remove).toBeFocused();
   await page.keyboard.press('Enter');
+  // The question takes the focus a moment after it is there, and would take it back from a faster Tab key
+  await expect(question.getByRole('button', { name: 'Keep it' })).toBeFocused();
   await tabTo(page, question.getByRole('button', { name: 'Delete the paper' }));
   await page.keyboard.press('Enter');
   await expect(page.getByText('The paper was deleted.')).toBeVisible();
@@ -280,7 +282,7 @@ test('a car with a hundred and fifty papers in Bulgarian', async ({ page }) => {
     return route.fulfill({ json });
   });
   await page.reload();
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await page.getByText('Предишни документи (149)').click();
   await expect(page.getByText('20 документа')).toBeVisible();
   await page.getByRole('button', { name: 'Покажи още' }).click();

@@ -1,0 +1,25 @@
+<header>
+  <a class="name" routerLink="/cars">{{ t().app.name }}</a>
+  <div class="bar">
+    <nav [attr.aria-label]="t().app.menu">
+      @for (page of pages; track page.path) {
+        <a class="entry" [routerLink]="page.path" routerLinkActive="here" ariaCurrentWhenActive="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="page.icon" /></svg>
+          {{ page.name(t()) }}
+        </a>
+      }
+    </nav>
+    <!-- The browser opens and closes it, also with Escape or a touch beside it. In a wide window it is always there -->
+    <button class="entry more" type="button" popovertarget="account">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 12A4 4 0 1 0 12 4A4 4 0 0 0 12 12M4.5 20C5 16.5 8 15 12 15S19 16.5 19.5 20" />
+      </svg>
+      {{ t().app.account }}
+    </button>
+    <div #account id="account" class="account" popover role="group" [attr.aria-label]="t().app.account">
+      <span class="person">{{ signIn.name() }}</span>
+      <app-language-choice />
+      <button matButton class="leave" type="button" (click)="signIn.signOut()">{{ t().app.signOut }}</button>
+    </div>
+  </div>
+</header>

@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { looksRight, refuseRenewals, renewals, signIn, test } from './pages';
+import { expectSignedIn, looksRight, refuseRenewals, renewals, signIn, test } from './pages';
 
 const TIME_OVER = 'You were signed out because the time was over.';
 const SLEPT = '02:00:00';
@@ -77,7 +77,7 @@ test('the token is renewed before it ends, and an open form notices nothing @peo
   const renewed = await jumpAndRenew(page, (old.expires_in - 30) * 1000);
   expect(renewed.access_token).not.toBe(old.access_token);
   await page.clock.fastForward(90_000); // a minute after the end of the first token
-  await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
+  await expectSignedIn(page);
   await expect(page.getByLabel('Name')).toHaveValue(name);
 
   const kept = await page.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }]));
@@ -114,7 +114,7 @@ test('after a sleep of two hours the form that changes a car is still there', as
   await jumpAndRenew(page, SLEPT);
   expect(asked).toHaveLength(2);
   await page.clock.fastForward(20_000); // longer than anybody waits for the renewal
-  await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
+  await expectSignedIn(page);
   await expect(page.getByLabel('Make')).toHaveValue('Toyota');
   await expect(page.getByLabel('Model')).toHaveValue('Corolla');
   expect(await wasOver()).toBe(false);
