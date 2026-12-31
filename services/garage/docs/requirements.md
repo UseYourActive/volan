@@ -27,7 +27,7 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | --- | --- | --- |
 | Name and number plate of a car | Its owner recognises it by them in the list. The plate may be left out | Until the owner of the server deletes the car; a better way is [question Q4](../../../docs/open-questions.md) |
 | Make, model, year and fuel of a car | A workshop asks for them, and the fuel decides the unit of a fill. All may be left out | As long as the car |
-| When a car was archived | Its owner sees since when it is out of use | Until it is brought back, or as long as the car |
+| When a car was archived | Its owner sees since when it is out of use | Until it is brought back, or as long as the car; the event `CarArchived` with its moment stays in the outbox until 7 days after it was sent, also when the car is brought back or deleted before |
 | Whose car it is: the claim `sub` of the token, never a name or an address | Only this person may see it | As long as the car; the copies in the events about cars stay in the outbox until 7 days after they were sent, also when the car is deleted before |
 
 Before you add one, ask: can I imagine the test? If not, the sentence is not finished.

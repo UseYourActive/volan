@@ -140,9 +140,12 @@ test('an answer that got lost does not make a second car, and the form keeps wha
 
 const ONE_CAR = '**/garage/v1/cars/*';
 
+/** Steps enough for the links of a full page of cars: other tests add cars to the same list. */
+const PAST_A_LIST = 80;
+
 /** Until the wanted thing has the focus, as somebody without a mouse does it. */
-async function tabTo(page: Page, wanted: Locator): Promise<void> {
-  for (let i = 0; i < 15 && !(await wanted.evaluate((e) => e === document.activeElement)); i++)
+async function tabTo(page: Page, wanted: Locator, steps = 15): Promise<void> {
+  for (let i = 0; i < steps && !(await wanted.evaluate((e) => e === document.activeElement)); i++)
     await page.keyboard.press('Tab');
   await expect(wanted).toBeFocused();
 }
@@ -320,14 +323,14 @@ test('somebody archives a car after a question and brings it back, with the keyb
   const toArchived = page.getByRole('link', { name: 'Archived cars' });
   await expect(toArchived).toBeVisible();
   await expect(page.getByRole('link', { name })).toBeHidden();
-  await toArchived.focus();
+  await tabTo(page, toArchived, PAST_A_LIST);
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Archived cars' })).toBeVisible();
   await expect(page).toHaveTitle('Archived cars – volan');
   await expect(page.getByRole('link', { name })).toBeVisible();
   await looksRight(page);
 
-  await page.getByRole('link', { name }).focus();
+  await tabTo(page, page.getByRole('link', { name }), PAST_A_LIST);
   await page.keyboard.press('Enter');
   await tabTo(page, back);
   await page.keyboard.press('Enter');
@@ -335,7 +338,8 @@ test('somebody archives a car after a question and brings it back, with the keyb
   await expect(archive).toBeFocused();
   await looksRight(page);
   expect(changes).toEqual(['PUT', 'DELETE']);
-  await page.getByRole('link', { name: 'All cars' }).click();
+  await tabTo(page, page.getByRole('link', { name: 'All cars' }));
+  await page.keyboard.press('Enter');
   await expect(page.getByRole('link', { name })).toBeVisible();
 });
 
