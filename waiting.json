@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T03:00:38.820Z",
+  "at": "2026-12-31T03:07:26.956Z",
   "limit": null,
   "tickets": [
     {
@@ -588,21 +588,11 @@
       "repo": "volan",
       "issue": 112,
       "title": "[deps] Take the Quarkus security repair 3.40.2.1 and prove that ambiguous paths are refused",
-      "kind": "same-file",
-      "reason": "same file as PR #129: `commons/parent/pom.xml`",
+      "kind": "next",
+      "reason": "next: backend-developer starts to start",
       "also": [],
-      "state": "[\"same-file\",null,\"commons/parent/pom.xml\",129,null,null,null,null,null]",
-      "since": "2026-12-31T02:23:19.671Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 123,
-      "title": "Maven downloads in the pipelines survive a 429 of Maven Central",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T02:57:44.402Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T03:07:26.956Z"
     },
     {
       "repo": "volan",
@@ -683,6 +673,36 @@
       "also": [],
       "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,29,null,null,null,null]",
       "since": "2026-12-31T02:56:47.266Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 145,
+      "title": "Maven waits longer when Maven Central refuses a download",
+      "kind": "same-file",
+      "reason": "same file as PR #142: `tools/ci/changed-parts.test.mjs`",
+      "also": [],
+      "state": "[\"same-file\",null,\"tools/ci/changed-parts.test.mjs\",142,null,null,null,null,null]",
+      "since": "2026-12-31T03:07:26.956Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 146,
+      "title": "Only the job that needs everything saves the Maven cache",
+      "kind": "waits-for",
+      "reason": "waits for ticket #145",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[145],null,null,null]",
+      "since": "2026-12-31T03:07:26.956Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 147,
+      "title": "[deps] Keep jOOQ at 3.20.3, the version quarkus-jooq 2.2.0 is paired with",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T03:07:26.956Z"
     }
   ]
 }
