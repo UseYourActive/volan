@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { docker, judge } from './actionlint.mjs';
+import { docker, judge, PLACES } from './actionlint.mjs';
 import { unableReason } from './quick.mjs';
 
 const FOUND = '.github/workflows/a.yml:12:9: shellcheck reported issue in this script: SC2086:info:1:6: Double quote to prevent globbing and word splitting [shellcheck]';
@@ -34,6 +34,10 @@ test('docker is started from its fixed places, the first that has it', () => {
   const result = docker(['-p', '"started"'], ['/nonexistent/docker', process.execPath]);
   assert.equal(result.status, 0);
   assert.equal(result.stdout.trim(), 'started');
+});
+
+test('docker is not started from a folder where everybody can write on the runners of GitHub', () => {
+  assert.deepEqual(PLACES.filter((p) => p.startsWith('/usr/local/bin/')), []);
 });
 
 test('without the program docker it could not run', () => {

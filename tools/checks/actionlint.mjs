@@ -8,11 +8,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 // Version 1.7.7
 const IMAGE = 'rhysd/actionlint@sha256:887a259a5a534f3c4f36cb02dca341673c6089431057242cdc931e9f133147e9';
 
-// Where an installation puts docker: folders only an administrator writes to. PATH can also name a folder where any
-// program can put a "docker" of its own.
-const PLACES = process.platform === 'win32'
+// Where an installation puts docker. The list is fixed, because PATH can name a folder where any program can put a
+// "docker" of its own. /usr/local/bin is left out for the same reason: on the runners of GitHub everybody can write to it.
+export const PLACES = process.platform === 'win32'
   ? ['C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe']
-  : ['/usr/bin/docker', '/usr/local/bin/docker', '/snap/bin/docker', '/Applications/Docker.app/Contents/Resources/bin/docker'];
+  : ['/usr/bin/docker', '/snap/bin/docker', '/Applications/Docker.app/Contents/Resources/bin/docker'];
 
 /**
  * Starts docker from the first place that has it.
