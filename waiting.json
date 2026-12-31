@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:10:51.719Z",
+  "at": "2026-12-31T18:12:37.734Z",
   "limit": null,
   "tickets": [
     {
@@ -7,10 +7,10 @@
       "issue": 37,
       "title": "Drop the tables of the example",
       "kind": "same-file",
-      "reason": "same file as ticket #291: `services/garage/db-migration/common`",
+      "reason": "same file as PR #377: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",null,291,null,null,null,null]",
-      "since": "2026-12-31T17:55:15.067Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",377,null,null,null,null,null]",
+      "since": "2026-12-31T18:12:37.734Z"
     },
     {
       "repo": "volan",
@@ -67,10 +67,10 @@
       "issue": 55,
       "title": "Attachments: keep a photo or PDF of a paper or bill",
       "kind": "same-file",
-      "reason": "same file as ticket #291: `services/garage/db-migration/common`",
+      "reason": "same file as PR #377: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",null,291,null,null,null,null]",
-      "since": "2026-12-31T17:55:15.067Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",377,null,null,null,null,null]",
+      "since": "2026-12-31T18:12:37.734Z"
     },
     {
       "repo": "volan",
@@ -86,11 +86,11 @@
       "repo": "volan",
       "issue": 68,
       "title": "Keycloak knows the app",
-      "kind": "same-file",
-      "reason": "same file as PR #349: `gitops/AGENTS.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"gitops/AGENTS.md\",349,null,null,null,null,null]",
-      "since": "2026-12-31T17:17:23.101Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T18:12:37.734Z"
     },
     {
       "repo": "volan",
@@ -289,7 +289,7 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: 5 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T17:54:11.027Z"
@@ -308,28 +308,30 @@
       "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
-      "kind": "next",
-      "reason": "next: security-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,376,null,null,null,\"security-reviewer\",\"run\"]",
-      "since": "2026-12-31T18:10:51.719Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #376",
+      "also": [
+        "PR #376 is approved and waits to be merged; 2 tickets wait for its files"
+      ],
+      "state": "[\"running\",null,null,376,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T18:12:37.734Z"
     },
     {
       "repo": "volan",
       "issue": 206,
       "title": "A valid token gets 503 quickly, not 401, while the keys of the sign-in are away",
       "kind": "same-file",
-      "reason": "same file as ticket #291: `services/garage/docs/requirements.md`",
+      "reason": "same file as PR #377: `services/garage/docs/requirements.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",null,291,null,null,null,null]",
-      "since": "2026-12-31T17:55:15.067Z"
+      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",377,null,null,null,null,null]",
+      "since": "2026-12-31T18:12:37.734Z"
     },
     {
       "repo": "volan",
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
       "kind": "no-free-place",
-      "reason": "no free place: 5 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T17:54:11.027Z"
@@ -339,7 +341,7 @@
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "no-free-place",
-      "reason": "no free place: 5 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T17:57:03.247Z"
@@ -369,10 +371,10 @@
       "issue": 286,
       "title": "The service saves only makes and models of the list",
       "kind": "same-file",
-      "reason": "same file as ticket #291: `services/garage/docs/requirements.md`",
+      "reason": "same file as PR #377: `services/garage/docs/requirements.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",null,291,null,null,null,null]",
-      "since": "2026-12-31T17:56:18.834Z"
+      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",377,null,null,null,null,null]",
+      "since": "2026-12-31T18:12:37.734Z"
     },
     {
       "repo": "volan",
@@ -388,11 +390,11 @@
       "repo": "volan",
       "issue": 291,
       "title": "Each kind of paper keeps details of its own, in the service",
-      "kind": "running",
-      "reason": "running: backend-developer",
+      "kind": "pr",
+      "reason": "PR #377 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T17:56:18.834Z"
+      "state": "[\"pr\",\"checks\",null,377,null,null,null,null,null]",
+      "since": "2026-12-31T18:12:37.734Z"
     },
     {
       "repo": "volan",
@@ -529,10 +531,10 @@
       "issue": 316,
       "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
       "kind": "same-file",
-      "reason": "same file as ticket #291: `services/garage/db-migration/common`",
+      "reason": "same file as PR #377: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",null,291,null,null,null,null]",
-      "since": "2026-12-31T17:55:15.067Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",377,null,null,null,null,null]",
+      "since": "2026-12-31T18:12:37.734Z"
     },
     {
       "repo": "volan",
@@ -586,23 +588,13 @@
     },
     {
       "repo": "volan",
-      "issue": 324,
-      "title": "A service gets a token from Keycloak that opens only the events",
-      "kind": "pr",
-      "reason": "PR #349 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,349,null,null,null,null,null]",
-      "since": "2026-12-31T18:08:59.708Z"
-    },
-    {
-      "repo": "volan",
       "issue": 325,
       "title": "A service that reads events gets and renews its token by itself",
       "kind": "waits-for",
-      "reason": "waits for ticket #320, #324",
+      "reason": "waits for ticket #320",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[320,324],null,null,null]",
-      "since": "2026-12-31T16:38:59.094Z"
+      "state": "[\"waits-for\",null,null,null,null,[320],null,null,null]",
+      "since": "2026-12-31T18:12:37.734Z"
     },
     {
       "repo": "volan",
@@ -639,7 +631,7 @@
       "issue": 329,
       "title": "Fix SonarQube rule javascript:S2189: 'toMerge' is not modified in this loop.",
       "kind": "no-free-place",
-      "reason": "no free place: 5 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T17:53:29.713Z"
@@ -649,7 +641,7 @@
       "issue": 330,
       "title": "Fix SonarQube rule jssecurity:S5131: Reflected XSS via unsanitized user input",
       "kind": "no-free-place",
-      "reason": "no free place: 5 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T17:53:29.713Z"
@@ -659,10 +651,10 @@
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
       "kind": "same-file",
-      "reason": "same file as PR #376: `api-gateway/README.md`",
+      "reason": "same file as PR #377: `services/garage/docs/requirements.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/README.md\",376,null,null,null,null,null]",
-      "since": "2026-12-31T18:00:36.477Z"
+      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",377,null,null,null,null,null]",
+      "since": "2026-12-31T18:12:37.734Z"
     },
     {
       "repo": "volan",
@@ -688,14 +680,14 @@
       "repo": "volan",
       "issue": 341,
       "title": "The web client reads CSV files, with their days, numbers and leva",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #368",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,368,null,null,null,null,null]",
-      "since": "2026-12-31T18:05:47.444Z"
+      "state": "[\"running\",null,null,368,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T18:12:37.734Z"
     },
     {
       "repo": "volan",
@@ -752,10 +744,10 @@
       "issue": 350,
       "title": "The service knows the parking zones of Sofia and Varna and the text of the message",
       "kind": "same-file",
-      "reason": "same file as ticket #291: `services/garage/agents/playbooks/rest-endpoint.md`",
+      "reason": "same file as PR #377: `services/garage/docs/requirements.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/agents/playbooks/rest-endpoint.md\",null,291,null,null,null,null]",
-      "since": "2026-12-31T17:55:15.067Z"
+      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",377,null,null,null,null,null]",
+      "since": "2026-12-31T18:12:37.734Z"
     },
     {
       "repo": "volan",
@@ -801,11 +793,11 @@
       "repo": "volan",
       "issue": 358,
       "title": "Decide who may see and change a shared car, and how somebody gets in",
-      "kind": "same-file",
-      "reason": "same file as PR #349: `gitops/sign-in/base/realm-volan.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"gitops/sign-in/base/realm-volan.json\",349,null,null,null,null,null]",
-      "since": "2026-12-31T17:37:09.534Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T18:12:37.734Z"
     },
     {
       "repo": "volan",
@@ -902,10 +894,10 @@
       "issue": 369,
       "title": "A car knows its ecological group, in the service",
       "kind": "same-file",
-      "reason": "same file as ticket #291: `services/garage/agents/playbooks/database-change.md`",
+      "reason": "same file as PR #377: `services/garage/docs/requirements.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/agents/playbooks/database-change.md\",null,291,null,null,null,null]",
-      "since": "2026-12-31T17:55:15.067Z"
+      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",377,null,null,null,null,null]",
+      "since": "2026-12-31T18:12:37.734Z"
     },
     {
       "repo": "volan",
