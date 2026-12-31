@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T16:43:58.933Z",
+  "at": "2026-12-31T16:45:49.432Z",
   "limit": null,
   "tickets": [
     {
@@ -299,7 +299,7 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T16:41:35.366Z"
@@ -329,7 +329,7 @@
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T16:43:18.190Z"
@@ -338,18 +338,18 @@
       "repo": "volan",
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
-      "kind": "pr",
-      "reason": "PR #315 waits for its checks",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run to repair failed checks",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,315,null,null,null,null,null]",
-      "since": "2026-12-31T16:43:58.933Z"
+      "state": "[\"no-free-place\",null,null,315,null,null,null,null,null]",
+      "since": "2026-12-31T16:45:49.432Z"
     },
     {
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T16:41:35.366Z"
@@ -668,6 +668,36 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[326],null,null,null]",
       "since": "2026-12-31T16:38:59.094Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 328,
+      "title": "Fix SonarQube rule javascript:S2970: Complete this assertion; 'expect' doesn't assert anything by itself.",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T16:45:49.432Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 329,
+      "title": "Fix SonarQube rule javascript:S2189: 'toMerge' is not modified in this loop.",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T16:45:49.432Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 330,
+      "title": "Fix SonarQube rule jssecurity:S5131: Reflected XSS via unsanitized user input",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T16:45:49.432Z"
     }
   ]
 }
