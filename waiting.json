@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:18:02.520Z",
+  "at": "2026-12-31T10:18:50.359Z",
   "limit": null,
   "tickets": [
     {
@@ -159,7 +159,7 @@
       "kind": "needs-owner",
       "reason": "needs the owner",
       "also": [
-        "PR #220 is approved and waits to be merged; no ticket waits for its files"
+        "PR #220 waits for its checks"
       ],
       "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
       "since": "2026-12-31T10:18:02.520Z"
@@ -168,11 +168,11 @@
       "repo": "volan",
       "issue": 67,
       "title": "Calls of the app are generated from the contract",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to start",
+      "kind": "running",
+      "reason": "running: frontend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T10:18:02.520Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T10:18:50.359Z"
     },
     {
       "repo": "volan",
