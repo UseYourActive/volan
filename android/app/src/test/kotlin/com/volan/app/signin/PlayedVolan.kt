@@ -129,6 +129,13 @@ class PlayedVolan : ExternalResource() {
         const val REFRESH = "made-up-refresh-token"
         private val BROWSER = ComponentName("com.example.browser", "com.example.browser.Page")
 
+        /** Lets the main thread do what waits for it, such as an answer that came late. [waitUntil] does not when it is so at once. */
+        fun letAnswersArrive() =
+            repeat(20) {
+                Thread.sleep(10)
+                shadowOf(Looper.getMainLooper()).idle()
+            }
+
         /** Lets the main thread work until something is so. */
         fun waitUntil(
             what: String,

@@ -10,45 +10,27 @@ import {
   viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { MatButtonModule } from '@angular/material/button';
-import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { distinctUntilChanged, filter, map, skip } from 'rxjs';
-import { SETTINGS } from './core/settings';
 import { SignIn } from './core/sign-in/sign-in';
 import { Language } from './core/texts/language';
-import { HomeScreenHelp } from './home-screen-help';
-import { Loading } from './shared/loading';
+import { LanguageChoice } from './language-choice';
+import { Menu } from './menu';
+import { SignInPage } from './sign-in-page';
 
-/** The frame around every page: name, menu, language and sign-in. */
+/** The frame around every page: the menu, or the page for signing in. */
 @Component({
   selector: 'app-root',
-  imports: [HomeScreenHelp, Loading, MatButtonModule, RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [LanguageChoice, Menu, RouterOutlet, SignInPage],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class.signed-in]': 'signedIn()' },
 })
 export class App {
-  protected readonly language = inject(Language);
-  protected readonly signIn = inject(SignIn);
-  protected readonly t = this.language.texts;
-  protected readonly why = computed(() => {
-    const { signInFailed, signInExpired, signInRefused, signInEnded, pleaseSignIn } = this.t().app;
-    return {
-      failed: signInFailed,
-      refused: signInRefused,
-      ended: signInEnded,
-      expired: signInExpired,
-      'signed-out': pleaseSignIn,
-      'signed-in': '',
-    }[this.signIn.state()];
-  });
-  /** The account may be the reason, so the sign-in has to ask for one again. */
-  protected readonly otherAccount = computed(() => ['refused', 'ended'].includes(this.signIn.state()));
-  private readonly provider = inject(SETTINGS).signIn.provider;
-  protected readonly signInText = computed(() => {
-    const { signIn, signInWith } = this.t().app;
-    return this.provider ? signInWith[this.provider] : signIn;
-  });
+  private readonly signIn = inject(SignIn);
+  protected readonly t = inject(Language).texts;
+  protected readonly signedIn = computed(() => this.signIn.state() === 'signed-in');
 
   private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
 
@@ -69,9 +51,5 @@ export class App {
 
   protected toContent(): void {
     this.main().nativeElement.focus({ preventScroll: true });
-  }
-
-  protected choose(event: Event): void {
-    this.language.choose((event.target as HTMLSelectElement).value);
   }
 }

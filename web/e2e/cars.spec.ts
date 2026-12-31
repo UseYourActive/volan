@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { expectWholeNames, looksRight, refuseRenewals, signIn, tabTo, test } from './pages';
+import { chooseLanguage, expectWholeNames, looksRight, refuseRenewals, signIn, signOut, tabTo, test } from './pages';
 
 const CALLS = '**/garage/v1/cars**';
 /** A browser reports every refused answer, and these tests ask for them. */
@@ -62,7 +62,7 @@ test('a screen reader hears which fields may stay empty, and nobody sees half of
     await looksRight(page);
   };
   await expectNames('Name', ['Number plate', 'Make', 'Model', 'Year', 'Fuel'], 'optional');
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await expectNames('Име', ['Регистрационен номер', 'Марка', 'Модел', 'Година', 'Гориво'], 'по желание');
 });
 
@@ -106,7 +106,7 @@ test('the menu leads to the cars and marks them, also in Bulgarian', async ({ pa
   await expect(page.getByText('There is no car in your list. Add one.')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Your cars' })).toHaveAttribute('aria-current', 'page');
   await looksRight(page);
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await expect(page.getByText('Няма коли в списъка ви. Добавете кола.')).toBeVisible();
   await looksRight(page);
   await page.getByRole('link', { name: 'Добави кола' }).click();
@@ -304,7 +304,7 @@ test('somebody opens a car, changes it and finds it changed after a reload, with
   await tabTo(page, page.getByRole('link', { name }));
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name })).toBeVisible();
-  await expect(page).toHaveTitle('Car – volan');
+  await expect(page).toHaveTitle('Car – Volan');
   await expect(page.getByText('Only the name is known so far.')).toBeVisible();
   await expect(page.getByRole('term')).toHaveCount(0);
   await looksRight(page);
@@ -312,7 +312,7 @@ test('somebody opens a car, changes it and finds it changed after a reload, with
   await tabTo(page, page.getByRole('link', { name: 'Change the car' }));
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Change the car' })).toBeVisible();
-  await expect(page).toHaveTitle('Change the car – volan');
+  await expect(page).toHaveTitle('Change the car – Volan');
   await expect(page.getByLabel('Name')).toHaveValue(name);
   await looksRight(page);
 
@@ -370,7 +370,7 @@ test('the longest name moves nothing sideways, also in Bulgarian', async ({ page
   await page.getByLabel('Year').fill('1');
   await page.getByRole('combobox', { name: 'Fuel' }).click();
   await page.getByRole('option', { name: 'CNG' }).click();
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await page.getByRole('button', { name: 'Запази промените' }).click();
   await expect(page.getByText(/Напишете година от 1900 до \d{4}\./)).toBeVisible();
   await expect(page.getByRole('combobox', { name: 'Гориво' })).toHaveText('Метан (CNG)');
@@ -413,7 +413,7 @@ test('the car of somebody else and an unknown one do not exist', async ({ page, 
   allowed.push(REFUSED);
   await signIn(page, 'Anna', 'cars');
   const hers = await page.getByRole('cell').getByRole('link').first().getAttribute('href');
-  await page.getByRole('button', { name: 'Sign out' }).click();
+  await signOut(page);
   await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
   await signIn(page, 'Ben', 'cars');
   for (const address of [hers ?? '', `/app/cars/${crypto.randomUUID()}`, '/app/cars/my-car']) {
@@ -449,6 +449,8 @@ test('somebody archives a car after a question and brings it back, with the keyb
   expect(changes, 'Escape changes nothing').toEqual([]);
 
   await page.keyboard.press('Enter');
+  // The question takes the focus a moment after it is there, and would take it back from a faster Tab key
+  await expect(question.getByRole('button', { name: 'Keep it in the list' })).toBeFocused();
   await tabTo(page, question.getByRole('button', { name: 'Archive the car' }));
   await page.keyboard.press('Enter');
   await expect(page.getByText('The car is archived.')).toBeVisible();
@@ -465,7 +467,7 @@ test('somebody archives a car after a question and brings it back, with the keyb
   await tabTo(page, toArchived, PAST_A_LIST);
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Archived cars' })).toBeVisible();
-  await expect(page).toHaveTitle('Archived cars – volan');
+  await expect(page).toHaveTitle('Archived cars – Volan');
   await expect(page.getByRole('link', { name })).toBeVisible();
   await looksRight(page);
 
@@ -522,7 +524,7 @@ test('an archived car in Bulgarian, with the longest name', async ({ page }, inf
   const name = `${info.project.name}${crypto.randomUUID().replaceAll('-', '')}`.padEnd(60, 'x');
   await addCar(page, name);
   await page.getByRole('link', { name }).click();
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await page.getByRole('button', { name: 'Архивирай колата' }).click();
   await expect(page.getByRole('dialog', { name: 'Да бъде ли архивирана колата?' })).toBeVisible();
   await looksRight(page);
@@ -671,7 +673,7 @@ test('signing out leaves nothing of a form, also when the sign-in does not answe
   await signIn(page, 'Ben', 'cars/new');
   await page.getByLabel('Name').fill('Private car');
   expect(await drafts(page)).toHaveLength(1);
-  await page.getByRole('button', { name: 'Sign out' }).click();
+  await signOut(page);
   await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
   expect(await drafts(page)).toEqual([]);
 
@@ -680,7 +682,7 @@ test('signing out leaves nothing of a form, also when the sign-in does not answe
   expect(await drafts(page)).toHaveLength(1);
   await page.route('**/sign-out?*', (route) => route.abort());
   const asked = page.waitForRequest('**/sign-out?*');
-  await page.getByRole('button', { name: 'Sign out' }).click();
+  await signOut(page);
   await asked;
   await page.waitForURL('chrome-error://**'); // its own error page would interrupt the next step
   await page.goto('/app/');
@@ -731,7 +733,7 @@ test('what was kept is discarded only after a question, with the keyboard alone'
 
 test('a kept car in Bulgarian', async ({ page }) => {
   await signIn(page, 'Ben', 'cars/new');
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await page.getByLabel('Име').fill('Семейна кола');
   await page.reload();
   await expect(page.getByText('Запазихме въведеното.')).toBeVisible();

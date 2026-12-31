@@ -13,6 +13,10 @@ object Sizes {
     val Edge = Space3
     val Round = 4.dp
 
+    /** The stripe at the start of a row that stands out, and the dots of the year ahead. */
+    val Mark = 3.dp
+    val Dot = 10.dp
+
     /** The widest a line of text gets, for a phone that lies on its side. */
     val Reading = 640.dp
 

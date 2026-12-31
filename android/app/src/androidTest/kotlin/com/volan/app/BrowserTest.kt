@@ -26,7 +26,8 @@ class BrowserTest {
         phone.press("Connect")
         phone.press("Sign in")
         phone.press("Anna Schmidt", inApp = BROWSER)
-        phone.assertShows("You are signed in")
+        phone.assertShows("What ends next")
+        phone.assertShows("There is no car in your list. Add one in the browser.")
         phone.assertShows("Anna Schmidt")
         assertTheRefreshTokenIsLockedByThePhone()
 

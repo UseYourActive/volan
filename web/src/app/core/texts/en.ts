@@ -6,17 +6,16 @@ export const en = {
   /** The name of a field that may stay empty. */
   optional: (field: string) => `${field} (optional)`,
   app: {
-    name: 'volan',
-    skip: 'To the content',
+    name: 'Volan',
+    skip: 'Skip to the content',
     menu: 'Main menu',
     language: 'Language',
+    account: 'Account',
     signIn: 'Sign in',
     signInWith: { google: 'Sign in with Google' },
     chooseAnother: 'Choose another account',
     openingSignIn: 'Opening the sign-in',
     signOut: 'Sign out',
-    welcome: 'Welcome',
-    pleaseSignIn: 'Sign in to see your cars.',
     onlyInvited: 'Volan is for invited people.',
     signInRefused:
       'This account is not invited. Choose another account, or ask the person who runs Volan to invite you.',
