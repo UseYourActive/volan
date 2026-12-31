@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T09:40:04.570Z",
+  "at": "2026-12-31T09:40:52.338Z",
   "limit": null,
   "tickets": [
     {
@@ -36,11 +36,14 @@
       "repo": "volan",
       "issue": 41,
       "title": "Start the whole project with Keycloak",
-      "kind": "pr",
-      "reason": "PR #211 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,211,null,null,null,null,null]",
-      "since": "2026-12-31T09:38:17.334Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"no-free-place\",null,null,211,null,null,null,null,null]",
+      "since": "2026-12-31T09:40:52.338Z"
     },
     {
       "repo": "volan",
@@ -187,10 +190,10 @@
       "issue": 57,
       "title": "Install the client on the home screen",
       "kind": "pr",
-      "reason": "PR #209 is approved and waits to be merged; 1 ticket waits for its files",
+      "reason": "PR #209 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,209,null,null,null,null,null]",
-      "since": "2026-12-31T09:40:04.570Z"
+      "state": "[\"pr\",\"checks\",null,209,null,null,null,null,null]",
+      "since": "2026-12-31T09:40:52.338Z"
     },
     {
       "repo": "volan",
@@ -439,12 +442,12 @@
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
       "kind": "running",
-      "reason": "running: examiner on PR #214",
+      "reason": "running: security-reviewer on PR #214",
       "also": [
-        "next: security-reviewer starts for a review"
+        "PR #214 is being changed"
       ],
-      "state": "[\"running\",null,null,214,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T09:39:04.353Z"
+      "state": "[\"running\",null,null,214,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T09:40:52.338Z"
     },
     {
       "repo": "volan",
@@ -461,10 +464,10 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T09:40:04.570Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T09:40:52.338Z"
     },
     {
       "repo": "volan",
@@ -511,10 +514,10 @@
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T09:40:04.570Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T09:40:52.338Z"
     },
     {
       "repo": "volan",
@@ -531,10 +534,10 @@
       "issue": 206,
       "title": "A valid token gets 503 quickly, not 401, while the keys of the sign-in are away",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T09:40:04.570Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T09:40:52.338Z"
     },
     {
       "repo": "volan",
