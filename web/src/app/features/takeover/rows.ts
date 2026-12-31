@@ -85,7 +85,9 @@ interface Split {
 /** The separator that gives the same number of columns, at least two, in the most rows. */
 function bestSplit(text: string): Split {
   const [first, ...others] = SEPARATORS;
+  // One that is not in the text gives no row two cells, so it can never win: reading a large file for it is lost time
   return others
+    .filter((separator) => text.includes(separator))
     .map((separator) => split(text, separator))
     .reduce((best, next) => (evenRows(next) > evenRows(best) ? next : best), split(text, first));
 }
