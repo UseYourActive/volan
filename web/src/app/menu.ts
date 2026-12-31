@@ -16,7 +16,7 @@ interface Entry {
   icon: string;
 }
 
-/** The pages of the menu, in this order. A new page adds its line here, once it exists: at most five fit on a phone. */
+/** The pages of the menu, in this order. A new page adds its line here, once it exists. Its name fits a phone (D1.3). */
 const PAGES: Entry[] = [
   {
     path: '/cars',

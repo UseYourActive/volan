@@ -33,11 +33,11 @@ Every page stands in the same frame, [`menu.ts`](../src/app/menu.ts):
 
 When the window becomes wide while "Account" is open, for example because the phone is turned, `menu.ts` closes it: the browser would keep it above the menu.
 
-- **D1.3** The menu shows only pages that exist. A new page adds one line to `PAGES` in `menu.ts`: address, name and icon. At most five fit on a phone. *Check:* does every entry lead somewhere?
+- **D1.3** The menu shows only pages that exist. A new page adds one line to `PAGES` in `menu.ts`: address, name and icon. Each name, and "Account" beside them, stands on one line inside its entry at 320 px, in every language; a name that does not fit gets a shorter one. *Check:* does every entry lead somewhere? The browser test `menu` measures the names.
 - **D1.4** The chosen entry has a line beside or above it and `aria-current`, never only another colour. *Check:* the browser test `menu`.
 - **D1.5** Whatever is fixed to the bottom of the window, or scrolls there, adds `--bar` to `--covered-bottom`. `--bar` is zero where there is no bar. *Check:* the browser tests `menu` and `home-screen`.
 
-Without a sign-in there is no menu: only the language, the name, one sentence, one button and the [drawn car](../src/app/car-picture.ts), which belongs to nobody. The sentence also says why somebody was refused or signed out. In place of a car that is not there stands its outline, [`app-car-outline`](../src/app/shared/car-outline.ts), only after the service has answered (D9.1).
+Without a sign-in there is no menu. The page shows the language, the name, one sentence, one button, the help [`app-home-screen-help`](../src/app/home-screen-help.ts) for putting Volan on the home screen, and the [drawn car](../src/app/car-picture.ts), which belongs to nobody. The help is absent when Volan was opened from the home screen. The sentence also says why somebody was refused or signed out. In place of a car that is not there stands its outline, [`app-car-outline`](../src/app/shared/car-outline.ts), only after the service has answered (D9.1).
 
 ## D2. Colours
 

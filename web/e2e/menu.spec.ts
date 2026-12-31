@@ -48,6 +48,34 @@ test('no page moves sideways at 320 px', async ({ page }) => {
   await looksRight(page);
 });
 
+test('every name in the bar stands on one line inside its entry at 320 px, in both languages', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await signIn(page, 'Sam');
+  /** The names that need more than one line, or are wider or higher than the entry they stand in. */
+  const tooLong = () =>
+    page.locator('app-menu .entry').evaluateAll((entries) =>
+      entries.flatMap((entry) => {
+        const words = [...entry.childNodes].find((node) => node instanceof Text && node.data.trim());
+        if (!words) return ['an entry without a name'];
+        const range = document.createRange();
+        range.selectNodeContents(words);
+        const lines = new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top)));
+        const [name, box] = [range.getBoundingClientRect(), entry.getBoundingClientRect()];
+        const inside =
+          name.left >= box.left && name.right <= box.right && name.top >= box.top && name.bottom <= box.bottom;
+        return lines.size === 1 && inside && box.bottom <= innerHeight ? [] : [entry.textContent.trim()];
+      }),
+    );
+  for (const [language, account] of [
+    ['English', 'Account'],
+    ['Български', 'Профил'],
+  ] as const) {
+    await chooseLanguage(page, language);
+    await expect(page.getByRole('button', { name: account })).toBeVisible();
+    expect(await tooLong(), `names that do not fit in ${language}`).toEqual([]);
+  }
+});
+
 test('the language, the person and signing out are reached with the keyboard alone', async ({ page }) => {
   await signIn(page, 'Anna');
   await expect(page.getByText('20 cars')).toBeVisible();
