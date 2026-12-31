@@ -1,18 +1,18 @@
 {
-  "at": "2026-12-31T10:07:08.870Z",
+  "at": "2026-12-31T10:09:25.897Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 35,
       "title": "Remove the example order",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #217",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [
-        "PR #217 is being changed"
+        "blocked: waits for the ticket writer to correct it"
       ],
-      "state": "[\"running\",null,null,217,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T09:58:20.849Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T10:09:25.897Z"
     },
     {
       "repo": "volan",
@@ -180,7 +180,9 @@
       "title": "Owner: the gate guard also watches tests in Kotlin",
       "kind": "needs-owner",
       "reason": "needs the owner",
-      "also": [],
+      "also": [
+        "PR #220 waits for its checks"
+      ],
       "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
       "since": "2026-12-31T00:47:54.114Z"
     },
