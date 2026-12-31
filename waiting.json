@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T08:45:57.868Z",
+  "at": "2026-12-31T08:48:36.333Z",
   "limit": null,
   "tickets": [
     {
@@ -196,16 +196,16 @@
       "repo": "volan",
       "issue": 57,
       "title": "Install the client on the home screen",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,209,null,null,null,null,null]",
-      "since": "2026-12-31T08:45:57.868Z"
+      "state": "[\"next\",null,null,209,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T08:48:36.333Z"
     },
     {
       "repo": "volan",
@@ -224,7 +224,7 @@
       "kind": "running",
       "reason": "running: security-reviewer on PR #207",
       "also": [
-        "PR #207 is being changed"
+        "PR #207 is approved and waits to be merged; 3 tickets wait for its files"
       ],
       "state": "[\"running\",null,null,207,null,null,null,\"security-reviewer\",null]",
       "since": "2026-12-31T08:45:08.534Z"
@@ -466,10 +466,10 @@
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T08:45:57.868Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T08:48:36.333Z"
     },
     {
       "repo": "volan",
@@ -516,10 +516,10 @@
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T08:45:57.868Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T08:48:36.333Z"
     },
     {
       "repo": "volan",
