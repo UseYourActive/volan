@@ -45,5 +45,20 @@ export const routes: Routes = [
     title: title((t) => t.editPaper.title),
     loadComponent: () => import('./features/papers/edit-paper-page'),
   },
+  {
+    path: 'cars/:carId/fuel',
+    title: title((t) => t.fuel.title),
+    loadComponent: () => import('./features/fuel/fuel-page'),
+  },
+  {
+    path: 'cars/:carId/fuel/new',
+    title: title((t) => t.newFill.title),
+    loadComponent: () => import('./features/fuel/new-fill-page'),
+  },
+  {
+    path: 'cars/:carId/fuel/:fillId',
+    title: title((t) => t.editFill.title),
+    loadComponent: () => import('./features/fuel/edit-fill-page'),
+  },
   { path: '**', title: title((t) => t.app.notFound), loadComponent: () => import('./shared/not-found-page') },
 ];

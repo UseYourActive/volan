@@ -1,0 +1,91 @@
+@if (draft(); as draft) {
+  <app-draft-note [draft]="draft" [form]="shown" [working]="working()" (discarded)="empty()" />
+}
+<form #shown="ngForm" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="pair">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ t().fillForm.kilometres }}</mat-label>
+      <input #field matInput required formControlName="odometer" autocomplete="off" inputmode="numeric" />
+      <mat-hint>
+        {{
+          last() === undefined
+            ? t().fillForm.kilometresHint
+            : t().fillForm.kilometresLast(language.kilometres(last() ?? 0))
+        }}
+      </mat-hint>
+      <mat-error>
+        {{
+          form.controls.odometer.hasError('unfit')
+            ? t().problem.codes.ODOMETER_DOES_NOT_FIT
+            : t().fillForm.kilometresWrong
+        }}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ t().fillForm.fuel }}</mat-label>
+      <mat-select #field required formControlName="fuel">
+        @for (fuel of fuels; track fuel) {
+          <mat-option [value]="fuel">{{ t().fuels[fuel] }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>{{ t().fillForm.fuelMissing }}</mat-error>
+    </mat-form-field>
+  </div>
+  <div class="pair always">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ unit()?.field ?? t().fillForm.amount }}</mat-label>
+      <input #field matInput required formControlName="amount" autocomplete="off" inputmode="decimal" />
+      <mat-hint>{{ t().fillForm.amountHint }}</mat-hint>
+      <mat-error>{{ t().fillForm.amountWrong }}</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ t().fillForm.price }}</mat-label>
+      <input
+        #field
+        matInput
+        required
+        formControlName="price"
+        autocomplete="off"
+        inputmode="decimal"
+        aria-describedby="unit-price"
+      />
+      <mat-hint>{{ t().fillForm.priceHint }}</mat-hint>
+      <mat-error>{{ t().fillForm.priceWrong }}</mat-error>
+    </mat-form-field>
+  </div>
+  <!-- No live region: a screen reader would speak at every key. It is read with the price instead -->
+  <p id="unit-price" class="check">{{ check() }}</p>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>{{ t().fillForm.day }}</mat-label>
+    <!-- The limits keep the browser from taking a year with six digits -->
+    <input
+      #field
+      matInput
+      required
+      type="date"
+      min="1900-01-01"
+      [max]="today()"
+      formControlName="day"
+      (input)="dayTyped()"
+    />
+    <mat-error>
+      @if (form.controls.day.hasError('late')) {
+        {{ t().fillForm.dayTooLate }}
+      } @else if (form.controls.day.hasError('year')) {
+        {{ t().fillForm.yearWrong }}
+      } @else {
+        {{ t().fillForm.dayMissing }}
+      }
+    </mat-error>
+  </mat-form-field>
+  <div class="choices">
+    <mat-checkbox formControlName="full">{{ t().fillForm.full }}</mat-checkbox>
+    <mat-checkbox formControlName="missedBefore">{{ t().fillForm.missedBefore }}</mat-checkbox>
+  </div>
+  @if (general()) {
+    <app-problem [error]="general()" />
+  }
+  <div class="actions">
+    <button matButton="filled" type="submit" [disabled]="working()" disabledInteractive>{{ button() }}</button>
+  </div>
+</form>
