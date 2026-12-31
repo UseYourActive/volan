@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T05:12:55.516Z",
+  "at": "2026-12-31T05:13:54.782Z",
   "limit": null,
   "tickets": [
     {
@@ -246,11 +246,14 @@
       "repo": "volan",
       "issue": 63,
       "title": "The app starts on an emulator in the checks",
-      "kind": "pr",
-      "reason": "PR #157 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,157,null,null,null,null,null]",
-      "since": "2026-12-31T05:11:10.754Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"next\",null,null,157,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T05:13:54.782Z"
     },
     {
       "repo": "volan",
@@ -296,11 +299,11 @@
       "repo": "volan",
       "issue": 69,
       "title": "The played sign-in also serves the app",
-      "kind": "pr",
-      "reason": "PR #169 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,169,null,null,null,null,null]",
-      "since": "2026-12-31T05:11:10.754Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T05:13:54.782Z"
     },
     {
       "repo": "volan",
@@ -608,11 +611,13 @@
       "repo": "volan",
       "issue": 147,
       "title": "[deps] Keep jOOQ at 3.20.3, the version quarkus-jooq 2.2.0 is paired with",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,173,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T05:12:55.516Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #173",
+      "also": [
+        "PR #173 is being changed"
+      ],
+      "state": "[\"running\",null,null,173,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T05:13:54.782Z"
     },
     {
       "repo": "volan",
