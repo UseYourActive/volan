@@ -10,6 +10,10 @@ One Gradle project of its own with one module, `app`. It talks to nobody yet.
 | Which versions | `gradle/libs.versions.toml` names them, `app/gradle.lockfile` holds all of the module. The build stops when the first asks for a higher version than the second. A lower one does not stop it: the build silently keeps the locked version until the lock file is written again. The plugins of Gradle are fixed by the first file only; what they bring along is not locked |
 | Why a Kotlin plugin in `build.gradle.kts` | The Android plugin brings an older Kotlin, and Compose needs its compiler in the same version as Kotlin |
 | What is checked | `./gradlew check`: the format (ktlint through Spotless), Android lint with every warning as an error, the tests, and the lowest share of tested lines (Kover). Three warnings of lint about newer versions are off, because they turn red without a change; Dependabot brings the updates |
-| What the pipeline does | [`build-android.yml`](../../.github/workflows/build-android.yml) compares the wrapper with the published ones, runs the same command and keeps the test build |
+| What the pipeline does | [`build-android.yml`](../../.github/workflows/build-android.yml) compares the wrapper with the published ones, runs the same command and keeps the test build. A second job starts the shrunk app on an emulator |
+| What runs on the emulator | Only what Robolectric cannot show, at most 10 tests; `EmulatorTestsTest` counts them. So far: the shrunk app starts |
+| Which build the emulator starts | `shrunk`: the release, with the key for trying out. One difference: it keeps the whole library of Kotlin and one class for tracing, because the tests run inside the app and need them (`emulator-app-rules.pro`). A class missing there is not noticed, every other one is |
+| Which phone | An image of Android without the services of Google, named in `tools/emulator.json`. `emulator.mjs check` fails when they are in it. The cache keeps the emulator until that file changes |
+| Who says that the emulator was green | `tools/emulator.mjs` reads the report itself, because Gradle can be green after a crash ([lesson](../../docs/lessons/ci/gradle-was-green-after-a-crash.md)) |
 
 Rules live in the services, never in the app ([decision](../../docs/decisions/0002-android-app-and-web-app.md)).

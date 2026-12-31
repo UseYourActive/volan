@@ -9,6 +9,8 @@ The Android app. The [start file of the project](../AGENTS.md) holds here too. C
 | Everything the pipeline checks, and the app | `./gradlew check assembleDebug` |
 | Put the code into its usual form | `./gradlew spotlessApply` |
 | Only the tests | `./gradlew testDebugUnitTest` |
+| The shrunk app on an emulator, as in the pipeline | `node tools/emulator.mjs` ([what it needs](README.md#start-it-on-an-emulator)) |
+| Tests of the script for the emulator | `node --test "tools/*.test.mjs"` |
 | Only Android lint | `./gradlew lintDebug` |
 | Which lines no test runs | `./gradlew koverHtmlReportDebug` |
 | Write the lock file again after a changed library | `./gradlew :app:dependencies --write-locks` |
