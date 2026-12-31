@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:43:17.534Z",
+  "at": "2026-12-31T06:48:25.744Z",
   "limit": null,
   "tickets": [
     {
@@ -30,7 +30,7 @@
       "issue": 34,
       "title": "The client begins with the cars",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T06:42:33.559Z"
@@ -494,7 +494,7 @@
       "issue": 110,
       "title": "Keep a new car that was typed when the sign-in runs out",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T06:42:33.559Z"
@@ -514,17 +514,17 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "same-file",
-      "reason": "same file as PR #189: `agents/settings.json`",
+      "reason": "same file as PR #190: `gitops/tools/sign-in/try.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/settings.json\",189,null,null,null,null,null]",
-      "since": "2026-12-31T06:40:07.562Z"
+      "state": "[\"same-file\",null,\"gitops/tools/sign-in/try.mjs\",190,null,null,null,null,null]",
+      "since": "2026-12-31T06:48:25.744Z"
     },
     {
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T06:42:33.559Z"
@@ -534,7 +534,7 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T06:42:33.559Z"
@@ -544,7 +544,7 @@
       "issue": 139,
       "title": "Decide how events travel on the free server",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T06:42:33.559Z"
@@ -563,11 +563,11 @@
       "repo": "volan",
       "issue": 152,
       "title": "A script gives a realm that is there new values for Google, and loses nobody",
-      "kind": "running",
-      "reason": "running: platform-engineer",
+      "kind": "pr",
+      "reason": "PR #190 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T06:32:55.983Z"
+      "state": "[\"pr\",\"checks\",null,190,null,null,null,null,null]",
+      "since": "2026-12-31T06:48:25.744Z"
     },
     {
       "repo": "volan",
@@ -601,13 +601,13 @@
     },
     {
       "repo": "volan",
-      "issue": 178,
-      "title": "The tests of commons-flags notice at least 80 of 100 mistakes",
-      "kind": "pr",
-      "reason": "PR #184 waits for its checks",
+      "issue": 191,
+      "title": "The address of a blocked person without a link gets into the log of Keycloak",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,184,null,null,null,null,null]",
-      "since": "2026-12-31T06:38:28.340Z"
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T06:48:25.744Z"
     }
   ]
 }
