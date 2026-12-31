@@ -110,9 +110,8 @@ export function run(root, { check = false } = {}) {
   for (const [name, { issuer }] of Object.entries(environments)) {
     const text = `${JSON.stringify(build(source, { issuer, key: read(join(root, 'keys', `${name}.pem`)) }), null, 2)}\n`;
     const path = join(root, target(name));
-    if (existsSync(path) && read(path) === text) continue;
-    if (check) wrong.push(`${target(name)} is not up to date: run node tools/gateway/build.mjs`);
-    else writeFileSync(path, text);
+    if (!check) writeFileSync(path, text);
+    else if (!existsSync(path) || read(path) !== text) wrong.push(`${target(name)} is not up to date: run node tools/gateway/build.mjs`);
   }
   return wrong;
 }
