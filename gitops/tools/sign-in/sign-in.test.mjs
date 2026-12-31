@@ -4,7 +4,7 @@ import { generateKeyPairSync, sign } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { challengeOf, claimsOf, endsAfter, imageOf, jar, played, settingsOf, signedBy, withoutRandom, wordsOf } from './try.mjs';
+import { challengeOf, claimsOf, endsAfter, errorPageOf, imageOf, jar, played, settingsOf, signedBy, withoutRandom, wordsOf } from './try.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const file = (path) => readFileSync(`${root}sign-in/${path}`, 'utf8');
@@ -52,6 +52,12 @@ test('the words of a page are what somebody reads', () => {
   assert.equal(wordsOf('<h1 class="x">We are\n sorry</h1><script>const a = 1;</script><p>Not <b>you</b></p>'), 'We are sorry Not you');
 });
 
+test('of an error page its language, title, text and link are read', () => {
+  const page = '<html class="a" lang="bg"><h1 id="kc-page-title">\n Не </h1><div id="kc-error-message"><p class="instruction">Защо</p><p><a id="backToApplication" href="http://a/b?c=1&amp;d=2">Назад</a></p></div></html>';
+  assert.deepEqual(errorPageOf(page), { lang: 'bg', title: 'Не', text: 'Защо', link: 'Назад', to: 'http://a/b?c=1&d=2' });
+  assert.deepEqual(errorPageOf('<p>x</p>'), { lang: undefined, title: undefined, text: undefined, link: undefined, to: undefined });
+});
+
 test('the played provider is Google in everything but its place', () => {
   const own = played(realm, 'http://127.0.0.1:1', 'http://inside');
   const [now, before] = [own, realm].map((r) => r.identityProviders[0]);
@@ -68,7 +74,37 @@ test('only somebody who is in the realm and whose address is confirmed gets in w
   assert.deepEqual(flow.authenticationExecutions.map((e) => [e.authenticator, e.requirement]), [['idp-detect-existing-broker-user', 'REQUIRED'], ['idp-auto-link', 'REQUIRED']]);
   assert.deepEqual([google.trustEmail, google.config.filteredByClaim, google.config.claimFilterName, google.config.claimFilterValue], [false, 'true', 'email_verified', 'true']);
   assert.equal(realm.registrationAllowed, false);
-  assert.equal(new Set(Object.values(realm.localizationTexts.en)).size, 1); // whatever the reason is, the page says the same
+});
+
+/** The messages of Keycloak for: not invited, address not confirmed, blocked. */
+const REFUSALS = ['federatedIdentityUnavailableMessage', 'federatedIdentityUnmatchedEssentialClaimMessage', 'accountDisabledMessage'];
+
+test('whatever the reason of a refusal is, the page says the same, in each language', () => {
+  const { en, bg } = realm.localizationTexts;
+  for (const texts of [en, bg]) {
+    const said = REFUSALS.map((name) => texts[name]);
+    assert.ok(said.every(Boolean), 'a text is missing, so Keycloak would say its own');
+    assert.equal(new Set(said).size, 1);
+    for (const other of ['access-denied-when-idp-auth', 'cookieNotFoundMessage']) assert.doesNotMatch(texts[other], /invite|покан/i); // nobody was refused there
+  }
+  assert.match(en[REFUSALS[0]], /only for people who were invited/);
+  assert.match(bg[REFUSALS[0]], /само за поканени хора/);
+});
+
+test('Keycloak speaks the languages of the client, and has the same messages in each', () => {
+  assert.deepEqual([realm.internationalizationEnabled, realm.supportedLocales, realm.defaultLocale], [true, ['en', 'bg'], 'en']);
+  const { en, bg, ...more } = realm.localizationTexts;
+  assert.deepEqual(more, {});
+  const { errorTitle, ...others } = bg; // Keycloak has an English title of its own
+  assert.ok(errorTitle);
+  assert.deepEqual(Object.keys(others).sort(), Object.keys(en).sort());
+  for (const [name, text] of Object.entries(bg)) if (name !== 'locale_en') assert.match(text, /[а-я]/, name);
+  for (const text of [en, bg].flatMap((texts) => Object.values(texts))) assert.doesNotMatch(text, /'/); // Keycloak would swallow it
+});
+
+test('from every error page a link leads back to the client, which knows the word in it', () => {
+  assert.equal(web.baseUrl, '${WEB_ADDRESS}/signed-in?error=sign_in_ended');
+  assert.match(readFileSync(new URL('../../../web/src/app/core/sign-in/sign-in.ts', import.meta.url), 'utf8'), /'sign_in_ended'/);
 });
 
 test('Google and invitations are offered only with their values', () => {

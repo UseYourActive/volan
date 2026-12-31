@@ -1,13 +1,23 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { InMemoryWebStorage, type SigninRedirectArgs, User, UserManager, WebStorageStateStore } from 'oidc-client-ts';
 import { SETTINGS } from '../settings';
+import { Language } from '../texts/language';
 
 /** Says that this tab was signed in before a reload. It holds no key, only the fact. */
 const WAS_SIGNED_IN = 'was-signed-in';
 const BACK = 'signed-in';
 
-/** `refused`: the sign-in knows who it is, but this account is not invited. `failed`: anything else went wrong. */
-export type SignInState = 'signed-out' | 'signed-in' | 'failed' | 'refused' | 'expired';
+/**
+ * `refused`: the sign-in knows who it is, but this account is not invited. `ended`: the person left the page on which
+ * Keycloak said why nobody was signed in; the reason does not come along. `failed`: anything else went wrong.
+ */
+export type SignInState = 'signed-out' | 'signed-in' | 'failed' | 'refused' | 'ended' | 'expired';
+
+/** What an error in the address of the return means. `sign_in_ended` is ours: `baseUrl` in the realm file of Keycloak. */
+const ERRORS = new Map<string | null, SignInState>([
+  ['access_denied', 'refused'],
+  ['sign_in_ended', 'ended'],
+]);
 
 /**
  * Signing in with OpenID Connect (code with PKCE). The tokens live only in the memory of the page: a script that gets in
@@ -17,6 +27,7 @@ export type SignInState = 'signed-out' | 'signed-in' | 'failed' | 'refused' | 'e
 export class SignIn {
   private readonly base = document.baseURI;
   private readonly settings = inject(SETTINGS).signIn;
+  private readonly language = inject(Language);
   private readonly manager = this.make();
   private user: User | null = null;
 
@@ -45,9 +56,9 @@ export class SignIn {
       }
     } catch {
       sessionStorage.removeItem(WAS_SIGNED_IN); // a reload shows the page again and does not leave by itself
-      const refused = new URLSearchParams(location.search).get('error') === 'access_denied';
+      const error = new URLSearchParams(location.search).get('error');
       history.replaceState(null, '', this.base);
-      this.state.set(refused ? 'refused' : 'failed');
+      this.state.set(ERRORS.get(error) ?? 'failed');
     }
   }
 
@@ -83,6 +94,7 @@ export class SignIn {
     try {
       await this.manager.signinRedirect({
         ...ask,
+        ui_locales: this.language.code(), // Keycloak has pages of its own, for example for a refusal
         ...(provider ? { extraQueryParams: { kc_idp_hint: provider } } : {}),
       });
     } catch {

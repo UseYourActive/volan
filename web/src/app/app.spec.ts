@@ -29,6 +29,7 @@ describe('App', () => {
     ['signed-out', 'Sign in to see and place orders.'],
     ['failed', 'Signing in did not work.'],
     ['refused', 'This account is not invited.'],
+    ['ended', 'You were not signed in. You can choose another account'],
     ['expired', 'You were signed out because the time was over.'],
   ])('%s: says why there is nothing to see', (state, text) => {
     expect(show(state).page.textContent).toContain(text);
@@ -51,8 +52,18 @@ describe('App', () => {
     expect(buttons(page).map((b) => b.textContent.trim())).toEqual(['Вход с Google']);
   });
 
-  it('offers another account to somebody who was refused', () => {
-    const [button, ...others] = buttons(show('refused').page);
+  it('does not say that somebody is not invited, or that something failed, when the reason is not known', () => {
+    const { fixture, page } = show('ended');
+    expect(page.textContent).not.toMatch(/invited|did not work/);
+    TestBed.inject(Language).choose('bg');
+    fixture.detectChanges();
+    expect(page.textContent).toContain('Не влязохте във Volan.');
+    expect(page.textContent).not.toMatch(/поканен|не беше успешен/);
+  });
+
+  it.each<SignInState>(['refused', 'ended'])('%s: offers another account, and nothing else', (state) => {
+    signIn.chooseAnother.mockClear();
+    const [button, ...others] = buttons(show(state).page);
     expect(button?.textContent.trim()).toBe('Choose another account');
     expect(others).toEqual([]);
     button?.click();
@@ -63,6 +74,7 @@ describe('App', () => {
   it.each<[SignInState, string]>([
     ['signed-out', 'Sign in'],
     ['refused', 'Choose another account'],
+    ['ended', 'Choose another account'],
   ])('%s: says that the sign-in is being opened, and switches the button off', (state, name) => {
     const { fixture, page } = show(state);
     expect(page.textContent).not.toContain('Opening the sign-in');
