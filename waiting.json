@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T09:10:12.000Z",
+  "at": "2026-12-31T09:11:10.873Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 35,
       "title": "Remove the example order",
-      "kind": "running",
-      "reason": "running: backend-developer",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run to continue",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T08:57:23.938Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T09:11:10.873Z"
     },
     {
       "repo": "volan",
@@ -36,13 +36,13 @@
       "repo": "volan",
       "issue": 41,
       "title": "Start the whole project with Keycloak",
-      "kind": "running",
-      "reason": "running: platform-engineer on PR #211",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
-        "PR #211 is being changed"
+        "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,211,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T08:53:52.669Z"
+      "state": "[\"next\",null,null,211,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T09:11:10.873Z"
     },
     {
       "repo": "volan",
