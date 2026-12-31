@@ -1,0 +1,21 @@
+# Written by tools/gitops/app.mjs
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: garage
+  namespace: argocd
+spec:
+  project: services
+  source:
+    repoURL: https://github.com/UseYourActive/volan
+    targetRevision: 3bcca0bbb66bc5b323550e9079092d9bbe2bf153
+    path: services/garage/assembly-kubernetes/overlays/test
+    kustomize:
+      images:
+        - app=ghcr.io/useyouractive/volan-garage:3bcca0bbb66bc5b323550e9079092d9bbe2bf153@sha256:5bee5710cbcf91edc72dd664f7fbd79a00530ac71e0bfcfa61c5b495d372c2bf
+        - db-migration=ghcr.io/useyouractive/volan-garage-db-migration:3bcca0bbb66bc5b323550e9079092d9bbe2bf153@sha256:7b46821c5a3e2589bc4eaab5f1a2fc207d1cd6ad87c803dcaf4f4e00eecef874
+  destination: { server: "https://kubernetes.default.svc", namespace: volan-test }
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: [CreateNamespace=true, ServerSideApply=true]
+    retry: { limit: 5 }
