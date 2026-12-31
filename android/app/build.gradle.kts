@@ -87,6 +87,17 @@ configurations.matching { it.name == "androidLintTool" }.configureEach {
     resolutionStrategy.force(libs.bouncycastle.pkix, libs.bouncycastle.prov, libs.bouncycastle.util, libs.guava)
 }
 
+// The job "app" of build-android.yml saves the cache of Gradle, and the job "emulator" works offline with it. These libraries are
+// needed only there, and the Android plugin asks for them so late that building the shrunk app does not fetch them all
+tasks.register("fetchEmulatorLibraries") {
+    description = "Downloads the libraries that only the tests on the emulator need"
+    val needed = listOf("composeMappingProducerClasspath", "unified-test-platform-gradle-work-action")
+    // named() fails with the name when a new version of a plugin calls it differently
+    val libraries = files(needed.map { configurations.named(it) })
+    inputs.files(libraries)
+    doLast { println("${libraries.files.size} libraries") }
+}
+
 dependencies {
     implementation(platform(libs.compose.bom))
     implementation(libs.activity.compose)

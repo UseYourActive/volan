@@ -11,6 +11,8 @@ The Android app. The [start file of the project](../AGENTS.md) holds here too. C
 | Only the tests that need no emulator; they also take the pictures | `./gradlew testDebugUnitTest` |
 | Only a picture of every part and page, into `app/build/pictures` | `./gradlew testDebugUnitTest --tests "*PicturesTest*"` |
 | The shrunk app on an emulator, as in the pipeline | `node tools/emulator.mjs` ([what it needs](README.md#start-it-on-an-emulator)) |
+| The same tests on an emulator that is already running, without downloads | `node tools/emulator.mjs test --offline` |
+| Fetch the libraries that only those tests need | `./gradlew :app:fetchEmulatorLibraries` |
 | Does a release install over the one before, on an emulator | `node tools/update.mjs` |
 | Tests of the scripts, also of signing | `node --test "tools/*.test.mjs"` |
 | Only Android lint | `./gradlew lintDebug` |
