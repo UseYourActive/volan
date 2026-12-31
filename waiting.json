@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:19:39.768Z",
+  "at": "2026-12-31T18:20:23.888Z",
   "limit": null,
   "tickets": [
     {
@@ -86,11 +86,11 @@
       "repo": "volan",
       "issue": 68,
       "title": "Keycloak knows the app",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to start",
+      "kind": "running",
+      "reason": "running: platform-engineer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T18:19:39.768Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T18:20:23.888Z"
     },
     {
       "repo": "volan",
@@ -610,11 +610,13 @@
       "repo": "volan",
       "issue": 328,
       "title": "Fix SonarQube rule javascript:S2970: Complete this assertion; 'expect' doesn't assert anything by itself.",
-      "kind": "next",
-      "reason": "next: security-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,375,null,null,null,\"security-reviewer\",\"run\"]",
-      "since": "2026-12-31T18:19:39.768Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #375",
+      "also": [
+        "PR #375 is being changed"
+      ],
+      "state": "[\"running\",null,null,375,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T18:20:23.888Z"
     },
     {
       "repo": "volan",
@@ -671,10 +673,10 @@
       "issue": 341,
       "title": "The web client reads CSV files, with their days, numbers and leva",
       "kind": "pr",
-      "reason": "PR #368 is approved and waits to be merged; 1 ticket waits for its files",
+      "reason": "PR #368 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,368,null,null,null,null,null]",
-      "since": "2026-12-31T18:19:39.768Z"
+      "state": "[\"pr\",\"checks\",null,368,null,null,null,null,null]",
+      "since": "2026-12-31T18:20:23.888Z"
     },
     {
       "repo": "volan",
