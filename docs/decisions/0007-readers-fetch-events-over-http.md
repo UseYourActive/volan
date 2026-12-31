@@ -99,7 +99,7 @@ From decision 0001 of garage only "marks a row only after the topic accepted it"
 
 All are free. The memory was measured by us on 2026-12-31 with `docker stats`, on x64 and not on ARM:
 
-- **Feed:** garage with a limit of 512 MB used 152 MB at rest and 163 MB after 360 requests for the list of cars, as many as a reader makes in half an hour. The feed does not exist yet; the list also checks a token and reads a page from the database.
+- **Feed:** garage with a limit of 512 MB used 152 MB at rest and 163 MB after 360 requests for the list of cars, as many as a reader makes in half an hour. The feed does not exist yet; the list, which was empty, also checks a token and asks the database. A full answer was not measured.
 - **PostgreSQL 19:** 2.9 MB for one connection (Pss in `/proc`), 1.7 MB of it its own.
 - **NATS** 2.15.4, `nats:2-alpine`, limit 256 MB: 23 MB after 10,001 events of 500 bytes on disk; all were there after `docker kill`. **RabbitMQ** 4.4.2, `rabbitmq:4-alpine`, limit 512 MB: 113 to 126 MB, empty.
 
