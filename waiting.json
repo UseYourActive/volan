@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T21:11:12.079Z",
+  "at": "2026-12-31T21:11:59.835Z",
   "limit": null,
   "tickets": [
     {
@@ -308,13 +308,11 @@
       "repo": "volan",
       "issue": 244,
       "title": "Stay signed in when the access token ends, also after the page slept",
-      "kind": "running",
-      "reason": "running: ui-tester on PR #386",
-      "also": [
-        "PR #386 is being changed"
-      ],
-      "state": "[\"running\",null,null,386,null,null,null,\"ui-tester\",null]",
-      "since": "2026-12-31T20:55:35.045Z"
+      "kind": "pr",
+      "reason": "PR #386 is approved and waits to be merged; 2 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,386,null,null,null,null,null]",
+      "since": "2026-12-31T21:11:59.835Z"
     },
     {
       "repo": "volan",
