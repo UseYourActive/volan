@@ -1,12 +1,13 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { InMemoryWebStorage, User, UserManager, WebStorageStateStore } from 'oidc-client-ts';
+import { InMemoryWebStorage, type SigninRedirectArgs, User, UserManager, WebStorageStateStore } from 'oidc-client-ts';
 import { SETTINGS } from '../settings';
 
 /** Says that this tab was signed in before a reload. It holds no key, only the fact. */
 const WAS_SIGNED_IN = 'was-signed-in';
 const BACK = 'signed-in';
 
-export type SignInState = 'signed-out' | 'signed-in' | 'failed' | 'expired';
+/** `refused`: the sign-in knows who it is, but this account is not invited. `failed`: anything else went wrong. */
+export type SignInState = 'signed-out' | 'signed-in' | 'failed' | 'refused' | 'expired';
 
 /**
  * Signing in with OpenID Connect (code with PKCE). The tokens live only in the memory of the page: a script that gets in
@@ -15,6 +16,7 @@ export type SignInState = 'signed-out' | 'signed-in' | 'failed' | 'expired';
 @Injectable({ providedIn: 'root' })
 export class SignIn {
   private readonly base = document.baseURI;
+  private readonly settings = inject(SETTINGS).signIn;
   private readonly manager = this.make();
   private user: User | null = null;
 
@@ -38,19 +40,21 @@ export class SignIn {
         await new Promise(() => undefined); // the browser is leaving; showing something now would only flicker
       }
     } catch {
-      if (location.href.startsWith(this.base + BACK)) history.replaceState(null, '', this.base);
-      this.state.set('failed');
+      sessionStorage.removeItem(WAS_SIGNED_IN); // a reload shows the page again and does not leave by itself
+      const refused = new URLSearchParams(location.search).get('error') === 'access_denied';
+      history.replaceState(null, '', this.base);
+      this.state.set(refused ? 'refused' : 'failed');
     }
   }
 
   /** Leaves the page. Afterwards the person is back at the same place. */
-  async signIn(to = location.pathname + location.search): Promise<void> {
-    sessionStorage.removeItem(WAS_SIGNED_IN); // set again when it worked, so that a refusal does not go round in circles
-    try {
-      await this.manager.signinRedirect({ state: to });
-    } catch {
-      this.state.set('failed');
-    }
+  signIn(to = location.pathname + location.search): Promise<void> {
+    return this.leave({ state: to });
+  }
+
+  /** As `signIn`, but asks which account: otherwise the one that was refused would be taken again without a question. */
+  chooseAnother(): Promise<void> {
+    return this.leave({ state: location.pathname + location.search, prompt: 'select_account' });
   }
 
   async signOut(): Promise<void> {
@@ -65,6 +69,19 @@ export class SignIn {
   /** The server no longer accepts the token. */
   expire(): void {
     if (this.user) this.forget('expired');
+  }
+
+  private async leave(ask: SigninRedirectArgs): Promise<void> {
+    const { provider } = this.settings;
+    sessionStorage.removeItem(WAS_SIGNED_IN); // set again when it worked, so that a refusal does not go round in circles
+    try {
+      await this.manager.signinRedirect({
+        ...ask,
+        ...(provider ? { extraQueryParams: { kc_idp_hint: provider } } : {}),
+      });
+    } catch {
+      this.state.set('failed');
+    }
   }
 
   private accept(user: User): void {
@@ -82,7 +99,7 @@ export class SignIn {
   }
 
   private make(): UserManager {
-    const { authority, clientId, metadata } = inject(SETTINGS).signIn;
+    const { authority, clientId, metadata } = this.settings;
     const manager = new UserManager({
       authority,
       client_id: clientId,

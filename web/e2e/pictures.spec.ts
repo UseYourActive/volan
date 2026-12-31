@@ -10,6 +10,9 @@ test('pictures of every page', async ({ page }, info) => {
   await page.goto('/app/');
   await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
   await take('welcome');
+  await page.goto('/app/signed-in?error=access_denied');
+  await expect(page.getByRole('button', { name: 'Choose another account' })).toBeVisible();
+  await take('refused');
   await signIn(page, 'Anna');
   await expect(page.getByText('20 orders')).toBeVisible();
   await take('orders');

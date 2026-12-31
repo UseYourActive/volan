@@ -10,6 +10,19 @@ describe('loadSettings', () => {
     expect((await loadSettings()).signIn.clientId).toBe('web');
   });
 
+  it('reads the provider, which may be missing', async () => {
+    const signIn = { authority: 'https://login', clientId: 'web' };
+    answers({ signIn });
+    expect((await loadSettings()).signIn.provider).toBeUndefined();
+    answers({ signIn: { ...signIn, provider: 'google' } });
+    expect((await loadSettings()).signIn.provider).toBe('google');
+  });
+
+  it('a provider that nobody knows stops the start', async () => {
+    answers({ signIn: { authority: 'https://login', clientId: 'web', provider: 'Google' } });
+    await expect(loadSettings()).rejects.toThrow('signIn.provider is not known');
+  });
+
   it('a missing value stops the start, not the first click', async () => {
     answers({ signIn: { authority: 'https://login' } });
     await expect(loadSettings()).rejects.toThrow('signIn is not complete');

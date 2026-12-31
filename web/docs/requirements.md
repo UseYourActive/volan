@@ -13,5 +13,6 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | WEB-007 | Every text MUST exist in every language, and a choice MUST be remembered | `language` |
 | WEB-008 | An error in a browser MUST reach the logs of the project without personal data | `error-reports` |
 | WEB-009 | A page with 1,000 orders SHOULD answer a click within a second on a slow computer | `speed` |
+| WEB-010 | Somebody whose account is not invited MUST read so in their language and be able to choose another account | `sign-in` |
 
 Before you add one, ask: can I imagine the test? If not, the sentence is not finished.
