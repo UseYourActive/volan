@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T01:25:22.417Z",
+  "at": "2026-12-31T01:26:23.598Z",
   "limit": null,
   "tickets": [
     {
@@ -638,11 +638,11 @@
       "repo": "volan",
       "issue": 95,
       "title": "[deps] Take WireMock 3.13.3 and the Maven plugins, hold jOOQ at 3.20.3",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T01:25:22.417Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T01:26:23.598Z"
     },
     {
       "repo": "volan",
