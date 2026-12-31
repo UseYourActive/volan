@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:19:02.772Z",
+  "at": "2026-12-31T06:20:05.793Z",
   "limit": null,
   "tickets": [
     {
@@ -9,8 +9,7 @@
       "kind": "running",
       "reason": "running: code-reviewer on PR #182",
       "also": [
-        "no free place for its next run for a review",
-        "no free place for its next run for a review",
+        "next: examiner starts for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
@@ -21,14 +20,13 @@
       "repo": "volan",
       "issue": 32,
       "title": "Made-up cars in the test data generator",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #186",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
       "also": [
-        "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,186,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T06:16:34.948Z"
+      "state": "[\"no-free-place\",null,null,186,null,null,null,null,null]",
+      "since": "2026-12-31T06:20:05.793Z"
     },
     {
       "repo": "volan",
@@ -445,7 +443,7 @@
       "issue": 86,
       "title": "Each release brings the signed app",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T06:02:47.812Z"
@@ -517,7 +515,7 @@
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T06:02:02.058Z"
@@ -537,7 +535,7 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T06:18:14.526Z"
@@ -547,7 +545,7 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T05:57:52.022Z"
@@ -576,13 +574,11 @@
       "repo": "volan",
       "issue": 150,
       "title": "Somebody who is refused gets from the page of Keycloak back to Volan, in their language",
-      "kind": "running",
-      "reason": "running: ui-tester on PR #183",
-      "also": [
-        "PR #183 is being changed"
-      ],
-      "state": "[\"running\",null,null,183,null,null,null,\"ui-tester\",null]",
-      "since": "2026-12-31T06:14:31.378Z"
+      "kind": "pr",
+      "reason": "PR #183 is approved and waits to be merged; 3 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,183,null,null,null,null,null]",
+      "since": "2026-12-31T06:20:05.793Z"
     },
     {
       "repo": "volan",
@@ -619,7 +615,7 @@
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T06:02:47.812Z"
