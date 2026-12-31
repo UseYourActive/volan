@@ -16,6 +16,10 @@ updates: # an update we refuse goes into "ignore" here and, with its reason, int
     groups:
       npm-small: { update-types: [minor, patch] }
       npm-large: { group-by: dependency-name, update-types: [major] } # one pull request for all folders, not one for each
+    ignore:
+      # vitepress-plugin-mermaid 2.0.17, which draws the diagrams of the site, supports only mermaid 10 and 11.
+      - dependency-name: 'mermaid'
+        versions: ['>=12']
   - package-ecosystem: maven
     directories: [/commons, /test-data-generator, /services/garage, /services/garage/load-test]
     schedule: { interval: weekly, day: monday }
