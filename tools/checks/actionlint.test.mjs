@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { judge } from './actionlint.mjs';
+import { docker, judge } from './actionlint.mjs';
 import { unableReason } from './quick.mjs';
 
 const FOUND = '.github/workflows/a.yml:12:9: shellcheck reported issue in this script: SC2086:info:1:6: Double quote to prevent globbing and word splitting [shellcheck]';
@@ -30,7 +30,14 @@ test('an image that cannot be fetched could not run, with the reason and not the
   couldNotRun(run({ status: 125, stderr: "Unable to find image 'x' locally\ndocker: Error response from daemon: dial tcp: lookup registry: no such host\n\nRun 'docker run --help' for more information\n" }), /no such host$/);
 });
 
+test('docker is started from its fixed places, the first that has it', () => {
+  const result = docker(['-p', '"started"'], ['/nonexistent/docker', process.execPath]);
+  assert.equal(result.status, 0);
+  assert.equal(result.stdout.trim(), 'started');
+});
+
 test('without the program docker it could not run', () => {
+  couldNotRun(judge(docker(['run'], ['/nonexistent/docker', '/none/docker'])), /not found as \/nonexistent\/docker or \/none\/docker/);
   couldNotRun(run({ status: null, stdout: null, stderr: null, error: new Error('spawnSync docker ENOENT') }), /spawnSync docker ENOENT/);
 });
 
