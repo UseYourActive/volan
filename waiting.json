@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T20:21:44.476Z",
+  "at": "2026-12-31T20:22:34.375Z",
   "limit": null,
   "tickets": [
     {
@@ -318,11 +318,13 @@
       "repo": "volan",
       "issue": 244,
       "title": "Stay signed in when the access token ends, also after the page slept",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,386,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T20:21:44.476Z"
+      "kind": "running",
+      "reason": "running: ui-tester on PR #386",
+      "also": [
+        "PR #386 is being changed"
+      ],
+      "state": "[\"running\",null,null,386,null,null,null,\"ui-tester\",null]",
+      "since": "2026-12-31T20:22:34.375Z"
     },
     {
       "repo": "volan",
@@ -388,11 +390,13 @@
       "repo": "volan",
       "issue": 299,
       "title": "A menu at the side or at the bottom, and a page for signing in, in the new look",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,404,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T20:21:44.476Z"
+      "kind": "running",
+      "reason": "running: designer on PR #404",
+      "also": [
+        "PR #404 is being changed"
+      ],
+      "state": "[\"running\",null,null,404,null,null,null,\"designer\",null]",
+      "since": "2026-12-31T20:22:34.375Z"
     },
     {
       "repo": "volan",
