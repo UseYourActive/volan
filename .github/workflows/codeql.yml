@@ -53,11 +53,36 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: matrix.language == 'android'
+        with: # no cache: it would have the key of build-android.yml and hold only a part of its libraries
+          distribution: temurin
+          java-version: 25
       - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
-          languages: ${{ matrix.language }}
-          build-mode: none
+          languages: ${{ matrix.language == 'android' && 'java-kotlin' || matrix.language }}
+          build-mode: ${{ matrix.language == 'android' && 'manual' || 'none' }} # Kotlin is read only while it is built
           config-file: ./.github/codeql/codeql-config.yml
+          db-location: ${{ runner.temp }}/codeql-databases
+      - name: Build the app with a Kotlin that CodeQL knows
+        if: matrix.language == 'android'
+        working-directory: android
+        env:
+          KOTLIN: 2.4.21 # CodeQL 2.27.7 stops at 2.5.0, see docs/debt/0001-codeql-reads-the-app-with-an-older-kotlin.md
+        # The merged manifest holds the full names of the classes. Without it CodeQL does not know which are open to other apps.
+        run: |
+          sed -i -E "s/^kotlin = \".*\"/kotlin = \"$KOTLIN\"/" gradle/libs.versions.toml
+          ./gradlew --console=plain --no-daemon --no-build-cache --write-locks -Pkotlin.compiler.execution.strategy=in-process \
+            :app:compileReleaseKotlin :app:processReleaseMainManifest
+      - name: Every Kotlin file of the app was read
+        if: matrix.language == 'android'
+        env:
+          DATABASES: ${{ runner.temp }}/codeql-databases
+        run: |
+          there=$(git ls-files 'android/*/src/main/*.kt' | wc -l)
+          seen=$(find "$DATABASES" -path '*/android/*/src/main/*.kt' | wc -l)
+          echo "CodeQL read $seen of $there Kotlin files"
+          [ "$there" -gt 0 ] && [ "$seen" -eq "$there" ]
       - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
           category: /language:${{ matrix.language }}

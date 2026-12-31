@@ -11,5 +11,6 @@ One Gradle project of its own with one module, `app`. It talks to nobody yet.
 | Why a Kotlin plugin in `build.gradle.kts` | The Android plugin brings an older Kotlin, and Compose needs its compiler in the same version as Kotlin |
 | What is checked | `./gradlew check`: the format (ktlint through Spotless), Android lint with every warning as an error, the tests, and the lowest share of tested lines (Kover). Three warnings of lint about newer versions are off, because they turn red without a change; Dependabot brings the updates |
 | What the pipeline does | [`build-android.yml`](../../.github/workflows/build-android.yml) compares the wrapper with the published ones, runs the same command and keeps the test build |
+| Who looks for security faults | CodeQL, in the job `codeql (android)` of [`codeql.yml`](../../.github/workflows/codeql.yml). It builds the release with an older Kotlin, for [this reason](../../docs/debt/0001-codeql-reads-the-app-with-an-older-kotlin.md), and fails when a Kotlin file was not read |
 
 Rules live in the services, never in the app ([decision](../../docs/decisions/0002-android-app-and-web-app.md)).
