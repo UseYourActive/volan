@@ -1,0 +1,198 @@
+{
+  "background": {
+    "light": "#f7faf9",
+    "dark": "#101414"
+  },
+  "error": {
+    "light": "#ba1a1a",
+    "dark": "#ffb4ab"
+  },
+  "error-container": {
+    "light": "#ffdad6",
+    "dark": "#93000a"
+  },
+  "inverse-on-surface": {
+    "light": "#eff1f0",
+    "dark": "#2d3131"
+  },
+  "inverse-primary": {
+    "light": "#00dddd",
+    "dark": "#006a6a"
+  },
+  "inverse-surface": {
+    "light": "#2d3131",
+    "dark": "#e0e3e2"
+  },
+  "on-background": {
+    "light": "#191c1c",
+    "dark": "#e0e3e2"
+  },
+  "on-error": {
+    "light": "#ffffff",
+    "dark": "#690005"
+  },
+  "on-error-container": {
+    "light": "#93000a",
+    "dark": "#ffdad6"
+  },
+  "on-primary": {
+    "light": "#ffffff",
+    "dark": "#003737"
+  },
+  "on-primary-container": {
+    "light": "#004f4f",
+    "dark": "#00fbfb"
+  },
+  "on-primary-fixed": {
+    "light": "#002020",
+    "dark": "#002020"
+  },
+  "on-primary-fixed-variant": {
+    "light": "#004f4f",
+    "dark": "#004f4f"
+  },
+  "on-secondary": {
+    "light": "#ffffff",
+    "dark": "#1b3534"
+  },
+  "on-secondary-container": {
+    "light": "#324b4b",
+    "dark": "#cce8e7"
+  },
+  "on-secondary-fixed": {
+    "light": "#051f1f",
+    "dark": "#051f1f"
+  },
+  "on-secondary-fixed-variant": {
+    "light": "#324b4b",
+    "dark": "#324b4b"
+  },
+  "on-surface": {
+    "light": "#191c1c",
+    "dark": "#e0e3e2"
+  },
+  "on-surface-variant": {
+    "light": "#3f4948",
+    "dark": "#dae5e4"
+  },
+  "on-tertiary": {
+    "light": "#ffffff",
+    "dark": "#502400"
+  },
+  "on-tertiary-container": {
+    "light": "#723600",
+    "dark": "#ffdcc7"
+  },
+  "on-tertiary-fixed": {
+    "light": "#311300",
+    "dark": "#311300"
+  },
+  "on-tertiary-fixed-variant": {
+    "light": "#723600",
+    "dark": "#723600"
+  },
+  "outline": {
+    "light": "#6f7979",
+    "dark": "#889392"
+  },
+  "outline-variant": {
+    "light": "#bec9c8",
+    "dark": "#3f4948"
+  },
+  "primary": {
+    "light": "#006a6a",
+    "dark": "#00dddd"
+  },
+  "primary-container": {
+    "light": "#00fbfb",
+    "dark": "#004f4f"
+  },
+  "primary-fixed": {
+    "light": "#00fbfb",
+    "dark": "#00fbfb"
+  },
+  "primary-fixed-dim": {
+    "light": "#00dddd",
+    "dark": "#00dddd"
+  },
+  "scrim": {
+    "light": "#000000",
+    "dark": "#000000"
+  },
+  "secondary": {
+    "light": "#4a6363",
+    "dark": "#b0cccb"
+  },
+  "secondary-container": {
+    "light": "#cce8e7",
+    "dark": "#324b4b"
+  },
+  "secondary-fixed": {
+    "light": "#cce8e7",
+    "dark": "#cce8e7"
+  },
+  "secondary-fixed-dim": {
+    "light": "#b0cccb",
+    "dark": "#b0cccb"
+  },
+  "shadow": {
+    "light": "#000000",
+    "dark": "#000000"
+  },
+  "surface": {
+    "light": "#f7faf9",
+    "dark": "#101414"
+  },
+  "surface-bright": {
+    "light": "#f7faf9",
+    "dark": "#363a39"
+  },
+  "surface-container": {
+    "light": "#ebefed",
+    "dark": "#1c2020"
+  },
+  "surface-container-high": {
+    "light": "#e6e9e7",
+    "dark": "#272b2a"
+  },
+  "surface-container-highest": {
+    "light": "#e0e3e2",
+    "dark": "#313635"
+  },
+  "surface-container-low": {
+    "light": "#f1f4f3",
+    "dark": "#191c1c"
+  },
+  "surface-container-lowest": {
+    "light": "#ffffff",
+    "dark": "#0b0f0e"
+  },
+  "surface-dim": {
+    "light": "#d7dbd9",
+    "dark": "#101414"
+  },
+  "surface-tint": {
+    "light": "#006a6a",
+    "dark": "#00dddd"
+  },
+  "surface-variant": {
+    "light": "#dae5e4",
+    "dark": "#3f4948"
+  },
+  "tertiary": {
+    "light": "#964900",
+    "dark": "#ffb787"
+  },
+  "tertiary-container": {
+    "light": "#ffdcc7",
+    "dark": "#723600"
+  },
+  "tertiary-fixed": {
+    "light": "#ffdcc7",
+    "dark": "#ffdcc7"
+  },
+  "tertiary-fixed-dim": {
+    "light": "#ffb787",
+    "dark": "#ffb787"
+  }
+}
