@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T19:08:27.729Z",
+  "at": "2026-12-31T19:09:57.464Z",
   "limit": null,
   "tickets": [
     {
@@ -86,11 +86,11 @@
       "repo": "volan",
       "issue": 68,
       "title": "Keycloak knows the app",
-      "kind": "running",
-      "reason": "running: platform-engineer",
+      "kind": "pr",
+      "reason": "PR #390 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T18:49:23.311Z"
+      "state": "[\"pr\",\"checks\",null,390,null,null,null,null,null]",
+      "since": "2026-12-31T19:09:57.464Z"
     },
     {
       "repo": "volan",
@@ -739,10 +739,10 @@
       "issue": 358,
       "title": "Decide who may see and change a shared car, and how somebody gets in",
       "kind": "same-file",
-      "reason": "same file as ticket #286: `services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java`",
+      "reason": "same file as PR #390: `gitops/sign-in/base/realm-volan.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java\",null,286,null,null,null,null]",
-      "since": "2026-12-31T18:46:41.157Z"
+      "state": "[\"same-file\",null,\"gitops/sign-in/base/realm-volan.json\",390,null,null,null,null,null]",
+      "since": "2026-12-31T19:09:57.464Z"
     },
     {
       "repo": "volan",
