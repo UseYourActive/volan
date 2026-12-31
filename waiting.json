@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T22:19:33.956Z",
+  "at": "2026-12-31T22:20:26.852Z",
   "limit": null,
   "tickets": [
     {
@@ -56,11 +56,11 @@
       "repo": "volan",
       "issue": 71,
       "title": "The app shows what ends next and the cars, also without a connection",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #428 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T21:56:25.972Z"
+      "state": "[\"pr\",\"checks\",null,428,null,null,null,null,null]",
+      "since": "2026-12-31T22:20:26.852Z"
     },
     {
       "repo": "volan",
@@ -293,7 +293,7 @@
       "kind": "running",
       "reason": "running: ui-tester on PR #386",
       "also": [
-        "PR #386 is being changed"
+        "PR #386 is approved and waits to be merged; 2 tickets wait for its files"
       ],
       "state": "[\"running\",null,null,386,null,null,null,\"ui-tester\",null]",
       "since": "2026-12-31T22:05:15.776Z"
@@ -849,10 +849,10 @@
       "issue": 403,
       "title": "Signing out of the app ends its lasting session at Keycloak, also for a copied token",
       "kind": "same-file",
-      "reason": "same file as PR #386: `web/localdeployment/stand-ins/login.mjs`",
+      "reason": "same file as PR #428: `android/app/src/main/kotlin/com/volan/app/signin/SignIn.kt`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/login.mjs\",386,null,null,null,null,null]",
-      "since": "2026-12-31T21:11:12.079Z"
+      "state": "[\"same-file\",null,\"android/app/src/main/kotlin/com/volan/app/signin/SignIn.kt\",428,null,null,null,null,null]",
+      "since": "2026-12-31T22:20:26.852Z"
     },
     {
       "repo": "volan",
