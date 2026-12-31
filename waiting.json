@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:46:41.157Z",
+  "at": "2026-12-31T18:47:27.629Z",
   "limit": null,
   "tickets": [
     {
@@ -86,13 +86,13 @@
       "repo": "volan",
       "issue": 68,
       "title": "Keycloak knows the app",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [
         "blocked: waits for the ticket writer to correct it"
       ],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T18:46:41.157Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T18:47:27.629Z"
     },
     {
       "repo": "volan",
@@ -290,11 +290,11 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to start",
+      "kind": "running",
+      "reason": "running: frontend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T18:46:41.157Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T18:47:27.629Z"
     },
     {
       "repo": "volan",
@@ -340,21 +340,23 @@
       "repo": "volan",
       "issue": 244,
       "title": "Stay signed in when the access token ends, also after the page slept",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to start",
+      "kind": "running",
+      "reason": "running: frontend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T18:46:41.157Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T18:47:27.629Z"
     },
     {
       "repo": "volan",
       "issue": 270,
       "title": "Improvements of the blueprint to look at (0.12.1)",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,382,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T18:46:41.157Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #382",
+      "also": [
+        "PR #382 is being changed"
+      ],
+      "state": "[\"running\",null,null,382,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T18:47:27.629Z"
     },
     {
       "repo": "volan",
@@ -614,11 +616,11 @@
       "repo": "volan",
       "issue": 329,
       "title": "Fix SonarQube rule javascript:S2189: 'toMerge' is not modified in this loop.",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T18:46:41.157Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T18:47:27.629Z"
     },
     {
       "repo": "volan",
