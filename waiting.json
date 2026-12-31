@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:18:14.526Z",
+  "at": "2026-12-31T06:19:02.772Z",
   "limit": null,
   "tickets": [
     {
@@ -613,16 +613,6 @@
       "also": [],
       "state": "[\"same-kind\",null,null,null,null,null,null,\"backend-developer\",null]",
       "since": "2026-12-31T05:40:19.600Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 167,
-      "title": "[deps] Hold jOOQ at 3.20.3 until quarkus-jooq moves with it",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T06:18:14.526Z"
     },
     {
       "repo": "volan",
