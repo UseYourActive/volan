@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T13:05:51.769Z",
+  "at": "2026-12-31T13:06:42.246Z",
   "limit": null,
   "tickets": [
     {
@@ -126,11 +126,11 @@
       "repo": "volan",
       "issue": 70,
       "title": "Sign in from the app through the browser of the phone",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "next",
+      "reason": "next: designer starts for its mockup",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T13:04:12.156Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"designer\",\"run\"]",
+      "since": "2026-12-31T13:06:42.246Z"
     },
     {
       "repo": "volan",
@@ -318,11 +318,11 @@
       "repo": "volan",
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as PR #276: `agents/settings.json`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T13:04:12.156Z"
+      "state": "[\"same-file\",null,\"agents/settings.json\",276,null,null,null,null,null]",
+      "since": "2026-12-31T13:06:42.246Z"
     },
     {
       "repo": "volan",
@@ -338,21 +338,21 @@
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #45: `services/garage/assembly-kubernetes/overlays/prod/kustomization.yaml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T13:05:04.036Z"
+      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/overlays/prod/kustomization.yaml\",null,45,null,null,null,null]",
+      "since": "2026-12-31T13:06:42.246Z"
     },
     {
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #45: `services/garage/assembly-kubernetes/overlays/prod/settings.env`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T13:05:04.036Z"
+      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/overlays/prod/settings.env\",null,45,null,null,null,null]",
+      "since": "2026-12-31T13:06:42.246Z"
     },
     {
       "repo": "volan",
@@ -389,10 +389,10 @@
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
       "kind": "same-file",
-      "reason": "same file as PR #275: `web/e2e/frame.spec.ts`",
+      "reason": "same file as PR #276: `web/AGENTS.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/e2e/frame.spec.ts\",275,null,null,null,null,null]",
-      "since": "2026-12-31T13:05:04.036Z"
+      "state": "[\"same-file\",null,\"web/AGENTS.md\",276,null,null,null,null,null]",
+      "since": "2026-12-31T13:06:42.246Z"
     },
     {
       "repo": "volan",
@@ -408,41 +408,43 @@
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as PR #276: `.github/dependency-review.yml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T12:44:04.234Z"
+      "state": "[\"same-file\",null,\".github/dependency-review.yml\",276,null,null,null,null,null]",
+      "since": "2026-12-31T13:06:42.246Z"
     },
     {
       "repo": "volan",
       "issue": 244,
       "title": "Stay signed in when the access token ends, also after the page slept",
       "kind": "same-file",
-      "reason": "same file as PR #275: `web/e2e/frame.spec.ts`",
+      "reason": "same file as PR #276: `web/AGENTS.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/e2e/frame.spec.ts\",275,null,null,null,null,null]",
-      "since": "2026-12-31T13:05:04.036Z"
+      "state": "[\"same-file\",null,\"web/AGENTS.md\",276,null,null,null,null,null]",
+      "since": "2026-12-31T13:06:42.246Z"
     },
     {
       "repo": "volan",
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #276 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T12:48:31.464Z"
+      "state": "[\"pr\",\"checks\",null,276,null,null,null,null,null]",
+      "since": "2026-12-31T13:06:42.246Z"
     },
     {
       "repo": "volan",
       "issue": 248,
       "title": "One analysis by SonarQube for the whole repository, with coverage",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,274,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T13:05:51.769Z"
+      "kind": "running",
+      "reason": "running: platform-engineer on PR #274",
+      "also": [
+        "PR #274 is being changed"
+      ],
+      "state": "[\"running\",null,null,274,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T13:06:42.246Z"
     },
     {
       "repo": "volan",
