@@ -157,7 +157,7 @@ test('a renewal without an answer is said at most 15 seconds after the token has
   await page.clock.pauseAt((await now(page)) + 1000);
   // Second by second as in a page that stays awake: a jump would move the moments at which the library looks at its clock
   await page.clock.runFor(end - (await now(page)));
-  expect(asked.length).toBeGreaterThan(0);
+  await expect.poll(() => asked.length).toBeGreaterThan(0); // an hour passes in a moment, and the request is reported later
   await expect(page.getByRole('heading', { name: 'Add a car' })).toBeVisible();
   await expect(page.getByText(TIME_OVER)).toBeHidden();
   await page.clock.runFor(15_000);
