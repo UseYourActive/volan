@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T16:12:17.304Z",
+  "at": "2026-12-31T16:13:05.647Z",
   "limit": null,
   "tickets": [
     {
@@ -319,10 +319,10 @@
       "issue": 139,
       "title": "Decide how events travel on the free server",
       "kind": "pr",
-      "reason": "PR #311 waits for its checks",
+      "reason": "PR #311 is approved and waits to be merged; no ticket waits for its files",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,311,null,null,null,null,null]",
-      "since": "2026-12-31T16:12:17.304Z"
+      "state": "[\"pr\",\"approved\",null,311,null,null,null,null,null]",
+      "since": "2026-12-31T16:13:05.647Z"
     },
     {
       "repo": "volan",
