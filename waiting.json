@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:52:21.153Z",
+  "at": "2026-12-31T06:53:10.171Z",
   "limit": null,
   "tickets": [
     {
@@ -429,12 +429,12 @@
       "issue": 86,
       "title": "Each release brings the signed app",
       "kind": "running",
-      "reason": "running: examiner on PR #189",
+      "reason": "running: security-reviewer on PR #189",
       "also": [
-        "next: security-reviewer starts for a review"
+        "PR #189 is being changed"
       ],
-      "state": "[\"running\",null,null,189,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T06:52:21.153Z"
+      "state": "[\"running\",null,null,189,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T06:53:10.171Z"
     },
     {
       "repo": "volan",
