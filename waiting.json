@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T00:20:57.450Z",
+  "at": "2026-12-31T00:21:54.428Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 7,
       "title": "Idea: the garage, cars instead of orders",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T00:20:57.450Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T00:21:54.428Z"
     },
     {
       "repo": "volan",
