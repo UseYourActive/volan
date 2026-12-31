@@ -63,7 +63,7 @@ export const RULES = {
   'numbered-section-labels': ['hint', 'No rule of the guide yet; the designer decides'],
   'organic-clip-path': ['hint', 'The client has no such shape; the designer decides'],
   'buried-raster': ['hint', 'The client has no images yet; judge it again with the first ones'],
-  'shape-assembled-illustration': ['hint', 'The client has no illustration; the designer decides'],
+  'shape-assembled-illustration': ['hint', 'The two cars are drawn by hand, without the look of a maker; the designer decides'],
   'marketing-buzzword': ['hint', 'D8.1 wants the words of the person; the rule knows only English'],
   'aphoristic-cadence': ['hint', 'D8.1 wants the words of the person; the rule knows only English'],
   'theater-slop-phrase': ['hint', 'D8.1 wants the words of the person; the rule knows only English'],

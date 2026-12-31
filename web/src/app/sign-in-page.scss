@@ -1,0 +1,55 @@
+/* Everything hangs from above, so that the button stays where it is when something appears below it */
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.words {
+  max-width: var(--reading);
+  /* The page has no space there, because of the picture */
+  padding-inline-end: calc(var(--space-3) + var(--covered-right));
+}
+
+.picture {
+  order: -1;
+  margin-top: var(--space-4);
+}
+
+h1 {
+  margin-bottom: var(--space-1);
+  font: var(--mat-sys-display-medium);
+}
+
+p {
+  margin: 0 0 var(--space-3);
+}
+
+.home-screen {
+  display: block;
+  margin-top: var(--space-4);
+}
+
+.opening {
+  display: block;
+  margin-top: var(--space-3);
+}
+
+@media (width >= 840px) {
+  :host {
+    flex-direction: row;
+    gap: var(--space-4);
+    padding-top: 18dvh;
+  }
+
+  .words {
+    flex: 1;
+    padding-top: 10dvh;
+  }
+
+  .picture {
+    flex: 2;
+    order: 0;
+    margin-top: 0;
+  }
+}

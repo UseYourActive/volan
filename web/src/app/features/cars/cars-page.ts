@@ -3,6 +3,7 @@ import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   inject,
   input,
@@ -13,6 +14,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { Router, RouterLink } from '@angular/router';
 import { answer, Api, type Car } from '../../core/api/api';
 import { Language } from '../../core/texts/language';
+import { CarOutline } from '../../shared/car-outline';
 import { Loading } from '../../shared/loading';
 import { Problem } from '../../shared/problem';
 
@@ -21,7 +23,7 @@ const PAGE = 20;
 /** The cars of the person, newest first, a page at a time: those in use, or the archived ones. */
 @Component({
   selector: 'app-cars-page',
-  imports: [Loading, MatButtonModule, Problem, RouterLink],
+  imports: [CarOutline, Loading, MatButtonModule, Problem, RouterLink],
   templateUrl: './cars-page.html',
   styleUrl: './cars-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -36,6 +38,7 @@ export default class CarsPage implements OnInit {
 
   /** Undefined until the first answer: "nothing there" is said only when the server said so. */
   protected readonly cars = signal<Car[] | undefined>(undefined);
+  protected readonly empty = computed(() => this.cars()?.length === 0);
   protected readonly after = signal<number | undefined>(undefined);
   protected readonly loading = signal(false);
   protected readonly problem = signal<unknown>(undefined);

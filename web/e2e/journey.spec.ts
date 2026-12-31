@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { signIn, test } from './pages';
+import { signIn, signOut, test } from './pages';
 
 /** With @project, because `cluster.mjs test` runs it against the real services, through the gateway. */
 test('from signing in to an archived car @project', async ({ page }, info) => {
@@ -40,7 +40,7 @@ test('from signing in to an archived car @project', async ({ page }, info) => {
   await expect(page.getByRole('definition')).toHaveText(['TEST 001', 'Toyota']);
   expect(page.url()).toBe(address);
 
-  await page.getByRole('button', { name: 'Sign out' }).click();
+  await signOut(page);
   await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
 });
 
