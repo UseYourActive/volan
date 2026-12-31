@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T01:41:41.968Z",
+  "at": "2026-12-31T01:42:36.426Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 28,
       "title": "Keep what was typed when the sign-in runs out",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T01:41:41.968Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T01:42:36.426Z"
     },
     {
       "repo": "volan",
@@ -109,7 +109,7 @@
       "kind": "running",
       "reason": "running: security-reviewer on PR #89",
       "also": [
-        "PR #89 is being changed"
+        "PR #89 is approved and waits to be merged; no ticket waits for its files"
       ],
       "state": "[\"running\",null,null,89,null,null,null,\"security-reviewer\",null]",
       "since": "2026-12-31T01:41:41.968Z"
@@ -630,11 +630,13 @@
       "repo": "volan",
       "issue": 95,
       "title": "[deps] Take WireMock 3.13.3 and the Maven plugins, hold jOOQ at 3.20.3",
-      "kind": "pr",
-      "reason": "PR #109 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,109,null,null,null,null,null]",
-      "since": "2026-12-31T01:35:03.214Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
+      "also": [
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"no-free-place\",null,null,109,null,null,null,null,null]",
+      "since": "2026-12-31T01:42:36.426Z"
     },
     {
       "repo": "volan",
