@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T13:18:58.117Z",
+  "at": "2026-12-31T13:19:46.203Z",
   "limit": null,
   "tickets": [
     {
@@ -7,7 +7,7 @@
       "issue": 37,
       "title": "Drop the tables of the example",
       "kind": "no-free-place",
-      "reason": "no free place: 5 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T13:04:12.156Z"
@@ -80,13 +80,11 @@
       "repo": "volan",
       "issue": 52,
       "title": "What a car costs: totals and cost per kilometre in the service",
-      "kind": "running",
-      "reason": "running: domain-specialist",
-      "also": [
-        "PR #277 is being changed"
-      ],
-      "state": "[\"running\",null,null,null,null,null,null,\"domain-specialist\",null]",
-      "since": "2026-12-31T13:05:04.036Z"
+      "kind": "pr",
+      "reason": "PR #277 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,277,null,null,null,null,null]",
+      "since": "2026-12-31T13:19:46.203Z"
     },
     {
       "repo": "volan",
@@ -345,7 +343,7 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 5 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T13:11:16.642Z"
@@ -355,7 +353,7 @@
       "issue": 139,
       "title": "Decide how events travel on the free server",
       "kind": "no-free-place",
-      "reason": "no free place: 5 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T13:11:16.642Z"
@@ -375,7 +373,7 @@
       "issue": 196,
       "title": "No address of a blocked person in the log of Keycloak",
       "kind": "no-free-place",
-      "reason": "no free place: 5 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T13:04:12.156Z"
@@ -434,14 +432,14 @@
       "repo": "volan",
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,276,null,null,null,null,null]",
-      "since": "2026-12-31T13:13:44.694Z"
+      "state": "[\"next\",null,null,276,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T13:19:46.203Z"
     },
     {
       "repo": "volan",
