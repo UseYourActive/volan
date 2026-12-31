@@ -28,6 +28,7 @@ Above about 300 ms people press the button twice.
 
 | Date | Value | Conditions |
 | --- | --- | --- |
+| 2026-12-31 | 4 ms, no error | Cars. Three runs: 6, 4 and 4 ms, each 3,260 requests. Everything of `local.mjs` and the load test on one machine with 4 processors, at most about 5,000 stored cars, all of one member |
 
 ## When it is missed
 
