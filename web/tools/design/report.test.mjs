@@ -5,14 +5,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { exceptionProblems, judge, notMeasured, refusals, routesOf, summary } from './report.mjs';
+import { exceptionProblems, judge, lookedAway, notMeasured, refusals, routesOf, summary } from './report.mjs';
 import { EXCEPTIONS, RULES } from './rules.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const read = (path) => readFileSync(join(root, path), 'utf8');
 const GUIDE = read('docs/design.md');
 const finding = (antipattern, selector = 'main > p') => ({ antipattern, name: antipattern, snippet: '1.6:1 | pale', selector });
-const view = (findings = [], more = {}) => ({ name: 'cars', path: '/app/cars', signedIn: true, width: 'phone', scheme: 'light', findings, ...more });
+const view = (findings = [], more = {}) => ({ name: 'cars', path: '/app/cars', signedIn: true, width: 'phone', scheme: 'light', silenced: [], findings, ...more });
 const EXCEPTION = { rule: 'line-length', page: 'cars', place: 'main > p', design: 'D3.3', reason: 'A number of a car cannot be broken' };
 
 test('every rule of the installed detector has a verdict with a reason, and no other rule has one', () => {
@@ -59,6 +59,14 @@ test('an exception names the rule, the page, the place and a rule of the design 
   for (const key of Object.keys(EXCEPTION)) assert.deepEqual(exceptionProblems([{ ...EXCEPTION, [key]: ' ' }], GUIDE).slice(0, 1), [`exception 1 has no ${key}`]);
   assert.match(exceptionProblems([{ ...EXCEPTION, design: 'D3.99' }], GUIDE)[0], /no rule of docs\/design\.md/);
   assert.match(exceptionProblems([{ ...EXCEPTION, rule: 'long-lines' }], GUIDE)[0], /no rule of the detector/);
+});
+
+test('an element that hides itself from the detector refuses the pages, once for all pages that show it', () => {
+  assert.deepEqual(lookedAway([view()]), []);
+  const element = '<p data-impeccable-ignore="">';
+  const refused = lookedAway([view([], { silenced: [element] }), view([], { silenced: [element], scheme: 'dark' })]);
+  assert.equal(refused.length, 1);
+  assert.match(refused[0], /^<p data-impeccable-ignore=""> hides itself from the detector on cars \(phone, light\), cars \(phone, dark\): remove that/);
 });
 
 test('a page that was not measured at both widths, in light and in dark, refuses the pages', () => {

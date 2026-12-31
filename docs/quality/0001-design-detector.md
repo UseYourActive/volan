@@ -14,7 +14,7 @@ characteristic: usability
 | Which part is meant | Every address of the web client, in the states of `web/e2e/pictures.spec.ts` |
 | Under which conditions | The real image with played cars, 1440 px and 390 px wide, light and dark |
 | What the system does | Refuses the pull request and names the rule, the place and the pages |
-| Measure | No text below the contrast 4.5:1 (large text 3:1), no text below 12 px (links, buttons and labels: 11 px), no card in a card, no text with lines of more than about 80 characters, except where an exception allows it |
+| Measure | No text below the contrast 4.5:1 (large text 3:1), no running text below 12 px, no link, button, label, table cell or other short text below 11 px, no card in a card, no text with lines of more than about 80 characters, except where an exception allows it |
 
 ## Why this number
 
@@ -28,11 +28,13 @@ The limits are those of the detector. The contrast is WCAG 2 AA and D2.3 of the 
 2. `web/e2e/design.spec.ts` plants each fault on our own welcome page. When the detector misses one, the test fails, and with it the job.
 3. `web/tools/design/report.mjs` judges the results. It also refuses an address of `app.routes.ts` that was not measured at both widths, in light and in dark, and an exception that nothing needs any more. Its report is in the summary of the job and next to the pictures, as `design.md`.
 
-**An exception** stands in `EXCEPTIONS` of `rules.mjs` and names the rule, the page, the place, the rule of the design guide that allows it, and the reason.
+**An exception** stands in `EXCEPTIONS` of `rules.mjs` and names the rule, the page, the place, the rule of the design guide that allows it, and the reason. There is no other way: the detector itself skips an element with the attribute `data-impeccable-ignore` or with the names of its own overlays (`impeccable-…` as class or id), also with `--no-config`. So `web/e2e/design.ts` looks for these on every page, and the report refuses them.
 
 **The tool:** `impeccable` is pinned to one version, because another one can judge differently. It is a program for tests, licence Apache 2.0, and is in no image. It uses no model and no key. Its telemetry, search for updates and sign-in are switched off in `web/e2e/design.ts`.
 
-**What it does not see:** a state without a picture, and whether a page is good. The designer role still looks.
+**What it does not see:** a state without a picture, too small text inside `aria-hidden`, a card in a card that differs only in its background, and whether a page is good. The designer role still looks.
+
+**Where it is stricter than the guide:** it counts the characters of a line, D3.3 sets a width. With a narrower font than that of the build machine it can refuse a text that follows D3.3.
 
 ## Result
 

@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { expect } from '@playwright/test';
+import { expect, type TestInfo } from '@playwright/test';
 import { detect, measure, test } from './design';
 
 /** The faults that refuse a pull request, and where each of them is planted. */
@@ -10,6 +10,13 @@ const PLANTED = {
   'nested-cards': '#planted-inner',
   'line-length': '#planted-long',
 };
+
+/** What the report says about the pages measured into this folder. */
+const judged = (folder: string, info: TestInfo) =>
+  spawnSync(process.execPath, ['tools/design/report.mjs', folder, info.outputPath('design.md')], {
+    env: { ...process.env, GITHUB_STEP_SUMMARY: '' }, // planted faults do not belong into the summary of the job
+    encoding: 'utf8',
+  });
 
 // Without this test a detector that finds nothing any more would look like a client without faults
 test('the detector finds planted faults on our own page, and the report refuses it', async ({
@@ -49,11 +56,7 @@ test('the detector finds planted faults on our own page, and the report refuses 
 
   const folder = info.outputPath('measured');
   await measure(page, devtools, info, 'planted', folder);
-  const env = { ...process.env, GITHUB_STEP_SUMMARY: '' }; // planted faults do not belong into the summary of the job
-  const report = spawnSync(process.execPath, ['tools/design/report.mjs', folder, info.outputPath('design.md')], {
-    env,
-    encoding: 'utf8',
-  });
+  const report = judged(folder, info);
   expect(report.status).toBe(1);
   for (const [rule, place] of Object.entries(PLANTED)) {
     const line = report.stderr.split('\n').find((l) => l.includes(`${rule} blocks: `) && l.includes(place)) ?? '';
@@ -61,3 +64,34 @@ test('the detector finds planted faults on our own page, and the report refuses 
       expect(line, `${rule}\n${report.stderr}`).toContain(`${info.project.name}, ${scheme}`);
   }
 });
+
+// The detector skips each of these, whatever its options say
+for (const [name, value] of [
+  ['data-impeccable-ignore', ''],
+  ['data-impeccable-ignore', 'tiny-text'],
+  ['class', 'impeccable-label'],
+  ['id', 'impeccable-live-text'],
+] as const) {
+  test(`the report refuses a fault that hides itself with ${name}="${value}"`, async ({ page, devtools }, info) => {
+    await page.goto('/app/');
+    await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
+    await page.evaluate(
+      ([attribute, text]) => {
+        const hidden = document.createElement('p');
+        hidden.setAttribute(attribute, text);
+        hidden.style.fontSize = '10px';
+        hidden.textContent = 'Text that is much too small to be read on a phone in the sun.';
+        document.querySelector('main')!.append(hidden);
+      },
+      [name, value] as const,
+    );
+
+    const folder = info.outputPath('measured');
+    await measure(page, devtools, info, 'hidden', folder);
+    const report = judged(folder, info);
+    expect(report.status).toBe(1);
+    expect(report.stderr).not.toContain('tiny-text blocks'); // so only the search for the mark can refuse it
+    expect(report.stderr).toContain(`<p ${name}="${value}"`);
+    expect(report.stderr).toContain(`hides itself from the detector on hidden (${info.project.name}, light)`);
+  });
+}

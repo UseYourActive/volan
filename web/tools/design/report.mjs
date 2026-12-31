@@ -13,7 +13,7 @@ const SCHEMES = ['light', 'dark'];
 /**
  * One state of a page, as it was measured.
  * @typedef {{ name: string, path: string, signedIn: boolean, width: string, scheme: string,
- *   findings: { antipattern: string, name: string, snippet?: string, selector?: string }[] }} View
+ *   silenced: string[], findings: { antipattern: string, name: string, snippet?: string, selector?: string }[] }} View
  */
 
 /** What is wrong with the list of exceptions itself. */
@@ -41,6 +41,13 @@ export function notMeasured(views, routes) {
     const missing = WIDTHS.flatMap((w) => SCHEMES.map((s) => `${w} ${s}`)).filter((how) => !seen.has(`${route} ${how}`));
     return missing.length ? [`${route} was not measured (${missing.join(', ')}): take its picture in e2e/pictures.spec.ts`] : [];
   });
+}
+
+/** An element that tells the detector to look away is an exception without a page, a rule of the guide or a reason. */
+export function lookedAway(views) {
+  const where = new Map();
+  for (const v of views) for (const element of v.silenced) where.set(element, [...(where.get(element) ?? []), `${v.name} (${v.width}, ${v.scheme})`]);
+  return [...where].map(([element, pages]) => `${element} hides itself from the detector on ${pages.join(', ')}: remove that, an exception stands only in tools/design/rules.mjs`);
 }
 
 /** One row per rule and place, with all the views that show it. A rule nobody judged yet is a hint. */
@@ -97,7 +104,7 @@ function main([folder = join(root, 'test-results/browser/design'), file = join(r
   const read = (path) => readFileSync(join(root, path), 'utf8');
   const views = viewsIn(folder);
   const judged = judge(views);
-  const refused = refusals(judged, [...exceptionProblems(EXCEPTIONS, read('docs/design.md')), ...notMeasured(views, routesOf(read('src/app/app.routes.ts')))]);
+  const refused = refusals(judged, [...exceptionProblems(EXCEPTIONS, read('docs/design.md')), ...lookedAway(views), ...notMeasured(views, routesOf(read('src/app/app.routes.ts')))]);
   const text = summary(views, judged, refused);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, text);

@@ -54,6 +54,22 @@ export const test = base.extend<object, { devtools: number }>({
   ],
 });
 
+/**
+ * The elements that ask the detector to look away: its attribute data-impeccable-ignore, and the names of its own
+ * overlays, which it skips. No option switches this off, so tools/design/report.mjs refuses every one of them.
+ */
+export const silenced = (page: Page): Promise<string[]> =>
+  page.evaluate(() =>
+    [...document.querySelectorAll('*')]
+      .filter((element) =>
+        [...element.attributes].some(
+          ({ name, value }) =>
+            name.startsWith('data-impeccable') || (/^(id|class)$/.test(name) && /impeccable/i.test(value)),
+        ),
+      )
+      .map((element) => (element.cloneNode() as Element).outerHTML.replace(/<\/[^>]*>$/, '').slice(0, 200)),
+  );
+
 /** Lets the detector of Impeccable measure the page as it is shown now. It never loads, moves or resizes it. */
 export async function detect(page: Page, devtools: number): Promise<Finding[]> {
   const detector = 'node_modules/impeccable/cli/bin/cli.js';
@@ -88,8 +104,8 @@ export async function measure(
     await page.emulateMedia({ colorScheme: scheme });
     await standsStill(page);
     const view = { name, path: new URL(page.url()).pathname, signedIn, width: info.project.name, scheme };
-    const findings = await detect(page, devtools);
-    writeFileSync(join(folder, `${name}-${info.project.name}-${scheme}.json`), JSON.stringify({ ...view, findings }));
+    const result = { ...view, silenced: await silenced(page), findings: await detect(page, devtools) };
+    writeFileSync(join(folder, `${name}-${info.project.name}-${scheme}.json`), JSON.stringify(result));
   }
   if (!isDark) await page.emulateMedia({ colorScheme: 'light' });
 }

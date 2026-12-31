@@ -9,7 +9,7 @@ export const RULES = {
   // The four faults that refuse a pull request; e2e/design.spec.ts plants each of them
   'low-contrast': ['block', 'D2.3: text reaches 4.5:1, large text 3:1, in light and in dark'],
   'tiny-text': ['block', 'D3.1: sizes come from the theme, and nothing to read there is below 12 px'],
-  'undersized-ui-text': ['block', 'D3.1: the same fault as tiny-text, for links, buttons and labels: below 11 px'],
+  'undersized-ui-text': ['block', 'D3.1: the same fault as tiny-text, for links, buttons, labels, table cells and other short texts: below 11 px'],
   'nested-cards': ['block', 'The end of the design guide refuses cards inside cards'],
   'line-length': ['block', 'D3.3: lines of text are at most var(--reading) wide'],
 
@@ -82,6 +82,7 @@ export const RULES = {
  *   place   the selector, as the report prints it
  *   design  the rule of docs/design.md that allows it, for example D3.3
  *   reason  why it is right there
+ * This is the only place for one: an element that hides itself from the detector (data-impeccable-ignore) fails the check.
  * An exception that nothing needs any more fails the check, so this list never holds old ones.
  * @type {{ rule: string, page: string, place: string, design: string, reason: string }[]}
  */
