@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T05:10:25.121Z",
+  "at": "2026-12-31T05:11:10.754Z",
   "limit": null,
   "tickets": [
     {
@@ -246,13 +246,11 @@
       "repo": "volan",
       "issue": 63,
       "title": "The app starts on an emulator in the checks",
-      "kind": "running",
-      "reason": "running: platform-engineer on PR #157",
-      "also": [
-        "PR #157 is being changed"
-      ],
-      "state": "[\"running\",null,null,157,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T05:07:37.421Z"
+      "kind": "pr",
+      "reason": "PR #157 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,157,null,null,null,null,null]",
+      "since": "2026-12-31T05:11:10.754Z"
     },
     {
       "repo": "volan",
@@ -299,10 +297,10 @@
       "issue": 69,
       "title": "The played sign-in also serves the app",
       "kind": "pr",
-      "reason": "PR #169 is approved and waits to be merged; no ticket waits for its files",
+      "reason": "PR #169 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,169,null,null,null,null,null]",
-      "since": "2026-12-31T05:10:25.121Z"
+      "state": "[\"pr\",\"checks\",null,169,null,null,null,null,null]",
+      "since": "2026-12-31T05:11:10.754Z"
     },
     {
       "repo": "volan",
@@ -551,20 +549,20 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "same-file",
-      "reason": "same file as PR #157: `agents/settings.json`",
+      "reason": "same file as PR #173: `.github/dependabot.yml`",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/settings.json\",157,null,null,null,null,null]",
-      "since": "2026-12-31T04:58:06.160Z"
+      "state": "[\"same-file\",null,\".github/dependabot.yml\",173,null,null,null,null,null]",
+      "since": "2026-12-31T05:11:10.754Z"
     },
     {
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "same-file",
-      "reason": "same file as ticket #147: `agents/held-updates.json`",
+      "reason": "same file as PR #173: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,147,null,null,null,null]",
-      "since": "2026-12-31T05:09:31.788Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",173,null,null,null,null,null]",
+      "since": "2026-12-31T05:11:10.754Z"
     },
     {
       "repo": "volan",
@@ -600,21 +598,21 @@
       "repo": "volan",
       "issue": 146,
       "title": "Only the job that needs everything saves the Maven cache",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to start",
+      "kind": "running",
+      "reason": "running: platform-engineer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T05:10:25.121Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T05:11:10.754Z"
     },
     {
       "repo": "volan",
       "issue": 147,
       "title": "[deps] Keep jOOQ at 3.20.3, the version quarkus-jooq 2.2.0 is paired with",
-      "kind": "running",
-      "reason": "running: backend-developer",
+      "kind": "pr",
+      "reason": "PR #173 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T05:10:25.121Z"
+      "state": "[\"pr\",\"checks\",null,173,null,null,null,null,null]",
+      "since": "2026-12-31T05:11:10.754Z"
     },
     {
       "repo": "volan",
@@ -661,10 +659,10 @@
       "issue": 167,
       "title": "[deps] Hold jOOQ at 3.20.3 until quarkus-jooq moves with it",
       "kind": "same-file",
-      "reason": "same file as ticket #147: `agents/held-updates.json`",
+      "reason": "same file as PR #173: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,147,null,null,null,null]",
-      "since": "2026-12-31T05:09:31.788Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",173,null,null,null,null,null]",
+      "since": "2026-12-31T05:11:10.754Z"
     },
     {
       "repo": "volan",
