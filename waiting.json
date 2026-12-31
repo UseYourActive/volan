@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:00:27.519Z",
+  "at": "2026-12-31T06:02:02.058Z",
   "limit": null,
   "tickets": [
     {
@@ -240,11 +240,11 @@
       "repo": "volan",
       "issue": 63,
       "title": "The app starts on an emulator in the checks",
-      "kind": "pr",
-      "reason": "PR #157 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,157,null,null,null,null,null]",
-      "since": "2026-12-31T05:57:52.022Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T06:02:02.058Z"
     },
     {
       "repo": "volan",
@@ -522,11 +522,11 @@
       "repo": "volan",
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
-      "kind": "same-file",
-      "reason": "same file as PR #157: `agents/settings.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/settings.json\",157,null,null,null,null,null]",
-      "since": "2026-12-31T05:44:20.909Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T06:02:02.058Z"
     },
     {
       "repo": "volan",
