@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T09:47:51.979Z",
+  "at": "2026-12-31T09:51:12.569Z",
   "limit": null,
   "tickets": [
     {
@@ -430,11 +430,11 @@
       "repo": "volan",
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
-      "kind": "pr",
-      "reason": "PR #214 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,214,null,null,null,null,null]",
-      "since": "2026-12-31T09:46:12.917Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T09:51:12.569Z"
     },
     {
       "repo": "volan",
