@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:58:44.304Z",
+  "at": "2026-12-31T06:59:31.803Z",
   "limit": null,
   "tickets": [
     {
@@ -369,12 +369,12 @@
       "issue": 80,
       "title": "The service knows the phones of a person",
       "kind": "running",
-      "reason": "running: code-reviewer on PR #192",
+      "reason": "running: security-reviewer on PR #192",
       "also": [
-        "next: examiner starts for a review"
+        "PR #192 is being changed"
       ],
-      "state": "[\"running\",null,null,192,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T06:58:44.304Z"
+      "state": "[\"running\",null,null,192,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T06:59:31.803Z"
     },
     {
       "repo": "volan",
@@ -431,10 +431,10 @@
       "issue": 86,
       "title": "Each release brings the signed app",
       "kind": "pr",
-      "reason": "PR #189 is approved and waits to be merged; 4 tickets wait for its files",
+      "reason": "PR #189 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,189,null,null,null,null,null]",
-      "since": "2026-12-31T06:58:44.304Z"
+      "state": "[\"pr\",\"checks\",null,189,null,null,null,null,null]",
+      "since": "2026-12-31T06:59:31.803Z"
     },
     {
       "repo": "volan",
