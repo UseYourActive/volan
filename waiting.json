@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:56:14.606Z",
+  "at": "2026-12-31T06:57:24.112Z",
   "limit": null,
   "tickets": [
     {
@@ -368,14 +368,14 @@
       "repo": "volan",
       "issue": 80,
       "title": "The service knows the phones of a person",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,192,null,null,null,null,null]",
-      "since": "2026-12-31T06:56:14.606Z"
+      "state": "[\"next\",null,null,192,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T06:57:24.112Z"
     },
     {
       "repo": "volan",
