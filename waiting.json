@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T22:32:51.129Z",
+  "at": "2026-12-31T22:33:34.720Z",
   "limit": null,
   "tickets": [
     {
@@ -514,11 +514,11 @@
       "repo": "volan",
       "issue": 330,
       "title": "Fix SonarQube rule jssecurity:S5131: Reflected XSS via unsanitized user input",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to start",
+      "kind": "running",
+      "reason": "running: frontend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T22:32:51.129Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T22:33:34.720Z"
     },
     {
       "repo": "volan",
