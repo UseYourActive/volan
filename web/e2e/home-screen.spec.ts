@@ -53,26 +53,27 @@ const covered = (page: Page) =>
   page.evaluate(
     ([top, bottom]) => {
       const found: string[] = [];
-      const look = (name: string, { x, y, width, height }: DOMRect) => {
+      const look = (of: Element, name: string, { x, y, width, height }: DOMRect) => {
         if (width === 0 || height === 0 || y + height <= 0 || y >= innerHeight) return;
         const inStrip = [
           [Math.max(y, 0), Math.min(y + height, top)],
           [Math.max(y, innerHeight - bottom), Math.min(y + height, innerHeight)],
         ].filter(([from = 0, to = 0]) => to - from > 0.5);
         for (const [from = 0, to = 0] of inStrip) {
-          // The strip in the colour of the page belongs to the body; whatever else is hit there can be seen
+          // Below the strip in the colour of the page the body is hit, and where a list cuts it off, what lies behind the list
           const hit = document.elementFromPoint(Math.min(Math.max(x + width / 2, 0), innerWidth - 1), (from + to) / 2);
-          if (hit !== document.body) found.push(`${name} at ${Math.round(y)} to ${Math.round(y + height)}`);
+          const seen = hit && hit !== document.body && (of.contains(hit) || hit.contains(of));
+          if (seen) found.push(`${name} at ${Math.round(y)} to ${Math.round(y + height)}`);
         }
       };
       for (const e of document.querySelectorAll('a, button, select, input, summary, [role="option"]'))
-        look(e.outerHTML.slice(0, 80), e.getBoundingClientRect());
+        look(e, e.outerHTML.slice(0, 80), e.getBoundingClientRect());
       const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       for (let node = texts.nextNode(); node; node = texts.nextNode()) {
-        if (!node.textContent?.trim()) continue;
+        if (!node.textContent?.trim() || !node.parentElement) continue;
         const range = document.createRange();
         range.selectNodeContents(node);
-        for (const box of range.getClientRects()) look(node.textContent.trim(), box);
+        for (const box of range.getClientRects()) look(node.parentElement, node.textContent.trim(), box);
       }
       return found;
     },
