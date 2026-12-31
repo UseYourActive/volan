@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T04:58:53.442Z",
+  "at": "2026-12-31T05:04:12.555Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 30,
       "title": "Open a car and change it",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run to repair failed checks",
+      "kind": "next",
+      "reason": "next: backend-developer starts to repair failed checks",
       "also": [],
-      "state": "[\"no-free-place\",null,null,172,null,null,null,null,null]",
-      "since": "2026-12-31T04:58:06.160Z"
+      "state": "[\"next\",null,null,172,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T05:04:12.555Z"
     },
     {
       "repo": "volan",
