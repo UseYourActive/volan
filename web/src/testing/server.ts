@@ -1,10 +1,10 @@
-import { provideRouter } from '@angular/router';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { SETTINGS } from '../app/core/settings';
 import type { Car, Order } from '../app/core/api/api';
 
 /** The surroundings of a component in a test. The real sign-in is never asked. */
 export const surroundings = [
-  provideRouter([{ path: '**', children: [] }]),
+  provideRouter([{ path: '**', children: [] }], withComponentInputBinding()),
   { provide: SETTINGS, useValue: { signIn: { authority: 'http://login', clientId: 'web' } } },
 ];
 

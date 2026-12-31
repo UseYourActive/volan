@@ -4,6 +4,14 @@
   overflow-wrap: anywhere;
 }
 
+/* The whole height of a finger, also for a short name */
+.name a {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--touch);
+  min-height: var(--touch);
+}
+
 /* It is there before it says something, or a screen reader stays silent; until then it takes no room */
 .added {
   margin: 0;

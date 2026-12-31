@@ -16,6 +16,16 @@ export const routes: Routes = [
     title: title((t) => t.newCar.title),
     loadComponent: () => import('./features/cars/new-car-page'),
   },
+  {
+    path: 'cars/:carId',
+    title: title((t) => t.car.title),
+    loadComponent: () => import('./features/cars/car-page'),
+  },
+  {
+    path: 'cars/:carId/edit',
+    title: title((t) => t.editCar.title),
+    loadComponent: () => import('./features/cars/edit-car-page'),
+  },
   { path: 'orders', title: title((t) => t.orders.title), loadComponent: () => import('./features/orders/orders-page') },
   {
     path: 'orders/new',

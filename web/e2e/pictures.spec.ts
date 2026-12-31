@@ -57,6 +57,45 @@ test('pictures of a new car', async ({ page }, info) => {
   await take('car-added');
 });
 
+test('pictures of one car and its form', async ({ page }, info) => {
+  const take = (name: string) =>
+    page.screenshot({ path: `test-results/pictures/${name}-${info.project.name}.png`, animations: 'disabled' });
+  await signIn(page, 'Anna', 'cars');
+  const open = (name: string) => page.getByRole('link', { name, exact: true }).first().click();
+  await open('Trailer');
+  await expect(page.getByText('Only the name is known')).toBeVisible();
+  await take('car-only-name');
+  await page.getByRole('link', { name: 'All cars' }).click();
+  await open('Donaudampfschifffahrtselektrizitaetenhauptbetriebswerkwagens');
+  await expect(page.getByRole('definition')).toHaveCount(5);
+  await take('car-longest-name');
+  await page.getByRole('link', { name: 'All cars' }).click();
+  await open('Family car');
+  await expect(page.getByRole('definition')).toHaveCount(5);
+  await take('car');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('car-dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.getByRole('link', { name: 'Change the car' }).click();
+  await expect(page.getByLabel('Name')).toHaveValue('Family car');
+  await take('edit-car');
+  await page.getByLabel('Year').fill('1');
+  await page.getByRole('combobox', { name: 'Fuel' }).click();
+  await expect(page.getByRole('option', { name: 'CNG' })).toBeVisible();
+  await take('edit-car-fuel');
+  await page.getByRole('option', { name: 'CNG' }).click();
+  await page.getByLabel('Language').selectOption('Български');
+  await page.getByRole('button', { name: 'Запази промените' }).click();
+  await expect(page.getByText(/Напишете година/)).toBeVisible();
+  await take('edit-car-wrong-bg');
+});
+
+test('a picture of a car that does not exist', async ({ page }, info) => {
+  await signIn(page, 'Anna', 'cars/unknown');
+  await expect(page.getByRole('alert')).toBeVisible();
+  await page.screenshot({ path: `test-results/pictures/car-unknown-${info.project.name}.png`, animations: 'disabled' });
+});
+
 test('a picture of the sign-in while it is being opened', async ({ page }, info) => {
   await page.route('**/.well-known/openid-configuration', () => undefined); // never answered
   await page.goto('/app/');

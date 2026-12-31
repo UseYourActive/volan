@@ -2,6 +2,8 @@ package com.volan.garage.testing;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import org.jooq.DSLContext;
 
 /** Lets tests start fresh and look at what was written. */
@@ -20,6 +22,21 @@ public class Database {
 
   public int count(final String table) {
     return db.fetchCount(org.jooq.impl.DSL.table(org.jooq.impl.DSL.name(table)));
+  }
+
+  /** A car as the service wrote it before it knew make, model, year and fuel. */
+  public void insertCarFromBefore(final UUID carId, final String ownerId, final String name) {
+    db.execute(
+        "INSERT INTO t_car (car_id, owner_id, idempotency_key, name, created_at)"
+            + " VALUES (?, ?, 'click-from-before', ?, now())",
+        carId,
+        ownerId,
+        name);
+  }
+
+  /** Every column of every car, to see that nothing changed. */
+  public List<Map<String, Object>> cars() {
+    return db.fetch("SELECT * FROM t_car ORDER BY position").intoMaps();
   }
 
   /** The events about one order, in the order they will be sent. */

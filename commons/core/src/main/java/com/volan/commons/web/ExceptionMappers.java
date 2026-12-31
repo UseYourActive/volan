@@ -2,8 +2,10 @@ package com.volan.commons.web;
 
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.exc.MismatchedInputException;
+import com.fasterxml.jackson.databind.exc.ValueInstantiationException;
 import com.volan.commons.error.BusinessException;
 import com.volan.commons.error.ConflictException;
+import com.volan.commons.error.InvalidFieldException;
 import com.volan.commons.error.NotFoundException;
 import com.volan.commons.error.Problem;
 import com.volan.commons.error.SystemUnavailableException;
@@ -28,6 +30,7 @@ public final class ExceptionMappers {
 
   private static final Logger LOG = Logger.getLogger(ExceptionMappers.class);
 
+  private static final String BREAKS_THE_CONTRACT = "The request breaks the contract.";
   private static final int UNPROCESSABLE = 422;
   private static final int RETRY_AFTER_SECONDS = 10;
 
@@ -62,6 +65,16 @@ public final class ExceptionMappers {
     }
   }
 
+  /** Nearer than the one for every refusal, so it is asked first. */
+  @Provider
+  public static class OnInvalidField implements ExceptionMapper<InvalidFieldException> {
+    @Override
+    public Response toResponse(final InvalidFieldException e) {
+      final var errors = List.of(new Problem.Field(e.field(), e.getMessage()));
+      return problem(400, e.code().name(), BREAKS_THE_CONTRACT, errors).build();
+    }
+  }
+
   @Provider
   public static class OnSystemUnavailable implements ExceptionMapper<SystemUnavailableException> {
     @Override
@@ -82,7 +95,7 @@ public final class ExceptionMappers {
               .map(v -> new Problem.Field(lastPart(v), v.getMessage()))
               .sorted(Comparator.comparing(Problem.Field::field))
               .toList();
-      return problem(400, "INVALID_REQUEST", "The request breaks the contract.", errors).build();
+      return problem(400, "INVALID_REQUEST", BREAKS_THE_CONTRACT, errors).build();
     }
 
     private static String lastPart(final ConstraintViolation<?> violation) {
@@ -102,15 +115,19 @@ public final class ExceptionMappers {
   public static class OnUnfitting implements ExceptionMapper<MismatchedInputException> {
     @Override
     public Response toResponse(final MismatchedInputException e) {
-      final List<Problem.Field> errors =
-          e.getPath().stream()
-              .map(JsonMappingException.Reference::getFieldName)
-              .filter(Objects::nonNull)
-              .reduce((_, last) -> last)
-              .map(field -> List.of(new Problem.Field(field, "does not fit the contract")))
-              .orElse(List.of());
-      return problem(400, "INVALID_REQUEST", "The request breaks the contract.", errors).build();
+      return unfitting(e);
     }
+  }
+
+  private static Response unfitting(final JsonMappingException e) {
+    final List<Problem.Field> errors =
+        e.getPath().stream()
+            .map(JsonMappingException.Reference::getFieldName)
+            .filter(Objects::nonNull)
+            .reduce((_, last) -> last)
+            .map(field -> List.of(new Problem.Field(field, "does not fit the contract")))
+            .orElse(List.of());
+    return problem(400, "INVALID_REQUEST", BREAKS_THE_CONTRACT, errors).build();
   }
 
   @Provider
@@ -154,6 +171,10 @@ public final class ExceptionMappers {
       final int status = e.getResponse().getStatus();
       if (status >= 500) {
         return unexpected(e);
+      }
+      // A word that an enum of the contract does not have: the framework hides it in here.
+      if (e.getCause() instanceof final ValueInstantiationException unknownWord) {
+        return unfitting(unknownWord);
       }
       return problem(status, "HTTP_" + status, "The request cannot be handled.").build();
     }

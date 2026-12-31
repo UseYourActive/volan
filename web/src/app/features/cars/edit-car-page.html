@@ -1,0 +1,21 @@
+<p>
+  @if (missing()) {
+    <a routerLink="/cars">{{ t().car.back }}</a>
+  } @else {
+    <a [routerLink]="['/cars', carId()]">{{ t().editCar.back }}</a>
+  }
+</p>
+<h1>{{ t().editCar.title }}</h1>
+@if (car.isLoading()) {
+  <app-loading [text]="t().car.loading" />
+} @else if (car.error()) {
+  <app-problem [error]="car.error()" [canRepeat]="!missing()" (again)="car.reload()" />
+} @else if (car.hasValue()) {
+  <app-car-form
+    [car]="car.value()"
+    [button]="working() ? t().editCar.saving : t().editCar.save"
+    [working]="working()"
+    [problem]="problem()"
+    (send)="save($event)"
+  />
+}

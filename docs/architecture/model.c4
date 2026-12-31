@@ -13,7 +13,7 @@ specification {
 
 model {
   member = person 'Member' {
-    description 'Adds cars and sees their own'
+    description 'Adds and changes cars and sees their own'
   }
   customer = person 'Customer' {
     description 'Places, sees and cancels orders'
@@ -75,7 +75,7 @@ model {
     description 'Sends parcels'
   }
 
-  member -> volan.web 'Adds and sees cars'
+  member -> volan.web 'Adds, sees and changes cars'
   customer -> volan.web 'Orders'
   support -> volan.web 'Looks up orders'
   volan.web -> login 'Leads people to it, gets a token'
@@ -89,7 +89,7 @@ model {
   volan.orders -> catalog 'Asks for prices'
   volan.orders -> login 'Reads its keys to check tokens'
   volan.orders -> volan.flags 'Reads whether cancelling is on, from a mounted file'
-  volan.orders -[event]-> volan.events 'Car added; order placed, cancelled, shipped'
+  volan.orders -[event]-> volan.events 'Car added, changed; order placed, cancelled, shipped'
   volan.events -[event]-> shipping 'What to send'
   shipping -[event]-> volan.events 'Parcel sent'
   volan.events -[event]-> volan.orders 'Parcel sent'
