@@ -16,8 +16,20 @@ jobs:
         with:
           node-version: 24
       - name: Tests of the agents' tools
-        run: node --test "tools/**/*.test.mjs"
+        # The second reporter writes for SonarQube which lines the tests ran; the first one is for people
+        run: >
+          node --test --experimental-test-coverage --test-coverage-exclude="**/*.test.mjs"
+          --test-reporter=spec --test-reporter-destination=stdout
+          --test-reporter=lcov --test-reporter-destination="$RUNNER_TEMP/lcov.info"
+          "tools/**/*.test.mjs"
         env:
           TARGET_REPOSITORY: somebody/another # agent sessions set it, so the tests must pass with it too
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sonar-devtools # for the job sonarqube in checks.yml, so that nothing is built or tested twice
+          path: ${{ runner.temp }}/lcov.info
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: true # by a second attempt of this run
       - name: Workflows
         run: docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint@sha256:887a259a5a534f3c4f36cb02dca341673c6089431057242cdc931e9f133147e9 -color

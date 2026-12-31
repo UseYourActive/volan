@@ -2,8 +2,6 @@
 name: Build test-data-generator
 on:
   workflow_call:
-    secrets:
-      SONAR_TOKEN: { required: false }
 permissions:
   contents: read
 defaults:
@@ -16,7 +14,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # SonarQube compares with main
           persist-credentials: false
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
@@ -41,16 +38,16 @@ jobs:
           path: test-data-generator/test-results.json
           retention-days: 7
           if-no-files-found: ignore
-      - name: SonarQube
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}
-        run: |
-          # Without an account, and in a pull request of Dependabot, there is no key
-          if [ -z "$SONAR_TOKEN" ] || [ -z "$SONAR_ORGANIZATION" ]; then echo "SonarQube is not set up for this run"; exit 0; fi
-          mvn -B -ntp org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar \
-            "-Dsonar.organization=$SONAR_ORGANIZATION" "-Dsonar.projectKey=${GITHUB_REPOSITORY/\//_}_test-data-generator" \
-            -Dsonar.host.url=https://sonarcloud.io -Dsonar.qualitygate.wait=true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sonar-test-data-generator # for the job sonarqube in checks.yml, so that nothing is built or tested twice
+          path: |
+            test-data-generator/**/target/classes
+            test-data-generator/**/target/test-classes
+            test-data-generator/**/target/site/jacoco/jacoco.xml
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: true # by a second attempt of this run
   mutation:
     # Do the tests notice a mistake? Only for the classes that a pull request changes; weekly-test-data-generator.yml tries all.
     if: github.event_name == 'pull_request'
