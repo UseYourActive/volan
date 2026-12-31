@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:06:36.605Z",
+  "at": "2026-12-31T17:07:30.814Z",
   "limit": null,
   "tickets": [
     {
@@ -348,11 +348,11 @@
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as PR #337: `.github/dependency-review.yml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T16:58:44.521Z"
+      "state": "[\"same-file\",null,\".github/dependency-review.yml\",337,null,null,null,null,null]",
+      "since": "2026-12-31T17:07:30.814Z"
     },
     {
       "repo": "volan",
@@ -630,11 +630,11 @@
       "repo": "volan",
       "issue": 324,
       "title": "A service gets a token from Keycloak that opens only the events",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to continue",
+      "kind": "running",
+      "reason": "running: platform-engineer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T17:06:36.605Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T17:07:30.814Z"
     },
     {
       "repo": "volan",
@@ -700,11 +700,11 @@
       "repo": "volan",
       "issue": 332,
       "title": "Take over data from CarDiary, Drivvo or a spreadsheet",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T17:06:36.605Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T17:07:30.814Z"
     },
     {
       "repo": "volan",
