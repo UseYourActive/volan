@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:35:32.534Z",
+  "at": "2026-12-31T10:40:22.305Z",
   "limit": null,
   "tickets": [
     {
@@ -158,11 +158,14 @@
       "repo": "volan",
       "issue": 67,
       "title": "Calls of the app are generated from the contract",
-      "kind": "pr",
-      "reason": "PR #225 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,225,null,null,null,null,null]",
-      "since": "2026-12-31T10:34:46.587Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"no-free-place\",null,null,225,null,null,null,null,null]",
+      "since": "2026-12-31T10:40:22.305Z"
     },
     {
       "repo": "volan",
@@ -381,50 +384,50 @@
       "issue": 110,
       "title": "Keep a new car that was typed when the sign-in runs out",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:34:46.587Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T10:40:22.305Z"
     },
     {
       "repo": "volan",
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:34:46.587Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T10:40:22.305Z"
     },
     {
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:34:46.587Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T10:40:22.305Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:34:46.587Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T10:40:22.305Z"
     },
     {
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:34:46.587Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T10:40:22.305Z"
     },
     {
       "repo": "volan",
@@ -441,10 +444,10 @@
       "issue": 153,
       "title": "Values of Google that come later reach the Keycloak on the laptop",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:34:46.587Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T10:40:22.305Z"
     },
     {
       "repo": "volan",
@@ -453,7 +456,7 @@
       "kind": "running",
       "reason": "running: examiner on PR #221",
       "also": [
-        "no free place for its next run for a review"
+        "next: security-reviewer starts for a review"
       ],
       "state": "[\"running\",null,null,221,null,null,null,\"examiner\",null]",
       "since": "2026-12-31T10:35:32.534Z"
@@ -463,10 +466,10 @@
       "issue": 196,
       "title": "No address of a blocked person in the log of Keycloak",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:34:46.587Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T10:40:22.305Z"
     },
     {
       "repo": "volan",
@@ -483,10 +486,10 @@
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:34:46.587Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T10:40:22.305Z"
     },
     {
       "repo": "volan",
