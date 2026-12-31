@@ -64,6 +64,18 @@ td {
   border-bottom: var(--line);
 }
 
+/* It reaches over the column of the prices, or its words would make that one wider than any price */
+.table-frame .month .sum {
+  position: relative;
+
+  span {
+    position: absolute;
+    inset-block-end: var(--space-1);
+    inset-inline-end: var(--space-2);
+    white-space: nowrap;
+  }
+}
+
 /* The whole height of a finger; every value stands on the line of its title */
 .title {
   display: inline-flex;
@@ -137,6 +149,10 @@ tr:last-child .what::before {
 
   .table-frame :is(th, td):last-child {
     padding-inline-end: 0;
+  }
+
+  .table-frame .month .sum span {
+    inset-inline-end: 0;
   }
 }
 

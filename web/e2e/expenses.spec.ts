@@ -81,7 +81,7 @@ test('a repair is noted, seen in both lists, corrected and deleted, with the key
   await looksRight(page);
   await tabTo(page, kind);
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('option')).toHaveCount(8);
+  await expect(page.getByRole('listbox').getByRole('option')).toHaveCount(8);
   await looksRight(page);
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
@@ -174,11 +174,6 @@ test('the address keeps the choice: after a reload, and with the back button', a
   await expect(row(page, PARKING.title)).toHaveCount(0);
   await expect(row(page, TITLE)).toBeVisible();
   expect(new URL(page.url()).search).toBe('?show=history');
-  await page.reload();
-  await expect(row(page, TITLE)).toBeVisible();
-  await expect(chosen(page)).toHaveText('Service history');
-  await expect(row(page, PARKING.title)).toHaveCount(0);
-
   await link(page, TITLE).click();
   await expect(page.getByLabel('What it was for')).toHaveValue(TITLE);
   await page.goBack();
@@ -189,6 +184,11 @@ test('the address keeps the choice: after a reload, and with the back button', a
   await expect(chosen(page)).toHaveText('All');
   await expect(row(page, PARKING.title)).toBeVisible();
   await page.goForward();
+  await expect(chosen(page)).toHaveText('Service history');
+  await expect(row(page, PARKING.title)).toHaveCount(0);
+
+  await page.reload();
+  await expect(row(page, TITLE)).toBeVisible();
   await expect(chosen(page)).toHaveText('Service history');
   await expect(row(page, PARKING.title)).toHaveCount(0);
 });

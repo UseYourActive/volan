@@ -133,7 +133,7 @@ export default class ExpensesPage {
     const price = this.language.money(totalCents);
     // A value that is not known goes together with its dot
     const line = (...values: string[]) => values.filter(Boolean).join(' · ');
-    const [when, who] = [line(day, kilometres), line(kindName, workshop)];
+    const [when, who] = [line(day, kilometres.replaceAll(' ', '\u00a0')), line(kindName, workshop)];
     return { expenseId, title, kind: kindName, day, kilometres, workshop, note, price, when, who };
   }
 }

@@ -17,9 +17,7 @@
       <mat-label>{{ t().expenseForm.title }}</mat-label>
       <input #field matInput required formControlName="title" autocomplete="off" />
       <mat-hint>{{ t().expenseForm.titleHint }}</mat-hint>
-      <mat-error>
-        {{ form.controls.title.hasError('long') ? t().expenseForm.titleTooLong : t().expenseForm.titleMissing }}
-      </mat-error>
+      <mat-error>{{ titleError() }}</mat-error>
     </mat-form-field>
   </div>
   <!-- In the document itself they change places, so that the Tab key follows what is seen -->

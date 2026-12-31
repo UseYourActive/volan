@@ -45,7 +45,9 @@
           <tr class="month">
             <th scope="rowgroup">{{ month.name }}</th>
             <td class="wide" colspan="3"></td>
-            <td class="number">{{ month.sum }}</td>
+            <td class="sum">
+              <span>{{ month.sum }}</span>
+            </td>
           </tr>
           @for (row of month.rows; track row.expenseId) {
             <tr>

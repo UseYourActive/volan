@@ -112,6 +112,11 @@ export class ExpenseForm implements OnInit {
     this.draft()?.open(this.form);
   }
 
+  protected titleError(): string {
+    const { titleMissing, titleTooLong } = this.t().expenseForm;
+    return this.form.controls.title.hasError('long') ? titleTooLong : titleMissing;
+  }
+
   protected dayError(): string {
     const { dayMissing, dayTooLate, yearWrong } = this.t().fillForm;
     const { day } = this.form.controls;
