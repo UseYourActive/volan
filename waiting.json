@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:10:04.505Z",
+  "at": "2026-12-31T17:12:44.803Z",
   "limit": null,
   "tickets": [
     {
@@ -735,6 +735,96 @@
       "also": [],
       "state": "[\"idea\",null,null,null,null,null,null,null,null]",
       "since": "2026-12-31T16:55:27.819Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 338,
+      "title": "The service checks and saves many fills of a car at once, without doubles",
+      "kind": "same-file",
+      "reason": "same file as PR #309: `api-gateway/routes.json`",
+      "also": [],
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",309,null,null,null,null,null]",
+      "since": "2026-12-31T17:12:44.803Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 339,
+      "title": "See the imports of a car and take one back, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #338",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[338],null,null,null]",
+      "since": "2026-12-31T17:12:44.803Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 340,
+      "title": "The service also takes over expenses, service history and papers",
+      "kind": "waits-for",
+      "reason": "waits for ticket #338, #339",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[338,339],null,null,null]",
+      "since": "2026-12-31T17:12:44.803Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 341,
+      "title": "The web client reads CSV files, with their days, numbers and leva",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
+      "also": [],
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T17:12:44.803Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 342,
+      "title": "Take over fuel from a CSV file: choose columns, look, confirm",
+      "kind": "waits-for",
+      "reason": "waits for ticket #338, #339, #341, #298",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[338,339,341,298],null,null,null]",
+      "since": "2026-12-31T17:12:44.803Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 343,
+      "title": "Take over expenses, service history and papers from a CSV file",
+      "kind": "waits-for",
+      "reason": "waits for ticket #340, #342, #51",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[340,342,51],null,null,null]",
+      "since": "2026-12-31T17:12:44.803Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 344,
+      "title": "Earlier imports of a car, and taking one back, in the client",
+      "kind": "waits-for",
+      "reason": "waits for ticket #339, #342",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[339,342],null,null,null]",
+      "since": "2026-12-31T17:12:44.803Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 345,
+      "title": "Owner: how an export of CarDiary or Drivvo is built",
+      "kind": "needs-owner",
+      "reason": "needs the owner",
+      "also": [],
+      "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T17:12:44.803Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 346,
+      "title": "Exports of CarDiary and Drivvo are recognised",
+      "kind": "waits-for",
+      "reason": "waits for ticket #345, #343, #344",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[345,343,344],null,null,null]",
+      "since": "2026-12-31T17:12:44.803Z"
     }
   ]
 }
