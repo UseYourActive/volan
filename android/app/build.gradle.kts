@@ -23,6 +23,8 @@ android {
         // release.yml hands them over from CHANGELOG.md; what is built elsewhere is no release
         versionCode = providers.gradleProperty("appVersionCode").map(String::toInt).getOrElse(1)
         versionName = providers.gradleProperty("appVersionName").getOrElse("0.1.0")
+        // AppAuth asks for it, although the manifest leaves its receiver out: SignInAnswerActivity takes the answer
+        manifestPlaceholders["appAuthRedirectScheme"] = "unused"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -134,6 +136,7 @@ tasks.register("fetchEmulatorLibraries") {
 dependencies {
     implementation(platform(libs.compose.bom))
     implementation(libs.activity.compose)
+    implementation(libs.appauth)
     implementation(libs.compose.material3)
     implementation(libs.coroutines.core)
     implementation(libs.okhttp)

@@ -12,7 +12,7 @@ checked: 2026-12-31
 
 To be sure that the file comes from this project, [check its origin](../../android/README.md#install-a-release) on a computer before you open it.
 
-**It worked when:** the phone shows "Volan" among its apps, and it opens.
+**It worked when:** the phone shows "Volan" among its apps, and it opens. At the first start it asks for the address at which you open Volan in the browser.
 
 **If it did not:**
 

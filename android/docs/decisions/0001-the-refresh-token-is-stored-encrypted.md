@@ -1,0 +1,38 @@
+---
+status: accepted
+date: 2026-12-31
+---
+# The app stores its refresh token, encrypted with a key of the phone
+
+## Problem
+
+The web client keeps its tokens [only in memory](../../../web/docs/decisions/0002-tokens-only-in-memory.md) and asks the sign-in again after a reload. An app cannot do that: Android ends it whenever it needs the memory, and a reminder that arrives overnight finds nobody who could sign in.
+
+## What matters
+
+1. A stolen token
+2. Still signed in after a restart of the phone
+3. Little code of our own around the sign-in
+
+## Decision
+
+- The refresh token, and only it, is stored. It MUST be encrypted (AES-GCM) with a key that was made in the Android Keystore and never leaves it
+- The access token and the ID token MUST stay in memory
+- Everything about the person stands in the file `person` of the app, and signing out removes that file before the browser opens
+- The protocol is done by the library AppAuth 0.11.1. Our own part is `SignInAnswerActivity`: the library ends a running sign-in for any answer, also one that another app sent, and takes a refusal without looking at its `state`
+
+An app differs from a page here: other apps cannot read its files, no foreign script runs in it, and nothing of it gets into a [backup](../../app/src/main/res/xml/data_extraction_rules.xml).
+
+## Rejected
+
+- **Only in memory, as in the web client.** Good, because nothing can be taken from the phone. Bad, because the browser opens at almost every start, and no alert could ask for its text.
+- **`EncryptedSharedPreferences`.** Good, because it is ready. Bad, because Google has deprecated it, and it encrypts with the same key of the Keystore as our 20 lines.
+- **A key that needs a fingerprint for each use.** Good, because a phone that lies open gives nothing away. Bad, because the app could not refresh in the background.
+
+## Price
+
+Whoever takes over the running app or the whole phone can use the token until the person signs out. AppAuth has had no new version since 2021; it is small, and we would have to look after a fault in it ourselves.
+
+## Look again when
+
+The app opens a car: then a fingerprint before that is worth its price.
