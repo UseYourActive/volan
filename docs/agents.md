@@ -191,4 +191,17 @@ Every run leaves a record on the branch `agent-runs`: role, repository, ticket, 
 
 ## Changing the agents
 
-Roles are in `agents/roles/`, one file each; tools they may use are named there and defined in `agents/mcp.json`. A change here affects every repository at once, so it goes through a pull request like any other, with the tests in `tools/`.
+Roles are in `agents/roles/`, one file each; tools they may use are named there and defined in `agents/mcp.json`. The extra tools, all free:
+
+| Tool | What for | Roles |
+| --- | --- | --- |
+| `angular` | The rules and documents of the Angular version in `web/` | Frontend developer |
+| `context7` | Documents of every other library; its free plan has 1,000 calls a month | Builders, architect, debugger, writers of documents and tests, domain specialist, improver |
+| `devtools` | Why a page is slow or keeps memory | UI tester |
+| `likec4` | The model of the architecture | Architect, writers of documents |
+| `playwright` | Uses the pages in a browser | UI tester, designer |
+| `sonarqube` | What SonarQube found; only when the project has a token for it | Backend and frontend developer, debugger |
+
+`devtools` sends no usage statistics and no addresses of pages to Google. A new tool also goes into both lists of `.github/workflows/agent.yml`; a test compares them.
+
+A change here affects every repository at once, so it goes through a pull request like any other, with the tests in `tools/`.
