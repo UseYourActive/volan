@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:19:44.444Z",
+  "at": "2026-12-31T10:20:30.558Z",
   "limit": null,
   "tickets": [
     {
@@ -151,16 +151,6 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[55,44,49,51],null,null,null]",
       "since": "2026-12-31T00:34:13.452Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 64,
-      "title": "Owner: the gate guard also watches tests in Kotlin",
-      "kind": "needs-owner",
-      "reason": "needs the owner",
-      "also": [],
-      "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T10:18:02.520Z"
     },
     {
       "repo": "volan",
