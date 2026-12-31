@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T22:42:14.086Z",
+  "at": "2026-12-31T22:42:57.830Z",
   "limit": null,
   "tickets": [
     {
@@ -57,12 +57,12 @@
       "issue": 71,
       "title": "The app shows what ends next and the cars, also without a connection",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #428",
+      "reason": "running: examiner on PR #428",
       "also": [
         "PR #428 is being changed"
       ],
-      "state": "[\"running\",null,null,428,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T22:38:21.154Z"
+      "state": "[\"running\",null,null,428,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T22:42:57.830Z"
     },
     {
       "repo": "volan",
@@ -350,11 +350,13 @@
       "repo": "volan",
       "issue": 299,
       "title": "A menu at the side or at the bottom, and a page for signing in, in the new look",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to solve a merge conflict",
-      "also": [],
-      "state": "[\"next\",null,null,404,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T22:42:14.086Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #404",
+      "also": [
+        "PR #404 is being changed"
+      ],
+      "state": "[\"running\",null,null,404,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T22:42:57.830Z"
     },
     {
       "repo": "volan",
