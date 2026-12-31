@@ -37,9 +37,14 @@ public class AuditFilter implements ContainerResponseFilter {
     final Principal user = request.getSecurityContext().getUserPrincipal();
     LOG.infof(
         "user=%s action=%s path=/%s status=%d",
-        user == null ? "-" : user.getName(),
+        user == null ? "-" : oneLine(user.getName()),
         request.getMethod(),
-        request.getUriInfo().getPath().replaceFirst("^/", ""),
+        oneLine(request.getUriInfo().getPath().replaceFirst("^/", "")),
         response.getStatus());
+  }
+
+  /** A line break in an address would let a caller write audit lines of their own. */
+  private static String oneLine(final String text) {
+    return text.replaceAll("[\n\r]", "_");
   }
 }

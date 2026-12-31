@@ -84,7 +84,10 @@ public class TestIdentity implements QuarkusTestResourceLifecycleManager {
 
   private static Path publicKeys(final KeyPair pair) throws IOException {
     final RSAPublicKey key = (RSAPublicKey) pair.getPublic();
-    final Path file = Files.createTempFile("test-identity", ".json");
+    // Not in the folder for temporary files, which everybody on the computer may write to
+    final Path file =
+        Files.createTempFile(
+            Files.createDirectories(Path.of("target")).toAbsolutePath(), "test-identity", ".json");
     file.toFile().deleteOnExit();
     return Files.writeString(
         file,
