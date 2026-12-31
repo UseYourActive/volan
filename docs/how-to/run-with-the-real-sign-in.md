@@ -18,7 +18,7 @@ The choice is remembered: from now on `node tools/local/cluster.mjs up` is enoug
 
 | What you do | People and cars |
 | --- | --- |
-| `up` again, a restart of the computer, or `docker stop k3d-volan-serverlb k3d-volan-server-0` and `up` | Stay |
+| `up` again, a restart of the computer, or `docker stop k3d-volan-serverlb k3d-volan-server-0`, and then `up` | Stay |
 | `node tools/local/cluster.mjs down` | **Gone, all of them**, with the key of Keycloak and the choice of the sign-in. There is no backup yet |
 
 Values in `.local/google.json` that come or change after the first start change nothing, and `up` says so. Until a script brings them to a Keycloak that is there, they need a new database: `down`, then step 2. This deletes the cars too.
