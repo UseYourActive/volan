@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:00:26.770Z",
+  "at": "2026-12-31T02:01:12.303Z",
   "limit": null,
   "tickets": [
     {
@@ -107,14 +107,13 @@
       "issue": 40,
       "title": "The client leads to Google and says who may come in",
       "kind": "running",
-      "reason": "running: code-reviewer on PR #104",
+      "reason": "running: examiner on PR #104",
       "also": [
-        "next: examiner starts for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,104,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T02:00:26.770Z"
+      "state": "[\"running\",null,null,104,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T02:01:12.303Z"
     },
     {
       "repo": "volan",
@@ -250,11 +249,13 @@
       "repo": "volan",
       "issue": 54,
       "title": "A route may allow a larger body",
-      "kind": "pr",
-      "reason": "PR #113 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,113,null,null,null,null,null]",
-      "since": "2026-12-31T01:59:35.120Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
+      "also": [
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"no-free-place\",null,null,113,null,null,null,null,null]",
+      "since": "2026-12-31T02:01:12.303Z"
     },
     {
       "repo": "volan",
@@ -683,10 +684,10 @@
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T01:56:02.787Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T02:01:12.303Z"
     },
     {
       "repo": "volan",
