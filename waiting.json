@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:57:24.112Z",
+  "at": "2026-12-31T06:58:44.304Z",
   "limit": null,
   "tickets": [
     {
@@ -29,7 +29,7 @@
       "issue": 34,
       "title": "The client begins with the cars",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T06:51:08.546Z"
@@ -368,14 +368,13 @@
       "repo": "volan",
       "issue": 80,
       "title": "The service knows the phones of a person",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #192",
       "also": [
-        "no free place for its next run for a review",
-        "no free place for its next run for a review"
+        "next: examiner starts for a review"
       ],
-      "state": "[\"next\",null,null,192,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T06:57:24.112Z"
+      "state": "[\"running\",null,null,192,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T06:58:44.304Z"
     },
     {
       "repo": "volan",
@@ -431,13 +430,11 @@
       "repo": "volan",
       "issue": 86,
       "title": "Each release brings the signed app",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #189",
-      "also": [
-        "PR #189 is being changed"
-      ],
-      "state": "[\"running\",null,null,189,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T06:53:10.171Z"
+      "kind": "pr",
+      "reason": "PR #189 is approved and waits to be merged; 4 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,189,null,null,null,null,null]",
+      "since": "2026-12-31T06:58:44.304Z"
     },
     {
       "repo": "volan",
@@ -496,7 +493,7 @@
       "issue": 110,
       "title": "Keep a new car that was typed when the sign-in runs out",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T06:51:08.546Z"
@@ -526,7 +523,7 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T06:51:08.546Z"
@@ -536,7 +533,7 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T06:51:08.546Z"
