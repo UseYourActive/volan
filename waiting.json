@@ -1,18 +1,16 @@
 {
-  "at": "2026-12-31T06:09:04.537Z",
+  "at": "2026-12-31T06:10:40.891Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 31,
       "title": "Archive a car and bring it back",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #182",
-      "also": [
-        "PR #182 is being changed"
-      ],
-      "state": "[\"running\",null,null,182,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T06:06:03.469Z"
+      "kind": "pr",
+      "reason": "PR #182 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,182,null,null,null,null,null]",
+      "since": "2026-12-31T06:10:40.891Z"
     },
     {
       "repo": "volan",
@@ -442,7 +440,7 @@
       "issue": 86,
       "title": "Each release brings the signed app",
       "kind": "no-free-place",
-      "reason": "no free place: 5 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T06:02:47.812Z"
@@ -514,7 +512,7 @@
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
       "kind": "no-free-place",
-      "reason": "no free place: 5 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T06:02:02.058Z"
@@ -544,7 +542,7 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 5 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T05:57:52.022Z"
@@ -576,7 +574,7 @@
       "kind": "running",
       "reason": "running: security-reviewer on PR #183",
       "also": [
-        "no free place for its next run for a review",
+        "next: ui-tester starts for a review",
         "no free place for its next run for a review"
       ],
       "state": "[\"running\",null,null,183,null,null,null,\"security-reviewer\",null]",
@@ -629,7 +627,7 @@
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
       "kind": "no-free-place",
-      "reason": "no free place: 5 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T06:02:47.812Z"
