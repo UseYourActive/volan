@@ -26,6 +26,9 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | PHN-003 | A member MUST NOT learn anything about the phone of another person, nor change it by its id | `PhoneResourceTest.aForeignPhoneLooksLikeNoPhoneAndStaysAsItIs` |
 | PHN-004 | An address MUST belong to one phone only, the one that registered it last, also when two do so at the same moment | `PhoneResourceTest.oneAddressAtTheSameMomentIsOneRowAndNoFault` |
 | PHN-005 | The address of a phone MUST NOT be in the log, also not after a fault | `PhoneResourceTest.theAddressIsNeverInTheLogAlsoNotAfterAFault` |
+| FUE-001 | The consumption of a full fill MUST be what was filled since the last full fill of the same fuel, for 100 km; without one, after a fill that was not noted, or without kilometres in between there MUST be none | `FillConsumptionBATest`, `FillConsumptionBAPropertiesTest`, `FillResourceTest.theConsumptionIsWhatWasFilledSinceTheLastFullTank` |
+| FUE-002 | A later day MUST NOT have fewer kilometres than an earlier one, over all fuels of a car, also when fills are noted at the same moment | `FillResourceTest.aLaterDayNeverHasFewerKilometres`, `FillResourceTest.fillsAtTheSameMomentStillFitTogether` |
+| FUE-003 | A member MUST NOT learn anything about the fills of another person, nor add, change or delete one | `FillResourceTest.aStrangerCannotListFills`, `FillResourceTest.aStrangerCannotNoteAFill`, `FillResourceTest.aStrangerCannotChangeAFill`, `FillResourceTest.aStrangerCannotDeleteAFill` |
 | ALR-001 | Without the settings of Google the service MUST start and say that Google is not set up | `AlertSettingsResourceTest.withoutTheSettingsTheServiceRunsAndSaysThatGoogleIsNotSetUp` |
 | ALR-002 | With only some of the settings of Google the service MUST NOT start | `FirebaseSettingsBATest.withOnlySomeValuesTheServiceDoesNotStart` |
 
@@ -35,6 +38,7 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | --- | --- | --- |
 | Name and number plate of a car | Its owner recognises it by them in the list. The plate may be left out | Until the owner of the server deletes the car; a better way is [question Q4](../../../docs/open-questions.md) |
 | Make, model, year and fuel of a car | A workshop asks for them, and the fuel decides the unit of a fill. All may be left out | As long as the car |
+| The fills of a car: day, kilometres, fuel, amount and what was paid. Never where | Its owner sees what the car uses and, later, what it costs | Until the owner deletes the fill, or as long as the car |
 | When a car was archived | Its owner sees since when it is out of use | Until it is brought back, or as long as the car; the event `CarArchived` with its moment stays in the outbox until 7 days after it was sent, also when the car is brought back or deleted before |
 | Whose car it is: the claim `sub` of the token, never a name or an address | Only this person may see it | As long as the car; the copies in the events about cars stay in the outbox until 7 days after they were sent, also when the car is deleted before |
 | Address of a phone: the registration token that Google gave the app on it | To send it a message that wakes the phone up; none is sent yet. Never a name or a model: they are not needed | Until the app forgets the phone, the address is new, another phone registers it, or 10 other phones of the person were seen later |

@@ -23,6 +23,7 @@ mvn -B -ntp verify -pl app -am -Dtest=CarResourceTest -Dsurefire.failIfNoSpecifi
 - Writing the class first and the contract after. They then differ, and nobody notices before the client does.
 - Annotations of the framework on a method of a generated interface. Some are ignored without a word; see the lesson "annotation on the class was ignored".
 - Leaving out `required` in a schema: every field becomes optional for the client.
+- A new tag with paths below those of another one: the generated interface of the other changes its `@Path`, and its resource has to follow. See the lesson "new tag moved the path of another".
 - An endpoint without a test for a stranger.
 
 ## Check
