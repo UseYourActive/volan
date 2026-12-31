@@ -20,7 +20,8 @@ public class Database {
 
   public void clean() {
     db.execute(
-        "TRUNCATE t_order, t_order_item, t_outbox, t_inbox, t_car, t_fill, t_paper, t_phone");
+        "TRUNCATE t_order, t_order_item, t_outbox, t_inbox, t_car, t_fill, t_paper, t_expense,"
+            + " t_phone");
   }
 
   public int count(final String table) {
@@ -60,6 +61,23 @@ public class Database {
       work.run();
     } finally {
       db.execute("ALTER TABLE t_paper DROP CONSTRAINT no_paper_can_be_saved");
+    }
+  }
+
+  /** Every column of every expense, to see that nothing changed. */
+  public List<Map<String, Object>> expenses() {
+    return db.fetch("SELECT * FROM t_expense ORDER BY position").intoMaps();
+  }
+
+  /** The database refuses every expense meanwhile, and its message shows the whole row. */
+  public void whileNoExpenseCanBeSaved(final Runnable work) {
+    db.execute(
+        "ALTER TABLE t_expense ADD CONSTRAINT no_expense_can_be_saved CHECK (kind IS NULL) NOT"
+            + " VALID");
+    try {
+      work.run();
+    } finally {
+      db.execute("ALTER TABLE t_expense DROP CONSTRAINT no_expense_can_be_saved");
     }
   }
 

@@ -1,0 +1,55 @@
+package com.volan.garage.bm.expense.boundary;
+
+import com.volan.garage.bm.car.boundary.CarBF;
+import com.volan.garage.bm.expense.control.ExpenseAccessBA;
+import com.volan.garage.bm.expense.control.ExpenseChangesBA;
+import com.volan.garage.bm.expense.entity.ExpenseBE;
+import com.volan.garage.bm.expense.entity.ExpenseDetailsDO;
+import com.volan.garage.bm.expense.entity.ExpensePageDO;
+import com.volan.garage.bm.expense.entity.ExpensePlaceDO;
+import com.volan.garage.bm.expense.entity.ExpenseRequestDO;
+import jakarta.enterprise.context.ApplicationScoped;
+import java.util.UUID;
+
+/** The only door to expenses. The door to cars says whose they are. */
+@ApplicationScoped
+public class ExpenseBF {
+
+  private final CarBF cars;
+  private final ExpenseChangesBA changes;
+  private final ExpenseAccessBA access;
+
+  public ExpenseBF(final CarBF cars, final ExpenseChangesBA changes, final ExpenseAccessBA access) {
+    this.cars = cars;
+    this.changes = changes;
+    this.access = access;
+  }
+
+  /**
+   * @param history only the service history, or every expense
+   */
+  public ExpensePageDO list(
+      final UUID carId,
+      final String ownerId,
+      final boolean history,
+      final ExpensePlaceDO after,
+      final int size) {
+    return access.findPage(cars.get(carId, ownerId).id(), history, after, size);
+  }
+
+  public ExpenseBE add(final ExpenseRequestDO request) {
+    return changes.add(request);
+  }
+
+  public ExpenseBE change(
+      final UUID expenseId,
+      final UUID carId,
+      final String ownerId,
+      final ExpenseDetailsDO details) {
+    return changes.change(expenseId, carId, ownerId, details);
+  }
+
+  public void delete(final UUID expenseId, final UUID carId, final String ownerId) {
+    changes.delete(expenseId, carId, ownerId);
+  }
+}
