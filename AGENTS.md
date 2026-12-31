@@ -13,6 +13,7 @@ This page is read at the start of every session. Everything else is opened when 
 | Build and test all Java | `mvn install` |
 | The whole project on this computer | `node tools/local/cluster.mjs up` |
 | The site: libraries once, then start it | `npm ci --ignore-scripts`, `npm start` |
+| Check and build the Android app, in `android/` | `./gradlew check assembleDebug` |
 | Tests of the tools | `node --test "tools/**/*.test.mjs"` |
 | What is missing on GitHub | `node tools/setup.mjs --dry-run` |
 | All checks of the repository | `node tools/checks/run.mjs --base origin/main` |
@@ -23,7 +24,7 @@ This page is read at the start of every session. Everything else is opened when 
 
 | Folder | What |
 | --- | --- |
-| `services/<name>/`, `web/` | The business services and the client. **Each folder of the project has an `AGENTS.md` with its commands and playbooks: read it before you change something there** |
+| `services/<name>/`, `web/`, `android/` | The business services, the web client and the Android app. **Each folder of the project has an `AGENTS.md` with its commands and playbooks: read it before you change something there** |
 | `commons/`, `test-data-generator/` | What all services share, for running and for testing |
 | `api-gateway/`, `feature-flags/`, `gitops/`, `iac/` | Paths from outside, switches, what runs where, the cloud |
 | `tools/orchestrator/`, `agents/`, `docs/agents.md` | The agents that carry tickets from idea to merge |

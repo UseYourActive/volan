@@ -27,6 +27,12 @@ model {
       description 'The pages. No data and no rules of its own'
       metadata { repository 'volan-web' }
     }
+    android = client 'Android app' {
+      style { shape mobile }
+      technology 'Kotlin, Jetpack Compose'
+      description 'The app for the phone. So far it only shows its name'
+      metadata { repository 'volan-android' }
+    }
     gateway = service 'API gateway' {
       technology 'Kong'
       description 'The one address: routes, first check of the token, limits'

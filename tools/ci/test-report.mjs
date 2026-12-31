@@ -1,4 +1,4 @@
-// Readable test results: reads the reports of every test tool (Surefire, Vitest, node --test) and writes a summary per
+// Readable test results: reads the reports of every test tool (Surefire, Gradle, Vitest, node --test) and writes a summary per
 // job (failures with message and place, slowest tests), and `test-results.json`, in which the devtools find tests that
 // fail only sometimes (unreliable.mjs there). It never fails the step: the result of the job stays that of its tests.
 // Usage: node tools/ci/test-report.mjs --job <name> [--out test-results.json] <report file or folder>...
@@ -25,7 +25,7 @@ function placeIn(text, classname) {
   if (classname) {
     const outer = classname.split('$')[0];
     const escaped = outer.replace(/[.$]/g, (c) => `\\${c}`);
-    const java = text.match(new RegExp(`at ${escaped}[\\w$.]*\\.[\\w$<>]+\\((\\w+\\.java):(\\d+)\\)`));
+    const java = text.match(new RegExp(`at ${escaped}[\\w$.]*\\.[\\w$<>]+\\((\\w+\\.(?:java|kt)):(\\d+)\\)`));
     if (java) {
       const pkg = outer.split('.').slice(0, -1).join('/');
       return { file: `${pkg ? `${pkg}/` : ''}${java[1]}`, line: Number(java[2]), java: true };
@@ -87,7 +87,7 @@ export function parseJUnit(xml, { tool = 'test', source = '', root = '', cwd = '
     if (a.file) file = a.file;
     if (a.line) line = Number(a.line);
     if (!file && /\.(?:test|spec)\.[mc]?[jt]sx?$/.test(classname)) file = classname;
-    if (!file && /^[\w$]+(?:\.[\w$]+)+$/.test(classname)) file = `${classname.split('$')[0].replaceAll('.', '/')}.java`;
+    if (!file && /^[\w$]+(?:\.[\w$]+)+$/.test(classname)) file = `${classname.split('$')[0].replaceAll('.', '/')}.${tool === 'kotlin' ? 'kt' : 'java'}`;
     const named = (s) => s && !['test', 'suite'].includes(s) && s !== file && !/\.(?:test|spec)\.[mc]?[jt]sx?$/.test(s);
     const suite = [classname, suites.at(-1) ?? ''].find(named) ?? '';
     if (file && root && !file.startsWith('/') && !/^[A-Za-z]:\\/.test(file)) file = `${root}/${file}`;
@@ -127,11 +127,13 @@ export function reportFiles(paths) {
   return files;
 }
 
-/** The folder whose files the tests of a report are named relative to: the module of a Surefire report. */
+/** The folder whose files the tests of a report are named relative to: the module of a report of Surefire or Gradle. */
 function rootOf(file, cwd) {
   const rel = relative(cwd, file).split(sep).join('/');
   const module = rel.match(/^(.*?)\/?target\/(?:surefire|failsafe)-reports\//);
   if (module) return { tool: 'java', root: `${module[1] ? `${module[1]}/` : ''}src/test/java` };
+  const gradle = rel.match(/^(.*?)\/?build\/test-results\//);
+  if (gradle) return { tool: 'kotlin', root: `${gradle[1] ? `${gradle[1]}/` : ''}src/test/kotlin` };
   const part = relative(cwd, process.cwd()).split(sep).join('/');
   return { tool: 'js', root: /^\.\.|^[A-Za-z]:/.test(part) ? '' : part };
 }
