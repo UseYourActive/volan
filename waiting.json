@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T05:31:47.717Z",
+  "at": "2026-12-31T05:34:16.156Z",
   "limit": null,
   "tickets": [
     {
@@ -662,11 +662,11 @@
       "repo": "volan",
       "issue": 177,
       "title": "The tests of commons-flags notice too few mistakes",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for the ticket writer",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T05:21:20.804Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T05:34:16.156Z"
     }
   ]
 }
