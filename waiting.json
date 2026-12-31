@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T11:20:44.468Z",
+  "at": "2026-12-31T11:24:16.036Z",
   "limit": null,
   "tickets": [
     {
@@ -371,13 +371,13 @@
       "issue": 110,
       "title": "Keep a new car that was typed when the sign-in runs out",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #237",
+      "reason": "running: code-reviewer on PR #237",
       "also": [
-        "no free place for its next run for a review",
+        "next: ui-tester starts for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,237,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T11:20:44.468Z"
+      "state": "[\"running\",null,null,237,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T11:24:16.036Z"
     },
     {
       "repo": "volan",
