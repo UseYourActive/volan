@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T20:19:03.691Z",
+  "at": "2026-12-31T20:21:44.476Z",
   "limit": null,
   "tickets": [
     {
@@ -36,13 +36,11 @@
       "repo": "volan",
       "issue": 51,
       "title": "Pages for expenses and the service history",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #398",
-      "also": [
-        "PR #398 is being changed"
-      ],
-      "state": "[\"running\",null,null,398,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T20:04:24.185Z"
+      "kind": "pr",
+      "reason": "PR #398 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,398,null,null,null,null,null]",
+      "since": "2026-12-31T20:21:44.476Z"
     },
     {
       "repo": "volan",
@@ -320,11 +318,11 @@
       "repo": "volan",
       "issue": 244,
       "title": "Stay signed in when the access token ends, also after the page slept",
-      "kind": "pr",
-      "reason": "PR #386 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,386,null,null,null,null,null]",
-      "since": "2026-12-31T20:15:11.746Z"
+      "state": "[\"next\",null,null,386,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T20:21:44.476Z"
     },
     {
       "repo": "volan",
@@ -390,11 +388,11 @@
       "repo": "volan",
       "issue": 299,
       "title": "A menu at the side or at the bottom, and a page for signing in, in the new look",
-      "kind": "pr",
-      "reason": "PR #404 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,404,null,null,null,null,null]",
-      "since": "2026-12-31T20:08:42.591Z"
+      "state": "[\"next\",null,null,404,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T20:21:44.476Z"
     },
     {
       "repo": "volan",
