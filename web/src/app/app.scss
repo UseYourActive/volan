@@ -6,12 +6,12 @@ header {
   padding: calc(var(--space-1) + var(--covered-top)) calc(var(--space-3) + var(--covered-right)) var(--space-1)
     calc(var(--space-3) + var(--covered-left));
   border-bottom: var(--line);
-  background: var(--mat-sys-surface-container);
+  background: var(--mat-sys-surface);
 }
 
 .name {
   font: var(--mat-sys-title-large);
-  color: var(--mat-sys-primary);
+  color: inherit;
   text-decoration: none;
 }
 
