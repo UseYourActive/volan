@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:20:46.076Z",
+  "at": "2026-12-31T02:21:44.603Z",
   "limit": null,
   "tickets": [
     {
@@ -107,14 +107,12 @@
       "issue": 40,
       "title": "The client leads to Google and says who may come in",
       "kind": "running",
-      "reason": "running: code-reviewer on PR #104",
+      "reason": "running: ui-tester on PR #104",
       "also": [
-        "next: examiner starts for a review",
-        "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,104,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T02:20:46.076Z"
+      "state": "[\"running\",null,null,104,null,null,null,\"ui-tester\",null]",
+      "since": "2026-12-31T02:21:44.603Z"
     },
     {
       "repo": "volan",
@@ -560,11 +558,11 @@
       "repo": "volan",
       "issue": 94,
       "title": "[deps] Keep @types/node at 24 in web while Node 24.15 is supported",
-      "kind": "same-file",
-      "reason": "same file as PR #124: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",124,null,null,null,null,null]",
-      "since": "2026-12-31T02:17:46.827Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:21:44.603Z"
     },
     {
       "repo": "volan",
@@ -585,18 +583,6 @@
       "also": [],
       "state": "[\"idea\",null,null,null,null,null,null,null,null]",
       "since": "2026-12-31T01:30:29.402Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 102,
-      "title": "[deps] Hold Quarkus 4 until it is a long-term version; take security patch 3.40.2.1 now",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #124",
-      "also": [
-        "PR #124 is being changed"
-      ],
-      "state": "[\"running\",null,null,124,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T02:20:46.076Z"
     },
     {
       "repo": "volan",
@@ -684,11 +670,11 @@
       "repo": "volan",
       "issue": 118,
       "title": "[deps] Hold back Quarkus 4.0 and take the security patch 3.40.2.1 instead",
-      "kind": "same-file",
-      "reason": "same file as PR #124: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",124,null,null,null,null,null]",
-      "since": "2026-12-31T02:17:46.827Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:21:44.603Z"
     },
     {
       "repo": "volan",
@@ -704,11 +690,11 @@
       "repo": "volan",
       "issue": 120,
       "title": "[deps] Update WireMock and the Maven plugins, keep jOOQ at 3.20.3 until quarkus-jooq follows",
-      "kind": "same-kind",
-      "reason": "no files named, and a backend-developer is already at work",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-kind\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T02:16:19.024Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:21:44.603Z"
     },
     {
       "repo": "volan",
