@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T19:59:22.695Z",
+  "at": "2026-12-31T20:00:15.883Z",
   "limit": null,
   "tickets": [
     {
@@ -864,11 +864,11 @@
       "repo": "volan",
       "issue": 400,
       "title": "Signing out of the app ends its lasting session at Keycloak",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T19:52:25.145Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T20:00:15.883Z"
     },
     {
       "repo": "volan",
