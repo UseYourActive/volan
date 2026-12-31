@@ -10,7 +10,7 @@ checked: 2026-12-31
 3. Invite yourself, in the folder `gitops`: `node tools/sign-in/invite.mjs add name@example.com`. [More about inviting](invite-somebody.md). The made-up people have the addresses `anna@example.com`, `ben@example.com` and `sam@example.com`
 4. Open http://127.0.0.1:8000/app/ and sign in
 
-The choice is remembered: from now on `node tools/local/cluster.mjs up` is enough. Back to the sign-in without a password: `up --sign-in played`; Keycloak's database stays for the next change.
+The choice is remembered: from now on `node tools/local/cluster.mjs up` is enough. Back to the sign-in without a password: `up --sign-in played`; Keycloak's database stays for the next change. The two sign-ins know the same person under different numbers, so after a change the list of cars is another one, at first empty. Nothing is lost: the cars are there again when you change back.
 
 **It worked when:** the client shows your name and lets you add a car.
 

@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test';
 import { signIn, test } from './pages';
 
-/** The only test that also runs against the real services, through the gateway. */
+/** With @project, because `cluster.mjs test` runs it against the real services, through the gateway. */
 test('from signing in to an archived car @project', async ({ page }, info) => {
   // Its own name, because the services keep the cars of earlier runs
   const name = `Family car ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;

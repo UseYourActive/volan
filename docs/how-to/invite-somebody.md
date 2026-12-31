@@ -16,7 +16,8 @@ Run the commands in the folder `gitops`. Large and small letters make no differe
 
 **If it did not:**
 
-- "The secret sign-in-invitations is not in the local cluster": Volan does not run, or runs with the played sign-in
-- "The sign-in does not let this command in": Keycloak was started for the first time without this secret or with another one. It reads the secret only [when it makes its realm](../../gitops/docs/decisions/0003-the-realm-is-made-at-the-first-start.md); [`values.mjs`](../../gitops/README.md#other-values-for-a-realm-that-is-there) gives it another one later
+- "The secret sign-in-invitations is not in the local cluster": Volan does not run, or has only ever run with the played sign-in. Start it [with the real one](run-with-the-real-sign-in.md)
+- "The sign-in does not let this command in (404)": Volan went back to the played sign-in, which knows no invitations. `node tools/local/cluster.mjs up --sign-in keycloak` in the root folder brings the real one back, with everybody who was invited
+- The same message with another number: Keycloak was started for the first time without this secret or with another one. It reads the secret only [when it makes its realm](../../gitops/docs/decisions/0003-the-realm-is-made-at-the-first-start.md); [`values.mjs`](../../gitops/README.md#other-values-for-a-realm-that-is-there) gives it another one later
 - The person reads "You cannot get into Volan with this account": the page never says why. Compare the address with `list`, letter by letter; for Google `anna.b@gmail.com` and `annab@gmail.com` are one account, for Volan they are two addresses. When it was only the wrong account, "Back to Volan" on that page and then "Choose another account" let the person take the right one
 - For another Keycloak than the one of the laptop, set `SIGN_IN_ADDRESS` and `INVITE_CLIENT_SECRET`
