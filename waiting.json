@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T14:50:16.202Z",
+  "at": "2026-12-31T14:51:05.363Z",
   "limit": null,
   "tickets": [
     {
@@ -96,11 +96,13 @@
       "repo": "volan",
       "issue": 70,
       "title": "Sign in from the app through the browser of the phone",
-      "kind": "next",
-      "reason": "next: frontend-developer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,284,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T14:50:16.202Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #284",
+      "also": [
+        "PR #284 is being changed"
+      ],
+      "state": "[\"running\",null,null,284,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T14:51:05.363Z"
     },
     {
       "repo": "volan",
@@ -408,16 +410,6 @@
     },
     {
       "repo": "volan",
-      "issue": 248,
-      "title": "One analysis by SonarQube for the whole repository, with coverage",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T14:50:16.202Z"
-    },
-    {
-      "repo": "volan",
       "issue": 249,
       "title": "Owner: let our pipeline do the analysis of SonarQube",
       "kind": "needs-owner",
@@ -568,16 +560,6 @@
     },
     {
       "repo": "volan",
-      "issue": 301,
-      "title": "The photo of the own car, without its background",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T14:44:42.888Z"
-    },
-    {
-      "repo": "volan",
       "issue": 302,
       "title": "One picture of each car in the service, for its owner only",
       "kind": "waits-for",
@@ -620,11 +602,11 @@
       "repo": "volan",
       "issue": 306,
       "title": "The app takes away the background of the photo of the car",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
+      "kind": "waits-for",
+      "reason": "waits for ticket #304, #305",
       "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T14:50:16.202Z"
+      "state": "[\"waits-for\",null,null,null,null,[304,305],null,null,null]",
+      "since": "2026-12-31T14:51:05.363Z"
     }
   ]
 }
