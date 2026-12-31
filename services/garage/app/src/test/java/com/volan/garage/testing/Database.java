@@ -1,6 +1,8 @@
 package com.volan.garage.testing;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import java.time.Instant;
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -17,7 +19,7 @@ public class Database {
   }
 
   public void clean() {
-    db.execute("TRUNCATE t_order, t_order_item, t_outbox, t_inbox, t_car");
+    db.execute("TRUNCATE t_order, t_order_item, t_outbox, t_inbox, t_car, t_phone");
   }
 
   public int count(final String table) {
@@ -37,6 +39,32 @@ public class Database {
   /** Every column of every car, to see that nothing changed. */
   public List<Map<String, Object>> cars() {
     return db.fetch("SELECT * FROM t_car ORDER BY position").intoMaps();
+  }
+
+  /** A row of t_phone. */
+  public record Phone(UUID id, String ownerId, String address, Instant seenAt) {}
+
+  public List<Phone> phones() {
+    return db.fetch("SELECT phone_id, owner_id, address, seen_at FROM t_phone ORDER BY phone_id")
+        .map(
+            row ->
+                new Phone(
+                    row.get(0, UUID.class),
+                    row.get(1, String.class),
+                    row.get(2, String.class),
+                    row.get(3, OffsetDateTime.class).toInstant()));
+  }
+
+  /** The database refuses every phone meanwhile, and its message shows the whole row. */
+  public void whileNoPhoneCanBeSaved(final Runnable work) {
+    db.execute(
+        "ALTER TABLE t_phone ADD CONSTRAINT no_phone_can_be_saved CHECK (seen_at IS NULL) NOT"
+            + " VALID");
+    try {
+      work.run();
+    } finally {
+      db.execute("ALTER TABLE t_phone DROP CONSTRAINT no_phone_can_be_saved");
+    }
   }
 
   /** The events about one order, in the order they will be sent. */

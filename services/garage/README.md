@@ -1,6 +1,6 @@
 # garage
 
-Part of volan. It keeps the cars of people, and still the example: it places, shows and cancels orders.
+Part of volan. It keeps the cars of people and which phones they use, and still the example: it places, shows and cancels orders.
 
 ## Run it on your computer
 
@@ -10,7 +10,8 @@ You need Java 25, Maven, Node 24 and Docker.
 mvn package                                   # build and test
 node localdeployment/local.mjs up             # the service with database, queues and stand-ins
 node localdeployment/local.mjs token anna     # a token to call it with
-node localdeployment/local.mjs fill orders.jsonl    # many realistic orders, see localdeployment/fill.mjs
+java -jar ../../test-data-generator/target/volan-test-data-0.1.0.jar cars 200 > /tmp/cars.jsonl
+node localdeployment/local.mjs fill /tmp/cars.jsonl    # many made-up cars; the member with the most is called anna
 node localdeployment/local.mjs down           # stop it and remove its data
 ```
 

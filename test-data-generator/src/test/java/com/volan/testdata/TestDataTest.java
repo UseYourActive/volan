@@ -5,7 +5,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
@@ -94,5 +96,74 @@ class TestDataTest {
   void customersCannotGetMail() {
     assertThat(data.customers(50)).allMatch(c -> c.email().endsWith("@example.com"));
     assertThat(data.product()).isIn(Product.ALL);
+  }
+
+  @Test
+  void theSameSeedGivesTheSameCars() {
+    assertThat(TestData.of(7).cars(200, 20)).isEqualTo(data.cars(200, 20)).hasSize(200);
+    assertThat(TestData.of(8).cars(200, 20)).isNotEqualTo(TestData.of(7).cars(200, 20));
+    assertThat(TestData.of(7).brokenCars()).isEqualTo(TestData.of(7).brokenCars());
+  }
+
+  @Test
+  void noPlateCanBeReal() {
+    final List<String> plates =
+        Stream.generate(TestData.random()::car)
+            .map(NewCar::plate)
+            .filter(Objects::nonNull)
+            .limit(1000)
+            .toList();
+
+    assertThat(plates).hasSize(1000).allMatch(plate -> plate.matches("XX\\d{4}[A-Z]{2}"));
+    assertThat(data.brokenCars()).allMatch(broken -> broken.car().plate().startsWith("XX"));
+  }
+
+  @Test
+  void everyCarFollowsTheRules() {
+    final List<NewCar> cars = data.cars(2000, 100);
+
+    assertThat(cars)
+        .allSatisfy(
+            car -> {
+              assertThat(car.name()).isNotBlank().hasSizeLessThanOrEqualTo(60);
+              if (car.plate() == null) {
+                assertThat(car)
+                    .isEqualTo(
+                        new NewCar(
+                            car.key(), car.owner(), car.name(), null, null, null, null, null));
+              } else {
+                assertThat(car.make()).isNotBlank().hasSizeLessThanOrEqualTo(40);
+                assertThat(car.model()).isNotBlank().hasSizeLessThanOrEqualTo(40);
+                assertThat(car.year()).isBetween(1966, 2026);
+                assertThat(car.fuel()).isIn("PETROL", "DIESEL", "LPG", "CNG", "ELECTRIC");
+              }
+            });
+    assertThat(cars).extracting(NewCar::key).doesNotHaveDuplicates();
+    assertThat(cars).extracting(NewCar::name).containsAll(Names.CARS);
+    assertThat(cars).filteredOn(car -> car.plate() == null).hasSizeBetween(300, 500);
+  }
+
+  @Test
+  void aFewMembersHaveMostCars() {
+    final Map<String, Long> perMember =
+        data.cars(2000, 100).stream()
+            .collect(Collectors.groupingBy(NewCar::owner, Collectors.counting()));
+
+    final long ofTheBusiest =
+        perMember.values().stream()
+            .sorted(Comparator.reverseOrder())
+            .limit(20)
+            .mapToLong(Long::longValue)
+            .sum();
+    assertThat(ofTheBusiest).isBetween(1500L, 1800L);
+  }
+
+  @Test
+  void everyBrokenCarSaysWhatIsWrong() {
+    assertThat(data.brokenCars())
+        .hasSizeGreaterThan(5)
+        .extracting(BrokenCar::toString)
+        .doesNotHaveDuplicates()
+        .allMatch(text -> !text.isBlank());
   }
 }

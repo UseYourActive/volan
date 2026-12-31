@@ -1,10 +1,14 @@
 # Architecture
 
-People add their cars here, see them in a list, open one, change it, and archive it when it is sold. Beside them the example of the blueprint is still there until a later ticket: orders are placed, shown and cancelled, with prices from the catalog and news about parcels from a queue. Every change is told to the other services.
+People add their cars here, see them in a list, open one, change it, and archive it when it is sold. Beside them the example of the blueprint is still there until a later ticket: orders are placed, shown and cancelled, with prices from the catalog and news about parcels from a queue. Every change of a car or an order is told to the other services.
 
 A car belongs to the claim `sub` of the token, because a name or an address can change. Only the role `member` has cars, and nobody sees those of others.
 
 An archived car keeps everything but is read only until its owner brings it back. Whatever changes something of a car asks `CarBF.getForChange` in its own transaction: it refuses an archived car, and keeps the car from being archived until the transaction ends.
+
+An app can also tell which phones a person uses, and the address at which Google reaches each. No app does so yet (#82), and nothing is sent to the phones (#81). Changes of phones are told to no other service. An address belongs to one phone, so registering one can delete the phone of another person: whoever signs in on a phone gets its messages, not the person before. That is why registrations wait for each other (`PhoneAccessBA.letOthersWait`). The app has to make a new id for the phone when another person signs in; with the old one it gets 404.
+
+`alert-settings` answers the public values with which an app can start Firebase. They are the settings `FIREBASE_PROJECT_ID`, `FIREBASE_APPLICATION_ID`, `FIREBASE_API_KEY` and `FIREBASE_SENDER_ID`: all four or none. They are empty in every environment, and the answer then says that Google is not set up.
 
 ```mermaid
 flowchart LR
