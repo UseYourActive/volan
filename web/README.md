@@ -1,6 +1,6 @@
 # web
 
-The web client of volan: members add their cars and see them; the example is still there too: customers place, see and cancel orders. Angular, one application for all services.
+The web client of volan: members add, see and change their cars; the example is still there too: customers place, see and cancel orders. Angular, one application for all services.
 
 ## Run it on your computer
 
@@ -16,7 +16,7 @@ npm run e2e          # the real image in a real browser, desktop and phone
 npm run pictures     # a picture of every page, in test-results/pictures
 ```
 
-The sign-in asks who you are, without a password: Anna has many cars and orders, Ben and Sam have none.
+The sign-in asks who you are, without a password: Anna has many cars and orders, Ben and Sam have none. The same sign-in also serves the app: it sends people back to `com.volan.app:/signed-in` and `com.volan.app.test:/signed-in`, and with `offline_access` it gives a refresh token that works once. A restart ends these sessions.
 
 With the real services: `node tools/local/cluster.mjs up` in the devtools.
 

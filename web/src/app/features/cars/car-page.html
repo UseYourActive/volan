@@ -1,0 +1,26 @@
+<p>
+  <a routerLink="/cars">{{ t().car.back }}</a>
+</p>
+<div class="title-row">
+  <h1>{{ car.hasValue() ? car.value().name : t().car.title }}</h1>
+  @if (car.hasValue()) {
+    <a matButton="filled" [routerLink]="['/cars', carId(), 'edit']">{{ t().editCar.title }}</a>
+  }
+</div>
+<p role="status" class="saved">{{ saved() ? t().car.saved : '' }}</p>
+@if (car.isLoading()) {
+  <app-loading [text]="t().car.loading" />
+} @else if (car.error()) {
+  <app-problem [error]="car.error()" [canRepeat]="!missing()" (again)="car.reload()" />
+} @else if (facts().length) {
+  <dl>
+    @for (fact of facts(); track fact.label) {
+      <div>
+        <dt>{{ fact.label }}</dt>
+        <dd [class.whole]="fact.whole">{{ fact.value }}</dd>
+      </div>
+    }
+  </dl>
+} @else {
+  <p>{{ t().car.onlyName }}</p>
+}

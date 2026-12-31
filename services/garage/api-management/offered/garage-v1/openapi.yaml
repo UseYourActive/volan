@@ -38,13 +38,13 @@ paths:
         - name: Idempotency-Key
           in: header
           required: true
-          description: Made by the client for each click. A repeat with the same key returns the first car; with other content it is refused with IDEMPOTENCY_KEY_REUSED.
+          description: Made by the client for each click. A repeat with the same key returns the first car; with other content, or after the car was changed, it is refused with IDEMPOTENCY_KEY_REUSED.
           schema: { type: string, minLength: 8, maxLength: 64 }
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/AddCar' }
+            schema: { $ref: '#/components/schemas/CarDetails' }
       responses:
         '201':
           description: The car was added, or had been added with this key before
@@ -59,6 +59,45 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
+  /garage/v1/cars/{carId}:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Cars]
+      operationId: getCar
+      summary: One car of the caller
+      responses:
+        '200':
+          description: The car
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Car' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+    put:
+      tags: [Cars]
+      operationId: changeCar
+      summary: Replace everything the owner says about a car
+      description: A field that is left out becomes empty. It is safe to repeat.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CarDetails' }
+      responses:
+        '200':
+          description: The car as it is now, also when nothing differed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Car' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
 components:
   securitySchemes:
     token: { type: http, scheme: bearer, bearerFormat: JWT }
@@ -68,9 +107,15 @@ components:
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
+    NoCar:
+      description: CAR_NOT_FOUND. There is no such car, or it belongs to somebody else; the answer does not tell which
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
   schemas:
-    AddCar:
+    CarDetails:
       type: object
+      description: What the owner says about a car, when it is added and when it is changed
       required: [name]
       properties:
         name:
@@ -86,6 +131,28 @@ components:
           maxLength: 12
           pattern: '^[^\x00-\x1F\x7F]*$'
           example: TEST 001
+        make:
+          type: string
+          description: Who built it. Spaces at the ends are removed; without anything left it is empty
+          maxLength: 40
+          pattern: '^[^\x00-\x1F\x7F]*$'
+          example: Toyota
+        model:
+          type: string
+          description: Treated like make
+          maxLength: 40
+          pattern: '^[^\x00-\x1F\x7F]*$'
+          example: Corolla
+        year:
+          type: integer
+          format: int32
+          description: At most next year, by the clock of the service in UTC; later is refused with 400
+          minimum: 1900
+          example: 2015
+        fuel: { $ref: '#/components/schemas/Fuel' }
+    Fuel:
+      type: string
+      enum: [PETROL, DIESEL, LPG, CNG, ELECTRIC]
     Car:
       type: object
       required: [carId, name, createdAt]
@@ -93,6 +160,10 @@ components:
         carId: { type: string, format: uuid }
         name: { type: string }
         plate: { type: string, description: Absent when the car has none }
+        make: { type: string, description: Absent when it is not known }
+        model: { type: string, description: Absent when it is not known }
+        year: { type: integer, format: int32, description: Absent when it is not known }
+        fuel: { $ref: '#/components/schemas/Fuel' }
         createdAt: { type: string, format: date-time }
     CarPage:
       type: object

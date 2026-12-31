@@ -3,16 +3,19 @@ package com.volan.garage.api.garage.v1.boundary;
 import com.volan.commons.web.Status;
 import com.volan.garage.bm.car.boundary.CarBF;
 import com.volan.garage.bm.car.entity.CarBE;
+import com.volan.garage.bm.car.entity.CarDetailsDO;
 import com.volan.garage.bm.car.entity.CarRequestDO;
+import com.volan.garage.bm.car.entity.Fuel;
 import com.volan.garage.generated.contract.garage.v1.CarsApi;
-import com.volan.garage.generated.contract.garage.v1.model.AddCar;
 import com.volan.garage.generated.contract.garage.v1.model.Car;
+import com.volan.garage.generated.contract.garage.v1.model.CarDetails;
 import com.volan.garage.generated.contract.garage.v1.model.CarPage;
 import io.vertx.core.http.HttpServerResponse;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.core.HttpHeaders;
 import java.time.ZoneOffset;
+import java.util.UUID;
 import org.eclipse.microprofile.jwt.JsonWebToken;
 
 /** Translates between the contract and our own words. It decides nothing. */
@@ -35,10 +38,8 @@ public class CarResource implements CarsApi {
 
   @Override
   @Status(201)
-  public Car addCar(final String idempotencyKey, final AddCar request) {
-    final var car =
-        cars.add(
-            new CarRequestDO(ownerId(), idempotencyKey, request.getName(), request.getPlate()));
+  public Car addCar(final String idempotencyKey, final CarDetails request) {
+    final var car = cars.add(new CarRequestDO(ownerId(), idempotencyKey, toDetails(request)));
     response.putHeader(HttpHeaders.LOCATION, PATH + "/" + car.id());
     return toContract(car);
   }
@@ -51,16 +52,46 @@ public class CarResource implements CarsApi {
         .nextAfter(page.nextAfter());
   }
 
+  @Override
+  public Car getCar(final UUID carId) {
+    return toContract(cars.get(carId, ownerId()));
+  }
+
+  @Override
+  public Car changeCar(final UUID carId, final CarDetails request) {
+    return toContract(cars.change(carId, ownerId(), toDetails(request)));
+  }
+
   /** Not the name of the principal: that can be a mail address, which can change. */
   private String ownerId() {
     return token.getSubject();
   }
 
+  private static CarDetailsDO toDetails(final CarDetails request) {
+    final var fuel = request.getFuel();
+    return new CarDetailsDO(
+        request.getName(),
+        request.getPlate(),
+        request.getMake(),
+        request.getModel(),
+        request.getYear(),
+        fuel == null ? null : Fuel.valueOf(fuel.name()));
+  }
+
   private static Car toContract(final CarBE car) {
+    final var details = car.details();
+    final var fuel = details.fuel();
     return new Car()
         .carId(car.id())
-        .name(car.name())
-        .plate(car.plate())
+        .name(details.name())
+        .plate(details.plate())
+        .make(details.make())
+        .model(details.model())
+        .year(details.year())
+        .fuel(
+            fuel == null
+                ? null
+                : com.volan.garage.generated.contract.garage.v1.model.Fuel.fromValue(fuel.name()))
         .createdAt(car.createdAt().atOffset(ZoneOffset.UTC));
   }
 }

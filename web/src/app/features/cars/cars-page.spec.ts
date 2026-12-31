@@ -50,6 +50,14 @@ describe('CarsPage', () => {
     expect(rows(page)).toEqual([['Family car', 'No plate']]);
   });
 
+  it('opens a car by its name', async () => {
+    server(json({ cars: [car()] }));
+    const { fixture, page } = show();
+    await settled(fixture);
+    const link = [...page.querySelectorAll('a')].find((a) => a.textContent?.trim() === 'Family car');
+    expect(link?.getAttribute('href')).toBe(`/cars/${car().carId}`);
+  });
+
   it('adds the next page below, also after a failure, and offers no more after the last', async () => {
     let reply = (_answer: Response): void => undefined;
     const asked = server(

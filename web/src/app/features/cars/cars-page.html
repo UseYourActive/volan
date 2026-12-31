@@ -16,7 +16,9 @@
         <tbody>
           @for (car of all; track car.carId) {
             <tr>
-              <td class="name">{{ car.name }}</td>
+              <td class="name">
+                <a [routerLink]="['/cars', car.carId]">{{ car.name }}</a>
+              </td>
               @if (car.plate) {
                 <td class="plate">{{ car.plate }}</td>
               } @else {

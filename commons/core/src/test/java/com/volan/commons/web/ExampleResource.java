@@ -1,9 +1,11 @@
 package com.volan.commons.web;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.volan.commons.error.BusinessException;
 import com.volan.commons.error.ConflictException;
 import com.volan.commons.error.ErrorCode;
+import com.volan.commons.error.InvalidFieldException;
 import com.volan.commons.error.NotFoundException;
 import com.volan.commons.error.SystemUnavailableException;
 import jakarta.annotation.security.PermitAll;
@@ -31,6 +33,7 @@ public class ExampleResource {
       case "business" -> new BusinessException(Code.EXAMPLE, "refused");
       case "notFound" -> new NotFoundException(Code.EXAMPLE, "not there");
       case "conflict" -> new ConflictException(Code.EXAMPLE, "not now");
+      case "field" -> new InvalidFieldException("size", "at most 5 today");
       case "system" -> new SystemUnavailableException("partner", new IOException("secret host"));
       default -> new IllegalStateException("secret detail");
     };
@@ -43,7 +46,20 @@ public class ExampleResource {
     return size;
   }
 
-  record Wish(@JsonProperty(required = true) String product, int amount) {}
+  /** Made like the enums that are generated from a contract. */
+  enum Colour {
+    RED;
+
+    @JsonCreator
+    static Colour fromValue(final String value) {
+      if (!"RED".equals(value)) {
+        throw new IllegalArgumentException("Unexpected value '" + value + "'");
+      }
+      return RED;
+    }
+  }
+
+  record Wish(@JsonProperty(required = true) String product, int amount, Colour colour) {}
 
   @POST
   @PermitAll

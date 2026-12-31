@@ -2,6 +2,7 @@ package com.volan.commons.web;
 
 import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.emptyOrNullString;
 import static org.hamcrest.Matchers.is;
@@ -30,6 +31,7 @@ class WebTest {
     "business, 422, EXAMPLE",
     "notFound, 404, EXAMPLE",
     "conflict, 409, EXAMPLE",
+    "field, 400, INVALID_REQUEST",
     "system, 503, SYSTEM_UNAVAILABLE",
     "bug, 500, UNEXPECTED"
   })
@@ -43,6 +45,31 @@ class WebTest {
         .body("code", is(code))
         .body("status", is(status))
         .body(not(containsString("secret")));
+  }
+
+  @Test
+  void aWordTheContractDoesNotKnowNamesItsField() {
+    given()
+        .contentType("application/json")
+        .body("{\"product\":\"tea\",\"colour\":\"LOUD\"}")
+        .post("/example/wishes")
+        .then()
+        .statusCode(400)
+        .contentType(Problem.MEDIA_TYPE)
+        .body("code", is("INVALID_REQUEST"))
+        .body("errors.field", contains("colour"))
+        .body(not(containsString("LOUD")));
+  }
+
+  @Test
+  void aFieldRefusedByTheCodeLooksLikeOneRefusedByTheContract() {
+    given()
+        .get("/example/fails?with=field")
+        .then()
+        .statusCode(400)
+        .body("detail", is("The request breaks the contract."))
+        .body("errors.field", contains("size"))
+        .body("errors.message", contains("at most 5 today"));
   }
 
   @Test
