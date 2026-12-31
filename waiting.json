@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T08:57:23.938Z",
+  "at": "2026-12-31T09:02:13.318Z",
   "limit": null,
   "tickets": [
     {
@@ -188,13 +188,11 @@
       "repo": "volan",
       "issue": 57,
       "title": "Install the client on the home screen",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #209",
-      "also": [
-        "PR #209 is being changed"
-      ],
-      "state": "[\"running\",null,null,209,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T08:57:23.938Z"
+      "kind": "pr",
+      "reason": "PR #209 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,209,null,null,null,null,null]",
+      "since": "2026-12-31T09:02:13.318Z"
     },
     {
       "repo": "volan",
@@ -442,11 +440,11 @@
       "repo": "volan",
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T08:57:23.938Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T09:02:13.318Z"
     },
     {
       "repo": "volan",
@@ -532,11 +530,11 @@
       "repo": "volan",
       "issue": 206,
       "title": "A valid token gets 503 quickly, not 401, while the keys of the sign-in are away",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #43: `services/garage/docs/requirements.md`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T08:57:23.938Z"
+      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",null,43,null,null,null,null]",
+      "since": "2026-12-31T09:02:13.318Z"
     },
     {
       "repo": "volan",
