@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:53:45.829Z",
+  "at": "2026-12-31T04:54:31.189Z",
   "limit": null,
   "tickets": [
     {
@@ -613,23 +613,13 @@
     },
     {
       "repo": "volan",
-      "issue": 145,
-      "title": "Maven waits longer when Maven Central refuses a download",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T04:53:45.829Z"
-    },
-    {
-      "repo": "volan",
       "issue": 146,
       "title": "Only the job that needs everything saves the Maven cache",
-      "kind": "waits-for",
-      "reason": "waits for ticket #145",
+      "kind": "same-file",
+      "reason": "same file as PR #154: `commons/parent/pom.xml`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[145],null,null,null]",
-      "since": "2026-12-31T03:07:26.956Z"
+      "state": "[\"same-file\",null,\"commons/parent/pom.xml\",154,null,null,null,null,null]",
+      "since": "2026-12-31T04:54:31.189Z"
     },
     {
       "repo": "volan",
