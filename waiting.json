@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T09:11:10.873Z",
+  "at": "2026-12-31T09:11:54.574Z",
   "limit": null,
   "tickets": [
     {
@@ -36,13 +36,13 @@
       "repo": "volan",
       "issue": 41,
       "title": "Start the whole project with Keycloak",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: examiner on PR #211",
       "also": [
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,211,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T09:11:10.873Z"
+      "state": "[\"running\",null,null,211,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T09:11:54.574Z"
     },
     {
       "repo": "volan",
