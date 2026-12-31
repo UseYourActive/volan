@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:02:02.058Z",
+  "at": "2026-12-31T06:02:47.812Z",
   "limit": null,
   "tickets": [
     {
@@ -238,16 +238,6 @@
     },
     {
       "repo": "volan",
-      "issue": 63,
-      "title": "The app starts on an emulator in the checks",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T06:02:02.058Z"
-    },
-    {
-      "repo": "volan",
       "issue": 64,
       "title": "Owner: the gate guard also watches tests in Kotlin",
       "kind": "needs-owner",
@@ -450,11 +440,11 @@
       "repo": "volan",
       "issue": 86,
       "title": "Each release brings the signed app",
-      "kind": "waits-for",
-      "reason": "waits for ticket #63",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[63],null,null,null]",
-      "since": "2026-12-31T00:48:40.115Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T06:02:47.812Z"
     },
     {
       "repo": "volan",
@@ -639,11 +629,11 @@
       "repo": "volan",
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
-      "kind": "waits-for",
-      "reason": "waits for ticket #63",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[63],null,null,null]",
-      "since": "2026-12-31T04:55:24.947Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T06:02:47.812Z"
     },
     {
       "repo": "volan",
