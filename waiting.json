@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:26:40.325Z",
+  "at": "2026-12-31T06:27:27.250Z",
   "limit": null,
   "tickets": [
     {
@@ -9,7 +9,7 @@
       "kind": "running",
       "reason": "running: ui-tester on PR #182",
       "also": [
-        "PR #182 is being changed"
+        "PR #182 is approved and waits to be merged; 5 tickets wait for its files"
       ],
       "state": "[\"running\",null,null,182,null,null,null,\"ui-tester\",null]",
       "since": "2026-12-31T06:26:40.325Z"
@@ -19,12 +19,12 @@
       "issue": 32,
       "title": "Made-up cars in the test data generator",
       "kind": "running",
-      "reason": "running: examiner on PR #186",
+      "reason": "running: security-reviewer on PR #186",
       "also": [
-        "next: security-reviewer starts for a review"
+        "PR #186 is being changed"
       ],
-      "state": "[\"running\",null,null,186,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T06:25:44.608Z"
+      "state": "[\"running\",null,null,186,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T06:27:27.250Z"
     },
     {
       "repo": "volan",
@@ -441,10 +441,10 @@
       "issue": 86,
       "title": "Each release brings the signed app",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T06:02:47.812Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T06:27:27.250Z"
     },
     {
       "repo": "volan",
@@ -513,10 +513,10 @@
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T06:02:02.058Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T06:27:27.250Z"
     },
     {
       "repo": "volan",
@@ -533,20 +533,20 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T06:18:14.526Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T06:27:27.250Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T05:57:52.022Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T06:27:27.250Z"
     },
     {
       "repo": "volan",
@@ -613,10 +613,10 @@
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T06:02:47.812Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T06:27:27.250Z"
     },
     {
       "repo": "volan",
