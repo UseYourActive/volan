@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T22:30:03.742Z",
+  "at": "2026-12-31T22:31:32.801Z",
   "limit": null,
   "tickets": [
     {
@@ -857,12 +857,12 @@
       "issue": 412,
       "title": "Page: what ends next, over all cars",
       "kind": "running",
-      "reason": "running: designer on PR #427",
+      "reason": "running: ui-tester on PR #427",
       "also": [
         "PR #427 is being changed"
       ],
-      "state": "[\"running\",null,null,427,null,null,null,\"designer\",null]",
-      "since": "2026-12-31T22:29:18.810Z"
+      "state": "[\"running\",null,null,427,null,null,null,\"ui-tester\",null]",
+      "since": "2026-12-31T22:31:32.801Z"
     },
     {
       "repo": "volan",
