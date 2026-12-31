@@ -27,9 +27,28 @@
     }
     <p role="status">{{ why() }}</p>
     @if (signIn.state() === 'refused') {
-      <button matButton="filled" type="button" (click)="signIn.chooseAnother()">{{ t().app.chooseAnother }}</button>
+      <button
+        matButton="filled"
+        type="button"
+        [disabled]="signIn.leaving()"
+        disabledInteractive
+        (click)="signIn.chooseAnother()"
+      >
+        {{ t().app.chooseAnother }}
+      </button>
     } @else {
-      <button matButton="filled" type="button" (click)="signIn.signIn()">{{ signInText() }}</button>
+      <button
+        matButton="filled"
+        type="button"
+        [disabled]="signIn.leaving()"
+        disabledInteractive
+        (click)="signIn.signIn()"
+      >
+        {{ signInText() }}
+      </button>
+    }
+    @if (signIn.leaving()) {
+      <app-loading class="opening" [text]="t().app.openingSignIn" />
     }
   }
 </main>

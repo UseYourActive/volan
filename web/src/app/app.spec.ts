@@ -10,6 +10,7 @@ describe('App', () => {
   const signIn = {
     state: signal<SignInState>('signed-out'),
     name: signal('Anna'),
+    leaving: signal(false),
     signIn: vi.fn(),
     chooseAnother: vi.fn(),
     signOut: vi.fn(),
@@ -57,6 +58,21 @@ describe('App', () => {
     button?.click();
     expect(signIn.chooseAnother).toHaveBeenCalledOnce();
     expect(signIn.signIn).not.toHaveBeenCalled();
+  });
+
+  it.each<[SignInState, string]>([
+    ['signed-out', 'Sign in'],
+    ['refused', 'Choose another account'],
+  ])('%s: says that the sign-in is being opened, and switches the button off', (state, name) => {
+    const { fixture, page } = show(state);
+    expect(page.textContent).not.toContain('Opening the sign-in');
+    signIn.leaving.set(true);
+    fixture.detectChanges();
+    const [button] = buttons(page);
+    expect(button?.textContent.trim()).toBe(name);
+    expect(button?.getAttribute('aria-disabled')).toBe('true');
+    expect(page.textContent).toContain('Opening the sign-in');
+    signIn.leaving.set(false);
   });
 
   it('shows the menu and the name only to somebody who is signed in', () => {

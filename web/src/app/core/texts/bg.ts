@@ -3,6 +3,7 @@ import type { Texts } from './en';
 export const bg: Texts = {
   name: 'Български',
   doesNotStart: 'Страницата не може да се зареди. Моля, опитайте отново след няколко минути.',
+  starting: 'Страницата се зарежда',
   app: {
     name: 'volan',
     skip: 'Към съдържанието',
@@ -11,6 +12,7 @@ export const bg: Texts = {
     signIn: 'Вход',
     signInWith: { google: 'Вход с Google' },
     chooseAnother: 'Избери друг профил',
+    openingSignIn: 'Отваря се страницата за вход',
     signOut: 'Изход',
     welcome: 'Добре дошли',
     pleaseSignIn: 'Влезте, за да виждате и правите поръчки.',

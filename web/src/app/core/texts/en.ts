@@ -2,6 +2,7 @@
 export const en = {
   name: 'English',
   doesNotStart: 'The page cannot start. Please load it again in a few minutes.',
+  starting: 'The page is loading',
   app: {
     name: 'volan',
     skip: 'To the content',
@@ -10,6 +11,7 @@ export const en = {
     signIn: 'Sign in',
     signInWith: { google: 'Sign in with Google' },
     chooseAnother: 'Choose another account',
+    openingSignIn: 'Opening the sign-in',
     signOut: 'Sign out',
     welcome: 'Welcome',
     pleaseSignIn: 'Sign in to see and place orders.',

@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { looksRight, test } from './pages';
+import { looksRight, signIn, test } from './pages';
 
 const NOT_INVITED = 'This account is not invited.';
 
@@ -88,4 +88,61 @@ test('the refusal is told in Bulgarian too', async ({ page }) => {
   await expect(page.getByText('Този профил не е поканен.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Избери друг профил' })).toBeVisible();
   await looksRight(page);
+});
+
+/** Holds the answer back until the test lets it go, so that nothing depends on the speed of the computer. */
+async function held(page: Page, address: string): Promise<() => void> {
+  let letGo: () => void = () => undefined;
+  const wait = new Promise<void>((done) => (letGo = done));
+  await page.route(address, async (route) => {
+    await wait;
+    await route.continue();
+  });
+  return letGo;
+}
+
+test('a reload while the sign-in is down says so, and works again later', async ({ page, allowed }) => {
+  allowed.push(/Failed to load resource/);
+  await signIn(page, 'Anna');
+  await expect(page.getByText('20 orders')).toBeVisible();
+  await page.route('http://127.0.0.1:4202/**', (route) => route.abort());
+  await page.reload();
+  await expect(page.getByText('Signing in did not work. Please try it again.')).toBeVisible();
+  await looksRight(page);
+  await page.unroute('http://127.0.0.1:4202/**');
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await expect(page.getByText('20 orders')).toBeVisible();
+});
+
+test('a slow sign-in says that it is being opened', async ({ page }) => {
+  const letGo = await held(page, '**/.well-known/openid-configuration');
+  await page.goto('/app/');
+  const button = page.getByRole('button', { name: 'Sign in' });
+  const before = await button.boundingBox();
+  await button.press('Enter');
+  await expect(page.getByText('Opening the sign-in')).toBeVisible();
+  await expect(button).toBeDisabled();
+  await expect(button).toBeFocused();
+  expect(await button.boundingBox()).toEqual(before);
+  await looksRight(page);
+  letGo();
+  await expect(page.getByRole('link', { name: 'Anna' })).toBeVisible();
+});
+
+test('a slow start says that the page is loading, in the chosen language', async ({ page }) => {
+  await page.goto('/app/');
+  await page.getByLabel('Language').selectOption('Български');
+  const letGo = await held(page, '**/app/config.json');
+  await page.reload();
+  await expect(page.getByText('Страницата се зарежда')).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'bg');
+  letGo();
+  await expect(page.getByRole('button', { name: 'Вход' })).toBeVisible();
+  await expect(page.getByText('Страницата се зарежда')).toBeHidden();
+});
+
+test('a sentence of the welcome page is not wider than one can read', async ({ page }) => {
+  await page.goto('/app/signed-in?error=access_denied');
+  const box = await page.getByText(NOT_INVITED).boundingBox();
+  expect(box?.width).toBeLessThanOrEqual(640);
 });

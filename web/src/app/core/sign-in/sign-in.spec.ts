@@ -106,6 +106,47 @@ describe('SignIn', () => {
     expect(signIn.state()).toBe('failed');
   });
 
+  it('a reload while the sign-in does not answer goes on to the page, and says it', async () => {
+    vi.spyOn(UserManager.prototype, 'signinRedirect').mockRejectedValue(new Error('away'));
+    sessionStorage.setItem('was-signed-in', 'yes');
+    at('/orders/new');
+    const signIn = TestBed.inject(SignIn);
+    await signIn.start();
+    expect(signIn.state()).toBe('failed');
+    expect(location.pathname).toBe('/orders/new');
+  });
+
+  it('a reload that leaves shows no page, until the browser brings it back', async () => {
+    vi.spyOn(UserManager.prototype, 'signinRedirect').mockResolvedValue();
+    sessionStorage.setItem('was-signed-in', 'yes');
+    const signIn = TestBed.inject(SignIn);
+    let shown = false;
+    const start = signIn.start().then(() => (shown = true));
+    const turn = () => new Promise((done) => setTimeout(done));
+    await turn();
+    dispatchEvent(new PageTransitionEvent('pageshow', { persisted: false }));
+    await turn();
+    expect(shown).toBe(false);
+    dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+    await start;
+    expect(signIn.state()).toBe('signed-out');
+  });
+
+  it('is leaving until it failed, and a second press asks nothing more', async () => {
+    let fail: (reason: Error) => void = () => undefined;
+    const asked = vi
+      .spyOn(UserManager.prototype, 'signinRedirect')
+      .mockReturnValue(new Promise((_, reject) => (fail = reject)));
+    const signIn = TestBed.inject(SignIn);
+    const first = signIn.signIn();
+    expect(signIn.leaving()).toBe(true);
+    await signIn.signIn();
+    expect(asked).toHaveBeenCalledOnce();
+    fail(new Error('away'));
+    await first;
+    expect([signIn.leaving(), signIn.state()]).toEqual([false, 'failed']);
+  });
+
   it('gives no token that has ended, and forgets everything when the server refuses it', async () => {
     vi.spyOn(UserManager.prototype, 'signinRedirectCallback').mockResolvedValue(user({ expired: true }));
     at('/signed-in?code=1');

@@ -22,6 +22,8 @@ export class SignIn {
 
   readonly state = signal<SignInState>('signed-out');
   readonly name = signal('');
+  /** The way to the sign-in is being opened, which takes a while when it answers slowly. */
+  readonly leaving = signal(false);
 
   token(): string | null {
     return this.user && !this.user.expired ? this.user.access_token : null;
@@ -37,7 +39,8 @@ export class SignIn {
         this.accept(user);
       } else if (sessionStorage.getItem(WAS_SIGNED_IN)) {
         await this.signIn(here);
-        await new Promise(() => undefined); // the browser is leaving; showing something now would only flicker
+        // The browser is leaving; showing a page now would only flicker. After a fault nobody leaves, and the page says it
+        if (this.state() !== 'failed') await this.shownAgain();
       }
     } catch {
       sessionStorage.removeItem(WAS_SIGNED_IN); // a reload shows the page again and does not leave by itself
@@ -72,7 +75,9 @@ export class SignIn {
   }
 
   private async leave(ask: SigninRedirectArgs): Promise<void> {
+    if (this.leaving()) return;
     const { provider } = this.settings;
+    this.leaving.set(true);
     sessionStorage.removeItem(WAS_SIGNED_IN); // set again when it worked, so that a refusal does not go round in circles
     try {
       await this.manager.signinRedirect({
@@ -81,7 +86,21 @@ export class SignIn {
       });
     } catch {
       this.state.set('failed');
+    } finally {
+      this.leaving.set(false); // it failed, or the person came back with the button of the browser
     }
+  }
+
+  /** Ends only when the browser brings this page back as it was left, for example with its button "back". */
+  private shownAgain(): Promise<void> {
+    return new Promise((done) => {
+      const shown = ({ persisted }: PageTransitionEvent) => {
+        if (!persisted) return; // the first time it is shown
+        removeEventListener('pageshow', shown);
+        done();
+      };
+      addEventListener('pageshow', shown);
+    });
   }
 
   private accept(user: User): void {
@@ -111,6 +130,7 @@ export class SignIn {
       stateStore: new WebStorageStateStore({ store: sessionStorage }),
       automaticSilentRenew: true,
       monitorSession: false,
+      requestTimeoutInSeconds: 15, // as for the services; without it a silent sign-in is waited for without an end
     });
     manager.events.addUserLoaded((user) => this.accept(user));
     manager.events.addAccessTokenExpired(() => this.expire());

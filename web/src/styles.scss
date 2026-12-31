@@ -51,6 +51,18 @@ a {
   outline-offset: 2px;
 }
 
+/* Written by main.ts before the application runs. A quick start does not show it, so nothing flickers */
+.starting {
+  margin: var(--space-3);
+  animation: starting 0s 0.4s backwards;
+}
+
+@keyframes starting {
+  from {
+    visibility: hidden;
+  }
+}
+
 /* A title and its main button: next to each other, below each other on a phone */
 .title-row {
   display: flex;
