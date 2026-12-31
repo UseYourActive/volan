@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:53:44.814Z",
+  "at": "2026-12-31T02:55:53.486Z",
   "limit": null,
   "tickets": [
     {
@@ -598,11 +598,11 @@
       "repo": "volan",
       "issue": 119,
       "title": "Use Quarkus 3.40.2.1, the security patch of the line we already use (io.quarkus.platform:quarkus-maven-plugin)",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for the ticket writer",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T02:52:11.659Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T02:55:53.486Z"
     },
     {
       "repo": "volan",
@@ -611,7 +611,7 @@
       "kind": "running",
       "reason": "running: security-reviewer on PR #140",
       "also": [
-        "PR #140 is being changed"
+        "PR #140 is approved and waits to be merged; 4 tickets wait for its files"
       ],
       "state": "[\"running\",null,null,140,null,null,null,\"security-reviewer\",null]",
       "since": "2026-12-31T02:53:44.814Z"
