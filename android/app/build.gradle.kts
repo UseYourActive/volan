@@ -1,10 +1,13 @@
 import com.android.build.api.artifact.SingleArtifact
 import com.android.build.api.variant.HostTestBuilder
+import org.openapitools.generator.gradle.plugin.tasks.GenerateTask
 
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.kover)
+    alias(libs.plugins.openapi.generator)
 }
 
 android {
@@ -87,14 +90,48 @@ configurations.matching { it.name == "androidLintTool" }.configureEach {
     resolutionStrategy.force(libs.bouncycastle.pkix, libs.bouncycastle.prov, libs.bouncycastle.util, libs.guava)
 }
 
+// The calls and data of the service, made from its contract in every build. They never get into Git.
+val garageContract = rootProject.layout.projectDirectory.file("api-management/used/garage-v1/openapi.yaml")
+val garageCalls =
+    tasks.register<GenerateTask>("generateGarageCalls") {
+        generatorName = "kotlin"
+        inputSpec = garageContract
+        outputDir = layout.buildDirectory.dir("generated/garage-v1")
+        cleanupOutput = true
+        packageName = "com.volan.app.generated.garage.v1"
+        configOptions =
+            mapOf(
+                "library" to "jvm-okhttp4",
+                "serializationLibrary" to "kotlinx_serialization",
+                // A word that the service adds to a list later is read as "unknown" and does not stop the app
+                "enumUnknownDefaultCase" to "true",
+                // Not src/main: CodeQL counts the files that people wrote there (codeql.yml)
+                "sourceFolder" to "kotlin",
+            )
+        globalProperties =
+            mapOf(
+                "apis" to "",
+                "models" to "",
+                "supportingFiles" to "",
+                "apiDocs" to "false",
+                "modelDocs" to "false",
+                "apiTests" to "false",
+                "modelTests" to "false",
+            )
+    }
+
 dependencies {
     implementation(platform(libs.compose.bom))
     implementation(libs.activity.compose)
     implementation(libs.compose.material3)
+    implementation(libs.coroutines.core)
+    implementation(libs.okhttp)
+    implementation(libs.serialization.json)
 
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.compose.ui.test.junit4)
     testImplementation(libs.junit)
+    testImplementation(libs.mockwebserver)
     testImplementation(libs.robolectric)
     testImplementation(libs.roborazzi)
     testImplementation(libs.roborazzi.compose)
@@ -105,6 +142,8 @@ dependencies {
 
 kover {
     reports {
+        // Nobody wrote it, and it holds calls that no page uses yet
+        filters { excludes { packages("com.volan.app.generated") } }
         variant("debug") {
             verify {
                 rule("The lowest share of tested lines; it may only rise") {
@@ -128,6 +167,8 @@ tasks.withType<Test>().configureEach {
 val pictures = layout.buildDirectory.dir("pictures")
 tasks.withType<Test>().configureEach {
     val webColours = rootDir.resolve("../web/src/theme-colours.json")
+    inputs.file(garageContract).withPropertyName("garageContract").withPathSensitivity(PathSensitivity.NONE)
+    systemProperty("garageContract", garageContract.asFile.path)
     inputs.file(webColours).withPropertyName("webColours").withPathSensitivity(PathSensitivity.NONE)
     inputs.dir("src/main/kotlin").withPropertyName("sources").withPathSensitivity(PathSensitivity.RELATIVE)
     outputs.dir(pictures).withPropertyName("pictures")
@@ -152,6 +193,7 @@ androidComponents {
     beforeVariants { variant ->
         variant.hostTests[HostTestBuilder.UNIT_TEST_TYPE]?.enable = variant.buildType == "debug"
     }
+    onVariants { variant -> variant.sources.kotlin!!.addGeneratedSourceDirectory(garageCalls, GenerateTask::outputDir) }
     onVariants(selector().withBuildType("release")) { release ->
         val manifest = release.artifacts.get(SingleArtifact.MERGED_MANIFEST)
         tasks.withType<Test>().configureEach { jvmArgumentProviders.add(ReleaseManifest(manifest)) }

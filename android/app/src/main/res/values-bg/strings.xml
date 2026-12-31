@@ -6,6 +6,22 @@
     <string name="problem_again">Опитай отново</string>
     <string name="problem_number">Номер на заявката: %1$s</string>
 
+    <string name="problem_unknown">Това не беше успешно. Моля, опитайте отново по-късно.</string>
+    <string name="problem_no_connection">Сървърът не отговаря. Проверете връзката си и опитайте отново.</string>
+    <string name="problem_no_answer_in_time">Сървърът отговаря твърде бавно. Моля, опитайте отново.</string>
+    <string name="problem_unreadable_answer">Отговорът не можа да бъде прочетен. Ако тази мрежа иска собствен вход, първо влезте в нея и опитайте отново.</string>
+    <string name="problem_unexpected">Нещо се обърка при нас. Моля, опитайте отново по-късно.</string>
+    <string name="problem_system_unavailable">Услугата не е достъпна в момента. Моля, опитайте след няколко минути.</string>
+    <string name="problem_too_many_requests">Твърде много заявки. Изчакайте минута и опитайте отново.</string>
+    <string name="problem_not_signed_in">Вече не сте влезли в профила си. Влезте и опитайте отново.</string>
+    <string name="problem_not_allowed">Нямате право на това действие.</string>
+    <string name="problem_invalid_request">Нещо във формата не е вярно. Моля, проверете я.</string>
+    <string name="problem_too_large">Това е твърде голямо, за да бъде изпратено.</string>
+    <string name="problem_idempotency_key_reused">Тази кола вече е изпратена с други данни. Вижте колите си, преди да я добавите отново.</string>
+    <string name="problem_car_archived">Тази кола е архивирана. Върнете я, за да я промените.</string>
+    <string name="problem_car_not_found">Няма такава кола.</string>
+    <string name="problem_phone_not_found">Този телефон не е регистриран за известия.</string>
+
     <string name="ends_today">изтича днес</string>
     <plurals name="ends_in_days">
         <item quantity="one">изтича след %d ден</item>
