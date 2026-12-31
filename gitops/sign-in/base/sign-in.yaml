@@ -54,13 +54,15 @@ spec:
               valueFrom: { secretKeyRef: { name: sign-in-db, key: user } }
             - name: KC_DB_PASSWORD
               valueFrom: { secretKeyRef: { name: sign-in-db, key: password } }
-            # Without these secrets it starts as well: then there is no Google, and nobody can be invited.
+            # Without these secrets it starts as well: then there is no Google, nobody can be invited, and trips gets no token.
             - name: GOOGLE_CLIENT_ID
               valueFrom: { secretKeyRef: { name: sign-in-google, key: client-id, optional: true } }
             - name: GOOGLE_CLIENT_SECRET
               valueFrom: { secretKeyRef: { name: sign-in-google, key: client-secret, optional: true } }
             - name: INVITE_CLIENT_SECRET
               valueFrom: { secretKeyRef: { name: sign-in-invitations, key: client-secret, optional: true } }
+            - name: TRIPS_CLIENT_SECRET
+              valueFrom: { secretKeyRef: { name: sign-in-trips, key: client-secret, optional: true } }
           startupProbe:
             httpGet: { path: /health/started, port: health }
             periodSeconds: 3

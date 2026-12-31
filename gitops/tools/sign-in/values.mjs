@@ -1,16 +1,19 @@
-// Gives a Keycloak that has its realm already other values for Google and for the client `invitations`. Nobody is lost.
+// Gives a Keycloak that has its realm already other values for Google, for the client `invitations` and for the services that
+// read events. A role or client of these services that is missing is made, as the realm file has it. Nobody is lost.
 // Usage: node tools/sign-in/values.mjs       Everything comes from the environment, because arguments are seen by others:
 //   SIGN_IN_ADDRESS                          where Keycloak is
 //   ADMIN_CLIENT_ID, ADMIN_CLIENT_SECRET     a temporary administrator, made with `kc.sh bootstrap-admin service`
 //   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET   the values of Google
 //   INVITE_CLIENT_SECRET                     the secret of the client `invitations`
+//   TRIPS_CLIENT_SECRET                      the secret of the client `trips`, which reads events
 // At the end, also after an error, it deletes the temporary administrator. When a value is missing it asks Keycloak nothing,
 // so the administrator is still there for the next try.
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-const NAMES = ['SIGN_IN_ADDRESS', 'ADMIN_CLIENT_ID', 'ADMIN_CLIENT_SECRET', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'INVITE_CLIENT_SECRET'];
+const NAMES = ['SIGN_IN_ADDRESS', 'ADMIN_CLIENT_ID', 'ADMIN_CLIENT_SECRET', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'INVITE_CLIENT_SECRET', 'TRIPS_CLIENT_SECRET'];
 const ALIAS = 'google';
+const READER = 'events-reader';
 
 /** The values, all of them or none: half of them would switch the sign-in off. An empty value is missing, as in start.sh. */
 export function valuesOf(env) {
@@ -21,6 +24,7 @@ export function valuesOf(env) {
     admin: { id: env.ADMIN_CLIENT_ID, secret: env.ADMIN_CLIENT_SECRET },
     google: { id: env.GOOGLE_CLIENT_ID, secret: env.GOOGLE_CLIENT_SECRET },
     invite: env.INVITE_CLIENT_SECRET,
+    readers: { trips: env.TRIPS_CLIENT_SECRET },
   };
 }
 
@@ -31,6 +35,14 @@ export function wantedOf(realm, google) {
   const values = { '${GOOGLE_CLIENT_ID}': google.id, '${GOOGLE_CLIENT_SECRET}': google.secret };
   const config = Object.fromEntries(Object.entries(provider.config).map(([name, value]) => [name, Object.hasOwn(values, value) ? values[value] : value]));
   return { provider: { ...provider, enabled: true, config }, mappers: (realm.identityProviderMappers ?? []).filter((m) => m.identityProviderAlias === ALIAS) };
+}
+
+/** A client that reads events and its role as the realm file has them, with the secret instead of its name. */
+export function readerOf(realm, clientId, secret) {
+  const role = realm.roles?.realm?.find((r) => r.name === READER);
+  const client = realm.clients?.find((c) => c.clientId === clientId);
+  if (!role || !client) throw new Error(`The realm file has no ${role ? `client ${clientId}` : `role ${READER}`}`);
+  return { role, client: { ...client, enabled: true, secret } };
 }
 
 /**
@@ -46,9 +58,10 @@ export function decide(present, mappers, wanted) {
 
 /**
  * Brings the values into the realm and says what it did. `realm` is the realm file, or what `played` of try.mjs makes of it.
+ * `readers` has the secret of each client that reads events, by its name.
  * Its errors name the step, never a secret or the text of an answer, which can contain one.
  */
-export async function giveValues({ at, admin, google, invite, realm, ask = fetch, now = Date.now }) {
+export async function giveValues({ at, admin, google, invite, readers, realm, ask = fetch, now = Date.now }) {
   const inRealm = `/${realm.realm}`;
   const providers = `${inRealm}/identity-provider/instances`;
   let token;
@@ -86,6 +99,37 @@ export async function giveValues({ at, admin, google, invite, realm, ask = fetch
   }
   const clientIn = async (what, where, clientId) => (await manage(what, `${where}/clients?${new URLSearchParams({ clientId })}`))?.find((c) => c.clientId === clientId);
 
+  /** Looks for a reader, and gives back the work that makes it complete. A run can break off anywhere, so each part is asked for by itself. */
+  async function reader(clientId, secret) {
+    const wanted = readerOf(realm, clientId, secret);
+    const role = () => manage(`Looking for the role ${READER}`, `${inRealm}/roles/${READER}`, { also: 404 });
+    const find = () => clientIn(`Looking for the client ${clientId}`, inRealm, clientId);
+    const before = await find();
+    return async () => {
+      let given = await role();
+      if (!given) {
+        await manage(`Making the role ${READER}`, `${inRealm}/roles`, { method: 'POST', body: wanted.role });
+        given = await role();
+      }
+      if (before) await manage(`Changing the client ${clientId}`, `${inRealm}/clients/${before.id}`, { method: 'PUT', body: { ...before, secret, enabled: true } });
+      else await manage(`Making the client ${clientId}`, `${inRealm}/clients`, { method: 'POST', body: wanted.client });
+      const client = before ?? await find();
+      if (!given || !client) throw new Error(`Making the client ${clientId} did not work: it or its role is not there`);
+
+      const scope = `${inRealm}/clients/${client.id}/scope-mappings/realm`;
+      const allowed = await manage(`Looking for what the client ${clientId} may have`, scope);
+      if (!allowed?.some((r) => r.name === READER)) await manage(`Allowing the client ${clientId} its role`, scope, { method: 'POST', body: [given] });
+      const account = await manage(`Looking for the service account of ${clientId}`, `${inRealm}/clients/${client.id}/service-account-user`);
+      const roles = `${inRealm}/users/${account?.id}/role-mappings/realm`;
+      const has = await manage(`Looking for the roles of ${clientId}`, roles) ?? [];
+      if (!has.some((r) => r.name === READER)) await manage(`Giving ${clientId} its role`, roles, { method: 'POST', body: [given] });
+      // Made here and not from the file, it also gets the role that everybody gets
+      const more = has.filter((r) => r.name !== READER);
+      if (more.length) await manage(`Taking the other roles from ${clientId}`, roles, { method: 'DELETE', body: more });
+      return `The client ${clientId} ${before ? 'has its secret' : 'is new and has its secret'}.`;
+    };
+  }
+
   async function change() {
     const wanted = wantedOf(realm, google);
     // Everything is read before the first change, so that a wrong address or realm changes nothing.
@@ -93,6 +137,8 @@ export async function giveValues({ at, admin, google, invite, realm, ask = fetch
     if (!client) throw new Error('The realm has no client invitations');
     const present = await manage('Looking for the provider', `${providers}/${ALIAS}`, { also: 404 });
     const there = present ? await manage('Looking for the mappers', `${providers}/${ALIAS}/mappers`) : [];
+    const complete = [];
+    for (const [clientId, secret] of Object.entries(readers)) complete.push(await reader(clientId, secret));
     const { steps, mappers } = decide(present, there, wanted);
 
     const work = {
@@ -104,9 +150,12 @@ export async function giveValues({ at, admin, google, invite, realm, ask = fetch
     for (const step of steps) await work[step]();
     for (const mapper of mappers) await manage(`Adding the mapper "${mapper.name}"`, `${providers}/${ALIAS}/mappers`, { method: 'POST', body: mapper });
     await manage('Changing the client invitations', `${inRealm}/clients/${client.id}`, { method: 'PUT', body: { ...client, secret: invite, enabled: true } });
+    const ready = [];
+    for (const work of complete) ready.push(await work());
     return [
       steps.includes('end') ? 'Google has a new provider with its values. Whoever was signed in has to sign in again.' : 'Google has its values.',
       'The client invitations has its secret.',
+      ...ready,
     ];
   }
   async function leave() {
