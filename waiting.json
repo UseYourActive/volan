@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:33:39.449Z",
+  "at": "2026-12-31T02:34:43.231Z",
   "limit": null,
   "tickets": [
     {
@@ -628,11 +628,11 @@
       "repo": "volan",
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
-      "kind": "same-file",
-      "reason": "same file as ticket #112: `.github/workflows/build-garage.yml`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\".github/workflows/build-garage.yml\",null,112,null,null,null,null]",
-      "since": "2026-12-31T02:32:03.033Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:34:43.231Z"
     },
     {
       "repo": "volan",
@@ -658,11 +658,11 @@
       "repo": "volan",
       "issue": 118,
       "title": "[deps] Hold back Quarkus 4.0 and take the security patch 3.40.2.1 instead",
-      "kind": "pr",
-      "reason": "PR #130 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,130,null,null,null,null,null]",
-      "since": "2026-12-31T02:33:39.449Z"
+      "state": "[\"next\",null,null,130,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T02:34:43.231Z"
     },
     {
       "repo": "volan",
@@ -723,6 +723,16 @@
       "also": [],
       "state": "[\"idea\",null,null,null,null,null,null,null,null]",
       "since": "2026-12-31T02:19:53.653Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 132,
+      "title": "Draw the diagrams of the site with our own component, and check that each one draws",
+      "kind": "same-file",
+      "reason": "same file as PR #130: `agents/held-updates.json`",
+      "also": [],
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",130,null,null,null,null,null]",
+      "since": "2026-12-31T02:34:43.231Z"
     }
   ]
 }
