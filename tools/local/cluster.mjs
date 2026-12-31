@@ -290,6 +290,7 @@ async function handOver(wanted, last, { namespace, address, realm }) {
     await remember({ provider: providerDuring(last, wanted.played) });
     said = await giveValues({
       at: address, admin, realm, invite: wanted.secrets['sign-in-invitations']['client-secret'],
+      readers: { trips: wanted.secrets['sign-in-trips']['client-secret'] },
       google: { id: wanted.secrets['sign-in-google']['client-id'], secret: wanted.secrets['sign-in-google']['client-secret'] },
     });
   } catch (error) {
@@ -312,7 +313,7 @@ async function keycloak(all, signIn, google) {
   const database = JSON.parse(readFileSync(join(gitops.folder, 'secrets/local.json'), 'utf8'))[`${namespace}/sign-in-db`];
   const wanted = keycloakSecrets({ ...(database && { 'sign-in-db': database }), ...known }, google, () => randomBytes(24).toString('base64url'));
   const { secrets, played } = wanted;
-  hidden.push(...['sign-in-google', 'sign-in-invitations'].map((name) => secrets[name]['client-secret']));
+  hidden.push(...['sign-in-google', 'sign-in-invitations', 'sign-in-trips'].map((name) => secrets[name]['client-secret']));
   if (!database) hidden.push(secrets['sign-in-db'].password); // the one of gitops is public, and an ordinary word
   const realmFile = join(gitops.copy, 'sign-in/base/realm-volan.json');
 

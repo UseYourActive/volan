@@ -139,17 +139,19 @@ export function keycloakSecrets(known, google, chance) {
   const secrets = {
     'sign-in-db': known['sign-in-db'] ?? { user: 'keycloak', password: chance() },
     'sign-in-invitations': known['sign-in-invitations'] ?? { 'client-secret': chance() },
+    'sign-in-trips': known['sign-in-trips'] ?? { 'client-secret': chance() },
     'sign-in-google': google ? { 'client-id': google.id, 'client-secret': google.secret } : before?.['client-id'] === PLAYED ? before : { 'client-id': PLAYED, 'client-secret': chance() },
   };
-  // Without both of them Keycloak has never run here, so it makes its realm with exactly these values. The secret of the
-  // database says nothing about that: it comes from gitops, also with the played sign-in
+  // Without the secrets of invitations and of Google Keycloak has never run here, so it makes its realm with exactly these
+  // values. The one of the database says nothing about that: it comes from gitops, also with the played sign-in. The one of
+  // trips says nothing either: a cluster from before that client does not have it
   return { secrets, played, first: !known['sign-in-invitations'] && !before };
 }
 
 /** Stands for the values that Keycloak got, without saying them. */
 export function markOf({ secrets, played }) {
-  const { 'sign-in-google': google, 'sign-in-invitations': invitations } = secrets;
-  return createHash('sha256').update(JSON.stringify([played, google['client-id'], google['client-secret'], invitations['client-secret']])).digest('hex');
+  const { 'sign-in-google': google, 'sign-in-invitations': invitations, 'sign-in-trips': trips } = secrets;
+  return createHash('sha256').update(JSON.stringify([played, google['client-id'], google['client-secret'], invitations['client-secret'], trips['client-secret']])).digest('hex');
 }
 
 /** What the cluster remembers after success. */

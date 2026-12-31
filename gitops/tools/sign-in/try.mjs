@@ -2,7 +2,8 @@
 // Usage: node tools/sign-in/try.mjs       Needs Docker. It removes what it started.
 // Volan has no passwords, so people come from another provider. Here login.mjs of the client plays Google; Google itself is
 // never asked. Everything else is as in a cluster: the realm, start.sh, the limits, and invite.mjs, which invites the people.
-// At the end values.mjs changes the values of the realm several times, each time with a temporary administrator of its own.
+// At the end values.mjs changes the values of the realm several times, each time with a temporary administrator of its own,
+// and makes the client trips in a realm from before it.
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash, generateKeyPairSync, randomBytes, verify } from 'node:crypto';
@@ -107,7 +108,7 @@ async function main() {
   const loginPort = await freePort();
   const google = `http://127.0.0.1:${loginPort}`;
   const realm = `${address}/realms/volan`;
-  const passwords = { database: secret(), admin: secret(), google: secret(), invite: secret() };
+  const passwords = { database: secret(), admin: secret(), google: secret(), invite: secret(), trips: secret() };
   const folder = mkdtempSync(join(tmpdir(), 'sign-in-try-'));
   chmodSync(folder, 0o755); // the programs in the containers are somebody else
   const file = (named, text) => { const path = join(folder, named); writeFileSync(path, text); return path; };
@@ -161,7 +162,7 @@ async function main() {
   const invited = (...args) => { const { status, text } = invite(...args); assert.equal(status, 0, text); return text; };
 
   /** Temporary administrators, one for each run of values.mjs: made beside the running Keycloak, in a container with the same database. The first command prepares the program for the others. */
-  const temporary = Array.from({ length: 4 }, (_, i) => ({ id: `temporary-${i + 1}`, secret: secret() }));
+  const temporary = Array.from({ length: 6 }, (_, i) => ({ id: `temporary-${i + 1}`, secret: secret() }));
   function bootstrap() {
     const { KC_BOOTSTRAP_ADMIN_USERNAME, KC_BOOTSTRAP_ADMIN_PASSWORD, ...own } = settings;
     docker('run', '--detach', '--name', `${name}-admin`, '--network', name, ...LIMITS, '--memory', '512m', '--memory-swap', '512m',
@@ -194,7 +195,7 @@ async function main() {
   }
 
   /** Everybody who can sign in, as Keycloak has them. */
-  const people = () => manage('/volan/users');
+  const people = (inRealm = 'volan') => manage(`/${inRealm}/users`);
 
   const question = (verifier, changes = {}) => {
     const all = {
@@ -203,6 +204,9 @@ async function main() {
     };
     return `${realm}/protocol/openid-connect/auth?${new URLSearchParams(Object.entries(all).filter(([, v]) => v !== null))}`;
   };
+
+  /** The same address in another realm of this Keycloak. */
+  const inThe = (named, url) => url.replace('/realms/volan/', `/realms/${named}/`);
 
   /** Where the client shows that the sign-in ended without an answer. */
   const ended = `${back}?error=sign_in_ended`;
@@ -226,18 +230,18 @@ async function main() {
     throw new Error('goes round in circles');
   }
 
-  const token = (fields) => call(`${realm}/protocol/openid-connect/token`, { method: 'POST', body: new URLSearchParams({ client_id: 'web', ...fields }) });
-  const codeFor = async (verifier, cookies, person) => {
-    const { back: to, page } = await browse(question(verifier), cookies, person);
+  const token = (fields, inRealm = 'volan') => call(inThe(inRealm, `${realm}/protocol/openid-connect/token`), { method: 'POST', body: new URLSearchParams({ client_id: 'web', ...fields }) });
+  const codeFor = async (verifier, cookies, person, inRealm = 'volan') => {
+    const { back: to, page } = await browse(inThe(inRealm, question(verifier)), cookies, person);
     assert.ok(to, `no way back to the client: ${page?.status} ${wordsOf(page?.text ?? '').slice(0, 300)}`);
     assert.equal(to.origin + to.pathname, back);
     assert.equal(to.searchParams.get('state'), 'state-1');
     assert.ok(to.searchParams.get('code'), `no code: ${to.search}`);
     return to.searchParams.get('code');
   };
-  async function signIn(cookies, person) {
+  async function signIn(cookies, person, inRealm) {
     const verifier = secret() + secret();
-    const answer = await token({ grant_type: 'authorization_code', code: await codeFor(verifier, cookies, person), redirect_uri: back, code_verifier: verifier });
+    const answer = await token({ grant_type: 'authorization_code', code: await codeFor(verifier, cookies, person, inRealm), redirect_uri: back, code_verifier: verifier }, inRealm);
     assert.equal(answer.status, 200, answer.text);
     return JSON.parse(answer.text);
   }
@@ -253,7 +257,25 @@ async function main() {
     assert.ok(page, `${person} gets in: ${to}`);
     return { status: page.status, words: wordsOf(page.text) };
   };
-  const published = async () => JSON.parse((await call(`${realm}/protocol/openid-connect/certs`)).text);
+  const published = async (inRealm = 'volan') => JSON.parse((await call(inThe(inRealm, `${realm}/protocol/openid-connect/certs`))).text);
+  /** What the service trips sends to get a token. */
+  const asTrips = (value) => ({ grant_type: 'client_credentials', client_id: 'trips', client_secret: value });
+  const tokenOfTrips = async (value, inRealm) => {
+    const answer = await token(asTrips(value), inRealm);
+    assert.equal(answer.status, 200, answer.text);
+    return JSON.parse(answer.text).access_token;
+  };
+  /** The client trips with everything it may, without what is different in each realm: numbers, the secret and its age. */
+  const tripsIn = async (inRealm) => {
+    const [{ id, secret: hidden, attributes: { 'client.secret.creation.time': age, ...attributes }, protocolMappers, ...client }] = await manage(`/${inRealm}/clients?clientId=trips`);
+    const account = await manage(`/${inRealm}/clients/${id}/service-account-user`);
+    const { id: number, containerId, ...role } = await manage(`/${inRealm}/roles/events-reader`);
+    const names = async (path) => (await manage(path)).map((r) => r.name).sort();
+    return {
+      client: { ...client, attributes }, mappers: protocolMappers.map(({ id: own, ...mapper }) => mapper).sort((a, b) => (a.name < b.name ? -1 : 1)), role,
+      allowed: await names(`/${inRealm}/clients/${id}/scope-mappings/realm`), account: [account.username, account.enabled], has: await names(`/${inRealm}/users/${account.id}/role-mappings/realm`),
+    };
+  };
   /** Everything of the realm that a second start could change. The order of lists has no meaning. */
   const state = async () => {
     const sorted = (value) => (Array.isArray(value) ? value.map(sorted).sort((a, b) => (JSON.stringify(a) < JSON.stringify(b) ? -1 : 1))
@@ -300,14 +322,32 @@ async function main() {
         const answer = await call(there(`${realm}/protocol/openid-connect/token`), { method: 'POST', body: new URLSearchParams({ grant_type: 'client_credentials', client_id: 'invitations', client_secret: '${INVITE_CLIENT_SECRET}' }) });
         assert.equal(answer.status, 401);
       });
+      await check('without its secret trips is switched off, and neither an empty secret nor the name of the variable gets a token', async () => {
+        for (const value of ['', '${TRIPS_CLIENT_SECRET}']) {
+          const answer = await call(there(`${realm}/protocol/openid-connect/token`), { method: 'POST', body: new URLSearchParams(asTrips(value)) });
+          assert.equal(answer.status, 401, `"${value}"`);
+          assert.doesNotMatch(answer.text, /access_token/);
+        }
+        const administrator = await call(`${own.at}/realms/master/protocol/openid-connect/token`, { method: 'POST', body: new URLSearchParams({ grant_type: 'password', client_id: 'admin-cli', username: 'try', password: passwords.admin }) });
+        const answer = await call(`${own.at}/admin/realms/volan/clients?clientId=trips`, { headers: { authorization: `Bearer ${JSON.parse(administrator.text).access_token}` } });
+        assert.deepEqual(JSON.parse(answer.text).map((c) => c.enabled), [false]);
+      });
       docker('rm', '--force', '--volumes', own.box);
     };
-    // The other one has the realm twice: `volan` with the played provider, and `offered`, which is the file with the real Google.
+    // The other one has three realms: `volan` with the played provider, `offered`, which is the file with the real Google, and
+    // `before`, which is `volan` as it was before the client trips and its role.
     const asItIs = JSON.parse(readFileSync(`${base}realm-volan.json`, 'utf8'));
+    const withPlayed = played(asItIs, google, `http://${name}-google:8004`);
+    const fromBefore = {
+      ...withPlayed, realm: 'before', roles: { realm: withPlayed.roles.realm.filter((r) => r.name !== 'events-reader') }, clients: withPlayed.clients.filter((c) => c.clientId !== 'trips'),
+      scopeMappings: withPlayed.scopeMappings.filter((m) => m.client !== 'trips'), users: withPlayed.users.filter((u) => u.serviceAccountClientId !== 'trips'),
+    };
+    assert.doesNotMatch(JSON.stringify(fromBefore), /trips|events-reader/i);
     const values = {
-      realmFile: file('realm-volan.json', JSON.stringify(played(asItIs, google, `http://${name}-google:8004`))),
-      also: ['--volume', `${file('realm-offered.json', JSON.stringify({ ...asItIs, realm: 'offered' }))}:/opt/keycloak/data/import/realm-offered.json:ro`],
-      GOOGLE_CLIENT_ID: 'made-up', GOOGLE_CLIENT_SECRET: passwords.google, INVITE_CLIENT_SECRET: passwords.invite,
+      realmFile: file('realm-volan.json', JSON.stringify(withPlayed)),
+      also: ['--volume', `${file('realm-offered.json', JSON.stringify({ ...asItIs, realm: 'offered' }))}:/opt/keycloak/data/import/realm-offered.json:ro`,
+        '--volume', `${file('realm-before.json', JSON.stringify(fromBefore))}:/opt/keycloak/data/import/realm-before.json:ro`],
+      GOOGLE_CLIENT_ID: 'made-up', GOOGLE_CLIENT_SECRET: passwords.google, INVITE_CLIENT_SECRET: passwords.invite, TRIPS_CLIENT_SECRET: passwords.trips,
     };
     const others = Promise.allSettled([without()]);
     const first = await start(values);
@@ -501,6 +541,48 @@ async function main() {
       assert.ok(![claimsOf(got).aud].flat().includes('volan'));
       await refused({ grant_type: 'client_credentials', client_id: 'invitations', client_secret: secret() }, 'unauthorized_client');
     });
+    await check('trips gets a token with its secret: for volan, with a number, only the role events-reader, and for 10 minutes', async () => {
+      const got = await tokenOfTrips(passwords.trips);
+      const claims = claimsOf(got);
+      assert.deepEqual(claims.realm_access?.roles, ['events-reader']);
+      assert.ok([claims.aud].flat().includes('volan'), `aud: ${claims.aud}`);
+      assert.ok(claims.sub);
+      assert.equal(claims.iss, realm);
+      assert.ok(endsAfter(600, claims), `${claims.exp - claims.iat} s`);
+      assert.ok(signedBy(got, signingKey(await published())));
+    });
+    await check('trips gets no token with a wrong secret, a password or a code', async () => {
+      for (const value of [secret(), '', '${TRIPS_CLIENT_SECRET}']) {
+        const answer = await token(asTrips(value));
+        assert.equal(answer.status, 401, answer.text);
+        assert.doesNotMatch(answer.text, /access_token/);
+      }
+      const own = { client_id: 'trips', client_secret: passwords.trips };
+      await refused({ ...own, grant_type: 'password', username: 'anna@example.com', password: secret() }, 'unauthorized_client');
+      const verifier = secret() + secret();
+      await refused({ ...own, grant_type: 'authorization_code', code: await codeFor(verifier, cookies), redirect_uri: back, code_verifier: verifier }, 'unauthorized_client');
+      const { page } = await browse(question(secret() + secret(), { client_id: 'trips' }), cookies); // signed in, so nothing else can be the reason
+      assert.ok(page?.status >= 400, `the way to a code: ${page?.status}`);
+    });
+    await check('trips may not look at people or clients in the interface for administrators', async () => {
+      const authorization = `Bearer ${await tokenOfTrips(passwords.trips)}`;
+      for (const path of ['/volan/users', '/volan/clients']) assert.equal((await call(`${address}/admin/realms${path}`, { headers: { authorization } })).status, 403, path);
+    });
+    await check('nobody who was invited has the role events-reader, and the token of web does not have it even when somebody gives it by hand', async () => {
+      const path = `/volan/users/${anna}/role-mappings/realm`;
+      const names = async () => (await manage(path)).map((r) => r.name);
+      assert.ok((await names()).includes('member') && !(await names()).includes('events-reader'), (await names()).join());
+      const role = [await manage('/volan/roles/events-reader')];
+      await manage(path, { method: 'POST', body: role });
+      try {
+        assert.ok((await names()).includes('events-reader'));
+        assert.deepEqual(claimsOf((await signIn(jar())).access_token).realm_access?.roles, ['member']);
+      } finally { await manage(path, { method: 'DELETE', body: role }); }
+    });
+    await check('the list of invited people shows no service account', async () => {
+      assert.deepEqual((await tripsIn('volan')).account, ['service-account-trips', true]); // it is there
+      assert.equal(invited('list'), 'anna@example.com\neva@example.com');
+    });
 
     const before = await state();
     const used = docker('stats', '--no-stream', '--format', '{{.MemUsage}}', name);
@@ -526,6 +608,7 @@ async function main() {
     const toBeUsed = [...temporary];
     const googleSecret = secret();
     const newInvite = secret();
+    const newTrips = secret();
     const spoken = [];
     /** One run with a temporary administrator of its own, who has to be gone after it. */
     const changeValues = async (work) => {
@@ -541,21 +624,21 @@ async function main() {
     };
     const asCommand = (own) => {
       const { status, stdout, stderr } = spawnSync(process.execPath, [fileURLToPath(new URL('values.mjs', import.meta.url))], {
-        encoding: 'utf8', env: { ...process.env, SIGN_IN_ADDRESS: address, ADMIN_CLIENT_ID: own.id, ADMIN_CLIENT_SECRET: own.secret, GOOGLE_CLIENT_ID: 'made-up-later', GOOGLE_CLIENT_SECRET: googleSecret, INVITE_CLIENT_SECRET: newInvite },
+        encoding: 'utf8', env: { ...process.env, SIGN_IN_ADDRESS: address, ADMIN_CLIENT_ID: own.id, ADMIN_CLIENT_SECRET: own.secret, GOOGLE_CLIENT_ID: 'made-up-later', GOOGLE_CLIENT_SECRET: googleSecret, INVITE_CLIENT_SECRET: newInvite, TRIPS_CLIENT_SECRET: newTrips },
       });
       assert.equal(status, 0, stdout + stderr);
       return stdout + stderr;
     };
-    const toPlayed = (id, invitation) => async (own) => (await giveValues({
-      at: address, admin: own, google: { id, secret: googleSecret }, invite: invitation, realm: played(asItIs, google, `http://${name}-google:8004`),
+    const toPlayed = (id, invitation, trips, changes) => async (own) => (await giveValues({
+      at: address, admin: own, google: { id, secret: googleSecret }, invite: invitation, readers: { trips }, realm: withPlayed, ...changes,
     })).join('\n');
     const provider = () => manage('/volan/identity-provider/instances/google');
     const mapperNames = async () => (await manage('/volan/identity-provider/instances/google/mappers')).map((m) => m.name).sort();
     const linksOf = async () => Object.fromEntries(await Promise.all((await people()).map(async (p) => [p.id, await manage(`/volan/users/${p.id}/federated-identity`)])));
     /** Everybody with number, state and roles, and the published keys. */
-    const kept = async () => ({
-      keys: await published(),
-      people: (await Promise.all((await people()).map(async (p) => ({ id: p.id, name: p.username, enabled: p.enabled, roles: (await manage(`/volan/users/${p.id}/role-mappings/realm`)).map((r) => r.name).sort() })))).sort((a, b) => (a.id < b.id ? -1 : 1)),
+    const kept = async (inRealm = 'volan') => ({
+      keys: await published(inRealm),
+      people: (await Promise.all((await people(inRealm)).map(async (p) => ({ id: p.id, name: p.username, enabled: p.enabled, roles: (await manage(`/${inRealm}/users/${p.id}/role-mappings/realm`)).map((r) => r.name).sort() })))).sort((a, b) => (a.id < b.id ? -1 : 1)),
     });
     const everybody = await kept();
 
@@ -563,10 +646,39 @@ async function main() {
       assert.deepEqual(everybody.people.map((p) => [p.name, p.enabled, p.roles.includes('member')]).sort(), [['anna@example.com', true, true], ['ben@example.com', false, true], ['eva@example.com', true, true]]);
       const links = await linksOf();
       assert.equal(links[anna].length, 1);
-      await changeValues(toPlayed('made-up-second', passwords.invite));
+      await changeValues(toPlayed('made-up-second', passwords.invite, passwords.trips));
       assert.equal((await provider()).config.clientId, 'made-up-second');
       assert.deepEqual(await linksOf(), links);
       assert.equal(claimsOf((await signIn(jar())).access_token).sub, access.sub);
+    });
+    await check('a realm from before trips gets the client and its role, also after a run that broke off: the same as in a new realm, and everybody stays and stays signed in', async () => {
+      const member = [await manage('/before/roles/member')];
+      for (const [person, enabled] of [['anna', true], ['ben', false]]) {
+        const id = await manage('/before/users', { method: 'POST', body: { username: `${person}@example.com`, email: `${person}@example.com`, enabled } });
+        await manage(`/before/users/${id}/role-mappings/realm`, { method: 'POST', body: member });
+      }
+      const own = await signIn(jar(), 'anna', 'before');
+      const there = await kept('before');
+      assert.deepEqual(there.people.map((p) => [p.name, p.enabled, p.roles.includes('member')]).sort(), [['anna@example.com', true, true], ['ben@example.com', false, true]]);
+      assert.equal((await token(asTrips(passwords.trips), 'before')).status, 401, 'trips is not there yet');
+
+      const inBefore = { realm: { ...withPlayed, realm: 'before' } };
+      const breaks = (url, options) => (options.method === 'POST' && url.endsWith('/scope-mappings/realm') ? Promise.reject(new Error('the line broke')) : fetch(url, options));
+      await changeValues(async (administrator) => {
+        const broken = await toPlayed('made-up', passwords.invite, passwords.trips, { ...inBefore, ask: breaks })(administrator).then(() => assert.fail('it did not break off'), (error) => error.message);
+        assert.equal(broken, 'Allowing the client trips its role did not work: the sign-in does not answer');
+        return broken;
+      });
+      assert.deepEqual((await tripsIn('before')).allowed, []);
+      await changeValues(toPlayed('made-up', passwords.invite, passwords.trips, inBefore));
+
+      assert.deepEqual(await tripsIn('before'), await tripsIn('volan'));
+      const said = async (inRealm) => { const { iss, sub, iat, exp, ...rest } = withoutRandom(claimsOf(await tokenOfTrips(passwords.trips, inRealm))); return { ...rest, number: Boolean(sub), minutes: endsAfter(600, { iat, exp }) }; };
+      assert.deepEqual(await said('before'), await said('volan'));
+      assert.deepEqual(await kept('before'), there);
+      const renewed = await token({ grant_type: 'refresh_token', refresh_token: own.refresh_token }, 'before');
+      assert.equal(renewed.status, 200, 'the session goes on');
+      assert.equal(claimsOf(JSON.parse(renewed.text).access_token).sub, claimsOf(own.access_token).sub);
     });
     const session = await signIn(jar());
     await check('from the played provider to the values of Google: the way leads to Google with the new client id', async () => {
@@ -590,6 +702,10 @@ async function main() {
       const may = async (path) => (await call(`${address}/admin/realms${path}`, { headers: { authorization: `Bearer ${JSON.parse(answer.text).access_token}` } })).status;
       assert.deepEqual(await Promise.all(['/volan/users', '/volan/clients', '/volan/identity-provider/instances'].map(may)), [200, 403, 403]);
     });
+    await check('trips works with its new secret, not with the old one', async () => {
+      assert.equal((await token(asTrips(passwords.trips))).status, 401);
+      assert.deepEqual(claimsOf(await tokenOfTrips(newTrips)).realm_access?.roles, ['events-reader']);
+    });
     await check('the script a second time with the same values leaves the same state', async () => {
       const once = await state();
       await changeValues(asCommand);
@@ -599,7 +715,7 @@ async function main() {
     const refusalsOfBen = () => log().split('\n').filter((line) => /\bWARN +\[org\.keycloak\.events\]/.test(line) && line.includes('error="user_disabled"') && line.includes('identity_provider_identity="ben"'));
     const refusedBefore = refusalsOfBen().length;
     await check('back to the played provider: Anna has the same number, whoever may not come in is refused, and the four mappers are there', async () => {
-      await changeValues(toPlayed('made-up', newInvite));
+      await changeValues(toPlayed('made-up', newInvite, newTrips));
       assert.deepEqual(await mapperNames(), asItIs.identityProviderMappers.map((m) => m.name).sort());
       assert.equal((await mapperNames()).length, 4);
       assert.equal(claimsOf((await signIn(jar())).access_token).sub, access.sub);
@@ -614,7 +730,7 @@ async function main() {
       const left = (await manage('/master/clients')).map((c) => c.clientId);
       assert.ok(!temporary.some((t) => left.includes(t.id)), left.join());
       const text = [...spoken, log()].join('\n');
-      for (const value of [googleSecret, newInvite, passwords.invite, passwords.google, ...temporary.map((t) => t.secret)]) assert.ok(!text.includes(value), 'a secret');
+      for (const value of [googleSecret, newInvite, newTrips, passwords.invite, passwords.trips, passwords.google, ...temporary.map((t) => t.secret)]) assert.ok(!text.includes(value), 'a secret');
       assert.ok(!/@example\.com/i.test(text), 'an address');
     });
     for (const { reason } of await others) if (reason) throw reason;

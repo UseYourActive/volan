@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -138,7 +139,7 @@ test('the file decides who the provider is, and every other secret stays', () =>
   const chance = chances();
   const first = keycloakSecrets({}, null, chance);
   assert.deepEqual([first.played, first.first], [true, true]);
-  assert.equal(new Set([first.secrets['sign-in-db'].password, first.secrets['sign-in-invitations']['client-secret'], first.secrets['sign-in-google']['client-secret']]).size, 3);
+  assert.equal(new Set([first.secrets['sign-in-db'].password, first.secrets['sign-in-invitations']['client-secret'], first.secrets['sign-in-trips']['client-secret'], first.secrets['sign-in-google']['client-secret']]).size, 4);
   assert.deepEqual(keycloakSecrets(first.secrets, null, chance), { ...first, first: false });
 
   const added = keycloakSecrets(first.secrets, GOOGLE, chance);
@@ -167,7 +168,25 @@ test('the values are handed over only when Keycloak has others, or nobody knows 
   for (const other of [{ ...GOOGLE, id: 'other' }, { ...GOOGLE, secret: 'other' }, null]) assert.equal(handsOver(keycloakSecrets(added.secrets, other, chance), real), true, JSON.stringify(other));
   const invitations = { ...added.secrets, 'sign-in-invitations': { 'client-secret': 'other' } };
   assert.equal(handsOver(keycloakSecrets(invitations, GOOGLE, chance), real), true, 'another secret of invitations');
+  const trips = { ...added.secrets, 'sign-in-trips': { 'client-secret': 'other' } };
+  assert.equal(handsOver(keycloakSecrets(trips, GOOGLE, chance), real), true, 'another secret of trips');
   assert.match(real, /^[0-9a-f]{64}$/); // and so none of the values
+});
+
+test('a cluster from before the client trips gets its secret once, and hands it over once', () => {
+  const chance = chances();
+  const { 'sign-in-trips': trips, ...before } = keycloakSecrets({}, null, chance).secrets;
+  // The mark as it was made then: without the secret of trips
+  const mark = createHash('sha256').update(JSON.stringify([true, before['sign-in-google']['client-id'], before['sign-in-google']['client-secret'], before['sign-in-invitations']['client-secret']])).digest('hex');
+  const next = keycloakSecrets(before, null, chance);
+  assert.equal(next.first, false);
+  assert.ok(next.secrets['sign-in-trips']['client-secret']);
+  assert.notEqual(next.secrets['sign-in-trips']['client-secret'], trips['client-secret']);
+  assert.deepEqual({ ...next.secrets, 'sign-in-trips': undefined }, { ...before, 'sign-in-trips': undefined });
+  assert.equal(handsOver(next, mark), true);
+  const further = keycloakSecrets(next.secrets, null, chance);
+  assert.deepEqual(further.secrets, next.secrets);
+  assert.equal(handsOver(further, markOf(next)), false);
 });
 
 /** What of the deployment `sign-in` the Job takes, as the cluster gives it. */
@@ -243,7 +262,7 @@ test('when a run broke off after the sessions ended, the next one says that ever
     if (pathname.endsWith('/instances')) provider = JSON.parse(body);
     return answer(204);
   };
-  const give = () => giveValues({ at: 'http://sign-in', admin: { id: 'temporary', secret: 'made-up' }, google: GOOGLE, invite: 'made-up', realm, ask });
+  const give = () => giveValues({ at: 'http://sign-in', admin: { id: 'temporary', secret: 'made-up' }, google: GOOGLE, invite: 'made-up', readers: {}, realm, ask });
   const first = keycloakSecrets({}, null, chances());
   let last = rememberedOf(first).provider;
   last = providerDuring(last, false);
