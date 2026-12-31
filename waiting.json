@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:14:16.431Z",
+  "at": "2026-12-31T17:15:01.541Z",
   "limit": null,
   "tickets": [
     {
@@ -379,10 +379,10 @@
       "issue": 281,
       "title": "Fields that may stay empty say so, and the plate has a real-looking example",
       "kind": "pr",
-      "reason": "PR #323 waits for its checks",
+      "reason": "PR #323 is approved and waits to be merged; 2 tickets wait for its files",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,323,null,null,null,null,null]",
-      "since": "2026-12-31T17:04:44.285Z"
+      "state": "[\"pr\",\"approved\",null,323,null,null,null,null,null]",
+      "since": "2026-12-31T17:15:01.541Z"
     },
     {
       "repo": "volan",
@@ -690,11 +690,11 @@
       "repo": "volan",
       "issue": 333,
       "title": "SMS parking with city, zone and plate filled in",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T17:14:16.431Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T17:15:01.541Z"
     },
     {
       "repo": "volan",
