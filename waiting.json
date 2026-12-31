@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:13:38.523Z",
+  "at": "2026-12-31T10:14:33.656Z",
   "limit": null,
   "tickets": [
     {
@@ -176,14 +176,14 @@
       "repo": "volan",
       "issue": 64,
       "title": "Owner: the gate guard also watches tests in Kotlin",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #220",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
         "needs the owner",
-        "PR #220 is being changed"
+        "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,220,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T10:11:13.711Z"
+      "state": "[\"next\",null,null,220,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T10:14:33.656Z"
     },
     {
       "repo": "volan",
