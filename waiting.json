@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:43:03.686Z",
+  "at": "2026-12-31T02:45:01.578Z",
   "limit": null,
   "tickets": [
     {
@@ -256,11 +256,11 @@
       "repo": "volan",
       "issue": 62,
       "title": "The empty Android app with its checks",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T02:42:18.936Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T02:45:01.578Z"
     },
     {
       "repo": "volan",
@@ -526,11 +526,11 @@
       "repo": "volan",
       "issue": 94,
       "title": "[deps] Keep @types/node at 24 in web while Node 24.15 is supported",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #62: `.github/dependabot.yml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T02:42:18.936Z"
+      "state": "[\"same-file\",null,\".github/dependabot.yml\",null,62,null,null,null,null]",
+      "since": "2026-12-31T02:45:01.578Z"
     },
     {
       "repo": "volan",
@@ -588,11 +588,11 @@
       "repo": "volan",
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #62: `.github/workflows/build-web.yml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T02:42:18.936Z"
+      "state": "[\"same-file\",null,\".github/workflows/build-web.yml\",null,62,null,null,null,null]",
+      "since": "2026-12-31T02:45:01.578Z"
     },
     {
       "repo": "volan",
@@ -628,11 +628,11 @@
       "repo": "volan",
       "issue": 120,
       "title": "[deps] Update WireMock and the Maven plugins, keep jOOQ at 3.20.3 until quarkus-jooq follows",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "next",
+      "reason": "next: backend-developer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T02:42:18.936Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T02:45:01.578Z"
     },
     {
       "repo": "volan",
@@ -648,11 +648,11 @@
       "repo": "volan",
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #62: `.github/dependabot.yml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T02:42:18.936Z"
+      "state": "[\"same-file\",null,\".github/dependabot.yml\",null,62,null,null,null,null]",
+      "since": "2026-12-31T02:45:01.578Z"
     },
     {
       "repo": "volan",
@@ -678,33 +678,31 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #62: `tools/ci/changed-parts.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T02:42:18.936Z"
+      "state": "[\"same-file\",null,\"tools/ci/changed-parts.mjs\",null,62,null,null,null,null]",
+      "since": "2026-12-31T02:45:01.578Z"
     },
     {
       "repo": "volan",
       "issue": 134,
       "title": "[deps] Update @types/node in web from 24.19.5 to 26.6.12",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #138",
-      "also": [
-        "PR #138 is being changed"
-      ],
-      "state": "[\"running\",null,null,138,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T02:42:18.936Z"
+      "kind": "pr",
+      "reason": "PR #138 is approved and waits to be merged; 1 ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,138,null,null,null,null,null]",
+      "since": "2026-12-31T02:45:01.578Z"
     },
     {
       "repo": "volan",
       "issue": 135,
       "title": "[deps] Keep jOOQ at 3.20.3 until quarkus-jooq moves (update to 3.20.21)",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #62: `.github/dependabot.yml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T02:42:18.936Z"
+      "state": "[\"same-file\",null,\".github/dependabot.yml\",null,62,null,null,null,null]",
+      "since": "2026-12-31T02:45:01.578Z"
     },
     {
       "repo": "volan",
@@ -720,11 +718,11 @@
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #29: `services/garage/api-management/offered/events/README.md`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T02:42:18.936Z"
+      "state": "[\"same-file\",null,\"services/garage/api-management/offered/events/README.md\",null,29,null,null,null,null]",
+      "since": "2026-12-31T02:45:01.578Z"
     }
   ]
 }
