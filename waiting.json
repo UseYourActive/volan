@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T08:53:52.669Z",
+  "at": "2026-12-31T08:55:32.832Z",
   "limit": null,
   "tickets": [
     {
@@ -188,13 +188,11 @@
       "repo": "volan",
       "issue": 57,
       "title": "Install the client on the home screen",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #209",
-      "also": [
-        "PR #209 is being changed"
-      ],
-      "state": "[\"running\",null,null,209,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T08:52:13.674Z"
+      "kind": "next",
+      "reason": "next: frontend-developer starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,209,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T08:55:32.832Z"
     },
     {
       "repo": "volan",
@@ -552,11 +550,11 @@
       "repo": "volan",
       "issue": 210,
       "title": "The picture of Volan shows a car, not a cup",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T08:42:37.060Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T08:55:32.832Z"
     }
   ]
 }
