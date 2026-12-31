@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T22:21:16.419Z",
+  "at": "2026-12-31T22:22:00.179Z",
   "limit": null,
   "tickets": [
     {
@@ -56,11 +56,13 @@
       "repo": "volan",
       "issue": 71,
       "title": "The app shows what ends next and the cars, also without a connection",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,428,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T22:21:16.419Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #428",
+      "also": [
+        "PR #428 is being changed"
+      ],
+      "state": "[\"running\",null,null,428,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T22:22:00.179Z"
     },
     {
       "repo": "volan",
