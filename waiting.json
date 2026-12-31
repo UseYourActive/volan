@@ -1,17 +1,7 @@
 {
-  "at": "2026-12-31T01:33:53.728Z",
+  "at": "2026-12-31T01:35:03.214Z",
   "limit": null,
   "tickets": [
-    {
-      "repo": "volan",
-      "issue": 27,
-      "title": "Put the deadlines of a car into the calendar of the phone",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T01:31:26.956Z"
-    },
     {
       "repo": "volan",
       "issue": 28,
@@ -116,14 +106,14 @@
       "repo": "volan",
       "issue": 38,
       "title": "Keycloak gives the tokens that volan accepts",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #89",
       "also": [
-        "no free place for its next run for a review",
+        "next: examiner starts for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,89,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T01:33:53.728Z"
+      "state": "[\"running\",null,null,89,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T01:35:03.214Z"
     },
     {
       "repo": "volan",
@@ -329,11 +319,11 @@
       "repo": "volan",
       "issue": 62,
       "title": "The empty Android app with its checks",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as PR #109: `.github/dependabot.yml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T01:02:23.249Z"
+      "state": "[\"same-file\",null,\".github/dependabot.yml\",109,null,null,null,null,null]",
+      "since": "2026-12-31T01:35:03.214Z"
     },
     {
       "repo": "volan",
@@ -629,21 +619,21 @@
       "repo": "volan",
       "issue": 94,
       "title": "[deps] Keep @types/node at 24 in web while Node 24.15 is supported",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as PR #109: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T01:02:23.249Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",109,null,null,null,null,null]",
+      "since": "2026-12-31T01:35:03.214Z"
     },
     {
       "repo": "volan",
       "issue": 95,
       "title": "[deps] Take WireMock 3.13.3 and the Maven plugins, hold jOOQ at 3.20.3",
-      "kind": "running",
-      "reason": "running: backend-developer",
+      "kind": "pr",
+      "reason": "PR #109 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T01:26:23.598Z"
+      "state": "[\"pr\",\"checks\",null,109,null,null,null,null,null]",
+      "since": "2026-12-31T01:35:03.214Z"
     },
     {
       "repo": "volan",
@@ -669,11 +659,11 @@
       "repo": "volan",
       "issue": 102,
       "title": "[deps] Hold Quarkus 4 until it is a long-term version; take security patch 3.40.2.1 now",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as PR #109: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T01:33:53.728Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",109,null,null,null,null,null]",
+      "since": "2026-12-31T01:35:03.214Z"
     },
     {
       "repo": "volan",
@@ -699,11 +689,11 @@
       "repo": "volan",
       "issue": 106,
       "title": "Add to calendar: the button on the page of a car",
-      "kind": "same-file",
-      "reason": "same file as PR #104: `web/src/app/core/texts/en.ts`",
+      "kind": "waits-for",
+      "reason": "waits for ticket #108",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/texts/en.ts\",104,null,null,null,null,null]",
-      "since": "2026-12-31T01:33:53.728Z"
+      "state": "[\"waits-for\",null,null,null,null,[108],null,null,null]",
+      "since": "2026-12-31T01:35:03.214Z"
     },
     {
       "repo": "volan",
@@ -716,6 +706,16 @@
       ],
       "state": "[\"waits-for\",null,null,null,null,[106],null,null,null]",
       "since": "2026-12-31T01:33:53.728Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 108,
+      "title": "A calendar file with the deadlines of a car, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #47",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[47],null,null,null]",
+      "since": "2026-12-31T01:35:03.214Z"
     }
   ]
 }
