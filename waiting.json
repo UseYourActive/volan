@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:57:02.724Z",
+  "at": "2026-12-31T10:57:50.382Z",
   "limit": null,
   "tickets": [
     {
@@ -480,11 +480,11 @@
       "repo": "volan",
       "issue": 230,
       "title": "Decide whether jqwik gets an exception in the dependency review",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T10:57:02.724Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T10:57:50.382Z"
     },
     {
       "repo": "volan",
