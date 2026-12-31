@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:39:53.562Z",
+  "at": "2026-12-31T17:41:10.153Z",
   "limit": null,
   "tickets": [
     {
@@ -288,11 +288,11 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "same-file",
-      "reason": "same file as PR #315: `.github/workflows/build-devtools.yml`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\".github/workflows/build-devtools.yml\",315,null,null,null,null,null]",
-      "since": "2026-12-31T15:48:19.051Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T17:41:10.153Z"
     },
     {
       "repo": "volan",
@@ -333,16 +333,6 @@
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
       "since": "2026-12-31T17:33:02.068Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 231,
-      "title": "The quick check also runs actionlint when a workflow changed",
-      "kind": "pr",
-      "reason": "PR #315 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,315,null,null,null,null,null]",
-      "since": "2026-12-31T17:37:53.635Z"
     },
     {
       "repo": "volan",
