@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T19:05:31.158Z",
+  "at": "2026-12-31T19:06:19.331Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 37,
       "title": "Drop the tables of the example",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T19:05:31.158Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T19:06:19.331Z"
     },
     {
       "repo": "volan",
@@ -380,11 +380,11 @@
       "repo": "volan",
       "issue": 293,
       "title": "The service proposes the days and the price of a paper from the rules in force",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T19:05:31.158Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T19:06:19.331Z"
     },
     {
       "repo": "volan",
