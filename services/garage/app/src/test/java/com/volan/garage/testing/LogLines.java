@@ -8,11 +8,13 @@ import java.util.logging.Handler;
 import java.util.logging.LogRecord;
 import java.util.logging.Logger;
 import org.jboss.logmanager.ExtLogRecord;
+import org.jboss.logmanager.Level;
 
 /** Everything the service logs until it is closed, with the whole text of each fault. */
 public final class LogLines extends Handler implements AutoCloseable {
 
   private final List<String> lines = new CopyOnWriteArrayList<>();
+  private final List<String> errors = new CopyOnWriteArrayList<>();
 
   public LogLines() {
     Logger.getLogger("").addHandler(this);
@@ -20,6 +22,11 @@ public final class LogLines extends Handler implements AutoCloseable {
 
   public String text() {
     return String.join("\n", lines);
+  }
+
+  /** Only what was logged at ERROR, without the texts of the faults. */
+  public List<String> errors() {
+    return List.copyOf(errors);
   }
 
   @Override
@@ -30,6 +37,9 @@ public final class LogLines extends Handler implements AutoCloseable {
       line.getThrown().printStackTrace(new PrintWriter(text, true));
     }
     lines.add(text.toString());
+    if (line.getLevel().intValue() >= Level.ERROR.intValue()) {
+      errors.add(ExtLogRecord.wrap(line).getFormattedMessage());
+    }
   }
 
   @Override
