@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:26:33.843Z",
+  "at": "2026-12-31T17:28:16.326Z",
   "limit": null,
   "tickets": [
     {
@@ -338,13 +338,11 @@
       "repo": "volan",
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
-      "kind": "running",
-      "reason": "running: examiner on PR #315",
-      "also": [
-        "no free place for its next run for a review"
-      ],
-      "state": "[\"running\",null,null,315,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T17:25:03.491Z"
+      "kind": "next",
+      "reason": "next: security-reviewer starts for a review",
+      "also": [],
+      "state": "[\"next\",null,null,315,null,null,null,\"security-reviewer\",\"run\"]",
+      "since": "2026-12-31T17:28:16.326Z"
     },
     {
       "repo": "volan",
