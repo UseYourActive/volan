@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:32:03.033Z",
+  "at": "2026-12-31T02:32:53.780Z",
   "limit": null,
   "tickets": [
     {
@@ -97,10 +97,10 @@
       "issue": 39,
       "title": "Only invited people get in",
       "kind": "pr",
-      "reason": "PR #126 is approved and waits to be merged; 4 tickets wait for its files",
+      "reason": "PR #126 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,126,null,null,null,null,null]",
-      "since": "2026-12-31T02:32:03.033Z"
+      "state": "[\"pr\",\"checks\",null,126,null,null,null,null,null]",
+      "since": "2026-12-31T02:32:53.780Z"
     },
     {
       "repo": "volan",
@@ -658,11 +658,11 @@
       "repo": "volan",
       "issue": 118,
       "title": "[deps] Hold back Quarkus 4.0 and take the security patch 3.40.2.1 instead",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T02:32:03.033Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T02:32:53.780Z"
     },
     {
       "repo": "volan",
