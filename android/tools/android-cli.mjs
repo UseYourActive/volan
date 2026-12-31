@@ -1,10 +1,10 @@
 // Looks things up with the Android command line of Google, for whoever builds the app: its documentation, its ready
-// instructions ("skills"), and what is in an APK. Only a help: no build, test or check may need it.
+// instructions ("skills"), and what is in an APK or a library. Only a help: no build, test or check may need it.
 // Usage, in android/:
 //   node tools/android-cli.mjs docs search "runtime permission location"   the pages that fit, each with a kb:// address
 //   node tools/android-cli.mjs docs fetch <kb://...>                       one of these pages, or an instruction, as text
 //   node tools/android-cli.mjs skills list | find <word>                   which instructions there are
-//   node tools/android-cli.mjs analyze <file.apk> [--analysis=permissions,optimization] [--format=json]
+//   node tools/android-cli.mjs analyze <file.aar or .apk> [--analysis=permissions,optimization] [--format=json]
 // Exit: that of the program; 1 when it was not started, with the reason
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
