@@ -10,10 +10,11 @@ const BACK = 'signed-in';
 const DRAFTS = 'draft:';
 const draftsOf = (user: User) => `${DRAFTS}${encodeURIComponent(user.profile.sub)}:`;
 /**
- * How long an ended token may still be renewed, in milliseconds. The library looks at its clock every 5 seconds, so it may
- * notice the end, or that the page woke up, 5 seconds late: together nobody waits longer than 15.
+ * How long an ended token may still be renewed, in milliseconds. Nobody may wait longer than 15 seconds, and the library
+ * notices the end late: it counts one second more than the token lasts, in whole seconds, and looks at its clock only every
+ * 5 seconds. That makes up to 6 seconds; one more is for an answer of the sign-in that was on its way for a while.
  */
-const PATIENCE = 10_000;
+const PATIENCE = 8_000;
 
 /**
  * `refused`: the sign-in knows who it is, but this account is not invited. `ended`: the person left the page on which

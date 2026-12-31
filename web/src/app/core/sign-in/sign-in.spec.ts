@@ -249,7 +249,7 @@ describe('SignIn', () => {
       const { signIn, renew, over, noticed } = await annaIsIn();
       over();
       noticed();
-      vi.advanceTimersByTime(9_999);
+      vi.advanceTimersByTime(7_999);
       expect([signIn.state(), signIn.token()]).toEqual(['signed-in', null]);
       renew(NEW);
       vi.advanceTimersByTime(60_000);
@@ -265,12 +265,12 @@ describe('SignIn', () => {
       expect(signIn.state()).toBe('expired');
     });
 
-    it('after a sleep, says it without an answer after 10 seconds, and a later answer signs nobody in', async () => {
+    it('after a sleep, says it without an answer after 8 seconds, and a later answer signs nobody in', async () => {
       const forgotten = vi.spyOn(UserManager.prototype, 'removeUser');
       const { signIn, renew, over, noticed } = await annaIsIn();
       over();
       noticed();
-      vi.advanceTimersByTime(10_000);
+      vi.advanceTimersByTime(8_000);
       expect(signIn.state()).toBe('expired');
       forgotten.mockClear();
       renew(NEW);
@@ -308,7 +308,7 @@ describe('SignIn', () => {
       over();
       const token = signIn.tokenForCall();
       noticed();
-      vi.advanceTimersByTime(10_000);
+      vi.advanceTimersByTime(8_000);
       expect(await token).toBeNull();
       expect(await signIn.tokenForCall()).toBeNull();
     });

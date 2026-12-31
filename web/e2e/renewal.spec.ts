@@ -43,6 +43,15 @@ async function jumpAndRenew(page: Page, jump: number | string): Promise<Tokens> 
   return renewed;
 }
 
+/** The time in the page, whose clock the test moves. */
+const now = (page: Page) => page.evaluate(() => Date.now());
+
+/** When the token ends, in milliseconds, as the token itself says it. */
+function endOf(token: string): number {
+  const claims = JSON.parse(Buffer.from(token.split('.')[1] ?? '', 'base64url').toString()) as { exp: number };
+  return claims.exp * 1000;
+}
+
 const newName = (project: string) => `Lasting car ${project} ${crypto.randomUUID().slice(0, 8)}`;
 
 /** Ben has a car, and the form that changes it is open. */
@@ -134,6 +143,23 @@ test('a renewal without an answer is said at most 15 seconds after the page woke
   await page.clock.pauseAt(Date.now() + 2 * 3600 * 1000);
   await expect.poll(() => asked.length).toBe(1);
   await expect(page.getByRole('heading', { name: 'Add a car' })).toBeVisible();
+  await page.clock.runFor(15_000);
+  await expect(page.getByText(TIME_OVER)).toBeVisible();
+});
+
+test('a renewal without an answer is said at most 15 seconds after the token has ended', async ({ page }) => {
+  await page.clock.install();
+  const first = nextTokens(page, 'authorization_code');
+  await signIn(page, 'Ben', 'cars/new');
+  const end = endOf((await first).access_token);
+  await page.route('**/token', () => undefined); // never answered
+  const asked = renewals(page);
+  await page.clock.pauseAt((await now(page)) + 1000);
+  // Second by second as in a page that stays awake: a jump would move the moments at which the library looks at its clock
+  await page.clock.runFor(end - (await now(page)));
+  expect(asked.length).toBeGreaterThan(0);
+  await expect(page.getByRole('heading', { name: 'Add a car' })).toBeVisible();
+  await expect(page.getByText(TIME_OVER)).toBeHidden();
   await page.clock.runFor(15_000);
   await expect(page.getByText(TIME_OVER)).toBeVisible();
 });
