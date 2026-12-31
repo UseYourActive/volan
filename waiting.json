@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:07:13.624Z",
+  "at": "2026-12-31T02:08:03.367Z",
   "limit": null,
   "tickets": [
     {
@@ -248,13 +248,11 @@
       "repo": "volan",
       "issue": 54,
       "title": "A route may allow a larger body",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #113",
-      "also": [
-        "PR #113 is being changed"
-      ],
-      "state": "[\"running\",null,null,113,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T02:07:13.624Z"
+      "kind": "pr",
+      "reason": "PR #113 is approved and waits to be merged; no ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,113,null,null,null,null,null]",
+      "since": "2026-12-31T02:08:03.367Z"
     },
     {
       "repo": "volan",
@@ -560,11 +558,11 @@
       "repo": "volan",
       "issue": 92,
       "title": "Let Dependabot also watch the images that run in the cluster",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for the ticket writer",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T02:00:26.770Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T02:08:03.367Z"
     },
     {
       "repo": "volan",
@@ -683,10 +681,10 @@
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T02:01:12.303Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:08:03.367Z"
     },
     {
       "repo": "volan",
