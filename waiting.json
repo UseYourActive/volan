@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T05:19:39.811Z",
+  "at": "2026-12-31T05:20:30.157Z",
   "limit": null,
   "tickets": [
     {
@@ -9,7 +9,7 @@
       "kind": "running",
       "reason": "running: examiner on PR #172",
       "also": [
-        "no free place for its next run for a review",
+        "next: security-reviewer starts for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
@@ -250,14 +250,13 @@
       "repo": "volan",
       "issue": 63,
       "title": "The app starts on an emulator in the checks",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #157",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
       "also": [
-        "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,157,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T05:14:46.326Z"
+      "state": "[\"no-free-place\",null,null,157,null,null,null,null,null]",
+      "since": "2026-12-31T05:20:30.157Z"
     },
     {
       "repo": "volan",
