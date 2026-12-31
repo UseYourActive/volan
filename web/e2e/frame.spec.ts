@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { looksRight, signIn, tabTo, test } from './pages';
+import { chooseLanguage, looksRight, signIn, tabTo, test } from './pages';
 
 test('a visitor is asked to sign in, and an address inside is kept', async ({ page }) => {
   await page.goto('/');
@@ -27,7 +27,7 @@ test('whoever signs in at the start page lands on their cars, with the keyboard 
   await looksRight(page);
 
   // Over the menu, straight to what the page is for
-  const skip = page.getByRole('button', { name: 'To the content' });
+  const skip = page.getByRole('button', { name: 'Skip to the content' });
   await tabTo(page, skip);
   await page.keyboard.press('Enter');
   await expect(page.getByRole('main')).toBeFocused();
@@ -55,7 +55,7 @@ for (const language of ['English', 'Български'])
       );
     const orders = /\borders?\b|поръчк/i;
     await page.goto('/app/');
-    await page.getByRole('combobox').selectOption(language);
+    await chooseLanguage(page, language);
     await expect(page.getByRole('main').getByRole('button')).toBeVisible();
     expect(await words()).not.toMatch(orders);
     await page.getByRole('main').getByRole('button').click();
@@ -92,7 +92,7 @@ for (const language of ['English', 'Български'])
 
 test('the language changes everything and is remembered', async ({ page }) => {
   await signIn(page, 'Anna');
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await expect(page.getByRole('heading', { name: 'Вашите коли' })).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'bg');
   await looksRight(page);

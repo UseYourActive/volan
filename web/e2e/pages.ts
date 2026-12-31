@@ -27,7 +27,29 @@ export async function signIn(page: Page, person: string, to = 'cars'): Promise<v
   await page.goto(`/app/${to}`);
   await page.getByRole('button', { name: 'Sign in' }).click();
   await page.getByRole('link', { name: person }).click();
-  await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
+  await expect(page.getByRole('navigation')).toBeVisible();
+}
+
+const languages = (page: Page) => page.getByRole('combobox', { name: /^(Language|Език)$/ });
+
+/** On a phone the language, the person and signing out are behind a button; elsewhere they are always there. */
+export async function openAccount(page: Page): Promise<void> {
+  const button = page.getByRole('button', { name: /^(Account|Профил)$/ });
+  await expect(button.or(languages(page)).first()).toBeVisible();
+  if (!(await languages(page).isVisible())) await button.click();
+  await expect(languages(page)).toBeVisible();
+}
+
+/** Afterwards nothing covers the page. */
+export async function chooseLanguage(page: Page, language: string): Promise<void> {
+  await openAccount(page);
+  await languages(page).selectOption(language);
+  await page.keyboard.press('Escape');
+}
+
+export async function signOut(page: Page): Promise<void> {
+  await openAccount(page);
+  await page.getByRole('button', { name: 'Sign out' }).click();
 }
 
 /** No name of a field ends in dots because it is too long for the field. */

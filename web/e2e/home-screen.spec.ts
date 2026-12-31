@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
-import { looksRight, signIn, standsStill, tabTo, test } from './pages';
+import { chooseLanguage, looksRight, signIn, standsStill, tabTo, test } from './pages';
 
 const HELP = 'Put Volan on the home screen';
 
@@ -28,7 +28,7 @@ test('the help says how, with the keyboard alone', async ({ page }) => {
 
 test('the help is told in Bulgarian too', async ({ page }) => {
   await page.goto('/app/');
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await page.getByText('Сложете Volan на началния екран').click();
   await expect(page.getByText('Отворете тази страница в Safari.')).toBeVisible();
   await looksRight(page);
@@ -104,7 +104,7 @@ test('nothing to press or to read lies below the notch or the bar at the bottom'
   await page.goto('/app/');
   await page.getByText(HELP).click();
   await free('welcome');
-  const skip = page.getByRole('button', { name: 'To the content' });
+  const skip = page.getByRole('button', { name: 'Skip to the content' });
   await skip.focus();
   expect((await skip.boundingBox())?.y).toBeGreaterThanOrEqual(TOP);
   await looksRight(page);

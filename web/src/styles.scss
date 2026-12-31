@@ -179,13 +179,25 @@ html {
   --line: 1px solid var(--mat-sys-outline-variant);
   --line-of-control: 1px solid var(--mat-sys-outline);
   --line-of-urgent: 3px solid var(--mat-sys-primary);
+  --line-of-chosen: 3px;
+  --menu: 216px;
+  /* The height of the menu at the bottom of a phone, zero where there is none */
+  --bar: 0px;
 
   /* What the phone covers when the page fills the screen: the notch, the bar at the bottom. Zero everywhere else */
   --covered-top: env(safe-area-inset-top, 0px);
   --covered-right: env(safe-area-inset-right, 0px);
   --covered-bottom: env(safe-area-inset-bottom, 0px);
   --covered-left: env(safe-area-inset-left, 0px);
-  scroll-padding-block: var(--covered-top) var(--covered-bottom);
+  /* What gets the focus is never moved below one of them, nor below the menu */
+  scroll-padding-block: var(--covered-top) calc(var(--covered-bottom) + var(--bar));
+
+  /* The same width as in menu.scss */
+  @media (width < 840px) {
+    &:has(app-menu) {
+      --bar: 3.5rem;
+    }
+  }
 }
 
 body {

@@ -1,72 +1,37 @@
+/* Only the language, before somebody is signed in */
 header {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-2);
+  justify-content: end;
   padding: calc(var(--space-1) + var(--covered-top)) calc(var(--space-3) + var(--covered-right)) var(--space-1)
     calc(var(--space-3) + var(--covered-left));
-  border-bottom: var(--line);
-  background: var(--mat-sys-surface);
-}
-
-.name {
-  font: var(--mat-sys-title-large);
-  color: inherit;
-  text-decoration: none;
-}
-
-.here {
-  text-decoration: underline;
-  text-underline-offset: var(--space-1);
-}
-
-.space {
-  flex: 1;
-}
-
-.person {
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-
-select {
-  font: var(--mat-sys-body-medium);
-  min-height: var(--touch);
-  padding: 0 var(--space-1);
-  color: inherit;
-  background: transparent;
-  border: var(--line-of-control);
-  border-radius: var(--round);
-}
-
-option {
-  color: var(--mat-sys-on-surface);
   background: var(--mat-sys-surface);
 }
 
 main {
-  max-width: var(--widest);
-  margin: 0 auto;
-  padding: var(--space-3) calc(var(--space-3) + var(--covered-right)) calc(var(--space-3) + var(--covered-bottom))
-    calc(var(--space-3) + var(--covered-left));
+  padding: var(--space-3) calc(var(--space-3) + var(--covered-right))
+    calc(var(--space-3) + var(--covered-bottom) + var(--bar)) calc(var(--space-3) + var(--covered-left));
   outline: none;
 }
 
-/* The sentences of the welcome page; the pages inside have their own rules */
-main > p {
-  max-width: var(--reading);
+:host(:not(.signed-in)) main {
+  padding-block-start: 0;
+  /* The car leaves the window here */
+  padding-inline-end: 0;
 }
 
-.home-screen {
-  display: block;
-  max-width: var(--reading);
-  margin-top: var(--space-4);
-}
+@media (width >= 840px) {
+  :host(.signed-in) {
+    display: flex;
 
-.opening {
-  display: block;
-  max-width: var(--reading);
-  margin-top: var(--space-3);
+    main {
+      box-sizing: border-box;
+      flex: 1;
+      min-width: 0;
+      max-width: var(--widest);
+      /* The menu already keeps away from the notch on this side */
+      padding-inline-start: var(--space-4);
+    }
+  }
 }
 
 /* Seen only when the keyboard reaches it */
@@ -85,6 +50,6 @@ main > p {
 
   &:focus {
     transform: none;
-    z-index: 1;
+    z-index: 3;
   }
 }
