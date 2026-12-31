@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T00:58:44.694Z",
+  "at": "2026-12-31T00:59:32.181Z",
   "limit": null,
   "tickets": [
     {
@@ -641,11 +641,21 @@
       "repo": "volan",
       "issue": 94,
       "title": "[deps] Keep @types/node at 24 in web while Node 24.15 is supported",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T00:58:44.694Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T00:59:32.181Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 95,
+      "title": "[deps] Take WireMock 3.13.3 and the Maven plugins, hold jOOQ at 3.20.3",
+      "kind": "same-kind",
+      "reason": "no files named, and a backend-developer is already at work",
+      "also": [],
+      "state": "[\"same-kind\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T00:59:32.181Z"
     }
   ]
 }
