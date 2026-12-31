@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T07:02:26.368Z",
+  "at": "2026-12-31T07:03:49.227Z",
   "limit": null,
   "tickets": [
     {
@@ -7,12 +7,12 @@
       "issue": 32,
       "title": "Made-up cars in the test data generator",
       "kind": "running",
-      "reason": "running: examiner on PR #186",
+      "reason": "running: security-reviewer on PR #186",
       "also": [
-        "next: security-reviewer starts for a review"
+        "PR #186 is being changed"
       ],
-      "state": "[\"running\",null,null,186,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T07:02:26.368Z"
+      "state": "[\"running\",null,null,186,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T07:03:49.227Z"
     },
     {
       "repo": "volan",
@@ -238,11 +238,11 @@
       "repo": "volan",
       "issue": 66,
       "title": "Theme, texts and pictures of the app",
-      "kind": "same-file",
-      "reason": "same file as PR #189: `android/AGENTS.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"android/AGENTS.md\",189,null,null,null,null,null]",
-      "since": "2026-12-31T06:40:07.562Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T07:03:49.227Z"
     },
     {
       "repo": "volan",
@@ -430,11 +430,11 @@
       "repo": "volan",
       "issue": 86,
       "title": "Each release brings the signed app",
-      "kind": "pr",
-      "reason": "PR #189 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,189,null,null,null,null,null]",
-      "since": "2026-12-31T06:59:31.803Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T07:03:49.227Z"
     },
     {
       "repo": "volan",
@@ -502,11 +502,11 @@
       "repo": "volan",
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
-      "kind": "same-file",
-      "reason": "same file as PR #189: `tools/ci/release.mjs`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/ci/release.mjs\",189,null,null,null,null,null]",
-      "since": "2026-12-31T06:40:07.562Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T07:03:49.227Z"
     },
     {
       "repo": "volan",
@@ -595,11 +595,11 @@
       "repo": "volan",
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
-      "kind": "same-file",
-      "reason": "same file as PR #189: `android/app/build.gradle.kts`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"android/app/build.gradle.kts\",189,null,null,null,null,null]",
-      "since": "2026-12-31T06:40:07.562Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T07:03:49.227Z"
     },
     {
       "repo": "volan",
