@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T01:21:29.549Z",
+  "at": "2026-12-31T01:22:17.961Z",
   "limit": null,
   "tickets": [
     {
@@ -618,11 +618,11 @@
       "repo": "volan",
       "issue": 92,
       "title": "Let Dependabot also watch the images that run in the cluster",
-      "kind": "next",
-      "reason": "next: idea-judge starts for the idea judge",
+      "kind": "running",
+      "reason": "running: idea-judge",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"idea-judge\",\"run\"]",
-      "since": "2026-12-31T01:21:29.549Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"idea-judge\",null]",
+      "since": "2026-12-31T01:22:17.961Z"
     },
     {
       "repo": "volan",
