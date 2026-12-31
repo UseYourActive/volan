@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T09:51:12.569Z",
+  "at": "2026-12-31T09:52:13.811Z",
   "limit": null,
   "tickets": [
     {
@@ -425,16 +425,6 @@
       "also": [],
       "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",null,35,null,null,null,null]",
       "since": "2026-12-31T09:44:30.431Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 111,
-      "title": "Publish every image for ARM as well as x64",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T09:51:12.569Z"
     },
     {
       "repo": "volan",
