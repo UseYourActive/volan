@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T08:52:13.674Z",
+  "at": "2026-12-31T08:53:05.776Z",
   "limit": null,
   "tickets": [
     {
@@ -36,11 +36,11 @@
       "repo": "volan",
       "issue": 41,
       "title": "Start the whole project with Keycloak",
-      "kind": "pr",
-      "reason": "PR #211 waits for its checks",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to repair failed checks",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,211,null,null,null,null,null]",
-      "since": "2026-12-31T08:52:13.674Z"
+      "state": "[\"next\",null,null,211,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T08:53:05.776Z"
     },
     {
       "repo": "volan",
@@ -189,8 +189,7 @@
       "kind": "running",
       "reason": "running: security-reviewer on PR #209",
       "also": [
-        "no free place for its next run for a review",
-        "no free place for its next run for a review"
+        "PR #209 is being changed"
       ],
       "state": "[\"running\",null,null,209,null,null,null,\"security-reviewer\",null]",
       "since": "2026-12-31T08:52:13.674Z"
@@ -210,10 +209,10 @@
       "issue": 66,
       "title": "Theme, texts and pictures of the app",
       "kind": "pr",
-      "reason": "PR #207 is approved and waits to be merged; 3 tickets wait for its files",
+      "reason": "PR #207 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,207,null,null,null,null,null]",
-      "since": "2026-12-31T08:49:31.873Z"
+      "state": "[\"pr\",\"checks\",null,207,null,null,null,null,null]",
+      "since": "2026-12-31T08:53:05.776Z"
     },
     {
       "repo": "volan",
