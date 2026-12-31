@@ -20,7 +20,8 @@ export const repoName = () => repo()?.split('/')[1];
 /** Runs `work` with {repo} meaning this repository, also in everything it awaits. */
 export const inRepo = (name, work) => current.run(fullName(name), work);
 
-const tokenFor = (path) => (process.env.BLUEPRINT_TOKEN && BLUEPRINT && repo() === BLUEPRINT.full && !path.includes('{home}') ? process.env.BLUEPRINT_TOKEN : process.env.GH_TOKEN);
+/** The alerts have a token of their own (ALERTS_TOKEN), so the App needs that right only in a project of several repositories. */
+const tokenFor = (path) => (path.includes('/code-scanning/') && process.env.ALERTS_TOKEN) || (process.env.BLUEPRINT_TOKEN && BLUEPRINT && repo() === BLUEPRINT.full && !path.includes('{home}') ? process.env.BLUEPRINT_TOKEN : process.env.GH_TOKEN);
 
 /**
  * The environment for a Git command that reads from GitHub. The token is not stored with the address and is no argument:
@@ -32,7 +33,7 @@ export const gitEnv = (token) => (token ? {
 } : process.env);
 
 export async function api(path, { method = 'GET', body, allow = [] } = {}) {
-  const url = path.startsWith(API) ? path : `${API}${path.replace('{repo}', `repos/${repo()}`).replace('{home}', `repos/${home()}`)}`;
+  const url = path.startsWith(`${API}/`) ? path : `${API}${path.replace('{repo}', `repos/${repo()}`).replace('{home}', `repos/${home()}`)}`;
   const response = await fetch(url, {
     method,
     headers: {

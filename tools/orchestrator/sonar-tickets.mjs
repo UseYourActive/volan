@@ -1,7 +1,8 @@
 // Turns what SonarQube Cloud found on main into tickets in the repository it is about: the most serious first, at most
 // three open at a time in each, no finding twice. plan() is pure (tested). The key of a project at SonarQube is
-// owner_repository, as SonarQube proposes it; a part of a repository of the whole project adds its own name.
-// Usage: SONAR_TOKEN=... GH_TOKEN=... GITHUB_REPOSITORY=owner/devtools node tools/orchestrator/sonar-tickets.mjs [--dry-run]
+// owner_repository, as SonarQube proposes it. A repository of the whole project is one project there, or one for each
+// part, whose key also has the name of the part. A public project is read without SONAR_TOKEN.
+// Usage: SONAR_ORGANIZATION=... SONAR_TOKEN=... GH_TOKEN=... GITHUB_REPOSITORY=owner/devtools node tools/orchestrator/sonar-tickets.mjs [--dry-run]
 import { all, repo } from './gh.mjs';
 import { shortName } from './deploy.mjs';
 import { builderOf, PARTS, pathIn } from './settings.mjs';
@@ -82,12 +83,31 @@ export function fromSonar(issue, projectKey) {
   };
 }
 
+/** The projects at SonarQube that hold a repository: { key, part }, part null for the whole of it. `exists` asks SonarQube. */
+export async function projectsOf({ full, name }, parts, exists) {
+  const whole = full.replace('/', '_');
+  if (await exists(whole)) return [{ key: whole, part: null }];
+  const found = [];
+  for (const part of parts.filter((p) => p.repo === name && p.folder)) {
+    const key = `${whole}_${shortName(part.name, parts)}`;
+    if (await exists(key)) found.push({ key, part });
+  }
+  return found;
+}
+
+const headers = () => (process.env.SONAR_TOKEN ? { authorization: `Bearer ${process.env.SONAR_TOKEN}` } : {});
+async function isThere(projectKey) {
+  const response = await fetch(`https://sonarcloud.io/api/components/show?component=${encodeURIComponent(projectKey)}`, { headers: headers() });
+  if (response.status === 404) return false;
+  if (!response.ok) throw new Error(`SonarQube project ${projectKey}: ${response.status} ${await response.text()}`);
+  return true;
+}
+
 async function sonarFindings(projectKey) {
   const found = [];
   for (let page = 1; ; page++) {
     const query = new URLSearchParams({ componentKeys: projectKey, branch: 'main', issueStatuses: 'OPEN,CONFIRMED', ps: '500', p: String(page) });
-    const response = await fetch(`https://sonarcloud.io/api/issues/search?${query}`, { headers: { authorization: `Bearer ${process.env.SONAR_TOKEN}` } });
-    if (response.status === 404) return null; // this repository is not at SonarQube
+    const response = await fetch(`https://sonarcloud.io/api/issues/search?${query}`, { headers: headers() });
     if (!response.ok) throw new Error(`SonarQube issues: ${response.status} ${await response.text()}`);
     const data = await response.json();
     found.push(...data.issues.map((i) => fromSonar(i, projectKey)));
@@ -96,16 +116,12 @@ async function sonarFindings(projectKey) {
 }
 
 if (process.argv[1]?.endsWith('sonar-tickets.mjs')) {
-  if (!process.env.SONAR_TOKEN) console.log('SonarQube is not set up (secret SONAR_TOKEN)');
+  if (!process.env.SONAR_ORGANIZATION) console.log('SonarQube is not set up (variable SONAR_ORGANIZATION)');
   else await inEvery('SonarQube', async ({ name, kind }) => {
+    const projects = await projectsOf({ full: repo(), name }, PARTS, isThere);
+    if (!projects.length) return console.log(`${name}: not at SonarQube`);
     const findings = [];
-    let there = false;
-    for (const part of PARTS.filter((p) => p.repo === name)) {
-      const found = await sonarFindings(repo().replace('/', '_') + (part.folder ? `_${shortName(part.name)}` : ''));
-      there ||= Boolean(found);
-      findings.push(...(found ?? []).map((f) => ({ ...f, file: pathIn(part, f.file) })));
-    }
-    if (!there) return console.log(`${name}: not at SonarQube`);
+    for (const { key, part } of projects) findings.push(...(await sonarFindings(key)).map((f) => (part ? { ...f, file: pathIn(part, f.file) } : f)));
     const tickets = (await all(`/{repo}/issues?state=all&labels=${LABEL}`)).filter((t) => !t.pull_request);
     const planned = plan({ findings, tickets, kind });
     console.log(`${name}: ${findings.length} findings on main, ${planned.length} new tickets`);

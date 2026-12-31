@@ -39,6 +39,8 @@
 
 CodeQL, dependency review and the proof of origin need a public repository, or a paid plan for a private one. SonarQube needs an account, which is free; without it that step is left out.
 
+**The quality gate of SonarQube is a rule, not advice.** On the code a pull request adds, "Sonar way" asks for grade A in security, reliability and maintainability, at most 3 % copied lines, every risky place looked at, and, where the pipeline sends it, 80 % coverage. A red gate sends the pull request back to its builder like any other red check. Nobody marks a finding "won't fix" to get past it. Limits and rules of our own need a paid plan there, so ours are checked in the build.
+
 **A finding that is no fault** gets its reason where the tool looks for it, and nowhere else: `.trivyignore`, `.github/zizmor.yml`, `.github/codeql/codeql-config.yml`, or, for Scorecard, `scorecardAccepted` in the settings of the devtools. A finding in a line of code is dismissed on GitHub with its reason.
 
 ## Updates

@@ -13,7 +13,7 @@ import { all, api, dispatch, fullName, home, inRepo } from './gh.mjs';
 import { answerOf, createIssue } from './fields.mjs';
 import { LIMIT_PATH, phaseOf } from './limit.mjs';
 import { readFile } from './run-store.mjs';
-import { EPICS_IN, kindOf, REPOSITORIES } from './settings.mjs';
+import { BLUEPRINT, EPICS_IN, kindOf, REPOSITORIES } from './settings.mjs';
 
 export const EPIC = 'epic';
 /** In the text of an epic that never ends, such as security. */
@@ -45,6 +45,8 @@ export const EPICS = [
   { title: 'Epic: dependency updates', labels: ['type:dependency'], text: /^\[deps\]/, file: 'dependencies' },
   { title: 'Epic: agents and their tools', labels: ['slow-job'], kind: 'devtools', text: /^Fix the (workflow|agent runs|analysis)/, file: 'agents' },
   { title: REST, file: 'small-improvements' },
+  // Only a project that follows a blueprint has it; its tickets are written by blueprint.mjs
+  ...(BLUEPRINT ? [{ title: 'Epic: in step with the blueprint', text: /^(Improvements of the blueprint|The update to blueprint|Open the pull request with the new blueprint|Give the App of the agents access to the blueprint)/, file: 'blueprint' }] : []),
 ];
 
 /** An issue as text: #7 in the repository of the epics, shop-orders#7 in another. */
@@ -71,7 +73,7 @@ export function epicBody(epic, { main = fullName(EPICS_IN), devtools = home() } 
   const text = epic.continues
     ? first.replace(`## ${SECTIONS[0]}\n`, `$&This epic continues #${epic.continues}, because GitHub allows only ${LIMIT} sub-issues for one issue. Earlier tickets stay there.\n\n`)
     : first;
-  return `${text.replaceAll('{main}', `https://github.com/${main}/blob/main`).replaceAll('{devtools}', `https://github.com/${devtools}/blob/main`)}\n\n---\n`
+  return `${text.replaceAll('{repository}', main).replaceAll('{main}', `https://github.com/${main}/blob/main`).replaceAll('{devtools}', `https://github.com/${devtools}/blob/main`)}\n\n---\n`
     + `The tickets are listed below as sub-issues. Agents work on them, not on the epic.\n\n${STANDING}`;
 }
 
