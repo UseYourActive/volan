@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T20:59:14.900Z",
+  "at": "2026-12-31T21:01:03.400Z",
   "limit": null,
   "tickets": [
     {
@@ -8,7 +8,9 @@
       "title": "What ends next, over all cars",
       "kind": "running",
       "reason": "running: backend-developer",
-      "also": [],
+      "also": [
+        "PR #415 is being changed"
+      ],
       "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
       "since": "2026-12-31T20:49:50.176Z"
     },
@@ -37,12 +39,12 @@
       "issue": 51,
       "title": "Pages for expenses and the service history",
       "kind": "running",
-      "reason": "running: designer on PR #398",
+      "reason": "running: ui-tester on PR #398",
       "also": [
         "PR #398 is being changed"
       ],
-      "state": "[\"running\",null,null,398,null,null,null,\"designer\",null]",
-      "since": "2026-12-31T20:59:14.900Z"
+      "state": "[\"running\",null,null,398,null,null,null,\"ui-tester\",null]",
+      "since": "2026-12-31T21:01:03.400Z"
     },
     {
       "repo": "volan",
@@ -59,10 +61,10 @@
       "issue": 55,
       "title": "Attachments: keep a photo or PDF of a paper or bill",
       "kind": "same-file",
-      "reason": "same file as ticket #45: `api-gateway/routes.json`",
+      "reason": "same file as PR #415: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,45,null,null,null,null]",
-      "since": "2026-12-31T19:58:39.232Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",415,null,null,null,null,null]",
+      "since": "2026-12-31T21:01:03.400Z"
     },
     {
       "repo": "volan",
@@ -281,10 +283,10 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "same-file",
-      "reason": "same file as ticket #45: `services/garage/assembly-kubernetes/overlays/prod/kustomization.yaml`",
+      "reason": "same file as ticket #55: `services/garage/assembly-kubernetes/base/deployment.yaml`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/overlays/prod/kustomization.yaml\",null,45,null,null,null,null]",
-      "since": "2026-12-31T19:18:23.089Z"
+      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/base/deployment.yaml\",null,55,null,null,null,null]",
+      "since": "2026-12-31T21:01:03.400Z"
     },
     {
       "repo": "volan",
@@ -333,10 +335,10 @@
       "issue": 286,
       "title": "The service saves only makes and models of the list",
       "kind": "same-file",
-      "reason": "same file as PR #398: `web/localdeployment/stand-ins/garage.mjs`",
+      "reason": "same file as PR #415: `services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",398,null,null,null,null,null]",
-      "since": "2026-12-31T19:52:25.145Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java\",415,null,null,null,null,null]",
+      "since": "2026-12-31T21:01:03.400Z"
     },
     {
       "repo": "volan",
@@ -383,10 +385,10 @@
       "issue": 296,
       "title": "The kilometres of an inspection count for the cost per 100 km",
       "kind": "same-file",
-      "reason": "same file as ticket #45: `services/garage/app/src/main/java/com/volan/garage/bm/paper/boundary/PaperBF.java`",
+      "reason": "same file as PR #415: `services/garage/app/src/main/java/com/volan/garage/bm/paper/boundary/PaperBF.java`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/paper/boundary/PaperBF.java\",null,45,null,null,null,null]",
-      "since": "2026-12-31T19:58:39.232Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/paper/boundary/PaperBF.java\",415,null,null,null,null,null]",
+      "since": "2026-12-31T21:01:03.400Z"
     },
     {
       "repo": "volan",
@@ -465,10 +467,10 @@
       "issue": 316,
       "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
       "kind": "same-file",
-      "reason": "same file as ticket #45: `services/garage/localdeployment/compose.yaml`",
+      "reason": "same file as PR #415: `services/garage/localdeployment/compose.yaml`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/localdeployment/compose.yaml\",null,45,null,null,null,null]",
-      "since": "2026-12-31T19:58:39.232Z"
+      "state": "[\"same-file\",null,\"services/garage/localdeployment/compose.yaml\",415,null,null,null,null,null]",
+      "since": "2026-12-31T21:01:03.400Z"
     },
     {
       "repo": "volan",
@@ -565,10 +567,10 @@
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
       "kind": "same-file",
-      "reason": "same file as ticket #45: `api-gateway/routes.json`",
+      "reason": "same file as PR #415: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,45,null,null,null,null]",
-      "since": "2026-12-31T19:58:39.232Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",415,null,null,null,null,null]",
+      "since": "2026-12-31T21:01:03.400Z"
     },
     {
       "repo": "volan",
@@ -645,10 +647,10 @@
       "issue": 350,
       "title": "The service knows the parking zones of Sofia and Varna and the text of the message",
       "kind": "same-file",
-      "reason": "same file as ticket #45: `api-gateway/routes.json`",
+      "reason": "same file as PR #415: `services/garage/app/src/main/java/com/volan/garage/bm/car/boundary/CarBF.java`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,45,null,null,null,null]",
-      "since": "2026-12-31T20:49:02.577Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/boundary/CarBF.java\",415,null,null,null,null,null]",
+      "since": "2026-12-31T21:01:03.400Z"
     },
     {
       "repo": "volan",
@@ -695,10 +697,10 @@
       "issue": 358,
       "title": "Decide who may see and change a shared car, and how somebody gets in",
       "kind": "same-file",
-      "reason": "same file as PR #390: `gitops/sign-in/base/realm-volan.json`",
+      "reason": "same file as PR #415: `services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java`",
       "also": [],
-      "state": "[\"same-file\",null,\"gitops/sign-in/base/realm-volan.json\",390,null,null,null,null,null]",
-      "since": "2026-12-31T19:09:57.464Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java\",415,null,null,null,null,null]",
+      "since": "2026-12-31T21:01:03.400Z"
     },
     {
       "repo": "volan",
@@ -795,10 +797,10 @@
       "issue": 369,
       "title": "A car knows its ecological group, in the service",
       "kind": "same-file",
-      "reason": "same file as ticket #286: `services/garage/app/src/main/java/com/volan/garage/bm/car/entity/CarDetailsDO.java`",
+      "reason": "same file as PR #415: `services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/entity/CarDetailsDO.java\",null,286,null,null,null,null]",
-      "since": "2026-12-31T20:52:59.543Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java\",415,null,null,null,null,null]",
+      "since": "2026-12-31T21:01:03.400Z"
     },
     {
       "repo": "volan",
