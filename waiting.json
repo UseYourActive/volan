@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T12:03:36.213Z",
+  "at": "2026-12-31T12:04:18.129Z",
   "limit": null,
   "tickets": [
     {
@@ -26,11 +26,11 @@
       "repo": "volan",
       "issue": 44,
       "title": "Pages for the papers of a car",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to start",
+      "kind": "running",
+      "reason": "running: frontend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T12:03:36.213Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T12:04:18.129Z"
     },
     {
       "repo": "volan",
@@ -76,11 +76,11 @@
       "repo": "volan",
       "issue": 50,
       "title": "Expenses and service history in the service",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T12:03:36.213Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T12:04:18.129Z"
     },
     {
       "repo": "volan",
@@ -137,10 +137,10 @@
       "issue": 67,
       "title": "Calls of the app are generated from the contract",
       "kind": "pr",
-      "reason": "PR #225 is approved and waits to be merged; no ticket waits for its files",
+      "reason": "PR #225 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,225,null,null,null,null,null]",
-      "since": "2026-12-31T12:03:36.213Z"
+      "state": "[\"pr\",\"checks\",null,225,null,null,null,null,null]",
+      "since": "2026-12-31T12:04:18.129Z"
     },
     {
       "repo": "volan",
