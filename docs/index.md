@@ -10,6 +10,7 @@ Volan is one place for your cars: papers and costs, map and trips, navigation, a
 | What happens at the moment? | [Status](https://UseYourActive.github.io/volan/status) |
 | Which parts are there? | [Architecture](architecture/README.md) |
 | What can Volan do, today and later? | [All features on one page](features.md) |
+| Who else does this, and what can we do better? | [Business view: comparison, SWOT, processes](business/README.md) |
 | How is it used, step by step? | [Use cases](use-cases/README.md) |
 | How does it look? | [The look, with all drawings](design/README.md) |
 | What does this word mean? | [Words](glossary.md) |
