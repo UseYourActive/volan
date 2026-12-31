@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T12:46:55.350Z",
+  "at": "2026-12-31T12:48:31.464Z",
   "limit": null,
   "tickets": [
     {
@@ -56,21 +56,21 @@
       "repo": "volan",
       "issue": 49,
       "title": "Pages for fuel",
-      "kind": "running",
-      "reason": "running: designer",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"designer\",null]",
-      "since": "2026-12-31T12:44:47.890Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T12:48:31.464Z"
     },
     {
       "repo": "volan",
       "issue": 50,
       "title": "Expenses and service history in the service",
       "kind": "pr",
-      "reason": "PR #250 is approved and waits to be merged; 4 tickets wait for its files",
+      "reason": "PR #250 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,250,null,null,null,null,null]",
-      "since": "2026-12-31T12:46:55.350Z"
+      "state": "[\"pr\",\"checks\",null,250,null,null,null,null,null]",
+      "since": "2026-12-31T12:48:31.464Z"
     },
     {
       "repo": "volan",
@@ -440,31 +440,31 @@
       "repo": "volan",
       "issue": 244,
       "title": "Stay signed in when the access token ends, also after the page slept",
-      "kind": "same-file",
-      "reason": "same file as ticket #70: `web/src/app/core/sign-in/sign-in.ts`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/sign-in/sign-in.ts\",null,70,null,null,null,null]",
-      "since": "2026-12-31T12:46:55.350Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T12:48:31.464Z"
     },
     {
       "repo": "volan",
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to start",
+      "kind": "running",
+      "reason": "running: frontend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T12:46:55.350Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T12:48:31.464Z"
     },
     {
       "repo": "volan",
       "issue": 248,
       "title": "One analysis by SonarQube for the whole repository, with coverage",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T12:44:04.234Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T12:48:31.464Z"
     },
     {
       "repo": "volan",
