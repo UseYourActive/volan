@@ -1,6 +1,7 @@
 package com.volan.app
 
 import android.os.SystemClock
+import android.view.accessibility.AccessibilityNodeInfo
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -19,12 +20,16 @@ class StartTest {
     private fun shows(text: String): Boolean {
         val end = SystemClock.uptimeMillis() + PATIENCE_MS
         while (SystemClock.uptimeMillis() < end) {
-            val found = phone.uiAutomation.rootInActiveWindow?.findAccessibilityNodeInfosByText(text)
-            if (found.orEmpty().any { it.isVisibleToUser && it.packageName == phone.targetContext.packageName }) return true
+            if (phone.uiAutomation.rootInActiveWindow?.shows(text) == true) return true
             SystemClock.sleep(LOOK_AGAIN_MS)
         }
         return false
     }
+
+    /** Compose does not answer Android's own search for a text, so this one looks at every part of the screen. */
+    private fun AccessibilityNodeInfo.shows(text: String): Boolean =
+        (packageName == phone.targetContext.packageName && isVisibleToUser && this.text?.toString() == text) ||
+            (0 until childCount).any { getChild(it)?.shows(text) == true }
 
     private companion object {
         const val PATIENCE_MS = 20_000L

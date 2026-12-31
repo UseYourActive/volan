@@ -37,6 +37,7 @@ android {
             initWith(getByName("release"))
             applicationIdSuffix = ".shrunk"
             signingConfig = signingConfigs.getByName("debug")
+            proguardFile("emulator-app-rules.pro")
             testProguardFile("emulator-test-rules.pro")
         }
     }

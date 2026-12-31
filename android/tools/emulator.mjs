@@ -12,12 +12,14 @@ import { spawn, spawnSync } from 'node:child_process';
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { collect } from '../../tools/ci/test-report.mjs';
 
 const ANDROID = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FOLDER = join(ANDROID, 'build', 'emulator');
 /** The log of the phone, and what the emulator itself says. */
 export const PHONE_LOG = join(FOLDER, 'logcat.txt');
 const OWN_LOG = join(FOLDER, 'emulator.txt');
+const RESULTS = join(ANDROID, 'app', 'build', 'outputs', 'androidTest-results', 'connected');
 const NAME = 'volan';
 /** Far from 5554, where the emulators of Android Studio begin. */
 const PORT = 5580;
@@ -52,6 +54,18 @@ export function googleServices(answer) {
 
 /** The lines in which Android says why a program fell over. */
 export const crashesIn = (log) => log.split(/\r?\n/).filter((l) => /\sE AndroidRuntime\s*:/.test(l));
+
+/**
+ * What is wrong with the results, or null. Gradle's own answer is not enough: when the app falls over before the first
+ * test, the task of the Android plugin 9.5.3 writes "Process crashed" into its report and is green all the same.
+ * @param {{ tests: { name: string, status: string, message: string }[], problems: string[] }} results
+ */
+export function wrongWith({ tests, problems }) {
+  const failed = tests.filter((t) => t.status === 'failed');
+  if (failed.length) return `Failed on the emulator:\n${failed.map((t) => `- ${t.name}: ${t.message}`).join('\n')}`;
+  if (problems.length) return problems.join('\n');
+  return tests.some((t) => t.status === 'passed') ? null : 'No test ran on the emulator.';
+}
 
 function sdk(...path) {
   const home = process.env.ANDROID_HOME;
@@ -133,10 +147,15 @@ function check() {
 }
 
 function test() {
+  rmSync(RESULTS, { recursive: true, force: true });
   const windows = process.platform === 'win32';
   const result = spawnSync(windows ? 'gradlew.bat' : './gradlew', ['--console=plain', 'connectedShrunkAndroidTest'],
     { cwd: ANDROID, stdio: 'inherit', shell: windows, env: { ...process.env, ANDROID_SERIAL: SERIAL } });
-  if (result.status !== 0) throw new Error('The tests on the emulator failed.');
+  const results = collect([RESULTS]);
+  const wrong = wrongWith(results);
+  if (result.status !== 0) throw new Error(`Gradle stopped with ${result.status}. ${wrong ?? ''}`);
+  if (wrong) throw new Error(wrong);
+  console.log(`${results.tests.length} passed on the emulator: ${results.tests.map((t) => t.name).join(', ')}`);
 }
 
 function crash() {
