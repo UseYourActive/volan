@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T14:16:10.891Z",
+  "at": "2026-12-31T14:16:55.674Z",
   "limit": null,
   "tickets": [
     {
@@ -462,11 +462,11 @@
       "repo": "volan",
       "issue": 282,
       "title": "Choose make and model from lists",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T14:16:10.891Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T14:16:55.674Z"
     },
     {
       "repo": "volan",
