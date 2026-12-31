@@ -137,7 +137,19 @@ class MakeBFTest {
     "Great Wall, Hover, Hover H5",
     "Great Wall, Steed, Steed 5",
     "Alfa Romeo, GTV, Alfetta GTV",
-    "Fiat, 127, 127 Panorama"
+    "Fiat, 127, 127 Panorama",
+    "ARO, 24, 240",
+    "ARO, 24, 244",
+    "UAZ, 452, 3303",
+    "UAZ, 452, 3741",
+    "UAZ, 452, 3909",
+    "UAZ, 452, 3962",
+    "UAZ, 469, 3151",
+    "UAZ, 469, 31512",
+    "Maserati, Biturbo, 222",
+    "Maserati, Biturbo, 228",
+    "Maserati, Biturbo, 430",
+    "Volvo, 260, 262C"
   })
   void anotherNameOfACarOrOfItsGenerationIsASearchName(
       final String make, final String model, final String otherName) {
@@ -172,7 +184,12 @@ class MakeBFTest {
     "Hyundai, S-Coupé, Coupé",
     "Opel, Blitz, Bedford Blitz",
     "Great Wall, Hover, Hover H6",
-    "Great Wall, Steed, Steed 6"
+    "Great Wall, Steed, Steed 6",
+    "Ford, Tourneo, Tourneo Custom",
+    "Lada, 110, 111",
+    "Mercedes-Benz, S-Class, 560",
+    "TVR, Tasmin, 350",
+    "UAZ, 469, Hunter"
   })
   void aCarThatChangedWithItsNameIsAnEntryOfItsOwn(
       final String make, final String model, final String otherModel) {
@@ -230,7 +247,7 @@ class MakeBFTest {
             .toList();
 
     assertThat(makesThen).hasSize(178);
-    assertThat(modelsThen).hasSize(2818);
+    assertThat(modelsThen).hasSize(2801);
     assertThat(makesNow).containsAll(makesThen);
     assertThat(modelsNow).containsAll(modelsThen);
   }
