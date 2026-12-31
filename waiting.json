@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T13:34:51.298Z",
+  "at": "2026-12-31T13:35:38.959Z",
   "limit": null,
   "tickets": [
     {
@@ -47,13 +47,12 @@
       "issue": 49,
       "title": "Pages for fuel",
       "kind": "running",
-      "reason": "running: examiner on PR #275",
+      "reason": "running: ui-tester on PR #275",
       "also": [
-        "next: ui-tester starts for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,275,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T13:33:59.899Z"
+      "state": "[\"running\",null,null,275,null,null,null,\"ui-tester\",null]",
+      "since": "2026-12-31T13:35:38.959Z"
     },
     {
       "repo": "volan",
