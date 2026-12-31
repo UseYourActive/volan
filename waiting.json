@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T02:55:53.486Z",
+  "at": "2026-12-31T02:56:47.266Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 29,
       "title": "Add a car and see it in the list",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "next",
+      "reason": "next: backend-developer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T02:53:00.737Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T02:56:47.266Z"
     },
     {
       "repo": "volan",
@@ -326,11 +326,11 @@
       "repo": "volan",
       "issue": 69,
       "title": "The played sign-in also serves the app",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #29: `web/localdeployment/stand-ins/login.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T02:53:00.737Z"
+      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/login.mjs\",null,29,null,null,null,null]",
+      "since": "2026-12-31T02:56:47.266Z"
     },
     {
       "repo": "volan",
@@ -598,23 +598,21 @@
       "repo": "volan",
       "issue": 119,
       "title": "Use Quarkus 3.40.2.1, the security patch of the line we already use (io.quarkus.platform:quarkus-maven-plugin)",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T02:55:53.486Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T02:56:47.266Z"
     },
     {
       "repo": "volan",
       "issue": 120,
       "title": "[deps] Update WireMock and the Maven plugins, keep jOOQ at 3.20.3 until quarkus-jooq follows",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #140",
-      "also": [
-        "PR #140 is approved and waits to be merged; 4 tickets wait for its files"
-      ],
-      "state": "[\"running\",null,null,140,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T02:53:44.814Z"
+      "kind": "pr",
+      "reason": "PR #140 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,140,null,null,null,null,null]",
+      "since": "2026-12-31T02:56:47.266Z"
     },
     {
       "repo": "volan",
@@ -690,21 +688,21 @@
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #29: `services/garage/api-management/offered/events/README.md`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T02:53:00.737Z"
+      "state": "[\"same-file\",null,\"services/garage/api-management/offered/events/README.md\",null,29,null,null,null,null]",
+      "since": "2026-12-31T02:56:47.266Z"
     },
     {
       "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #29: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T02:53:00.737Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,29,null,null,null,null]",
+      "since": "2026-12-31T02:56:47.266Z"
     }
   ]
 }
