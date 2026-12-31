@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T00:53:10.673Z",
+  "at": "2026-12-31T00:54:02.598Z",
   "limit": null,
   "tickets": [
     {
@@ -9,7 +9,7 @@
       "kind": "running",
       "reason": "running: examiner on PR #59",
       "also": [
-        "no free place for its next run for a review"
+        "next: security-reviewer starts for a review"
       ],
       "state": "[\"running\",null,null,59,null,null,null,\"examiner\",null]",
       "since": "2026-12-31T00:52:02.387Z"
@@ -18,11 +18,11 @@
       "repo": "volan",
       "issue": 27,
       "title": "Put the deadlines of a car into the calendar of the phone",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for the ticket writer",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T00:49:42.464Z"
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:54:02.598Z"
     },
     {
       "repo": "volan",
@@ -606,6 +606,36 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[79,86],null,null,null]",
       "since": "2026-12-31T00:48:40.115Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 91,
+      "title": "Take the Quarkus security repair 3.40.2.1 now and hold Quarkus 4 until it has a long-term version",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for the idea judge",
+      "also": [],
+      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:54:02.598Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 92,
+      "title": "Let Dependabot also watch the images that run in the cluster",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:54:02.598Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 93,
+      "title": "Draw the diagrams of the site without the abandoned mermaid plugin",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:54:02.598Z"
     }
   ]
 }
