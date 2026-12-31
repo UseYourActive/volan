@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T19:16:51.004Z",
+  "at": "2026-12-31T19:18:23.089Z",
   "limit": null,
   "tickets": [
     {
@@ -16,11 +16,11 @@
       "repo": "volan",
       "issue": 45,
       "title": "What ends next, over all cars",
-      "kind": "waits-for",
-      "reason": "waits for ticket #298",
+      "kind": "same-file",
+      "reason": "same file as ticket #293: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[298],null,null,null]",
-      "since": "2026-12-31T14:40:34.108Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,293,null,null,null,null]",
+      "since": "2026-12-31T19:18:23.089Z"
     },
     {
       "repo": "volan",
@@ -46,21 +46,21 @@
       "repo": "volan",
       "issue": 51,
       "title": "Pages for expenses and the service history",
-      "kind": "waits-for",
-      "reason": "waits for ticket #298",
+      "kind": "next",
+      "reason": "next: designer starts for its mockup",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[298],null,null,null]",
-      "since": "2026-12-31T14:39:42.020Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"designer\",\"run\"]",
+      "since": "2026-12-31T19:18:23.089Z"
     },
     {
       "repo": "volan",
       "issue": 53,
       "title": "Page: what the car costs",
       "kind": "waits-for",
-      "reason": "waits for ticket #298, #51",
+      "reason": "waits for ticket #51",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[298,51],null,null,null]",
-      "since": "2026-12-31T14:39:42.020Z"
+      "state": "[\"waits-for\",null,null,null,null,[51],null,null,null]",
+      "since": "2026-12-31T19:18:23.089Z"
     },
     {
       "repo": "volan",
@@ -99,60 +99,60 @@
       "issue": 71,
       "title": "The app shows what ends next and the cars, also without a connection",
       "kind": "waits-for",
-      "reason": "waits for ticket #298, #68, #45",
+      "reason": "waits for ticket #68, #45",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[298,68,45],null,null,null]",
-      "since": "2026-12-31T18:48:23.311Z"
+      "state": "[\"waits-for\",null,null,null,null,[68,45],null,null,null]",
+      "since": "2026-12-31T19:18:23.089Z"
     },
     {
       "repo": "volan",
       "issue": 72,
       "title": "Add, change and archive a car in the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #298, #71, #286",
+      "reason": "waits for ticket #71, #286",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[298,71,286],null,null,null]",
-      "since": "2026-12-31T17:56:18.834Z"
+      "state": "[\"waits-for\",null,null,null,null,[71,286],null,null,null]",
+      "since": "2026-12-31T19:18:23.089Z"
     },
     {
       "repo": "volan",
       "issue": 73,
       "title": "Papers of a car in the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #298, #72, #295",
+      "reason": "waits for ticket #72, #295",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[298,72,295],null,null,null]",
-      "since": "2026-12-31T14:39:42.020Z"
+      "state": "[\"waits-for\",null,null,null,null,[72,295],null,null,null]",
+      "since": "2026-12-31T19:18:23.089Z"
     },
     {
       "repo": "volan",
       "issue": 74,
       "title": "Fuel in the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #298, #72",
+      "reason": "waits for ticket #72",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[298,72],null,null,null]",
-      "since": "2026-12-31T14:39:42.020Z"
+      "state": "[\"waits-for\",null,null,null,null,[72],null,null,null]",
+      "since": "2026-12-31T19:18:23.089Z"
     },
     {
       "repo": "volan",
       "issue": 75,
       "title": "Expenses and service history in the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #298, #72",
+      "reason": "waits for ticket #72",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[298,72],null,null,null]",
-      "since": "2026-12-31T14:39:42.020Z"
+      "state": "[\"waits-for\",null,null,null,null,[72],null,null,null]",
+      "since": "2026-12-31T19:18:23.089Z"
     },
     {
       "repo": "volan",
       "issue": 76,
       "title": "What a car costs, in the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #298, #71",
+      "reason": "waits for ticket #71",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[298,71],null,null,null]",
-      "since": "2026-12-31T14:39:42.020Z"
+      "state": "[\"waits-for\",null,null,null,null,[71],null,null,null]",
+      "since": "2026-12-31T19:18:23.089Z"
     },
     {
       "repo": "volan",
@@ -290,21 +290,23 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "pr",
-      "reason": "PR #385 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,385,null,null,null,null,null]",
-      "since": "2026-12-31T19:07:01.628Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #385",
+      "also": [
+        "PR #385 is being changed"
+      ],
+      "state": "[\"running\",null,null,385,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T19:18:23.089Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "same-file",
-      "reason": "same file as ticket #55: `services/garage/assembly-kubernetes/base/deployment.yaml`",
+      "reason": "same file as ticket #45: `services/garage/assembly-kubernetes/overlays/prod/kustomization.yaml`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/base/deployment.yaml\",null,55,null,null,null,null]",
-      "since": "2026-12-31T18:46:41.157Z"
+      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/overlays/prod/kustomization.yaml\",null,45,null,null,null,null]",
+      "since": "2026-12-31T19:18:23.089Z"
     },
     {
       "repo": "volan",
@@ -363,10 +365,10 @@
       "issue": 287,
       "title": "Choose make and model from lists in the client",
       "kind": "waits-for",
-      "reason": "waits for ticket #298, #286",
+      "reason": "waits for ticket #286",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[298,286],null,null,null]",
-      "since": "2026-12-31T17:37:53.635Z"
+      "state": "[\"waits-for\",null,null,null,null,[286],null,null,null]",
+      "since": "2026-12-31T19:18:23.089Z"
     },
     {
       "repo": "volan",
@@ -393,20 +395,20 @@
       "issue": 294,
       "title": "Forms of their own for vignette and inspection",
       "kind": "waits-for",
-      "reason": "waits for ticket #298, #293",
+      "reason": "waits for ticket #293",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[298,293],null,null,null]",
-      "since": "2026-12-31T19:05:31.158Z"
+      "state": "[\"waits-for\",null,null,null,null,[293],null,null,null]",
+      "since": "2026-12-31T19:18:23.089Z"
     },
     {
       "repo": "volan",
       "issue": 295,
       "title": "Forms of their own for insurance and tax, with their parts",
       "kind": "waits-for",
-      "reason": "waits for ticket #298, #292, #293, #294",
+      "reason": "waits for ticket #292, #293, #294",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[298,292,293,294],null,null,null]",
-      "since": "2026-12-31T14:39:42.020Z"
+      "state": "[\"waits-for\",null,null,null,null,[292,293,294],null,null,null]",
+      "since": "2026-12-31T19:18:23.089Z"
     },
     {
       "repo": "volan",
@@ -420,23 +422,13 @@
     },
     {
       "repo": "volan",
-      "issue": 298,
-      "title": "The colours, the type and the distances of the new look, for the web client and the app",
-      "kind": "pr",
-      "reason": "PR #378 is approved and waits to be merged; 1 ticket waits for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,378,null,null,null,null,null]",
-      "since": "2026-12-31T18:56:25.146Z"
-    },
-    {
-      "repo": "volan",
       "issue": 299,
       "title": "A menu at the side or at the bottom, and a page for signing in, in the new look",
-      "kind": "waits-for",
-      "reason": "waits for ticket #298",
+      "kind": "same-file",
+      "reason": "same file as ticket #51: `web/src/app/features/cars/cars-page.html`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[298],null,null,null]",
-      "since": "2026-12-31T14:39:42.020Z"
+      "state": "[\"same-file\",null,\"web/src/app/features/cars/cars-page.html\",null,51,null,null,null,null]",
+      "since": "2026-12-31T19:18:23.089Z"
     },
     {
       "repo": "volan",
@@ -590,16 +582,6 @@
     },
     {
       "repo": "volan",
-      "issue": 329,
-      "title": "Fix SonarQube rule javascript:S2189: 'toMerge' is not modified in this loop.",
-      "kind": "pr",
-      "reason": "PR #384 is approved and waits to be merged; no ticket waits for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,384,null,null,null,null,null]",
-      "since": "2026-12-31T18:52:42.744Z"
-    },
-    {
-      "repo": "volan",
       "issue": 330,
       "title": "Fix SonarQube rule jssecurity:S5131: Reflected XSS via unsanitized user input",
       "kind": "same-file",
@@ -643,10 +625,10 @@
       "issue": 342,
       "title": "Take over fuel from a CSV file: choose columns, look, confirm",
       "kind": "waits-for",
-      "reason": "waits for ticket #338, #339, #298",
+      "reason": "waits for ticket #338, #339",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[338,339,298],null,null,null]",
-      "since": "2026-12-31T18:42:35.989Z"
+      "state": "[\"waits-for\",null,null,null,null,[338,339],null,null,null]",
+      "since": "2026-12-31T19:18:23.089Z"
     },
     {
       "repo": "volan",
