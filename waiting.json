@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:45:33.279Z",
+  "at": "2026-12-31T04:46:21.437Z",
   "limit": null,
   "tickets": [
     {
@@ -680,11 +680,21 @@
       "repo": "volan",
       "issue": 167,
       "title": "[deps] Hold jOOQ at 3.20.3 until quarkus-jooq moves with it",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T04:45:33.279Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T04:46:21.437Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 168,
+      "title": "The emulator job finds all its libraries in the cache of Gradle",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for the ticket writer",
+      "also": [],
+      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T04:46:21.437Z"
     }
   ]
 }
