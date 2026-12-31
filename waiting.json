@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T20:50:39.596Z",
+  "at": "2026-12-31T20:52:06.852Z",
   "limit": null,
   "tickets": [
     {
@@ -388,11 +388,11 @@
       "repo": "volan",
       "issue": 299,
       "title": "A menu at the side or at the bottom, and a page for signing in, in the new look",
-      "kind": "pr",
-      "reason": "PR #404 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,404,null,null,null,null,null]",
-      "since": "2026-12-31T20:48:11.108Z"
+      "state": "[\"next\",null,null,404,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T20:52:06.852Z"
     },
     {
       "repo": "volan",
