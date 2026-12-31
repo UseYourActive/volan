@@ -31,7 +31,14 @@ const GOOGLE = join(root, '.local/google.json');
 const FIRST = Number(process.env.LOCAL_PORT ?? 8000);
 export const PORTS = { gateway: [FIRST, 80], argocd: [FIRST + 1, 8001], openobserve: [FIRST + 2, 8002], aws: [FIRST + 3, 4566], signIn: [FIRST + 4, 8004], provider: [FIRST + 5, 8005] };
 const at = (door) => `http://127.0.0.1:${PORTS[door][0]}`;
-const remembered = () => (existsSync(CHOICE) ? readFileSync(CHOICE, 'utf8').trim() : undefined);
+/** The text of a file, or undefined when it is not there. Asking first whether it is there would leave a moment in which that changes. */
+const textOf = (path) => {
+  try { return readFileSync(path, 'utf8'); } catch (error) {
+    if (error.code === 'ENOENT') return undefined;
+    throw error;
+  }
+};
+const remembered = () => textOf(CHOICE)?.trim();
 /** Values that never reach the screen, also not inside the message of another program. */
 const hidden = [];
 const K3S = 'rancher/k3s:v1.37.4-k3s1@sha256:df13d70f3ae9f8b4fc60516ef6c78d6f7da7367e41016611ed9a7f2e9b804f9a';
@@ -239,7 +246,8 @@ async function keycloak(all, signIn) {
   const [{ played: withPlayed }, { signingKey }] = await Promise.all(['gitops/tools/sign-in/try.mjs', 'api-gateway/tools/gateway/build.mjs'].map((f) => import(pathToFileURL(join(root, f)))));
   const there = JSON.parse(await kubectl(['-n', namespace, 'get', 'secrets', '-o', 'json'])).items;
   const known = Object.fromEntries(there.map(({ metadata, data = {} }) => [metadata.name, Object.fromEntries(Object.entries(data).map(([k, v]) => [k, Buffer.from(v, 'base64').toString('utf8')]))]));
-  const google = existsSync(GOOGLE) ? googleOf(readFileSync(GOOGLE, 'utf8')) : null;
+  const file = textOf(GOOGLE);
+  const google = file === undefined ? null : googleOf(file);
   const { secrets, played, late } = keycloakSecrets(known, google, () => randomBytes(24).toString('base64url'));
   if (!played) hidden.push(...Object.values(secrets['sign-in-google']));
   if (late) say('.local/google.json is not what this Keycloak began with, and changes nothing. It needs a new database: docs/how-to/run-with-the-real-sign-in.md');
@@ -384,7 +392,8 @@ async function up(...args) {
     r.copy = await copyOf(r.name, r.folder);
     for (const [f, change] of Object.entries(signInFiles(r, signIn, { gateway: at('gateway'), key }))) {
       const path = join(r.copy, f);
-      if (existsSync(path)) writeFileSync(path, change(readFileSync(path, 'utf8')));
+      const text = textOf(path);
+      if (text !== undefined) writeFileSync(path, change(text));
     }
     if (r.kind === 'api-gateway') await run(process.execPath, ['tools/gateway/build.mjs'], { cwd: r.copy });
     if (r.kind === 'business-service' && libraries().length) writeFileSync(join(r.copy, '.libraries'), await markOfLibraries());
