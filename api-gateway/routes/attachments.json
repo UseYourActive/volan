@@ -1,0 +1,5 @@
+[
+  { "name": "car-attachments-upload", "service": "garage", "methods": ["POST"], "path": "/garage/v1/cars/{carId}/attachments", "kilobytes": 10240, "answerWithin": 30 },
+  { "name": "car-attachments", "service": "garage", "methods": ["GET"], "path": "/garage/v1/cars/{carId}/attachments" },
+  { "name": "car-attachment", "service": "garage", "methods": ["GET", "DELETE"], "path": "/garage/v1/cars/{carId}/attachments/{attachmentId}", "answerWithin": 30 }
+]
