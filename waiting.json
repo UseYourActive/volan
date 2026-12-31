@@ -1,17 +1,7 @@
 {
-  "at": "2026-12-31T06:37:39.576Z",
+  "at": "2026-12-31T06:38:28.340Z",
   "limit": null,
   "tickets": [
-    {
-      "repo": "volan",
-      "issue": 31,
-      "title": "Archive a car and bring it back",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T06:37:39.576Z"
-    },
     {
       "repo": "volan",
       "issue": 32,
@@ -27,20 +17,20 @@
       "issue": 33,
       "title": "Test the running service with cars",
       "kind": "waits-for",
-      "reason": "waits for ticket #31, #32",
+      "reason": "waits for ticket #32",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[31,32],null,null,null]",
-      "since": "2026-12-31T00:33:23.114Z"
+      "state": "[\"waits-for\",null,null,null,null,[32],null,null,null]",
+      "since": "2026-12-31T06:38:28.340Z"
     },
     {
       "repo": "volan",
       "issue": 34,
       "title": "The client begins with the cars",
-      "kind": "waits-for",
-      "reason": "waits for ticket #31",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[31],null,null,null]",
-      "since": "2026-12-31T00:33:23.114Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T06:38:28.340Z"
     },
     {
       "repo": "volan",
@@ -96,11 +86,11 @@
       "repo": "volan",
       "issue": 43,
       "title": "Papers of a car in the service",
-      "kind": "waits-for",
-      "reason": "waits for ticket #31",
+      "kind": "same-file",
+      "reason": "same file as ticket #80: `services/garage/agents/playbooks/rest-endpoint.md`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[31],null,null,null]",
-      "since": "2026-12-31T00:33:23.114Z"
+      "state": "[\"same-file\",null,\"services/garage/agents/playbooks/rest-endpoint.md\",null,80,null,null,null,null]",
+      "since": "2026-12-31T06:38:28.340Z"
     },
     {
       "repo": "volan",
@@ -146,11 +136,11 @@
       "repo": "volan",
       "issue": 48,
       "title": "Fuel and consumption in the service",
-      "kind": "waits-for",
-      "reason": "waits for ticket #31",
+      "kind": "same-file",
+      "reason": "same file as ticket #80: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[31],null,null,null]",
-      "since": "2026-12-31T00:33:23.114Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,80,null,null,null,null]",
+      "since": "2026-12-31T06:38:28.340Z"
     },
     {
       "repo": "volan",
@@ -166,11 +156,11 @@
       "repo": "volan",
       "issue": 50,
       "title": "Expenses and service history in the service",
-      "kind": "waits-for",
-      "reason": "waits for ticket #31",
+      "kind": "same-file",
+      "reason": "same file as ticket #80: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[31],null,null,null]",
-      "since": "2026-12-31T00:34:13.452Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,80,null,null,null,null]",
+      "since": "2026-12-31T06:38:28.340Z"
     },
     {
       "repo": "volan",
@@ -297,10 +287,10 @@
       "issue": 72,
       "title": "Add, change and archive a car in the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #71, #31",
+      "reason": "waits for ticket #71",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[71,31],null,null,null]",
-      "since": "2026-12-31T00:47:54.114Z"
+      "state": "[\"waits-for\",null,null,null,null,[71],null,null,null]",
+      "since": "2026-12-31T06:38:28.340Z"
     },
     {
       "repo": "volan",
@@ -376,11 +366,11 @@
       "repo": "volan",
       "issue": 80,
       "title": "The service knows the phones of a person",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T06:37:39.576Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T06:38:28.340Z"
     },
     {
       "repo": "volan",
@@ -498,11 +488,11 @@
       "repo": "volan",
       "issue": 110,
       "title": "Keep a new car that was typed when the sign-in runs out",
-      "kind": "same-file",
-      "reason": "same file as ticket #66: `web/src/app/core/texts/en.ts`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/texts/en.ts\",null,66,null,null,null,null]",
-      "since": "2026-12-31T06:37:39.576Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T06:38:28.340Z"
     },
     {
       "repo": "volan",
@@ -598,21 +588,21 @@
       "repo": "volan",
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
-      "kind": "same-file",
-      "reason": "same file as ticket #66: `android/AGENTS.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"android/AGENTS.md\",null,66,null,null,null,null]",
-      "since": "2026-12-31T06:33:43.637Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T06:38:28.340Z"
     },
     {
       "repo": "volan",
       "issue": 178,
       "title": "The tests of commons-flags notice at least 80 of 100 mistakes",
       "kind": "pr",
-      "reason": "PR #184 is approved and waits to be merged; no ticket waits for its files",
+      "reason": "PR #184 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,184,null,null,null,null,null]",
-      "since": "2026-12-31T06:32:07.333Z"
+      "state": "[\"pr\",\"checks\",null,184,null,null,null,null,null]",
+      "since": "2026-12-31T06:38:28.340Z"
     }
   ]
 }
