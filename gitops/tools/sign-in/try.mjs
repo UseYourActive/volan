@@ -595,6 +595,9 @@ async function main() {
       await changeValues(asCommand);
       assert.deepEqual(await state(), once);
     });
+    /** The warnings that say: the person with this number at the provider was refused, because they are blocked. */
+    const refusalsOfBen = () => log().split('\n').filter((line) => /\bWARN +\[org\.keycloak\.events\]/.test(line) && line.includes('error="user_disabled"') && line.includes('identity_provider_identity="ben"'));
+    const refusedBefore = refusalsOfBen().length;
     await check('back to the played provider: Anna has the same number, whoever may not come in is refused, and the four mappers are there', async () => {
       await changeValues(toPlayed('made-up', newInvite));
       assert.deepEqual(await mapperNames(), asItIs.identityProviderMappers.map((m) => m.name).sort());
@@ -603,12 +606,14 @@ async function main() {
       for (const person of ['ben', 'sam', 'eva']) assert.equal((await turnedAway(person)).words, refusal.words, person); // blocked, never invited, address not confirmed
       assert.deepEqual(await kept(), everybody);
     });
+    await check('the log still says that the blocked person without a link was refused, and why', () => {
+      assert.equal(refusalsOfBen().length, refusedBefore + 1);
+    });
     await check('every temporary administrator is gone, and no secret or address is in the output of the script or the log of Keycloak', async () => {
       assert.equal(toBeUsed.length, 0);
       const left = (await manage('/master/clients')).map((c) => c.clientId);
       assert.ok(!temporary.some((t) => left.includes(t.id)), left.join());
-      // Known: when somebody is blocked and has no link any more, Keycloak names them in an error of its own
-      const text = [...spoken, log()].join('\n').replace(/^.*User with ID .*ben@example\.com.* disabled\.$/gm, '');
+      const text = [...spoken, log()].join('\n');
       for (const value of [googleSecret, newInvite, passwords.invite, passwords.google, ...temporary.map((t) => t.secret)]) assert.ok(!text.includes(value), 'a secret');
       assert.ok(!/@example\.com/i.test(text), 'an address');
     });
