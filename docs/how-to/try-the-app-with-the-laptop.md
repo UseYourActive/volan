@@ -17,11 +17,11 @@ checked: 2026-12-31
 3. Install the test build, in the folder `android`: `./gradlew installDebug`
 4. Open "Volan". The address `http://127.0.0.1:8000` is already there: press "Connect", then "Sign in", and choose a person
 
-**It worked when:** the app shows "You are signed in" and the name of the person, also after you closed it and opened it again.
+**It worked when:** the app shows "What ends next" and the name of the person, also after you closed it and opened it again.
 
 Only the test build and the one for the emulator may call an address with `http`. The app of a release refuses it.
 
-Without the whole project: `node tools/played-volan.mjs` in the folder `android` plays the server and its sign-in at the same ports. It is enough for signing in and out, and has no cars.
+Without the whole project: `node tools/played-volan.mjs` in the folder `android` plays the server and its sign-in at the same ports. It is enough for signing in and out, and says that there are no cars.
 
 **If it did not:**
 

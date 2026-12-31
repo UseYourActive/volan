@@ -10,7 +10,7 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | AND-004 | The release MUST NOT ask for a permission that has no written reason | `ReleaseManifestTest.onlyPermissionsWithAReasonAreAsked` |
 | AND-005 | The app MUST start and show its name also after shrinking, on a phone without the services of Google | `StartTest.theShrunkAppStartsAndShowsItsName` |
 | AND-006 | Every colour of the app MUST be the one of the same name in the web client, light and dark | `ThemeTest.everyRoleHasTheColourOfTheWebClient` |
-| AND-007 | Text MUST reach a contrast of 4.5:1 on its background, light and dark | `ThemeTest.textCanBeReadOnItsBackground` |
+| AND-007 | Text MUST reach a contrast of 4.5:1 on its background, and the one large number of a page 3:1, light and dark | `ThemeTest.textCanBeReadOnItsBackground` |
 | AND-008 | The settings of Android MUST offer English and Bulgarian for the app | `LanguagesTest.theSettingsOfAndroidOfferEnglishAndBulgarian` |
 | AND-009 | A page MUST NOT contain a text, a colour or a size of its own | `SourcesTest.aPageTakesItsTextsColoursAndSizesFromOnePlace` |
 | AND-010 | A page MUST NOT show a text that a server wrote | `CallsTest.aTextOfTheServerIsNeverTakenForACodeOrANumber` |
@@ -30,5 +30,14 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | AND-024 | The release MUST refuse the address of a server with `http` | `ServersTest.theReleaseRefusesAnAddressWithHttpAndTheTestBuildTakesIt` |
 | AND-025 | Every control of the way into Volan MUST have a name for a screen reader and be at least 48 dp high | `SignInPagesTest.everyControlHasANameAndIsHighEnough` |
 | AND-026 | A person MUST be able to sign in and out through a browser of the phone, also after shrinking | `BrowserTest.aPersonSignsInThroughTheBrowserAndSignsOut` |
+| AND-027 | A start without a connection MUST show the cars and papers that were read last, and when that was | `GarageTest.withoutAConnectionTheNextStartShowsWhatWasReadLastAndWhen`, `GaragePagesTest.withOldDataThePageSaysHowOldItIsAndWhy` |
+| AND-028 | A failure MUST NOT look like an empty list: "no car" appears only after the service said so | `GarageTest.withoutKeptDataAFailureIsNotAnEmptyList`, `GaragePagesTest.withNothingKeptAFailureDoesNotLookLikeAnEmptyList` |
+| AND-029 | Days left MUST be counted from today in `Europe/Sofia`, also with old data | `DaysTest.aNewDayBeginsAtMidnightInBulgaria`, `DaysTest.theChangeToSummerTimeAndBackMakesNoDayMoreOrLess`, `GarageTest.aPaperWithTwoDaysLeftHasEndedYesterdayThreeDaysLater` |
+| AND-030 | A car that is gone at the service MUST be gone from the phone after the next reading | `GarageTest.aCarThatIsGoneDisappearsFromThePhoneAfterTheNextReading` |
+| AND-031 | After signing out or a change of the server the phone MUST NOT hold a car or paper of the person, also when an answer comes late | `GarageTest.afterSigningOutNothingIsLeftAndALateAnswerIsNotKept`, `SignInTest.aSecondPersonFindsNothingOfTheFirst` |
+| AND-032 | An answer for a car that is no longer open MUST NOT replace the shown one | `GarageTest.aLateAnswerForTheCarBeforeDoesNotReplaceTheShownOne` |
+| AND-033 | A list of 200 cars MUST draw only the visible ones and read 20 at a time on scrolling | `GaragePagesTest.of200CarsOnlyTheVisibleOnesAreDrawnAndTheRestIsReadOnScrolling` |
+| AND-034 | A database of another form MUST NOT stop the app: it is thrown away and read again | `GarageTest.aFileOfAnotherFormIsThrownAwayAndReadAgain` |
+| AND-035 | Every control of the pages with the cars MUST have a name for a screen reader and be at least 48 dp high | `GaragePagesTest.everyControlHasANameAndIsHighEnough` |
 
 Before you add one, ask: can I imagine the test? If not, the sentence is not finished.
