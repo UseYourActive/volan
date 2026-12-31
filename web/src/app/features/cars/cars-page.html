@@ -1,7 +1,14 @@
-<div class="title-row">
-  <h1>{{ t().cars.title }}</h1>
-  <a matButton="filled" routerLink="/cars/new">{{ t().cars.create }}</a>
-</div>
+@if (archived()) {
+  <p>
+    <a routerLink="/cars">{{ t().car.back }}</a>
+  </p>
+  <h1>{{ t().archivedCars.title }}</h1>
+} @else {
+  <div class="title-row">
+    <h1>{{ t().cars.title }}</h1>
+    <a matButton="filled" routerLink="/cars/new">{{ t().cars.create }}</a>
+  </div>
+}
 <p role="status" class="added">{{ added() ? t().cars.added(added()) : '' }}</p>
 @if (cars(); as all) {
   @if (all.length) {
@@ -31,7 +38,7 @@
     </div>
     <p role="status">{{ t().cars.shown(all.length) }}</p>
   } @else {
-    <p>{{ t().cars.empty }}</p>
+    <p>{{ archived() ? t().archivedCars.empty : t().cars.empty }}</p>
   }
 }
 @if (problem()) {
@@ -42,4 +49,9 @@
   <button matButton="outlined" type="button" [disabled]="loading()" disabledInteractive (click)="load()">
     {{ t().cars.more }}
   </button>
+}
+@if (cars() && !archived()) {
+  <p class="to-archived">
+    <a routerLink="/cars/archived">{{ t().archivedCars.title }}</a>
+  </p>
 }

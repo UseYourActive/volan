@@ -6,10 +6,11 @@ import { Language } from '../../core/texts/language';
 import CarsPage from './cars-page';
 
 describe('CarsPage', () => {
-  const show = () => {
+  const show = (archived = false) => {
     TestBed.configureTestingModule({ providers: [surroundings] });
     TestBed.inject(Language).choose('en');
     const fixture = TestBed.createComponent(CarsPage);
+    fixture.componentRef.setInput('archived', archived);
     fixture.autoDetectChanges();
     const page = fixture.nativeElement as HTMLElement;
     const button = (text: string) => [...page.querySelectorAll('button')].find((b) => b.textContent?.includes(text));
@@ -24,10 +25,10 @@ describe('CarsPage', () => {
     server(new Promise<Response>((done) => (reply = done)));
     const { fixture, page } = show();
     expect(page.textContent).toContain('Loading your cars');
-    expect(page.textContent).not.toContain('no cars yet');
+    expect(page.textContent).not.toContain('no car in your list');
     reply(json({ cars: [] }));
     await settled(fixture);
-    expect(page.textContent).toContain('You have no cars yet. Add your first one.');
+    expect(page.textContent).toContain('There is no car in your list. Add one.');
     expect(page.textContent).not.toContain('Loading');
   });
 
@@ -36,7 +37,7 @@ describe('CarsPage', () => {
     const { fixture, page, click } = show();
     await settled(fixture);
     expect(page.textContent).toContain('not available right now');
-    expect(page.textContent).not.toMatch(/no cars yet|java/);
+    expect(page.textContent).not.toMatch(/no car in your list|java/);
     click('Try again');
     await settled(fixture);
     expect(rows(page)).toEqual([['Family car', 'TEST 001']]);
@@ -56,6 +57,35 @@ describe('CarsPage', () => {
     await settled(fixture);
     const link = [...page.querySelectorAll('a')].find((a) => a.textContent?.trim() === 'Family car');
     expect(link?.getAttribute('href')).toBe(`/cars/${car().carId}`);
+  });
+
+  it('asks only for the cars in use, and leads to the archived ones below them', async () => {
+    const asked = server(json({ cars: [car()] }));
+    const { fixture, page } = show();
+    await settled(fixture);
+    expect(new URL(asked[0]?.url ?? '').searchParams.has('archived')).toBe(false);
+    const links = [...page.querySelectorAll('a')].map((a) => [a.textContent?.trim(), a.getAttribute('href')]);
+    expect(links.at(-1)).toEqual(['Archived cars', '/cars/archived']);
+  });
+
+  it('shows the archived ones on a page of their own, page by page', async () => {
+    const asked = server(json({ cars: [car()], nextAfter: 7 }), json({ cars: [car({ carId: 'b', name: 'Old van' })] }));
+    const { fixture, page, click } = show(true);
+    await settled(fixture);
+    click('Show more');
+    await settled(fixture);
+    expect(page.querySelector('h1')?.textContent).toBe('Archived cars');
+    expect(asked.map((r) => new URL(r.url).searchParams.get('archived'))).toEqual(['true', 'true']);
+    expect(rows(page).map(([name]) => name)).toEqual(['Family car', 'Old van']);
+    expect(page.textContent).not.toContain('Add a car');
+    expect(page.querySelector('a')?.getAttribute('href')).toBe('/cars');
+  });
+
+  it('says so when no car is archived', async () => {
+    server(json({ cars: [] }));
+    const { fixture, page } = show(true);
+    await settled(fixture);
+    expect(page.textContent).toContain('You have no archived cars.');
   });
 
   it('adds the next page below, also after a failure, and offers no more after the last', async () => {
