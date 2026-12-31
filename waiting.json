@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T03:19:00.004Z",
+  "at": "2026-12-31T03:20:44.373Z",
   "limit": null,
   "tickets": [
     {
@@ -258,13 +258,11 @@
       "repo": "volan",
       "issue": 62,
       "title": "The empty Android app with its checks",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #142",
-      "also": [
-        "PR #142 is being changed"
-      ],
-      "state": "[\"running\",null,null,142,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T03:15:54.426Z"
+      "kind": "next",
+      "reason": "next: platform-engineer starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,142,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T03:20:44.373Z"
     },
     {
       "repo": "volan",
@@ -592,11 +590,14 @@
       "repo": "volan",
       "issue": 112,
       "title": "[deps] Take the Quarkus security repair 3.40.2.1 and prove that ambiguous paths are refused",
-      "kind": "pr",
-      "reason": "PR #149 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,149,null,null,null,null,null]",
-      "since": "2026-12-31T03:15:08.493Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"no-free-place\",null,null,149,null,null,null,null,null]",
+      "since": "2026-12-31T03:20:44.373Z"
     },
     {
       "repo": "volan",
