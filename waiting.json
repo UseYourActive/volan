@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T22:54:30.134Z",
+  "at": "2026-12-31T22:55:13.934Z",
   "limit": null,
   "tickets": [
     {
@@ -500,13 +500,11 @@
       "repo": "volan",
       "issue": 330,
       "title": "Fix SonarQube rule jssecurity:S5131: Reflected XSS via unsanitized user input",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #429",
-      "also": [
-        "PR #429 is being changed"
-      ],
-      "state": "[\"running\",null,null,429,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T22:53:19.047Z"
+      "kind": "pr",
+      "reason": "PR #429 is approved and waits to be merged; 2 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,429,null,null,null,null,null]",
+      "since": "2026-12-31T22:55:13.934Z"
     },
     {
       "repo": "volan",
@@ -834,11 +832,13 @@
       "repo": "volan",
       "issue": 412,
       "title": "Page: what ends next, over all cars",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,427,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T22:54:30.134Z"
+      "kind": "running",
+      "reason": "running: designer on PR #427",
+      "also": [
+        "PR #427 is being changed"
+      ],
+      "state": "[\"running\",null,null,427,null,null,null,\"designer\",null]",
+      "since": "2026-12-31T22:55:13.934Z"
     },
     {
       "repo": "volan",
