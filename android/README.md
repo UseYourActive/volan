@@ -10,6 +10,20 @@ You need Java 25 and the Android tools; `ANDROID_HOME` says where they are. Grad
 ./gradlew check assembleDebug    # format, lint, tests, tested lines, and the app
 ```
 
+## Install a release
+
+Every [release](https://github.com/UseYourActive/volan/releases) made after the key was there brings `volan-1.2.3.apk` and its checksum. The commands run in the folder with both files.
+
+| What | How |
+| --- | --- |
+| Install or update on the phone itself | [How to install the app](../docs/how-to/install-the-app.md) |
+| Install or update from a computer | `adb install -r volan-1.2.3.apk` |
+| Was it loaded completely? | `sha256sum --check volan-1.2.3.apk.sha256` |
+| Does it come from this project? | `gh attestation verify volan-1.2.3.apk --repo UseYourActive/volan`. It fails for a file that no pipeline of this repository made |
+| Which key signed it? | `apksigner verify --print-certs volan-1.2.3.apk`. The SHA-256 digest is the same for every version |
+
+`versionName` is the version of the release, `versionCode` is major × 1,000,000 + minor × 1,000 + patch. A build that is no release is always 0.1.0 with the number 1.
+
 ## Start it on a phone
 
 1. On the phone: Settings → About, tap the build number seven times, then switch on "USB debugging" in the developer options. A Xiaomi also needs "Install via USB" there.
@@ -26,6 +40,8 @@ The test build is called `com.volan.app.test`, the release `com.volan.app`. So b
 
 When it fails, it prints why the app fell over. The whole log of the phone is `build/emulator/logcat.txt`.
 
+`node tools/update.mjs` tries an update on the same emulator: it builds two versions, signs them as a release is signed, with a key made for the try, and installs the second over the first. It stops when data is lost or when an app with another key gets in. Run it when signing or the numbers of the version change; the pipeline does not.
+
 ## Where things are
 
 | Place | |
@@ -34,6 +50,8 @@ When it fails, it prints why the app fell over. The whole log of the phone is `b
 | `app/src/test` | Tests that need no phone; Robolectric plays Android |
 | `app/src/androidTest` | The few tests that need an emulator |
 | `tools/emulator.mjs`, `tools/emulator.json` | Starts the emulator; which image, and how long it may take |
+| `tools/update.mjs` | Tries on the emulator that a release installs over the one before |
+| `../tools/ci/sign-app.mjs` | Signs the app of a release and attaches it |
 | `gradle/libs.versions.toml` | Every library and tool with its version |
 | `app/gradle.lockfile` | Every version the module `app` uses, also what a library brings along; not what the plugins of Gradle bring. Generated, and read by Trivy |
 
@@ -45,6 +63,8 @@ The names stand only here:
 | --- | --- |
 | Project | `settings.gradle.kts`, `app/src/main/res/values/strings.xml` (what the person sees, also in `MainActivityTest` and `StartTest`) |
 | `applicationId` and package | `app/build.gradle.kts`, the folders `com/volan/app` with the `package` line of their files, `ReleaseManifestTest` and `StartTest` |
+| `applicationId` once more, for trying an update | `tools/update.mjs` |
+| File in the release | `../tools/ci/sign-app.mjs` |
 
 These pages name them too.
 
