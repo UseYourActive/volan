@@ -10,12 +10,15 @@ const CURRENCY = 'EUR';
 const isLanguage = (code: string | null | undefined): code is LanguageCode => !!code && Object.hasOwn(LANGUAGES, code);
 const codeOf = (wanted: readonly string[]): LanguageCode =>
   wanted.map((l) => l.slice(0, 2).toLowerCase()).find(isLanguage) ?? 'en';
-/** The texts in the first of these languages that we have. */
-export const languageOf = (wanted: readonly string[]): Texts => LANGUAGES[codeOf(wanted)];
 
 /** The language this person chose before, or else the first one of their browser that we have. */
 export const firstLanguage = (): LanguageCode => {
-  const kept = localStorage.getItem(KEPT);
+  let kept: string | null = null;
+  try {
+    kept = localStorage.getItem(KEPT);
+  } catch {
+    // The browser forbids to keep anything. The page that says so needs a language too
+  }
   return isLanguage(kept) ? kept : codeOf(navigator.languages);
 };
 

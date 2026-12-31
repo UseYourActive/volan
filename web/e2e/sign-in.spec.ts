@@ -141,6 +141,16 @@ test('a slow start says that the page is loading, in the chosen language', async
   await expect(page.getByText('Страницата се зарежда')).toBeHidden();
 });
 
+test('a start that fails says so in the chosen language', async ({ page, allowed }) => {
+  allowed.push(/config\.json: 503/, /Failed to load resource/);
+  await page.goto('/app/');
+  await page.getByLabel('Language').selectOption('Български');
+  await page.route('**/app/config.json', (route) => route.fulfill({ status: 503 }));
+  await page.reload();
+  await expect(page.getByText('Страницата не може да се зареди.')).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'bg');
+});
+
 test('a sentence of the welcome page is not wider than one can read', async ({ page }) => {
   await page.goto('/app/signed-in?error=access_denied');
   const box = await page.getByText(NOT_INVITED).boundingBox();
