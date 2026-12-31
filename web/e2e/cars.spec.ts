@@ -682,6 +682,7 @@ test('signing out leaves nothing of a form, also when the sign-in does not answe
   const asked = page.waitForRequest('**/sign-out?*');
   await page.getByRole('button', { name: 'Sign out' }).click();
   await asked;
+  await page.waitForURL('chrome-error://**'); // its own error page would interrupt the next step
   await page.goto('/app/');
   await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
   expect(await drafts(page)).toEqual([]);
