@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:39:05.943Z",
+  "at": "2026-12-31T02:40:03.706Z",
   "limit": null,
   "tickets": [
     {
@@ -546,11 +546,11 @@
       "repo": "volan",
       "issue": 97,
       "title": "Decide how events travel on the free server, before garage runs there",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T02:39:05.943Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T02:40:03.706Z"
     },
     {
       "repo": "volan",
