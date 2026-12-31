@@ -1,7 +1,9 @@
 import { TestBed } from '@angular/core/testing';
+import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { car, json, server, settled, surroundings } from '../../../testing/server';
+import { of } from 'rxjs';
+import { car, json, nothing, server, settled, surroundings } from '../../../testing/server';
 import { Language } from '../../core/texts/language';
 import CarPage from './car-page';
 
@@ -21,9 +23,94 @@ describe('CarPage', () => {
       [...page.querySelectorAll('dl > div')].map((d) => [...d.children].map((part) => part.textContent?.trim()));
     const link = (text: string) =>
       [...page.querySelectorAll('a')].find((a) => a.textContent?.trim() === text)?.getAttribute('href');
-    return { fixture, page, title, facts, link };
+    const button = () => page.querySelector<HTMLButtonElement>('dl ~ button');
+    const press = async () => {
+      button()?.click();
+      await settled(fixture);
+    };
+    /** What the person answers to the question. Escape closes it without an answer. */
+    const says = (sure: boolean | undefined) =>
+      vi.spyOn(TestBed.inject(MatDialog), 'open').mockReturnValue({ afterClosed: () => of(sure) } as never);
+    return { fixture, page, title, facts, link, button, press, says };
   };
+  const ARCHIVED = car({ archivedAt: '2026-05-02T10:00:00Z' });
   afterEach(() => vi.unstubAllGlobals());
+
+  it('archives a car after a yes, and offers to bring it back', async () => {
+    const asked = server(json(car()), json(ARCHIVED));
+    const { page, link, button, press, says } = await show();
+    expect(button()?.textContent?.trim()).toBe('Archive the car');
+    const question = says(true);
+    await press();
+    expect(question.mock.calls[0]?.[1]?.data).toMatchObject({ title: 'Archive this car?', yes: 'Archive the car' });
+    expect(asked[1]?.method).toBe('PUT');
+    expect(new URL(asked[1]?.url ?? '').pathname).toBe(`/garage/v1/cars/${car().carId}/archive`);
+    expect(page.querySelector('[role=status]')?.textContent).toContain('The car is archived.');
+    expect(page.textContent).toContain('Archived on May 2, 2026');
+    expect(button()?.textContent?.trim()).toBe('Bring back');
+    expect(link('Change the car')).toBeUndefined();
+  });
+
+  it.each([false, undefined])('without a yes nothing is sent: %s', async (answer) => {
+    const asked = server(json(car()));
+    const { button, press, says } = await show();
+    says(answer);
+    await press();
+    expect(asked).toHaveLength(1);
+    expect(button()?.textContent?.trim()).toBe('Archive the car');
+  });
+
+  it('brings an archived car back without a question', async () => {
+    const asked = server(json(ARCHIVED), nothing());
+    const { page, link, button, press, says } = await show();
+    expect(link('Change the car')).toBeUndefined();
+    const question = says(false);
+    await press();
+    expect(question).not.toHaveBeenCalled();
+    expect(asked[1]?.method).toBe('DELETE');
+    expect(page.textContent).toContain('The car is back in your list.');
+    expect(page.textContent).not.toContain('Archived on');
+    expect(button()?.textContent?.trim()).toBe('Archive the car');
+    expect(link('Change the car')).toBeDefined();
+  });
+
+  it('an archived car with only a name is not asked to be changed', async () => {
+    server(json({ ...ARCHIVED, plate: undefined }));
+    const { page } = await show();
+    expect(page.textContent).toContain('Archived on');
+    expect(page.textContent).not.toContain('Only the name');
+  });
+
+  it('a refusal is shown, and the car stays as it was', async () => {
+    server(json(car()), json({ code: 'SYSTEM_UNAVAILABLE' }, 503));
+    const { page, button, press, says } = await show();
+    says(true);
+    await press();
+    expect(page.textContent).toContain('not available right now');
+    expect(button()?.textContent?.trim()).toBe('Archive the car');
+    expect(button()?.getAttribute('aria-disabled')).not.toBe('true');
+  });
+
+  it('works once at a time, and a late answer says nothing about another car', async () => {
+    let late = (_answer: Response): void => undefined;
+    const asked = server(
+      json(ARCHIVED),
+      new Promise<Response>((done) => (late = done)),
+      json(car({ carId: OTHER, name: 'Old van', archivedAt: ARCHIVED.archivedAt })),
+    );
+    const { fixture, page, title, button, press } = await show();
+    await press();
+    await press();
+    expect(asked).toHaveLength(2);
+    expect(button()?.getAttribute('aria-disabled')).toBe('true');
+    fixture.componentRef.setInput('carId', OTHER);
+    await settled(fixture);
+    late(nothing());
+    await settled(fixture);
+    expect(title()).toBe('Old van');
+    expect(page.textContent).not.toContain('is back');
+    expect(button()?.textContent?.trim()).toBe('Bring back');
+  });
 
   it('shows everything known, and leads to the form and to the list', async () => {
     const asked = server(json(car({ make: 'Toyota', model: 'Corolla', year: 2015, fuel: 'PETROL' })));

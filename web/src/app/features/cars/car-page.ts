@@ -3,18 +3,23 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   inject,
   input,
   linkedSignal,
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { Router, RouterLink } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
+import { Api, type Car } from '../../core/api/api';
 import { Language } from '../../core/texts/language';
+import { Confirm, type Question } from '../../shared/confirm';
 import { Loading } from '../../shared/loading';
 import { Problem } from '../../shared/problem';
-import { carInAddress, doesNotExist } from './car-in-address';
+import { archive, bringBack, carInAddress, doesNotExist } from './car-in-address';
 
-/** Everything known about one car. */
+/** Everything known about one car. An archived one can only be read, until it is brought back. */
 @Component({
   selector: 'app-car-page',
   imports: [Loading, MatButtonModule, Problem, RouterLink],
@@ -23,7 +28,11 @@ import { carInAddress, doesNotExist } from './car-in-address';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class CarPage {
-  protected readonly t = inject(Language).texts;
+  private readonly api = inject(Api);
+  private readonly dialog = inject(MatDialog);
+  private readonly leaving = inject(DestroyRef);
+  protected readonly language = inject(Language);
+  protected readonly t = this.language.texts;
 
   /** From the address. */
   readonly carId = input.required<string>();
@@ -44,12 +53,45 @@ export default class CarPage {
       { label: carForm.fuel, value: fuel && fuels[fuel] },
     ].filter((fact) => fact.value);
   });
-  /** The car was changed a moment ago; forgotten when the address names another one. */
-  protected readonly saved = linkedSignal<string, boolean>({ source: this.carId, computation: () => false });
+  // These belong to this car and are forgotten when the address names another one
+  /** What was done with the car a moment ago. */
+  protected readonly done = linkedSignal<string, 'saved' | 'archived' | 'restored' | undefined>({
+    source: this.carId,
+    computation: () => undefined,
+  });
+  protected readonly working = linkedSignal<string, boolean>({ source: this.carId, computation: () => false });
+  protected readonly problem = linkedSignal<string, unknown>({ source: this.carId, computation: () => undefined });
 
   constructor() {
     // It comes with the way here and not with the address or the history, so a reload does not say it again
     const { saved } = (inject(Router).currentNavigation()?.extras.info ?? {}) as { saved?: boolean };
-    if (saved) afterNextRender(() => this.saved.set(true));
+    if (saved) afterNextRender(() => this.done.set('saved'));
+  }
+
+  protected async archiveOrBringBack({ carId, archivedAt }: Car): Promise<void> {
+    if (this.working() || (!archivedAt && !(await this.isSure()))) return;
+    // Whoever went to another car meanwhile hears nothing about this one
+    const stillHere = () => !this.leaving.destroyed && carId === this.carId();
+    if (!stillHere()) return;
+    this.working.set(true);
+    this.problem.set(undefined);
+    this.done.set(undefined);
+    try {
+      if (archivedAt) await bringBack(this.api, carId);
+      const archived = archivedAt ? undefined : await archive(this.api, carId);
+      if (!stillHere()) return;
+      this.car.update((car) => archived ?? (car && { ...car, archivedAt: undefined }));
+      this.done.set(archived ? 'archived' : 'restored');
+    } catch (error) {
+      if (stillHere()) this.problem.set(error);
+    } finally {
+      if (stillHere()) this.working.set(false);
+    }
+  }
+
+  private async isSure(): Promise<boolean> {
+    const { archiveTitle: title, archiveText: text, archive: yes, keep: no } = this.t().car;
+    const question = this.dialog.open<Confirm, Question, boolean>(Confirm, { data: { title, text, yes, no } });
+    return (await firstValueFrom(question.afterClosed())) === true;
   }
 }

@@ -3,24 +3,42 @@
 </p>
 <div class="title-row">
   <h1>{{ car.hasValue() ? car.value().name : t().car.title }}</h1>
-  @if (car.hasValue()) {
+  @if (car.hasValue() && !car.value().archivedAt) {
     <a matButton="filled" [routerLink]="['/cars', carId(), 'edit']">{{ t().editCar.title }}</a>
   }
 </div>
-<p role="status" class="saved">{{ saved() ? t().car.saved : '' }}</p>
+<p role="status" class="done">{{ done() ? t().car[done()!] : '' }}</p>
 @if (car.isLoading()) {
   <app-loading [text]="t().car.loading" />
 } @else if (car.error()) {
   <app-problem [error]="car.error()" [canRepeat]="!missing()" (again)="car.reload()" />
-} @else if (facts().length) {
-  <dl>
-    @for (fact of facts(); track fact.label) {
-      <div>
-        <dt>{{ fact.label }}</dt>
-        <dd [class.whole]="fact.whole">{{ fact.value }}</dd>
-      </div>
-    }
-  </dl>
-} @else {
-  <p>{{ t().car.onlyName }}</p>
+} @else if (car.hasValue()) {
+  @if (car.value().archivedAt; as moment) {
+    <p>{{ t().car.archivedAt(language.date(moment)) }}</p>
+  }
+  @if (facts().length) {
+    <dl>
+      @for (fact of facts(); track fact.label) {
+        <div>
+          <dt>{{ fact.label }}</dt>
+          <dd [class.whole]="fact.whole">{{ fact.value }}</dd>
+        </div>
+      }
+    </dl>
+  } @else if (!car.value().archivedAt) {
+    <p>{{ t().car.onlyName }}</p>
+  }
+  @if (problem()) {
+    <app-problem [error]="problem()" />
+  }
+  <!-- One button for both, so the focus stays on it when the car changes its state -->
+  <button
+    matButton="outlined"
+    type="button"
+    [disabled]="working()"
+    disabledInteractive
+    (click)="archiveOrBringBack(car.value())"
+  >
+    {{ car.value().archivedAt ? t().car.restore : t().car.archive }}
+  </button>
 }
