@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T21:19:59.568Z",
+  "at": "2026-12-31T21:22:50.591Z",
   "limit": null,
   "tickets": [
     {
@@ -890,13 +890,13 @@
     },
     {
       "repo": "volan",
-      "issue": 418,
-      "title": "A web test with 5 MB of quotes fails when the computer is busy",
-      "kind": "running",
-      "reason": "running: ticket-writer",
+      "issue": 419,
+      "title": "Reading a CSV file skips separators it does not have, so the test with 5 MB of quotes is reliable",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T21:19:59.568Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T21:22:50.591Z"
     }
   ]
 }
