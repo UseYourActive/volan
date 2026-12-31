@@ -1,26 +1,26 @@
 {
-  "at": "2026-12-31T08:02:55.651Z",
+  "at": "2026-12-31T08:07:11.928Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 33,
       "title": "Test the running service with cars",
-      "kind": "running",
-      "reason": "running: test-writer",
+      "kind": "pr",
+      "reason": "PR #204 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"test-writer\",null]",
-      "since": "2026-12-31T07:39:54.811Z"
+      "state": "[\"pr\",\"checks\",null,204,null,null,null,null,null]",
+      "since": "2026-12-31T08:07:11.928Z"
     },
     {
       "repo": "volan",
       "issue": 34,
       "title": "The client begins with the cars",
-      "kind": "pr",
-      "reason": "PR #197 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,197,null,null,null,null,null]",
-      "since": "2026-12-31T08:02:55.651Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T08:07:11.928Z"
     },
     {
       "repo": "volan",
@@ -56,11 +56,11 @@
       "repo": "volan",
       "issue": 41,
       "title": "Start the whole project with Keycloak",
-      "kind": "same-file",
-      "reason": "same file as PR #197: `tools/local/cluster.mjs`",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",197,null,null,null,null,null]",
-      "since": "2026-12-31T07:19:48.096Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T08:07:11.928Z"
     },
     {
       "repo": "volan",
@@ -77,10 +77,10 @@
       "issue": 43,
       "title": "Papers of a car in the service",
       "kind": "same-file",
-      "reason": "same file as ticket #33: `services/garage/docs/requirements.md`",
+      "reason": "same file as PR #204: `services/garage/agents/playbooks/rest-endpoint.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",null,33,null,null,null,null]",
-      "since": "2026-12-31T07:39:06.436Z"
+      "state": "[\"same-file\",null,\"services/garage/agents/playbooks/rest-endpoint.md\",204,null,null,null,null,null]",
+      "since": "2026-12-31T08:07:11.928Z"
     },
     {
       "repo": "volan",
@@ -127,10 +127,10 @@
       "issue": 48,
       "title": "Fuel and consumption in the service",
       "kind": "same-file",
-      "reason": "same file as ticket #33: `services/garage/docs/requirements.md`",
+      "reason": "same file as PR #204: `services/garage/docs/requirements.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",null,33,null,null,null,null]",
-      "since": "2026-12-31T07:39:06.436Z"
+      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",204,null,null,null,null,null]",
+      "since": "2026-12-31T08:07:11.928Z"
     },
     {
       "repo": "volan",
@@ -147,10 +147,10 @@
       "issue": 50,
       "title": "Expenses and service history in the service",
       "kind": "same-file",
-      "reason": "same file as ticket #33: `services/garage/docs/requirements.md`",
+      "reason": "same file as PR #204: `services/garage/docs/requirements.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",null,33,null,null,null,null]",
-      "since": "2026-12-31T07:39:06.436Z"
+      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",204,null,null,null,null,null]",
+      "since": "2026-12-31T08:07:11.928Z"
     },
     {
       "repo": "volan",
@@ -226,11 +226,11 @@
       "repo": "volan",
       "issue": 66,
       "title": "Theme, texts and pictures of the app",
-      "kind": "same-file",
-      "reason": "same file as PR #197: `web/src/app/core/texts/en.ts`",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/texts/en.ts\",197,null,null,null,null,null]",
-      "since": "2026-12-31T07:19:48.096Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T08:07:11.928Z"
     },
     {
       "repo": "volan",
@@ -459,10 +459,10 @@
       "issue": 110,
       "title": "Keep a new car that was typed when the sign-in runs out",
       "kind": "same-file",
-      "reason": "same file as PR #197: `web/src/app/app.html`",
+      "reason": "same file as ticket #66: `web/src/app/core/texts/en.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/app.html\",197,null,null,null,null,null]",
-      "since": "2026-12-31T07:19:48.096Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/texts/en.ts\",null,66,null,null,null,null]",
+      "since": "2026-12-31T08:07:11.928Z"
     },
     {
       "repo": "volan",
@@ -479,40 +479,40 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "same-file",
-      "reason": "same file as PR #197: `tools/local/cluster.mjs`",
+      "reason": "same file as ticket #41: `tools/local/plan.test.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",197,null,null,null,null,null]",
-      "since": "2026-12-31T07:19:48.096Z"
+      "state": "[\"same-file\",null,\"tools/local/plan.test.mjs\",null,41,null,null,null,null]",
+      "since": "2026-12-31T08:07:11.928Z"
     },
     {
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "same-file",
-      "reason": "same file as ticket #125: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,125,null,null,null,null]",
-      "since": "2026-12-31T07:56:37.712Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T08:07:11.928Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "same-file",
-      "reason": "same file as ticket #33: `services/garage/load-test/src/test/java/com/volan/garage/load/OrderLoadTest.java`",
+      "reason": "same file as PR #204: `services/garage/docs/quality/0001-answers-within-200-ms.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/load-test/src/test/java/com/volan/garage/load/OrderLoadTest.java\",null,33,null,null,null,null]",
-      "since": "2026-12-31T07:30:36.404Z"
+      "state": "[\"same-file\",null,\"services/garage/docs/quality/0001-answers-within-200-ms.md\",204,null,null,null,null,null]",
+      "since": "2026-12-31T08:07:11.928Z"
     },
     {
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
       "kind": "same-file",
-      "reason": "same file as ticket #33: `services/garage/system-integration-test/src/test/java/com/volan/garage/test/OutageTest.java`",
+      "reason": "same file as PR #204: `services/garage/system-integration-test/src/test/java/com/volan/garage/test/OutageTest.java`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/system-integration-test/src/test/java/com/volan/garage/test/OutageTest.java\",null,33,null,null,null,null]",
-      "since": "2026-12-31T07:39:06.436Z"
+      "state": "[\"same-file\",null,\"services/garage/system-integration-test/src/test/java/com/volan/garage/test/OutageTest.java\",204,null,null,null,null,null]",
+      "since": "2026-12-31T08:07:11.928Z"
     },
     {
       "repo": "volan",
@@ -553,6 +553,16 @@
       "also": [],
       "state": "[\"same-file\",null,\"gitops/sign-in/base/settings.env\",null,41,null,null,null,null]",
       "since": "2026-12-31T07:56:37.712Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 205,
+      "title": "A service that has just started answers 401 or hangs while the keys of the sign-in are away",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
+      "also": [],
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T08:07:11.928Z"
     }
   ]
 }
