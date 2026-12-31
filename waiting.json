@@ -1,18 +1,16 @@
 {
-  "at": "2026-12-31T21:01:03.400Z",
+  "at": "2026-12-31T21:01:46.952Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 45,
       "title": "What ends next, over all cars",
-      "kind": "running",
-      "reason": "running: backend-developer",
-      "also": [
-        "PR #415 is being changed"
-      ],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T20:49:50.176Z"
+      "kind": "pr",
+      "reason": "PR #415 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,415,null,null,null,null,null]",
+      "since": "2026-12-31T21:01:46.952Z"
     },
     {
       "repo": "volan",
