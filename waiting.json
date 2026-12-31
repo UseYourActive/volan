@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T14:23:33.104Z",
+  "at": "2026-12-31T14:27:16.376Z",
   "limit": null,
   "tickets": [
     {
@@ -96,13 +96,14 @@
       "repo": "volan",
       "issue": 70,
       "title": "Sign in from the app through the browser of the phone",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #284",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
       "also": [
-        "PR #284 is being changed"
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,284,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T14:16:10.891Z"
+      "state": "[\"no-free-place\",null,null,284,null,null,null,null,null]",
+      "since": "2026-12-31T14:27:16.376Z"
     },
     {
       "repo": "volan",
@@ -412,14 +413,14 @@
       "repo": "volan",
       "issue": 248,
       "title": "One analysis by SonarQube for the whole repository, with coverage",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,274,null,null,null,null,null]",
-      "since": "2026-12-31T14:23:33.104Z"
+      "state": "[\"next\",null,null,274,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T14:27:16.376Z"
     },
     {
       "repo": "volan",
