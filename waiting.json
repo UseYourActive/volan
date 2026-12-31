@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:48:23.311Z",
+  "at": "2026-12-31T18:49:23.311Z",
   "limit": null,
   "tickets": [
     {
@@ -86,11 +86,11 @@
       "repo": "volan",
       "issue": 68,
       "title": "Keycloak knows the app",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to continue",
+      "kind": "running",
+      "reason": "running: platform-engineer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T18:48:23.311Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T18:49:23.311Z"
     },
     {
       "repo": "volan",
@@ -349,10 +349,10 @@
       "issue": 270,
       "title": "Improvements of the blueprint to look at (0.12.1)",
       "kind": "pr",
-      "reason": "PR #382 is approved and waits to be merged; no ticket waits for its files",
+      "reason": "PR #382 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,382,null,null,null,null,null]",
-      "since": "2026-12-31T18:48:23.311Z"
+      "state": "[\"pr\",\"checks\",null,382,null,null,null,null,null]",
+      "since": "2026-12-31T18:49:23.311Z"
     },
     {
       "repo": "volan",
@@ -612,11 +612,11 @@
       "repo": "volan",
       "issue": 329,
       "title": "Fix SonarQube rule javascript:S2189: 'toMerge' is not modified in this loop.",
-      "kind": "running",
-      "reason": "running: backend-developer",
+      "kind": "pr",
+      "reason": "PR #384 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T18:47:27.629Z"
+      "state": "[\"pr\",\"checks\",null,384,null,null,null,null,null]",
+      "since": "2026-12-31T18:49:23.311Z"
     },
     {
       "repo": "volan",
