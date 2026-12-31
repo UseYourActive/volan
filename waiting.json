@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T08:12:08.481Z",
+  "at": "2026-12-31T08:15:36.359Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 33,
       "title": "Test the running service with cars",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run to repair failed checks",
+      "kind": "next",
+      "reason": "next: test-writer starts to repair failed checks",
       "also": [],
-      "state": "[\"no-free-place\",null,null,204,null,null,null,null,null]",
-      "since": "2026-12-31T08:12:08.481Z"
+      "state": "[\"next\",null,null,204,null,null,null,\"test-writer\",\"run\"]",
+      "since": "2026-12-31T08:15:36.359Z"
     },
     {
       "repo": "volan",
@@ -546,13 +546,13 @@
     },
     {
       "repo": "volan",
-      "issue": 205,
-      "title": "A service that has just started answers 401 or hangs while the keys of the sign-in are away",
-      "kind": "running",
-      "reason": "running: ticket-writer",
+      "issue": 206,
+      "title": "A valid token gets 503 quickly, not 401, while the keys of the sign-in are away",
+      "kind": "waits-for",
+      "reason": "waits for ticket #33",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T08:07:54.951Z"
+      "state": "[\"waits-for\",null,null,null,null,[33],null,null,null]",
+      "since": "2026-12-31T08:15:36.359Z"
     }
   ]
 }
