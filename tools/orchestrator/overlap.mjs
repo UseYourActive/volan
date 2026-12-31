@@ -5,14 +5,15 @@
 const SECTIONS = /^## (Where to look|Alerts|Findings|Docs to update)\b[^\n]*\n([\s\S]*?)(?=^## |$(?![\s\S]))/gm;
 const PATH = /(?:blob|tree)\/main\/([^)#\s]+)|`([\w.-]+\/[\w./-]+?)(?::\d+)?`/g;
 /**
- * Files in which many tickets change different places; Git merges those. Measured in an earlier project: four PRs open
+ * Files in which many tickets change different places; Git merges those. The documents of a part, such as
+ * services/orders/docs/, count like those of a repository of their own. Measured in an earlier project: four PRs open
  * at once shared the API contract and several documents without a conflict there. The list of checks belongs here too:
  * most tickets only add a step or a job of their own, and one open PR kept twelve tickets waiting for it. A ticket that
  * names only the folder of the workflows adds one. Database migrations stay exclusive, because their numbers must follow
  * each other. Code files stay exclusive too: of 80 pairs of PRs that shared one, 41 conflicted in it, and two changes
  * that Git merges can still contradict each other. Add a file here only after measuring the same for it.
  */
-const SHARED = [/^(README|CHANGELOG|AGENTS)\.md$/, /^docs(\/|$)/, /^agents\/playbooks\//, /\/(openapi|commands)\.ya?ml$/, /^\.github\/workflows(\/(build|checks)\.yml)?$/, /\/application\.properties$/];
+const SHARED = [/(^|\/)(README|CHANGELOG|AGENTS)\.md$/, /(^|\/)docs(\/|$)/, /(^|\/)agents\/playbooks\//, /\/(openapi|commands)\.ya?ml$/, /^\.github\/workflows(\/(build|checks)\.yml)?$/, /\/application\.properties$/];
 const counts = (path) => !SHARED.some((s) => s.test(path));
 
 /** The files and folders a ticket will probably change. */

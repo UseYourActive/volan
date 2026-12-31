@@ -23,7 +23,7 @@ test('a folder contains its files, similar names do not match', () => {
 
 test('the API contract and documents are shared, migrations and code are not', () => {
   const main = 'app/src/main';
-  for (const shared of ['api-management/src/main/openapi/openapi.yaml', `${main}/resources/application.properties`, 'docs/architecture/flows.md']) assert.equal(overlap([shared], [shared]), false, shared);
+  for (const shared of ['api-management/src/main/openapi/openapi.yaml', `${main}/resources/application.properties`, 'docs/architecture/flows.md', 'services/orders/docs/requirements.md', 'services/orders/README.md', 'web/agents/playbooks/page.md']) assert.equal(overlap([shared], [shared]), false, shared);
   assert.equal(overlap([`${main}/resources/db/migration`], [`${main}/resources/db/migration/V11__x.sql`]), true);
   assert.equal(overlap(['frontend/src/App.tsx'], ['frontend/src/App.tsx']), true);
 });
