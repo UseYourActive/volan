@@ -34,6 +34,8 @@ test('Bulgarian words and the euro are drawn in Sofia Sans, which only the clien
     .getByRole('link', { name: /^Old van/ })
     .first()
     .click();
+  const inspection = page.getByRole('link', { name: 'Технически преглед', exact: true });
+  await expect(inspection).toBeVisible(); // or the words stand on the page that is just leaving
   // No text of the client says it yet, so it stands here for a word that somebody typed
   await page.getByRole('heading', { level: 1 }).evaluate((title) => {
     const words = document.createElement('p');
@@ -41,9 +43,7 @@ test('Bulgarian words and the euro are drawn in Sofia Sans, which only the clien
     title.after(words);
   });
   expect(await lettersOf(page, page.getByText('Гражданска отговорност'))).toEqual(['Sofia Sans']);
-  expect(await lettersOf(page, page.getByRole('link', { name: 'Технически преглед', exact: true }))).toEqual([
-    'Sofia Sans',
-  ]);
+  expect(await lettersOf(page, inspection)).toEqual(['Sofia Sans']);
   await page.locator('summary').click();
   const euro = page.getByRole('table').getByText('€').first();
   expect(await lettersOf(page, euro)).toEqual(['Sofia Sans']);
