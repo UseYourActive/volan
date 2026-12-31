@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { UserManager } from 'oidc-client-ts';
 import { surroundings } from '../../../testing/server';
 import { type Provider, SETTINGS } from '../settings';
+import { Language } from '../texts/language';
 import { SignIn } from './sign-in';
 
 /** The real sign-in is tried in the browser tests; here it is about what happens around it. */
@@ -18,6 +19,7 @@ describe('SignIn', () => {
 
   beforeEach(() => {
     sessionStorage.clear();
+    localStorage.setItem('language', 'en');
     document.head.innerHTML = '<base href="/">';
     at('/');
     TestBed.configureTestingModule({ providers: [surroundings] });
@@ -50,6 +52,7 @@ describe('SignIn', () => {
 
   it.each([
     ['access_denied', 'refused'],
+    ['sign_in_ended', 'ended'],
     ['server_error', 'failed'],
     ['login_required', 'failed'],
   ])('%s at the return is told as %s, and no reload leaves the page by itself', async (error, state) => {
@@ -79,13 +82,17 @@ describe('SignIn', () => {
     it('straight to the provider when there is one', async () => {
       const asked = leaves('google');
       await TestBed.inject(SignIn).signIn('/orders');
-      expect(asked).toHaveBeenCalledExactlyOnceWith({ state: '/orders', extraQueryParams: { kc_idp_hint: 'google' } });
+      expect(asked).toHaveBeenCalledExactlyOnceWith({
+        state: '/orders',
+        ui_locales: 'en',
+        extraQueryParams: { kc_idp_hint: 'google' },
+      });
     });
 
     it('to the sign-in itself without a provider', async () => {
       const asked = leaves();
       await TestBed.inject(SignIn).signIn('/orders');
-      expect(asked).toHaveBeenCalledExactlyOnceWith({ state: '/orders' });
+      expect(asked).toHaveBeenCalledExactlyOnceWith({ state: '/orders', ui_locales: 'en' });
     });
 
     it('to the choice of an account when another one is wanted', async () => {
@@ -94,8 +101,30 @@ describe('SignIn', () => {
       expect(asked).toHaveBeenCalledExactlyOnceWith({
         state: '/',
         prompt: 'select_account',
+        ui_locales: 'en',
         extraQueryParams: { kc_idp_hint: 'google' },
       });
+    });
+  });
+
+  describe.each(['en', 'bg'])('tells the sign-in the language %s', (code) => {
+    it.each<[string, (signIn: SignIn) => Promise<void>]>([
+      ['signing in', (signIn) => signIn.signIn()],
+      ['choosing another account', (signIn) => signIn.chooseAnother()],
+    ])('when %s, as it is chosen at that moment', async (_, leave) => {
+      const asked = vi.spyOn(UserManager.prototype, 'signinRedirect').mockResolvedValue();
+      const signIn = TestBed.inject(SignIn);
+      TestBed.inject(Language).choose(code);
+      await leave(signIn);
+      expect(asked).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ ui_locales: code }));
+    });
+
+    it('after a reload', async () => {
+      const asked = vi.spyOn(UserManager.prototype, 'signinRedirect').mockRejectedValue(new Error('away'));
+      localStorage.setItem('language', code);
+      sessionStorage.setItem('was-signed-in', 'yes');
+      await TestBed.inject(SignIn).start();
+      expect(asked).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ ui_locales: code }));
     });
   });
 

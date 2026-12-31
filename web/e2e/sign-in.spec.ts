@@ -2,6 +2,8 @@ import { expect, type Page } from '@playwright/test';
 import { looksRight, signIn, test } from './pages';
 
 const NOT_INVITED = 'This account is not invited.';
+const FAILED = 'Signing in did not work.';
+const ENDED = 'You were not signed in. You can choose another account and try again.';
 
 /** The settings of an environment whose sign-in leads to Google. */
 async function withGoogle(page: Page): Promise<void> {
@@ -73,6 +75,42 @@ test('after a refusal a reload stays on the page', async ({ page }) => {
   await page.reload();
   await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
   expect(left).toEqual([]);
+});
+
+test('somebody who comes back from a page of Keycloak can choose another account', async ({ page }) => {
+  const left: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('/authorize')) left.push(request.url());
+  });
+  await withGoogle(page);
+  await page.goto('/app/');
+  await page.evaluate(() => sessionStorage.setItem('was-signed-in', 'yes'));
+  await page.goto('/app/signed-in?error=sign_in_ended');
+  await expect(page.getByText(ENDED)).toBeVisible();
+  await expect(page.getByText(NOT_INVITED)).toBeHidden();
+  await expect(page.getByText(FAILED)).toBeHidden();
+  await expect(page.getByRole('main').getByRole('button')).toHaveText(['Choose another account']);
+  await expect(page).toHaveURL(/\/app\/(orders)?$/);
+  await looksRight(page);
+
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Sign in with Google' })).toBeVisible();
+  await expect(page).toHaveURL(/\/app\/(orders)?$/);
+  expect(left).toEqual([]);
+
+  await page.goto('/app/signed-in?error=sign_in_ended');
+  const asked = await leavesWith(page, 'Choose another account');
+  expect(asked.get('prompt')).toBe('select_account');
+  expect(asked.get('kc_idp_hint')).toBe('google');
+  expect(asked.get('ui_locales')).toBe('en');
+});
+
+test('the way back from Keycloak is told in Bulgarian too, and Keycloak is asked in Bulgarian', async ({ page }) => {
+  await page.goto('/app/signed-in?error=sign_in_ended');
+  await page.getByLabel('Language').selectOption('Български');
+  await expect(page.getByText('Не влязохте във Volan.')).toBeVisible();
+  await looksRight(page);
+  expect((await leavesWith(page, 'Избери друг профил')).get('ui_locales')).toBe('bg');
 });
 
 test('any other error at the return keeps its text', async ({ page }) => {

@@ -27,7 +27,7 @@
       <p>{{ t().app.onlyInvited }}</p>
     }
     <p role="status">{{ why() }}</p>
-    @if (signIn.state() === 'refused') {
+    @if (otherAccount()) {
       <button
         matButton="filled"
         type="button"

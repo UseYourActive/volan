@@ -13,6 +13,13 @@ test('pictures of every page', async ({ page }, info) => {
   await page.goto('/app/signed-in?error=access_denied');
   await expect(page.getByRole('button', { name: 'Choose another account' })).toBeVisible();
   await take('refused');
+  await page.goto('/app/signed-in?error=sign_in_ended');
+  await expect(page.getByText('You were not signed in.')).toBeVisible();
+  await take('sign-in-ended');
+  await page.getByLabel('Language').selectOption('Български');
+  await expect(page.getByText('Не влязохте във Volan.')).toBeVisible();
+  await take('sign-in-ended-bg');
+  await page.getByLabel('Language').selectOption('English');
   await signIn(page, 'Anna');
   await expect(page.getByText('20 orders')).toBeVisible();
   await take('orders');
