@@ -1,0 +1,36 @@
+{
+  "role": "innovator",
+  "repo": "volan",
+  "issue": null,
+  "pr": null,
+  "reason": "scheduled",
+  "mode": "ideas",
+  "runId": 52870855204,
+  "attempt": 1,
+  "key": "plan",
+  "startedAt": "2026-12-31T00:30:18.000Z",
+  "finishedAt": "2026-12-31T00:31:20.790Z",
+  "durationMs": 62790,
+  "turns": 13,
+  "modelMs": 52530,
+  "tokens": {
+    "input": 14,
+    "output": 4743,
+    "cacheRead": 199716,
+    "cacheWrite": 58789,
+    "total": 263262
+  },
+  "costUsd": 0.6181474,
+  "model": "claude-opus-5-6",
+  "phasesMs": {
+    "preparation": 1000,
+    "reading": 27391,
+    "changing": 0,
+    "checking": 0,
+    "handingIn": 18558
+  },
+  "failedCommands": 0,
+  "repeatedCommands": 0,
+  "timelineEstimated": false,
+  "result": "done"
+}
