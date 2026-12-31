@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T20:06:59.325Z",
+  "at": "2026-12-31T20:08:42.591Z",
   "limit": null,
   "tickets": [
     {
@@ -303,10 +303,10 @@
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
       "kind": "same-file",
-      "reason": "same file as PR #398: `web/e2e/frame.spec.ts`",
+      "reason": "same file as PR #404: `web/src/index.html`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/e2e/frame.spec.ts\",398,null,null,null,null,null]",
-      "since": "2026-12-31T19:52:25.145Z"
+      "state": "[\"same-file\",null,\"web/src/index.html\",404,null,null,null,null,null]",
+      "since": "2026-12-31T20:08:42.591Z"
     },
     {
       "repo": "volan",
@@ -365,10 +365,10 @@
       "issue": 294,
       "title": "Forms of their own for vignette and inspection",
       "kind": "same-file",
-      "reason": "same file as PR #398: `web/localdeployment/stand-ins/garage.mjs`",
+      "reason": "same file as PR #404: `web/e2e/papers.spec.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",398,null,null,null,null,null]",
-      "since": "2026-12-31T19:59:22.695Z"
+      "state": "[\"same-file\",null,\"web/e2e/papers.spec.ts\",404,null,null,null,null,null]",
+      "since": "2026-12-31T20:08:42.591Z"
     },
     {
       "repo": "volan",
@@ -394,11 +394,11 @@
       "repo": "volan",
       "issue": 299,
       "title": "A menu at the side or at the bottom, and a page for signing in, in the new look",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #404 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T19:53:07.919Z"
+      "state": "[\"pr\",\"checks\",null,404,null,null,null,null,null]",
+      "since": "2026-12-31T20:08:42.591Z"
     },
     {
       "repo": "volan",
