@@ -11,6 +11,7 @@ checked: 2026-12-31
    ```shell
    adb reverse tcp:8000 tcp:8000    # Volan
    adb reverse tcp:8004 tcp:8004    # its sign-in
+   adb reverse tcp:8005 tcp:8005    # only with --sign-in keycloak: the page that plays Google
    ```
 
 3. Install the test build, in the folder `android`: `./gradlew installDebug`
@@ -24,7 +25,8 @@ Without the whole project: `node tools/played-volan.mjs` in the folder `android`
 
 **If it did not:**
 
-- "The server does not answer": the phone is not led to the laptop. `adb reverse --list` has to name both ports
+- "The server does not answer": the phone is not led to the laptop. `adb reverse --list` has to name all of these ports
 - "No Volan answers at this address": something else uses the port 8000 of the laptop
-- With `--sign-in keycloak` the sign-in shows an error: Keycloak does not know the app yet
+- With `--sign-in keycloak` the browser says "Client not found": this Keycloak is from before the app. `node tools/local/cluster.mjs up` gives it the client, and people and cars stay
+- With `--sign-in keycloak` the page says that Volan is only for invited people: [invite the person](invite-somebody.md), close the browser and choose another account in the app
 - "You were signed out because the time was over" after a restart of the laptop: the played sign-in keeps everybody only in its memory. Sign in again

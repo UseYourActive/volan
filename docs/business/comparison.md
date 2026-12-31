@@ -22,7 +22,7 @@ Read from the apps' own pages and store entries on 2026-12-31. The apps were not
 | Traffic fines | later | | | yes | | | | | | | |
 | Fuel and consumption | **today** | yes | yes | | yes | | | | | | |
 | All expenses, cost per kilometre | in work | partly | yes | | yes | | | | | | |
-| Service history | in work | yes | yes | yes | yes | | | | | | |
+| Service history | **today** | yes | yes | yes | yes | | | | | | |
 | Workshop writes the history itself | no plan | yes | | | | | | | | | |
 | Receipt read by the camera | later | yes | paid | | | | | | | | |
 | Photos of bills and papers | in work | partly | paid | | paid | | | | | | |

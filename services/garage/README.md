@@ -1,6 +1,6 @@
 # garage
 
-Part of volan. It keeps the cars of people with their fills, papers and expenses, adds up what a car costs, and keeps which phones they use.
+Part of volan. It keeps the cars of people with their fills, papers and expenses, adds up what a car costs, proposes the days and the price of a new paper, and keeps which phones they use.
 
 ## Run it on your computer
 
@@ -27,7 +27,7 @@ mvn -P outside verify -pl '!app' -Dgroups='smoke|inside|contract|system'   # lik
 mvn -P outside verify -pl '!app' -Dgroups=outage                    # takes the queues and the service away
 ```
 
-`api-garage-v1-test` holds the contract for cars, fills, papers, expenses, costs, makes and models and the smoke test, `system-integration-test` the whole scenarios and the outages.
+`api-garage-v1-test` holds the contract for cars, fills, papers, expenses, costs, proposals for papers, insurers, makes and models and the smoke test, `system-integration-test` the whole scenarios and the outages.
 
 The speed target: put a token into the variable `TEST_TOKEN`, then `mvn -f load-test/pom.xml gatling:test`. It adds cars and looks at them.
 
@@ -35,4 +35,5 @@ The speed target: put a token into the variable `TEST_TOKEN`, then `mvn -f load-
 
 - [How it is built](docs/architecture.md)
 - [What it must do](docs/requirements.md)
+- [The rules behind the days and prices of papers](docs/paper-rules.md)
 - Why it is built this way: [events](docs/decisions/0001-events-are-saved-with-the-data.md), [tables](docs/decisions/0002-tables-change-in-a-job-before-the-deploy.md), [makes and models](docs/decisions/0003-makes-and-models-come-from-wikidata.md), and [what holds for the whole project](../../docs/decisions/README.md)

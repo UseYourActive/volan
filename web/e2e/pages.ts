@@ -27,7 +27,7 @@ export async function signIn(page: Page, person: string, to = 'cars'): Promise<v
   await page.goto(`/app/${to}`);
   await page.getByRole('button', { name: 'Sign in' }).click();
   await page.getByRole('link', { name: person }).click();
-  await expect(page.getByRole('navigation')).toBeVisible();
+  await expect(page.getByRole('banner').getByRole('navigation')).toBeVisible();
 }
 
 const languages = (page: Page) => page.getByRole('combobox', { name: /^(Language|Език)$/ });

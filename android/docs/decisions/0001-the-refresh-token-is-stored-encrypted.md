@@ -31,7 +31,7 @@ An app differs from a page here: other apps cannot read its files, no foreign sc
 
 ## Price
 
-Whoever takes over the running app or the whole phone can use the token until the person signs out. AppAuth has had no new version since 2021; it is small, and we would have to look after a fault in it ourselves.
+Whoever takes over the running app or the whole phone can use the token, and signing out in the app [does not stop a copy of it](../../../docs/debt/0002-signing-out-of-the-app-leaves-its-session.md). With Keycloak a copy works until `invite.mjs remove`, until nobody used it for 60 days, where each use starts them again, or until a token that was already used is used again. AppAuth has had no new version since 2021; it is small, and we would have to look after a fault in it ourselves.
 
 ## Look again when
 

@@ -1,6 +1,6 @@
 // Says who may come into Volan. Only somebody who was invited gets in with Google.
 // Usage: node tools/sign-in/invite.mjs add <address>       the person may sign in; a second time changes nothing
-//        node tools/sign-in/invite.mjs remove <address>    blocks the person and ends their sessions; their cars stay
+//        node tools/sign-in/invite.mjs remove <address>    blocks the person and ends their sessions, also in the app; their cars stay
 //        node tools/sign-in/invite.mjs list                who is invited
 // It asks the Keycloak of the local cluster. Another one: SIGN_IN_ADDRESS, and its secret in INVITE_CLIENT_SECRET.
 // Only `list` prints addresses. Everything else says what happened without the address, because output is kept in logs.
@@ -80,7 +80,7 @@ export function invitations({ at, secret, ask = fetch }) {
       const person = await find(address);
       if (!person) throw new Error('Nobody with this address was invited');
       await change(person, false); // first, so that no new session begins in between
-      await manage('Ending the sessions', `/${person.id}/logout`, { method: 'POST' });
+      await manage('Ending the sessions', `/${person.id}/logout`, { method: 'POST' }); // also the lasting ones of the app
       // Never signed in: nothing belongs to this person, and Keycloak would write the address into its log at each try.
       if (!(await manage('Looking for the sign-ins', `/${person.id}/federated-identity`)).length) await manage('Removing the person', `/${person.id}`, { method: 'DELETE' });
       return 'The invitation is taken back and the sessions are ended. A page that is open can go on for up to 10 minutes.';

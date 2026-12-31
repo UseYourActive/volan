@@ -13,6 +13,7 @@ Everything on one page: what works today, what is being built, and what comes la
 | **Cars** | [Add](use-cases/add-a-car.md), [open and change](use-cases/open-and-change-a-car.md), [archive and bring back](use-cases/archive-a-car.md). Several cars for each person |
 | **Papers** | Insurance, inspection, vignette and tax with the days they are left; add, [renew](use-cases/renew-a-paper.md), change, delete, and look at earlier ones |
 | **Fuel** | [Note a fill](use-cases/note-a-fill.md) and see the consumption |
+| **Expenses** | [Note a repair](use-cases/note-a-repair.md), parking or a fine, and read the service history of a car |
 | **Nothing typed is lost** | A form for something new is there again after the sign-in ran out |
 | **Everywhere** | English and Bulgarian, light and dark, phone and computer, and an icon on the home screen of a phone |
 
@@ -25,7 +26,7 @@ Everything on one page: what works today, what is being built, and what comes la
 | [The new look](design/README.md), with your own photo of the car | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | Make and model from lists, and a short form of its own for each paper | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | What ends next over all cars, and reminders before it | [#1](https://github.com/UseYourActive/volan/issues/1) |
-| Expenses, service history, what the car costs in all and for each kilometre; the service can do it, the pages follow | [#1](https://github.com/UseYourActive/volan/issues/1) |
+| What the car costs in all and for each kilometre; the service can do it, the page follows | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | Photos and PDFs of papers and bills | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | The same in the Android app, readable without a connection, with alerts on the phone | [#2](https://github.com/UseYourActive/volan/issues/2) |
 | Deadlines in the calendar you already use | [#99](https://github.com/UseYourActive/volan/issues/99) |

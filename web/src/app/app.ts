@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import { filter, skip } from 'rxjs';
+import { distinctUntilChanged, filter, map, skip } from 'rxjs';
 import { SignIn } from './core/sign-in/sign-in';
 import { Language } from './core/texts/language';
 import { LanguageChoice } from './language-choice';
@@ -40,6 +40,9 @@ export class App {
     inject(Router)
       .events.pipe(
         filter((e) => e instanceof NavigationEnd),
+        // A choice within a page changes only what stands after the "?", and keeps the focus
+        map(({ urlAfterRedirects }) => urlAfterRedirects.split(/[?#]/)[0]),
+        distinctUntilChanged(),
         skip(1),
         takeUntilDestroyed(inject(DestroyRef)),
       )

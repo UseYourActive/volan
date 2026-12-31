@@ -19,7 +19,7 @@ import jakarta.ws.rs.core.HttpHeaders;
 public class MakeResource implements MakesApi {
 
   /** The lists change only with a new version of the service. */
-  private static final String FOR_AN_HOUR = "private, max-age=3600";
+  static final String FOR_AN_HOUR = "private, max-age=3600";
 
   private final MakeBF makes;
   private final HttpServerResponse response;

@@ -60,7 +60,7 @@ for (const language of ['English', 'Български'])
     expect(await words()).not.toMatch(orders);
     await page.getByRole('main').getByRole('button').click();
     await page.getByRole('link', { name: 'Anna' }).click();
-    await expect(page.getByRole('navigation')).toBeVisible();
+    await expect(page.getByRole('banner').getByRole('navigation')).toBeVisible();
 
     // One car stands for all of them; the wrong address is the page with the way back
     const kind = (path: string) => path.replace(/[0-9a-f-]{36}/, 'one');
@@ -70,7 +70,7 @@ for (const language of ['English', 'Български'])
       if (seen.has(kind(path))) continue;
       seen.add(kind(path));
       await page.goto(path);
-      await expect(page.getByRole('navigation')).toBeVisible();
+      await expect(page.getByRole('banner').getByRole('navigation')).toBeVisible();
       await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toBeVisible();
       await expect(page.getByRole('progressbar')).toHaveCount(0);
       expect(await words(), path).not.toMatch(orders);
@@ -83,6 +83,8 @@ for (const language of ['English', 'Български'])
       '/app/cars/new',
       '/app/cars/one',
       '/app/cars/one/edit',
+      '/app/cars/one/expenses',
+      '/app/cars/one/expenses/new',
       '/app/cars/one/fuel',
       '/app/cars/one/fuel/new',
       '/app/cars/one/papers/new',

@@ -1,0 +1,75 @@
+@if (draft(); as draft) {
+  <app-draft-note [draft]="draft" [form]="shown" [working]="working()" (discarded)="empty()" />
+}
+<form #shown="ngForm" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <!-- design D1.2 exception: seven fields do not fit on a phone, so the button lies below the first screen -->
+  <div class="pair">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ t().paperForm.kind }}</mat-label>
+      <mat-select #field required formControlName="kind">
+        @for (kind of kinds; track kind) {
+          <mat-option [value]="kind">{{ t().expenseKinds[kind] }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>{{ t().expenseForm.kindMissing }}</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ t().expenseForm.title }}</mat-label>
+      <input #field matInput required formControlName="title" autocomplete="off" />
+      <mat-hint>{{ t().expenseForm.titleHint }}</mat-hint>
+      <mat-error>{{ titleError() }}</mat-error>
+    </mat-form-field>
+  </div>
+  <!-- In the document itself they change places, so that the Tab key follows what is seen -->
+  @for (part of parts(); track part) {
+    @switch (part) {
+      @case ('service') {
+        <div class="pair">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>{{ t().optional(t().expenses.workshop) }}</mat-label>
+            <input #field matInput formControlName="workshop" autocomplete="off" />
+            <mat-hint>{{ t().expenseForm.workshopHint }}</mat-hint>
+            <mat-error>{{ t().expenseForm.workshopTooLong }}</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>{{ t().optional(t().fillForm.kilometres) }}</mat-label>
+            <input #field matInput formControlName="kilometres" autocomplete="off" inputmode="numeric" />
+            <mat-hint>{{ t().fillForm.kilometresHint }}</mat-hint>
+            <mat-error>{{ t().fillForm.kilometresWrong }}</mat-error>
+          </mat-form-field>
+        </div>
+      }
+      @case ('price') {
+        <div class="pair always">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>{{ t().fillForm.price }}</mat-label>
+            <input #field matInput required formControlName="price" autocomplete="off" inputmode="decimal" />
+            <mat-hint>{{ t().expenseForm.priceHint }}</mat-hint>
+            <mat-error>{{ t().expenseForm.priceWrong }}</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>{{ t().fillForm.day }}</mat-label>
+            <!-- The limits keep the browser from taking a year with six digits -->
+            <input #field matInput required type="date" min="1900-01-01" [max]="today()" formControlName="day" />
+            <mat-error>{{ dayError() }}</mat-error>
+          </mat-form-field>
+        </div>
+      }
+      @case ('note') {
+        <!-- design D7.5 exception: a note may have several lines, so Enter makes a new one and does not send the form -->
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ t().optional(t().paperForm.note) }}</mat-label>
+          <textarea #field matInput rows="2" formControlName="note" autocomplete="off"></textarea>
+          <mat-hint>{{ t().expenseForm.noteHint }}</mat-hint>
+          <mat-error>{{ t().expenseForm.noteTooLong }}</mat-error>
+        </mat-form-field>
+      }
+    }
+  }
+  @if (problem()) {
+    <app-problem [error]="problem()" />
+  }
+  <div class="actions">
+    <button matButton="filled" type="submit" [disabled]="working()" disabledInteractive>{{ button() }}</button>
+  </div>
+</form>

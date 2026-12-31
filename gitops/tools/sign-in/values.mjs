@@ -1,11 +1,13 @@
 // Gives a Keycloak that has its realm already other values for Google, for the client `invitations` and for the services that
 // read events. A role or client of these services that is missing is made, as the realm file has it. Nobody is lost.
+// The client of the app, `android`, and how long it stays signed in, become as the realm file has them.
 // Usage: node tools/sign-in/values.mjs       Everything comes from the environment, because arguments are seen by others:
 //   SIGN_IN_ADDRESS                          where Keycloak is
 //   ADMIN_CLIENT_ID, ADMIN_CLIENT_SECRET     a temporary administrator, made with `kc.sh bootstrap-admin service`
 //   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET   the values of Google
 //   INVITE_CLIENT_SECRET                     the secret of the client `invitations`
 //   TRIPS_CLIENT_SECRET                      the secret of the client `trips`, which reads events
+//   ANDROID_TEST_RETURN                      only for the environment `local`: where the test build of the app comes back to
 // At the end, also after an error, it deletes the temporary administrator. When a value is missing it asks Keycloak nothing,
 // so the administrator is still there for the next try.
 import { readFileSync } from 'node:fs';
@@ -14,6 +16,9 @@ import { pathToFileURL } from 'node:url';
 const NAMES = ['SIGN_IN_ADDRESS', 'ADMIN_CLIENT_ID', 'ADMIN_CLIENT_SECRET', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'INVITE_CLIENT_SECRET', 'TRIPS_CLIENT_SECRET'];
 const ALIAS = 'google';
 const READER = 'events-reader';
+const APP = 'android';
+/** What the realm has for all its clients and the app needs. Keycloak cannot say the first two for one client alone. */
+const LASTING = ['revokeRefreshToken', 'refreshTokenMaxReuse', 'offlineSessionIdleTimeout'];
 
 /** The values, all of them or none: half of them would switch the sign-in off. An empty value is missing, as in start.sh. */
 export function valuesOf(env) {
@@ -25,6 +30,7 @@ export function valuesOf(env) {
     google: { id: env.GOOGLE_CLIENT_ID, secret: env.GOOGLE_CLIENT_SECRET },
     invite: env.INVITE_CLIENT_SECRET,
     readers: { trips: env.TRIPS_CLIENT_SECRET },
+    testReturn: env.ANDROID_TEST_RETURN,
   };
 }
 
@@ -46,6 +52,21 @@ export function readerOf(realm, clientId, secret) {
 }
 
 /**
+ * The client of the app, its roles and the settings of the realm it needs, as the realm file has them.
+ * @param {string} [testReturn] where the test build comes back to; without it only the release may sign in, as after an import
+ */
+export function appOf(realm, testReturn) {
+  const client = realm.clients?.find((c) => c.clientId === APP);
+  const roles = realm.scopeMappings?.find((m) => m.client === APP)?.roles;
+  if (!client || !roles?.length) throw new Error(`The realm file has no client ${APP} with a role`);
+  const missing = LASTING.filter((name) => realm[name] === undefined);
+  if (missing.length) throw new Error(`The realm file has no ${missing.join(', ')}`);
+  // As Keycloak reads it at the import: a name and, behind the first colon, what counts without a value
+  const redirectUris = client.redirectUris.map((address) => address.replace(/^\$\{ANDROID_TEST_RETURN:(.*)\}$/, (_, otherwise) => testReturn || otherwise));
+  return { client: { ...client, redirectUris: [...new Set(redirectUris)] }, roles, settings: Object.fromEntries(LASTING.map((name) => [name, realm[name]])) };
+}
+
+/**
  * What has to happen with the provider that is there (or null) and its mappers. Keycloak never changes the kind of a
  * provider, so another kind takes its place; that removes its mappers and the links of the people too. A session remembers
  * only the name of its provider and would live on under the new one, so all sessions end while there is none.
@@ -58,10 +79,10 @@ export function decide(present, mappers, wanted) {
 
 /**
  * Brings the values into the realm and says what it did. `realm` is the realm file, or what `played` of try.mjs makes of it.
- * `readers` has the secret of each client that reads events, by its name.
+ * `readers` has the secret of each client that reads events, by its name; `testReturn` is for `appOf`.
  * Its errors name the step, never a secret or the text of an answer, which can contain one.
  */
-export async function giveValues({ at, admin, google, invite, readers, realm, ask = fetch, now = Date.now }) {
+export async function giveValues({ at, admin, google, invite, readers, testReturn, realm, ask = fetch, now = Date.now }) {
   const inRealm = `/${realm.realm}`;
   const providers = `${inRealm}/identity-provider/instances`;
   let token;
@@ -130,6 +151,30 @@ export async function giveValues({ at, admin, google, invite, readers, realm, as
     };
   }
 
+  /** As `reader`, for the client of the app. It has no secret; whoever is signed in there stays signed in. */
+  async function app() {
+    const { client: wanted, roles, settings } = appOf(realm, testReturn);
+    const find = () => clientIn(`Looking for the client ${APP}`, inRealm, APP);
+    const before = await find();
+    return async () => {
+      await manage('Changing how long the app stays signed in', inRealm, { method: 'PUT', body: settings }); // what is not named stays
+      // Its mappers have numbers of their own, and its scopes are not changed this way: both stay as they were made
+      const { protocolMappers, defaultClientScopes, optionalClientScopes, ...own } = wanted;
+      if (before) await manage(`Changing the client ${APP}`, `${inRealm}/clients/${before.id}`, { method: 'PUT', body: { ...before, ...own, attributes: { ...before.attributes, ...own.attributes } } });
+      else await manage(`Making the client ${APP}`, `${inRealm}/clients`, { method: 'POST', body: wanted });
+      const client = before ?? await find();
+      if (!client) throw new Error(`Making the client ${APP} did not work: it is not there`);
+
+      const scope = `${inRealm}/clients/${client.id}/scope-mappings/realm`;
+      const allowed = await manage(`Looking for what the client ${APP} may have`, scope) ?? [];
+      for (const name of roles.filter((role) => !allowed.some((r) => r.name === role))) {
+        const role = await manage(`Looking for the role ${name}`, `${inRealm}/roles/${name}`);
+        await manage(`Allowing the client ${APP} its role`, scope, { method: 'POST', body: [role] });
+      }
+      return `The client ${APP} ${before ? 'is as the realm file has it' : 'is new'}.`;
+    };
+  }
+
   async function change() {
     const wanted = wantedOf(realm, google);
     // Everything is read before the first change, so that a wrong address or realm changes nothing.
@@ -139,6 +184,7 @@ export async function giveValues({ at, admin, google, invite, readers, realm, as
     const there = present ? await manage('Looking for the mappers', `${providers}/${ALIAS}/mappers`) : [];
     const complete = [];
     for (const [clientId, secret] of Object.entries(readers)) complete.push(await reader(clientId, secret));
+    complete.push(await app());
     const { steps, mappers } = decide(present, there, wanted);
 
     const work = {

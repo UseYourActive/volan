@@ -1,0 +1,181 @@
+h1 {
+  min-width: 0;
+  margin: 0;
+}
+
+.title-row {
+  margin-bottom: var(--space-1);
+}
+
+/* The name can be one word of 60 letters */
+.car {
+  margin: 0 0 var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+/* It is there before it says something, or a screen reader stays silent; until then it takes no room */
+.done {
+  margin: 0;
+
+  &:not(:empty) {
+    margin-bottom: var(--space-2);
+  }
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  margin-bottom: var(--space-1);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-width: var(--touch);
+    min-height: var(--touch);
+    text-decoration: none;
+  }
+
+  /* A line, so that nobody needs the colour */
+  [aria-current] {
+    text-decoration: underline;
+    text-underline-offset: var(--space-1);
+  }
+}
+
+.empty {
+  max-width: var(--reading);
+}
+
+/* Titles, workshops and notes can be long words, and give way before a day or a price does */
+td {
+  vertical-align: top;
+  overflow-wrap: anywhere;
+
+  p {
+    margin: 0;
+  }
+}
+
+.table-frame .month :is(th, td) {
+  padding-top: var(--space-2);
+  font: var(--mat-sys-title-small);
+  color: var(--mat-sys-on-surface-variant);
+  border-bottom: var(--line);
+}
+
+/* It reaches over the column of the prices, or its words would make that one wider than any price */
+.table-frame .month .sum {
+  position: relative;
+
+  span {
+    position: absolute;
+    inset-block-end: var(--space-1);
+    inset-inline-end: var(--space-2);
+    white-space: nowrap;
+  }
+}
+
+/* The whole height of a finger; every value stands on the line of its title */
+.title {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--touch);
+  min-height: var(--touch);
+}
+
+tr:not(.month) td:not(.what) {
+  padding-top: var(--space-2);
+}
+
+.note {
+  max-width: var(--reading);
+  white-space: pre-wrap;
+}
+
+.value {
+  white-space: nowrap;
+}
+
+/* The way of the car through its history, from dot to dot. It says nothing that the words do not say */
+.table-frame .what {
+  --first-line: calc(var(--space-1) + var(--touch) / 2);
+  position: relative;
+  padding-inline-start: var(--space-3);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+  }
+
+  &::before {
+    inset-block: 0;
+    inset-inline-start: calc(var(--space-1) / 2);
+    border-inline-start: var(--line);
+  }
+
+  &::after {
+    top: calc(var(--first-line) - var(--space-1) / 2);
+    inset-inline-start: 0;
+    width: var(--space-1);
+    height: var(--space-1);
+    background: var(--mat-sys-on-surface);
+    border-radius: 50%; /* design D4.6 exception: a dot has no corners */
+  }
+}
+
+.month + tr .what::before {
+  top: var(--first-line);
+}
+
+tr:last-child .what::before {
+  bottom: calc(100% - var(--first-line));
+}
+
+/* A phone has two columns, and the other values in lines below the title. A screen reader hears each value once */
+@media (width < 600px) {
+  .wide {
+    display: none;
+  }
+
+  /* The price takes no more room than it needs */
+  .table-frame .what {
+    width: 100%;
+  }
+
+  .table-frame :is(th, td) {
+    padding-inline: var(--space-1);
+  }
+
+  .table-frame :is(th, td):first-child:not(.what) {
+    padding-inline-start: 0;
+  }
+
+  .table-frame :is(th, td):last-child {
+    padding-inline-end: 0;
+  }
+
+  .table-frame .month .sum span {
+    inset-inline-end: 0;
+  }
+}
+
+@media (width >= 600px) {
+  .narrow {
+    display: none;
+  }
+
+  /* Or one long note takes the room of the workshops */
+  .day {
+    width: 18%;
+  }
+
+  .workshop {
+    width: 22%;
+  }
+
+  .table-frame :is(th, td):first-child:not(.what) {
+    padding-inline-start: 0;
+  }
+}
