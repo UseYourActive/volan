@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T00:26:53.713Z",
+  "at": "2026-12-31T00:27:34.821Z",
   "limit": null,
   "tickets": [
     {
@@ -26,11 +26,11 @@
       "repo": "volan",
       "issue": 24,
       "title": "[deps] PostgreSQL 17 to 19 in all four places, not only in the compose file",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T00:26:53.713Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T00:27:34.821Z"
     },
     {
       "repo": "volan",
