@@ -1,5 +1,5 @@
 // Plays the cars of the service garage for the client: enough to work on pages without starting it. It follows the contract
-// api-management/used/garage-v1. The example of the orders is played beside it, in orders.mjs.
+// api-management/used/garage-v1; whether the two really fit is tested with the real service (devtools, tools/local/cluster.mjs test).
 import { randomUUID } from 'node:crypto';
 
 /** Made up; the plates belong to no country. */

@@ -22,7 +22,7 @@ spec:
           command: [sh, -ec]
           args:
             - |
-              page="$(wget -qO- http://web/app/orders)"
+              page="$(wget -qO- http://web/app/cars)"
               # The page, and the script it names
               script="$(echo "$page" | grep -o 'main-[A-Za-z0-9_-]*\.js' | head -n 1)"
               wget -qO /dev/null "http://web/app/$script"

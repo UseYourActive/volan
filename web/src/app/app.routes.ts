@@ -32,16 +32,5 @@ export const routes: Routes = [
     title: title((t) => t.editCar.title),
     loadComponent: () => import('./features/cars/edit-car-page'),
   },
-  { path: 'orders', title: title((t) => t.orders.title), loadComponent: () => import('./features/orders/orders-page') },
-  {
-    path: 'orders/new',
-    title: title((t) => t.newOrder.title),
-    loadComponent: () => import('./features/orders/new-order-page'),
-  },
-  {
-    path: 'orders/:orderId',
-    title: title((t) => t.order.title),
-    loadComponent: () => import('./features/orders/order-page'),
-  },
   { path: '**', title: title((t) => t.app.notFound), loadComponent: () => import('./shared/not-found-page') },
 ];

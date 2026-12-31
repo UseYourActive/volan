@@ -5,10 +5,8 @@ locals {
 
   # Queues, by name. "hears" lists the services whose events come in, with the types this queue wants; [] means all.
   # "reader" is the only service that may read the queue.
-  queues = merge({
-    # Filled by the partner for parcels, not by a service of ours.
-    "garage-shipments" = { reader = "garage", hears = {} }
-  }, var.more_queues)
+  # No service reads one yet; the first one is written between the braces.
+  queues = merge({}, var.more_queues)
 }
 
 variable "more_queues" {

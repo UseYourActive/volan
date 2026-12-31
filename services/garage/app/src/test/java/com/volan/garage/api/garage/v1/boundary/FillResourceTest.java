@@ -23,7 +23,6 @@ import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
 
 import com.volan.commons.test.TestIdentity;
-import com.volan.garage.testing.CatalogStandIn;
 import com.volan.garage.testing.Database;
 import io.quarkus.test.common.WithTestResource;
 import io.quarkus.test.junit.QuarkusMock;
@@ -55,7 +54,6 @@ import org.junit.jupiter.params.provider.ValueSource;
 /** The whole service, with a real PostgreSQL, the real scripts and signed tokens. */
 @QuarkusTest
 @WithTestResource(TestIdentity.class)
-@WithTestResource(CatalogStandIn.class)
 class FillResourceTest {
 
   /** One second before midnight in Bulgaria. */

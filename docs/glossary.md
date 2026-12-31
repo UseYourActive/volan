@@ -16,8 +16,3 @@ One word for one thing, in tickets, code, pages and talks. When two teams mean d
 | Address of a phone | The text by which Google finds the app on a phone (its registration token). It can change, and stays out of every log | A postal or mail address |
 | Member | Somebody who was invited and may use Volan; the role `member`. A member sees only their own cars | Everybody with a Google account |
 | Invitation | The owner's yes to one address; without it nobody gets an account. It can be taken back | A mail: Volan sends none |
-| Order | What a customer wants to buy, from the click on. It has a number and never disappears | A basket, which nobody has decided on yet |
-| Place | The customer decides and must pay | Save |
-| Cancel | The customer does not want the order any more, before it is sent | Return, which happens after it arrived |
-| Shipped | The parcel left us | Delivered, which means that it arrived |
-| Product number | Three capital letters, a dash, four digits: `TEA-0001` | The name of the product |

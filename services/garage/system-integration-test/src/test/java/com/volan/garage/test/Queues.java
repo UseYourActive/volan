@@ -9,7 +9,6 @@ import java.net.URI;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
@@ -19,7 +18,7 @@ import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.sqs.SqsClient;
 import software.amazon.awssdk.services.sqs.model.Message;
 
-/** Plays the other services: sends what they would send and hears what they would hear. */
+/** Plays the other services: hears what they would hear. */
 final class Queues {
 
   private static final String ENDPOINT =
@@ -41,52 +40,10 @@ final class Queues {
 
   private Queues() {}
 
-  static void parcelHasLeft(final UUID eventId, final UUID orderId) {
-    final Map<String, Object> event =
-        Map.of(
-            "id",
-            eventId,
-            "type",
-            "ShipmentDispatched",
-            "key",
-            orderId,
-            "occurredAt",
-            "2027-01-01T10:00:00Z",
-            "requestId",
-            "system-test",
-            "payload",
-            Map.of());
-    try {
-      final String body = JSON.writeValueAsString(event);
-      SQS.sendMessage(
-          m ->
-              m.queueUrl(QUEUES + "shipments.fifo")
-                  .messageBody(body)
-                  .messageGroupId(orderId.toString())
-                  // Partners repeat with a new number, so the queue lets both through.
-                  .messageDeduplicationId(UUID.randomUUID().toString()));
-    } catch (final JsonProcessingException e) {
-      throw new IllegalStateException(e);
-    }
-  }
-
-  /** Waits until this many events about this order or car were heard. */
+  /** Waits until this many events about this car were heard. */
   static List<String> waitForEvents(final UUID key, final int count) {
     await().atMost(PATIENCE).until(() -> eventsOf(key).size() >= count);
     return eventsOf(key);
-  }
-
-  static void waitForDeadLetter(final UUID orderId) {
-    await()
-        .atMost(PATIENCE)
-        .until(
-            () ->
-                SQS
-                    .receiveMessage(
-                        m -> m.queueUrl(QUEUES + "shipments-dlq.fifo").maxNumberOfMessages(10))
-                    .messages()
-                    .stream()
-                    .anyMatch(m -> m.body().contains(orderId.toString())));
   }
 
   private static synchronized List<String> eventsOf(final UUID key) {

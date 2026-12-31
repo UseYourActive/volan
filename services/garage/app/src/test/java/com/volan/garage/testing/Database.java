@@ -72,9 +72,9 @@ public class Database {
     }
   }
 
-  /** The events about one order, in the order they will be sent. */
-  public List<String> events(final String orderId) {
-    return db.fetch("SELECT type FROM t_outbox WHERE event_key = ? ORDER BY position", orderId)
+  /** The events about one thing, in the order they will be sent. */
+  public List<String> events(final String key) {
+    return db.fetch("SELECT type FROM t_outbox WHERE event_key = ? ORDER BY position", key)
         .getValues(0, String.class);
   }
 

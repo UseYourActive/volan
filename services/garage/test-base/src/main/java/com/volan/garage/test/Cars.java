@@ -22,7 +22,7 @@ public final class Cars {
   }
 
   public static RequestSpecification member(final String name) {
-    return Client.signedIn(name, "member");
+    return Client.signedIn(name);
   }
 
   /**
