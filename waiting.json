@@ -1,18 +1,16 @@
 {
-  "at": "2026-12-31T03:44:10.139Z",
+  "at": "2026-12-31T03:44:57.023Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 29,
       "title": "Add a car and see it in the list",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #148",
-      "also": [
-        "PR #148 is being changed"
-      ],
-      "state": "[\"running\",null,null,148,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T03:40:39.029Z"
+      "kind": "pr",
+      "reason": "PR #148 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,148,null,null,null,null,null]",
+      "since": "2026-12-31T03:44:57.023Z"
     },
     {
       "repo": "volan",
@@ -259,10 +257,10 @@
       "issue": 62,
       "title": "The empty Android app with its checks",
       "kind": "pr",
-      "reason": "PR #142 is approved and waits to be merged; 8 tickets wait for its files",
+      "reason": "PR #142 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,142,null,null,null,null,null]",
-      "since": "2026-12-31T03:44:10.139Z"
+      "state": "[\"pr\",\"checks\",null,142,null,null,null,null,null]",
+      "since": "2026-12-31T03:44:57.023Z"
     },
     {
       "repo": "volan",
@@ -585,16 +583,6 @@
       "also": [],
       "state": "[\"same-file\",null,\"agents/settings.json\",142,null,null,null,null,null]",
       "since": "2026-12-31T03:00:38.820Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 112,
-      "title": "[deps] Take the Quarkus security repair 3.40.2.1 and prove that ambiguous paths are refused",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T03:44:10.139Z"
     },
     {
       "repo": "volan",
