@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T14:09:43.653Z",
+  "at": "2026-12-31T14:11:07.288Z",
   "limit": null,
   "tickets": [
     {
@@ -46,11 +46,11 @@
       "repo": "volan",
       "issue": 49,
       "title": "Pages for fuel",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: designer starts for a review",
       "also": [],
-      "state": "[\"no-free-place\",null,null,275,null,null,null,null,null]",
-      "since": "2026-12-31T14:08:37.257Z"
+      "state": "[\"next\",null,null,275,null,null,null,\"designer\",\"run\"]",
+      "since": "2026-12-31T14:11:07.288Z"
     },
     {
       "repo": "volan",
@@ -409,12 +409,12 @@
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #276",
+      "reason": "running: examiner on PR #276",
       "also": [
         "PR #276 is being changed"
       ],
-      "state": "[\"running\",null,null,276,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T14:09:43.653Z"
+      "state": "[\"running\",null,null,276,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T14:11:07.288Z"
     },
     {
       "repo": "volan",
