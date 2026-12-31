@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T15:02:15.455Z",
+  "at": "2026-12-31T15:02:59.146Z",
   "limit": null,
   "tickets": [
     {
@@ -399,13 +399,12 @@
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
       "kind": "running",
-      "reason": "running: code-reviewer on PR #276",
+      "reason": "running: examiner on PR #276",
       "also": [
-        "next: examiner starts for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,276,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T14:59:21.684Z"
+      "state": "[\"running\",null,null,276,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T15:02:59.146Z"
     },
     {
       "repo": "volan",
