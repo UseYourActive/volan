@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T12:06:34.617Z",
+  "at": "2026-12-31T12:07:36.703Z",
   "limit": null,
   "tickets": [
     {
@@ -137,10 +137,10 @@
       "issue": 67,
       "title": "Calls of the app are generated from the contract",
       "kind": "pr",
-      "reason": "PR #225 waits for its checks",
+      "reason": "PR #225 is approved and waits to be merged; no ticket waits for its files",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,225,null,null,null,null,null]",
-      "since": "2026-12-31T12:04:18.129Z"
+      "state": "[\"pr\",\"approved\",null,225,null,null,null,null,null]",
+      "since": "2026-12-31T12:07:36.703Z"
     },
     {
       "repo": "volan",
@@ -408,14 +408,14 @@
       "repo": "volan",
       "issue": 153,
       "title": "Values of Google that come later reach the Keycloak on the laptop",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #240",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,240,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T12:06:34.617Z"
+      "state": "[\"running\",null,null,240,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T12:07:36.703Z"
     },
     {
       "repo": "volan",
