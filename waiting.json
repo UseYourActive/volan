@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:42:52.016Z",
+  "at": "2026-12-31T17:43:41.955Z",
   "limit": null,
   "tickets": [
     {
@@ -601,12 +601,12 @@
       "issue": 324,
       "title": "A service gets a token from Keycloak that opens only the events",
       "kind": "running",
-      "reason": "running: code-reviewer on PR #349",
+      "reason": "running: security-reviewer on PR #349",
       "also": [
-        "next: security-reviewer starts for a review"
+        "PR #349 is being changed"
       ],
-      "state": "[\"running\",null,null,349,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T17:36:07.831Z"
+      "state": "[\"running\",null,null,349,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T17:43:41.955Z"
     },
     {
       "repo": "volan",
@@ -672,11 +672,11 @@
       "repo": "volan",
       "issue": 335,
       "title": "May I drive in? Low-emission zones, first Sofia",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for the ticket writer",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T17:38:51.146Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T17:43:41.955Z"
     },
     {
       "repo": "volan",
