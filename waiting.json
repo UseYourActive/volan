@@ -1,16 +1,18 @@
 {
-  "at": "2026-12-31T09:57:25.400Z",
+  "at": "2026-12-31T09:58:20.849Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 35,
       "title": "Remove the example order",
-      "kind": "next",
-      "reason": "next: backend-developer starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,217,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T09:57:25.400Z"
+      "kind": "running",
+      "reason": "running: backend-developer on PR #217",
+      "also": [
+        "PR #217 is being changed"
+      ],
+      "state": "[\"running\",null,null,217,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T09:58:20.849Z"
     },
     {
       "repo": "volan",
