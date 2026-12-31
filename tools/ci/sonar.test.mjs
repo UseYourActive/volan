@@ -4,7 +4,7 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFile
 import { tmpdir } from 'node:os';
 import { join, matchesGlob, resolve } from 'node:path';
 import { test } from 'node:test';
-import { fromTheTop, giveFolder, HANDED_OVER, measuredParts, plan, setting } from './sonar.mjs';
+import { fromTheTop, giveFolder, HANDED_OVER, measuredParts, plan, rewrite, setting } from './sonar.mjs';
 
 const settings = readFileSync('sonar-project.properties', 'utf8');
 const checks = readFileSync('.github/workflows/checks.yml', 'utf8');
@@ -109,6 +109,21 @@ test('a single artifact gets the folder that several have', () => {
     mkdirSync(join(folder, 'empty'));
     giveFolder(join(folder, 'empty'), ['web']);
     assert.deepEqual(readdirSync(join(folder, 'empty')), []);
+  } finally { rmSync(folder, { recursive: true }); }
+});
+
+test('a report is changed in place, whether it gets longer or shorter, and one that is not there stays away', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'sonar-'));
+  try {
+    const file = join(folder, 'lcov.info');
+    writeFileSync(file, 'SF:src/ä.ts\n');
+    for (const text of ['SF:web/src/ä.ts\n', 'x', '']) {
+      rewrite(file, () => text);
+      assert.equal(readFileSync(file, 'utf8'), text);
+    }
+    rewrite(join(folder, 'none'), () => 'x');
+    assert.deepEqual(readdirSync(folder), ['lcov.info']);
+    assert.throws(() => rewrite(join(file, 'below'), () => 'x'), { code: 'ENOTDIR' });
   } finally { rmSync(folder, { recursive: true }); }
 });
 

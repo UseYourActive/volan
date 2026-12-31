@@ -1,7 +1,7 @@
 // Prepares the one analysis of SonarQube from what the builds of this run handed over. A part that was not built has no
 // coverage, and SonarQube would take that for 0 %, so its folder is left out of the coverage (and only of that).
 // A part that was built and handed nothing over is an error. Usage: PARTS='["web"]' node tools/ci/sonar.mjs
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { appendFileSync, closeSync, existsSync, ftruncateSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, writeSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -42,6 +42,20 @@ export function plan(measured, built, handedOver, always = []) {
 /** The web client is tested in its own folder, so its report names the files from there. */
 export const fromTheTop = (lcov, folder) => lcov.replace(/^SF:(?!\/)(.+)$/gm, (line, file) => (file.startsWith(`${folder}/`) ? line : `SF:${folder}/${file.replace(/\\/g, '/')}`));
 
+/** Changes a text file through one open file, so that it cannot be another one between reading and writing. */
+export function rewrite(path, change) {
+  let file;
+  try { file = openSync(path, 'r+'); } catch (error) {
+    if (error.code === 'ENOENT') return; // the part was not built
+    throw error;
+  }
+  try {
+    const text = Buffer.from(change(readFileSync(file, 'utf8')));
+    ftruncateSync(file);
+    for (let done = 0; done < text.length;) done += writeSync(file, text, done, text.length - done, done);
+  } finally { closeSync(file); }
+}
+
 /** actions/download-artifact gives each artifact a folder with its name, but not when it found only one. */
 export function giveFolder(folder, expected) {
   if (expected.length !== 1 || !existsSync(folder)) return;
@@ -66,8 +80,7 @@ function main(env) {
   }
   // SonarQube stops when a pattern for classes finds nothing, as in a change without Java
   for (const pattern of ['sonar.java.binaries', 'sonar.java.test.binaries'].flatMap((key) => setting(settings, key))) mkdirSync(pattern.replace('**', 'none'), { recursive: true });
-  const web = join(HANDED_OVER, 'sonar-web', 'lcov.info');
-  if (existsSync(web)) writeFileSync(web, fromTheTop(readFileSync(web, 'utf8'), 'web'));
+  rewrite(join(HANDED_OVER, 'sonar-web', 'lcov.info'), (lcov) => fromTheTop(lcov, 'web'));
   console.log(`Not built in this run, so without coverage: ${unbuilt.join(', ') || 'none'}`);
   if (env.GITHUB_OUTPUT) appendFileSync(env.GITHUB_OUTPUT, `uncovered=${exclusions.join(',')}\n`);
   return 0;
