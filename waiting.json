@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T21:04:55.044Z",
+  "at": "2026-12-31T21:05:43.310Z",
   "limit": null,
   "tickets": [
     {
@@ -392,13 +392,11 @@
       "repo": "volan",
       "issue": 299,
       "title": "A menu at the side or at the bottom, and a page for signing in, in the new look",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #404",
-      "also": [
-        "PR #404 is approved and waits to be merged; 2 tickets wait for its files"
-      ],
-      "state": "[\"running\",null,null,404,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T21:03:20.644Z"
+      "kind": "pr",
+      "reason": "PR #404 is approved and waits to be merged; 2 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,404,null,null,null,null,null]",
+      "since": "2026-12-31T21:05:43.310Z"
     },
     {
       "repo": "volan",
