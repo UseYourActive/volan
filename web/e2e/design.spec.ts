@@ -54,6 +54,11 @@ test('the detector finds planted faults on our own page, and the report refuses 
     plant(box, 'p', 'long', 'width:1000px;font-size:14px', long.repeat(6));
   });
 
+  // The detector itself, without what e2e/overlooked.ts adds
+  const found = await detect(page, devtools);
+  for (const [antipattern, selector] of Object.entries(PLANTED))
+    expect(found).toContainEqual(expect.objectContaining({ antipattern, selector: expect.stringContaining(selector) }));
+
   const folder = info.outputPath('measured');
   await measure(page, devtools, info, 'planted', folder);
   const report = judged(folder, info);
@@ -86,13 +91,111 @@ for (const [name, value] of [
       [name, value] as const,
     );
 
+    // So the detector does not see it, and the report has to name the mark
+    expect((await detect(page, devtools)).map((f) => f.antipattern)).not.toContain('tiny-text');
     const folder = info.outputPath('measured');
     await measure(page, devtools, info, 'hidden', folder);
     const report = judged(folder, info);
     expect(report.status).toBe(1);
-    expect(report.stderr).not.toContain('tiny-text blocks'); // so only the search for the mark can refuse it
     const refused = report.stderr.split('\n').find((line) => line.includes('hides itself from the detector')) ?? '';
     expect(refused).toContain(`<p ${name}="${value}"`);
     for (const scheme of ['light', 'dark']) expect(refused).toContain(`hidden (${info.project.name}, ${scheme})`);
+  });
+}
+
+const SENTENCE = 'Text that is much too small to be read on a phone in the sun.';
+const LONG = 'The eye loses the start of the next line when a line of text goes on and on like this one does. '.repeat(
+  6,
+);
+
+// The detector passes over these because of a name or a role; e2e/overlooked.ts has to find them
+const OVERLOOKED: { what: string; rule: string; wrapper: Record<string, string>; css: string; text: string }[] = [
+  {
+    what: 'small text named paper-preview',
+    rule: 'tiny-text',
+    wrapper: { class: 'paper-preview' },
+    css: 'font-size:10px',
+    text: SENTENCE,
+  },
+  {
+    what: 'small text named postcode',
+    rule: 'tiny-text',
+    wrapper: { class: 'postcode' },
+    css: 'font-size:8px',
+    text: SENTENCE,
+  },
+  {
+    what: 'text of 11 px named label',
+    rule: 'tiny-text',
+    wrapper: { class: 'label' },
+    css: 'font-size:11px',
+    text: SENTENCE,
+  },
+  {
+    what: 'small text hidden from screen readers',
+    rule: 'tiny-text',
+    wrapper: { 'aria-hidden': 'true' },
+    css: 'font-size:10px',
+    text: SENTENCE,
+  },
+  {
+    what: 'a small word named car-code',
+    rule: 'undersized-ui-text',
+    wrapper: { class: 'car-code' },
+    css: 'font-size:10px',
+    text: 'Two words',
+  },
+  {
+    what: 'long lines named legal',
+    rule: 'line-length',
+    wrapper: { class: 'legal' },
+    css: 'width:1000px;font-size:14px',
+    text: LONG,
+  },
+  {
+    what: 'a card in a card in a dialog',
+    rule: 'nested-cards',
+    wrapper: { role: 'dialog', 'aria-modal': 'true' },
+    css: '',
+    text: '',
+  },
+];
+for (const { what, rule, wrapper, css, text } of OVERLOOKED) {
+  test(`the report refuses what the detector passes over: ${what}`, async ({ page, devtools }, info) => {
+    await page.goto('/app/');
+    await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
+    await page.evaluate(
+      ({ attributes, style, words }) => {
+        const add = (parent: Element, tag: string, id: string, look: string, content = '') => {
+          const element = document.createElement(tag);
+          element.id = `planted-${id}`;
+          element.style.cssText = look;
+          element.textContent = content;
+          parent.append(element);
+          return element;
+        };
+        const around = add(document.querySelector('main')!, 'div', 'around', 'background:#ffffff;color:#222222');
+        for (const [name, value] of Object.entries(attributes)) around.setAttribute(name, value);
+        if (words) return void add(around, 'p', 'fault', style, words);
+        const card = 'padding:16px;border:1px solid #888888;border-radius:8px';
+        const outer = add(around, 'section', 'outer', card);
+        add(outer, 'h2', 'outer-title', 'font-size:18px', 'Insurance');
+        const inner = add(outer, 'div', 'fault', card);
+        add(inner, 'p', 'inner-text', 'font-size:16px', 'A frame inside a frame for one and the same thing.');
+      },
+      { attributes: wrapper, style: css, words: text },
+    );
+
+    // When this fails, a newer detector has learned to see it
+    expect((await detect(page, devtools)).map((f) => f.antipattern)).not.toContain(rule);
+    const folder = info.outputPath('measured');
+    await measure(page, devtools, info, 'overlooked', folder);
+    const report = judged(folder, info);
+    expect(report.status).toBe(1);
+    const refused = report.stderr
+      .split('\n')
+      .find((l) => l.includes(`${rule} blocks: `) && l.includes('#planted-fault'));
+    for (const scheme of ['light', 'dark'])
+      expect(refused, report.stderr).toContain(`overlooked (${info.project.name}, ${scheme})`);
   });
 }

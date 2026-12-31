@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { createServer, type AddressInfo } from 'node:net';
 import { join } from 'node:path';
 import type { Page, TestInfo } from '@playwright/test';
+import { overlooked } from './overlooked';
 import { measured, standsStill, test as base } from './pages';
 
 /** One thing the detector found on an open page. */
@@ -104,7 +105,9 @@ export async function measure(
     await page.emulateMedia({ colorScheme: scheme });
     await standsStill(page);
     const view = { name, path: new URL(page.url()).pathname, signedIn, width: info.project.name, scheme };
-    const result = { ...view, silenced: await silenced(page), findings: await detect(page, devtools) };
+    const found = await detect(page, devtools);
+    const findings = [...found, ...(await overlooked(page, found))];
+    const result = { ...view, silenced: await silenced(page), findings };
     writeFileSync(join(folder, `${name}-${info.project.name}-${scheme}.json`), JSON.stringify(result));
   }
   if (!isDark) await page.emulateMedia({ colorScheme: 'light' });

@@ -6,10 +6,11 @@
 
 /** @type {Record<string, ['block' | 'hint' | 'off', string]>} */
 export const RULES = {
-  // The four faults that refuse a pull request; e2e/design.spec.ts plants each of them
+  // The four faults that refuse a pull request; e2e/design.spec.ts plants each of them.
+  // e2e/overlooked.ts adds the places that the detector passes over because of a name or a role
   'low-contrast': ['block', 'D2.3: text reaches 4.5:1, large text 3:1, in light and in dark'],
-  'tiny-text': ['block', 'D3.1: sizes come from the theme, and nothing to read there is below 12 px'],
-  'undersized-ui-text': ['block', 'D3.1: the same fault as tiny-text, for links, buttons, labels, table cells and other short texts: below 11 px'],
+  'tiny-text': ['block', 'D3.1: sizes come from the theme, and no text of more than 20 characters is below 12 px'],
+  'undersized-ui-text': ['block', 'D3.1: the same fault as tiny-text, for links, buttons, labels and other short texts: below 11 px'],
   'nested-cards': ['block', 'The end of the design guide refuses cards inside cards'],
   'line-length': ['block', 'D3.3: lines of text are at most var(--reading) wide'],
 
