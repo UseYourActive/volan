@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:25:45.871Z",
+  "at": "2026-12-31T17:26:33.843Z",
   "limit": null,
   "tickets": [
     {
@@ -381,10 +381,10 @@
       "issue": 281,
       "title": "Fields that may stay empty say so, and the plate has a real-looking example",
       "kind": "pr",
-      "reason": "PR #323 is approved and waits to be merged; 2 tickets wait for its files",
+      "reason": "PR #323 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,323,null,null,null,null,null]",
-      "since": "2026-12-31T17:25:45.871Z"
+      "state": "[\"pr\",\"checks\",null,323,null,null,null,null,null]",
+      "since": "2026-12-31T17:26:33.843Z"
     },
     {
       "repo": "volan",
