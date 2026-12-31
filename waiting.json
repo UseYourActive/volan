@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T00:35:48.733Z",
+  "at": "2026-12-31T00:36:38.738Z",
   "limit": null,
   "tickets": [
     {
@@ -24,23 +24,13 @@
     },
     {
       "repo": "volan",
-      "issue": 25,
-      "title": "[deps] Hold mermaid at 11 until vitepress-plugin-mermaid supports 12 or later",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T00:35:48.733Z"
-    },
-    {
-      "repo": "volan",
       "issue": 27,
       "title": "Put the deadlines of a car into the calendar of the phone",
-      "kind": "next",
-      "reason": "next: idea-judge starts for the idea judge",
+      "kind": "running",
+      "reason": "running: idea-judge",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"idea-judge\",\"run\"]",
-      "since": "2026-12-31T00:35:48.733Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"idea-judge\",null]",
+      "since": "2026-12-31T00:36:38.738Z"
     },
     {
       "repo": "volan",
@@ -146,11 +136,11 @@
       "repo": "volan",
       "issue": 38,
       "title": "Keycloak gives the tokens that volan accepts",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T00:35:48.733Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T00:36:38.738Z"
     },
     {
       "repo": "volan",
@@ -306,11 +296,11 @@
       "repo": "volan",
       "issue": 54,
       "title": "A route may allow a larger body",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #38: `api-gateway/tools/gateway/try.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T00:35:48.733Z"
+      "state": "[\"same-file\",null,\"api-gateway/tools/gateway/try.mjs\",null,38,null,null,null,null]",
+      "since": "2026-12-31T00:36:38.738Z"
     },
     {
       "repo": "volan",
