@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T16:33:07.869Z",
+  "at": "2026-12-31T16:33:52.749Z",
   "limit": null,
   "tickets": [
     {
@@ -97,10 +97,10 @@
       "issue": 70,
       "title": "Sign in from the app through the browser of the phone",
       "kind": "pr",
-      "reason": "PR #284 is approved and waits to be merged; 2 tickets wait for its files",
+      "reason": "PR #284 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,284,null,null,null,null,null]",
-      "since": "2026-12-31T16:33:07.869Z"
+      "state": "[\"pr\",\"checks\",null,284,null,null,null,null,null]",
+      "since": "2026-12-31T16:33:52.749Z"
     },
     {
       "repo": "volan",
@@ -410,11 +410,14 @@
       "repo": "volan",
       "issue": 285,
       "title": "Lists of car makes and models in the service",
-      "kind": "pr",
-      "reason": "PR #309 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,309,null,null,null,null,null]",
-      "since": "2026-12-31T16:26:22.873Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"no-free-place\",null,null,309,null,null,null,null,null]",
+      "since": "2026-12-31T16:33:52.749Z"
     },
     {
       "repo": "volan",
@@ -580,11 +583,11 @@
       "repo": "volan",
       "issue": 314,
       "title": "Every environment uses the feed of events, without AWS",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T16:33:07.869Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T16:33:52.749Z"
     },
     {
       "repo": "volan",
