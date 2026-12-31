@@ -12,6 +12,7 @@ const realmText = file('base/realm-volan.json');
 const realm = JSON.parse(realmText);
 const web = realm.clients.find((c) => c.clientId === 'web');
 const trips = realm.clients.find((c) => c.clientId === 'trips');
+const android = realm.clients.find((c) => c.clientId === 'android');
 
 test('the image has a version and a digest', () => {
   assert.match(imageOf(file('base/kustomization.yaml')), /^quay\.io\/keycloak\/keycloak:\d+\.\d+\.\d+@sha256:[0-9a-f]{64}$/);
@@ -125,7 +126,7 @@ test('Google, invitations and trips are offered only with their values', () => {
 });
 
 test('trips is a service that may only read events: its secret is its only way in, and nobody else may have the role', () => {
-  assert.deepEqual(realm.clients.map((c) => c.clientId), ['web', 'invitations', 'trips', 'admin-cli']);
+  assert.deepEqual(realm.clients.map((c) => c.clientId), ['web', 'android', 'invitations', 'trips', 'admin-cli']);
   const { protocolMappers, name, ...settings } = trips;
   assert.deepEqual(settings, {
     clientId: 'trips', protocol: 'openid-connect', enabled: '${TRIPS_ENABLED:false}', publicClient: false, secret: '${TRIPS_CLIENT_SECRET}', serviceAccountsEnabled: true,
@@ -134,9 +135,36 @@ test('trips is a service that may only read events: its secret is its only way i
     attributes: { 'backchannel.logout.session.required': 'true', 'backchannel.logout.revoke.offline.tokens': 'false', 'post.logout.redirect.uris': '+' },
   });
   assert.deepEqual(protocolMappers, web.protocolMappers); // garage reads both tokens the same way
-  assert.deepEqual(realm.scopeMappings, [{ client: 'web', roles: ['member'] }, { client: 'trips', roles: ['events-reader'] }]);
+  assert.deepEqual(realm.scopeMappings, [{ client: 'web', roles: ['member'] }, { client: 'android', roles: ['member'] }, { client: 'trips', roles: ['events-reader'] }]);
   assert.deepEqual(realm.roles.realm.map((r) => [r.name, r.composites]), [['member', undefined], ['events-reader', undefined], ['default-roles-volan', undefined]]);
   assert.match(file('base/sign-in.yaml'), /name: TRIPS_CLIENT_SECRET\n\s+valueFrom: \{ secretKeyRef: \{ name: sign-in-trips, key: client-secret, optional: true \} \}/);
+});
+
+test('the app has only code with PKCE, its own address and the rights of web, and it alone may stay signed in', () => {
+  const { protocolMappers, name, redirectUris, ...settings } = android;
+  assert.deepEqual(settings, { // no baseUrl: Keycloak does not start with one that is no web address
+    clientId: 'android', protocol: 'openid-connect', publicClient: true, standardFlowEnabled: true, implicitFlowEnabled: false, directAccessGrantsEnabled: false,
+    serviceAccountsEnabled: false, consentRequired: false, fullScopeAllowed: false, webOrigins: [],
+    // The last three as for trips: Keycloak adds others at the import than through its interface
+    attributes: { 'pkce.code.challenge.method': 'S256', 'backchannel.logout.session.required': 'true', 'backchannel.logout.revoke.offline.tokens': 'false', 'post.logout.redirect.uris': '+' },
+    defaultClientScopes: ['basic'], optionalClientScopes: ['profile', 'offline_access'],
+  });
+  const [audience, roles, ...more] = protocolMappers;
+  assert.deepEqual([audience, roles], web.protocolMappers); // the services read both tokens the same way
+  assert.deepEqual(more.map((m) => m.config), [{ role: 'offline_access', 'new.role.name': 'keycloak.offline_access' }]); // so that it is not among the roles of the token
+  assert.deepEqual(realm.clients.filter((c) => [c.defaultClientScopes, c.optionalClientScopes].flat().includes('offline_access')).map((c) => c.clientId), ['android']);
+  assert.ok(![...realm.defaultDefaultClientScopes, ...realm.defaultOptionalClientScopes].includes('offline_access'));
+});
+
+test('60 days without use end the sign-in of the app, and a refresh token works once', () => {
+  assert.deepEqual([realm.offlineSessionIdleTimeout, realm.revokeRefreshToken, realm.refreshTokenMaxReuse], [60 * 24 * 60 * 60, true, 0]);
+});
+
+test('the test build of the app may come back only in the environment local', () => {
+  assert.deepEqual(android.redirectUris, ['com.volan.app:/signed-in', '${ANDROID_TEST_RETURN:com.volan.app:/signed-in}']); // without a value the same address twice
+  const files = execFileSync('git', ['grep', '--files-with-matches', '--fixed-strings', '-e', 'com.volan.app.test', '-e', 'ANDROID_TEST_RETURN=', '--', 'sign-in', 'apps', 'bootstrap'], { cwd: root, encoding: 'utf8' }).trim().split('\n');
+  assert.deepEqual(files, ['sign-in/overlays/local/addresses.env']);
+  assert.equal(settingsOf(file('overlays/local/addresses.env')).ANDROID_TEST_RETURN, 'com.volan.app.test:/signed-in');
 });
 
 test('cookies go only to their path, and end', () => {
