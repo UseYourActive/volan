@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T21:49:44.535Z",
+  "at": "2026-12-31T21:50:27.794Z",
   "limit": null,
   "tickets": [
     {
@@ -56,11 +56,11 @@
       "repo": "volan",
       "issue": 71,
       "title": "The app shows what ends next and the cars, also without a connection",
-      "kind": "next",
-      "reason": "next: designer starts for its mockup",
+      "kind": "running",
+      "reason": "running: designer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"designer\",\"run\"]",
-      "since": "2026-12-31T21:49:44.535Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"designer\",null]",
+      "since": "2026-12-31T21:50:27.794Z"
     },
     {
       "repo": "volan",
@@ -352,11 +352,11 @@
       "repo": "volan",
       "issue": 296,
       "title": "The kilometres of an inspection count for the cost per 100 km",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T21:49:44.535Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T21:50:27.794Z"
     },
     {
       "repo": "volan",
@@ -854,11 +854,11 @@
       "repo": "volan",
       "issue": 412,
       "title": "Page: what ends next, over all cars",
-      "kind": "next",
-      "reason": "next: designer starts for its mockup",
+      "kind": "running",
+      "reason": "running: designer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"designer\",\"run\"]",
-      "since": "2026-12-31T21:49:44.535Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"designer\",null]",
+      "since": "2026-12-31T21:50:27.794Z"
     },
     {
       "repo": "volan",
@@ -875,10 +875,10 @@
       "issue": 419,
       "title": "Reading a CSV file skips separators it does not have, so the test with 5 MB of quotes is reliable",
       "kind": "pr",
-      "reason": "PR #420 is approved and waits to be merged; no ticket waits for its files",
+      "reason": "PR #420 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,420,null,null,null,null,null]",
-      "since": "2026-12-31T21:41:51.371Z"
+      "state": "[\"pr\",\"checks\",null,420,null,null,null,null,null]",
+      "since": "2026-12-31T21:50:27.794Z"
     }
   ]
 }
