@@ -179,11 +179,11 @@ export class Draft {
     }
 
     .told {
-      margin-bottom: var(--space-2);
+      margin-bottom: var(--space-1);
     }
 
     button {
-      margin-bottom: var(--space-3);
+      margin-bottom: var(--space-2);
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

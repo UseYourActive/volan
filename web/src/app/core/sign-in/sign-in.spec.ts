@@ -210,4 +210,52 @@ describe('SignIn', () => {
     expect(signIn.state()).toBe('signed-out');
     expect(signIn.token()).toBeNull();
   });
+
+  describe('what was typed into forms', () => {
+    const ANNAS = 'draft:anna:car';
+    /** Signed in as Anna, with a draft of hers and something that is no draft. */
+    const signedIn = async () => {
+      sessionStorage.setItem(ANNAS, 'typed');
+      sessionStorage.setItem('other', 'stays');
+      vi.spyOn(UserManager.prototype, 'signinRedirectCallback').mockResolvedValue(user());
+      const addUserLoaded = vi.fn<(renewed: (user: never) => void) => void>();
+      const events = { addUserLoaded, addAccessTokenExpired: vi.fn(), addAccessTokenExpiring: vi.fn() };
+      vi.spyOn(UserManager.prototype, 'events', 'get').mockReturnValue(events as never);
+      at('/signed-in?code=1');
+      const signIn = TestBed.inject(SignIn);
+      await signIn.start();
+      const renew = (changes = {}) => addUserLoaded.mock.calls[0]?.[0](user(changes));
+      return { signIn, renew };
+    };
+    const left = () => Object.keys(sessionStorage).filter((key) => key.startsWith('draft:'));
+
+    it('stays when the same person signs in, is renewed silently, and when the time is over', async () => {
+      const { signIn, renew } = await signedIn();
+      expect([signIn.drafts(), left()]).toEqual(['draft:anna:', [ANNAS]]);
+      renew();
+      expect(left()).toEqual([ANNAS]);
+      signIn.expire();
+      expect([signIn.drafts(), left()]).toEqual(['draft:anna:', [ANNAS]]);
+    });
+
+    it.each(['ben', 'ann', 'anna:car', 'anna%'])('is deleted when somebody else is signed in: %s', async (sub) => {
+      const { signIn, renew } = await signedIn();
+      renew({ profile: { sub } });
+      expect(left()).toEqual([]);
+      expect(signIn.drafts()).toBe(`draft:${encodeURIComponent(sub)}:`);
+      expect(sessionStorage.getItem('other')).toBe('stays');
+    });
+
+    it.each([
+      ['answers', () => Promise.resolve()],
+      ['does not answer', () => Promise.reject(new Error('away'))],
+      ['has not answered yet', () => new Promise<void>(() => undefined)],
+    ])('is deleted at once on signing out, and nothing new is kept, when the sign-in %s', async (_, reply) => {
+      vi.spyOn(UserManager.prototype, 'signoutRedirect').mockImplementation(reply);
+      const { signIn } = await signedIn();
+      void signIn.signOut();
+      expect([signIn.drafts(), left()]).toEqual([null, []]);
+      expect(sessionStorage.getItem('other')).toBe('stays');
+    });
+  });
 });

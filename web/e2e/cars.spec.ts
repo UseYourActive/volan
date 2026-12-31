@@ -720,6 +720,7 @@ test('a kept car in Bulgarian', async ({ page }) => {
   await page.reload();
   await expect(page.getByText('Запазихме въведеното.')).toBeVisible();
   await expect(page.getByLabel('Име')).toHaveValue('Семейна кола');
+  await expect(page.getByRole('button', { name: 'Добави колата' })).toBeInViewport({ ratio: 1 });
   await looksRight(page);
   await page.getByRole('button', { name: 'Изтрий въведеното' }).click();
   await expect(page.getByRole('dialog', { name: 'Да бъде ли изтрито въведеното?' })).toBeVisible();

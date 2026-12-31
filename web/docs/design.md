@@ -78,7 +78,7 @@ Fill this in first; everything below follows from it.
 - **D7.1** Every field has a visible name; an example stands below it, not inside. *Check:* is the field clear when it is filled?
 - **D7.2** A wrong value is explained at the field: what to write, not "invalid". *Check:* type nonsense.
 - **D7.3** The button can always be pressed; pressing it shows what is missing and moves there. A button that is grey for an unknown reason helps nobody. *Check:* press it on an empty form.
-- **D7.4** Nothing typed is ever lost, also after a refusal. *Check:* the browser test.
+- **D7.4** Nothing typed is ever lost, also after a refusal, and in a form for something new also after the sign-in ran out. *Check:* the browser test `cars`, "a new car is there again after the sign-in ran out".
 - **D7.5** Enter sends the form. *Check:* the test with the keyboard.
 
 ## D8. Messages
