@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:46:21.437Z",
+  "at": "2026-12-31T04:47:31.039Z",
   "limit": null,
   "tickets": [
     {
@@ -246,13 +246,11 @@
       "repo": "volan",
       "issue": 63,
       "title": "The app starts on an emulator in the checks",
-      "kind": "running",
-      "reason": "running: platform-engineer on PR #157",
-      "also": [
-        "PR #157 is being changed"
-      ],
-      "state": "[\"running\",null,null,157,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T04:23:00.454Z"
+      "kind": "pr",
+      "reason": "PR #157 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,157,null,null,null,null,null]",
+      "since": "2026-12-31T04:47:31.039Z"
     },
     {
       "repo": "volan",
@@ -571,20 +569,20 @@
       "issue": 135,
       "title": "[deps] Keep jOOQ at 3.20.3 until quarkus-jooq moves (update to 3.20.21)",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T04:39:24.515Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T04:47:31.039Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T04:39:24.515Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T04:47:31.039Z"
     },
     {
       "repo": "volan",
@@ -631,10 +629,10 @@
       "issue": 147,
       "title": "[deps] Keep jOOQ at 3.20.3, the version quarkus-jooq 2.2.0 is paired with",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T04:39:24.515Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T04:47:31.039Z"
     },
     {
       "repo": "volan",
@@ -681,20 +679,20 @@
       "issue": 167,
       "title": "[deps] Hold jOOQ at 3.20.3 until quarkus-jooq moves with it",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T04:46:21.437Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T04:47:31.039Z"
     },
     {
       "repo": "volan",
       "issue": 168,
       "title": "The emulator job finds all its libraries in the cache of Gradle",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for the ticket writer",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T04:46:21.437Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T04:47:31.039Z"
     }
   ]
 }
