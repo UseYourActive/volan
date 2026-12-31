@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T16:45:49.432Z",
+  "at": "2026-12-31T16:46:32.775Z",
   "limit": null,
   "tickets": [
     {
@@ -673,31 +673,31 @@
       "repo": "volan",
       "issue": 328,
       "title": "Fix SonarQube rule javascript:S2970: Complete this assertion; 'expect' doesn't assert anything by itself.",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
+      "kind": "no-free-place",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T16:45:49.432Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T16:46:32.775Z"
     },
     {
       "repo": "volan",
       "issue": 329,
       "title": "Fix SonarQube rule javascript:S2189: 'toMerge' is not modified in this loop.",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
+      "kind": "no-free-place",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T16:45:49.432Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T16:46:32.775Z"
     },
     {
       "repo": "volan",
       "issue": 330,
       "title": "Fix SonarQube rule jssecurity:S5131: Reflected XSS via unsanitized user input",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
+      "kind": "no-free-place",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T16:45:49.432Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T16:46:32.775Z"
     }
   ]
 }
