@@ -6,7 +6,7 @@
     "node": ">=24.15"
   },
   "scripts": {
-    "gen": "openapi-typescript api-management/used/orders-v1/openapi.yaml -o src/app/core/api/generated/orders-v1.ts --alphabetize",
+    "gen": "openapi-typescript api-management/used/orders-v1/openapi.yaml -o src/app/core/api/generated/orders-v1.ts --alphabetize && openapi-typescript api-management/used/garage-v1/openapi.yaml -o src/app/core/api/generated/garage-v1.ts --alphabetize",
     "start": "npm run -s gen && node localdeployment/local.mjs dev",
     "format": "prettier --write \"src/**/*.{ts,html,scss}\" \"e2e/**/*.ts\"",
     "lint": "npm run -s gen && node tools/web/check.mjs && prettier --check \"src/**/*.{ts,html,scss}\" \"e2e/**/*.ts\" && tsc -p tsconfig.e2e.json && eslint --max-warnings 0 src e2e playwright.config.ts",
@@ -42,7 +42,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.1",
-    "@types/node": "^26.6.12",
+    "@types/node": "^24.19.5",
     "@vitest/coverage-v8": "^5.1.2",
     "angular-eslint": "^22.9.0",
     "eslint": "^10.17.0",

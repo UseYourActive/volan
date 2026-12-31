@@ -1,6 +1,6 @@
 // The service on this computer.
 //   node localdeployment/local.mjs up              builds the images and starts everything (after: mvn package)
-//   node localdeployment/local.mjs token anna      a token for a customer; add "support" for the other role
+//   node localdeployment/local.mjs token anna      a token for a member and customer; add "support" for the other role of the example
 //   node localdeployment/local.mjs fill orders.jsonl   orders of the generator, see fill.mjs
 //   node localdeployment/local.mjs down            stops everything and removes its data
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -29,11 +29,12 @@ function makeKey() {
   writeFileSync(KEY, privateKey.export({ type: 'pkcs8', format: 'pem' }), { mode: 0o600 });
 }
 
+/** Whoever is here is invited, so everybody is a member; the other role is for the example. */
 export function token(user, role = 'customer', now = Math.floor(Date.now() / 1000)) {
   const part = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
   const text = `${part({ alg: 'RS256', typ: 'JWT', kid: 'local' })}.${part({
     iss: 'https://local-identity', aud: 'volan', sub: user, preferred_username: user,
-    iat: now, exp: now + 3600, realm_access: { roles: [role] },
+    iat: now, exp: now + 3600, realm_access: { roles: [role, 'member'] },
   })}`;
   return `${text}.${sign('RSA-SHA256', Buffer.from(text), createPrivateKey(readFileSync(KEY))).toString('base64url')}`;
 }

@@ -1,0 +1,43 @@
+<div class="title-row">
+  <h1>{{ t().cars.title }}</h1>
+  <a matButton="filled" routerLink="/cars/new">{{ t().cars.create }}</a>
+</div>
+<p role="status" class="added">{{ added() ? t().cars.added(added()) : '' }}</p>
+@if (cars(); as all) {
+  @if (all.length) {
+    <div class="table-frame">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{{ t().cars.name }}</th>
+            <th scope="col">{{ t().cars.plate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (car of all; track car.carId) {
+            <tr>
+              <td class="name">{{ car.name }}</td>
+              @if (car.plate) {
+                <td class="plate">{{ car.plate }}</td>
+              } @else {
+                <td class="none">{{ t().cars.noPlate }}</td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p role="status">{{ t().cars.shown(all.length) }}</p>
+  } @else {
+    <p>{{ t().cars.empty }}</p>
+  }
+}
+@if (problem()) {
+  <app-problem [error]="problem()" canRepeat (again)="load()" />
+} @else if (loading() && !cars()) {
+  <app-loading [text]="t().cars.loading" />
+} @else if (after()) {
+  <button matButton="outlined" type="button" [disabled]="loading()" disabledInteractive (click)="load()">
+    {{ t().cars.more }}
+  </button>
+}

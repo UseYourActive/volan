@@ -10,6 +10,12 @@ const title = (of: (texts: Texts) => string) => () => {
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'orders' },
+  { path: 'cars', title: title((t) => t.cars.title), loadComponent: () => import('./features/cars/cars-page') },
+  {
+    path: 'cars/new',
+    title: title((t) => t.newCar.title),
+    loadComponent: () => import('./features/cars/new-car-page'),
+  },
   { path: 'orders', title: title((t) => t.orders.title), loadComponent: () => import('./features/orders/orders-page') },
   {
     path: 'orders/new',
