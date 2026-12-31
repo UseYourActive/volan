@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T00:34:13.452Z",
+  "at": "2026-12-31T00:34:54.991Z",
   "limit": null,
   "tickets": [
     {
@@ -36,11 +36,13 @@
       "repo": "volan",
       "issue": 25,
       "title": "[deps] Hold mermaid at 11 until vitepress-plugin-mermaid supports 12 or later",
-      "kind": "next",
-      "reason": "next: security-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,26,null,null,null,\"security-reviewer\",\"run\"]",
-      "since": "2026-12-31T00:34:13.452Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #26",
+      "also": [
+        "PR #26 is being changed"
+      ],
+      "state": "[\"running\",null,null,26,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T00:34:54.991Z"
     },
     {
       "repo": "volan",
@@ -66,11 +68,11 @@
       "repo": "volan",
       "issue": 29,
       "title": "Add a car and see it in the list",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
+      "kind": "same-file",
+      "reason": "same file as PR #11: `web/package.json`",
       "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T00:33:23.114Z"
+      "state": "[\"same-file\",null,\"web/package.json\",11,null,null,null,null,null]",
+      "since": "2026-12-31T00:34:54.991Z"
     },
     {
       "repo": "volan",
