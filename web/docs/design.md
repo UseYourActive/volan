@@ -26,41 +26,53 @@ Fill this in first; everything below follows from it.
 
 - **D2.1** Every colour is a role of the theme: `var(--mat-sys-…)`. *Check:* `npm run lint` finds others.
 - **D2.2** Colour never carries a meaning alone; a word stands next to it. *Check:* would you understand the page in grey?
-- **D2.3** Text reaches the contrast 4.5:1, a border of a field 3:1, light and dark. *Check:* the browser tests measure text.
+- **D2.3** Text reaches the contrast 4.5:1, text from 24 px on and a border of a field 3:1, light and dark. *Check:* the browser tests measure text, `theme.test.mjs` the roles.
+- **D2.4** The accent, `primary`, is only for what ends soon or has ended, for the main button of a page and for the plus button. A link, the focus, a chosen entry, a tick and a bar that moves have the colour of text. *Check:* `looksRight` finds every other place.
+- **D2.5** The accent is a text only from 24 px on; below that it has too little contrast. Small text beside it has the colour of text, with a mark in the accent: `border-inline-start: var(--line-of-urgent)`. *Check:* `looksRight`.
+- **D2.6** An error is not the accent: it is `error`, always beside a word that says what is wrong. *Check:* the picture of a wrong form.
 
 | Role | For |
 | --- | --- |
-| `primary` / `on-primary` | The main button, links, the focus |
-| `surface` / `on-surface` | The page and its text |
-| `surface-container` | The header, the head of a table |
+| `primary` / `on-primary` | The accent: only what D2.4 names |
+| `surface` / `on-surface` | The page with its header, and its text; also links and the focus |
+| `surface-container` | What is a little apart from the page: the list of a choice |
 | `on-surface-variant` | Text that helps |
 | `outline` / `outline-variant` | The border of a control / a line that only separates |
 | `error` / `error-container` | Something went wrong |
 
 ## D3. Type
 
-- **D3.1** Sizes come from the theme, for example `font: var(--mat-sys-title-small)`. No `font-size`. *Check:* `npm run lint`.
+- **D3.1** Sizes come from the theme, for example `font: var(--mat-sys-title-small)`. No `font-size`. Nothing is smaller than 14 px, also not the name above a field. *Check:* `npm run lint`; `looksRight` measures every text.
 - **D3.2** Sentence case everywhere, also on buttons: "Add a car". *Check:* read them.
 - **D3.3** Lines of text are at most `var(--reading)` wide. *Check:* the picture of the desktop.
 
-| Name | For |
-| --- | --- |
-| `headline-medium` | The title of a page, one per page |
-| `title-large` | The name of the application, the heading of a section of a page |
-| `title-small` | The head of a table, the name of a value |
-| `body-large` | Everything else |
+- **D3.4** Every text is in Sofia Sans, also a plain `<button>` or `<select>`, which would take the letters of the computer. *Check:* `looksRight`.
+- **D3.5** At most one large number per page: what matters most there. *Check:* count.
+
+| Name | Size | For |
+| --- | --- | --- |
+| `display-large` | 64 to 88 px | The one large number, in Sofia Sans Semi Condensed |
+| `headline-medium` | 28 px | The title of a page, one per page |
+| `title-large` | 22 px | The name of the application, the heading of a section of a page |
+| `body-large` | 16 px | Everything else |
+| `title-small`, `label-large` | 14 px | The head of a table, a button; the name of a value |
+| `body-small` | 14 px | The text below a field |
+
+The letters are files of the client in [`src/fonts`](../src/fonts), with their [licence](../public/sofia-sans-licence.txt), and are never asked of another server. They are the unchanged variable files of the packages `@fontsource-variable/sofia-sans` and `@fontsource-variable/sofia-sans-semi-condensed` 6.0.1: `latin`, `latin-ext` (not for the large number) and `cyrillic`, upright. A browser loads only the files whose letters are on the page. The theme gives all digits the same width.
 
 ## D4. Space
 
-- **D4.1** Distances are `--space-1` to `--space-4`. What belongs together is nearer than what does not. *Check:* `npm run lint`, then half close your eyes: do you see the groups?
+- **D4.1** Distances are `--space-1` to `--space-4`, all steps of 4 px; the edge of a phone is `--space-3`, 24 px. What belongs together is nearer than what does not. *Check:* `npm run lint`, then half close your eyes: do you see the groups?
 - **D4.2** On a phone nothing moves sideways except a wide table in its frame (`.table-frame`). *Check:* the browser tests measure it.
 - **D4.3** Everything to press is at least `--touch` high. *Check:* the picture of the phone.
 - **D4.4** Nothing to press or to read lies below the notch or the bar of the phone. Whatever is fixed to an edge of the window adds `--covered-top` or `--covered-bottom`; so do the texts that are there before the application runs. *Check:* the browser test `home-screen`.
+- **D4.5** Fine lines separate, not cards: `var(--line)` between rows and sections, and no frame around them. No shadow, no gradient, and no filled bar at the top. *Check:* the pictures.
+- **D4.6** Every corner is `var(--round)`, 4 px. *Check:* the pictures.
 
 ## D5. Tables and lists
 
 - **D5.1** More than five equal things are a table, not cards. *Check:* count.
-- **D5.2** Numbers are on the right, with digits of equal width (`class="number"`). *Check:* look down a column.
+- **D5.2** Numbers are on the right (`class="number"`); the theme gives digits equal width. *Check:* look down a column.
 - **D5.3** A list comes in pages with "Show more", and says how many are shown. *Check:* the test with many entries.
 - **D5.4** The link of a row has a name that is understood alone: "Family car", not "Open". *Check:* read only the links.
 
