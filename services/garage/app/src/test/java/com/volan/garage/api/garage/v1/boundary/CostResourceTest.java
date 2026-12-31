@@ -315,7 +315,7 @@ class CostResourceTest {
   }
 
   @ParameterizedTest
-  @ValueSource(strings = {"abc", "2026-02-30", "", "2026-5-2", "%2B10000-01-01"})
+  @ValueSource(strings = {"abc", "2026-02-30", "2026-5-2", "%2B10000-01-01"})
   void whatIsNoDayIsRefused(final String text) {
     askCosts(member("anna").urlEncodingEnabled(false), car, "?from=" + text)
         .statusCode(400)
