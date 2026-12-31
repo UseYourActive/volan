@@ -16,6 +16,7 @@ Open this when the checks of your pull request failed. `ci-ok` only sums up the 
 | `dependencies` | A new library with a known hole or a licence we do not allow | read the summary of the job; choose another version or library |
 | `build / test` | Format, a test, or the architecture | the build command in `AGENTS.md` |
 | `build / outside` | The image does not start, or behaves differently from the tests inside | start it locally, then run the tests from outside (`AGENTS.md`) |
+| `sonarqube` | The quality gate: a finding, copied lines or untested code among what you changed ([the limits](../../docs/quality/0001-new-code-passes-the-quality-gate-of-sonarqube.md)) | open the link at the end of the step; repair the code or add the test |
 | `gate-guard` | Fewer tests, a skipped test, a lower limit, a removed job | put back what was removed |
 | Everything within a minute | The pull request no longer fits a newer `main` | `git fetch origin main && git merge FETCH_HEAD` |
 | "Could not transfer", HTTP 429, "Failed to download action" | An outage, not your change | nothing to repair; say so in the summary |
@@ -32,6 +33,7 @@ node tools/checks/quick.mjs                     # the checks of what you changed
 
 - Repairing the last error line instead of the first failing step.
 - Lowering a limit, `@Disabled`, `it.skip` or `continue-on-error`: the gate guard refuses it.
+- Marking a finding of SonarQube as accepted or false, or leaving a folder out, to get past the quality gate. It is repaired in the code.
 - Deleting a test because behaviour changed on purpose. Change what it expects and say why in the commit.
 - Calling an unreliable test repaired after one green run. Run it ten times.
 
