@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:40:15.569Z",
+  "at": "2026-12-31T18:42:35.989Z",
   "limit": null,
   "tickets": [
     {
@@ -300,11 +300,11 @@
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "same-file",
-      "reason": "same file as PR #375: `tools/checks/service.test.mjs`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/checks/service.test.mjs\",375,null,null,null,null,null]",
-      "since": "2026-12-31T17:56:18.834Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T18:42:35.989Z"
     },
     {
       "repo": "volan",
@@ -340,11 +340,11 @@
       "repo": "volan",
       "issue": 244,
       "title": "Stay signed in when the access token ends, also after the page slept",
-      "kind": "same-file",
-      "reason": "same file as PR #368: `web/docs/requirements.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"web/docs/requirements.md\",368,null,null,null,null,null]",
-      "since": "2026-12-31T17:37:53.635Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T18:42:35.989Z"
     },
     {
       "repo": "volan",
@@ -614,16 +614,6 @@
     },
     {
       "repo": "volan",
-      "issue": 328,
-      "title": "Fix SonarQube rule javascript:S2970: Complete this assertion; 'expect' doesn't assert anything by itself.",
-      "kind": "pr",
-      "reason": "PR #375 is approved and waits to be merged; 1 ticket waits for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,375,null,null,null,null,null]",
-      "since": "2026-12-31T18:21:18.062Z"
-    },
-    {
-      "repo": "volan",
       "issue": 329,
       "title": "Fix SonarQube rule javascript:S2189: 'toMerge' is not modified in this loop.",
       "kind": "no-free-place",
@@ -674,23 +664,13 @@
     },
     {
       "repo": "volan",
-      "issue": 341,
-      "title": "The web client reads CSV files, with their days, numbers and leva",
-      "kind": "pr",
-      "reason": "PR #368 is approved and waits to be merged; 1 ticket waits for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,368,null,null,null,null,null]",
-      "since": "2026-12-31T18:31:15.822Z"
-    },
-    {
-      "repo": "volan",
       "issue": 342,
       "title": "Take over fuel from a CSV file: choose columns, look, confirm",
       "kind": "waits-for",
-      "reason": "waits for ticket #338, #339, #341, #298",
+      "reason": "waits for ticket #338, #339, #298",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[338,339,341,298],null,null,null]",
-      "since": "2026-12-31T17:12:44.803Z"
+      "state": "[\"waits-for\",null,null,null,null,[338,339,298],null,null,null]",
+      "since": "2026-12-31T18:42:35.989Z"
     },
     {
       "repo": "volan",
