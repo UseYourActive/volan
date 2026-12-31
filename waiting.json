@@ -1,26 +1,16 @@
 {
-  "at": "2026-12-31T04:27:56.438Z",
+  "at": "2026-12-31T04:28:51.727Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
-      "issue": 29,
-      "title": "Add a car and see it in the list",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T04:27:56.438Z"
-    },
-    {
-      "repo": "volan",
       "issue": 30,
       "title": "Open a car and change it",
-      "kind": "waits-for",
-      "reason": "waits for ticket #29",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[29],null,null,null]",
-      "since": "2026-12-31T00:33:23.114Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T04:28:51.727Z"
     },
     {
       "repo": "volan",
@@ -97,10 +87,10 @@
       "issue": 41,
       "title": "Start the whole project with Keycloak",
       "kind": "waits-for",
-      "reason": "waits for ticket #29, #150",
+      "reason": "waits for ticket #150",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[29,150],null,null,null]",
-      "since": "2026-12-31T03:26:00.941Z"
+      "state": "[\"waits-for\",null,null,null,null,[150],null,null,null]",
+      "since": "2026-12-31T04:28:51.727Z"
     },
     {
       "repo": "volan",
@@ -278,14 +268,11 @@
       "repo": "volan",
       "issue": 65,
       "title": "CodeQL also reads the code of the app",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #161",
-      "also": [
-        "no free place for its next run for a review",
-        "no free place for its next run for a review"
-      ],
-      "state": "[\"running\",null,null,161,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T04:25:13.373Z"
+      "kind": "next",
+      "reason": "next: examiner starts for a review",
+      "also": [],
+      "state": "[\"next\",null,null,161,null,null,null,\"examiner\",\"run\"]",
+      "since": "2026-12-31T04:28:51.727Z"
     },
     {
       "repo": "volan",
@@ -302,10 +289,10 @@
       "issue": 67,
       "title": "Calls of the app are generated from the contract",
       "kind": "waits-for",
-      "reason": "waits for ticket #66, #29",
+      "reason": "waits for ticket #66",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[66,29],null,null,null]",
-      "since": "2026-12-31T00:47:54.114Z"
+      "state": "[\"waits-for\",null,null,null,null,[66],null,null,null]",
+      "since": "2026-12-31T04:28:51.727Z"
     },
     {
       "repo": "volan",
@@ -322,10 +309,10 @@
       "issue": 69,
       "title": "The played sign-in also serves the app",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T04:27:56.438Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T04:28:51.727Z"
     },
     {
       "repo": "volan",
@@ -431,11 +418,11 @@
       "repo": "volan",
       "issue": 80,
       "title": "The service knows the phones of a person",
-      "kind": "waits-for",
-      "reason": "waits for ticket #29",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[29],null,null,null]",
-      "since": "2026-12-31T00:48:40.115Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T04:28:51.727Z"
     },
     {
       "repo": "volan",
@@ -522,10 +509,10 @@
       "issue": 94,
       "title": "[deps] Keep @types/node at 24 in web while Node 24.15 is supported",
       "kind": "pr",
-      "reason": "PR #156 is approved and waits to be merged; 4 tickets wait for its files",
+      "reason": "PR #156 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,156,null,null,null,null,null]",
-      "since": "2026-12-31T04:23:00.454Z"
+      "state": "[\"pr\",\"checks\",null,156,null,null,null,null,null]",
+      "since": "2026-12-31T04:28:51.727Z"
     },
     {
       "repo": "volan",
@@ -594,10 +581,10 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "same-file",
-      "reason": "same file as PR #156: `agents/held-updates.json`",
+      "reason": "same file as PR #162: `tools/ci/changed-parts.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",156,null,null,null,null,null]",
-      "since": "2026-12-31T04:03:20.622Z"
+      "state": "[\"same-file\",null,\"tools/ci/changed-parts.mjs\",162,null,null,null,null,null]",
+      "since": "2026-12-31T04:28:51.727Z"
     },
     {
       "repo": "volan",
@@ -614,40 +601,40 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T04:23:51.626Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T04:28:51.727Z"
     },
     {
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T04:27:56.438Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T04:28:51.727Z"
     },
     {
       "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T04:27:56.438Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T04:28:51.727Z"
     },
     {
       "repo": "volan",
       "issue": 145,
       "title": "Maven waits longer when Maven Central refuses a download",
-      "kind": "running",
-      "reason": "running: platform-engineer",
+      "kind": "pr",
+      "reason": "PR #162 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T04:23:51.626Z"
+      "state": "[\"pr\",\"checks\",null,162,null,null,null,null,null]",
+      "since": "2026-12-31T04:28:51.727Z"
     },
     {
       "repo": "volan",
@@ -674,10 +661,10 @@
       "issue": 150,
       "title": "Somebody who is refused gets from the page of Keycloak back to Volan, in their language",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T04:27:56.438Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T04:28:51.727Z"
     },
     {
       "repo": "volan",
@@ -704,10 +691,10 @@
       "issue": 159,
       "title": "[deps] jOOQ 3.20.3 to 3.20.21: take the patch releases and correct the pairing rule",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T04:27:56.438Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T04:28:51.727Z"
     }
   ]
 }
