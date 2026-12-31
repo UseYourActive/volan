@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T13:49:48.974Z",
+  "at": "2026-12-31T13:50:30.777Z",
   "limit": null,
   "tickets": [
     {
@@ -67,12 +67,12 @@
       "issue": 52,
       "title": "What a car costs: totals and cost per kilometre in the service",
       "kind": "running",
-      "reason": "running: examiner on PR #277",
+      "reason": "running: security-reviewer on PR #277",
       "also": [
-        "next: security-reviewer starts for a review"
+        "PR #277 is being changed"
       ],
-      "state": "[\"running\",null,null,277,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T13:48:24.797Z"
+      "state": "[\"running\",null,null,277,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T13:50:30.777Z"
     },
     {
       "repo": "volan",
