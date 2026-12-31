@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T20:04:24.185Z",
+  "at": "2026-12-31T20:06:15.564Z",
   "limit": null,
   "tickets": [
     {
@@ -322,13 +322,11 @@
       "repo": "volan",
       "issue": 244,
       "title": "Stay signed in when the access token ends, also after the page slept",
-      "kind": "running",
-      "reason": "running: ui-tester on PR #386",
-      "also": [
-        "PR #386 is being changed"
-      ],
-      "state": "[\"running\",null,null,386,null,null,null,\"ui-tester\",null]",
-      "since": "2026-12-31T19:50:50.545Z"
+      "kind": "next",
+      "reason": "next: frontend-developer starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,386,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T20:06:15.564Z"
     },
     {
       "repo": "volan",
@@ -864,16 +862,6 @@
     },
     {
       "repo": "volan",
-      "issue": 400,
-      "title": "Signing out of the app ends its lasting session at Keycloak",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T20:00:57.399Z"
-    },
-    {
-      "repo": "volan",
       "issue": 402,
       "title": "After a reload, one press of \"back\" leads to the page before",
       "kind": "waits-for",
@@ -881,6 +869,16 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[244],null,null,null]",
       "since": "2026-12-31T19:59:22.695Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 403,
+      "title": "Signing out of the app ends its lasting session at Keycloak, also for a copied token",
+      "kind": "waits-for",
+      "reason": "waits for ticket #68",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[68],null,null,null]",
+      "since": "2026-12-31T20:06:15.564Z"
     }
   ]
 }
