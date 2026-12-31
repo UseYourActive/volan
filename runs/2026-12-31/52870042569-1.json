@@ -1,0 +1,36 @@
+{
+  "role": "improver",
+  "repo": "volan",
+  "issue": null,
+  "pr": null,
+  "reason": "scheduled",
+  "mode": "build",
+  "runId": 52870042569,
+  "attempt": 1,
+  "key": "plan",
+  "startedAt": "2026-12-31T00:24:34.000Z",
+  "finishedAt": "2026-12-31T00:26:15.934Z",
+  "durationMs": 101934,
+  "turns": 11,
+  "modelMs": 59985,
+  "tokens": {
+    "input": 14,
+    "output": 3275,
+    "cacheRead": 235376,
+    "cacheWrite": 51450,
+    "total": 290115
+  },
+  "costUsd": 0.524453,
+  "model": "claude-opus-5-6",
+  "phasesMs": {
+    "preparation": 6000,
+    "reading": 41516,
+    "changing": 0,
+    "checking": 2933,
+    "handingIn": 18996
+  },
+  "failedCommands": 0,
+  "repeatedCommands": 0,
+  "timelineEstimated": false,
+  "result": "done"
+}
