@@ -43,8 +43,8 @@ export class Api {
   }
 
   private readonly token: Middleware = {
-    onRequest: ({ request }) => {
-      const token = this.signIn.token();
+    onRequest: async ({ request }) => {
+      const token = await this.signIn.tokenForCall();
       if (token) request.headers.set('Authorization', `Bearer ${token}`);
       return request;
     },
