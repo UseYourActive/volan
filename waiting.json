@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T11:52:17.130Z",
+  "at": "2026-12-31T11:53:06.997Z",
   "limit": null,
   "tickets": [
     {
@@ -139,7 +139,7 @@
       "kind": "running",
       "reason": "running: code-reviewer on PR #225",
       "also": [
-        "no free place for its next run for a review",
+        "next: examiner starts for a review",
         "no free place for its next run for a review"
       ],
       "state": "[\"running\",null,null,225,null,null,null,\"code-reviewer\",null]",
