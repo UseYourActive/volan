@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T19:46:15.964Z",
+  "at": "2026-12-31T19:47:14.271Z",
   "limit": null,
   "tickets": [
     {
@@ -361,10 +361,10 @@
       "issue": 293,
       "title": "The service proposes the days and the price of a paper from the rules in force",
       "kind": "pr",
-      "reason": "PR #392 is approved and waits to be merged; 9 tickets wait for its files",
+      "reason": "PR #392 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,392,null,null,null,null,null]",
-      "since": "2026-12-31T19:37:09.868Z"
+      "state": "[\"pr\",\"checks\",null,392,null,null,null,null,null]",
+      "since": "2026-12-31T19:47:14.271Z"
     },
     {
       "repo": "volan",
