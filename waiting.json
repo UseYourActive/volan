@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T01:27:12.733Z",
+  "at": "2026-12-31T01:28:05.077Z",
   "limit": null,
   "tickets": [
     {
@@ -26,11 +26,11 @@
       "repo": "volan",
       "issue": 29,
       "title": "Add a car and see it in the list",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #40: `web/src/app/app.html`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T01:25:22.417Z"
+      "state": "[\"same-file\",null,\"web/src/app/app.html\",null,40,null,null,null,null]",
+      "since": "2026-12-31T01:28:05.077Z"
     },
     {
       "repo": "volan",
@@ -116,13 +116,11 @@
       "repo": "volan",
       "issue": 38,
       "title": "Keycloak gives the tokens that volan accepts",
-      "kind": "running",
-      "reason": "running: platform-engineer on PR #89",
-      "also": [
-        "PR #89 is being changed"
-      ],
-      "state": "[\"running\",null,null,89,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T01:20:11.532Z"
+      "kind": "pr",
+      "reason": "PR #89 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,89,null,null,null,null,null]",
+      "since": "2026-12-31T01:28:05.077Z"
     },
     {
       "repo": "volan",
@@ -138,11 +136,11 @@
       "repo": "volan",
       "issue": 40,
       "title": "The client leads to Google and says who may come in",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T01:25:22.417Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T01:28:05.077Z"
     },
     {
       "repo": "volan",
@@ -648,11 +646,11 @@
       "repo": "volan",
       "issue": 96,
       "title": "Keep all copies of garage within the connections PostgreSQL has",
-      "kind": "next",
-      "reason": "next: idea-judge starts for the idea judge",
+      "kind": "running",
+      "reason": "running: idea-judge",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"idea-judge\",\"run\"]",
-      "since": "2026-12-31T01:27:12.733Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"idea-judge\",null]",
+      "since": "2026-12-31T01:28:05.077Z"
     },
     {
       "repo": "volan",
