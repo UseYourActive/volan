@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T14:41:16.599Z",
+  "at": "2026-12-31T14:43:08.797Z",
   "limit": null,
   "tickets": [
     {
@@ -413,10 +413,10 @@
       "issue": 248,
       "title": "One analysis by SonarQube for the whole repository, with coverage",
       "kind": "pr",
-      "reason": "PR #274 waits for its checks",
+      "reason": "PR #274 is approved and waits to be merged; 3 tickets wait for its files",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,274,null,null,null,null,null]",
-      "since": "2026-12-31T14:37:21.310Z"
+      "state": "[\"pr\",\"approved\",null,274,null,null,null,null,null]",
+      "since": "2026-12-31T14:43:08.797Z"
     },
     {
       "repo": "volan",
