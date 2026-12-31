@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T23:05:53.361Z",
+  "at": "2026-12-31T23:06:41.334Z",
   "limit": null,
   "tickets": [
     {
@@ -822,11 +822,11 @@
       "repo": "volan",
       "issue": 412,
       "title": "Page: what ends next, over all cars",
-      "kind": "pr",
-      "reason": "PR #427 is approved and waits to be merged; 7 tickets wait for its files",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to solve a merge conflict",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,427,null,null,null,null,null]",
-      "since": "2026-12-31T23:04:57.622Z"
+      "state": "[\"next\",null,null,427,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T23:06:41.334Z"
     },
     {
       "repo": "volan",
