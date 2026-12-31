@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T16:08:10.668Z",
+  "at": "2026-12-31T16:10:17.602Z",
   "limit": null,
   "tickets": [
     {
@@ -96,13 +96,11 @@
       "repo": "volan",
       "issue": 70,
       "title": "Sign in from the app through the browser of the phone",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #284",
-      "also": [
-        "PR #284 is being changed"
-      ],
-      "state": "[\"running\",null,null,284,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T16:03:00.373Z"
+      "kind": "pr",
+      "reason": "PR #284 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,284,null,null,null,null,null]",
+      "since": "2026-12-31T16:10:17.602Z"
     },
     {
       "repo": "volan",
@@ -291,10 +289,10 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 PRs wait for their checks",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T15:45:27.303Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"waiting-prs\",null,null]",
+      "since": "2026-12-31T16:10:17.602Z"
     },
     {
       "repo": "volan",
@@ -311,10 +309,10 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 PRs wait for their checks",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T15:45:27.303Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"waiting-prs\",null,null]",
+      "since": "2026-12-31T16:10:17.602Z"
     },
     {
       "repo": "volan",
@@ -362,23 +360,21 @@
       "repo": "volan",
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
-      "kind": "running",
-      "reason": "running: platform-engineer on PR #315",
-      "also": [
-        "PR #315 is being changed"
-      ],
-      "state": "[\"running\",null,null,315,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T16:07:29.390Z"
+      "kind": "pr",
+      "reason": "PR #315 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,315,null,null,null,null,null]",
+      "since": "2026-12-31T16:10:17.602Z"
     },
     {
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 PRs wait for their checks",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T15:45:27.303Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"waiting-prs\",null,null]",
+      "since": "2026-12-31T16:10:17.602Z"
     },
     {
       "repo": "volan",
@@ -414,11 +410,11 @@
       "repo": "volan",
       "issue": 281,
       "title": "Fields that may stay empty say so, and the plate has a real-looking example",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T15:45:27.303Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T16:10:17.602Z"
     },
     {
       "repo": "volan",
@@ -514,11 +510,11 @@
       "repo": "volan",
       "issue": 298,
       "title": "The colours, the type and the distances of the new look, for the web client and the app",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #281: `web/docs/design.md`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T15:45:27.303Z"
+      "state": "[\"same-file\",null,\"web/docs/design.md\",null,281,null,null,null,null]",
+      "since": "2026-12-31T16:10:17.602Z"
     },
     {
       "repo": "volan",
@@ -594,11 +590,11 @@
       "repo": "volan",
       "issue": 313,
       "title": "A service can read the feed of another one, and failed events are put aside",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for the ticket writer",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T15:50:08.567Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T16:10:17.602Z"
     },
     {
       "repo": "volan",
