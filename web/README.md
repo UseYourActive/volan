@@ -1,6 +1,6 @@
 # web
 
-The web client of volan: members add their cars and see them; the example is still there too: customers place, see and cancel orders. Angular, one application for all services.
+The web client of volan: members add, see and change their cars; the example is still there too: customers place, see and cancel orders. Angular, one application for all services.
 
 ## Run it on your computer
 
