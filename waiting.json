@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:31:09.569Z",
+  "at": "2026-12-31T02:32:03.033Z",
   "limit": null,
   "tickets": [
     {
@@ -96,33 +96,21 @@
       "repo": "volan",
       "issue": 39,
       "title": "Only invited people get in",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #126",
-      "also": [
-        "PR #126 is being changed"
-      ],
-      "state": "[\"running\",null,null,126,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T02:28:21.852Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 40,
-      "title": "The client leads to Google and says who may come in",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
+      "kind": "pr",
+      "reason": "PR #126 is approved and waits to be merged; 4 tickets wait for its files",
       "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T02:31:09.569Z"
+      "state": "[\"pr\",\"approved\",null,126,null,null,null,null,null]",
+      "since": "2026-12-31T02:32:03.033Z"
     },
     {
       "repo": "volan",
       "issue": 41,
       "title": "Start the whole project with Keycloak",
       "kind": "waits-for",
-      "reason": "waits for ticket #39, #40, #29",
+      "reason": "waits for ticket #39, #29",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[39,40,29],null,null,null]",
-      "since": "2026-12-31T00:33:23.114Z"
+      "state": "[\"waits-for\",null,null,null,null,[39,29],null,null,null]",
+      "since": "2026-12-31T02:32:03.033Z"
     },
     {
       "repo": "volan",
@@ -558,11 +546,11 @@
       "repo": "volan",
       "issue": 94,
       "title": "[deps] Keep @types/node at 24 in web while Node 24.15 is supported",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #118: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T02:21:44.603Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,118,null,null,null,null]",
+      "since": "2026-12-31T02:32:03.033Z"
     },
     {
       "repo": "volan",
@@ -640,11 +628,11 @@
       "repo": "volan",
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #112: `.github/workflows/build-garage.yml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T02:18:40.820Z"
+      "state": "[\"same-file\",null,\".github/workflows/build-garage.yml\",null,112,null,null,null,null]",
+      "since": "2026-12-31T02:32:03.033Z"
     },
     {
       "repo": "volan",
@@ -670,11 +658,11 @@
       "repo": "volan",
       "issue": 118,
       "title": "[deps] Hold back Quarkus 4.0 and take the security patch 3.40.2.1 instead",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "next",
+      "reason": "next: backend-developer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T02:21:44.603Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T02:32:03.033Z"
     },
     {
       "repo": "volan",
@@ -690,11 +678,11 @@
       "repo": "volan",
       "issue": 120,
       "title": "[deps] Update WireMock and the Maven plugins, keep jOOQ at 3.20.3 until quarkus-jooq follows",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-kind",
+      "reason": "no files named, and a backend-developer is already at work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T02:21:44.603Z"
+      "state": "[\"same-kind\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T02:32:03.033Z"
     },
     {
       "repo": "volan",
