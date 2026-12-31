@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T14:51:51.013Z",
+  "at": "2026-12-31T14:52:35.679Z",
   "limit": null,
   "tickets": [
     {
@@ -442,11 +442,11 @@
       "repo": "volan",
       "issue": 285,
       "title": "Lists of car makes and models in the service",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T14:51:51.013Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T14:52:35.679Z"
     },
     {
       "repo": "volan",
