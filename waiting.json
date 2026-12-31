@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T08:38:07.016Z",
+  "at": "2026-12-31T08:42:37.060Z",
   "limit": null,
   "tickets": [
     {
@@ -198,11 +198,11 @@
       "repo": "volan",
       "issue": 57,
       "title": "Install the client on the home screen",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #209 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T08:22:01.695Z"
+      "state": "[\"pr\",\"checks\",null,209,null,null,null,null,null]",
+      "since": "2026-12-31T08:42:37.060Z"
     },
     {
       "repo": "volan",
@@ -218,13 +218,13 @@
       "repo": "volan",
       "issue": 66,
       "title": "Theme, texts and pictures of the app",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,207,null,null,null,null,null]",
-      "since": "2026-12-31T08:25:31.330Z"
+      "state": "[\"next\",null,null,207,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T08:42:37.060Z"
     },
     {
       "repo": "volan",
@@ -453,17 +453,17 @@
       "issue": 110,
       "title": "Keep a new car that was typed when the sign-in runs out",
       "kind": "same-file",
-      "reason": "same file as PR #207: `web/docs/design.md`",
+      "reason": "same file as PR #209: `web/src/app/app.html`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/docs/design.md\",207,null,null,null,null,null]",
-      "since": "2026-12-31T08:21:18.264Z"
+      "state": "[\"same-file\",null,\"web/src/app/app.html\",209,null,null,null,null,null]",
+      "since": "2026-12-31T08:42:37.060Z"
     },
     {
       "repo": "volan",
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T08:21:18.264Z"
@@ -513,7 +513,7 @@
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T08:22:01.695Z"
@@ -557,6 +557,16 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[33],null,null,null]",
       "since": "2026-12-31T08:15:36.359Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 210,
+      "title": "The picture of Volan shows a car, not a cup",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for the ticket writer",
+      "also": [],
+      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T08:42:37.060Z"
     }
   ]
 }
