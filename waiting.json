@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:16:19.024Z",
+  "at": "2026-12-31T02:17:01.087Z",
   "limit": null,
   "tickets": [
     {
@@ -596,11 +596,11 @@
       "repo": "volan",
       "issue": 102,
       "title": "[deps] Hold Quarkus 4 until it is a long-term version; take security patch 3.40.2.1 now",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T02:16:19.024Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T02:17:01.087Z"
     },
     {
       "repo": "volan",
