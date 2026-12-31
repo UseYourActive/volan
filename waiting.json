@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T07:20:31.653Z",
+  "at": "2026-12-31T07:21:19.571Z",
   "limit": null,
   "tickets": [
     {
@@ -480,11 +480,11 @@
       "repo": "volan",
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #66: `.github/workflows/build-web.yml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T07:17:24.523Z"
+      "state": "[\"same-file\",null,\".github/workflows/build-web.yml\",null,66,null,null,null,null]",
+      "since": "2026-12-31T07:21:19.571Z"
     },
     {
       "repo": "volan",
@@ -500,21 +500,21 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #125: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T07:17:24.523Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,125,null,null,null,null]",
+      "since": "2026-12-31T07:21:19.571Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #33: `services/garage/load-test/src/test/java/com/volan/garage/load/OrderLoadTest.java`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T07:17:24.523Z"
+      "state": "[\"same-file\",null,\"services/garage/load-test/src/test/java/com/volan/garage/load/OrderLoadTest.java\",null,33,null,null,null,null]",
+      "since": "2026-12-31T07:21:19.571Z"
     },
     {
       "repo": "volan",
@@ -560,21 +560,21 @@
       "repo": "volan",
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #66: `android/AGENTS.md`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T07:17:24.523Z"
+      "state": "[\"same-file\",null,\"android/AGENTS.md\",null,66,null,null,null,null]",
+      "since": "2026-12-31T07:21:19.571Z"
     },
     {
       "repo": "volan",
       "issue": 196,
       "title": "No address of a blocked person in the log of Keycloak",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #41: `gitops/sign-in/base/settings.env`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T07:17:24.523Z"
+      "state": "[\"same-file\",null,\"gitops/sign-in/base/settings.env\",null,41,null,null,null,null]",
+      "since": "2026-12-31T07:21:19.571Z"
     }
   ]
 }
