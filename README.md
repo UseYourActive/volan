@@ -2,7 +2,7 @@
 
 Volan is one place for your cars: papers and costs, map and trips, navigation, alerts, and later the phone as a key. It is for its owner and the people they invite, on an Android phone, in the browser and on an iPhone.
 
-**State:** the start. Members sign in, add their cars, change and archive them. What is planned, in which order: [goals](docs/architecture/01-goals.md).
+**State:** the start. What it can do today and what comes later: [all features on one page](docs/features.md). The order: [goals](docs/architecture/01-goals.md).
 
 Everything of the project is in this repository: services, client, deployment, documents, and the agents that work on it. [Why](docs/decisions/0001-everything-in-one-repository.md)
 
