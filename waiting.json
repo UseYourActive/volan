@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:53:00.737Z",
+  "at": "2026-12-31T02:53:44.814Z",
   "limit": null,
   "tickets": [
     {
@@ -609,12 +609,12 @@
       "issue": 120,
       "title": "[deps] Update WireMock and the Maven plugins, keep jOOQ at 3.20.3 until quarkus-jooq follows",
       "kind": "running",
-      "reason": "running: code-reviewer on PR #140",
+      "reason": "running: security-reviewer on PR #140",
       "also": [
-        "next: security-reviewer starts for a review"
+        "PR #140 is being changed"
       ],
-      "state": "[\"running\",null,null,140,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T02:53:00.737Z"
+      "state": "[\"running\",null,null,140,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T02:53:44.814Z"
     },
     {
       "repo": "volan",
