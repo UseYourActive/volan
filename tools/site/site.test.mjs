@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { after, test } from 'node:test';
 import { brokenLinks } from './check.mjs';
 import { differences, readModel } from './compare.mjs';
-import { diagramsAsComponents, diagramsIn, lookAt, WRONG } from './diagrams.mjs';
+import { checkDiagrams, diagramsAsComponents, diagramsIn, lookAt, WRONG } from './diagrams.mjs';
 import { siteLink } from './links.mjs';
 import { sidebar, titleOf } from './pages.mjs';
 import { numbers, page, weekStart } from './status.mjs';
@@ -125,4 +126,32 @@ test('the check of the diagrams names each broken one, and does not pass when it
   const blind = await lookAt([diagrams[0]], async () => null);
   assert.equal(blind.exit, 1);
   assert.match(blind.text, /accepted the wrong diagram/);
+});
+
+test('the check draws the documents of the repository in a page, and says when it could not look', async (t) => {
+  const dir = folder({ 'docs/a.md': `# A\n${TICKS}mermaid\ngood\n${TICKS}\n`, 'web/docs/b.md': `${TICKS}mermaid\nbad\n${TICKS}\n`, 'c.txt': `${TICKS}mermaid\nbad\n${TICKS}\n` });
+  execFileSync('git', ['init', '-q'], { cwd: dir });
+  // Stands for the browser: what the check runs in the page runs here, with a mermaid that refuses two texts
+  const ids = [];
+  let closed = 0;
+  globalThis.document = { getElementById: (id) => id };
+  globalThis.mermaid = {
+    initialize: () => {},
+    async render(id, text, place) {
+      assert.equal(place, 'scratch');
+      ids.push(id);
+      if ([WRONG, 'bad'].includes(text)) throw new Error('Parse error');
+    },
+  };
+  t.after(() => { delete globalThis.document; delete globalThis.mermaid; });
+  const browser = (addScriptTag) => async () => ({
+    newPage: async () => ({ setContent: async () => {}, addScriptTag, evaluate: async (run, given) => run(given) }),
+    close: async () => { closed += 1; },
+  });
+  assert.deepEqual(await checkDiagrams(dir, browser(async () => {})), { exit: 1, text: 'web/docs/b.md:1 cannot be drawn: Parse error\nLooked at 2 diagrams in 2 files, 1 broken' });
+  assert.equal(new Set(ids).size, 3, 'every drawing has its own id');
+  assert.deepEqual(await checkDiagrams(dir, browser(async () => { throw new Error('no such file'); })), { exit: 2, text: 'Could not look at the diagrams: no such file' });
+  assert.equal(closed, 2, 'the browser is closed, also after a failure');
+  const missing = await checkDiagrams(dir, async () => { throw new Error("Chromium distribution 'chrome' is not found at /opt/google/chrome/chrome"); });
+  assert.deepEqual(missing, { exit: 2, text: 'Could not look at the diagrams: Chrome is missing on this computer' });
 });
