@@ -117,7 +117,7 @@ jobs:
         # With the cache of the job app nothing is downloaded, and Gradle names a library that is missing in it
         env:
           OFFLINE: ${{ steps.java.outputs.cache-hit == 'true' && '--offline' || '' }}
-        run: node tools/emulator.mjs test $OFFLINE
+        run: node tools/emulator.mjs test ${OFFLINE:+"$OFFLINE"}
       - name: Why the app fell over
         if: failure()
         run: node tools/emulator.mjs crash
