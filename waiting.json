@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:17:07.342Z",
+  "at": "2026-12-31T10:18:02.520Z",
   "limit": null,
   "tickets": [
     {
@@ -156,24 +156,23 @@
       "repo": "volan",
       "issue": 64,
       "title": "Owner: the gate guard also watches tests in Kotlin",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #220",
+      "kind": "needs-owner",
+      "reason": "needs the owner",
       "also": [
-        "needs the owner",
-        "PR #220 is being changed"
+        "PR #220 is approved and waits to be merged; no ticket waits for its files"
       ],
-      "state": "[\"running\",null,null,220,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T10:17:07.342Z"
+      "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T10:18:02.520Z"
     },
     {
       "repo": "volan",
       "issue": 67,
       "title": "Calls of the app are generated from the contract",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T10:15:20.563Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T10:18:02.520Z"
     },
     {
       "repo": "volan",
@@ -391,11 +390,11 @@
       "repo": "volan",
       "issue": 110,
       "title": "Keep a new car that was typed when the sign-in runs out",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #67: `web/src/app/core/api/api.ts`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T10:15:20.563Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",null,67,null,null,null,null]",
+      "since": "2026-12-31T10:18:02.520Z"
     },
     {
       "repo": "volan",
@@ -493,11 +492,11 @@
       "repo": "volan",
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #67: `web/AGENTS.md`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T10:15:20.563Z"
+      "state": "[\"same-file\",null,\"web/AGENTS.md\",null,67,null,null,null,null]",
+      "since": "2026-12-31T10:18:02.520Z"
     }
   ]
 }
