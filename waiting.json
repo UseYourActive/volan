@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T01:29:38.285Z",
+  "at": "2026-12-31T01:30:29.402Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 27,
       "title": "Put the deadlines of a car into the calendar of the phone",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T00:54:02.598Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T01:30:29.402Z"
     },
     {
       "repo": "volan",
@@ -656,11 +656,11 @@
       "repo": "volan",
       "issue": 97,
       "title": "Decide how events travel on the free server, before garage runs there",
-      "kind": "running",
-      "reason": "running: idea-judge",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"idea-judge\",null]",
-      "since": "2026-12-31T01:29:38.285Z"
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T01:30:29.402Z"
     }
   ]
 }
