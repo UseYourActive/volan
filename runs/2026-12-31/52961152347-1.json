@@ -1,0 +1,36 @@
+{
+  "role": "frontend-developer",
+  "repo": "volan",
+  "issue": 44,
+  "pr": null,
+  "reason": "start",
+  "mode": "build",
+  "runId": 52961152347,
+  "attempt": 1,
+  "key": "plan",
+  "startedAt": "2026-12-31T12:03:44.000Z",
+  "finishedAt": "2026-12-31T12:17:08.815Z",
+  "durationMs": 804815,
+  "turns": 47,
+  "modelMs": 769302,
+  "tokens": {
+    "input": 38,
+    "output": 65387,
+    "cacheRead": 2419076,
+    "cacheWrite": 196147,
+    "total": 2680648
+  },
+  "costUsd": 3.3611120999999997,
+  "model": "claude-opus-5-6",
+  "phasesMs": {
+    "preparation": 10000,
+    "reading": 418650,
+    "changing": 0,
+    "checking": 218825,
+    "handingIn": 20270
+  },
+  "failedCommands": 1,
+  "repeatedCommands": 0,
+  "timelineEstimated": false,
+  "result": "done"
+}
