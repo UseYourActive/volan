@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T20:03:17.514Z",
+  "at": "2026-12-31T20:04:24.185Z",
   "limit": null,
   "tickets": [
     {
@@ -36,11 +36,13 @@
       "repo": "volan",
       "issue": 51,
       "title": "Pages for expenses and the service history",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,398,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T20:03:17.514Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #398",
+      "also": [
+        "PR #398 is being changed"
+      ],
+      "state": "[\"running\",null,null,398,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T20:04:24.185Z"
     },
     {
       "repo": "volan",
