@@ -35,11 +35,12 @@ export function wantedOf(realm, google) {
 
 /**
  * What has to happen with the provider that is there (or null) and its mappers. Keycloak never changes the kind of a
- * provider, so another kind takes its place; that removes its mappers and the links of the people too.
+ * provider, so another kind takes its place; that removes its mappers and the links of the people too. A session remembers
+ * only the name of its provider and would live on under the new one, so all sessions end while there is none.
  */
 export function decide(present, mappers, wanted) {
-  if (!present) return { steps: ['make'], mappers: wanted.mappers };
-  if (present.providerId !== wanted.provider.providerId) return { steps: ['remove', 'make'], mappers: wanted.mappers };
+  if (!present) return { steps: ['end', 'make'], mappers: wanted.mappers };
+  if (present.providerId !== wanted.provider.providerId) return { steps: ['remove', 'end', 'make'], mappers: wanted.mappers };
   return { steps: ['change'], mappers: wanted.mappers.filter((m) => !mappers.some((there) => there.name === m.name)) };
 }
 
@@ -96,6 +97,7 @@ export async function giveValues({ at, admin, google, invite, realm, ask = fetch
 
     const work = {
       remove: () => manage('Removing the old provider', `${providers}/${ALIAS}`, { method: 'DELETE' }),
+      end: () => manage('Ending the sessions', `${inRealm}/logout-all`, { method: 'POST' }),
       make: () => manage('Making the provider', providers, { method: 'POST', body: wanted.provider }),
       change: () => manage('Changing the provider', `${providers}/${ALIAS}`, { method: 'PUT', body: { ...present, ...wanted.provider } }),
     };
@@ -103,7 +105,7 @@ export async function giveValues({ at, admin, google, invite, realm, ask = fetch
     for (const mapper of mappers) await manage(`Adding the mapper "${mapper.name}"`, `${providers}/${ALIAS}/mappers`, { method: 'POST', body: mapper });
     await manage('Changing the client invitations', `${inRealm}/clients/${client.id}`, { method: 'PUT', body: { ...client, secret: invite, enabled: true } });
     return [
-      steps.includes('remove') ? 'Google has another kind of provider now. Whoever is signed in has to sign in again.' : 'Google has its values.',
+      steps.includes('end') ? 'Google has a new provider with its values. Whoever was signed in has to sign in again.' : 'Google has its values.',
       'The client invitations has its secret.',
     ];
   }

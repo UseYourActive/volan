@@ -28,6 +28,7 @@ function keycloak({ provider = null, mappers = [], faults = {} } = {}) {
       case `GET ${PROVIDERS}/google/mappers`: return ok(here.mappers);
       case `PUT ${PROVIDERS}/google`: here.provider = body; return [204];
       case `DELETE ${PROVIDERS}/google`: here.provider = null; here.mappers = []; return [204];
+      case 'POST /volan/logout-all': here.endedWithout = here.provider === null; return [200, {}];
       case `POST ${PROVIDERS}`: here.provider = body; return [201];
       case `POST ${PROVIDERS}/google/mappers`: here.mappers.push(body); return here.provider ? [201] : [404];
       case 'GET /master/clients?clientId=temporary': return ok(here.temporary ? [{ id: 't', clientId: 'temporary' }] : []);
@@ -67,16 +68,16 @@ test('the wanted provider is the one of the realm file with the values, and noth
 test('the kind of the provider decides whether it is changed or takes the place of the old one', () => {
   const wanted = wantedOf(realm, { id: 'a', secret: 'b' });
   const names = ({ steps, mappers }) => [steps, mappers.map((m) => m.name)];
-  assert.deepEqual(names(decide(null, [], wanted)), [['make'], MAPPERS]);
-  assert.deepEqual(names(decide({ providerId: 'oidc' }, wanted.mappers, wanted)), [['remove', 'make'], MAPPERS]);
+  assert.deepEqual(names(decide(null, [], wanted)), [['end', 'make'], MAPPERS]);
+  assert.deepEqual(names(decide({ providerId: 'oidc' }, wanted.mappers, wanted)), [['remove', 'end', 'make'], MAPPERS]);
   assert.deepEqual(names(decide({ providerId: 'google' }, wanted.mappers, wanted)), [['change'], []]);
   assert.deepEqual(names(decide({ providerId: 'google' }, wanted.mappers.slice(1), wanted)), [['change'], MAPPERS.slice(0, 1)]);
 });
 
-test('another kind of provider: remove, make, four mappers, the client, and at the end the administrator', async () => {
+test('another kind of provider: remove, end the sessions, make, four mappers, the client, and at the end the administrator', async () => {
   const { here, changes, run } = keycloak(fromPlayed());
   await run();
-  assert.deepEqual(changes(), [`DELETE ${PROVIDERS}/google`, `POST ${PROVIDERS}`, ...Array(4).fill(`POST ${PROVIDERS}/google/mappers`), 'PUT /volan/clients/i', 'DELETE /master/clients/t']);
+  assert.deepEqual(changes(), [`DELETE ${PROVIDERS}/google`, 'POST /volan/logout-all', `POST ${PROVIDERS}`, ...Array(4).fill(`POST ${PROVIDERS}/google/mappers`), 'PUT /volan/clients/i', 'DELETE /master/clients/t']);
   assert.deepEqual([here.provider.providerId, here.provider.config.clientId, here.provider.config.issuer], ['google', 'new-id', undefined]);
   assert.deepEqual(here.invitations, { id: 'i', clientId: 'invitations', secret: 'secret-of-invite', enabled: true, name: 'kept' });
   assert.equal(here.temporary, false);
@@ -101,6 +102,12 @@ test('after a break between DELETE and POST the next run makes the provider and 
   assert.deepEqual(here.mappers.map((m) => m.name), MAPPERS);
 });
 
+test('after a break between DELETE and the end of the sessions the next run ends them', async () => {
+  const { here, run } = keycloak();
+  await run();
+  assert.equal(here.endedWithout, true);
+});
+
 test('after a break between the mappers the next run adds only the missing ones', async () => {
   const { provider, mappers } = fromGoogle();
   const { here, run } = keycloak({ provider, mappers: mappers.slice(0, 2) });
@@ -112,7 +119,7 @@ const BAD = 'secret-of-google in the text of the answer';
 test('whatever call fails: the step is named, without a secret or the answer, and the administrator is deleted', async () => {
   const calls = {
     'GET /volan/clients?clientId=invitations': 'Looking for the client invitations', [`GET ${PROVIDERS}/google`]: 'Looking for the provider', [`GET ${PROVIDERS}/google/mappers`]: 'Looking for the mappers',
-    [`DELETE ${PROVIDERS}/google`]: 'Removing the old provider', [`POST ${PROVIDERS}`]: 'Making the provider', [`POST ${PROVIDERS}/google/mappers`]: 'Adding the mapper "first name"',
+    [`DELETE ${PROVIDERS}/google`]: 'Removing the old provider', 'POST /volan/logout-all': 'Ending the sessions', [`POST ${PROVIDERS}`]: 'Making the provider', [`POST ${PROVIDERS}/google/mappers`]: 'Adding the mapper "first name"',
     'PUT /volan/clients/i': 'Changing the client invitations', [`PUT ${PROVIDERS}/google`]: 'Changing the provider',
   };
   for (const [call, step] of Object.entries(calls)) {
