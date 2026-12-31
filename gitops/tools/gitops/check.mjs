@@ -47,7 +47,7 @@ export function run(root) {
       say(`secrets/${e}/${f}`, !/^sops:$/m.test(content) && 'is not encrypted: use tools/gitops/secret.mjs');
       say(`secrets/${e}/${f}`, foreign(e, content));
     }
-    // The sign-in has an overlay only where it runs already.
+    // Not every environment has an overlay for the sign-in yet.
     for (const path of [`monitoring/overlays/${e}`, `sign-in/overlays/${e}`].filter((x) => x.startsWith('monitoring/') || existsSync(join(root, x)))) {
       const built = spawnSync('kubectl', ['kustomize', path], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
       say(path, built.status !== 0 && `cannot be built: ${(built.error?.message ?? built.stderr).trim().slice(0, 300)}`);

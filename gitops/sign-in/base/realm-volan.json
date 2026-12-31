@@ -27,7 +27,7 @@
   "roles": {
     "realm": [
       { "name": "member", "description": "Somebody who was invited" },
-      { "name": "default-roles-volan", "description": "What everybody gets: nothing. An invitation gives the role member" }
+      { "name": "default-roles-volan", "description": "What everybody gets: nothing in Volan, only what Keycloak adds for its own account pages. An invitation gives the role member" }
     ]
   },
   "defaultRole": { "name": "default-roles-volan" },

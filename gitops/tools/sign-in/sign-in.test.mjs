@@ -4,7 +4,7 @@ import { generateKeyPairSync, sign } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { challengeOf, claimsOf, formOf, imageOf, jar, settingsOf, signedBy } from './try.mjs';
+import { challengeOf, claimsOf, endsAfter, formOf, imageOf, jar, settingsOf, signedBy, withoutRandom } from './try.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const file = (path) => readFileSync(`${root}sign-in/${path}`, 'utf8');
@@ -37,6 +37,15 @@ test('a token is read, and only the right key fits', () => {
   assert.equal(signedBy(make('RS256'), own.publicKey), true);
   assert.equal(signedBy(make('RS256'), other.publicKey), false);
   assert.equal(signedBy(make('RS512'), own.publicKey), false);
+});
+
+test('ten minutes are ten minutes, also when a new second begins in between', () => {
+  assert.equal(realm.accessTokenLifespan, 600);
+  assert.deepEqual([599, 600, 601, 602].map((s) => endsAfter(600, { iat: 1000, exp: 1000 + s })), [false, true, true, false]);
+});
+
+test('a random number is no name', () => {
+  assert.deepEqual(withoutRandom({ sub: '1', name: 'Anna', jti: 'x-anna', sid: 'yANNAz' }), { sub: '1', name: 'Anna' });
 });
 
 test('the address of a form is found', () => {

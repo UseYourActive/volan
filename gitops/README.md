@@ -37,8 +37,8 @@ Everybody can add a secret; only the cluster can read it. An old version of a se
 
 `sign-in/base` holds Keycloak and the realm, `sign-in/overlays/<environment>` its addresses. Only `local` exists so far, and no cluster starts it yet. It needs an empty database with a user of its own and the secret `sign-in-db` with `user password`.
 
-- Nobody has a password here, and there is no page that asks for one. People come from another provider; as long as the realm has none, nobody can sign in.
-- `web` is the only client. Its access token has the number of the person (`sub`), the audience `volan` and the role `member`, no name and no mail address, and ends after 10 minutes.
+- In the realm `volan` nobody has a password, and no page asks for one. Keycloak's own realm `master` is at the same address and has a page with a password for administrators; there is no administrator, so nobody gets in there. People come from another provider; as long as `volan` has none, nobody can sign in.
+- `web` is the only client of ours. The clients that Keycloak makes itself are still there, and `account`, `account-console` and `security-admin-console` can be used to sign in; only `admin-cli` is switched off. Their tokens do not have the audience `volan`. The access token of `web` has the number of the person (`sub`), the audience `volan` and the role `member`, no name and no mail address, and ends after 10 minutes.
 - `try.mjs` plays a provider and a person, checks the tokens, starts Keycloak a second time with the same database, and removes everything.
 - The realm file is read only when the database has no realm yet: [why, and what that means for a change](docs/decisions/0003-the-realm-is-made-at-the-first-start.md).
 

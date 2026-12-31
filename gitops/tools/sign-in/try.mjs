@@ -34,6 +34,12 @@ export function signedBy(token, key) {
     && verify('RSA-SHA256', Buffer.from(`${head}.${body}`), key, Buffer.from(signature, 'base64url'));
 }
 
+/** Does it end after this many seconds? Keycloak looks at the clock twice, for `iat` and for `exp`; a new second in between gives one more. */
+export const endsAfter = (seconds, { iat, exp }) => exp - iat === seconds || exp - iat === seconds + 1;
+
+/** What a token says about a person: without its random numbers, which could contain any short name by chance. */
+export const withoutRandom = ({ jti, sid, ...said }) => said;
+
 export const challengeOf = (verifier) => createHash('sha256').update(verifier).digest('base64url');
 
 /** Where the form of a page sends its answers; null when the page has none. */
@@ -266,10 +272,13 @@ async function main() {
       assert.ok([access.aud].flat().includes('volan'), `aud: ${access.aud}`);
       assert.deepEqual(access.realm_access?.roles, ['member']);
     });
-    await check('the access token ends after 10 minutes', () => { assert.equal(access.exp - access.iat, 600); assert.equal(tokens.expires_in, 600); });
+    await check('the access token ends after 10 minutes', () => {
+      // Not `expires_in` of the answer: it is what is left when Keycloak answers, so sometimes 599.
+      assert.ok(endsAfter(600, access), `${access.exp - access.iat} s`);
+    });
     await check('the access token has neither name nor mail address', () => {
       for (const claim of ['name', 'email', 'preferred_username', 'given_name', 'family_name']) assert.ok(!Object.hasOwn(access, claim), claim);
-      assert.doesNotMatch(JSON.stringify(access), /anna|muster|example\.com/i);
+      assert.doesNotMatch(JSON.stringify(withoutRandom(access)), /anna|muster|example\.com/i);
     });
     await check('the name for the header is in the ID token', () => { assert.equal(id.name, 'Anna Muster'); assert.equal(id.sub, anna); assert.equal(id.aud, 'web'); assert.ok(!Object.hasOwn(id, 'email')); });
     await check('exactly one published key is for RS256, the gateway accepts it, and it signed the tokens', async () => {
@@ -283,7 +292,8 @@ async function main() {
       const answer = await token({ grant_type: 'refresh_token', refresh_token: tokens.refresh_token });
       assert.equal(answer.status, 200, answer.text);
       const { sub, aud, realm_access: roles, exp, iat, ...rest } = claimsOf(JSON.parse(answer.text).access_token);
-      assert.deepEqual([sub, aud, roles, exp - iat], [access.sub, access.aud, access.realm_access, 600]);
+      assert.deepEqual([sub, aud, roles], [access.sub, access.aud, access.realm_access]);
+      assert.ok(endsAfter(600, { iat, exp }), `${exp - iat} s`);
       assert.ok(!['name', 'email', 'preferred_username'].some((c) => Object.hasOwn(rest, c)));
     });
     await check('nobody can use a password or register', async () => {
