@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:51:18.131Z",
+  "at": "2026-12-31T18:52:00.797Z",
   "limit": null,
   "tickets": [
     {
@@ -369,10 +369,10 @@
       "issue": 291,
       "title": "Each kind of paper keeps details of its own, in the service",
       "kind": "pr",
-      "reason": "PR #377 is approved and waits to be merged; 8 tickets wait for its files",
+      "reason": "PR #377 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,377,null,null,null,null,null]",
-      "since": "2026-12-31T18:50:07.160Z"
+      "state": "[\"pr\",\"checks\",null,377,null,null,null,null,null]",
+      "since": "2026-12-31T18:52:00.797Z"
     },
     {
       "repo": "volan",
@@ -600,11 +600,13 @@
       "repo": "volan",
       "issue": 329,
       "title": "Fix SonarQube rule javascript:S2189: 'toMerge' is not modified in this loop.",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,384,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T18:51:18.131Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #384",
+      "also": [
+        "PR #384 is being changed"
+      ],
+      "state": "[\"running\",null,null,384,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T18:52:00.797Z"
     },
     {
       "repo": "volan",
