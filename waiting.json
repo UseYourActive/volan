@@ -1,18 +1,16 @@
 {
-  "at": "2026-12-31T10:10:17.737Z",
+  "at": "2026-12-31T10:11:13.711Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 35,
       "title": "Remove the example order",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [
-        "blocked: waits for the ticket writer to correct it"
-      ],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T10:10:17.737Z"
+      "kind": "waits-for",
+      "reason": "waits for ticket #36",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[36],null,null,null]",
+      "since": "2026-12-31T10:11:13.711Z"
     },
     {
       "repo": "volan",
@@ -178,13 +176,14 @@
       "repo": "volan",
       "issue": 64,
       "title": "Owner: the gate guard also watches tests in Kotlin",
-      "kind": "next",
-      "reason": "next: backend-developer starts to repair failed checks",
+      "kind": "running",
+      "reason": "running: backend-developer on PR #220",
       "also": [
-        "needs the owner"
+        "needs the owner",
+        "PR #220 is being changed"
       ],
-      "state": "[\"next\",null,null,220,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T10:10:17.737Z"
+      "state": "[\"running\",null,null,220,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T10:11:13.711Z"
     },
     {
       "repo": "volan",
@@ -432,11 +431,11 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #125: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:10:17.737Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,125,null,null,null,null]",
+      "since": "2026-12-31T10:11:13.711Z"
     },
     {
       "repo": "volan",
@@ -482,23 +481,21 @@
       "repo": "volan",
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
-      "kind": "running",
-      "reason": "running: platform-engineer",
-      "also": [
-        "PR #221 is being changed"
-      ],
-      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T10:01:17.109Z"
+      "kind": "next",
+      "reason": "next: platform-engineer starts to repair failed checks",
+      "also": [],
+      "state": "[\"next\",null,null,221,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T10:11:13.711Z"
     },
     {
       "repo": "volan",
       "issue": 196,
       "title": "No address of a blocked person in the log of Keycloak",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #153: `gitops/tools/sign-in/values.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:10:17.737Z"
+      "state": "[\"same-file\",null,\"gitops/tools/sign-in/values.mjs\",null,153,null,null,null,null]",
+      "since": "2026-12-31T10:11:13.711Z"
     },
     {
       "repo": "volan",
