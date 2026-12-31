@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:42:18.936Z",
+  "at": "2026-12-31T02:43:03.686Z",
   "limit": null,
   "tickets": [
     {
@@ -536,11 +536,11 @@
       "repo": "volan",
       "issue": 105,
       "title": "A reload while the sign-in does not answer leaves an empty page",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T02:42:18.936Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T02:43:03.686Z"
     },
     {
       "repo": "volan",
