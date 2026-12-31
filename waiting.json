@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T22:23:42.589Z",
+  "at": "2026-12-31T22:24:23.271Z",
   "limit": null,
   "tickets": [
     {
@@ -352,11 +352,13 @@
       "repo": "volan",
       "issue": 296,
       "title": "The kilometres of an inspection count for the cost per 100 km",
-      "kind": "next",
-      "reason": "next: backend-developer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,423,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T22:23:42.589Z"
+      "kind": "running",
+      "reason": "running: backend-developer on PR #423",
+      "also": [
+        "PR #423 is being changed"
+      ],
+      "state": "[\"running\",null,null,423,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T22:24:23.271Z"
     },
     {
       "repo": "volan",
@@ -869,16 +871,6 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[299],null,null,null]",
       "since": "2026-12-31T20:53:44.942Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 426,
-      "title": "The quick check fails on a web test of 5 MB when Maven runs beside it",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T22:10:01.651Z"
     }
   ]
 }
