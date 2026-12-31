@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T16:52:12.691Z",
+  "at": "2026-12-31T16:52:53.006Z",
   "limit": null,
   "tickets": [
     {
@@ -338,11 +338,13 @@
       "repo": "volan",
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,315,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T16:52:12.691Z"
+      "kind": "running",
+      "reason": "running: platform-engineer on PR #315",
+      "also": [
+        "PR #315 is being changed"
+      ],
+      "state": "[\"running\",null,null,315,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T16:52:53.006Z"
     },
     {
       "repo": "volan",
@@ -388,13 +390,13 @@
       "repo": "volan",
       "issue": 281,
       "title": "Fields that may stay empty say so, and the plate has a real-looking example",
-      "kind": "next",
-      "reason": "next: ui-tester starts for a review",
+      "kind": "running",
+      "reason": "running: ui-tester on PR #323",
       "also": [
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,323,null,null,null,\"ui-tester\",\"run\"]",
-      "since": "2026-12-31T16:52:12.691Z"
+      "state": "[\"running\",null,null,323,null,null,null,\"ui-tester\",null]",
+      "since": "2026-12-31T16:52:53.006Z"
     },
     {
       "repo": "volan",
