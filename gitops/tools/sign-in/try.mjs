@@ -119,12 +119,12 @@ async function main() {
   }
 
   /** The same limits as in sign-in.yaml: no root, nothing to write except three folders, 1 GB. */
-  async function start({ realmFile = `${base}realm-volan.json`, box = name, at = address, ...changes } = {}) {
+  async function start({ realmFile = `${base}realm-volan.json`, box = name, at = address, also = [], ...changes } = {}) {
     const since = Date.now();
     docker('run', '--detach', '--name', box, '--network', name, '--publish', `127.0.0.1:${new URL(at).port}:8080`,
       '--user', '1000:1000', '--read-only', '--memory', '1g', '--memory-swap', '1g', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
       '--tmpfs', '/tmp', '--tmpfs', '/opt/keycloak/data:mode=1777', '--volume', `${realmFile}:/opt/keycloak/data/import/realm-volan.json:ro`,
-      '--volume', `${base}start.sh:/start/start.sh:ro`,
+      '--volume', `${base}start.sh:/start/start.sh:ro`, ...also,
       '--volume', '/opt/keycloak/lib/quarkus', // Docker puts a copy of the folder of the image into it
       ...Object.entries({ ...settings, KC_HOSTNAME: at, ...changes }).flatMap(([k, v]) => ['--env', `${k}=${v}`]), '--entrypoint', 'sh', image, '/start/start.sh');
     const until = Date.now() + 120_000;
@@ -245,26 +245,36 @@ async function main() {
       '--volume', `${LOGIN}:/program/login.mjs:ro`, '--volume', `${file('key.pem', generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey.export({ type: 'pkcs8', format: 'pem' }))}:/key.pem:ro`,
       '--env', 'KEY=/key.pem', '--env', 'PORT=8004', '--env', `ADDRESS=${google}`, '--env', `ISSUER=${google}`, NODE, 'node', '/program/login.mjs');
 
-    // The file as it is, each with a database of its own, beside the others. Google is not asked: only where the way leads is looked at.
-    const apart = async (kind, changes, work) => {
-      const own = { box: `${name}-${kind}`, at: `http://127.0.0.1:${await freePort()}` };
-      docker('exec', `${name}-db`, 'createdb', '--username', 'keycloak', kind);
-      await start({ ...own, KC_DB_URL_DATABASE: kind, ...changes });
-      await work((path) => path.replace(address, own.at));
+    // The file as it is and without a value, in a Keycloak and a database of its own, beside the other one.
+    const without = async () => {
+      const own = { box: `${name}-without`, at: `http://127.0.0.1:${await freePort()}` };
+      const there = (path) => path.replace(address, own.at);
+      docker('exec', `${name}-db`, 'createdb', '--username', 'keycloak', 'without');
+      await start({ ...own, KC_DB_URL_DATABASE: 'without' });
+      await check('without the two values Keycloak runs, offers no Google, and nobody can invite', async () => {
+        for (const kc_idp_hint of [null, 'google']) {
+          const answer = await call(there(question(secret() + secret(), { kc_idp_hint })));
+          assert.equal(answer.headers.get('location'), null);
+          assert.match(wordsOf(answer.text), /Volan/);
+          assert.doesNotMatch(answer.text, /google/i);
+        }
+        const answer = await call(there(`${realm}/protocol/openid-connect/token`), { method: 'POST', body: new URLSearchParams({ grant_type: 'client_credentials', client_id: 'invitations', client_secret: '${INVITE_CLIENT_SECRET}' }) });
+        assert.equal(answer.status, 401);
+      });
       docker('rm', '--force', '--volumes', own.box);
     };
-    const without = () => apart('without', {}, (there) => check('without the two values Keycloak runs, offers no Google, and nobody can invite', async () => {
-      for (const kc_idp_hint of [null, 'google']) {
-        const answer = await call(there(question(secret() + secret(), { kc_idp_hint })));
-        assert.equal(answer.headers.get('location'), null);
-        assert.match(wordsOf(answer.text), /Volan/);
-        assert.doesNotMatch(answer.text, /google/i);
-      }
-      const answer = await call(there(`${realm}/protocol/openid-connect/token`), { method: 'POST', body: new URLSearchParams({ grant_type: 'client_credentials', client_id: 'invitations', client_secret: '${INVITE_CLIENT_SECRET}' }) });
-      assert.equal(answer.status, 401);
-    }));
-    const offered = () => apart('offered', { GOOGLE_CLIENT_ID: 'made-up', GOOGLE_CLIENT_SECRET: passwords.google }, (there) => check('with the two values the way leads to Google, with and without the hint of the client', async () => {
-      for (const kc_idp_hint of [null, 'google']) {
+    // The other one has the realm twice: `volan` with the played provider, and `offered`, which is the file with the real Google.
+    const asItIs = JSON.parse(readFileSync(`${base}realm-volan.json`, 'utf8'));
+    const values = {
+      realmFile: file('realm-volan.json', JSON.stringify(played(asItIs, google, `http://${name}-google:8004`))),
+      also: ['--volume', `${file('realm-offered.json', JSON.stringify({ ...asItIs, realm: 'offered' }))}:/opt/keycloak/data/import/realm-offered.json:ro`],
+      GOOGLE_CLIENT_ID: 'made-up', GOOGLE_CLIENT_SECRET: passwords.google, INVITE_CLIENT_SECRET: passwords.invite,
+    };
+    const others = Promise.allSettled([without()]);
+    const first = await start(values);
+    await check('with the two values the way leads to Google, with and without the hint of the client', async () => {
+      const there = (path) => path.replace('/realms/volan', '/realms/offered');
+      for (const kc_idp_hint of [null, 'google']) { // Google is not asked: only where the way leads is looked at
         const cookies = jar();
         const answer = await call(there(question(secret() + secret(), { kc_idp_hint })));
         cookies.take(answer.headers);
@@ -275,14 +285,7 @@ async function main() {
         assert.equal(to.searchParams.get('redirect_uri'), there(`${realm}/broker/google/endpoint`));
         assert.ok(!to.href.includes(passwords.google));
       }
-    }));
-
-    const values = {
-      realmFile: file('realm-volan.json', JSON.stringify(played(JSON.parse(readFileSync(`${base}realm-volan.json`, 'utf8')), google, `http://${name}-google:8004`))),
-      GOOGLE_CLIENT_ID: 'made-up', GOOGLE_CLIENT_SECRET: passwords.google, INVITE_CLIENT_SECRET: passwords.invite,
-    };
-    const others = Promise.allSettled([without(), offered()]);
-    const first = await start(values);
+    });
     const unknown = await turnedAway('eva'); // before she is invited
     const files = () => execFileSync('git', ['status', '--porcelain', '--untracked-files=all'], { cwd: root, encoding: 'utf8' });
     const untouched = files();
@@ -449,7 +452,7 @@ async function main() {
       try { console.log(docker('logs', '--tail', '30', name)); } catch { /* it was never started */ }
       process.exitCode = 1;
     }
-    for (const args of [...[name, `${name}-without`, `${name}-offered`, `${name}-google`, `${name}-db`].map((one) => ['rm', '--force', '--volumes', one]), ['network', 'rm', name]]) {
+    for (const args of [...[name, `${name}-without`, `${name}-google`, `${name}-db`].map((one) => ['rm', '--force', '--volumes', one]), ['network', 'rm', name]]) {
       try { docker(...args); } catch { /* it was never started */ }
     }
     rmSync(folder, { recursive: true, force: true });
