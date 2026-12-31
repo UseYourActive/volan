@@ -92,6 +92,43 @@ class WebTest {
     given().get("/nothing").then().statusCode(404).body("code", is("HTTP_404"));
   }
 
+  @ParameterizedTest
+  @ValueSource(
+      strings = {
+        "/example/admins/..;/customers",
+        "/example/admins/..;x=1/customers",
+        "/example/%252e%252e/customers",
+        "/example/admins/..%2Fcustomers",
+        "/example/a%5Cb"
+      })
+  void anAmbiguousPathIsRefusedWithoutABody(final String path) {
+    anna().urlEncodingEnabled(false).get(path).then().statusCode(400).body(is(""));
+  }
+
+  @Test
+  void anAmbiguousPathIsRefusedBeforeTheSignInIsLookedAt() {
+    final RequestSpecification wrongPassword = given().auth().preemptive().basic("anna", "wrong");
+
+    wrongPassword.get("/example/customers").then().statusCode(401);
+    wrongPassword
+        .urlEncodingEnabled(false)
+        .get("/example/admins/..;/customers")
+        .then()
+        .statusCode(400)
+        .body(is(""));
+  }
+
+  @Test
+  void anEncodedSlashAloneIsAnUnknownAddress() {
+    anna()
+        .urlEncodingEnabled(false)
+        .get("/example/a%2Fb")
+        .then()
+        .statusCode(404)
+        .contentType(Problem.MEDIA_TYPE)
+        .body("code", is("HTTP_404"));
+  }
+
   @Test
   void withoutSignInNobodyGetsIn() {
     given()
