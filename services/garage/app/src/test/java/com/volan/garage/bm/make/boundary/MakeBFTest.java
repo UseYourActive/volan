@@ -1,0 +1,192 @@
+package com.volan.garage.bm.make.boundary;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.volan.commons.test.TestIdentity;
+import com.volan.garage.bm.make.control.NameComparisonBA;
+import com.volan.garage.bm.make.entity.MakeDO;
+import com.volan.garage.bm.make.entity.ModelDO;
+import io.quarkus.test.common.WithTestResource;
+import io.quarkus.test.junit.QuarkusTest;
+import jakarta.inject.Inject;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
+/** The rules of the data, over every make and model that the scripts bring. */
+@QuarkusTest
+@WithTestResource(TestIdentity.class)
+class MakeBFTest {
+
+  private static final String KEY = "^[a-z0-9]+(-[a-z0-9]+)*$";
+  private static final int LONGEST = 40;
+  private static final Path FIRST_LIST =
+      Path.of("../db-migration/common/V011.00__first_makes_and_models.sql");
+
+  @Inject MakeBF makes;
+
+  @Test
+  void theMakesOfEuropeanRoadsAreThere() {
+    assertThat(makes.list())
+        .hasSizeBetween(80, 300)
+        .extracting(MakeDO::name)
+        .contains(
+            "Audi",
+            "BMW",
+            "BYD",
+            "Citroën",
+            "Dacia",
+            "Fiat",
+            "Ford",
+            "GAZ",
+            "Great Wall",
+            "Lada",
+            "Mercedes-Benz",
+            "Moskvich",
+            "Opel",
+            "Peugeot",
+            "Renault",
+            "Škoda",
+            "Tesla",
+            "Toyota",
+            "Trabant",
+            "Volkswagen",
+            "Wartburg",
+            "ZAZ");
+  }
+
+  @ParameterizedTest
+  @CsvSource({
+    "Audi, A3",
+    "BMW, 3 Series",
+    "Citroën, C3",
+    "Dacia, Logan",
+    "Dacia, Sandero",
+    "Dacia, 1310",
+    "Lada, Niva",
+    "Lada, Samara",
+    "Mercedes-Benz, C-Class",
+    "Moskvich, 412",
+    "Moskvich, 2141",
+    "Opel, Astra",
+    "Peugeot, 206",
+    "Renault, Clio",
+    "Škoda, Felicia",
+    "Škoda, Octavia",
+    "Tesla, Model 3",
+    "Toyota, Corolla",
+    "Trabant, 601",
+    "Volkswagen, Golf",
+    "Wartburg, 353"
+  })
+  void aModelIsFoundByMakeAndName(final String make, final String model) {
+    assertThat(makes.listModels(named(make).key())).extracting(ModelDO::name).contains(model);
+  }
+
+  @Test
+  void everyMakeHasModelsButNeverMoreThanTheContractSays() {
+    assertThat(makes.list())
+        .allSatisfy(
+            make ->
+                assertThat(makes.listModels(make.key())).as(make.name()).hasSizeBetween(1, 500));
+  }
+
+  @Test
+  void noTwoMakesAndNoTwoModelsOfAMakeAreCalledTheSame() {
+    final List<String> ofMakes = new ArrayList<>();
+    for (final MakeDO make : makes.list()) {
+      ofMakes.addAll(compared(make.name(), make.searchNames()));
+      assertThat(makes.listModels(make.key()))
+          .as(make.name())
+          .flatExtracting(model -> compared(model.name(), model.searchNames()))
+          .doesNotHaveDuplicates();
+    }
+    assertThat(ofMakes).doesNotHaveDuplicates();
+  }
+
+  @Test
+  void everyKeyAndEveryNameHasItsForm() {
+    for (final MakeDO make : makes.list()) {
+      assertForm(make.key(), make.name(), make.searchNames());
+      makes
+          .listModels(make.key())
+          .forEach(model -> assertForm(model.key(), model.name(), model.searchNames()));
+    }
+  }
+
+  /** A later script cannot take a key away without this test. */
+  @Test
+  void everyKeyOfTheFirstListIsStillThere() throws IOException {
+    final String script = Files.readString(FIRST_LIST);
+    final var ofMakes = Pattern.compile("(?m)^\\('([a-z0-9-]+)', '[^']+', '\\{").matcher(script);
+    final var ofModels =
+        Pattern.compile("(?m)^\\('([a-z0-9-]+)', '([a-z0-9-]+)', '[^']+', '\\{").matcher(script);
+    final var makesThen = ofMakes.results().map(found -> found.group(1)).toList();
+    final var modelsThen =
+        ofModels.results().map(found -> found.group(1) + "/" + found.group(2)).toList();
+
+    final var makesNow = makes.list().stream().map(MakeDO::key).toList();
+    final var modelsNow =
+        makesNow.stream()
+            .flatMap(make -> makes.listModels(make).stream().map(m -> make + "/" + m.key()))
+            .toList();
+
+    assertThat(makesThen).hasSize(178);
+    assertThat(modelsThen).hasSize(2980);
+    assertThat(makesNow).containsAll(makesThen);
+    assertThat(modelsNow).containsAll(modelsThen);
+  }
+
+  @Test
+  void peopleFindAMakeByItsBulgarianNameAndItsShortForm() {
+    assertThat(named("Audi").searchNames()).contains("Ауди");
+    assertThat(named("Volkswagen").searchNames()).contains("Фолксваген", "VW");
+    assertThat(named("BMW").searchNames()).contains("БМВ");
+    assertThat(named("Moskvich").searchNames()).contains("Москвич");
+  }
+
+  @Test
+  void theListsAreSortedByNameAndMarksDoNotMoveAName() {
+    final var names = makes.list().stream().map(MakeDO::name).toList();
+
+    assertThat(names).isSortedAccordingTo((a, b) -> order(a).compareTo(order(b)));
+    assertThat(names).containsSubsequence("SEAT", "Škoda", "Subaru", "Toyota");
+    assertThat(makes.listModels("audi"))
+        .extracting(ModelDO::name)
+        .containsSubsequence("A3", "A4", "Q7", "TT");
+  }
+
+  private MakeDO named(final String name) {
+    return makes.list().stream().filter(m -> m.name().equals(name)).findFirst().orElseThrow();
+  }
+
+  private static String order(final String name) {
+    return NameComparisonBA.comparable(name);
+  }
+
+  private static List<String> compared(final String name, final List<String> searchNames) {
+    return Stream.concat(Stream.of(name), searchNames.stream())
+        .map(NameComparisonBA::comparable)
+        .toList();
+  }
+
+  private static void assertForm(
+      final String key, final String name, final List<String> searchNames) {
+    assertThat(key).matches(KEY).hasSizeLessThanOrEqualTo(LONGEST);
+    assertThat(Stream.concat(Stream.of(name), searchNames.stream()))
+        .allSatisfy(
+            one ->
+                assertThat(one)
+                    .isNotBlank()
+                    .isEqualTo(one.strip())
+                    .hasSizeLessThanOrEqualTo(LONGEST)
+                    .doesNotContainIgnoringCase("Serisi"));
+  }
+}

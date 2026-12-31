@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: Garage
   version: 1.0.0
-  description: The cars of a person with their fills, papers, expenses and what they cost, and the phones that hear about them. Every operation needs the role member and shows only what belongs to the caller.
+  description: The cars of a person with their fills, papers, expenses and what they cost, the phones that hear about them, and the makes and models a car can have. Every operation needs the role member and shows only what belongs to the caller; the makes and models are the same for everybody.
 tags:
   - name: Cars
   - name: Fills
@@ -11,6 +11,7 @@ tags:
   - name: Costs
   - name: Phones
   - name: AlertSettings
+  - name: Makes
 security:
   - token: []
 paths:
@@ -555,7 +556,56 @@ paths:
               schema: { $ref: '#/components/schemas/AlertSettings' }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
+  /garage/v1/makes:
+    get:
+      tags: [Makes]
+      operationId: listMakes
+      summary: All makes a car can have, sorted by name
+      description: The whole list in one answer. It changes only with a new version of the service.
+      responses:
+        '200':
+          description: All makes
+          headers:
+            Cache-Control: { $ref: '#/components/headers/KeptForAnHour' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MakeList' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /garage/v1/makes/{makeKey}/models:
+    parameters:
+      - name: makeKey
+        in: path
+        required: true
+        description: The key of a make
+        schema: { type: string }
+        example: audi
+    get:
+      tags: [Makes]
+      operationId: listModels
+      summary: All models of one make, sorted by name
+      description: The whole list in one answer. A model is there once, over all its generations and bodies.
+      responses:
+        '200':
+          description: All models of the make
+          headers:
+            Cache-Control: { $ref: '#/components/headers/KeptForAnHour' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ModelList' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404':
+          description: MAKE_NOT_FOUND. There is no make with this key
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
 components:
+  headers:
+    KeptForAnHour:
+      description: The browser may keep the answer for an hour
+      schema: { type: string }
+      example: private, max-age=3600
   securitySchemes:
     token: { type: http, scheme: bearer, bearerFormat: JWT }
   responses:
@@ -607,6 +657,62 @@ components:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
   schemas:
+    MakeList:
+      type: object
+      required: [makes]
+      properties:
+        makes:
+          type: array
+          maxItems: 300
+          items: { $ref: '#/components/schemas/Make' }
+    ModelList:
+      type: object
+      required: [models]
+      properties:
+        models:
+          type: array
+          maxItems: 500
+          items: { $ref: '#/components/schemas/Model' }
+    Make:
+      type: object
+      required: [key, name, searchNames]
+      properties:
+        key:
+          type: string
+          description: It never changes, also when the name is corrected
+          maxLength: 40
+          pattern: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          example: skoda
+        name:
+          type: string
+          description: As the maker writes it
+          maxLength: 40
+          example: Škoda
+        searchNames:
+          type: array
+          description: What people also type for it, such as the Bulgarian name. Often empty
+          items: { type: string, maxLength: 40 }
+          example: [Шкода]
+    Model:
+      type: object
+      required: [key, name, searchNames]
+      properties:
+        key:
+          type: string
+          description: Unique within its make. It never changes, also when the name is corrected
+          maxLength: 40
+          pattern: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          example: octavia
+        name:
+          type: string
+          description: As the maker writes it, without the make
+          maxLength: 40
+          example: Octavia
+        searchNames:
+          type: array
+          description: What people also type for it, such as the Bulgarian name. Often empty
+          items: { type: string, maxLength: 40 }
+          example: [Октавия]
     CarDetails:
       type: object
       description: What the owner says about a car, when it is added and when it is changed
