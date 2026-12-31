@@ -25,6 +25,7 @@ import com.volan.app.garage.PlayedGarage.Companion.waitForHome
 import com.volan.app.garage.PlayedGarage.PlayedCar
 import com.volan.app.garage.PlayedGarage.PlayedPaper
 import com.volan.app.signin.Doing
+import com.volan.app.signin.PlayedVolan.Companion.waitUntil
 import com.volan.app.signin.Step
 import com.volan.app.theme.AppTheme
 import com.volan.app.theme.Sizes
@@ -39,7 +40,6 @@ import java.time.Instant
 import java.time.LocalDate
 
 private const val NO_CONNECTION = "The server does not answer. Check your connection and try again."
-private const val PATIENCE_MS = 10_000L
 
 /** What a person sees and does in each state of both pages; how it looks is in the pictures. */
 @RunWith(RobolectricTestRunner::class)
@@ -269,13 +269,13 @@ class GaragePagesTest {
         service.cars = List(200) { PlayedCar(100 + it) }
         val garage = garage()
         for (last in listOf(119, 139, 159, 179, 199, 219, 239, 259, 279, 299)) {
-            compose.waitUntil(PATIENCE_MS) {
-                (
-                    garage.home.value
-                        ?.cars
-                        ?.all
-                        ?.size ?: 0
-                ) >= last - 99
+            waitUntil("Car $last is read; asked so far: ${service.asked}") {
+                compose.waitForIdle()
+                garage.home.value
+                    ?.cars
+                    ?.all
+                    .orEmpty()
+                    .size >= last - 99
             }
             scrollTo("Car $last")
             val drawn = compose.onAllNodes(hasText("Car ", substring = true)).fetchSemanticsNodes().size
