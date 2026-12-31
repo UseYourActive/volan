@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:25:32.697Z",
+  "at": "2026-12-31T10:31:10.713Z",
   "limit": null,
   "tickets": [
     {
@@ -76,13 +76,11 @@
       "repo": "volan",
       "issue": 48,
       "title": "Fuel and consumption in the service",
-      "kind": "running",
-      "reason": "running: domain-specialist on PR #223",
-      "also": [
-        "PR #223 is being changed"
-      ],
-      "state": "[\"running\",null,null,223,null,null,null,\"domain-specialist\",null]",
-      "since": "2026-12-31T10:25:32.697Z"
+      "kind": "next",
+      "reason": "next: domain-specialist starts to repair failed checks",
+      "also": [],
+      "state": "[\"next\",null,null,223,null,null,null,\"domain-specialist\",\"run\"]",
+      "since": "2026-12-31T10:31:10.713Z"
     },
     {
       "repo": "volan",
