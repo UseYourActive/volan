@@ -449,6 +449,8 @@ test('somebody archives a car after a question and brings it back, with the keyb
   expect(changes, 'Escape changes nothing').toEqual([]);
 
   await page.keyboard.press('Enter');
+  // The question takes the focus a moment after it is there, and would take it back from a faster Tab key
+  await expect(question.getByRole('button', { name: 'Keep it in the list' })).toBeFocused();
   await tabTo(page, question.getByRole('button', { name: 'Archive the car' }));
   await page.keyboard.press('Enter');
   await expect(page.getByText('The car is archived.')).toBeVisible();

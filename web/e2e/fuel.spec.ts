@@ -122,6 +122,8 @@ test('somebody notes, corrects and deletes a fill, with the keyboard alone', asy
   await expect(question).toBeHidden();
   await expect(remove).toBeFocused();
   await page.keyboard.press('Enter');
+  // The question takes the focus a moment after it is there, and would take it back from a faster Tab key
+  await expect(question.getByRole('button', { name: 'Keep it' })).toBeFocused();
   await tabTo(page, question.getByRole('button', { name: 'Delete the fill' }));
   await page.keyboard.press('Enter');
   await expect(page.getByText('The fill was deleted.')).toBeVisible();
