@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T07:03:49.227Z",
+  "at": "2026-12-31T07:04:46.321Z",
   "limit": null,
   "tickets": [
     {
@@ -368,13 +368,11 @@
       "repo": "volan",
       "issue": 80,
       "title": "The service knows the phones of a person",
-      "kind": "running",
-      "reason": "running: examiner on PR #192",
-      "also": [
-        "PR #192 is being changed"
-      ],
-      "state": "[\"running\",null,null,192,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T07:02:26.368Z"
+      "kind": "next",
+      "reason": "next: backend-developer starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,192,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T07:04:46.321Z"
     },
     {
       "repo": "volan",
@@ -428,16 +426,6 @@
     },
     {
       "repo": "volan",
-      "issue": 86,
-      "title": "Each release brings the signed app",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T07:03:49.227Z"
-    },
-    {
-      "repo": "volan",
       "issue": 87,
       "title": "Owner: the key that signs the app",
       "kind": "needs-owner",
@@ -451,10 +439,10 @@
       "issue": 88,
       "title": "What another project can take from the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #79, #86",
+      "reason": "waits for ticket #79",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[79,86],null,null,null]",
-      "since": "2026-12-31T00:48:40.115Z"
+      "state": "[\"waits-for\",null,null,null,null,[79],null,null,null]",
+      "since": "2026-12-31T07:04:46.321Z"
     },
     {
       "repo": "volan",
