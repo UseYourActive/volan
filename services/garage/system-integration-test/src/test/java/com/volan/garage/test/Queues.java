@@ -17,6 +17,7 @@ import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
 import software.amazon.awssdk.http.urlconnection.UrlConnectionHttpClient;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.sqs.SqsClient;
+import software.amazon.awssdk.services.sqs.model.Message;
 
 /** Plays the other services: sends what they would send and hears what they would hear. */
 final class Queues {
@@ -89,19 +90,29 @@ final class Queues {
   }
 
   private static synchronized List<String> eventsOf(final UUID key) {
-    final String queue = QUEUES + "events-seen.fifo";
-    SQS.receiveMessage(m -> m.queueUrl(queue).maxNumberOfMessages(10).waitTimeSeconds(1))
-        .messages()
-        .forEach(
-            m -> {
-              HEARD.add(read(m.body()));
-              SQS.deleteMessage(d -> d.queueUrl(queue).receiptHandle(m.receiptHandle()));
-            });
+    // Everything that is there at once: a load test leaves thousands of events in front of ours.
+    int waitSeconds = 1;
+    while (hearSome(waitSeconds)) {
+      waitSeconds = 0;
+    }
     final List<String> types = new ArrayList<>();
     HEARD.stream()
         .filter(e -> e.get("key").asText().equals(key.toString()))
         .forEach(e -> types.add(e.get("type").asText()));
     return types;
+  }
+
+  private static boolean hearSome(final int waitSeconds) {
+    final String queue = QUEUES + "events-seen.fifo";
+    final List<Message> messages =
+        SQS.receiveMessage(
+                m -> m.queueUrl(queue).maxNumberOfMessages(10).waitTimeSeconds(waitSeconds))
+            .messages();
+    for (final Message m : messages) {
+      HEARD.add(read(m.body()));
+      SQS.deleteMessage(d -> d.queueUrl(queue).receiptHandle(m.receiptHandle()));
+    }
+    return !messages.isEmpty();
   }
 
   private static JsonNode read(final String body) {
