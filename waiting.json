@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:50:00.125Z",
+  "at": "2026-12-31T04:50:51.427Z",
   "limit": null,
   "tickets": [
     {
@@ -246,11 +246,14 @@
       "repo": "volan",
       "issue": 63,
       "title": "The app starts on an emulator in the checks",
-      "kind": "pr",
-      "reason": "PR #157 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,157,null,null,null,null,null]",
-      "since": "2026-12-31T04:47:31.039Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"no-free-place\",null,null,157,null,null,null,null,null]",
+      "since": "2026-12-31T04:50:51.427Z"
     },
     {
       "repo": "volan",
@@ -568,21 +571,21 @@
       "repo": "volan",
       "issue": 135,
       "title": "[deps] Keep jOOQ at 3.20.3 until quarkus-jooq moves (update to 3.20.21)",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T04:50:00.125Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T04:50:51.427Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "same-file",
-      "reason": "same file as ticket #125: `tools/checks/lib.mjs`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/checks/lib.mjs\",null,125,null,null,null,null]",
-      "since": "2026-12-31T04:50:00.125Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T04:50:51.427Z"
     },
     {
       "repo": "volan",
