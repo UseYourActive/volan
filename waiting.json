@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T22:02:01.191Z",
+  "at": "2026-12-31T22:02:51.616Z",
   "limit": null,
   "tickets": [
     {
@@ -352,13 +352,11 @@
       "repo": "volan",
       "issue": 296,
       "title": "The kilometres of an inspection count for the cost per 100 km",
-      "kind": "running",
-      "reason": "running: backend-developer",
-      "also": [
-        "PR #423 is being changed"
-      ],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T21:50:27.794Z"
+      "kind": "pr",
+      "reason": "PR #423 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,423,null,null,null,null,null]",
+      "since": "2026-12-31T22:02:51.616Z"
     },
     {
       "repo": "volan",
@@ -878,11 +876,11 @@
       "repo": "volan",
       "issue": 419,
       "title": "Reading a CSV file skips separators it does not have, so the test with 5 MB of quotes is reliable",
-      "kind": "pr",
-      "reason": "PR #420 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,420,null,null,null,null,null]",
-      "since": "2026-12-31T21:50:27.794Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T22:02:51.616Z"
     }
   ]
 }
