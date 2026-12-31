@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T22:20:26.852Z",
+  "at": "2026-12-31T22:21:16.419Z",
   "limit": null,
   "tickets": [
     {
@@ -56,11 +56,11 @@
       "repo": "volan",
       "issue": 71,
       "title": "The app shows what ends next and the cars, also without a connection",
-      "kind": "pr",
-      "reason": "PR #428 waits for its checks",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to repair failed checks",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,428,null,null,null,null,null]",
-      "since": "2026-12-31T22:20:26.852Z"
+      "state": "[\"next\",null,null,428,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T22:21:16.419Z"
     },
     {
       "repo": "volan",
@@ -290,13 +290,11 @@
       "repo": "volan",
       "issue": 244,
       "title": "Stay signed in when the access token ends, also after the page slept",
-      "kind": "running",
-      "reason": "running: ui-tester on PR #386",
-      "also": [
-        "PR #386 is approved and waits to be merged; 2 tickets wait for its files"
-      ],
-      "state": "[\"running\",null,null,386,null,null,null,\"ui-tester\",null]",
-      "since": "2026-12-31T22:05:15.776Z"
+      "kind": "pr",
+      "reason": "PR #386 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,386,null,null,null,null,null]",
+      "since": "2026-12-31T22:21:16.419Z"
     },
     {
       "repo": "volan",
@@ -364,13 +362,11 @@
       "repo": "volan",
       "issue": 299,
       "title": "A menu at the side or at the bottom, and a page for signing in, in the new look",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #404",
-      "also": [
-        "PR #404 is being changed"
-      ],
-      "state": "[\"running\",null,null,404,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T22:12:18.932Z"
+      "kind": "pr",
+      "reason": "PR #404 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,404,null,null,null,null,null]",
+      "since": "2026-12-31T22:21:16.419Z"
     },
     {
       "repo": "volan",
