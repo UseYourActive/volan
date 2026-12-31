@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Volan on the laptop, reached with `adb reverse` (docs/how-to/try-the-app-with-the-laptop.md) -->
+    <string name="signin_server_proposed" translatable="false">http://127.0.0.1:8000</string>
+</resources>

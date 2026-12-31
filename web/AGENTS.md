@@ -11,7 +11,7 @@ The web client. The [start file of the project](../AGENTS.md) holds here too. Co
 | Put the code into its usual form | `npm run format` |
 | Check the code, test the components | `npm run lint && npm test` |
 | Test the image in a browser | `npm run e2e` |
-| Take a picture of every page | `npm run pictures` |
+| Take a picture of every page and measure its design | `npm run pictures` |
 
 ## Read
 

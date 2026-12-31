@@ -19,8 +19,8 @@ export const PEOPLE = {
 const HOUR = 3600;
 const escape = (text) => String(text).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-/** The app and its test version, letter by letter: any app can claim an address that only looks similar. */
-const APPS = ['com.volan.app:/signed-in', 'com.volan.app.test:/signed-in'];
+/** The app, its test version and the one on the emulator, letter by letter: any app can claim an address that only looks similar. */
+const APPS = ['com.volan.app:/signed-in', 'com.volan.app.test:/signed-in', 'com.volan.app.shrunk:/signed-in'];
 
 /** Only pages of this computer and the app get a code. */
 export function isHere(address) {

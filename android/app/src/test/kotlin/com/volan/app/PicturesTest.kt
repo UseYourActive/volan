@@ -1,6 +1,9 @@
 package com.volan.app
 
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import com.volan.app.api.ApiProblem
+import com.volan.app.api.OwnCode
 import com.volan.app.shared.Confirm
 import com.volan.app.shared.Empty
 import com.volan.app.shared.Loading
@@ -8,6 +11,13 @@ import com.volan.app.shared.PageFrame
 import com.volan.app.shared.Problem
 import com.volan.app.shared.money
 import com.volan.app.shared.untilTheEnd
+import com.volan.app.signin.AddressFault
+import com.volan.app.signin.Doing
+import com.volan.app.signin.ServerPage
+import com.volan.app.signin.SignedInPage
+import com.volan.app.signin.SignedOutWhy
+import com.volan.app.signin.Step
+import com.volan.app.signin.WelcomePage
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -77,9 +87,60 @@ class PicturesTest(
         }
 
     @Test
-    fun start() = picture.ofPage("page-start") { StartPage() }
+    fun server() = picture.ofPage("page-server") { Server(Step.ChooseServer("")) }
+
+    @Test
+    fun serverLooking() = picture.ofPage("page-server-looking") { Server(Step.ChooseServer(SERVER, looking = true)) }
+
+    @Test
+    fun serverWrong() =
+        picture.ofPage("page-server-wrong") {
+            Server(Step.ChooseServer(SERVER.replace("https", "http"), Step.SignedOut(SERVER), fault = AddressFault.NOT_SAFE))
+        }
+
+    @Test
+    fun serverNoConnection() =
+        picture.ofPage("page-server-no-connection") {
+            Server(Step.ChooseServer("https://volan.example.com", problem = noConnection))
+        }
+
+    @Test
+    fun welcome() = picture.ofPage("page-welcome") { Welcome(Step.SignedOut(SERVER)) }
+
+    @Test
+    fun welcomeOpening() = picture.ofPage("page-welcome-opening") { Welcome(Step.SignedOut(SERVER, doing = Doing.OPENING)) }
+
+    @Test
+    fun welcomeClosed() = picture.ofPage("page-welcome-closed") { Welcome(Step.SignedOut(SERVER, SignedOutWhy.CLOSED)) }
+
+    @Test
+    fun welcomeRefused() = picture.ofPage("page-welcome-refused") { Welcome(Step.SignedOut(SERVER, SignedOutWhy.REFUSED)) }
+
+    @Test
+    fun welcomeOnlyHere() = picture.ofPage("page-welcome-only-here") { Welcome(Step.SignedOut(SERVER, SignedOutWhy.ONLY_HERE)) }
+
+    @Test
+    fun signedIn() = picture.ofPage("page-signed-in") { SignedIn(Step.SignedIn(PERSON)) }
+
+    @Test
+    fun signedInNoConnection() = picture.ofPage("page-signed-in-no-connection") { SignedIn(Step.SignedIn(problem = noConnection)) }
+
+    @Test
+    fun signedInSigningOut() = picture.ofPage("page-signed-in-signing-out") { SignedIn(Step.SignedIn(PERSON, Doing.SIGNING_OUT)) }
+
+    @Composable
+    private fun Server(step: Step.ChooseServer) = ServerPage(step, {}, {})
+
+    @Composable
+    private fun Welcome(step: Step.SignedOut) = WelcomePage(step, {}, {})
+
+    @Composable
+    private fun SignedIn(step: Step.SignedIn) = SignedInPage(step, {}, {})
 
     companion object {
+        private const val SERVER = "https://volan.the-longest-name-of-a-family.example.com"
+        private const val PERSON = "Anna-Magdalena Schmidt-Oberhausen von der Langen Straße"
+        private val noConnection = ApiProblem(OwnCode.NO_CONNECTION, againHelps = true)
         private val TODAY = LocalDate.of(2027, 2, 27)
 
         @JvmStatic

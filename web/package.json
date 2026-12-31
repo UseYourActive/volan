@@ -15,7 +15,7 @@
     "icons": "node tools/web/icons.mjs",
     "browser": "playwright install chromium",
     "e2e": "playwright test",
-    "pictures": "node -e \"process.env.PICTURES=1;require('node:child_process').execSync('npm run -s e2e -- pictures',{stdio:'inherit'})\""
+    "pictures": "node -e \"process.env.PICTURES=1;require('node:child_process').execSync('npm run -s e2e -- pictures design',{stdio:'inherit'})\" && node tools/design/report.mjs"
   },
   "dependencies": {
     "@angular/cdk": "^22.3.6",
@@ -47,6 +47,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "angular-eslint": "^22.9.0",
     "eslint": "^10.17.0",
+    "impeccable": "4.13.20",
     "jsdom": "^31.3.0",
     "openapi-typescript": "^7.13.0",
     "prettier": "^3.10.3",

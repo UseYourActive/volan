@@ -24,6 +24,7 @@ The Android app. The [start file of the project](../AGENTS.md) holds here too. C
 - [What it is and how to start it on a phone](README.md)
 - [How it is built](docs/architecture.md)
 - [What it must do](docs/requirements.md)
+- [Why it stores the refresh token](docs/decisions/0001-the-refresh-token-is-stored-encrypted.md)
 - [How a page looks and behaves on a phone](docs/design.md)
 
 ## Playbooks
