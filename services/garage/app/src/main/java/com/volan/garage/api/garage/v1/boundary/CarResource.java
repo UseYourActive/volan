@@ -18,8 +18,13 @@ import java.time.ZoneOffset;
 import java.util.UUID;
 import org.eclipse.microprofile.jwt.JsonWebToken;
 
-/** Translates between the contract and our own words. It decides nothing. */
-@Path(CarResource.PATH)
+/**
+ * Translates between the contract and our own words. It decides nothing.
+ *
+ * <p>The path is empty as in its interface: other tags have paths below a car, and the generator
+ * then writes the whole path to each method.
+ */
+@Path("")
 @RolesAllowed("member")
 public class CarResource implements CarsApi {
 

@@ -6,6 +6,8 @@ One word for one thing, in tickets, code, pages and talks. When two teams mean d
 | --- | --- | --- |
 | Car | A vehicle somebody added; it belongs to one person | A device or a tracker |
 | Archived | The owner does not use the car any more, for example because it is sold: it is out of the list and can only be read, with its whole history. It can be brought back | Deleted, which nobody can undo |
+| Fill | What was filled into a car on one day: fuel, amount, kilometres and price. Charging an electric car is one too | The tank, or how much is in it |
+| Consumption | What a car uses for 100 km, for each fuel by itself, measured from one full fill to the next | What the car or its maker says |
 | Paper | Something of a car that ends on a day: insurance (Гражданска отговорност), technical inspection (ГТП), vignette, tax | A photo of it, which is an attachment |
 | Reminder | The message before a paper ends | An alert, which is about something that happens now |
 | Trip | From starting to drive until parking | A route, which is a plan |

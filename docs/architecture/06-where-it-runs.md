@@ -28,7 +28,7 @@ The Android app runs in none of these places. It is a file in each release on Gi
 
 1. A new version in `CHANGELOG.md` becomes a tag and a release (`release.yml`)
 2. One job builds the app from that tag, without a key
-3. Another one signs it with the key from the environment `release`, checks the fingerprint, and attaches `volan-1.2.3.apk`, its checksum and a proof of origin. It runs no Gradle
+3. Another one signs it with the key from the environment `release` ([made by the owner](../how-to/make-the-key-of-the-app.md)), checks the fingerprint, and attaches `volan-1.2.3.apk`, its checksum and a proof of origin. It runs no Gradle
 4. The phone installs it over the version before, because both have the same key and the number is higher
 
 Without the key the release is made all the same, only without the app, and the run says so. Starting `release.yml` by hand attaches the app later. An attached app is never replaced, and Android refuses an older version over a newer one. So going back is: a new version with the old behaviour.

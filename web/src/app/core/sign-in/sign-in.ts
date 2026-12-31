@@ -6,6 +6,9 @@ import { Language } from '../texts/language';
 /** Says that this tab was signed in before a reload. It holds no key, only the fact. */
 const WAS_SIGNED_IN = 'was-signed-in';
 const BACK = 'signed-in';
+/** What somebody typed and has not saved is kept under names that begin with this and with who typed it. */
+const DRAFTS = 'draft:';
+const draftsOf = (user: User) => `${DRAFTS}${encodeURIComponent(user.profile.sub)}:`;
 
 /**
  * `refused`: the sign-in knows who it is, but this account is not invited. `ended`: the person left the page on which
@@ -30,6 +33,7 @@ export class SignIn {
   private readonly language = inject(Language);
   private readonly manager = this.make();
   private user: User | null = null;
+  private ownDrafts: string | null = null;
 
   readonly state = signal<SignInState>('signed-out');
   readonly name = signal('');
@@ -38,6 +42,14 @@ export class SignIn {
 
   token(): string | null {
     return this.user && !this.user.expired ? this.user.access_token : null;
+  }
+
+  /**
+   * How the names in `sessionStorage` begin under which a form keeps what this person typed. It stays the same when the
+   * sign-in runs out: whoever types at that moment loses nothing. Null when nothing may be kept.
+   */
+  drafts(): string | null {
+    return this.ownDrafts;
   }
 
   /** Runs before the first page: takes the answer of the sign-in, or asks it again after a reload. */
@@ -74,6 +86,8 @@ export class SignIn {
 
   async signOut(): Promise<void> {
     sessionStorage.removeItem(WAS_SIGNED_IN);
+    this.ownDrafts = null; // the form is still there until the browser leaves, and must not keep anything again
+    this.removeDrafts();
     try {
       await this.manager.signoutRedirect();
     } catch {
@@ -118,9 +132,17 @@ export class SignIn {
 
   private accept(user: User): void {
     this.user = user;
+    this.ownDrafts = draftsOf(user);
+    this.removeDrafts(this.ownDrafts); // also after a silent renewal: those of the same person stay
     sessionStorage.setItem(WAS_SIGNED_IN, 'yes');
     this.name.set(user.profile.name ?? user.profile.preferred_username ?? user.profile.sub);
     this.state.set('signed-in');
+  }
+
+  /** All of them, or all but those of one person. */
+  private removeDrafts(except?: string): void {
+    for (const key of Object.keys(sessionStorage))
+      if (key.startsWith(DRAFTS) && !(except && key.startsWith(except))) sessionStorage.removeItem(key);
   }
 
   private forget(state: SignInState): void {

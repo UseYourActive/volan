@@ -15,6 +15,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import type { Car, CarDetails, Fuel } from '../../core/api/api';
 import { Language } from '../../core/texts/language';
+import { type Draft, DraftNote } from '../../shared/draft';
 import { Problem } from '../../shared/problem';
 
 const LONGEST_NAME = 60;
@@ -40,7 +41,15 @@ const possibleYear: ValidatorFn = (field) => {
 /** What a person says about a car, new or known. The page around it sends it and says what became of it. */
 @Component({
   selector: 'app-car-form',
-  imports: [MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, Problem, ReactiveFormsModule],
+  imports: [
+    DraftNote,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    Problem,
+    ReactiveFormsModule,
+  ],
   templateUrl: './car-form.html',
   styleUrl: './car-form.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -51,11 +60,15 @@ export class CarForm implements OnInit {
 
   /** What the form is filled with, once: a later value does not overwrite what was typed. */
   readonly car = input<Car>();
+  /** Keeps what is typed, only for a new car: over a known one it could write what is old. */
+  readonly draft = input<Draft>();
   readonly button = input.required<string>();
   readonly working = input(false);
   readonly problem = input<unknown>();
   /** Only what is right, without the fields that are empty. */
   readonly send = output<CarDetails>();
+  /** The person discarded what was typed. */
+  readonly discarded = output();
 
   protected readonly form = this.build.group({
     name: ['', [needed, atMost(LONGEST_NAME)]],
@@ -71,10 +84,16 @@ export class CarForm implements OnInit {
   private readonly fields = viewChildren<ElementRef<HTMLInputElement>>('field');
 
   ngOnInit(): void {
+    this.draft()?.open(this.form);
     const car = this.car();
     if (!car) return;
     const { name, plate = '', make = '', model = '', year, fuel = null } = car;
     this.form.setValue({ name, plate, make, model, year: year ? String(year) : '', fuel });
+  }
+
+  protected empty(): void {
+    this.discarded.emit();
+    this.fields()[0]?.nativeElement.focus(); // the button that had the focus is gone
   }
 
   protected check(): void {

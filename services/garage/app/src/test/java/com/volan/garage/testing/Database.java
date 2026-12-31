@@ -19,7 +19,8 @@ public class Database {
   }
 
   public void clean() {
-    db.execute("TRUNCATE t_order, t_order_item, t_outbox, t_inbox, t_car, t_phone");
+    db.execute(
+        "TRUNCATE t_order, t_order_item, t_outbox, t_inbox, t_car, t_fill, t_paper, t_phone");
   }
 
   public int count(final String table) {
@@ -39,6 +40,27 @@ public class Database {
   /** Every column of every car, to see that nothing changed. */
   public List<Map<String, Object>> cars() {
     return db.fetch("SELECT * FROM t_car ORDER BY position").intoMaps();
+  }
+
+  /** Every column of every fill, to see that nothing changed. */
+  public List<Map<String, Object>> fills() {
+    return db.fetch("SELECT * FROM t_fill ORDER BY position").intoMaps();
+  }
+
+  /** Every column of every paper, to see that nothing changed. */
+  public List<Map<String, Object>> papers() {
+    return db.fetch("SELECT * FROM t_paper ORDER BY position").intoMaps();
+  }
+
+  /** The database refuses every paper meanwhile, and its message shows the whole row. */
+  public void whileNoPaperCanBeSaved(final Runnable work) {
+    db.execute(
+        "ALTER TABLE t_paper ADD CONSTRAINT no_paper_can_be_saved CHECK (kind IS NULL) NOT VALID");
+    try {
+      work.run();
+    } finally {
+      db.execute("ALTER TABLE t_paper DROP CONSTRAINT no_paper_can_be_saved");
+    }
   }
 
   /** A row of t_phone. */
