@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T16:42:23.323Z",
+  "at": "2026-12-31T16:43:18.190Z",
   "limit": null,
   "tickets": [
     {
@@ -96,11 +96,11 @@
       "repo": "volan",
       "issue": 70,
       "title": "Sign in from the app through the browser of the phone",
-      "kind": "pr",
-      "reason": "PR #284 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,284,null,null,null,null,null]",
-      "since": "2026-12-31T16:33:52.749Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T16:43:18.190Z"
     },
     {
       "repo": "volan",
@@ -338,11 +338,11 @@
       "repo": "volan",
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
-      "kind": "same-file",
-      "reason": "same file as PR #284: `web/README.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"web/README.md\",284,null,null,null,null,null]",
-      "since": "2026-12-31T15:36:00.629Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T16:43:18.190Z"
     },
     {
       "repo": "volan",
@@ -411,11 +411,13 @@
       "repo": "volan",
       "issue": 285,
       "title": "Lists of car makes and models in the service",
-      "kind": "next",
-      "reason": "next: backend-developer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,309,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T16:42:23.323Z"
+      "kind": "running",
+      "reason": "running: backend-developer on PR #309",
+      "also": [
+        "PR #309 is being changed"
+      ],
+      "state": "[\"running\",null,null,309,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T16:43:18.190Z"
     },
     {
       "repo": "volan",
