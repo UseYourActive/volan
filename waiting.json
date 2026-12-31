@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:13:30.388Z",
+  "at": "2026-12-31T18:14:17.599Z",
   "limit": null,
   "tickets": [
     {
@@ -328,11 +328,11 @@
       "repo": "volan",
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
-      "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as PR #378: `web/src/index.html`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T17:54:11.027Z"
+      "state": "[\"same-file\",null,\"web/src/index.html\",378,null,null,null,null,null]",
+      "since": "2026-12-31T18:14:17.599Z"
     },
     {
       "repo": "volan",
@@ -388,11 +388,13 @@
       "repo": "volan",
       "issue": 291,
       "title": "Each kind of paper keeps details of its own, in the service",
-      "kind": "next",
-      "reason": "next: backend-developer starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,377,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T18:13:30.388Z"
+      "kind": "running",
+      "reason": "running: backend-developer on PR #377",
+      "also": [
+        "PR #377 is being changed"
+      ],
+      "state": "[\"running\",null,null,377,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T18:14:17.599Z"
     },
     {
       "repo": "volan",
@@ -450,7 +452,9 @@
       "title": "The colours, the type and the distances of the new look, for the web client and the app",
       "kind": "running",
       "reason": "running: frontend-developer",
-      "also": [],
+      "also": [
+        "PR #378 is being changed"
+      ],
       "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
       "since": "2026-12-31T17:45:58.102Z"
     },
