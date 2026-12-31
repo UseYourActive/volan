@@ -36,7 +36,7 @@ nav {
     text-decoration: none;
   }
 
-  /* As the chosen entry of the main menu */
+  /* A line, so that nobody needs the colour */
   [aria-current] {
     text-decoration: underline;
     text-underline-offset: var(--space-1);

@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { looksRight, signIn, test } from './pages';
+import { chooseLanguage, looksRight, signIn, test } from './pages';
 
 const NOT_INVITED = 'This account is not invited.';
 const FAILED = 'Signing in did not work.';
@@ -109,7 +109,7 @@ test('somebody who comes back from a page of Keycloak can choose another account
 
 test('the way back from Keycloak is told in Bulgarian too, and Keycloak is asked in Bulgarian', async ({ page }) => {
   await page.goto('/app/signed-in?error=sign_in_ended');
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await expect(page.getByText('Не влязохте във Volan.')).toBeVisible();
   await looksRight(page);
   expect((await leavesWith(page, 'Избери друг профил')).get('ui_locales')).toBe('bg');
@@ -124,7 +124,7 @@ test('any other error at the return keeps its text', async ({ page }) => {
 
 test('the refusal is told in Bulgarian too', async ({ page }) => {
   await page.goto('/app/signed-in?error=access_denied');
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await expect(page.getByText('Този профил не е поканен.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Избери друг профил' })).toBeVisible();
   await looksRight(page);
@@ -171,7 +171,7 @@ test('a slow sign-in says that it is being opened', async ({ page }) => {
 
 test('a slow start says that the page is loading, in the chosen language', async ({ page }) => {
   await page.goto('/app/');
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   const letGo = await held(page, '**/app/config.json');
   await page.reload();
   await expect(page.getByText('Страницата се зарежда')).toBeVisible();
@@ -184,7 +184,7 @@ test('a slow start says that the page is loading, in the chosen language', async
 test('a start that fails says so in the chosen language', async ({ page, allowed }) => {
   allowed.push(/config\.json: 503/, /Failed to load resource/);
   await page.goto('/app/');
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await page.route('**/app/config.json', (route) => route.fulfill({ status: 503 }));
   await page.reload();
   await expect(page.getByText('Страницата не може да се зареди.')).toBeVisible();

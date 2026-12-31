@@ -6,7 +6,9 @@
 } @else {
   <div class="title-row">
     <h1>{{ t().cars.title }}</h1>
-    <a matButton="filled" routerLink="/cars/new">{{ t().cars.create }}</a>
+    @if (!empty()) {
+      <a matButton="filled" routerLink="/cars/new">{{ t().cars.create }}</a>
+    }
   </div>
 }
 <p role="status" class="added">{{ added() ? t().cars.added(added()) : '' }}</p>
@@ -37,8 +39,14 @@
       </table>
     </div>
     <p role="status">{{ t().cars.shown(all.length) }}</p>
+  } @else if (archived()) {
+    <p>{{ t().archivedCars.empty }}</p>
   } @else {
-    <p>{{ archived() ? t().archivedCars.empty : t().cars.empty }}</p>
+    <div class="no-car">
+      <app-car-outline />
+      <p>{{ t().cars.empty }}</p>
+      <a matButton="filled" routerLink="/cars/new">{{ t().cars.create }}</a>
+    </div>
   }
 }
 @if (problem()) {
