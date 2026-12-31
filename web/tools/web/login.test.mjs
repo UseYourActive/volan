@@ -126,12 +126,29 @@ test('an ID token that this sign-in did not sign ends nothing', async () => {
   assert.equal((await refresh(mine.refresh_token)).status, 200);
 });
 
-test('without offline_access there is no refresh token and the ID token says no more than before', async () => {
-  for (const scope of ['openid profile', 'openid not_offline_access']) {
+test('without offline_access there is a refresh token too, and the ID token says exactly this', async () => {
+  for (const scope of ['openid profile', 'openid profile offline_access']) {
     const body = await signIn({ scope });
-    assert.deepEqual(Object.keys(body).sort(), ['access_token', 'expires_in', 'id_token', 'scope', 'token_type']);
-    assert.deepEqual(Object.keys(claims(body.id_token)).sort(), ['aud', 'email', 'email_verified', 'exp', 'family_name', 'given_name', 'iat', 'iss', 'name', 'sub']);
+    assert.deepEqual(Object.keys(body).sort(), ['access_token', 'expires_in', 'id_token', 'refresh_token', 'scope', 'token_type']);
+    assert.deepEqual(Object.keys(claims(body.id_token)).sort(), ['aud', 'email', 'email_verified', 'exp', 'family_name', 'given_name', 'iat', 'iss', 'name', 'sid', 'sub']);
   }
+});
+
+test('a refresh token without offline_access works once, and a second use ends the session', async () => {
+  const first = await signIn({ scope: 'openid profile' });
+  time += 7200;
+  const { status, body: newest } = await refresh(first.refresh_token);
+  assert.equal(status, 200);
+  assert.equal(claims(newest.access_token).sub, 'anna');
+  assert.equal(claims(newest.access_token).exp, time + 3600);
+  assertRefused(await refresh(first.refresh_token));
+  assertRefused(await refresh(newest.refresh_token));
+});
+
+test('a refresh token without offline_access is over after signing out', async () => {
+  const mine = await signIn({ scope: 'openid profile' });
+  await get('/sign-out', { id_token_hint: mine.id_token, post_logout_redirect_uri: PAGE });
+  assertRefused(await refresh(mine.refresh_token));
 });
 
 test('a code works once, for a minute, and only with its PKCE value and address', async () => {

@@ -4,7 +4,7 @@ import { SignIn } from '../sign-in/sign-in';
 import { answer, Api, ApiProblem } from './api';
 
 describe('Api', () => {
-  const signIn = { token: () => 'secret', expire: vi.fn() };
+  const signIn = { tokenForCall: () => Promise.resolve('secret'), expire: vi.fn() };
   const list = () => answer(TestBed.inject(Api).garage.GET('/garage/v1/cars', { params: { query: { size: 5 } } }));
 
   beforeEach(() => {

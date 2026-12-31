@@ -9,6 +9,11 @@ const BACK = 'signed-in';
 /** What somebody typed and has not saved is kept under names that begin with this and with who typed it. */
 const DRAFTS = 'draft:';
 const draftsOf = (user: User) => `${DRAFTS}${encodeURIComponent(user.profile.sub)}:`;
+/**
+ * How long an ended token may still be renewed, in milliseconds. The library looks at its clock every 5 seconds, so it may
+ * notice the end, or that the page woke up, 5 seconds late: together nobody waits longer than 15.
+ */
+const PATIENCE = 10_000;
 
 /**
  * `refused`: the sign-in knows who it is, but this account is not invited. `ended`: the person left the page on which
@@ -34,6 +39,11 @@ export class SignIn {
   private readonly manager = this.make();
   private user: User | null = null;
   private ownDrafts: string | null = null;
+  /** The sign-in gave a refresh token, and as far as we know it still accepts it. */
+  private renewable = false;
+  private timer: ReturnType<typeof setTimeout> | undefined;
+  /** Calls that wait for the new token. */
+  private readonly waiting = new Set<() => void>();
 
   readonly state = signal<SignInState>('signed-out');
   readonly name = signal('');
@@ -42,6 +52,12 @@ export class SignIn {
 
   token(): string | null {
     return this.user && !this.user.expired ? this.user.access_token : null;
+  }
+
+  /** The token for a call. After a sleep it has ended, but is being renewed: then this waits, at most until the time is over. */
+  async tokenForCall(): Promise<string | null> {
+    if (this.renewable && this.user?.expired) await new Promise<void>((done) => this.waiting.add(done));
+    return this.token();
   }
 
   /**
@@ -60,6 +76,7 @@ export class SignIn {
         const user = await this.manager.signinRedirectCallback();
         history.replaceState(null, '', typeof user.state === 'string' ? user.state : this.base);
         this.accept(user);
+        this.manager.events.addUserLoaded((renewed) => this.renew(renewed)); // only now: the first one is no renewal
       } else if (sessionStorage.getItem(WAS_SIGNED_IN)) {
         const shownAgain = this.shownAgain(); // before leaving: signinRedirect itself ends only when the page is shown again
         await this.signIn(here);
@@ -86,6 +103,7 @@ export class SignIn {
 
   async signOut(): Promise<void> {
     sessionStorage.removeItem(WAS_SIGNED_IN);
+    this.stopRenewing();
     this.ownDrafts = null; // the form is still there until the browser leaves, and must not keep anything again
     this.removeDrafts();
     try {
@@ -95,9 +113,38 @@ export class SignIn {
     }
   }
 
-  /** The server no longer accepts the token. */
+  /** The server no longer accepts the token, or it has ended and was not renewed. */
   expire(): void {
     if (this.user) this.forget('expired');
+  }
+
+  /** The library noticed that the token has ended. After a sleep it begins to renew only at this moment. */
+  private ended(): void {
+    if (this.renewable) this.timer = setTimeout(() => this.expire(), PATIENCE);
+    else this.expire();
+  }
+
+  private renew(user: User): void {
+    if (this.renewable) this.accept(user);
+    else void this.manager.removeUser(); // it answered after signing out; the library must not keep it either
+  }
+
+  /** Refused, or no connection: the library does not try again. A token that has not ended yet is good until then. */
+  private renewalFailed(): void {
+    this.renewable = false;
+    if (this.user?.expired) this.expire();
+  }
+
+  private stopRenewing(): void {
+    this.renewable = false;
+    this.manager.stopSilentRenew();
+    this.stopWaiting();
+  }
+
+  private stopWaiting(): void {
+    clearTimeout(this.timer);
+    for (const done of this.waiting) done();
+    this.waiting.clear();
   }
 
   private async leave(ask: SigninRedirectArgs): Promise<void> {
@@ -137,6 +184,8 @@ export class SignIn {
     sessionStorage.setItem(WAS_SIGNED_IN, 'yes');
     this.name.set(user.profile.name ?? user.profile.preferred_username ?? user.profile.sub);
     this.state.set('signed-in');
+    this.renewable = !!user.refresh_token;
+    this.stopWaiting();
   }
 
   /** All of them, or all but those of one person. */
@@ -147,6 +196,8 @@ export class SignIn {
 
   private forget(state: SignInState): void {
     this.user = null;
+    this.stopRenewing();
+    void this.manager.removeUser();
     sessionStorage.removeItem(WAS_SIGNED_IN);
     this.name.set('');
     this.state.set(state);
@@ -167,8 +218,8 @@ export class SignIn {
       monitorSession: false,
       requestTimeoutInSeconds: 15, // as for the services; without it a silent sign-in is waited for without an end
     });
-    manager.events.addUserLoaded((user) => this.accept(user));
-    manager.events.addAccessTokenExpired(() => this.expire());
+    manager.events.addSilentRenewError(() => this.renewalFailed());
+    manager.events.addAccessTokenExpired(() => this.ended());
     return manager;
   }
 }

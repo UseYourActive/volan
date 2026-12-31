@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { expectWholeNames, looksRight, signIn, tabTo, test } from './pages';
+import { expectWholeNames, looksRight, refuseRenewals, signIn, tabTo, test } from './pages';
 
 const CALLS = '**/garage/v1/cars**';
 /** A browser reports every refused answer, and these tests ask for them. */
@@ -606,13 +606,13 @@ test('a new car is there again, to the last letter, when the time is over while 
   page,
   allowed,
 }, info) => {
-  // The library tries to renew the token in a frame at the last moment, which the policy of the page refuses
-  allowed.push(/frame/i);
+  allowed.push(REFUSED);
   await page.clock.install();
   const name = `Kept car ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;
   await signIn(page, 'Ben', 'cars/new');
   // A year that is not finished is no reason to lose it
   await fillCar(page, '', '18');
+  await refuseRenewals(page);
   await page.getByLabel('Name').pressSequentially(name);
   await page.clock.fastForward('02:00:00');
   await expect(page.getByText(TIME_OVER)).toBeVisible();
