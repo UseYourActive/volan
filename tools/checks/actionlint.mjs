@@ -24,7 +24,8 @@ export function judge({ status, signal, stdout, stderr, error }) {
 
 function main() {
   const root = fileURLToPath(new URL('../..', import.meta.url));
-  // -oneline leaves out the quoted line of the workflow, so its words are never taken for a message of Docker.
+  // -oneline leaves out the quoted line of the workflow. A message can still quote its words, so quick.mjs takes exit 1
+  // as a finding whatever the text says.
   const { code, text } = judge(spawnSync('docker', ['run', '--rm', '-v', `${root}:/repo:ro`, '-w', '/repo', IMAGE, '-no-color', '-oneline'],
     { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }));
   console.log(text);
