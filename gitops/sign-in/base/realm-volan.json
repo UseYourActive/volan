@@ -8,11 +8,30 @@
   "defaultSignatureAlgorithm": "RS256",
   "accessTokenLifespan": 600,
   "browserFlow": "sign-in",
+  "internationalizationEnabled": true,
+  "supportedLocales": ["en", "bg"],
+  "defaultLocale": "en",
   "localizationTexts": {
     "en": {
       "federatedIdentityUnavailableMessage": "You cannot get into Volan with this account. Volan is only for people who were invited. If you were, ask whoever invited you.",
       "federatedIdentityUnmatchedEssentialClaimMessage": "You cannot get into Volan with this account. Volan is only for people who were invited. If you were, ask whoever invited you.",
-      "accountDisabledMessage": "You cannot get into Volan with this account. Volan is only for people who were invited. If you were, ask whoever invited you."
+      "accountDisabledMessage": "You cannot get into Volan with this account. Volan is only for people who were invited. If you were, ask whoever invited you.",
+      "access-denied-when-idp-auth": "The sign-in with {0} was not finished.",
+      "cookieNotFoundMessage": "The sign-in ran out, or your browser does not keep cookies. Go back to Volan and try again.",
+      "backToApplication": "Back to Volan",
+      "locale_en": "English",
+      "locale_bg": "Български"
+    },
+    "bg": {
+      "federatedIdentityUnavailableMessage": "Не можете да влезете във Volan с този профил. Volan е само за поканени хора. Ако сте поканени, обърнете се към човека, който ви е поканил.",
+      "federatedIdentityUnmatchedEssentialClaimMessage": "Не можете да влезете във Volan с този профил. Volan е само за поканени хора. Ако сте поканени, обърнете се към човека, който ви е поканил.",
+      "accountDisabledMessage": "Не можете да влезете във Volan с този профил. Volan е само за поканени хора. Ако сте поканени, обърнете се към човека, който ви е поканил.",
+      "access-denied-when-idp-auth": "Входът с {0} не беше завършен.",
+      "cookieNotFoundMessage": "Времето за вход изтече или браузърът ви не пази бисквитки. Върнете се към Volan и опитайте отново.",
+      "errorTitle": "Входът не беше успешен",
+      "backToApplication": "Обратно към Volan",
+      "locale_en": "English",
+      "locale_bg": "Български"
     }
   },
   "identityProviders": [
@@ -145,6 +164,7 @@
       "serviceAccountsEnabled": false,
       "consentRequired": false,
       "fullScopeAllowed": false,
+      "baseUrl": "${WEB_ADDRESS}/signed-in?error=sign_in_ended",
       "redirectUris": ["${WEB_ADDRESS}/signed-in"],
       "webOrigins": ["${WEB_ORIGIN}"],
       "attributes": {

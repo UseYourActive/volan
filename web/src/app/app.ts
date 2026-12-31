@@ -31,15 +31,18 @@ export class App {
   protected readonly signIn = inject(SignIn);
   protected readonly t = this.language.texts;
   protected readonly why = computed(() => {
-    const { signInFailed, signInExpired, signInRefused, pleaseSignIn } = this.t().app;
+    const { signInFailed, signInExpired, signInRefused, signInEnded, pleaseSignIn } = this.t().app;
     return {
       failed: signInFailed,
       refused: signInRefused,
+      ended: signInEnded,
       expired: signInExpired,
       'signed-out': pleaseSignIn,
       'signed-in': '',
     }[this.signIn.state()];
   });
+  /** The account may be the reason, so the sign-in has to ask for one again. */
+  protected readonly otherAccount = computed(() => ['refused', 'ended'].includes(this.signIn.state()));
   private readonly provider = inject(SETTINGS).signIn.provider;
   protected readonly signInText = computed(() => {
     const { signIn, signInWith } = this.t().app;

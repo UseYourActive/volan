@@ -5,7 +5,8 @@
 }
 
 /* The whole height of a finger, also for a short name */
-.name a {
+.name a,
+.to-archived a {
   display: inline-flex;
   align-items: center;
   min-width: var(--touch);

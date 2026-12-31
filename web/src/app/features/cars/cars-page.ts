@@ -1,4 +1,14 @@
-import { afterNextRender, ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import {
+  afterNextRender,
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  inject,
+  input,
+  type OnInit,
+  signal,
+} from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { Router, RouterLink } from '@angular/router';
 import { answer, Api, type Car } from '../../core/api/api';
@@ -8,7 +18,7 @@ import { Problem } from '../../shared/problem';
 
 const PAGE = 20;
 
-/** The cars of the person, newest first, a page at a time. */
+/** The cars of the person, newest first, a page at a time: those in use, or the archived ones. */
 @Component({
   selector: 'app-cars-page',
   imports: [Loading, MatButtonModule, Problem, RouterLink],
@@ -16,10 +26,13 @@ const PAGE = 20;
   styleUrl: './cars-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export default class CarsPage {
+export default class CarsPage implements OnInit {
   private readonly api = inject(Api);
   private readonly leaving = new AbortController();
   protected readonly t = inject(Language).texts;
+
+  /** From the route. */
+  readonly archived = input(false, { transform: booleanAttribute });
 
   /** Undefined until the first answer: "nothing there" is said only when the server said so. */
   protected readonly cars = signal<Car[] | undefined>(undefined);
@@ -34,6 +47,9 @@ export default class CarsPage {
     const { added } = (inject(Router).currentNavigation()?.extras.info ?? {}) as { added?: string };
     if (added) afterNextRender(() => this.added.set(added));
     inject(DestroyRef).onDestroy(() => this.leaving.abort());
+  }
+
+  ngOnInit(): void {
     void this.load();
   }
 
@@ -44,7 +60,7 @@ export default class CarsPage {
     try {
       const page = await answer(
         this.api.garage.GET('/garage/v1/cars', {
-          params: { query: { size: PAGE, after: this.after() } },
+          params: { query: { size: PAGE, after: this.after(), ...(this.archived() && { archived: true }) } },
           signal: this.leaving.signal,
         }),
       );

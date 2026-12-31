@@ -13,7 +13,12 @@ paths:
       tags: [Cars]
       operationId: listCars
       summary: The cars of the caller, newest first
+      description: Either those in use or the archived ones, never both
       parameters:
+        - name: archived
+          in: query
+          description: true shows only archived cars, false only those in use
+          schema: { type: boolean, default: false }
         - name: after
           in: query
           description: The nextAfter of the page before
@@ -82,7 +87,7 @@ paths:
       tags: [Cars]
       operationId: changeCar
       summary: Replace everything the owner says about a car
-      description: A field that is left out becomes empty. It is safe to repeat.
+      description: A field that is left out becomes empty. It is safe to repeat. An archived car is read only; bring it back first.
       requestBody:
         required: true
         content:
@@ -95,6 +100,42 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Car' }
         '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+        '409':
+          description: CAR_ARCHIVED. The car is archived and stays as it is
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+  /garage/v1/cars/{carId}/archive:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    put:
+      tags: [Cars]
+      operationId: archiveCar
+      summary: Archive a car
+      description: It leaves the list of the cars in use and can only be read. It is safe to repeat; the first moment stays.
+      responses:
+        '200':
+          description: The archived car, also when it was archived before
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Car' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+    delete:
+      tags: [Cars]
+      operationId: restoreCar
+      summary: Bring an archived car back
+      description: It is in the list of the cars in use again, at its old place, and can be changed. It is safe to repeat.
+      responses:
+        '204':
+          description: The car is in use, also when it was not archived
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoCar' }
@@ -165,6 +206,7 @@ components:
         year: { type: integer, format: int32, description: Absent when it is not known }
         fuel: { $ref: '#/components/schemas/Fuel' }
         createdAt: { type: string, format: date-time }
+        archivedAt: { type: string, format: date-time, description: Absent while the car is in use }
     CarPage:
       type: object
       required: [cars]

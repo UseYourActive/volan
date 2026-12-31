@@ -134,6 +134,8 @@ function rootOf(file, cwd) {
   if (module) return { tool: 'java', root: `${module[1] ? `${module[1]}/` : ''}src/test/java` };
   const gradle = rel.match(/^(.*?)\/?build\/test-results\//);
   if (gradle) return { tool: 'kotlin', root: `${gradle[1] ? `${gradle[1]}/` : ''}src/test/kotlin` };
+  const emulator = rel.match(/^(.*?)\/?build\/outputs\/androidTest-results\//);
+  if (emulator) return { tool: 'kotlin', root: `${emulator[1] ? `${emulator[1]}/` : ''}src/androidTest/kotlin` };
   const part = relative(cwd, process.cwd()).split(sep).join('/');
   return { tool: 'js', root: /^\.\.|^[A-Za-z]:/.test(part) ? '' : part };
 }

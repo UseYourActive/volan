@@ -48,10 +48,11 @@ The last two are read when the realm is made. A value that comes later or change
 
 - In the realm `volan` nobody has a password, and no page asks for one. Keycloak's own realm `master` is at the same address and has a page with a password for administrators; there is no administrator, so nobody gets in there. People come from Google, and the sign-in leads straight there.
 - Signing in makes nobody. The first time, the flow `invited` looks for somebody in the realm with the address that Google has confirmed, and links the two; from then on the number at Google counts. Everybody else reads the same page, whatever the reason is.
+- That page belongs to Keycloak. It speaks the language that the client asks for with `ui_locales`, English or Bulgarian; the texts are in `localizationTexts` of the realm file, and what is missing there in Bulgarian appears in English. Its link "Back to Volan" is the `baseUrl` of `web` and leads to `/signed-in?error=sign_in_ended`, where the client offers another account. The same link stands on the page for a sign-in that was cancelled at Google or ran out, so the client cannot know the reason.
 - `invite.mjs` puts people into the realm: [how to invite somebody](../docs/how-to/invite-somebody.md). It uses the client `invitations`, which may look after people and do nothing else.
 - Keycloak logs every refused sign-in. It names the number at the provider and not the address, because of two mappers in the realm file.
 - `web` is the only client of ours. The clients that Keycloak makes itself are still there, and `account`, `account-console` and `security-admin-console` can be used to sign in; only `admin-cli` is switched off. Their tokens do not have the audience `volan`. The access token of `web` has the number of the person (`sub`), the audience `volan` and the role `member`, no name and no mail address, and ends after 10 minutes.
-- `try.mjs` lets `login.mjs` of the client play Google, invites people with `invite.mjs`, checks who gets in and with which token, starts Keycloak a second time with the same database, and removes everything.
+- `try.mjs` lets `login.mjs` of the client play Google, invites people with `invite.mjs`, checks who gets in and with which token, and what everybody else reads, starts Keycloak a second time with the same database, and removes everything.
 - The realm file is read only when the database has no realm yet: [why, and what that means for a change](docs/decisions/0003-the-realm-is-made-at-the-first-start.md).
 
 ## A new cluster
