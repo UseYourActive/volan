@@ -1,18 +1,16 @@
 {
-  "at": "2026-12-31T05:29:17.369Z",
+  "at": "2026-12-31T05:31:02.696Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 30,
       "title": "Open a car and change it",
-      "kind": "running",
-      "reason": "running: ui-tester on PR #172",
-      "also": [
-        "PR #172 is being changed"
-      ],
-      "state": "[\"running\",null,null,172,null,null,null,\"ui-tester\",null]",
-      "since": "2026-12-31T05:28:31.033Z"
+      "kind": "pr",
+      "reason": "PR #172 is approved and waits to be merged; 5 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,172,null,null,null,null,null]",
+      "since": "2026-12-31T05:31:02.696Z"
     },
     {
       "repo": "volan",
@@ -553,10 +551,10 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T05:26:25.748Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T05:31:02.696Z"
     },
     {
       "repo": "volan",
@@ -595,7 +593,7 @@
       "kind": "running",
       "reason": "running: code-reviewer on PR #176",
       "also": [
-        "no free place for its next run for a review"
+        "next: security-reviewer starts for a review"
       ],
       "state": "[\"running\",null,null,176,null,null,null,\"code-reviewer\",null]",
       "since": "2026-12-31T05:29:17.369Z"
@@ -645,10 +643,10 @@
       "issue": 167,
       "title": "[deps] Hold jOOQ at 3.20.3 until quarkus-jooq moves with it",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T05:26:25.748Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T05:31:02.696Z"
     },
     {
       "repo": "volan",
