@@ -3,6 +3,8 @@ export const en = {
   name: 'English',
   doesNotStart: 'The page cannot start. Please load it again in a few minutes.',
   starting: 'The page is loading',
+  /** The name of a field that may stay empty. */
+  optional: (field: string) => `${field} (optional)`,
   app: {
     name: 'volan',
     skip: 'To the content',
@@ -54,7 +56,7 @@ export const en = {
     nameMissing: 'Write a name for the car.',
     nameTooLong: 'Write a shorter name, at most 60 characters.',
     plate: 'Number plate',
-    plateHint: 'Such as TEST 001. You can leave it empty.',
+    plateHint: 'Such as CB 1234 AB',
     plateTooLong: 'Write at most 12 characters.',
     make: 'Make',
     makeHint: 'Such as Toyota',
@@ -156,10 +158,10 @@ export const en = {
     lastTooEarly: (first: string) => `Choose ${first} or a later day.`,
     yearWrong: 'Write a year from 1900 to 9999.',
     price: 'Price in euro',
-    priceHint: 'Such as 250.00. You can leave it empty.',
+    priceHint: 'Such as 250.00',
     priceWrong: 'Write an amount from 0 to 100,000, such as 250.00.',
     note: 'Note',
-    noteHint: 'Such as where you bought it. You can leave it empty.',
+    noteHint: 'Such as where you bought it',
     noteTooLong: 'Write at most 200 characters.',
   },
   fuel: {
