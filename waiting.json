@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:52:25.960Z",
+  "at": "2026-12-31T10:53:15.620Z",
   "limit": null,
   "tickets": [
     {
@@ -76,13 +76,11 @@
       "repo": "volan",
       "issue": 48,
       "title": "Fuel and consumption in the service",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #223",
-      "also": [
-        "PR #223 is being changed"
-      ],
-      "state": "[\"running\",null,null,223,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T10:51:33.102Z"
+      "kind": "pr",
+      "reason": "PR #223 is approved and waits to be merged; 5 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,223,null,null,null,null,null]",
+      "since": "2026-12-31T10:53:15.620Z"
     },
     {
       "repo": "volan",
@@ -450,16 +448,6 @@
     },
     {
       "repo": "volan",
-      "issue": 171,
-      "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T10:52:25.960Z"
-    },
-    {
-      "repo": "volan",
       "issue": 196,
       "title": "No address of a blocked person in the log of Keycloak",
       "kind": "no-free-place",
@@ -492,11 +480,11 @@
       "repo": "volan",
       "issue": 224,
       "title": "The quick check also runs actionlint when a workflow changed",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for the ticket writer",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T10:33:42.364Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T10:53:15.620Z"
     },
     {
       "repo": "volan",
