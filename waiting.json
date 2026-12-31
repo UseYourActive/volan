@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:18:50.359Z",
+  "at": "2026-12-31T10:19:44.444Z",
   "limit": null,
   "tickets": [
     {
@@ -158,9 +158,7 @@
       "title": "Owner: the gate guard also watches tests in Kotlin",
       "kind": "needs-owner",
       "reason": "needs the owner",
-      "also": [
-        "PR #220 waits for its checks"
-      ],
+      "also": [],
       "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
       "since": "2026-12-31T10:18:02.520Z"
     },
