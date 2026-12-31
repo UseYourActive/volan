@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T00:32:18.224Z",
+  "at": "2026-12-31T00:33:23.114Z",
   "limit": null,
   "tickets": [
     {
@@ -36,13 +36,13 @@
       "repo": "volan",
       "issue": 25,
       "title": "[deps] Hold mermaid at 11 until vitepress-plugin-mermaid supports 12 or later",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #26",
       "also": [
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,26,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T00:32:18.224Z"
+      "state": "[\"running\",null,null,26,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T00:33:23.114Z"
     },
     {
       "repo": "volan",
@@ -63,6 +63,216 @@
       "also": [],
       "state": "[\"idea\",null,null,null,null,null,null,null,null]",
       "since": "2026-12-31T00:32:18.224Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 29,
+      "title": "Add a car and see it in the list",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
+      "also": [],
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:33:23.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 30,
+      "title": "Open a car and change it",
+      "kind": "waits-for",
+      "reason": "waits for ticket #29",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[29],null,null,null]",
+      "since": "2026-12-31T00:33:23.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 31,
+      "title": "Archive a car and bring it back",
+      "kind": "waits-for",
+      "reason": "waits for ticket #30",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[30],null,null,null]",
+      "since": "2026-12-31T00:33:23.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 32,
+      "title": "Made-up cars in the test data generator",
+      "kind": "waits-for",
+      "reason": "waits for ticket #30",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[30],null,null,null]",
+      "since": "2026-12-31T00:33:23.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 33,
+      "title": "Test the running service with cars",
+      "kind": "waits-for",
+      "reason": "waits for ticket #31, #32",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[31,32],null,null,null]",
+      "since": "2026-12-31T00:33:23.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 34,
+      "title": "The client begins with the cars",
+      "kind": "waits-for",
+      "reason": "waits for ticket #31",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[31],null,null,null]",
+      "since": "2026-12-31T00:33:23.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 35,
+      "title": "Remove the example order",
+      "kind": "waits-for",
+      "reason": "waits for ticket #33, #34",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[33,34],null,null,null]",
+      "since": "2026-12-31T00:33:23.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 36,
+      "title": "Owner: merge the removal of the example order",
+      "kind": "needs-owner",
+      "reason": "needs the owner",
+      "also": [],
+      "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:33:23.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 37,
+      "title": "Drop the tables of the example",
+      "kind": "waits-for",
+      "reason": "waits for ticket #35",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[35],null,null,null]",
+      "since": "2026-12-31T00:33:23.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 38,
+      "title": "Keycloak gives the tokens that volan accepts",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
+      "also": [],
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:33:23.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 39,
+      "title": "Only invited people get in",
+      "kind": "waits-for",
+      "reason": "waits for ticket #38",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[38],null,null,null]",
+      "since": "2026-12-31T00:33:23.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 40,
+      "title": "The client leads to Google and says who may come in",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
+      "also": [],
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:33:23.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 41,
+      "title": "Start the whole project with Keycloak",
+      "kind": "waits-for",
+      "reason": "waits for ticket #39, #40, #29",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[39,40,29],null,null,null]",
+      "since": "2026-12-31T00:33:23.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 42,
+      "title": "Owner: the entry at Google for the sign-in",
+      "kind": "needs-owner",
+      "reason": "needs the owner",
+      "also": [],
+      "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:33:23.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 43,
+      "title": "Papers of a car in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #31",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[31],null,null,null]",
+      "since": "2026-12-31T00:33:23.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 44,
+      "title": "Pages for the papers of a car",
+      "kind": "waits-for",
+      "reason": "waits for ticket #43, #34",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[43,34],null,null,null]",
+      "since": "2026-12-31T00:33:23.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 45,
+      "title": "What ends next, over all cars",
+      "kind": "waits-for",
+      "reason": "waits for ticket #44",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[44],null,null,null]",
+      "since": "2026-12-31T00:33:23.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 46,
+      "title": "Reminders before a paper ends",
+      "kind": "waits-for",
+      "reason": "waits for ticket #45",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[45],null,null,null]",
+      "since": "2026-12-31T00:33:23.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 47,
+      "title": "Show reminders in the client",
+      "kind": "waits-for",
+      "reason": "waits for ticket #46",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[46],null,null,null]",
+      "since": "2026-12-31T00:33:23.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 48,
+      "title": "Fuel and consumption in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #31",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[31],null,null,null]",
+      "since": "2026-12-31T00:33:23.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 49,
+      "title": "Pages for fuel",
+      "kind": "waits-for",
+      "reason": "waits for ticket #48, #34",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[48,34],null,null,null]",
+      "since": "2026-12-31T00:33:23.114Z"
     }
   ]
 }
