@@ -38,6 +38,7 @@ The limits are those of the detector; where it makes a difference between kinds 
 - *Contrast:* controls that are switched off (`disabled`, `aria-disabled`) and their labels, which WCAG exempts. Text on a gradient or a picture, text filled with its background and text in an SVG are left to the detector, with its guesses; so nobody measures the value of a form field on a gradient or a picture. Our own measurement takes the colours of the elements around a text, so it does not know one that comes from a neighbour lying below it, from `::before`, from a filter or from a blend mode. In a date field it takes the colour of the field, not one set for its single parts.
 - *Cards:* a card in a card that differs only in its background; a card with a frame that is smaller than 80 × 40 px; inside a dialog or as a link or button, a card without a frame on all four sides or a shadow; a framed link or button with a single text that is no heading or paragraph, which counts as a control.
 - *Size:* text that CSS writes (`::before`), that is part of a picture or a shadow root, or that `transform` or `zoom` makes smaller.
+- *Long lines:* text typed into a `textarea`.
 - *Whether a page is good:* the designer role still looks.
 
 **Where it is stricter than the guide:** it counts the characters of a line, D3.3 sets a width. With a narrower font than that of the build machine it can refuse a text that follows D3.3.
