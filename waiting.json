@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T23:17:38.915Z",
+  "at": "2026-12-31T23:22:15.031Z",
   "limit": null,
   "tickets": [
     {
@@ -329,12 +329,12 @@
       "issue": 299,
       "title": "A menu at the side or at the bottom, and a page for signing in, in the new look",
       "kind": "running",
-      "reason": "running: ui-tester on PR #404",
+      "reason": "running: examiner on PR #404",
       "also": [
         "PR #404 is being changed"
       ],
-      "state": "[\"running\",null,null,404,null,null,null,\"ui-tester\",null]",
-      "since": "2026-12-31T23:13:23.152Z"
+      "state": "[\"running\",null,null,404,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T23:22:15.031Z"
     },
     {
       "repo": "volan",
