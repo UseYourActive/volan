@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:31:15.822Z",
+  "at": "2026-12-31T18:33:06.617Z",
   "limit": null,
   "tickets": [
     {
@@ -380,13 +380,14 @@
       "repo": "volan",
       "issue": 291,
       "title": "Each kind of paper keeps details of its own, in the service",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #377",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
-        "PR #377 is being changed"
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,377,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T18:14:17.599Z"
+      "state": "[\"next\",null,null,377,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T18:33:06.617Z"
     },
     {
       "repo": "volan",
