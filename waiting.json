@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:12:41.260Z",
+  "at": "2026-12-31T06:14:31.378Z",
   "limit": null,
   "tickets": [
     {
@@ -572,12 +572,12 @@
       "issue": 150,
       "title": "Somebody who is refused gets from the page of Keycloak back to Volan, in their language",
       "kind": "running",
-      "reason": "running: designer on PR #183",
+      "reason": "running: ui-tester on PR #183",
       "also": [
         "PR #183 is being changed"
       ],
-      "state": "[\"running\",null,null,183,null,null,null,\"designer\",null]",
-      "since": "2026-12-31T06:12:41.260Z"
+      "state": "[\"running\",null,null,183,null,null,null,\"ui-tester\",null]",
+      "since": "2026-12-31T06:14:31.378Z"
     },
     {
       "repo": "volan",
@@ -613,13 +613,13 @@
       "repo": "volan",
       "issue": 167,
       "title": "[deps] Hold jOOQ at 3.20.3 until quarkus-jooq moves with it",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #185",
       "also": [
-        "no free place for its next run for a review"
+        "next: security-reviewer starts for a review"
       ],
-      "state": "[\"next\",null,null,185,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T06:12:41.260Z"
+      "state": "[\"running\",null,null,185,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T06:14:31.378Z"
     },
     {
       "repo": "volan",
