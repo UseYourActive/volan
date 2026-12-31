@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:10:40.891Z",
+  "at": "2026-12-31T06:11:31.526Z",
   "limit": null,
   "tickets": [
     {
@@ -572,13 +572,12 @@
       "issue": 150,
       "title": "Somebody who is refused gets from the page of Keycloak back to Volan, in their language",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #183",
+      "reason": "running: ui-tester on PR #183",
       "also": [
-        "next: ui-tester starts for a review",
-        "no free place for its next run for a review"
+        "next: designer starts for a review"
       ],
-      "state": "[\"running\",null,null,183,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T06:06:03.469Z"
+      "state": "[\"running\",null,null,183,null,null,null,\"ui-tester\",null]",
+      "since": "2026-12-31T06:11:31.526Z"
     },
     {
       "repo": "volan",
