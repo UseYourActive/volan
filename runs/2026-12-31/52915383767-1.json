@@ -1,0 +1,36 @@
+{
+  "role": "designer",
+  "repo": "volan",
+  "issue": 31,
+  "pr": 182,
+  "reason": "review-needed",
+  "mode": "review",
+  "runId": 52915383767,
+  "attempt": 1,
+  "key": "plan",
+  "startedAt": "2026-12-31T06:23:33.000Z",
+  "finishedAt": "2026-12-31T06:25:34.853Z",
+  "durationMs": 121853,
+  "turns": 31,
+  "modelMs": 96701,
+  "tokens": {
+    "input": 14,
+    "output": 6678,
+    "cacheRead": 355057,
+    "cacheWrite": 74170,
+    "total": 435919
+  },
+  "costUsd": 0.7982867,
+  "model": "claude-opus-5-6",
+  "phasesMs": {
+    "preparation": 6000,
+    "reading": 73922,
+    "changing": 0,
+    "checking": 40435,
+    "handingIn": 12718
+  },
+  "failedCommands": 2,
+  "repeatedCommands": 0,
+  "timelineEstimated": false,
+  "result": "changes-requested"
+}
