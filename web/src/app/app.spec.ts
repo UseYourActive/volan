@@ -26,7 +26,7 @@ describe('App', () => {
   };
 
   it.each<[SignInState, string]>([
-    ['signed-out', 'Sign in to see and place orders.'],
+    ['signed-out', 'Sign in to see your cars.'],
     ['failed', 'Signing in did not work.'],
     ['refused', 'This account is not invited.'],
     ['ended', 'You were not signed in. You can choose another account'],
@@ -91,6 +91,20 @@ describe('App', () => {
     expect(show('signed-in').page.querySelector('nav')).not.toBeNull();
     TestBed.resetTestingModule();
     expect(show('signed-out').page.querySelector('nav')).toBeNull();
+  });
+
+  it.each([
+    ['en', 'Your cars'],
+    ['bg', 'Вашите коли'],
+  ])('%s: the menu and the name lead to the cars, and nothing to the orders', (code, title) => {
+    const { fixture, page } = show('signed-in');
+    TestBed.inject(Language).choose(code);
+    fixture.detectChanges();
+    const links = [...page.querySelectorAll('a')].map((a) => [a.textContent.trim(), a.getAttribute('href')]);
+    expect(links).toEqual([
+      ['volan', '/cars'],
+      [title, '/cars'],
+    ]);
   });
 
   it('changes the language of everything at once', () => {

@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, type Page, test as base } from '@playwright/test';
+import { expect, type Locator, type Page, test as base } from '@playwright/test';
 
 /** Every test fails when the browser reports an error, also one that nobody sees on the page. */
 export const test = base.extend<{ allowed: RegExp[] }>({
@@ -18,11 +18,18 @@ export const test = base.extend<{ allowed: RegExp[] }>({
   ],
 });
 
-export async function signIn(page: Page, person: string, to = 'orders'): Promise<void> {
+export async function signIn(page: Page, person: string, to = 'cars'): Promise<void> {
   await page.goto(`/app/${to}`);
   await page.getByRole('button', { name: 'Sign in' }).click();
   await page.getByRole('link', { name: person }).click();
   await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
+}
+
+/** Until the wanted thing has the focus, as somebody without a mouse does it. */
+export async function tabTo(page: Page, wanted: Locator, steps = 15): Promise<void> {
+  for (let i = 0; i < steps && !(await wanted.evaluate((e) => e === document.activeElement)); i++)
+    await page.keyboard.press('Tab');
+  await expect(wanted).toBeFocused();
 }
 
 /** Waits until nothing fades or moves any more: in the middle of a fade every colour is a wrong one. */

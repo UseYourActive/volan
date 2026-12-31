@@ -54,7 +54,7 @@ test('somebody who is not invited reads why, and can choose another account', as
   await page.goto('/app/');
   await leavesWith(page, 'Sign in with Google');
   await expect(page.getByText(NOT_INVITED)).toBeVisible();
-  await expect(page).toHaveURL(/\/app\/(orders)?$/);
+  await expect(page).toHaveURL(/\/app\/(cars)?$/);
   await looksRight(page);
 
   const asked = await leavesWith(page, 'Choose another account');
@@ -92,12 +92,12 @@ test('somebody who comes back from a page of Keycloak can choose another account
   await expect(page.getByText(NOT_INVITED)).toBeHidden();
   await expect(page.getByText(FAILED)).toBeHidden();
   await expect(page.getByRole('main').getByRole('button')).toHaveText(['Choose another account']);
-  await expect(page).toHaveURL(/\/app\/(orders)?$/);
+  await expect(page).toHaveURL(/\/app\/(cars)?$/);
   await looksRight(page);
 
   await page.reload();
   await expect(page.getByRole('button', { name: 'Sign in with Google' })).toBeVisible();
-  await expect(page).toHaveURL(/\/app\/(orders)?$/);
+  await expect(page).toHaveURL(/\/app\/(cars)?$/);
   expect(left).toEqual([]);
 
   await page.goto('/app/signed-in?error=sign_in_ended');
@@ -144,14 +144,14 @@ async function held(page: Page, address: string): Promise<() => void> {
 test('a reload while the sign-in is down says so, and works again later', async ({ page, allowed }) => {
   allowed.push(/Failed to load resource/);
   await signIn(page, 'Anna');
-  await expect(page.getByText('20 orders')).toBeVisible();
+  await expect(page.getByText('20 cars')).toBeVisible();
   await page.route('http://127.0.0.1:4202/**', (route) => route.abort());
   await page.reload();
   await expect(page.getByText('Signing in did not work. Please try it again.')).toBeVisible();
   await looksRight(page);
   await page.unroute('http://127.0.0.1:4202/**');
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page.getByText('20 orders')).toBeVisible();
+  await expect(page.getByText('20 cars')).toBeVisible();
 });
 
 test('a slow sign-in says that it is being opened', async ({ page }) => {

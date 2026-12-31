@@ -1,10 +1,9 @@
 <button type="button" class="skip" (click)="toContent()">{{ t().app.skip }}</button>
 <header>
-  <a class="name" routerLink="/orders">{{ t().app.name }}</a>
+  <a class="name" routerLink="/cars">{{ t().app.name }}</a>
   @if (signIn.state() === 'signed-in') {
     <nav [attr.aria-label]="t().app.menu">
       <a matButton routerLink="/cars" routerLinkActive="here" ariaCurrentWhenActive="page">{{ t().cars.title }}</a>
-      <a matButton routerLink="/orders" routerLinkActive="here" ariaCurrentWhenActive="page">{{ t().orders.title }}</a>
     </nav>
   }
   <span class="space"></span>
