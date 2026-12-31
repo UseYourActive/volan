@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T11:38:24.003Z",
+  "at": "2026-12-31T11:44:35.812Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 37,
       "title": "Drop the tables of the example",
-      "kind": "same-file",
-      "reason": "same file as PR #239: `services/garage/db-migration/common`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",239,null,null,null,null,null]",
-      "since": "2026-12-31T11:19:55.067Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T11:44:35.812Z"
     },
     {
       "repo": "volan",
@@ -26,11 +26,11 @@
       "repo": "volan",
       "issue": 43,
       "title": "Papers of a car in the service",
-      "kind": "pr",
-      "reason": "PR #239 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,239,null,null,null,null,null]",
-      "since": "2026-12-31T11:36:32.359Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T11:44:35.812Z"
     },
     {
       "repo": "volan",
@@ -86,11 +86,11 @@
       "repo": "volan",
       "issue": 50,
       "title": "Expenses and service history in the service",
-      "kind": "same-file",
-      "reason": "same file as PR #239: `services/garage/db-migration/common`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",239,null,null,null,null,null]",
-      "since": "2026-12-31T11:19:55.067Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T11:44:35.812Z"
     },
     {
       "repo": "volan",
@@ -410,11 +410,11 @@
       "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
-      "kind": "same-file",
-      "reason": "same file as PR #239: `api-gateway/routes.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",239,null,null,null,null,null]",
-      "since": "2026-12-31T11:19:55.067Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T11:44:35.812Z"
     },
     {
       "repo": "volan",
@@ -442,11 +442,11 @@
       "repo": "volan",
       "issue": 206,
       "title": "A valid token gets 503 quickly, not 401, while the keys of the sign-in are away",
-      "kind": "same-file",
-      "reason": "same file as PR #239: `services/garage/docs/requirements.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",239,null,null,null,null,null]",
-      "since": "2026-12-31T11:19:55.067Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T11:44:35.812Z"
     },
     {
       "repo": "volan",
