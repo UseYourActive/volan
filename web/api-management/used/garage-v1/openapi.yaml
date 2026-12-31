@@ -2,10 +2,11 @@ openapi: 3.0.3
 info:
   title: Garage
   version: 1.0.0
-  description: The cars of a person with their fills, papers, expenses and what they cost, what ends next over all cars, the phones that hear about them, the makes and models a car can have, and what the law says about a new paper. Every operation needs the role member and shows only what belongs to the caller; the makes, models and insurers are the same for everybody.
+  description: The cars of a person with their fills, papers, expenses and what they cost, taking over many of them at once, what ends next over all cars, the phones that hear about them, the makes and models a car can have, and what the law says about a new paper. Every operation needs the role member and shows only what belongs to the caller; the makes, models and insurers are the same for everybody.
 tags:
   - name: Cars
   - name: Fills
+  - name: Imports
   - name: Papers
   - name: PaperProposals
   - name: Deadlines
@@ -266,6 +267,74 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoFill' }
         '409': { $ref: '#/components/responses/ArchivedCar' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/cars/{carId}/import-check:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      tags: [Imports]
+      operationId: checkImport
+      summary: Say what an import would do, and save nothing
+      description: One bad entry does not refuse the request, it has a result of its own. The order of the entries does not change what is said about each.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ImportRequest' }
+      responses:
+        '200':
+          description: One result for each entry, in the order they were sent
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ImportCheck' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+        '409': { $ref: '#/components/responses/ArchivedCar' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/cars/{carId}/imports:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      tags: [Imports]
+      operationId: addImport
+      summary: Save many entries at once, all or none
+      description: Send exactly the entries that checkImport called NEW. They are checked again, and when one of them is not NEW any more nothing is saved.
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: Made by the client for each click. A repeat with the same key and the same content returns the first import; with other content it is refused with IDEMPOTENCY_KEY_REUSED.
+          schema: { type: string, minLength: 8, maxLength: 64 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ImportRequest' }
+      responses:
+        '201':
+          description: Everything was saved, or had been saved with this key before
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Import' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+        '409':
+          description: >-
+            IMPORT_CHECK_OUTDATED when an entry is already there or refused; check again. CAR_ARCHIVED or
+            IDEMPOTENCY_KEY_REUSED
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/cars/{carId}/papers:
     parameters:
@@ -945,6 +1014,73 @@ components:
           type: array
           items: { $ref: '#/components/schemas/Fill' }
         nextAfter: { type: string, description: Absent on the last page. Its form can change; only send it back }
+    ImportRequest:
+      type: object
+      description: What is taken over from another app or a spreadsheet. Without any list it is refused with 400
+      properties:
+        fills:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: { $ref: '#/components/schemas/ImportFill' }
+    ImportFill:
+      type: object
+      description: The fields of FillDetails without its limits, so that one bad row has a result of its own. The limits of FillDetails hold all the same
+      properties:
+        filledOn: { type: string, format: date, example: '2026-05-02' }
+        odometerKm: { type: integer, format: int64, example: 10800 }
+        fuel: { $ref: '#/components/schemas/Fuel' }
+        amountMilli: { type: integer, format: int64, description: 'Thousandths of a litre, for CNG of a kilogram, for ELECTRIC of a kWh', example: 28000 }
+        totalCents: { type: integer, format: int64, description: What was paid, example: 4200 }
+        full: { type: boolean, description: Whether it was filled up completely }
+        missedBefore: { type: boolean, default: false, description: A fill of this fuel before this one was not noted }
+    ImportCheck:
+      type: object
+      required: [fills]
+      properties:
+        fills:
+          type: array
+          description: One for each entry, in the order they were sent
+          items: { $ref: '#/components/schemas/ImportResult' }
+    ImportResult:
+      type: object
+      required: [state]
+      properties:
+        state: { $ref: '#/components/schemas/ImportState' }
+        code: { $ref: '#/components/schemas/ImportRefusal' }
+        field: { type: string, description: 'Only with INVALID_FIELD: the one that is missing or outside its limits; the first by name when there are several', example: amountMilli }
+        contradicts: { $ref: '#/components/schemas/ImportContradiction' }
+    ImportState:
+      type: string
+      description: >-
+        NEW would be saved. ALREADY_THERE has the same day, kilometres and amount as a fill of the car, or was imported
+        before and changed since; of several equal entries as many are there as the car has. REFUSED breaks a rule, and
+        code says which
+      enum: [NEW, ALREADY_THERE, REFUSED]
+    ImportRefusal:
+      type: string
+      description: >-
+        Only with REFUSED. INVALID_FIELD comes with field. FUEL_MISSING when neither the entry nor the car says a fuel.
+        ODOMETER_DOES_NOT_FIT comes with contradicts
+      enum: [INVALID_FIELD, FUEL_MISSING, ODOMETER_DOES_NOT_FIT]
+    ImportContradiction:
+      type: object
+      description: 'Only with ODOMETER_DOES_NOT_FIT: a fill of the car, or an entry of this request, that has more kilometres on an earlier day or fewer on a later one'
+      required: [filledOn, odometerKm]
+      properties:
+        filledOn: { type: string, format: date, example: '2026-05-02' }
+        odometerKm: { type: integer, format: int32, example: 10800 }
+    ImportKind:
+      type: string
+      enum: [FILLS]
+    Import:
+      type: object
+      required: [importId, importedAt, kind, entries]
+      properties:
+        importId: { type: string, format: uuid }
+        importedAt: { type: string, format: date-time }
+        kind: { $ref: '#/components/schemas/ImportKind' }
+        entries: { type: integer, format: int32, description: How many entries of this import exist; fewer once some were deleted, example: 3 }
     PaperKind:
       type: string
       description: INSURANCE is the one the law asks for, INSPECTION the technical one
