@@ -127,6 +127,10 @@ test('the web server tells the browser what is allowed', async ({ request }) => 
   const policy = page.headers()['content-security-policy'] ?? '';
   expect(policy).toContain("default-src 'none'");
   expect(policy).not.toContain('unsafe');
+  // The whole policy: whoever changes what a browser may do changes this too
+  expect(policy.replace(/nonce-[0-9a-f]{32}/, 'nonce-N').replace(/(connect-src 'self') [^;]+/, '$1 SIGN-IN')).toBe(
+    "default-src 'none'; script-src 'self'; style-src 'self' 'nonce-N'; img-src 'self' data:; manifest-src 'self'; font-src 'self'; connect-src 'self' SIGN-IN; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; object-src 'none'",
+  );
   const nonce = /'nonce-([0-9a-f]{32})'/.exec(policy)?.[1];
   const html = await page.text();
   expect(html.toLowerCase()).toContain(`<app-root ngcspnonce="${nonce}">`);
@@ -137,6 +141,69 @@ test('the web server tells the browser what is allowed', async ({ request }) => 
   expect(script.headers()['x-content-type-options']).toBe('nosniff');
   expect((await request.get('/app/main-00000000.js')).status()).toBe(404);
   expect((await request.get('/app/environment.conf')).status()).toBe(404);
+});
+
+test('the browser takes the manifest without an error', async ({ page }) => {
+  await page.goto('/app/');
+  const browser = await page.context().newCDPSession(page);
+  const { url, errors, data } = await browser.send('Page.getAppManifest');
+  expect(new URL(url).pathname).toBe('/app/manifest.webmanifest');
+  expect(errors).toEqual([]);
+  expect(JSON.parse(data ?? '')).toMatchObject({
+    name: 'Volan',
+    start_url: '/app/',
+    scope: '/app/',
+    display: 'standalone',
+  });
+});
+
+/** Width and height of a PNG, and whether it can have transparent places: colour type 2 is RGB alone. */
+function png(file: Buffer): { size: string; transparent: boolean } {
+  expect(file.toString('latin1', 1, 4)).toBe('PNG');
+  return {
+    size: `${file.readUInt32BE(16)}x${file.readUInt32BE(20)}`,
+    transparent: file[25] !== 2 || file.includes('tRNS'),
+  };
+}
+
+test('every picture for the home screen is there and has the size it says', async ({ page, request }) => {
+  const answer = await request.get('/app/manifest.webmanifest');
+  expect(answer.status()).toBe(200);
+  expect(answer.headers()['content-type']).toBe('application/manifest+json');
+  expect(answer.headers()['cache-control']).toBe('no-cache');
+  const { icons } = (await answer.json()) as {
+    icons: { src: string; sizes: string; type: string; purpose?: string }[];
+  };
+  expect(icons.map((i) => [i.sizes, i.purpose])).toEqual([
+    ['192x192', undefined],
+    ['512x512', undefined],
+    ['512x512', 'maskable'],
+  ]);
+  for (const icon of icons) {
+    const picture = await request.get(new URL(icon.src, answer.url()).href);
+    expect(picture.status(), icon.src).toBe(200);
+    expect(picture.headers()['content-type']).toBe(icon.type);
+    expect(png(await picture.body()).size, icon.src).toBe(icon.sizes);
+  }
+
+  await page.goto('/app/');
+  const apple = page.locator('link[rel="apple-touch-icon"]');
+  await expect(apple).toHaveAttribute('sizes', '180x180');
+  const picture = await request.get(await apple.evaluate((link: HTMLLinkElement) => link.href));
+  expect(picture.headers()['content-type']).toBe('image/png');
+  expect(png(await picture.body())).toEqual({ size: '180x180', transparent: false });
+});
+
+test('the bar of the phone has the colour of the header, light and dark', async ({ page }) => {
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme });
+    await page.goto('/app/');
+    const header = page.locator('header');
+    await expect(header).toBeVisible();
+    const said = await page.locator(`meta[name="theme-color"][media*="${colorScheme}"]`).getAttribute('content');
+    const rgb = [1, 3, 5].map((at) => parseInt(said?.slice(at, at + 2) ?? '', 16)).join(', ');
+    await expect(header).toHaveCSS('background-color', `rgb(${rgb})`);
+  }
 });
 
 test('an error in the browser reaches the collector, without the question part of the address', async ({

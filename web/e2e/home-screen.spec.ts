@@ -1,0 +1,130 @@
+import { expect, type Page } from '@playwright/test';
+import { looksRight, signIn, tabTo, test } from './pages';
+
+const HELP = 'Put Volan on the home screen';
+
+/** What the page is told after a start from the home screen. Chromium cannot be asked to play it. */
+async function installed(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const real = window.matchMedia.bind(window);
+    window.matchMedia = (query) => real(query === '(display-mode: standalone)' ? 'all' : query);
+  });
+}
+
+test('the help says how, with the keyboard alone', async ({ page }) => {
+  await page.goto('/app/');
+  const help = page.locator('summary', { hasText: HELP });
+  await expect(help).toBeVisible();
+  const step = page.getByText('Choose "Add to Home Screen".');
+  await expect(step).toBeHidden();
+  await looksRight(page);
+  await tabTo(page, help);
+  await page.keyboard.press('Enter');
+  await expect(step).toBeVisible();
+  await looksRight(page);
+  await page.keyboard.press('Enter');
+  await expect(step).toBeHidden();
+});
+
+test('the help is told in Bulgarian too', async ({ page }) => {
+  await page.goto('/app/');
+  await page.getByLabel('Language').selectOption('Български');
+  await page.getByText('Сложете Volan на началния екран').click();
+  await expect(page.getByText('Отворете тази страница в Safari.')).toBeVisible();
+  await looksRight(page);
+});
+
+test('opened from the home screen there is no help, and signing in comes back to where it began', async ({ page }) => {
+  await installed(page);
+  await page.goto('/app/cars/new');
+  await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
+  await expect(page.getByText(HELP)).toHaveCount(0);
+  await looksRight(page);
+  await signIn(page, 'Anna', 'cars/new');
+  await expect(page.getByRole('heading', { name: 'Add a car' })).toBeVisible();
+  expect(new URL(page.url()).pathname).toBe('/app/cars/new');
+});
+
+const TOP = 47;
+const BOTTOM = 34;
+
+/** Everything to press or to read that lies in one of the two strips; what is scrolled out of the window is not there. */
+const covered = (page: Page) =>
+  page.evaluate(
+    ([top, bottom]) => {
+      const found: string[] = [];
+      const look = (name: string, { x, y, width, height }: DOMRect) => {
+        if (width === 0 || height === 0 || y + height <= 0 || y >= innerHeight) return;
+        const inStrip = [
+          [Math.max(y, 0), Math.min(y + height, top)],
+          [Math.max(y, innerHeight - bottom), Math.min(y + height, innerHeight)],
+        ].filter(([from = 0, to = 0]) => to - from > 0.5);
+        for (const [from = 0, to = 0] of inStrip) {
+          // The strip in the colour of the page belongs to the body; whatever else is hit there can be seen
+          const hit = document.elementFromPoint(Math.min(Math.max(x + width / 2, 0), innerWidth - 1), (from + to) / 2);
+          if (hit !== document.body) found.push(`${name} at ${Math.round(y)} to ${Math.round(y + height)}`);
+        }
+      };
+      for (const e of document.querySelectorAll('a, button, select, input, summary, [role="option"]'))
+        look(e.outerHTML.slice(0, 80), e.getBoundingClientRect());
+      const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let node = texts.nextNode(); node; node = texts.nextNode()) {
+        if (!node.textContent?.trim()) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        for (const box of range.getClientRects()) look(node.textContent.trim(), box);
+      }
+      return found;
+    },
+    [TOP, BOTTOM] as const,
+  );
+
+test('nothing to press or to read lies below the notch or the bar at the bottom', async ({ page }) => {
+  const browser = await page.context().newCDPSession(page);
+  await browser.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: TOP, bottom: BOTTOM } });
+
+  /** At the beginning, in the middle and at the end; at both ends also nothing is hidden behind the strips. */
+  const free = async (what: string) => {
+    for (const part of [0, 0.5, 1]) {
+      await page.evaluate((p) => scrollTo(0, p * document.documentElement.scrollHeight), part);
+      expect(await covered(page), `${what}, scrolled to ${part}`).toEqual([]);
+    }
+    const last = await page.evaluate(() => {
+      const main = document.querySelector('main');
+      return main ? Math.max(...[...main.querySelectorAll('*')].map((e) => e.getBoundingClientRect().bottom)) : NaN;
+    });
+    const height = await page.evaluate(() => innerHeight);
+    expect(last, `${what}: the end can be scrolled free of the bar`).toBeLessThanOrEqual(height - BOTTOM);
+    await page.evaluate(() => scrollTo(0, 0));
+    const first = await page.getByRole('link', { name: 'volan' }).boundingBox();
+    expect(first?.y, `${what}: the header begins below the notch`).toBeGreaterThanOrEqual(TOP);
+  };
+
+  await page.goto('/app/');
+  await page.getByText(HELP).click();
+  await free('welcome');
+  const skip = page.getByRole('button', { name: 'To the content' });
+  await skip.focus();
+  expect((await skip.boundingBox())?.y).toBeGreaterThanOrEqual(TOP);
+  await looksRight(page);
+
+  await signIn(page, 'Anna');
+  await expect(page.getByText('20 cars')).toBeVisible();
+  await free('cars');
+  await looksRight(page);
+
+  await page.getByRole('link', { name: 'Family car', exact: true }).first().click();
+  await expect(page.getByRole('definition')).toHaveCount(5);
+  await free('car');
+  await page.getByRole('button', { name: 'Archive the car' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  expect(await covered(page), 'the question').toEqual([]);
+  await page.keyboard.press('Escape');
+
+  await page.getByRole('link', { name: 'Change the car' }).click();
+  await expect(page.getByLabel('Name')).toHaveValue('Family car');
+  await free('form');
+  await page.getByRole('combobox', { name: 'Fuel' }).click();
+  await expect(page.getByRole('option', { name: 'CNG' })).toBeVisible();
+  expect(await covered(page), 'the choice of the fuel').toEqual([]);
+});
