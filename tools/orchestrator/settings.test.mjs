@@ -117,3 +117,11 @@ test('the builder and the reviews follow from the parts a change is about', () =
   const both = requiredReviews([`services/orders/${java}`, `web/${page}`], 'project', whole);
   for (const role of [...requiredReviews([java], 'business-service'), ...requiredReviews([page], 'web')]) assert.ok(both.includes(role), role);
 });
+
+test('the app goes to the builder of pages, and what decides over libraries and rights is read for security', () => {
+  assert.equal(builderOf('project', ['android/app/src/main/AndroidManifest.xml', 'android/README.md']), 'frontend-developer');
+  for (const file of ['app/src/main/AndroidManifest.xml', 'gradle/libs.versions.toml', 'app/build.gradle.kts', 'app/gradle.lockfile', 'gradle/wrapper/gradle-wrapper.properties']) {
+    assert.ok(requiredReviews([`android/${file}`], 'project').includes('security-reviewer'), file);
+  }
+  assert.ok(!requiredReviews(['android/app/src/main/kotlin/Page.kt'], 'project').includes('security-reviewer'));
+});

@@ -10,7 +10,7 @@ export function check(root) {
   const rows = [...text.matchAll(/^\| *([A-Z]{2,5}-\d{3}) *\|.*\|([^|]*)\|\s*$/gm)];
   if (!rows.length) return { skipped: 'no requirements yet' };
   const tests = new Map();
-  for (const test of files(root, /Test\.java$|\.(test|spec)\.[mc]?[jt]s$/)) tests.set(test.split('/').at(-1).split('.')[0], read(root, test) ?? '');
+  for (const test of files(root, /Test\.(java|kt)$|\.(test|spec)\.[mc]?[jt]s$/)) tests.set(test.split('/').at(-1).split('.')[0], read(root, test) ?? '');
   const problems = [];
   const seen = new Set();
   for (const row of rows) {

@@ -1,0 +1,26 @@
+# Playbook: a library of the app comes or changes
+
+Open this when a ticket needs a new library or another version.
+
+## Steps
+
+1. Is it needed? Nothing may depend on the services of Google on the phone ([limits](../../../docs/architecture/02-limits.md)).
+2. Name and version go into `gradle/libs.versions.toml`, the use into `app/build.gradle.kts`. Libraries of Compose get no version: the BOM decides it.
+3. Write the lock file again with the command below and read what changed in `app/gradle.lockfile`: which libraries came along?
+4. A test for the manifest fails? The library asks for a permission or changes a setting. Add the permission with its reason to `ReleaseManifestTest`, or remove it in the manifest with `tools:node="remove"`.
+
+## Commands
+
+```bash
+./gradlew check assembleDebug --write-locks
+./gradlew :app:dependencies --configuration releaseRuntimeClasspath    # who brings what
+```
+
+## Known mistakes
+
+- The lock file edited by hand, or forgotten: the build then stops with "dependency lock state".
+- A known hole hidden in `.trivyignore`, although a newer version exists. Look first which configuration of the lock file has it: `androidLintTool` is only the tool, not the app.
+
+## Check
+
+`./gradlew check assembleDebug`, without `--write-locks`.

@@ -128,6 +128,10 @@ jobs:
       packages: write
       id-token: write
       attestations: write
+  build-android:
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.parts), 'android')
+    uses: ./.github/workflows/build-android.yml
   build-iac:
     needs: changes
     if: contains(fromJSON(needs.changes.outputs.parts), 'iac')
@@ -147,7 +151,7 @@ jobs:
   ci-ok:
     # The only result the ruleset of the repository asks for. A new job is added to "needs".
     if: always()
-    needs: [rules, scan, dependencies, changes, build-documentation, build-devtools, build-commons, build-test-data-generator, build-garage, build-web, build-iac, build-gitops, build-api-gateway, build-feature-flags]
+    needs: [rules, scan, dependencies, changes, build-documentation, build-devtools, build-commons, build-test-data-generator, build-garage, build-web, build-android, build-iac, build-gitops, build-api-gateway, build-feature-flags]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:

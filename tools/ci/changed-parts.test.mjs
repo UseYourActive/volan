@@ -5,7 +5,7 @@ import { partsFor } from './changed-parts.mjs';
 
 const part = (short, kind, folder = short) => ({ name: `my-shop-${short}`, kind, folder });
 const parts = [part('documentation', 'documentation', ''), part('devtools', 'devtools', ''), part('commons', 'library'), part('test-data-generator', 'test-data'),
-  part('orders', 'business-service', 'services/orders'), part('prices', 'business-service', 'services/prices'), part('web', 'web')];
+  part('orders', 'business-service', 'services/orders'), part('prices', 'business-service', 'services/prices'), part('web', 'web'), part('android', 'android')];
 const ask = (...files) => partsFor(files, parts);
 
 test('a change builds its part, and whoever is built from it', () => {
@@ -14,6 +14,12 @@ test('a change builds its part, and whoever is built from it', () => {
   assert.deepEqual(ask('test-data-generator/pom.xml'), ['test-data-generator', 'orders', 'prices']);
   assert.deepEqual(ask('commons/core/pom.xml'), ['commons', 'test-data-generator', 'orders', 'prices']);
   assert.deepEqual(ask(), []);
+});
+
+test('the app is built only for its own files and its pipeline', () => {
+  assert.deepEqual(ask('android/app/src/main/AndroidManifest.xml'), ['android']);
+  assert.deepEqual(ask('web/src/a.ts'), ['web']);
+  assert.deepEqual(ask('.github/workflows/build-android.yml'), ['devtools', 'android']);
 });
 
 test('the played sign-in is also tried where gitops uses it', () => {

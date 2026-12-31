@@ -1,0 +1,26 @@
+# android
+
+The Android app. The [start file of the project](../AGENTS.md) holds here too. Commands and paths on this page are for the folder `android/`; commands with `tools/checks` run in the root folder. On Windows it is `gradlew` instead of `./gradlew`.
+
+## Commands
+
+| What | Command |
+| --- | --- |
+| Everything the pipeline checks, and the app | `./gradlew check assembleDebug` |
+| Put the code into its usual form | `./gradlew spotlessApply` |
+| Only the tests | `./gradlew testDebugUnitTest` |
+| Only Android lint | `./gradlew lintDebug` |
+| Which lines no test runs | `./gradlew koverHtmlReportDebug` |
+| Write the lock file again after a changed library | `./gradlew check assembleDebug --write-locks` |
+
+## Read
+
+- [What it is and how to start it on a phone](README.md)
+- [How it is built](docs/architecture.md)
+- [What it must do](docs/requirements.md)
+
+## Playbooks
+
+Open the one that fits the work; each ends with the check to run.
+
+- [Playbook: a library of the app comes or changes](agents/playbooks/library.md)

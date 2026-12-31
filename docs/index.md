@@ -20,7 +20,8 @@ Volan is one place for your cars: papers and costs, map and trips, navigation, a
 | --- | --- |
 | `docs` | This site |
 | `services/garage` | A business service |
-| `web` | The client |
+| `web` | The client in the browser |
+| `android` | The Android app |
 | `api-gateway` | Which path leads to which service |
 | `commons`, `test-data-generator` | What all services share, for running and for testing |
 | `gitops` | Which version runs where, monitoring and alarms |
