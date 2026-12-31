@@ -10,7 +10,7 @@ Open this when a ticket needs new data for tests: a new thing, a new field, or a
 4. New random numbers go to the end of a method. In the middle they change everything that comes after them, for everybody.
 5. A thing with a rule gets one broken example per rule, each with exactly one mistake.
 6. Something the catalog or another service must know too, such as a product? Change the stand-ins of the services in the same ticket; a contract test there compares them.
-7. Raise the version.
+7. Leave the version as it is: nothing is released, and the `pom.xml` files of the services name this one.
 
 ## Known mistakes
 

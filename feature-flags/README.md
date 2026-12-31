@@ -30,7 +30,7 @@ node --test "tools/flags/*.test.mjs"
 
 ## What happens after the merge
 
-`test` gets the change within minutes. `prod` gets it when somebody starts "Deploy" in `volan`, as for a service. The running service notices the new file by itself: nothing is restarted.
+`test` gets the change by itself, like a new version of a service: "Deploy to test" looks every half an hour for a version of `main` with green checks. `prod` gets it when somebody starts "Deploy" in `volan`, as for a service. The running service notices the new file by itself: nothing is restarted.
 
 ## Removing a flag
 
