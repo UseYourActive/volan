@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T09:02:56.324Z",
+  "at": "2026-12-31T09:06:50.661Z",
   "limit": null,
   "tickets": [
     {
@@ -188,11 +188,16 @@
       "repo": "volan",
       "issue": 57,
       "title": "Install the client on the home screen",
-      "kind": "pr",
-      "reason": "PR #209 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,209,null,null,null,null,null]",
-      "since": "2026-12-31T09:02:13.318Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review",
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"no-free-place\",null,null,209,null,null,null,null,null]",
+      "since": "2026-12-31T09:06:50.661Z"
     },
     {
       "repo": "volan",
@@ -461,7 +466,7 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T08:57:23.938Z"
@@ -511,7 +516,7 @@
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T08:57:23.938Z"
@@ -531,7 +536,7 @@
       "issue": 206,
       "title": "A valid token gets 503 quickly, not 401, while the keys of the sign-in are away",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T09:02:56.324Z"
