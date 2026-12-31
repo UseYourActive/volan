@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T22:05:15.776Z",
+  "at": "2026-12-31T22:09:08.764Z",
   "limit": null,
   "tickets": [
     {
@@ -258,13 +258,11 @@
       "repo": "volan",
       "issue": 206,
       "title": "A valid token gets 503 quickly, not 401, while the keys of the sign-in are away",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #417",
-      "also": [
-        "PR #417 is being changed"
-      ],
-      "state": "[\"running\",null,null,417,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T21:40:21.820Z"
+      "kind": "next",
+      "reason": "next: backend-developer starts to solve a merge conflict",
+      "also": [],
+      "state": "[\"next\",null,null,417,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T22:09:08.764Z"
     },
     {
       "repo": "volan",
@@ -871,6 +869,16 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[299],null,null,null]",
       "since": "2026-12-31T20:53:44.942Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 426,
+      "title": "The quick check fails on a web test of 5 MB when Maven runs beside it",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
+      "also": [],
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T22:09:08.764Z"
     }
   ]
 }
