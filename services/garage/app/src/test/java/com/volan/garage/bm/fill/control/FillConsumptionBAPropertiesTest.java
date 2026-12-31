@@ -10,13 +10,11 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Random;
 import java.util.UUID;
-import net.jqwik.api.Arbitraries;
-import net.jqwik.api.Arbitrary;
-import net.jqwik.api.Combinators;
-import net.jqwik.api.ForAll;
-import net.jqwik.api.Property;
-import net.jqwik.api.Provide;
+import java.util.stream.LongStream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /** What must be true for every history of a car, tried with many made-up ones. */
 class FillConsumptionBAPropertiesTest {
@@ -24,22 +22,16 @@ class FillConsumptionBAPropertiesTest {
   /** A fill, this many kilometres after the one before. */
   record Step(int km, Fuel fuel, int amountMilli, boolean full) {}
 
-  @Provide
-  Arbitrary<List<Step>> histories() {
-    return Combinators.combine(
-            Arbitraries.integers().between(1, 2_000),
-            Arbitraries.of(Fuel.PETROL, Fuel.LPG),
-            Arbitraries.integers().between(1, 1_000_000),
-            Arbitraries.of(true, false))
-        .as(Step::new)
-        .list()
-        .ofMinSize(1)
-        .ofMaxSize(40);
+  /** Each seed is one history, always the same, so a red one can be repeated. */
+  static LongStream seeds() {
+    return LongStream.range(0, 1_000);
   }
 
-  @Property
-  void theConsumptionsTogetherAreWhatWasFilledBetweenTheFirstAndTheLastFullTank(
-      @ForAll("histories") final List<Step> steps) {
+  @ParameterizedTest
+  @MethodSource("seeds")
+  void theConsumptionsTogetherAreWhatWasFilledBetweenTheFirstAndTheLastFullTank(final long seed) {
+    final List<Step> steps = history(new Random(seed));
+
     final List<MeasuredFillDO> all = new FillConsumptionBA().measure(fills(steps));
 
     for (final Fuel fuel : List.of(Fuel.PETROL, Fuel.LPG)) {
@@ -66,6 +58,29 @@ class FillConsumptionBAPropertiesTest {
       final long kilometres = km(ofFuel.get(full[full.length - 1])) - km(ofFuel.get(full[0]));
       assertThat(2 * Math.abs(weighted - filled)).isLessThanOrEqualTo(kilometres);
     }
+  }
+
+  private static List<Step> history(final Random random) {
+    final int size = random.nextInt(1, 41);
+    final List<Step> steps = new ArrayList<>();
+    for (int i = 0; i < size; i++) {
+      steps.add(
+          new Step(
+              oftenAnEdge(random, 2_000),
+              random.nextBoolean() ? Fuel.PETROL : Fuel.LPG,
+              oftenAnEdge(random, 1_000_000),
+              random.nextBoolean()));
+    }
+    return steps;
+  }
+
+  /** From 1 to max; one in ten is the smallest and one in ten the largest. */
+  private static int oftenAnEdge(final Random random, final int max) {
+    return switch (random.nextInt(10)) {
+      case 0 -> 1;
+      case 1 -> max;
+      default -> random.nextInt(1, max + 1);
+    };
   }
 
   private static int[] fullOnes(final List<MeasuredFillDO> fills) {
