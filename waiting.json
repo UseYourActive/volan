@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T07:17:24.523Z",
+  "at": "2026-12-31T07:18:08.224Z",
   "limit": null,
   "tickets": [
     {
@@ -357,13 +357,12 @@
       "issue": 80,
       "title": "The service knows the phones of a person",
       "kind": "running",
-      "reason": "running: code-reviewer on PR #192",
+      "reason": "running: examiner on PR #192",
       "also": [
-        "next: examiner starts for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,192,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T07:17:24.523Z"
+      "state": "[\"running\",null,null,192,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T07:18:08.224Z"
     },
     {
       "repo": "volan",
