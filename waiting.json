@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T07:18:08.224Z",
+  "at": "2026-12-31T07:19:48.096Z",
   "limit": null,
   "tickets": [
     {
@@ -16,11 +16,11 @@
       "repo": "volan",
       "issue": 34,
       "title": "The client begins with the cars",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #197 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T07:11:30.952Z"
+      "state": "[\"pr\",\"checks\",null,197,null,null,null,null,null]",
+      "since": "2026-12-31T07:19:48.096Z"
     },
     {
       "repo": "volan",
@@ -57,10 +57,10 @@
       "issue": 41,
       "title": "Start the whole project with Keycloak",
       "kind": "same-file",
-      "reason": "same file as PR #192: `services/garage/assembly-kubernetes/overlays/local/settings.env`",
+      "reason": "same file as PR #197: `tools/local/cluster.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/overlays/local/settings.env\",192,null,null,null,null,null]",
-      "since": "2026-12-31T06:49:13.477Z"
+      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",197,null,null,null,null,null]",
+      "since": "2026-12-31T07:19:48.096Z"
     },
     {
       "repo": "volan",
@@ -227,10 +227,10 @@
       "issue": 66,
       "title": "Theme, texts and pictures of the app",
       "kind": "same-file",
-      "reason": "same file as ticket #34: `web/src/app/core/texts/en.ts`",
+      "reason": "same file as PR #197: `web/src/app/core/texts/en.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/texts/en.ts\",null,34,null,null,null,null]",
-      "since": "2026-12-31T07:10:44.117Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/texts/en.ts\",197,null,null,null,null,null]",
+      "since": "2026-12-31T07:19:48.096Z"
     },
     {
       "repo": "volan",
@@ -359,7 +359,7 @@
       "kind": "running",
       "reason": "running: examiner on PR #192",
       "also": [
-        "no free place for its next run for a review"
+        "next: security-reviewer starts for a review"
       ],
       "state": "[\"running\",null,null,192,null,null,null,\"examiner\",null]",
       "since": "2026-12-31T07:18:08.224Z"
@@ -471,10 +471,10 @@
       "issue": 110,
       "title": "Keep a new car that was typed when the sign-in runs out",
       "kind": "same-file",
-      "reason": "same file as ticket #34: `web/src/app/app.html`",
+      "reason": "same file as PR #197: `web/src/app/app.html`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/app.html\",null,34,null,null,null,null]",
-      "since": "2026-12-31T07:10:44.117Z"
+      "state": "[\"same-file\",null,\"web/src/app/app.html\",197,null,null,null,null,null]",
+      "since": "2026-12-31T07:19:48.096Z"
     },
     {
       "repo": "volan",
@@ -490,11 +490,11 @@
       "repo": "volan",
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as PR #197: `tools/local/cluster.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T07:17:24.523Z"
+      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",197,null,null,null,null,null]",
+      "since": "2026-12-31T07:19:48.096Z"
     },
     {
       "repo": "volan",
