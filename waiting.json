@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T00:40:12.474Z",
+  "at": "2026-12-31T00:41:29.180Z",
   "limit": null,
   "tickets": [
     {
@@ -16,11 +16,11 @@
       "repo": "volan",
       "issue": 24,
       "title": "[deps] PostgreSQL 17 to 19 in all four places, not only in the compose file",
-      "kind": "running",
-      "reason": "running: backend-developer",
+      "kind": "pr",
+      "reason": "PR #59 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T00:27:34.821Z"
+      "state": "[\"pr\",\"checks\",null,59,null,null,null,null,null]",
+      "since": "2026-12-31T00:41:29.180Z"
     },
     {
       "repo": "volan",
@@ -47,10 +47,10 @@
       "issue": 29,
       "title": "Add a car and see it in the list",
       "kind": "same-file",
-      "reason": "same file as PR #11: `web/package.json`",
+      "reason": "same file as PR #59: `tools/local/cluster.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/package.json\",11,null,null,null,null,null]",
-      "since": "2026-12-31T00:34:54.991Z"
+      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",59,null,null,null,null,null]",
+      "since": "2026-12-31T00:41:29.180Z"
     },
     {
       "repo": "volan",
