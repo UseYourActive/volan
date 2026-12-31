@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:37:31.789Z",
+  "at": "2026-12-31T02:39:05.943Z",
   "limit": null,
   "tickets": [
     {
@@ -7,10 +7,10 @@
       "issue": 29,
       "title": "Add a car and see it in the list",
       "kind": "same-file",
-      "reason": "same file as PR #126: `web/localdeployment/stand-ins/login.mjs`",
+      "reason": "same file as PR #138: `web/package.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/login.mjs\",126,null,null,null,null,null]",
-      "since": "2026-12-31T02:19:53.653Z"
+      "state": "[\"same-file\",null,\"web/package.json\",138,null,null,null,null,null]",
+      "since": "2026-12-31T02:39:05.943Z"
     },
     {
       "repo": "volan",
@@ -544,23 +544,13 @@
     },
     {
       "repo": "volan",
-      "issue": 96,
-      "title": "Keep all copies of garage within the connections PostgreSQL has",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T02:36:43.764Z"
-    },
-    {
-      "repo": "volan",
       "issue": 97,
       "title": "Decide how events travel on the free server, before garage runs there",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T01:30:29.402Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T02:39:05.943Z"
     },
     {
       "repo": "volan",
@@ -728,11 +718,11 @@
       "repo": "volan",
       "issue": 134,
       "title": "[deps] Update @types/node in web from 24.19.5 to 26.6.12",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #138 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T02:37:31.789Z"
+      "state": "[\"pr\",\"checks\",null,138,null,null,null,null,null]",
+      "since": "2026-12-31T02:39:05.943Z"
     },
     {
       "repo": "volan",
@@ -743,6 +733,16 @@
       "also": [],
       "state": "[\"same-file\",null,\"agents/held-updates.json\",130,null,null,null,null,null]",
       "since": "2026-12-31T02:36:43.764Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 137,
+      "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
+      "kind": "same-file",
+      "reason": "same file as ticket #125: `tools/checks/lib.mjs`",
+      "also": [],
+      "state": "[\"same-file\",null,\"tools/checks/lib.mjs\",null,125,null,null,null,null]",
+      "since": "2026-12-31T02:39:05.943Z"
     }
   ]
 }
