@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:57:51.532Z",
+  "at": "2026-12-31T18:00:36.477Z",
   "limit": null,
   "tickets": [
     {
@@ -289,7 +289,7 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T17:54:11.027Z"
@@ -308,11 +308,11 @@
       "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
-      "kind": "running",
-      "reason": "running: platform-engineer",
+      "kind": "pr",
+      "reason": "PR #376 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T17:57:03.247Z"
+      "state": "[\"pr\",\"checks\",null,376,null,null,null,null,null]",
+      "since": "2026-12-31T18:00:36.477Z"
     },
     {
       "repo": "volan",
@@ -329,7 +329,7 @@
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T17:54:11.027Z"
@@ -339,7 +339,7 @@
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T17:57:03.247Z"
@@ -359,10 +359,10 @@
       "issue": 270,
       "title": "Improvements of the blueprint to look at (0.12.1)",
       "kind": "same-file",
-      "reason": "same file as PR #349: `tools/local/cluster.mjs`",
+      "reason": "same file as PR #376: `api-gateway/README.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",349,null,null,null,null,null]",
-      "since": "2026-12-31T17:17:23.101Z"
+      "state": "[\"same-file\",null,\"api-gateway/README.md\",376,null,null,null,null,null]",
+      "since": "2026-12-31T18:00:36.477Z"
     },
     {
       "repo": "volan",
@@ -628,20 +628,20 @@
       "repo": "volan",
       "issue": 328,
       "title": "Fix SonarQube rule javascript:S2970: Complete this assertion; 'expect' doesn't assert anything by itself.",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,375,null,null,null,null,null]",
-      "since": "2026-12-31T17:57:51.532Z"
+      "state": "[\"next\",null,null,375,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T18:00:36.477Z"
     },
     {
       "repo": "volan",
       "issue": 329,
       "title": "Fix SonarQube rule javascript:S2189: 'toMerge' is not modified in this loop.",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T17:53:29.713Z"
@@ -651,7 +651,7 @@
       "issue": 330,
       "title": "Fix SonarQube rule jssecurity:S5131: Reflected XSS via unsanitized user input",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T17:53:29.713Z"
@@ -661,10 +661,10 @@
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
       "kind": "same-file",
-      "reason": "same file as ticket #291: `services/garage/agents/playbooks/rest-endpoint.md`",
+      "reason": "same file as PR #376: `api-gateway/README.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/agents/playbooks/rest-endpoint.md\",null,291,null,null,null,null]",
-      "since": "2026-12-31T17:55:15.067Z"
+      "state": "[\"same-file\",null,\"api-gateway/README.md\",376,null,null,null,null,null]",
+      "since": "2026-12-31T18:00:36.477Z"
     },
     {
       "repo": "volan",
