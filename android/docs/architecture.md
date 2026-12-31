@@ -1,6 +1,6 @@
 # Architecture
 
-One Gradle project of its own with one module, `app`. People can sign in; the pages with the cars come next. It can call the service `garage`; no page does so yet.
+One Gradle project of its own with one module, `app`. People sign in and see what ends next and their cars, from the service `garage` or, without a connection, from the phone.
 
 | Question | Answer |
 | --- | --- |
@@ -8,7 +8,7 @@ One Gradle project of its own with one module, `app`. People can sign in; the pa
 | Where the look comes from | `theme/` has the colours and sizes, `shared/` the parts of every page; [the design guide](design.md) says how to use them. The colours are written down here once more. `ThemeTest` compares them with `web/src/theme-colours.json`, which the web client makes from its theme, and the pipeline runs it when that list changes |
 | How the app gets data | `./gradlew` makes calls and data classes from `api-management/used/garage-v1/openapi.yaml`, a copy of the offered contract, into `app/build/generated` (OpenAPI Generator, `generateGarageCalls` in `app/build.gradle.kts`); they never get into Git. `api/Calls.kt` is the only way to a service: `calls.ask(::CarsApi) { listCars() }`. The address and the token are handed in, and a call ends after 15 seconds |
 | How somebody signs in | `signin/`. `Servers` reads `/app/config.json` of the server and finds its sign-in; `Provider` speaks OpenID Connect with the library AppAuth; `SignIn` is the only place with the tokens and says which `Step` the page shows. `SignIn.token()` is what `Calls` gets as its token. The browser comes back to `<applicationId>:/signed-in`, where `SignInAnswerActivity` lets only the answer through that the app waits for |
-| What stays on the phone | The address of the server, and the refresh token, [encrypted](decisions/0001-the-refresh-token-is-stored-encrypted.md). `Kept` writes both. Whatever a page keeps about the person has to go in `Kept.forgetPerson` |
+| What stays on the phone | The address of the server; the refresh token, [encrypted](decisions/0001-the-refresh-token-is-stored-encrypted.md), and the name of the person, not encrypted, both written by `Kept`; and what was read last, in the database `garage` (Room), not encrypted by the app, written by `KeptGarage`. Whatever a page keeps about the person has to go in `Kept.forgetPerson` |
 | Which build may call `http` | Only the network setting of the build says it (`src/debug`, `src/shrunk`); the page asks Android for it and has no rule of its own |
 | What a failed call looks like | Always an `ApiProblem`: a code, the number of the request, and whether trying again helps. `api/Sentences.kt` turns the code into a sentence; `shared/Problem.kt` shows it. The problem has no cause and holds no text of the server, because it can end in the log of the phone. The exceptions of the generated code do hold one, so nobody logs them |
 | How a lost answer does no harm | A form keeps one `NewEntry` while it is open, and every try sends its key as `Idempotency-Key`. The app never repeats a refused call by itself: OkHttp would do it after a 408 that asks for no wait and after a 503 with `Retry-After: 0`, and `Calls.kt` stops both |
@@ -28,5 +28,26 @@ One Gradle project of its own with one module, `app`. People can sign in; the pa
 | How a release gets its app | [`release.yml`](../../.github/workflows/release.yml) hands the version from `CHANGELOG.md` to Gradle and builds from the tag. A second job has the key, in the environment `release`, and runs only `tools/ci/sign-app.mjs`: a library that Gradle runs could otherwise read the key. The script signs, compares the fingerprint with the expected one, and deletes the file of the key also after a failure |
 | What the proof of origin says | That `release.yml` of this repository made the file. It names the commit on which the run was started; when the app was attached later by hand, that is a newer commit of `main` than the tag it was built from |
 | Who looks for security faults | CodeQL, in the job `codeql (android)` of [`codeql.yml`](../../.github/workflows/codeql.yml). It builds the release with an older Kotlin, for [this reason](../../docs/debt/0001-codeql-reads-the-app-with-an-older-kotlin.md), and fails when a Kotlin file was not read |
+
+## The pattern of a feature
+
+`garage/` is the example. A feature is a folder with these parts, and each knows only the ones below it:
+
+| Part | In `garage/` | What it does |
+| --- | --- | --- |
+| Page | `HomePage`, `CarPage` | A function that gets everything it shows and what a person can do. It has no call and no clock, so a test and a picture need no server |
+| Way between them | `GaragePages` | Which page is open, the place in the list, and which day it is. This survives turning the phone |
+| State | `Garage` | One object for the process. `home` and `car` say what to show: the data, when it was read, whether it is being read, and why it failed. It reads the phone first, then the service |
+| Kept data | `KeptGarage` | The tables, a copy of the last answers |
+| Call | `Calls` | The only way to the service |
+
+Rules that hold for the next feature too:
+
+- **`null` is not empty.** A list is `null` until the service said it once; a row in the table `reading` remembers that it did. Only an empty list may say "there is none"
+- **A failure adds, it never removes.** The problem stands beside the data that was there before
+- **What depends on today is not kept.** The table has the last day of a paper, `Days` counts from it
+- **An answer belongs to its question.** A new question ends the one before, and `onOpen` changes the page only while it still shows that car
+- **The person is gone at once.** `Kept.forgetPerson` calls `KeptGarage.forget`: it stops the running questions, then closes and deletes the database. New tables go into the same database, so nobody can forget them
+- **The copy may break.** Another form needs a higher `version`; the old tables are then thrown away, because the service has everything. This holds only while the app keeps nothing that the service does not have
 
 Rules live in the services, never in the app ([decision](../../docs/decisions/0002-android-app-and-web-app.md)).
