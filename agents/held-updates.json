@@ -14,8 +14,9 @@
     "dependency": "org.jooq:*",
     "versions": ">=3.21",
     "reason": "jOOQ must be the version quarkus-jooq was built with, and quarkus-jooq 2.2.0 is paired with jOOQ 3.20.3.",
-    "ticket": 95,
+    "ticket": 120,
     "until": {
+      "date": "2027-03-31",
       "release": {
         "repository": "quarkiverse/quarkus-jooq",
         "from": "2.2.1"
