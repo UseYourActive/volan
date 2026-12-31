@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T21:03:20.644Z",
+  "at": "2026-12-31T21:04:55.044Z",
   "limit": null,
   "tickets": [
     {
@@ -395,7 +395,7 @@
       "kind": "running",
       "reason": "running: code-reviewer on PR #404",
       "also": [
-        "PR #404 is being changed"
+        "PR #404 is approved and waits to be merged; 2 tickets wait for its files"
       ],
       "state": "[\"running\",null,null,404,null,null,null,\"code-reviewer\",null]",
       "since": "2026-12-31T21:03:20.644Z"
