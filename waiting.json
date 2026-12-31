@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T13:05:04.036Z",
+  "at": "2026-12-31T13:05:51.769Z",
   "limit": null,
   "tickets": [
     {
@@ -7,7 +7,7 @@
       "issue": 37,
       "title": "Drop the tables of the example",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T13:04:12.156Z"
@@ -56,13 +56,11 @@
       "repo": "volan",
       "issue": 49,
       "title": "Pages for fuel",
-      "kind": "running",
-      "reason": "running: frontend-developer",
-      "also": [
-        "PR #275 is being changed"
-      ],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T12:50:59.669Z"
+      "kind": "pr",
+      "reason": "PR #275 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,275,null,null,null,null,null]",
+      "since": "2026-12-31T13:05:51.769Z"
     },
     {
       "repo": "volan",
@@ -129,7 +127,7 @@
       "issue": 70,
       "title": "Sign in from the app through the browser of the phone",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T13:04:12.156Z"
@@ -321,7 +319,7 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T13:04:12.156Z"
@@ -341,7 +339,7 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T13:05:04.036Z"
@@ -351,7 +349,7 @@
       "issue": 139,
       "title": "Decide how events travel on the free server",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T13:05:04.036Z"
@@ -371,7 +369,7 @@
       "issue": 196,
       "title": "No address of a blocked person in the log of Keycloak",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T13:04:12.156Z"
@@ -411,7 +409,7 @@
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T12:44:04.234Z"
@@ -440,11 +438,11 @@
       "repo": "volan",
       "issue": 248,
       "title": "One analysis by SonarQube for the whole repository, with coverage",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run to repair failed checks",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to repair failed checks",
       "also": [],
-      "state": "[\"no-free-place\",null,null,274,null,null,null,null,null]",
-      "since": "2026-12-31T13:05:04.036Z"
+      "state": "[\"next\",null,null,274,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T13:05:51.769Z"
     },
     {
       "repo": "volan",
