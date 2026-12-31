@@ -38,6 +38,12 @@ test('no part whose tests count lines is left out of the coverage for good', () 
     'android/app/src/main/kotlin/A.kt', 'web/src/app/a.ts', 'tools/ci/a.mjs']) assert.equal(has('sonar.coverage.exclusions', file), false, file);
 });
 
+test('the page that only the emulator opens has no coverage, and is still looked at', () => {
+  const pages = tracked.filter((f) => f.startsWith('android/app/src/shrunk/') && f.endsWith('.kt'));
+  assert.ok(pages.length > 0);
+  for (const file of pages) assert.ok(isSource(file) && has('sonar.coverage.exclusions', file), file);
+});
+
 test('the build of every measured part hands its results over, where the settings look for them', () => {
   const found = measuredParts(parts);
   assert.deepEqual(found.map((p) => p.name), ['devtools', 'commons', 'test-data-generator', 'garage', 'web', 'android']);

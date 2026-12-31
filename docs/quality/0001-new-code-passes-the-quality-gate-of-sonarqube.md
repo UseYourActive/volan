@@ -18,7 +18,7 @@ characteristic: maintainability
 
 ## Why this number
 
-These are the limits of "Sonar way". The free plan allows no others. The builds have limits of their own for all code of a part, so a part cannot get worse slowly either.
+These are the limits of "Sonar way". The free plan allows no others. The builds of the Java parts, the web client and the Android app also have a lowest coverage for all code of the part, and it cannot fall below that. **The build of `tools/` has no such limit**: there only new code is held to a number, so the coverage of all tools together can fall slowly without a red check.
 
 ## How it is measured
 
@@ -26,7 +26,7 @@ One analysis for each pull request and each change of `main`, with `sonar.qualit
 
 A run builds only the parts that changed. A part without a build has no coverage in that run, so it is left out of the coverage, and only of that. A pull request loses nothing: the code it changes is in a part that is built. The one exception is `tools/site/`, which belongs to the documentation: without another change in `tools/` its tested lines are not counted. On `main` the coverage of the whole repository therefore holds only the parts of the last run.
 
-Scripts that are tried on a cluster, a phone or a cloud have no coverage; their folders stand in the same file.
+Scripts that are tried on a cluster, a phone or a cloud, and the page of the Android app that only the emulator opens, have no coverage; their folders stand in the same file.
 
 ## Result
 
