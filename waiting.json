@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T12:08:25.764Z",
+  "at": "2026-12-31T12:09:14.290Z",
   "limit": null,
   "tickets": [
     {
@@ -486,6 +486,26 @@
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T12:05:43.152Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 248,
+      "title": "One analysis by SonarQube for the whole repository, with coverage",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "also": [],
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T12:09:14.290Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 249,
+      "title": "Owner: let our pipeline do the analysis of SonarQube",
+      "kind": "needs-owner",
+      "reason": "needs the owner",
+      "also": [],
+      "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T12:09:14.290Z"
     }
   ]
 }
