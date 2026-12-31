@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T13:22:27.452Z",
+  "at": "2026-12-31T13:23:11.437Z",
   "limit": null,
   "tickets": [
     {
@@ -462,6 +462,36 @@
       "also": [],
       "state": "[\"same-file\",null,\".github/workflows/build-garage.yml\",274,null,null,null,null,null]",
       "since": "2026-12-31T13:04:12.156Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 281,
+      "title": "Fields that may stay empty say so, and the plate has a real-looking example",
+      "kind": "same-file",
+      "reason": "same file as PR #276: `web/docs/design.md`",
+      "also": [],
+      "state": "[\"same-file\",null,\"web/docs/design.md\",276,null,null,null,null,null]",
+      "since": "2026-12-31T13:23:11.437Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 282,
+      "title": "Choose make and model from lists",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for the ticket writer",
+      "also": [],
+      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T13:23:11.437Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 283,
+      "title": "Each paper has a form of its own that works out the rest",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T13:23:11.437Z"
     }
   ]
 }
