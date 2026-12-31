@@ -32,7 +32,7 @@ const FIRST = Number(process.env.LOCAL_PORT ?? 8000);
 export const PORTS = { gateway: [FIRST, 80], argocd: [FIRST + 1, 8001], openobserve: [FIRST + 2, 8002], aws: [FIRST + 3, 4566], signIn: [FIRST + 4, 8004], provider: [FIRST + 5, 8005] };
 const at = (door) => `http://127.0.0.1:${PORTS[door][0]}`;
 /** The text of a file, or undefined when it is not there. Asking first whether it is there would leave a moment in which that changes. */
-const textOf = (path) => {
+export const textOf = (path) => {
   try { return readFileSync(path, 'utf8'); } catch (error) {
     if (error.code === 'ENOENT') return undefined;
     throw error;
@@ -95,13 +95,22 @@ async function k3d() {
   return path;
 }
 
+/** The text of a file that is made once, for this user only. When another run made it meanwhile, that one counts. */
+export function once(path, make) {
+  const there = textOf(path);
+  if (there !== undefined) return there;
+  mkdirSync(dirname(path), { recursive: true });
+  try {
+    writeFileSync(path, make(), { mode: 0o600, flag: 'wx' });
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error;
+  }
+  return textOf(path);
+}
+
 /** The key with which tokens are signed on this computer. It never leaves .local. */
 function ownKey() {
-  if (!existsSync(KEY)) {
-    mkdirSync(work, { recursive: true });
-    writeFileSync(KEY, generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey.export({ type: 'pkcs8', format: 'pem' }), { mode: 0o600 });
-  }
-  const key = createPublicKey(readFileSync(KEY));
+  const key = createPublicKey(once(KEY, () => generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey.export({ type: 'pkcs8', format: 'pem' })));
   return { pem: key.export({ type: 'spki', format: 'pem' }), jwks: JSON.stringify({ keys: [{ ...key.export({ format: 'jwk' }), kid: 'local', use: 'sig', alg: 'RS256' }] }) };
 }
 
@@ -120,7 +129,7 @@ async function copyOf(name, folder) {
   const files = (await run('git', ['ls-files', '-z', '-co', '--exclude-standard'], { cwd: folder })).split('\0').filter((f) => f && existsSync(join(folder, f)));
   // What Terraform remembers of this cluster, or it would make everything again
   const memory = join(to, 'environments/local/messaging/terraform.tfstate');
-  const state = existsSync(memory) ? readFileSync(memory) : null;
+  const state = textOf(memory);
   if (existsSync(to)) for (const entry of readdirSync(to)) if (entry !== '.git') rmSync(join(to, entry), { recursive: true, force: true });
   for (const f of new Set(files)) cpSync(join(folder, f), join(to, f));
   if (state) writeFileSync(memory, state);
@@ -297,19 +306,14 @@ async function delivery(all, images) {
   for (const r of all.filter((x) => x.sha && x !== gitops)) {
     app.set(gitops.copy, 'local', r.short, r.sha, images[r.name] ?? {});
   }
-  const keyFile = join(work, 'age.json');
-  if (!existsSync(keyFile)) writeFileSync(keyFile, JSON.stringify(secrets.newKey()), { mode: 0o600 });
-  const key = JSON.parse(readFileSync(keyFile, 'utf8'));
+  const key = JSON.parse(once(join(work, 'age.json'), () => JSON.stringify(secrets.newKey())));
   const source = JSON.parse(readFileSync(join(gitops.copy, 'secrets/local.json'), 'utf8'));
   await Promise.all(Object.entries(source).filter(([path]) => path.includes('/')).map(async ([path, values]) => {
     const [namespace, name] = path.split('/');
     const text = secrets.secret(namespace, name, values);
     // Encrypting gives another text every time, so the old one stays while its values do
     const kept = join(work, 'secrets', `${createHash('sha256').update(text + key.publicKey).digest('hex')}.yaml`);
-    if (!existsSync(kept)) {
-      mkdirSync(dirname(kept), { recursive: true });
-      writeFileSync(kept, secrets.encrypt(text, key.publicKey));
-    }
+    once(kept, () => secrets.encrypt(text, key.publicKey));
     cpSync(kept, join(gitops.copy, 'secrets/local', `${name}.yaml`));
   }));
   for (const f of list(join(gitops.copy, 'apps/local'), /\.yaml$/)) {
@@ -416,12 +420,11 @@ async function up(...args) {
 }
 
 async function addresses() {
-  const password = await kubectl(['-n', 'argocd', 'get', 'secret', 'argocd-initial-admin-secret', '-o', 'jsonpath={.data.password}']);
   const real = remembered() === 'keycloak';
   console.log(`
   Client       http://127.0.0.1:${PORTS.gateway[0]}/app/ ${real ? 'only for invited people: node tools/sign-in/invite.mjs in gitops' : 'sign in as Anna, Ben or Sam, without a password'}
   Services     http://127.0.0.1:${PORTS.gateway[0]}${real ? '' : '      a token: node tools/local/cluster.mjs token anna'}
-  Argo CD      http://127.0.0.1:${PORTS.argocd[0]}      admin / ${Buffer.from(password, 'base64')}
+  Argo CD      http://127.0.0.1:${PORTS.argocd[0]}      user admin, the password: kubectl --context k3d-${NAME} -n argocd get secret argocd-initial-admin-secret -o go-template="{{.data.password|base64decode}}"
   OpenObserve  http://127.0.0.1:${PORTS.openobserve[0]}      user and password: secrets/local.json of gitops
   AWS          http://127.0.0.1:${PORTS.aws[0]}`);
 }

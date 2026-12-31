@@ -19,7 +19,7 @@ public final class TestData {
   /** The letters of Bulgarian plates: those that look the same in both alphabets. */
   private static final String PLATE_LETTERS = "ABCEHKMOPTXY";
 
-  private static final String SEED = "testdata.seed";
+  private static final String SEED_PROPERTY = "testdata.seed";
 
   private final long seed;
   private final Random random;
@@ -38,8 +38,8 @@ public final class TestData {
    * -Dtestdata.seed=...} repeats that run.
    */
   public static TestData random() {
-    final TestData data = of(Long.getLong(SEED, System.nanoTime()));
-    System.out.println("Test data: repeat it with -D" + SEED + "=" + data.seed());
+    final TestData data = of(Long.getLong(SEED_PROPERTY, System.nanoTime()));
+    System.out.println("Test data: repeat it with -D" + SEED_PROPERTY + "=" + data.seed());
     return data;
   }
 

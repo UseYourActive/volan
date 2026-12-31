@@ -22,6 +22,13 @@ test('from signing in to an archived car @project', async ({ page }, info) => {
   await expect(page.getByRole('definition')).toHaveText(['TEST 001', 'Toyota']);
   const address = page.url();
 
+  await page.getByRole('link', { name: 'Add an insurance' }).click();
+  await page.getByLabel('First day').fill('2026-04-01');
+  await expect(page.getByLabel('Last day')).toHaveValue('2027-03-31');
+  await page.getByRole('button', { name: 'Add the paper' }).click();
+  await expect(page.getByText('The paper was added.')).toBeVisible();
+  await expect(page.getByText('31 March 2027')).toBeVisible();
+
   await page.getByRole('button', { name: 'Archive the car' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Archive the car' }).click();
   await expect(page.getByText('The car is archived.')).toBeVisible();

@@ -17,6 +17,7 @@ jobs:
       DRY_RUN: ${{ inputs.dry-run }}
     permissions:
       contents: read
+      security-events: read # the alerts of this repository
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: main, persist-credentials: false }
@@ -24,6 +25,7 @@ jobs:
         id: project
         run: |
           { echo 'names<<END'; node tools/orchestrator/settings.mjs names; echo END; } >> "$GITHUB_OUTPUT"
+          if [[ "$(node tools/orchestrator/settings.mjs names | wc -l)" -gt 1 ]]; then echo 'several=true' >> "$GITHUB_OUTPUT"; fi
       - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: app
         with:
@@ -35,17 +37,27 @@ jobs:
           permission-contents: read
           permission-issues: write
           permission-pull-requests: read
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: alerts
+        if: steps.project.outputs.several # the token of this run reads only its own repository
+        with:
+          app-id: ${{ vars.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ steps.project.outputs.names }}
           permission-security-events: read # the alerts of CodeQL and Scorecard
       - name: Alerts of CodeQL and Scorecard
         run: node tools/orchestrator/security-tickets.mjs
         env:
+          ALERTS_TOKEN: ${{ steps.alerts.outputs.token || github.token }}
           GH_TOKEN: ${{ steps.app.outputs.token }}
       - name: Findings of SonarQube
         if: always() && steps.app.outcome == 'success'
         run: node tools/orchestrator/sonar-tickets.mjs
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
-          SONAR_TOKEN: ${{ secrets.SONAR_READ_TOKEN }}
+          SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}
+          SONAR_TOKEN: ${{ secrets.SONAR_READ_TOKEN }} # only a private project there needs it
       - name: Tests that fail only sometimes
         if: always() && steps.app.outcome == 'success'
         run: node tools/orchestrator/unreliable.mjs

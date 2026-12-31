@@ -3,13 +3,25 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { of } from 'rxjs';
-import { car, json, nothing, server, settled, surroundings } from '../../../testing/server';
+import { car, json, nothing, server as played, settled, surroundings } from '../../../testing/server';
 import { Language } from '../../core/texts/language';
 import CarPage from './car-page';
 
 const OTHER = '4f0d6c1e-1111-4222-8333-444455556666';
 
 describe('CarPage', () => {
+  /** The section asks for the papers by itself; what it shows is in papers-section.spec. */
+  let papers: () => Response;
+  const server = (...answers: Parameters<typeof played>) => {
+    const asked = played(...answers);
+    const others = fetch as unknown as (request: Request) => Promise<Response>;
+    vi.stubGlobal('fetch', (request: Request) =>
+      new URL(request.url).pathname.endsWith('/papers') ? Promise.resolve(papers()) : others(request),
+    );
+    return asked;
+  };
+  beforeEach(() => (papers = () => json({ papers: [] })));
+
   const show = async ({ carId = car().carId, answered = true } = {}) => {
     TestBed.configureTestingModule({ providers: [surroundings] });
     TestBed.inject(Language).choose('en');
@@ -46,7 +58,7 @@ describe('CarPage', () => {
     expect(asked[1]?.method).toBe('PUT');
     expect(new URL(asked[1]?.url ?? '').pathname).toBe(`/garage/v1/cars/${car().carId}/archive`);
     expect(page.querySelector('[role=status]')?.textContent).toContain('The car is archived.');
-    expect(page.textContent).toContain('Archived on May 2, 2026');
+    expect(page.textContent).toContain('Archived on 2 May 2026');
     expect(button()?.textContent?.trim()).toBe('Bring back');
     expect(link('Change the car')).toBeUndefined();
   });
@@ -191,6 +203,27 @@ describe('CarPage', () => {
     expect(title()).toBe('Old van');
   });
 
+  it('papers that cannot be read do not take away the car', async () => {
+    papers = () => json({ code: 'SYSTEM_UNAVAILABLE' }, 503);
+    server(json(car()));
+    const { page, title, facts, link, button } = await show();
+    expect(page.querySelector('app-papers-section [role=alert]')?.textContent).toContain('not available right now');
+    expect(page.textContent).not.toContain('There are no papers');
+    expect(title()).toBe('Family car');
+    expect(facts()).toEqual([['Number plate', 'TEST 001']]);
+    expect(link('Change the car')).toBeDefined();
+    expect(button()?.textContent?.trim()).toBe('Archive the car');
+  });
+
+  it('archiving the car takes the buttons away from its papers', async () => {
+    server(json(car()), json(ARCHIVED));
+    const { page, link, press, says } = await show();
+    expect(link('Add a tax')).toBe(`/cars/${car().carId}/papers/new?kind=TAX`);
+    says(true);
+    await press();
+    expect(page.querySelectorAll('app-papers-section :is(a, button)')).toHaveLength(0);
+  });
+
   it('says once that the changes are saved, and not about another car', async () => {
     server(json(car()), json(car({ carId: OTHER })), json(car()));
     TestBed.configureTestingModule({ providers: [surroundings] });
@@ -206,5 +239,20 @@ describe('CarPage', () => {
     expect(await visit(car().carId, { saved: true })).toContain('The changes are saved.');
     expect(await visit(OTHER)).not.toContain('are saved');
     expect(await visit(car().carId)).not.toContain('are saved');
+  });
+
+  it.each([
+    ['paperAdded', 'The paper was added.'],
+    ['paperDeleted', 'The paper was deleted.'],
+  ])('says what was done with a paper: %s', async (paper, text) => {
+    server(json(car()));
+    TestBed.configureTestingModule({ providers: [surroundings] });
+    TestBed.inject(Language).choose('en');
+    const router = TestBed.inject(Router);
+    router.resetConfig([{ path: 'cars/:carId', component: CarPage }]);
+    const harness = await RouterTestingHarness.create();
+    await router.navigate(['/cars', car().carId], { info: { paper } });
+    await settled(harness.fixture);
+    expect(harness.routeNativeElement?.querySelector('[role=status]')?.textContent).toBe(text);
   });
 });

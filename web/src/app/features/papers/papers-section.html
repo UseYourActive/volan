@@ -1,0 +1,91 @@
+<section aria-labelledby="papers">
+  <h2 id="papers">{{ t().papers.title }}</h2>
+  @if (papers.isLoading()) {
+    <app-loading [text]="t().papers.loading" />
+  } @else if (papers.error()) {
+    <app-problem [error]="papers.error()" canRepeat (again)="papers.reload()" />
+  } @else {
+    @if (!current().length) {
+      <p>{{ archived() ? t().papers.emptyArchived : t().papers.empty }}</p>
+    }
+    @if (current().length || !archived()) {
+      <ul>
+        @for (paper of current(); track paper.paperId) {
+          <li>
+            <div class="words">
+              @if (archived()) {
+                <span>{{ t().paperKinds[paper.kind] }}</span>
+              } @else {
+                <a [routerLink]="['/cars', carId(), 'papers', paper.paperId]">{{ t().paperKinds[paper.kind] }}</a>
+              }
+              @if (paper.begins) {
+                <p>{{ paper.begins }}</p>
+              }
+              <p [class.ended]="paper.ended">{{ paper.ends }}</p>
+              @if (paper.more) {
+                <p class="note">{{ paper.more }}</p>
+              }
+            </div>
+            @if (!archived()) {
+              <a matButton="outlined" [routerLink]="['/cars', carId(), 'papers', 'new']" [queryParams]="paper.next">
+                {{ t().papers.renew[paper.kind] }}
+              </a>
+            }
+          </li>
+        }
+        @if (!archived()) {
+          @for (kind of missing(); track kind) {
+            <li>
+              <div class="words">
+                <span>{{ t().paperKinds[kind] }}</span>
+                <p class="none">{{ t().papers.none }}</p>
+              </div>
+              <a matButton [routerLink]="['/cars', carId(), 'papers', 'new']" [queryParams]="{ kind }">
+                {{ t().papers.add[kind] }}
+              </a>
+            </li>
+          }
+        }
+      </ul>
+    }
+    @if (earlier().length) {
+      <details #details [open]="open()" (toggle)="open.set(details.open)">
+        <summary>{{ t().papers.earlier(earlier().length) }}</summary>
+        <!-- Closed, the table is not on the page: the browser does not draw it, and a change of its colours would never end -->
+        @if (open()) {
+          <div class="table-frame">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{{ t().papers.paper }}</th>
+                  <th scope="col" class="number">{{ t().papers.price }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (paper of shown(); track paper.paperId) {
+                  <tr>
+                    <td>
+                      @if (archived()) {
+                        {{ paper.name }}
+                      } @else {
+                        <a class="row" [routerLink]="['/cars', carId(), 'papers', paper.paperId]">{{ paper.name }}</a>
+                      }
+                      @if (paper.note) {
+                        <p class="note">{{ paper.note }}</p>
+                      }
+                    </td>
+                    <td class="number">{{ paper.price }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <p role="status">{{ t().papers.shown(shown().length) }}</p>
+          @if (hasMore()) {
+            <button matButton="outlined" type="button" (click)="showMore()">{{ t().papers.more }}</button>
+          }
+        }
+      </details>
+    }
+  }
+</section>

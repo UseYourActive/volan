@@ -66,7 +66,7 @@ test('the status sorts every ticket into one place', () => {
 
 test('a title cannot run as a program or break the page', () => {
   const text = page(numbers([issue(1, ['needs-owner'], { title: '{{ alert(1) }} <script>|' }), issue(2, ['epic'], { sub_issues_summary: { total: 4, completed: 1 } })], NOW), { project: 'shop', now: NOW });
-  assert.doesNotMatch(text, /\{\{|<script>/);
+  assert.ok(!text.includes('{{') && !text.toLowerCase().includes('<script'), text);
   assert.match(text, /\[orders #1\]/);
   assert.match(text, /1 of 4/);
 });

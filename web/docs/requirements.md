@@ -20,5 +20,8 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | WEB-014 | A car MUST be archived only after a clear yes, and MUST be found among the archived cars and brought back from there | `cars` |
 | WEB-015 | A phone MUST be able to put the client on its home screen, where it opens without the bar of the browser | `frame`, `home-screen` |
 | WEB-016 | What was typed into a form for something new MUST be there again after the sign-in ran out, and only for the same person | `cars`, `draft` |
+| WEB-017 | "Today", "tomorrow" and the number of days to the end of a paper MUST count the days on the calendar of the person, also just before and after midnight | `papers`, `papers-section`, `day` |
+| WEB-018 | A member MUST be able to add, renew, change and delete the papers of their car, and MUST be asked before one is deleted | `papers` |
+| WEB-019 | Papers that could not be read MUST NOT look like missing papers | `papers`, `papers-section` |
 
 Before you add one, ask: can I imagine the test? If not, the sentence is not finished.

@@ -26,7 +26,7 @@ model {
     android = client 'Android app' {
       style { shape mobile }
       technology 'Kotlin, Jetpack Compose'
-      description 'The app for the phone. So far it only shows its name'
+      description 'The app for the phone. So far it only shows its name; its calls are ready'
       metadata { repository 'volan-android' }
     }
     gateway = service 'API gateway' {
@@ -64,6 +64,8 @@ model {
   volan.web -> login 'Leads people to it, gets a token'
   volan.web -> volan.gateway 'Calls the services'
   volan.web -> volan.garage 'Uses the contract garage-v1, through the gateway'
+  volan.android -> volan.gateway 'Will call the services; no page does so yet'
+  volan.android -> volan.garage 'Uses the contract garage-v1, through the gateway'
   volan.web -> volan.observe 'Reports errors of browsers'
   volan.gateway -> volan.garage 'Passes calls on'
   volan.gateway -> volan.web 'Passes the pages on'
@@ -84,6 +86,7 @@ views {
     title 'The services'
     include member, volan.*, login
     exclude volan.web -> volan.garage
+    exclude volan.android -> volan.garage
   }
   dynamic view adding {
     title 'A member adds a car'

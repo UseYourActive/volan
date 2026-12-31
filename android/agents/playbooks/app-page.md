@@ -8,11 +8,12 @@ Open this when a ticket adds or changes a page or a shared part. How it must loo
 2. Write the page as a function that gets everything it shows and a function for everything a person does. Then a test and a picture need no server.
 3. Build it inside [`PageFrame`](../../app/src/main/kotlin/com/volan/app/shared/PageFrame.kt). Give it `onBack` when a page lies above it. The entries of a list go in with `items`.
 4. Draw the three states with [`Loading`](../../app/src/main/kotlin/com/volan/app/shared/Loading.kt), [`Empty`](../../app/src/main/kotlin/com/volan/app/shared/Empty.kt) and [`Problem`](../../app/src/main/kotlin/com/volan/app/shared/Problem.kt), then the page itself. Before something is lost, ask with [`Confirm`](../../app/src/main/kotlin/com/volan/app/shared/Confirm.kt).
-5. Every text goes into [`values/strings.xml`](../../app/src/main/res/values/strings.xml) and [`values-bg/strings.xml`](../../app/src/main/res/values-bg/strings.xml). A number of things is a `plurals`. Days and money come from [`Words.kt`](../../app/src/main/kotlin/com/volan/app/shared/Words.kt).
-6. Colours are `MaterialTheme.colorScheme`, sizes are [`Sizes`](../../app/src/main/kotlin/com/volan/app/theme/Sizes.kt). A new pair of text and background goes into `PAIRS` of [`ThemeTest`](../../app/src/test/kotlin/com/volan/app/theme/ThemeTest.kt).
-7. Test what a person sees and does, each state too. [`PartsTest`](../../app/src/test/kotlin/com/volan/app/shared/PartsTest.kt) is the example.
-8. Add each state to [`PicturesTest`](../../app/src/test/kotlin/com/volan/app/PicturesTest.kt) with `picture.ofPage`, with real words and the longest name you know.
-9. Make the pictures and **look at them**: first light, then the large letters, then Bulgarian and dark.
+5. Data comes only through [`Calls`](../../app/src/main/kotlin/com/volan/app/api/Calls.kt). What the contract in `api-management/used` does not have yet is copied there from `api-management/offered` of the service. A failed call is an `ApiProblem`: show its `sentence`, its `number`, and "Try again" only when `againHelps`. Whoever adds something keeps one `NewEntry` while the form is open, also when the phone is turned.
+6. Every text goes into [`values/strings.xml`](../../app/src/main/res/values/strings.xml) and [`values-bg/strings.xml`](../../app/src/main/res/values-bg/strings.xml). A number of things is a `plurals`. Days and money come from [`Words.kt`](../../app/src/main/kotlin/com/volan/app/shared/Words.kt).
+7. Colours are `MaterialTheme.colorScheme`, sizes are [`Sizes`](../../app/src/main/kotlin/com/volan/app/theme/Sizes.kt). A new pair of text and background goes into `PAIRS` of [`ThemeTest`](../../app/src/test/kotlin/com/volan/app/theme/ThemeTest.kt).
+8. Test what a person sees and does, each state too. [`PartsTest`](../../app/src/test/kotlin/com/volan/app/shared/PartsTest.kt) is the example.
+9. Add each state to [`PicturesTest`](../../app/src/test/kotlin/com/volan/app/PicturesTest.kt) with `picture.ofPage`, with real words and the longest name you know.
+10. Make the pictures and **look at them**: first light, then the large letters, then Bulgarian and dark.
 
 ## Commands
 

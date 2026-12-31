@@ -1,11 +1,12 @@
 import { inject } from '@angular/core';
-import type { Routes } from '@angular/router';
+import type { ActivatedRouteSnapshot, Routes } from '@angular/router';
 import { Language } from './core/texts/language';
 import type { Texts } from './core/texts/en';
+import { isDay } from './shared/day';
 
-const title = (of: (texts: Texts) => string) => () => {
+const title = (of: (texts: Texts, route: ActivatedRouteSnapshot) => string) => (route: ActivatedRouteSnapshot) => {
   const texts = inject(Language).texts();
-  return `${of(texts)} – ${texts.app.name}`;
+  return `${of(texts, route)} – ${texts.app.name}`;
 };
 
 export const routes: Routes = [
@@ -31,6 +32,18 @@ export const routes: Routes = [
     path: 'cars/:carId/edit',
     title: title((t) => t.editCar.title),
     loadComponent: () => import('./features/cars/edit-car-page'),
+  },
+  {
+    path: 'cars/:carId/papers/new',
+    title: title((t, { queryParams }) =>
+      isDay(queryParams['from'] as string | undefined) ? t.newPaper.renew : t.newPaper.title,
+    ),
+    loadComponent: () => import('./features/papers/new-paper-page'),
+  },
+  {
+    path: 'cars/:carId/papers/:paperId',
+    title: title((t) => t.editPaper.title),
+    loadComponent: () => import('./features/papers/edit-paper-page'),
   },
   { path: '**', title: title((t) => t.app.notFound), loadComponent: () => import('./shared/not-found-page') },
 ];

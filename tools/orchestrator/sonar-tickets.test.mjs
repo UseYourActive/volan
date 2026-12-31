@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { fromSonar, keysOf, MAX_OPEN, MAX_PER_TICKET, plan } from './sonar-tickets.mjs';
+import { fromSonar, keysOf, MAX_OPEN, MAX_PER_TICKET, plan, projectsOf } from './sonar-tickets.mjs';
 
 let next = 0;
 const finding = (extra = {}) => ({
@@ -62,4 +62,15 @@ test('a finding from SonarQube Cloud keeps its most serious impact and a path fr
   };
   assert.deepEqual(fromSonar(issue, 'proj'), { key: 'X', rule: 'java:S2', severity: 'HIGH', line: 7, file: 'app/src/B.java', message: 'm' });
   assert.equal(fromSonar({ ...issue, impacts: undefined }, 'proj').severity, 'MINOR');
+});
+
+test('one project for the whole repository, or one for each part', async () => {
+  const parts = [{ name: 'shop-devtools', kind: 'devtools', repo: 'shop', folder: '' }, { name: 'shop-web', repo: 'shop', folder: 'web' }, { name: 'shop-orders', repo: 'shop', folder: 'services/orders' }, { name: 'shop-prices', repo: 'other', folder: 'prices' }];
+  const at = (...keys) => (key) => Promise.resolve(keys.includes(key));
+  const all = await projectsOf({ full: 'me/shop', name: 'shop' }, parts, () => Promise.resolve(true));
+  assert.deepEqual(all, [{ key: 'me_shop', part: null }]);
+  const [one, ...none] = await projectsOf({ full: 'me/shop', name: 'shop' }, parts, at('me_shop_web', 'me_shop_prices'));
+  assert.equal(one.part.folder, 'web');
+  assert.equal(none.length, 0);
+  assert.deepEqual(await projectsOf({ full: 'me/shop', name: 'shop' }, parts, at()), []);
 });

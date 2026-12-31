@@ -14,6 +14,7 @@ import jakarta.validation.constraints.Min;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.QueryParam;
 import java.io.IOException;
 
@@ -74,6 +75,14 @@ public class ExampleResource {
   @Path("/customers")
   public String customers() {
     return RequestId.current();
+  }
+
+  @GET
+  @Audited
+  @RolesAllowed("customer")
+  @Path("/customers/{name}")
+  public String customer(@PathParam("name") final String name) {
+    return "one";
   }
 
   @GET
