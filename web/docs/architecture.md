@@ -21,4 +21,10 @@ flowchart LR
 
 ## What a browser may do
 
-The web server sends a strict policy with every answer: only scripts from here, no inline ones, calls only to the same address and to the sign-in, and nobody may show the page in a frame. A new address, for example of a map, is refused until it is in `server/headers.conf`. Then ask first whether it is really needed.
+The web server sends a strict policy with every answer: only scripts from here, no inline ones, only the manifest from here, calls only to the same address and to the sign-in, and nobody may show the page in a frame. A new address, for example of a map, is refused until it is in `server/headers.conf`. Then ask first whether it is really needed.
+
+## On the home screen
+
+`public/manifest.webmanifest` lets a phone put the client on its home screen, where it opens without the bar of the browser. The browser takes it only because the policy names `manifest-src 'self'`, and the web server sends it as `application/manifest+json`. An iPhone takes its picture and title from `index.html` instead. All pictures are made from `public/icon.svg` with `npm run icons`.
+
+The page fills the whole screen (`viewport-fit=cover`). What the phone covers is in `--covered-top`, `--covered-right`, `--covered-bottom` and `--covered-left` of the theme. There is no service worker: without a connection nothing opens.

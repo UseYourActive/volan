@@ -4,9 +4,16 @@
     <meta charset="utf-8" />
     <title>volan</title>
     <base href="/app/" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <!-- The colour of the header, for the bar of the phone above it. A browser test compares them with the theme. -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ebefed" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1c2020" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180" />
+    <meta name="apple-mobile-web-app-title" content="Volan" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
   </head>
   <body>
     <!-- The web server puts a new number here for every answer. Styles without it are refused by the browser. -->
