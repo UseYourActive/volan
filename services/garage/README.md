@@ -1,6 +1,6 @@
 # garage
 
-Part of volan. It keeps the cars of people with their fills, papers and expenses, adds up what a car costs, proposes the days and the price of a new paper, and keeps which phones they use.
+Part of volan. It keeps the cars of people with their fills, papers and expenses, tells what ends next over all cars, adds up what a car costs, proposes the days and the price of a new paper, and keeps which phones they use.
 
 ## Run it on your computer
 
@@ -27,7 +27,7 @@ mvn -P outside verify -pl '!app' -Dgroups='smoke|inside|contract|system'   # lik
 mvn -P outside verify -pl '!app' -Dgroups=outage                    # takes the queues and the service away
 ```
 
-`api-garage-v1-test` holds the contract for cars, fills, papers, expenses, costs, proposals for papers, insurers, makes and models and the smoke test, `system-integration-test` the whole scenarios and the outages.
+`api-garage-v1-test` holds the contract for cars, fills, papers, what ends next, expenses, costs, proposals for papers, insurers, makes and models and the smoke test, `system-integration-test` the whole scenarios and the outages.
 
 The speed target: put a token into the variable `TEST_TOKEN`, then `mvn -f load-test/pom.xml gatling:test`. It adds cars and looks at them.
 
