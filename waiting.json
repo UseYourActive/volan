@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T08:48:36.333Z",
+  "at": "2026-12-31T08:49:31.873Z",
   "limit": null,
   "tickets": [
     {
@@ -196,16 +196,16 @@
       "repo": "volan",
       "issue": 57,
       "title": "Install the client on the home screen",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #209",
       "also": [
-        "no free place for its next run for a review",
+        "next: examiner starts for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,209,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T08:48:36.333Z"
+      "state": "[\"running\",null,null,209,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T08:49:31.873Z"
     },
     {
       "repo": "volan",
@@ -221,13 +221,11 @@
       "repo": "volan",
       "issue": 66,
       "title": "Theme, texts and pictures of the app",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #207",
-      "also": [
-        "PR #207 is approved and waits to be merged; 3 tickets wait for its files"
-      ],
-      "state": "[\"running\",null,null,207,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T08:45:08.534Z"
+      "kind": "pr",
+      "reason": "PR #207 is approved and waits to be merged; 3 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,207,null,null,null,null,null]",
+      "since": "2026-12-31T08:49:31.873Z"
     },
     {
       "repo": "volan",
