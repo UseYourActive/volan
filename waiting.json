@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T19:13:02.431Z",
+  "at": "2026-12-31T19:13:44.843Z",
   "limit": null,
   "tickets": [
     {
@@ -86,11 +86,13 @@
       "repo": "volan",
       "issue": 68,
       "title": "Keycloak knows the app",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,390,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T19:13:02.431Z"
+      "kind": "running",
+      "reason": "running: platform-engineer on PR #390",
+      "also": [
+        "PR #390 is being changed"
+      ],
+      "state": "[\"running\",null,null,390,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T19:13:44.843Z"
     },
     {
       "repo": "volan",
