@@ -15,6 +15,8 @@
     { "name": "car-expense", "service": "garage", "methods": ["PUT", "DELETE"], "path": "/garage/v1/cars/{carId}/expenses/{expenseId}" },
     { "name": "car-costs", "service": "garage", "methods": ["GET"], "path": "/garage/v1/cars/{carId}/costs" },
     { "name": "phone", "service": "garage", "methods": ["PUT", "DELETE"], "path": "/garage/v1/phones/{phoneId}" },
-    { "name": "alert-settings", "service": "garage", "methods": ["GET"], "path": "/garage/v1/alert-settings" }
+    { "name": "alert-settings", "service": "garage", "methods": ["GET"], "path": "/garage/v1/alert-settings" },
+    { "name": "makes", "service": "garage", "methods": ["GET"], "path": "/garage/v1/makes" },
+    { "name": "make-models", "service": "garage", "methods": ["GET"], "path": "/garage/v1/makes/{makeKey}/models" }
   ]
 }

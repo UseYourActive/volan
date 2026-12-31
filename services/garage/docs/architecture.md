@@ -16,6 +16,8 @@ What a car cost in a time is never stored: `CostBF` asks papers, fills and expen
 
 An app can also tell which phones a person uses, and the address at which Google reaches each. No app does so yet (#82), and nothing is sent to the phones (#81). Changes of phones are told to no other service. An address belongs to one phone, so registering one can delete the phone of another person: whoever signs in on a phone gets its messages, not the person before. That is why registrations wait for each other (`PhoneAccessBA.letOthersWait`). The app has to make a new id for the phone when another person signs in; with the old one it gets 404.
 
+The makes and models a car can have are two lists, the same for everybody (`MakeBF`). They were read from Wikidata once and sorted by hand ([decision 0003](decisions/0003-makes-and-models-come-from-wikidata.md)), and change only with a script of the database, never while the service runs. So a list is answered whole, and the browser may keep it for an hour. A key never changes. A car does not use the lists yet: its make and model are still free texts (#286). `NameComparisonBA` says when two names are the same: capitals, marks on letters, spaces and hyphens do not count.
+
 `alert-settings` answers the public values with which an app can start Firebase. They are the settings `FIREBASE_PROJECT_ID`, `FIREBASE_APPLICATION_ID`, `FIREBASE_API_KEY` and `FIREBASE_SENDER_ID`: all four or none. They are empty in every environment, and the answer then says that Google is not set up.
 
 ```mermaid
@@ -54,7 +56,7 @@ sequenceDiagram
 | `assembly-kubernetes` | How it runs in a cluster |
 | `localdeployment` | How it runs on one computer |
 | `test-base` | What the tests from outside share |
-| `api-garage-v1-test` | The contract for cars, fills, papers, expenses and costs, and the smoke test, against a running service |
+| `api-garage-v1-test` | The contract for cars, fills, papers, expenses, costs, makes and models, and the smoke test, against a running service |
 | `system-integration-test` | Whole scenarios, and what happens when a part is away |
 | `load-test` | The speed target |
 

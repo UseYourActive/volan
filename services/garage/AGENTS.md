@@ -22,6 +22,7 @@ A business service. The [start file of the project](../../AGENTS.md) holds here 
 Open the one that fits the work; each ends with the check to run.
 
 - [Playbook: a database change](agents/playbooks/database-change.md)
+- [Playbook: a make or model is missing or has a wrong name](agents/playbooks/car-list.md)
 - [Playbook: a rule of the business](agents/playbooks/domain-rule.md)
 - [Playbook: an export or another output format](agents/playbooks/exporter.md)
 - [Playbook: a REST endpoint](agents/playbooks/rest-endpoint.md)
