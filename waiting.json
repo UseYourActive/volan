@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:52:42.744Z",
+  "at": "2026-12-31T18:56:25.146Z",
   "limit": null,
   "tickets": [
     {
@@ -428,13 +428,11 @@
       "repo": "volan",
       "issue": 298,
       "title": "The colours, the type and the distances of the new look, for the web client and the app",
-      "kind": "running",
-      "reason": "running: ui-tester on PR #378",
-      "also": [
-        "PR #378 is being changed"
-      ],
-      "state": "[\"running\",null,null,378,null,null,null,\"ui-tester\",null]",
-      "since": "2026-12-31T18:50:07.160Z"
+      "kind": "pr",
+      "reason": "PR #378 is approved and waits to be merged; 1 ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,378,null,null,null,null,null]",
+      "since": "2026-12-31T18:56:25.146Z"
     },
     {
       "repo": "volan",
