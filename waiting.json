@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:29:57.504Z",
+  "at": "2026-12-31T04:32:13.138Z",
   "limit": null,
   "tickets": [
     {
@@ -508,16 +508,6 @@
     },
     {
       "repo": "volan",
-      "issue": 94,
-      "title": "[deps] Keep @types/node at 24 in web while Node 24.15 is supported",
-      "kind": "pr",
-      "reason": "PR #156 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,156,null,null,null,null,null]",
-      "since": "2026-12-31T04:28:51.727Z"
-    },
-    {
-      "repo": "volan",
       "issue": 106,
       "title": "Add to calendar: the button on the page of a car",
       "kind": "waits-for",
@@ -592,11 +582,11 @@
       "repo": "volan",
       "issue": 135,
       "title": "[deps] Keep jOOQ at 3.20.3 until quarkus-jooq moves (update to 3.20.21)",
-      "kind": "same-file",
-      "reason": "same file as PR #156: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",156,null,null,null,null,null]",
-      "since": "2026-12-31T04:03:20.622Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T04:32:13.138Z"
     },
     {
       "repo": "volan",
@@ -652,11 +642,11 @@
       "repo": "volan",
       "issue": 147,
       "title": "[deps] Keep jOOQ at 3.20.3, the version quarkus-jooq 2.2.0 is paired with",
-      "kind": "same-file",
-      "reason": "same file as PR #156: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",156,null,null,null,null,null]",
-      "since": "2026-12-31T04:03:20.622Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T04:32:13.138Z"
     },
     {
       "repo": "volan",
