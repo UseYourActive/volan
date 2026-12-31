@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T16:40:43.566Z",
+  "at": "2026-12-31T16:41:35.366Z",
   "limit": null,
   "tickets": [
     {
@@ -308,11 +308,11 @@
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "same-file",
-      "reason": "same file as ticket #55: `services/garage/assembly-kubernetes/base/deployment.yaml`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/base/deployment.yaml\",null,55,null,null,null,null]",
-      "since": "2026-12-31T16:40:43.566Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T16:41:35.366Z"
     },
     {
       "repo": "volan",
@@ -358,11 +358,11 @@
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
-      "kind": "same-file",
-      "reason": "same file as ticket #55: `services/garage/app/pom.xml`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/pom.xml\",null,55,null,null,null,null]",
-      "since": "2026-12-31T16:40:43.566Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T16:41:35.366Z"
     },
     {
       "repo": "volan",
@@ -398,11 +398,14 @@
       "repo": "volan",
       "issue": 281,
       "title": "Fields that may stay empty say so, and the plate has a real-looking example",
-      "kind": "pr",
-      "reason": "PR #323 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,323,null,null,null,null,null]",
-      "since": "2026-12-31T16:32:19.333Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"next\",null,null,323,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T16:41:35.366Z"
     },
     {
       "repo": "volan",
@@ -640,11 +643,11 @@
       "repo": "volan",
       "issue": 324,
       "title": "A service gets a token from Keycloak that opens only the events",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to start",
+      "kind": "running",
+      "reason": "running: platform-engineer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T16:40:43.566Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T16:41:35.366Z"
     },
     {
       "repo": "volan",
