@@ -1,33 +1,31 @@
 {
-  "at": "2026-12-31T05:58:45.750Z",
+  "at": "2026-12-31T05:59:37.515Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 31,
       "title": "Archive a car and bring it back",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #182",
       "also": [
-        "no free place for its next run for a review",
+        "next: examiner starts for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,182,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T05:58:45.750Z"
+      "state": "[\"running\",null,null,182,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T05:59:37.515Z"
     },
     {
       "repo": "volan",
       "issue": 32,
       "title": "Made-up cars in the test data generator",
-      "kind": "running",
-      "reason": "running: backend-developer",
-      "also": [
-        "PR #186 is being changed"
-      ],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T05:48:10.194Z"
+      "kind": "pr",
+      "reason": "PR #186 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,186,null,null,null,null,null]",
+      "since": "2026-12-31T05:59:37.515Z"
     },
     {
       "repo": "volan",
@@ -630,11 +628,13 @@
       "repo": "volan",
       "issue": 167,
       "title": "[deps] Hold jOOQ at 3.20.3 until quarkus-jooq moves with it",
-      "kind": "pr",
-      "reason": "PR #185 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,185,null,null,null,null,null]",
-      "since": "2026-12-31T05:58:45.750Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
+      "also": [
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"no-free-place\",null,null,185,null,null,null,null,null]",
+      "since": "2026-12-31T05:59:37.515Z"
     },
     {
       "repo": "volan",
