@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T23:46:30.760Z",
+  "at": "2026-12-31T23:47:32.415Z",
   "limit": null,
   "tickets": [
     {
@@ -790,13 +790,11 @@
       "repo": "volan",
       "issue": 412,
       "title": "Page: what ends next, over all cars",
-      "kind": "running",
-      "reason": "running: examiner on PR #427",
-      "also": [
-        "PR #427 is being changed"
-      ],
-      "state": "[\"running\",null,null,427,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T23:46:30.760Z"
+      "kind": "next",
+      "reason": "next: frontend-developer starts to solve a merge conflict",
+      "also": [],
+      "state": "[\"next\",null,null,427,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T23:47:32.415Z"
     },
     {
       "repo": "volan",
@@ -812,11 +810,13 @@
       "repo": "volan",
       "issue": 440,
       "title": "The agents get the rules of our Angular version and can measure a slow page",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,445,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T23:46:30.760Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #445",
+      "also": [
+        "PR #445 is being changed"
+      ],
+      "state": "[\"running\",null,null,445,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T23:47:32.415Z"
     },
     {
       "repo": "volan",
