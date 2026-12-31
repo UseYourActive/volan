@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:57:44.402Z",
+  "at": "2026-12-31T03:00:38.820Z",
   "limit": null,
   "tickets": [
     {
@@ -256,11 +256,11 @@
       "repo": "volan",
       "issue": 62,
       "title": "The empty Android app with its checks",
-      "kind": "running",
-      "reason": "running: platform-engineer",
+      "kind": "pr",
+      "reason": "PR #142 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T02:45:54.388Z"
+      "state": "[\"pr\",\"checks\",null,142,null,null,null,null,null]",
+      "since": "2026-12-31T03:00:38.820Z"
     },
     {
       "repo": "volan",
@@ -527,10 +527,10 @@
       "issue": 94,
       "title": "[deps] Keep @types/node at 24 in web while Node 24.15 is supported",
       "kind": "same-file",
-      "reason": "same file as ticket #62: `.github/dependabot.yml`",
+      "reason": "same file as PR #142: `.github/dependabot.yml`",
       "also": [],
-      "state": "[\"same-file\",null,\".github/dependabot.yml\",null,62,null,null,null,null]",
-      "since": "2026-12-31T02:57:44.402Z"
+      "state": "[\"same-file\",null,\".github/dependabot.yml\",142,null,null,null,null,null]",
+      "since": "2026-12-31T03:00:38.820Z"
     },
     {
       "repo": "volan",
@@ -579,10 +579,10 @@
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
       "kind": "same-file",
-      "reason": "same file as ticket #62: `.github/workflows/build-web.yml`",
+      "reason": "same file as PR #142: `agents/settings.json`",
       "also": [],
-      "state": "[\"same-file\",null,\".github/workflows/build-web.yml\",null,62,null,null,null,null]",
-      "since": "2026-12-31T02:45:01.578Z"
+      "state": "[\"same-file\",null,\"agents/settings.json\",142,null,null,null,null,null]",
+      "since": "2026-12-31T03:00:38.820Z"
     },
     {
       "repo": "volan",
@@ -609,10 +609,10 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "same-file",
-      "reason": "same file as ticket #29: `tools/local/cluster.mjs`",
+      "reason": "same file as PR #142: `.github/dependabot.yml`",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",null,29,null,null,null,null]",
-      "since": "2026-12-31T02:57:44.402Z"
+      "state": "[\"same-file\",null,\".github/dependabot.yml\",142,null,null,null,null,null]",
+      "since": "2026-12-31T03:00:38.820Z"
     },
     {
       "repo": "volan",
@@ -639,30 +639,30 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "same-file",
-      "reason": "same file as ticket #62: `tools/ci/changed-parts.mjs`",
+      "reason": "same file as PR #142: `tools/ci/changed-parts.test.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/ci/changed-parts.mjs\",null,62,null,null,null,null]",
-      "since": "2026-12-31T02:57:44.402Z"
+      "state": "[\"same-file\",null,\"tools/ci/changed-parts.test.mjs\",142,null,null,null,null,null]",
+      "since": "2026-12-31T03:00:38.820Z"
     },
     {
       "repo": "volan",
       "issue": 135,
       "title": "[deps] Keep jOOQ at 3.20.3 until quarkus-jooq moves (update to 3.20.21)",
       "kind": "same-file",
-      "reason": "same file as ticket #62: `.github/dependabot.yml`",
+      "reason": "same file as PR #142: `.github/dependabot.yml`",
       "also": [],
-      "state": "[\"same-file\",null,\".github/dependabot.yml\",null,62,null,null,null,null]",
-      "since": "2026-12-31T02:57:44.402Z"
+      "state": "[\"same-file\",null,\".github/dependabot.yml\",142,null,null,null,null,null]",
+      "since": "2026-12-31T03:00:38.820Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as PR #142: `tools/checks/service.test.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T02:53:00.737Z"
+      "state": "[\"same-file\",null,\"tools/checks/service.test.mjs\",142,null,null,null,null,null]",
+      "since": "2026-12-31T03:00:38.820Z"
     },
     {
       "repo": "volan",
