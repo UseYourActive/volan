@@ -70,12 +70,13 @@ The names stand only here:
 
 | Name | Where |
 | --- | --- |
-| Project | `settings.gradle.kts`, `app/src/main/res/values/strings.xml` (what the person sees, also in `MainActivityTest` and `StartTest`) |
+| Project | `settings.gradle.kts`, `app/src/main/res/values/strings.xml` and `values-bg/strings.xml` (what the person sees, also in `MainActivityTest`, `SignInPagesTest` and `StartTest`) |
 | `applicationId` and package | `app/build.gradle.kts`, the folders `com/volan/app` with the `package` line of their files, `ReleaseManifestTest` and `ShrunkCallsTest` |
 | `applicationId` once more, for trying an update | `tools/update.mjs` |
+| `applicationId` once more, in the addresses to which the played sign-in sends people back; `BrowserTest` needs them | `APPS` in `../web/localdeployment/stand-ins/login.mjs`, and its test `../web/tools/web/login.test.mjs` |
 | File in the release | `../tools/ci/sign-app.mjs` |
 
-These pages name them too.
+These pages name them too, and so do `../web/README.md` and [the how-to for the messages of Google](../docs/how-to/make-the-entry-for-google-messages.md).
 
 ## More
 
