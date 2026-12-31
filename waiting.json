@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T20:14:25.122Z",
+  "at": "2026-12-31T20:15:11.746Z",
   "limit": null,
   "tickets": [
     {
@@ -322,13 +322,11 @@
       "repo": "volan",
       "issue": 244,
       "title": "Stay signed in when the access token ends, also after the page slept",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #386",
-      "also": [
-        "PR #386 is being changed"
-      ],
-      "state": "[\"running\",null,null,386,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T20:06:59.325Z"
+      "kind": "pr",
+      "reason": "PR #386 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,386,null,null,null,null,null]",
+      "since": "2026-12-31T20:15:11.746Z"
     },
     {
       "repo": "volan",
@@ -881,16 +879,6 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[68],null,null,null]",
       "since": "2026-12-31T20:06:15.564Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 405,
-      "title": "Signing out of the app also ends its lasting session at Keycloak",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T20:14:25.122Z"
     }
   ]
 }
