@@ -42,11 +42,29 @@ export class Language {
   private readonly days = computed(
     () => new Intl.DateTimeFormat(this.written(), { dateStyle: 'long', timeZone: 'UTC' }),
   );
-  private readonly amount = computed(
+  private readonly inEuro = computed(
     () => new Intl.NumberFormat(this.written(), { style: 'currency', currency: CURRENCY }),
   );
+  private readonly exactAmount = computed(
+    () =>
+      new Intl.NumberFormat(this.written(), {
+        style: 'currency',
+        currency: CURRENCY,
+        minimumFractionDigits: 3,
+        maximumFractionDigits: 3,
+      }),
+  );
+  private readonly whole = computed(() => new Intl.NumberFormat(this.written(), { maximumFractionDigits: 0 }));
+  private readonly oneDecimal = computed(
+    () => new Intl.NumberFormat(this.written(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+  );
+  private readonly quantity = computed(
+    () => new Intl.NumberFormat(this.written(), { minimumFractionDigits: 2, maximumFractionDigits: 3 }),
+  );
+  /** With a third decimal only when it is there. */
   private readonly typed = computed(
-    () => new Intl.NumberFormat(this.written(), { minimumFractionDigits: 2, useGrouping: false }),
+    () =>
+      new Intl.NumberFormat(this.written(), { minimumFractionDigits: 2, maximumFractionDigits: 3, useGrouping: false }),
   );
 
   constructor() {
@@ -71,11 +89,35 @@ export class Language {
   }
 
   money(cents: number): string {
-    return this.amount().format(cents / 100);
+    return this.inEuro().format(cents / 100);
   }
 
   /** An amount as somebody types it into a field, without the currency. */
   moneyToType(cents: number): string {
     return this.typed().format(cents / 100);
+  }
+
+  /** The price of one litre or kWh, with three decimals as at the pump. */
+  unitPrice(euros: number): string {
+    return this.exactAmount().format(euros);
+  }
+
+  kilometres(km: number): string {
+    return this.texts().fuel.kilometresOf(this.whole().format(km));
+  }
+
+  /** Thousandths of a litre, a kilogram or a kWh, without the unit; a third decimal only when it is there. */
+  amount(milli: number): string {
+    return this.quantity().format(milli / 1000);
+  }
+
+  /** Thousandths for 100 km, without the unit and with one decimal. */
+  consumption(milli: number): string {
+    return this.oneDecimal().format(milli / 1000);
+  }
+
+  /** Thousandths as somebody types them into a field. */
+  amountToType(milli: number): string {
+    return this.typed().format(milli / 1000);
   }
 }

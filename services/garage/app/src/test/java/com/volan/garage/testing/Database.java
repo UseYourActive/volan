@@ -3,10 +3,16 @@ package com.volan.garage.testing;
 import jakarta.enterprise.context.ApplicationScoped;
 import java.time.Instant;
 import java.time.OffsetDateTime;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.jooq.DSLContext;
+import org.jooq.ExecuteContext;
+import org.jooq.ExecuteListener;
+import org.jooq.ExecuteListenerProvider;
+import org.jooq.impl.DefaultExecuteListenerProvider;
 
 /** Lets tests start fresh and look at what was written. */
 @ApplicationScoped
@@ -20,7 +26,8 @@ public class Database {
 
   public void clean() {
     db.execute(
-        "TRUNCATE t_order, t_order_item, t_outbox, t_inbox, t_car, t_fill, t_paper, t_phone");
+        "TRUNCATE t_order, t_order_item, t_outbox, t_inbox, t_car, t_fill, t_paper, t_expense,"
+            + " t_phone");
   }
 
   public int count(final String table) {
@@ -61,6 +68,73 @@ public class Database {
     } finally {
       db.execute("ALTER TABLE t_paper DROP CONSTRAINT no_paper_can_be_saved");
     }
+  }
+
+  /** Every column of every expense, to see that nothing changed. */
+  public List<Map<String, Object>> expenses() {
+    return db.fetch("SELECT * FROM t_expense ORDER BY position").intoMaps();
+  }
+
+  /** The database refuses every expense meanwhile, and its message shows the whole row. */
+  public void whileNoExpenseCanBeSaved(final Runnable work) {
+    db.execute(
+        "ALTER TABLE t_expense ADD CONSTRAINT no_expense_can_be_saved CHECK (kind IS NULL) NOT"
+            + " VALID");
+    try {
+      work.run();
+    } finally {
+      db.execute("ALTER TABLE t_expense DROP CONSTRAINT no_expense_can_be_saved");
+    }
+  }
+
+  /**
+   * So many fills for 1 cent and so many expenses for 2, spread over the days of 2026. Written
+   * directly, because one request for each would take long.
+   */
+  public void insertFillsAndExpenses(final UUID carId, final int howMany) {
+    db.execute(
+        "INSERT INTO t_fill (fill_id, car_id, idempotency_key, filled_on, odometer_km, fuel,"
+            + " amount_milli, total_cents, is_full, missed_before)"
+            + " SELECT gen_random_uuid(), ?, 'many-' || i, DATE '2026-01-01' + i % 365,"
+            + " 1000 + i % 365, 'LPG', 40000, 1, true, false FROM generate_series(1, ?) i",
+        carId, howMany);
+    db.execute(
+        "INSERT INTO t_expense (expense_id, car_id, idempotency_key, kind, spent_on, total_cents,"
+            + " title) SELECT gen_random_uuid(), ?, 'many-' || i,"
+            + " CASE i % 2 WHEN 0 THEN 'REPAIR' ELSE 'WASH' END, DATE '2026-01-01' + i % 365, 2,"
+            + " 'Made-up work' FROM generate_series(1, ?) i",
+        carId, howMany);
+  }
+
+  /** What the service asked the database for. */
+  public record Work(int queries, int rows) {}
+
+  /** Counts every query of the service meanwhile, and every row that came back. */
+  public Work watch(final Runnable work) {
+    final AtomicInteger queries = new AtomicInteger();
+    final AtomicInteger rows = new AtomicInteger();
+    final ExecuteListenerProvider[] before = db.configuration().executeListenerProviders();
+    final ExecuteListenerProvider[] all = Arrays.copyOf(before, before.length + 1);
+    all[before.length] =
+        new DefaultExecuteListenerProvider(
+            new ExecuteListener() {
+              @Override
+              public void executeStart(final ExecuteContext context) {
+                queries.incrementAndGet();
+              }
+
+              @Override
+              public void recordEnd(final ExecuteContext context) {
+                rows.incrementAndGet();
+              }
+            });
+    db.configuration().set(all);
+    try {
+      work.run();
+    } finally {
+      db.configuration().set(before);
+    }
+    return new Work(queries.get(), rows.get());
   }
 
   /** A row of t_phone. */

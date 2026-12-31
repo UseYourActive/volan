@@ -18,6 +18,7 @@ import { Confirm, type Question } from '../../shared/confirm';
 import { Loading } from '../../shared/loading';
 import { Problem } from '../../shared/problem';
 import { doesNotExist } from '../../shared/unknown-car';
+import { LastConsumption } from '../fuel/last-consumption';
 import { PapersSection } from '../papers/papers-section';
 import { archive, bringBack, carInAddress } from './car-in-address';
 
@@ -26,7 +27,7 @@ type Done = 'saved' | 'archived' | 'restored' | 'paperAdded' | 'paperDeleted';
 /** Everything known about one car. An archived one can only be read, until it is brought back. */
 @Component({
   selector: 'app-car-page',
-  imports: [Loading, MatButtonModule, PapersSection, Problem, RouterLink],
+  imports: [LastConsumption, Loading, MatButtonModule, PapersSection, Problem, RouterLink],
   templateUrl: './car-page.html',
   styleUrl: './car-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

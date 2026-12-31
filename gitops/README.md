@@ -58,7 +58,7 @@ The last two are read when the realm is made. A value that comes later or change
 
 ### Other values for a realm that is there
 
-`values.mjs` gives the realm the values of Google and the secret of `invitations`. Everybody keeps their number (`sub`), role and state, so their cars stay theirs. No cluster starts it by itself yet.
+`values.mjs` gives the realm the values of Google and the secret of `invitations`. Everybody keeps their number (`sub`), role and state, so their cars stay theirs. On your computer `cluster.mjs up` [does all of this by itself](../docs/how-to/run-with-the-real-sign-in.md#google-later-or-other-values); for another cluster:
 
 1. Put the new values into the secrets of the table above as well: a new database would read them there
 2. Make a temporary administrator, in a second container with the image, the settings and the database of Keycloak, while Keycloak runs. Id and secret are made by chance for this one time: `kc.sh bootstrap-admin service --no-prompt --client-id <id> --client-secret:env=<name of the variable>`. `bootstrap` in `try.mjs` shows the whole command

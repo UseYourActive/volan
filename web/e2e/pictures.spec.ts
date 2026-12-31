@@ -151,6 +151,54 @@ test('pictures of the papers of a car', async ({ page }, info) => {
   await take('delete-paper');
 });
 
+test('pictures of the fills of a car', async ({ page, allowed }, info) => {
+  allowed.push(/Failed to load resource/); // the refused kilometres
+  const take = (name: string, fullPage = false) =>
+    page.screenshot({
+      path: `test-results/pictures/${name}-${info.project.name}.png`,
+      animations: 'disabled',
+      fullPage,
+    });
+  await signIn(page, 'Anna', 'cars');
+  await page
+    .getByRole('link', { name: /^Old van/ })
+    .first()
+    .click();
+  await page.getByRole('link', { name: 'Fuel and consumption' }).click();
+  await expect(page.getByText('20 fills')).toBeVisible();
+  await take('fuel', true);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('fuel-dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.getByLabel('Language').selectOption('Български');
+  await take('fuel-bg');
+  await page.getByRole('link', { name: 'Запиши зареждане' }).click();
+  await expect(page.getByLabel('Километри')).toBeVisible();
+  await take('new-fill-bg');
+  await page.getByRole('button', { name: 'Запиши зареждането' }).click();
+  await expect(page.getByText(/Напишете цели километри/)).toBeVisible();
+  await take('new-fill-wrong-bg', true);
+  await page.getByLabel('Език').selectOption('English');
+  await page.getByLabel('Kilometres').fill('8465');
+  await page.getByLabel('Kilograms').fill('12,3');
+  await page.getByLabel('Price in euro').fill('16,85');
+  await expect(page.getByText(/^Check:/)).toBeVisible();
+  await take('new-fill');
+  await page.getByRole('button', { name: 'Note the fill' }).click();
+  await expect(page.getByText(/does not fit your other fills/)).toBeVisible();
+  await take('new-fill-refused', true);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('new-fill-refused-dark', true);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.getByRole('link', { name: 'Back to the fills' }).click();
+  await page.getByRole('table').getByRole('link').first().click();
+  await expect(page.getByRole('button', { name: 'Delete the fill' })).toBeVisible();
+  await take('edit-fill', true);
+  await page.getByRole('button', { name: 'Delete the fill' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await take('delete-fill');
+});
+
 test('pictures of an archived car', async ({ page }, info) => {
   const take = (name: string) =>
     page.screenshot({ path: `test-results/pictures/${name}-${info.project.name}.png`, animations: 'disabled' });

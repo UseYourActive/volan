@@ -1,0 +1,67 @@
+<p>
+  <a [routerLink]="['/cars', carId()]">{{ t().editCar.back }}</a>
+</p>
+<div class="title-row">
+  <h1>{{ t().fuel.title }}</h1>
+  @if (car() && !car()?.archivedAt) {
+    <a matButton="filled" [routerLink]="['/cars', carId(), 'fuel', 'new']">{{ t().fuel.note }}</a>
+  }
+</div>
+@if (car(); as car) {
+  <p class="car">{{ car.name }}</p>
+}
+<p role="status" class="done">{{ done() ? t().fuel[done()!] : '' }}</p>
+@if (first.isLoading()) {
+  <app-loading [text]="t().fuel.loading" />
+} @else if (first.error()) {
+  <app-problem [error]="first.error()" [canRepeat]="!missing()" (again)="first.reload()" />
+} @else if (rows().length) {
+  <div class="table-frame">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ t().fuel.day }}</th>
+          <th scope="col" class="number wide">{{ t().fuel.kilometres }}</th>
+          <th scope="col" class="number wide">{{ t().fuel.amount }}</th>
+          <th scope="col" class="number wide">{{ t().fuel.price }}</th>
+          <th scope="col" class="number">{{ t().fuel.consumption }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.fillId) {
+          <tr>
+            <td>
+              @if (car()?.archivedAt) {
+                {{ row.day }}
+              } @else {
+                <a class="row" [routerLink]="['/cars', carId(), 'fuel', row.fillId]">{{ row.day }}</a>
+              }
+              @if (row.fuel) {
+                <p>{{ row.fuel }}</p>
+              }
+              <!-- design D5.2 exception: three values in one line on a phone, so that the consumption is seen without moving sideways -->
+              <p class="narrow">
+                <span class="value">{{ row.kilometres }}</span> · <span class="value">{{ row.amount }}</span> ·
+                <span class="value">{{ row.price }}</span>
+              </p>
+            </td>
+            <td class="number wide value">{{ row.kilometres }}</td>
+            <td class="number wide value">{{ row.amount }}</td>
+            <td class="number wide value">{{ row.price }}</td>
+            <td class="number" [class.value]="row.measured" [class.none]="!row.measured">{{ row.consumption }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p role="status">{{ t().fuel.shown(rows().length) }}</p>
+  @if (problem()) {
+    <app-problem [error]="problem()" canRepeat (again)="showMore()" />
+  } @else if (hasMore()) {
+    <button matButton="outlined" type="button" [disabled]="loadingMore()" disabledInteractive (click)="showMore()">
+      {{ t().fuel.more }}
+    </button>
+  }
+} @else {
+  <p>{{ car()?.archivedAt ? t().fuel.emptyArchived : t().fuel.empty }}</p>
+}

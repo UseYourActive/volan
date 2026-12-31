@@ -83,6 +83,8 @@ for (const language of ['English', 'Български'])
       '/app/cars/new',
       '/app/cars/one',
       '/app/cars/one/edit',
+      '/app/cars/one/fuel',
+      '/app/cars/one/fuel/new',
       '/app/cars/one/papers/new',
       '/app/nothing-here',
     ]);

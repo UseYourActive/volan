@@ -1,0 +1,21 @@
+<p>
+  <a [routerLink]="['/cars', carId(), 'fuel']">{{ t().fuel.back }}</a>
+</p>
+<h1>{{ t().newFill.title }}</h1>
+@if (known.isLoading()) {
+  <app-loading [text]="t().newFill.loading" />
+} @else if (known.error()) {
+  <app-problem [error]="known.error()" [canRepeat]="!missing()" (again)="known.reload()" />
+} @else if (known.hasValue()) {
+  <p class="car">{{ known.value().car.name }}</p>
+  <app-fill-form
+    [fill]="known.value().proposed"
+    [last]="known.value().last?.odometerKm"
+    [draft]="draft"
+    [button]="working() ? t().newFill.adding : t().newFill.add"
+    [working]="working()"
+    [problem]="problem()"
+    (send)="add($event)"
+    (discarded)="problem.set(undefined)"
+  />
+}
