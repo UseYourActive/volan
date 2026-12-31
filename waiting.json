@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T01:36:38.777Z",
+  "at": "2026-12-31T01:38:50.093Z",
   "limit": null,
   "tickets": [
     {
@@ -128,14 +128,11 @@
       "repo": "volan",
       "issue": 40,
       "title": "The client leads to Google and says who may come in",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #104",
-      "also": [
-        "no free place for its next run for a review",
-        "no free place for its next run for a review"
-      ],
-      "state": "[\"running\",null,null,104,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T01:36:38.777Z"
+      "kind": "next",
+      "reason": "next: ui-tester starts for a review",
+      "also": [],
+      "state": "[\"next\",null,null,104,null,null,null,\"ui-tester\",\"run\"]",
+      "since": "2026-12-31T01:38:50.093Z"
     },
     {
       "repo": "volan",
