@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:37:53.635Z",
+  "at": "2026-12-31T17:38:51.146Z",
   "limit": null,
   "tickets": [
     {
@@ -378,11 +378,13 @@
       "repo": "volan",
       "issue": 285,
       "title": "Lists of car makes and models in the service",
-      "kind": "pr",
-      "reason": "PR #309 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,309,null,null,null,null,null]",
-      "since": "2026-12-31T17:31:05.384Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"next\",null,null,309,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T17:38:51.146Z"
     },
     {
       "repo": "volan",
@@ -680,11 +682,11 @@
       "repo": "volan",
       "issue": 335,
       "title": "May I drive in? Low-emission zones, first Sofia",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for the ticket writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T16:55:27.819Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T17:38:51.146Z"
     },
     {
       "repo": "volan",
@@ -720,13 +722,11 @@
       "repo": "volan",
       "issue": 341,
       "title": "The web client reads CSV files, with their days, numbers and leva",
-      "kind": "running",
-      "reason": "running: frontend-developer",
-      "also": [
-        "PR #368 is being changed"
-      ],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T17:33:02.068Z"
+      "kind": "pr",
+      "reason": "PR #368 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,368,null,null,null,null,null]",
+      "since": "2026-12-31T17:38:51.146Z"
     },
     {
       "repo": "volan",
