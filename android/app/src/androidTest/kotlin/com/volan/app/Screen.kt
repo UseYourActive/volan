@@ -1,6 +1,7 @@
 package com.volan.app
 
 import android.app.Instrumentation
+import android.graphics.Rect
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
@@ -16,12 +17,24 @@ fun Instrumentation.assertShows(text: String) =
             it.text?.toString() == text
     }
 
-/** Presses what has this text, also in another app such as the browser. */
+/**
+ * Touches what has this text, also in another app such as the browser. A real touch at a place that no longer moves: a browser does
+ * not open another app after the click of a program.
+ */
 fun Instrumentation.press(
     text: String,
     inApp: String = targetContext.packageName,
-) = waitFor("\"$text\" cannot be pressed", inApp) { node ->
-    node.isVisibleToUser && node.text?.toString() == text && node.pressable()?.performAction(AccessibilityNodeInfo.ACTION_CLICK) == true
+) {
+    val before = Rect()
+    waitFor("\"$text\" cannot be pressed", inApp) { node ->
+        val now = Rect()
+        if (!node.isVisibleToUser || node.text?.toString() != text || node.pressable() == null) return@waitFor false
+        node.getBoundsInScreen(now)
+        val still = !now.isEmpty && now == before
+        before.set(now)
+        still
+    }
+    uiAutomation.executeShellCommand("input tap ${before.centerX()} ${before.centerY()}").close()
 }
 
 /** Writes into the only field of the page. */
