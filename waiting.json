@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T13:44:42.004Z",
+  "at": "2026-12-31T13:45:53.409Z",
   "limit": null,
   "tickets": [
     {
@@ -46,11 +46,13 @@
       "repo": "volan",
       "issue": 49,
       "title": "Pages for fuel",
-      "kind": "next",
-      "reason": "next: frontend-developer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,275,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T13:44:42.004Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #275",
+      "also": [
+        "PR #275 is being changed"
+      ],
+      "state": "[\"running\",null,null,275,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T13:45:53.409Z"
     },
     {
       "repo": "volan",
@@ -66,14 +68,14 @@
       "repo": "volan",
       "issue": 52,
       "title": "What a car costs: totals and cost per kilometre in the service",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,277,null,null,null,null,null]",
-      "since": "2026-12-31T13:29:39.829Z"
+      "state": "[\"next\",null,null,277,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T13:45:53.409Z"
     },
     {
       "repo": "volan",
@@ -421,13 +423,11 @@
       "repo": "volan",
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
-      "kind": "running",
-      "reason": "running: examiner on PR #276",
-      "also": [
-        "PR #276 is being changed"
-      ],
-      "state": "[\"running\",null,null,276,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T13:44:42.004Z"
+      "kind": "next",
+      "reason": "next: frontend-developer starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,276,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T13:45:53.409Z"
     },
     {
       "repo": "volan",
