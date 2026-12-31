@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T16:56:19.444Z",
+  "at": "2026-12-31T16:57:03.882Z",
   "limit": null,
   "tickets": [
     {
@@ -390,11 +390,13 @@
       "repo": "volan",
       "issue": 281,
       "title": "Fields that may stay empty say so, and the plate has a real-looking example",
-      "kind": "next",
-      "reason": "next: designer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,323,null,null,null,\"designer\",\"run\"]",
-      "since": "2026-12-31T16:56:19.444Z"
+      "kind": "running",
+      "reason": "running: designer on PR #323",
+      "also": [
+        "PR #323 is being changed"
+      ],
+      "state": "[\"running\",null,null,323,null,null,null,\"designer\",null]",
+      "since": "2026-12-31T16:57:03.882Z"
     },
     {
       "repo": "volan",
