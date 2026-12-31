@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { judgeDesign, lastDesignReview, MOCKUP_MARK, mockupComment, mockupOf, rulesOf, whyRemark } from './design.mjs';
+import { judgeDesign, lastDesignReview, MOCKUP_MARK, mockupComment, mockupOf, PLAN_MARK, planComment, rulesOf, whyRemark } from './design.mjs';
 import { buildPrompt, modeOf, schemaOf, SCHEMAS } from './run-result.mjs';
 
 const rules = rulesOf('- **D1.1** One page, one task.\n- **D6.1** One main button.\n- **D7.2** Labels.\n- **D9.1** Phone.\nD6 without a number');
@@ -93,4 +93,24 @@ test('the mockup goes onto the ticket with a mark the next runs find', () => {
   const bot = 'shop-agents[bot]';
   assert.equal(mockupOf([{ user: { login: bot }, body: text }, { user: { login: bot }, body: 'progress' }], bot), text);
   assert.equal(mockupOf([{ user: { login: 'x' }, body: text }], bot), null);
+});
+
+test('the architect plans a ticket in its own mode and builds decisions as before', () => {
+  assert.equal(modeOf('architect', 'plan'), 'plan');
+  assert.equal(modeOf('architect', 'start'), 'build');
+  assert.equal(modeOf('backend-developer', 'plan'), 'build');
+  assert.equal(schemaOf('architect', 'plan'), SCHEMAS.plan);
+  const prompt = buildPrompt({ role: 'architect', reason: 'plan', pr: null });
+  assert.match(prompt, /Plan the ticket/);
+  assert.match(prompt, /Change no files/);
+  assert.doesNotMatch(prompt, /Commit after every working step/);
+});
+
+test('the plan goes onto the ticket; the picture may be missing', () => {
+  const plan = { summary: 'One table', data: 't_photo', contract: 'POST /photos', owners: 'The feature photo', faults: 'The disk is full: 503', rejected: 'Files in the database' };
+  const text = planComment({ ...plan, diagram: 'flowchart LR\n  a --> b' });
+  assert.ok(text.startsWith(PLAN_MARK));
+  for (const part of ['## Data\nt_photo', '## Contract\nPOST /photos', '## When something fails\nThe disk is full: 503', '```mermaid\nflowchart LR']) assert.ok(text.includes(part), part);
+  assert.doesNotMatch(planComment(plan), /mermaid/);
+  assert.deepEqual(SCHEMAS.plan.required.toSorted(), Object.keys(plan).toSorted());
 });

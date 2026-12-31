@@ -11,7 +11,7 @@ import { writeTimeline } from './timeline.mjs';
 import { afterLimit, afterSuccess, LIMIT_PATH, limitOf } from './limit.mjs';
 import { saveRecord, updateFile } from './run-store.mjs';
 import { headTree, quickCheckDecision, readRecord } from './quick-check.mjs';
-import { judgeDesign, mockupComment, rulesOf } from './design.mjs';
+import { judgeDesign, mockupComment, planComment, rulesOf } from './design.mjs';
 import { judgedNow, KEEPER, NEWS_PATH } from './blueprint.mjs';
 import { criteriaOf, judgeBuild, judgeReview, proofTable, verdictTable, withTable } from './criteria.mjs';
 
@@ -174,11 +174,11 @@ if (isBlocked) {
       body: { event: 'COMMENT', commit_id: env.HEAD_SHA, body: parts.join('\n\n') },
     });
   } else await rest();
-} else if (mode === 'mockup') {
-  // The mockup goes onto the ticket; then the ticket is ready for its builder.
+} else if (mode === 'mockup' || mode === 'plan') {
+  // The mockup or the plan goes onto the ticket; then the ticket is ready for the next step.
   if (result && issue) {
-    await comment(withoutAttribution(mockupComment(result)));
-    await setLabels(issue, { add: [LABEL.ready], remove: [LABEL.mockup, LABEL.working, LABEL.waiting] });
+    await comment(withoutAttribution(mode === 'plan' ? planComment(result) : mockupComment(result)));
+    await setLabels(issue, { add: [LABEL.ready], remove: [mode === 'plan' ? LABEL.plan : LABEL.mockup, LABEL.working, LABEL.waiting] });
   } else await rest();
 } else if (mode === 'ideas') {
   const titles = new Set((await all('/{repo}/issues?state=all')).map((i) => i.title));

@@ -21,9 +21,10 @@ export function needsBackup({ outcome, executionLog }) {
 export const REVIEWERS = ['code-reviewer', 'security-reviewer', 'ui-tester', 'examiner', 'designer'];
 /** The auditors look for problems and propose; like an idea, each finding is judged before it becomes a ticket. */
 const MODES = { 'ticket-writer': 'tickets', innovator: 'ideas', 'dependency-auditor': 'ideas', 'twelve-factor-auditor': 'ideas', 'idea-judge': 'judge' };
-/** The designer reviews PRs, and draws the mockup of a new page before it is built (reason `mockup`). */
+/** The designer reviews PRs, and draws the mockup of a new page before it is built (reason `mockup`); the architect plans a larger ticket (reason `plan`). */
 export const modeOf = (role, reason) => {
   if (role === 'designer' && reason === 'mockup') return 'mockup';
+  if (role === 'architect' && reason === 'plan') return 'plan';
   return REVIEWERS.includes(role) ? 'review' : MODES[role] ?? 'build';
 };
 /** The answer a run must give: the designer's review has findings with rule, page, width and screenshot. */
@@ -45,6 +46,7 @@ const TASK = {
   'merge-conflict': 'The branch conflicts with main. Merge `origin/main`, keep the intent of both sides, and commit.',
   'review-needed': 'Review the PR.',
   mockup: 'Draw the mockup of the new page of the ticket, before the frontend developer builds it.',
+  plan: 'Plan the ticket for its builder, as the section "Plan" of your role says.',
   idea: 'Turn the idea into tickets.',
   judge: 'Judge the proposed idea.',
   epics: 'Bring the texts of the epics up to date, as step 6 of your role says. There is no idea to work on.',
@@ -94,7 +96,7 @@ export function buildPrompt({ role, repo, reason, pr, since, ticket = true, whol
     `Task: ${TASK[reason] ?? TASK.start}`,
   ];
   const mode = modeOf(role, reason);
-  if (mode === 'mockup') lines.push('Return the mockup in the required JSON. Change no files.');
+  if (mode === 'mockup' || mode === 'plan') lines.push(`Return the ${mode} in the required JSON. Change no files.`);
   if (role === 'designer' && mode === 'review') {
     lines.push(since
       ? `You reviewed this PR before, at commit ${since}; your review is in \`.agent/context.md\`. Check each of its points again, `
@@ -250,6 +252,19 @@ export const SCHEMAS = {
       phone: { type: 'string', minLength: 1, description: 'Wireframe of the page at 390 px, in plain text boxes' },
       description: { type: 'string', minLength: 1, description: 'Components, states (loading, empty, error) and every visible text, in Markdown' },
       rules: { type: 'array', items: { type: 'string' }, description: 'The rules of docs/design.md that matter most for this page' },
+    },
+  },
+  plan: {
+    type: 'object',
+    required: ['summary', 'data', 'contract', 'owners', 'faults', 'rejected'],
+    properties: {
+      summary: { type: 'string', minLength: 1, description: 'What is built and the most important choice, in two or three sentences' },
+      data: { type: 'string', minLength: 1, description: 'Tables, columns, keys and indexes, and what happens to the data that is there; or that nothing changes' },
+      contract: { type: 'string', minLength: 1, description: 'Paths, fields, errors and events; or that nothing changes' },
+      owners: { type: 'string', minLength: 1, description: 'Which part owns which data, and through which boundary the others reach it' },
+      faults: { type: 'string', minLength: 1, description: 'What can fail or come twice, and what the person sees then' },
+      diagram: { type: 'string', description: 'Mermaid, only when a picture says it faster than the text' },
+      rejected: { type: 'string', minLength: 1, description: 'The other ways you compared, and why not' },
     },
   },
   ideas: {
