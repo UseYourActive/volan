@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:02:47.812Z",
+  "at": "2026-12-31T06:04:11.967Z",
   "limit": null,
   "tickets": [
     {
@@ -9,9 +9,7 @@
       "kind": "running",
       "reason": "running: examiner on PR #182",
       "also": [
-        "no free place for its next run for a review",
-        "no free place for its next run for a review",
-        "no free place for its next run for a review"
+        "PR #182 is being changed"
       ],
       "state": "[\"running\",null,null,182,null,null,null,\"examiner\",null]",
       "since": "2026-12-31T06:00:27.519Z"
@@ -441,7 +439,7 @@
       "issue": 86,
       "title": "Each release brings the signed app",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T06:02:47.812Z"
@@ -513,7 +511,7 @@
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T06:02:02.058Z"
@@ -543,7 +541,7 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T05:57:52.022Z"
@@ -630,7 +628,7 @@
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T06:02:47.812Z"
@@ -639,11 +637,11 @@
       "repo": "volan",
       "issue": 178,
       "title": "The tests of commons-flags notice at least 80 of 100 mistakes",
-      "kind": "pr",
-      "reason": "PR #184 waits for its checks",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,184,null,null,null,null,null]",
-      "since": "2026-12-31T05:57:52.022Z"
+      "state": "[\"no-free-place\",null,null,184,null,null,null,null,null]",
+      "since": "2026-12-31T06:04:11.967Z"
     }
   ]
 }
