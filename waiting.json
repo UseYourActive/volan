@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T14:43:08.797Z",
+  "at": "2026-12-31T14:43:59.545Z",
   "limit": null,
   "tickets": [
     {
@@ -99,7 +99,7 @@
       "kind": "running",
       "reason": "running: examiner on PR #284",
       "also": [
-        "no free place for its next run for a review"
+        "PR #284 is being changed"
       ],
       "state": "[\"running\",null,null,284,null,null,null,\"examiner\",null]",
       "since": "2026-12-31T14:39:42.020Z"
@@ -413,10 +413,10 @@
       "issue": 248,
       "title": "One analysis by SonarQube for the whole repository, with coverage",
       "kind": "pr",
-      "reason": "PR #274 is approved and waits to be merged; 3 tickets wait for its files",
+      "reason": "PR #274 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,274,null,null,null,null,null]",
-      "since": "2026-12-31T14:43:08.797Z"
+      "state": "[\"pr\",\"checks\",null,274,null,null,null,null,null]",
+      "since": "2026-12-31T14:43:59.545Z"
     },
     {
       "repo": "volan",
@@ -572,11 +572,11 @@
       "repo": "volan",
       "issue": 301,
       "title": "The photo of the own car, without its background",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for the ticket writer",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T14:39:42.020Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T14:43:59.545Z"
     }
   ]
 }
