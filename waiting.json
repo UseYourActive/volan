@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:32:55.983Z",
+  "at": "2026-12-31T06:33:43.637Z",
   "limit": null,
   "tickets": [
     {
@@ -16,13 +16,11 @@
       "repo": "volan",
       "issue": 32,
       "title": "Made-up cars in the test data generator",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #186",
-      "also": [
-        "PR #186 is being changed"
-      ],
-      "state": "[\"running\",null,null,186,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T06:31:10.059Z"
+      "kind": "pr",
+      "reason": "PR #186 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,186,null,null,null,null,null]",
+      "since": "2026-12-31T06:33:43.637Z"
     },
     {
       "repo": "volan",
@@ -530,21 +528,21 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #125: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T06:28:34.374Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,125,null,null,null,null]",
+      "since": "2026-12-31T06:33:43.637Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #125: `tools/checks/lib.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T06:28:34.374Z"
+      "state": "[\"same-file\",null,\"tools/checks/lib.mjs\",null,125,null,null,null,null]",
+      "since": "2026-12-31T06:33:43.637Z"
     },
     {
       "repo": "volan",
@@ -600,11 +598,11 @@
       "repo": "volan",
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #66: `android/AGENTS.md`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T06:32:55.983Z"
+      "state": "[\"same-file\",null,\"android/AGENTS.md\",null,66,null,null,null,null]",
+      "since": "2026-12-31T06:33:43.637Z"
     },
     {
       "repo": "volan",
