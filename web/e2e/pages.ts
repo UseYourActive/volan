@@ -1,6 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Locator, type Page, test as base } from '@playwright/test';
 
+/** Pages that the design detector measures right now. Its own script tries a style that our policy refuses. */
+export const measured = new WeakSet<Page>();
+const REFUSED_STYLE = /^Applying inline style violates/;
+
 /** Every test fails when the browser reports an error, also one that nobody sees on the page. */
 export const test = base.extend<{ allowed: RegExp[] }>({
   allowed: [
@@ -9,6 +13,7 @@ export const test = base.extend<{ allowed: RegExp[] }>({
       const errors: string[] = [];
       page.on('pageerror', (error) => errors.push(error.message));
       page.on('console', (message) => {
+        if (measured.has(page) && REFUSED_STYLE.test(message.text())) return;
         if (message.type() === 'error') errors.push(message.text());
       });
       await use(allowed);
