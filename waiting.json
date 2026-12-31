@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T00:54:52.566Z",
+  "at": "2026-12-31T00:58:44.694Z",
   "limit": null,
   "tickets": [
     {
@@ -636,6 +636,16 @@
       "also": [],
       "state": "[\"idea\",null,null,null,null,null,null,null,null]",
       "since": "2026-12-31T00:54:02.598Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 94,
+      "title": "[deps] Keep @types/node at 24 in web while Node 24.15 is supported",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:58:44.694Z"
     }
   ]
 }
