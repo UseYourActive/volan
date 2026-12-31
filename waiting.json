@@ -1,18 +1,18 @@
 {
-  "at": "2026-12-31T06:59:31.803Z",
+  "at": "2026-12-31T07:01:34.872Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 32,
       "title": "Made-up cars in the test data generator",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: examiner starts for a review",
       "also": [
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,186,null,null,null,null,null]",
-      "since": "2026-12-31T06:52:21.153Z"
+      "state": "[\"next\",null,null,186,null,null,null,\"examiner\",\"run\"]",
+      "since": "2026-12-31T07:01:34.872Z"
     },
     {
       "repo": "volan",
