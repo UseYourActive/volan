@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T00:36:38.738Z",
+  "at": "2026-12-31T00:37:29.551Z",
   "limit": null,
   "tickets": [
     {
@@ -26,21 +26,21 @@
       "repo": "volan",
       "issue": 27,
       "title": "Put the deadlines of a car into the calendar of the phone",
-      "kind": "running",
-      "reason": "running: idea-judge",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"idea-judge\",null]",
-      "since": "2026-12-31T00:36:38.738Z"
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:37:29.551Z"
     },
     {
       "repo": "volan",
       "issue": 28,
       "title": "Keep what was typed when the sign-in runs out",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "next",
+      "reason": "next: idea-judge starts for the idea judge",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T00:32:18.224Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"idea-judge\",\"run\"]",
+      "since": "2026-12-31T00:37:29.551Z"
     },
     {
       "repo": "volan",
@@ -136,11 +136,11 @@
       "repo": "volan",
       "issue": 38,
       "title": "Keycloak gives the tokens that volan accepts",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to start",
+      "kind": "running",
+      "reason": "running: platform-engineer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T00:36:38.738Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T00:37:29.551Z"
     },
     {
       "repo": "volan",
