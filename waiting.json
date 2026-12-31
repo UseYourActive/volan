@@ -1,18 +1,16 @@
 {
-  "at": "2026-12-31T21:33:56.440Z",
+  "at": "2026-12-31T21:36:50.942Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 45,
       "title": "What ends next, over all cars",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #415",
-      "also": [
-        "PR #415 is being changed"
-      ],
-      "state": "[\"running\",null,null,415,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T21:33:56.440Z"
+      "kind": "pr",
+      "reason": "PR #415 is approved and waits to be merged; 8 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,415,null,null,null,null,null]",
+      "since": "2026-12-31T21:36:50.942Z"
     },
     {
       "repo": "volan",
