@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T20:36:09.396Z",
+  "at": "2026-12-31T20:36:51.698Z",
   "limit": null,
   "tickets": [
     {
@@ -37,12 +37,12 @@
       "issue": 51,
       "title": "Pages for expenses and the service history",
       "kind": "running",
-      "reason": "running: designer on PR #398",
+      "reason": "running: ui-tester on PR #398",
       "also": [
         "PR #398 is being changed"
       ],
-      "state": "[\"running\",null,null,398,null,null,null,\"designer\",null]",
-      "since": "2026-12-31T20:33:28.488Z"
+      "state": "[\"running\",null,null,398,null,null,null,\"ui-tester\",null]",
+      "since": "2026-12-31T20:36:51.698Z"
     },
     {
       "repo": "volan",
@@ -394,11 +394,13 @@
       "repo": "volan",
       "issue": 299,
       "title": "A menu at the side or at the bottom, and a page for signing in, in the new look",
-      "kind": "next",
-      "reason": "next: frontend-developer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,404,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T20:36:09.396Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #404",
+      "also": [
+        "PR #404 is being changed"
+      ],
+      "state": "[\"running\",null,null,404,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T20:36:51.698Z"
     },
     {
       "repo": "volan",
