@@ -2,8 +2,11 @@ package com.volan.commons.signin;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
 import static com.github.tomakehurst.wiremock.client.WireMock.get;
+import static com.github.tomakehurst.wiremock.client.WireMock.getRequestedFor;
+import static com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.awaitility.Awaitility.await;
 
 import com.github.tomakehurst.wiremock.WireMockServer;
 import com.github.tomakehurst.wiremock.core.WireMockConfiguration;
@@ -11,9 +14,12 @@ import com.volan.commons.error.SystemUnavailableException;
 import com.volan.commons.test.TestIdentity;
 import io.smallrye.jwt.auth.principal.JWTAuthContextInfo;
 import io.smallrye.jwt.auth.principal.ParseException;
+import io.smallrye.jwt.build.Jwt;
+import java.io.IOException;
 import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Duration;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -82,6 +88,39 @@ class SignInTokensTest {
   void aKeyInAFileIsLeftToTheLibrary() throws Exception {
     assertThat(tokens.parse(TestIdentity.token("anna"), settings(keysInAFile)).getSubject())
         .isEqualTo("anna");
+  }
+
+  @Test
+  void anUnknownKeyMakesItFetchOnceMoreButNotAgainSoonAfter() throws Exception {
+    final JWTAuthContextInfo settings = settings(signIn.baseUrl() + "/keys");
+    publishKeyNamed(TestIdentity.KEY_ID);
+    tokens.parse(TestIdentity.token("anna"), settings);
+
+    publishKeyNamed("second");
+    waitUntilTheLibraryFetchesAgain();
+    assertThat(tokens.parse(tokenWithKey("second"), settings).getSubject()).isEqualTo("anna");
+
+    publishKeyNamed("third");
+    waitUntilTheLibraryFetchesAgain();
+    final String third = tokenWithKey("third");
+    assertThatThrownBy(() -> tokens.parse(third, settings)).isInstanceOf(ParseException.class);
+    signIn.verify(2, getRequestedFor(urlEqualTo("/keys")));
+  }
+
+  private void publishKeyNamed(final String keyId) throws IOException {
+    final String keys = Files.readString(Path.of(URI.create(keysInAFile)));
+    publish(200, keys.replace("\"kid\":\"" + TestIdentity.KEY_ID, "\"kid\":\"" + keyId));
+  }
+
+  private static String tokenWithKey(final String keyId) {
+    return TestIdentity.signed(
+        Jwt.issuer(TestIdentity.ISSUER).subject("anna").expiresIn(300), keyId);
+  }
+
+  /** While it has keys, the library does not fetch twice within 300 ms. */
+  private static void waitUntilTheLibraryFetchesAgain() {
+    final long before = System.nanoTime();
+    await().until(() -> System.nanoTime() - before > Duration.ofMillis(400).toNanos());
   }
 
   private void assertTheSignInIsAway() {

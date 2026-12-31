@@ -7,8 +7,10 @@ import org.jose4j.jwk.JsonWebKeySet;
 import org.jose4j.lang.JoseException;
 
 /**
- * Fetches a key set within 3 seconds or not at all. The library would try for 80 seconds, and
- * somebody waits for the answer.
+ * Fetches a key set without waiting long for a sign-in that is silent: 1 second to connect, 2
+ * seconds each time no data comes, and no repetition. The library would try for 80 seconds, and
+ * somebody waits for the answer. The whole answer has no limit, so one in small pieces can take
+ * longer.
  */
 class QuickGet extends Get {
 
