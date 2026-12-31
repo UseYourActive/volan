@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T14:28:02.735Z",
+  "at": "2026-12-31T14:31:27.024Z",
   "limit": null,
   "tickets": [
     {
@@ -27,20 +27,20 @@
       "issue": 46,
       "title": "Reminders before a paper ends",
       "kind": "waits-for",
-      "reason": "waits for ticket #45",
+      "reason": "waits for ticket #45, #292",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[45],null,null,null]",
-      "since": "2026-12-31T00:33:23.114Z"
+      "state": "[\"waits-for\",null,null,null,null,[45,292],null,null,null]",
+      "since": "2026-12-31T14:31:27.024Z"
     },
     {
       "repo": "volan",
       "issue": 47,
       "title": "Show reminders in the client",
       "kind": "waits-for",
-      "reason": "waits for ticket #46",
+      "reason": "waits for ticket #46, #295",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[46],null,null,null]",
-      "since": "2026-12-31T00:33:23.114Z"
+      "state": "[\"waits-for\",null,null,null,null,[46,295],null,null,null]",
+      "since": "2026-12-31T14:31:27.024Z"
     },
     {
       "repo": "volan",
@@ -130,10 +130,10 @@
       "issue": 73,
       "title": "Papers of a car in the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #72",
+      "reason": "waits for ticket #72, #295",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[72],null,null,null]",
-      "since": "2026-12-31T11:45:22.762Z"
+      "state": "[\"waits-for\",null,null,null,null,[72,295],null,null,null]",
+      "since": "2026-12-31T14:31:27.024Z"
     },
     {
       "repo": "volan",
@@ -454,16 +454,6 @@
     },
     {
       "repo": "volan",
-      "issue": 283,
-      "title": "Each paper has a form of its own that works out the rest",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T14:23:33.104Z"
-    },
-    {
-      "repo": "volan",
       "issue": 285,
       "title": "Lists of car makes and models in the service",
       "kind": "no-free-place",
@@ -491,6 +481,66 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[286,281],null,null,null]",
       "since": "2026-12-31T14:22:01.899Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 291,
+      "title": "Each kind of paper keeps details of its own, in the service",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "also": [],
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T14:31:27.024Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 292,
+      "title": "An insurance and a tax know their parts and which of them are paid",
+      "kind": "waits-for",
+      "reason": "waits for ticket #291, #45",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[291,45],null,null,null]",
+      "since": "2026-12-31T14:31:27.024Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 293,
+      "title": "The service proposes the days and the price of a paper from the rules in force",
+      "kind": "waits-for",
+      "reason": "waits for ticket #291",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[291],null,null,null]",
+      "since": "2026-12-31T14:31:27.024Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 294,
+      "title": "Forms of their own for vignette and inspection",
+      "kind": "waits-for",
+      "reason": "waits for ticket #291, #293, #281",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[291,293,281],null,null,null]",
+      "since": "2026-12-31T14:31:27.024Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 295,
+      "title": "Forms of their own for insurance and tax, with their parts",
+      "kind": "waits-for",
+      "reason": "waits for ticket #292, #293, #294",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[292,293,294],null,null,null]",
+      "since": "2026-12-31T14:31:27.024Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 296,
+      "title": "The kilometres of an inspection count for the cost per 100 km",
+      "kind": "waits-for",
+      "reason": "waits for ticket #291",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[291],null,null,null]",
+      "since": "2026-12-31T14:31:27.024Z"
     }
   ]
 }
