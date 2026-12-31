@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T08:02:08.369Z",
+  "at": "2026-12-31T08:02:55.651Z",
   "limit": null,
   "tickets": [
     {
@@ -17,10 +17,10 @@
       "issue": 34,
       "title": "The client begins with the cars",
       "kind": "pr",
-      "reason": "PR #197 is approved and waits to be merged; 4 tickets wait for its files",
+      "reason": "PR #197 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,197,null,null,null,null,null]",
-      "since": "2026-12-31T08:02:08.369Z"
+      "state": "[\"pr\",\"checks\",null,197,null,null,null,null,null]",
+      "since": "2026-12-31T08:02:55.651Z"
     },
     {
       "repo": "volan",
