@@ -32,7 +32,7 @@ const FIRST = Number(process.env.LOCAL_PORT ?? 8000);
 export const PORTS = { gateway: [FIRST, 80], argocd: [FIRST + 1, 8001], openobserve: [FIRST + 2, 8002], aws: [FIRST + 3, 4566], signIn: [FIRST + 4, 8004], provider: [FIRST + 5, 8005] };
 const at = (door) => `http://127.0.0.1:${PORTS[door][0]}`;
 /** The text of a file, or undefined when it is not there. Asking first whether it is there would leave a moment in which that changes. */
-const textOf = (path) => {
+export const textOf = (path) => {
   try { return readFileSync(path, 'utf8'); } catch (error) {
     if (error.code === 'ENOENT') return undefined;
     throw error;
@@ -95,19 +95,10 @@ async function k3d() {
   return path;
 }
 
-/** The text of a file, or null when there is none. Asking first and reading then could meet another file in between. */
-export function textOf(path) {
-  try {
-    return readFileSync(path, 'utf8');
-  } catch (error) {
-    if (error.code === 'ENOENT') return null;
-    throw error;
-  }
-}
 /** The text of a file that is made once, for this user only. When another run made it meanwhile, that one counts. */
 export function once(path, make) {
   const there = textOf(path);
-  if (there !== null) return there;
+  if (there !== undefined) return there;
   mkdirSync(dirname(path), { recursive: true });
   try {
     writeFileSync(path, make(), { mode: 0o600, flag: 'wx' });
