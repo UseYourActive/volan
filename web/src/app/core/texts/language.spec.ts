@@ -1,12 +1,24 @@
 import { TestBed } from '@angular/core/testing';
-import { Language, languageOf } from './language';
+import { firstLanguage, Language } from './language';
 
 describe('Language', () => {
   beforeEach(() => localStorage.clear());
+  afterEach(() => vi.restoreAllMocks());
+  const wants = (...languages: string[]) => vi.spyOn(navigator, 'languages', 'get').mockReturnValue(languages);
 
   it('takes the first language of the person that we have, otherwise English', () => {
-    expect(languageOf(['fr-FR', 'bg-BG', 'en']).name).toBe('Български');
-    expect(languageOf(['fr']).name).toBe('English');
+    wants('fr-FR', 'bg-BG', 'en');
+    expect(firstLanguage()).toBe('bg');
+    wants('fr');
+    expect(firstLanguage()).toBe('en');
+  });
+
+  it('has a language also where the browser forbids to keep anything', () => {
+    wants('bg-BG');
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new DOMException('denied', 'SecurityError');
+    });
+    expect(firstLanguage()).toBe('bg');
   });
 
   it('remembers a choice, and ignores what is no language', () => {

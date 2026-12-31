@@ -2,11 +2,20 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { surroundings } from '../testing/server';
 import { App } from './app';
+import { SETTINGS } from './core/settings';
 import { SignIn, type SignInState } from './core/sign-in/sign-in';
 import { Language } from './core/texts/language';
 
 describe('App', () => {
-  const signIn = { state: signal<SignInState>('signed-out'), name: signal('Anna'), signIn: vi.fn(), signOut: vi.fn() };
+  const signIn = {
+    state: signal<SignInState>('signed-out'),
+    name: signal('Anna'),
+    leaving: signal(false),
+    signIn: vi.fn(),
+    chooseAnother: vi.fn(),
+    signOut: vi.fn(),
+  };
+  const buttons = (page: HTMLElement) => [...page.querySelectorAll<HTMLButtonElement>('main button')];
   const show = (state: SignInState) => {
     signIn.state.set(state);
     TestBed.configureTestingModule({ providers: [surroundings, { provide: SignIn, useValue: signIn }] });
@@ -19,9 +28,51 @@ describe('App', () => {
   it.each<[SignInState, string]>([
     ['signed-out', 'Sign in to see and place orders.'],
     ['failed', 'Signing in did not work.'],
+    ['refused', 'This account is not invited.'],
     ['expired', 'You were signed out because the time was over.'],
   ])('%s: says why there is nothing to see', (state, text) => {
     expect(show(state).page.textContent).toContain(text);
+  });
+
+  it('says to a visitor that Volan is for invited people', () => {
+    expect(show('signed-out').page.textContent).toContain('Volan is for invited people.');
+  });
+
+  it('names the provider on the button only where there is one', () => {
+    expect(buttons(show('signed-out').page).map((b) => b.textContent.trim())).toEqual(['Sign in']);
+    TestBed.resetTestingModule();
+    TestBed.overrideProvider(SETTINGS, {
+      useValue: { signIn: { authority: 'http://login', clientId: 'web', provider: 'google' } },
+    });
+    const { fixture, page } = show('signed-out');
+    expect(buttons(page).map((b) => b.textContent.trim())).toEqual(['Sign in with Google']);
+    TestBed.inject(Language).choose('bg');
+    fixture.detectChanges();
+    expect(buttons(page).map((b) => b.textContent.trim())).toEqual(['Вход с Google']);
+  });
+
+  it('offers another account to somebody who was refused', () => {
+    const [button, ...others] = buttons(show('refused').page);
+    expect(button?.textContent.trim()).toBe('Choose another account');
+    expect(others).toEqual([]);
+    button?.click();
+    expect(signIn.chooseAnother).toHaveBeenCalledOnce();
+    expect(signIn.signIn).not.toHaveBeenCalled();
+  });
+
+  it.each<[SignInState, string]>([
+    ['signed-out', 'Sign in'],
+    ['refused', 'Choose another account'],
+  ])('%s: says that the sign-in is being opened, and switches the button off', (state, name) => {
+    const { fixture, page } = show(state);
+    expect(page.textContent).not.toContain('Opening the sign-in');
+    signIn.leaving.set(true);
+    fixture.detectChanges();
+    const [button] = buttons(page);
+    expect(button?.textContent.trim()).toBe(name);
+    expect(button?.getAttribute('aria-disabled')).toBe('true');
+    expect(page.textContent).toContain('Opening the sign-in');
+    signIn.leaving.set(false);
   });
 
   it('shows the menu and the name only to somebody who is signed in', () => {

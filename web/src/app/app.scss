@@ -50,6 +50,17 @@ main {
   outline: none;
 }
 
+/* The sentences of the welcome page; the pages inside have their own rules */
+main > p {
+  max-width: var(--reading);
+}
+
+.opening {
+  display: block;
+  max-width: var(--reading);
+  margin-top: var(--space-3);
+}
+
 /* Seen only when the keyboard reaches it */
 .skip {
   position: absolute;
