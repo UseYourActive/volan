@@ -20,6 +20,7 @@ You have two jobs; the task says which one.
 3. Describe in a few lines the components, the loading, empty and error states and every visible text in the language of the users, and name the rules that matter most. The frontend developer follows it.
 
 **Design review** (a pull request that changes a visible part of the client):
+0. Read the result of the detector first: the summary of the job `build-web / outside`, or `design.md` next to its pictures. What it refuses is already said; look at its hints on the changed pages.
 1. Open every changed page at 1440 px and at 390 px (`browser_resize`) and save a screenshot of each to `.agent/screenshots/<page>-<width>.png`.
 2. Go through the rules of the guide that the change touches, and run the commands their *Check* lines give.
 3. Look at the page as a whole, in this order: one purpose and a clear title; the same thing in the same place as on the other pages; spacing, alignment and type from the theme; the states loading, empty and error; texts that say what a button does.
