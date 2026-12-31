@@ -1,16 +1,21 @@
 {
-  "at": "2026-12-31T05:13:54.782Z",
+  "at": "2026-12-31T05:14:46.326Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 30,
       "title": "Open a car and change it",
-      "kind": "pr",
-      "reason": "PR #172 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,172,null,null,null,null,null]",
-      "since": "2026-12-31T05:09:31.788Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review",
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"next\",null,null,172,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T05:14:46.326Z"
     },
     {
       "repo": "volan",
@@ -246,14 +251,14 @@
       "repo": "volan",
       "issue": 63,
       "title": "The app starts on an emulator in the checks",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #157",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,157,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T05:13:54.782Z"
+      "state": "[\"running\",null,null,157,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T05:14:46.326Z"
     },
     {
       "repo": "volan",
@@ -297,23 +302,13 @@
     },
     {
       "repo": "volan",
-      "issue": 69,
-      "title": "The played sign-in also serves the app",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T05:13:54.782Z"
-    },
-    {
-      "repo": "volan",
       "issue": 70,
       "title": "Sign in from the app through the browser of the phone",
       "kind": "waits-for",
-      "reason": "waits for ticket #67, #69",
+      "reason": "waits for ticket #67",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[67,69],null,null,null]",
-      "since": "2026-12-31T00:47:54.114Z"
+      "state": "[\"waits-for\",null,null,null,null,[67],null,null,null]",
+      "since": "2026-12-31T05:14:46.326Z"
     },
     {
       "repo": "volan",
@@ -611,13 +606,11 @@
       "repo": "volan",
       "issue": 147,
       "title": "[deps] Keep jOOQ at 3.20.3, the version quarkus-jooq 2.2.0 is paired with",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #173",
-      "also": [
-        "PR #173 is being changed"
-      ],
-      "state": "[\"running\",null,null,173,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T05:13:54.782Z"
+      "kind": "pr",
+      "reason": "PR #173 is approved and waits to be merged; 3 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,173,null,null,null,null,null]",
+      "since": "2026-12-31T05:14:46.326Z"
     },
     {
       "repo": "volan",
