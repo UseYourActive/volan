@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T23:52:19.041Z",
+  "at": "2026-12-31T23:53:52.842Z",
   "limit": null,
   "tickets": [
     {
@@ -289,10 +289,10 @@
       "issue": 292,
       "title": "An insurance and a tax know their parts and which of them are paid",
       "kind": "same-file",
-      "reason": "same file as PR #427: `web/src/app/core/texts/bg.ts`",
+      "reason": "same file as PR #449: `web/src/app/core/texts/bg.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/texts/bg.ts\",427,null,null,null,null,null]",
-      "since": "2026-12-31T23:26:32.634Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/texts/bg.ts\",449,null,null,null,null,null]",
+      "since": "2026-12-31T23:53:52.842Z"
     },
     {
       "repo": "volan",
@@ -379,10 +379,10 @@
       "issue": 316,
       "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
       "kind": "same-file",
-      "reason": "same file as ticket #55: `services/garage/db-migration/common`",
+      "reason": "same file as PR #449: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",null,55,null,null,null,null]",
-      "since": "2026-12-31T23:26:32.634Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",449,null,null,null,null,null]",
+      "since": "2026-12-31T23:53:52.842Z"
     },
     {
       "repo": "volan",
@@ -468,11 +468,11 @@
       "repo": "volan",
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
-      "kind": "running",
-      "reason": "running: backend-developer",
+      "kind": "next",
+      "reason": "next: backend-developer starts to solve a merge conflict",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T23:26:32.634Z"
+      "state": "[\"next\",null,null,449,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T23:53:52.842Z"
     },
     {
       "repo": "volan",
@@ -859,16 +859,6 @@
       "also": [],
       "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
       "since": "2026-12-31T23:42:01.416Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 446,
-      "title": "A commit with a wrong name is found before it is pushed",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T23:50:21.004Z"
     },
     {
       "repo": "volan",
