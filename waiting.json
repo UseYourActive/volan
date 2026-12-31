@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T05:27:39.694Z",
+  "at": "2026-12-31T05:28:31.033Z",
   "limit": null,
   "tickets": [
     {
@@ -7,12 +7,12 @@
       "issue": 30,
       "title": "Open a car and change it",
       "kind": "running",
-      "reason": "running: designer on PR #172",
+      "reason": "running: ui-tester on PR #172",
       "also": [
         "PR #172 is being changed"
       ],
-      "state": "[\"running\",null,null,172,null,null,null,\"designer\",null]",
-      "since": "2026-12-31T05:25:06.080Z"
+      "state": "[\"running\",null,null,172,null,null,null,\"ui-tester\",null]",
+      "since": "2026-12-31T05:28:31.033Z"
     },
     {
       "repo": "volan",
@@ -248,11 +248,13 @@
       "repo": "volan",
       "issue": 63,
       "title": "The app starts on an emulator in the checks",
-      "kind": "next",
-      "reason": "next: platform-engineer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,157,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T05:27:39.694Z"
+      "kind": "running",
+      "reason": "running: platform-engineer on PR #157",
+      "also": [
+        "PR #157 is being changed"
+      ],
+      "state": "[\"running\",null,null,157,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T05:28:31.033Z"
     },
     {
       "repo": "volan",
@@ -590,13 +592,13 @@
       "repo": "volan",
       "issue": 146,
       "title": "Only the job that needs everything saves the Maven cache",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,176,null,null,null,null,null]",
-      "since": "2026-12-31T05:26:25.748Z"
+      "state": "[\"next\",null,null,176,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T05:28:31.033Z"
     },
     {
       "repo": "volan",
