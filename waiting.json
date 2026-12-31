@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T11:37:21.884Z",
+  "at": "2026-12-31T11:38:24.003Z",
   "limit": null,
   "tickets": [
     {
@@ -146,11 +146,13 @@
       "repo": "volan",
       "issue": 67,
       "title": "Calls of the app are generated from the contract",
-      "kind": "next",
-      "reason": "next: frontend-developer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,225,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T11:37:21.884Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #225",
+      "also": [
+        "PR #225 is being changed"
+      ],
+      "state": "[\"running\",null,null,225,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T11:38:24.003Z"
     },
     {
       "repo": "volan",
@@ -468,23 +470,13 @@
     },
     {
       "repo": "volan",
-      "issue": 232,
-      "title": "Owner: choose how property tests are written, with jqwik or with JUnit",
-      "kind": "needs-owner",
-      "reason": "needs the owner",
-      "also": [],
-      "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T10:59:37.366Z"
-    },
-    {
-      "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
-      "kind": "waits-for",
-      "reason": "waits for ticket #232",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[232],null,null,null]",
-      "since": "2026-12-31T11:00:35.090Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T11:38:24.003Z"
     },
     {
       "repo": "volan",
