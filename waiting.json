@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:37:15.517Z",
+  "at": "2026-12-31T18:38:01.660Z",
   "limit": null,
   "tickets": [
     {
@@ -383,12 +383,12 @@
       "issue": 291,
       "title": "Each kind of paper keeps details of its own, in the service",
       "kind": "running",
-      "reason": "running: examiner on PR #377",
+      "reason": "running: ui-tester on PR #377",
       "also": [
-        "next: ui-tester starts for a review"
+        "PR #377 is being changed"
       ],
-      "state": "[\"running\",null,null,377,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T18:35:49.660Z"
+      "state": "[\"running\",null,null,377,null,null,null,\"ui-tester\",null]",
+      "since": "2026-12-31T18:38:01.660Z"
     },
     {
       "repo": "volan",
@@ -444,14 +444,14 @@
       "repo": "volan",
       "issue": 298,
       "title": "The colours, the type and the distances of the new look, for the web client and the app",
-      "kind": "next",
-      "reason": "next: security-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #378",
       "also": [
-        "no free place for its next run for a review",
+        "next: ui-tester starts for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,378,null,null,null,\"security-reviewer\",\"run\"]",
-      "since": "2026-12-31T18:37:15.517Z"
+      "state": "[\"running\",null,null,378,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T18:38:01.660Z"
     },
     {
       "repo": "volan",
