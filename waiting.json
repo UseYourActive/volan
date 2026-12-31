@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:49:07.186Z",
+  "at": "2026-12-31T04:50:00.125Z",
   "limit": null,
   "tickets": [
     {
@@ -296,11 +296,11 @@
       "repo": "volan",
       "issue": 69,
       "title": "The played sign-in also serves the app",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #169 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T04:43:52.321Z"
+      "state": "[\"pr\",\"checks\",null,169,null,null,null,null,null]",
+      "since": "2026-12-31T04:50:00.125Z"
     },
     {
       "repo": "volan",
@@ -568,21 +568,21 @@
       "repo": "volan",
       "issue": 135,
       "title": "[deps] Keep jOOQ at 3.20.3 until quarkus-jooq moves (update to 3.20.21)",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "next",
+      "reason": "next: backend-developer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T04:47:31.039Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T04:50:00.125Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #125: `tools/checks/lib.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T04:47:31.039Z"
+      "state": "[\"same-file\",null,\"tools/checks/lib.mjs\",null,125,null,null,null,null]",
+      "since": "2026-12-31T04:50:00.125Z"
     },
     {
       "repo": "volan",
@@ -609,10 +609,10 @@
       "issue": 145,
       "title": "Maven waits longer when Maven Central refuses a download",
       "kind": "pr",
-      "reason": "PR #162 is approved and waits to be merged; 1 ticket waits for its files",
+      "reason": "PR #162 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,162,null,null,null,null,null]",
-      "since": "2026-12-31T04:49:07.186Z"
+      "state": "[\"pr\",\"checks\",null,162,null,null,null,null,null]",
+      "since": "2026-12-31T04:50:00.125Z"
     },
     {
       "repo": "volan",
@@ -628,11 +628,11 @@
       "repo": "volan",
       "issue": 147,
       "title": "[deps] Keep jOOQ at 3.20.3, the version quarkus-jooq 2.2.0 is paired with",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #135: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T04:47:31.039Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,135,null,null,null,null]",
+      "since": "2026-12-31T04:50:00.125Z"
     },
     {
       "repo": "volan",
@@ -678,11 +678,11 @@
       "repo": "volan",
       "issue": 167,
       "title": "[deps] Hold jOOQ at 3.20.3 until quarkus-jooq moves with it",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #135: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T04:47:31.039Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,135,null,null,null,null]",
+      "since": "2026-12-31T04:50:00.125Z"
     },
     {
       "repo": "volan",
