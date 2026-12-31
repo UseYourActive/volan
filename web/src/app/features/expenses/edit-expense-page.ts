@@ -112,9 +112,12 @@ export default class EditExpensePage {
 
   /** Names the expense as it is kept, not as it is being typed. */
   private async isSure({ title: what, spentOn, totalCents }: Expense): Promise<boolean> {
-    const { deleteTitle: title, deleteText, delete: yes, keep: no } = this.t().editExpense;
+    const { editExpense, editFill } = this.t();
+    const { deleteTitle: title, deleteText, delete: yes } = editExpense;
     const text = deleteText(what, this.language.day(spentOn), this.language.money(totalCents));
-    const question = this.dialog.open<Confirm, Question, boolean>(Confirm, { data: { title, text, yes, no } });
+    const question = this.dialog.open<Confirm, Question, boolean>(Confirm, {
+      data: { title, text, yes, no: editFill.keep },
+    });
     return (await firstValueFrom(question.afterClosed())) === true;
   }
 }
