@@ -102,7 +102,7 @@ public class FillChangesBA {
   }
 
   /** The same for a fill of another car: that it exists is not said. */
-  private static NotFoundException notFound(final UUID fillId) {
+  public static NotFoundException notFound(final UUID fillId) {
     return new NotFoundException(FillErrorCode.FILL_NOT_FOUND, "There is no fill " + fillId);
   }
 }

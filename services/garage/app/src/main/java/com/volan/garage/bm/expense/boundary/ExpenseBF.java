@@ -64,4 +64,16 @@ public class ExpenseBF {
   public void delete(final UUID expenseId, final UUID carId, final String ownerId) {
     changes.delete(expenseId, carId, ownerId);
   }
+
+  /**
+   * For features that keep something of an expense.
+   *
+   * @throws com.volan.commons.error.NotFoundException when the car of this person has no such
+   *     expense
+   */
+  public void checkExists(final UUID expenseId, final UUID carId, final String ownerId) {
+    if (access.find(expenseId, cars.get(carId, ownerId).id()).isEmpty()) {
+      throw ExpenseChangesBA.notFound(expenseId);
+    }
+  }
 }
