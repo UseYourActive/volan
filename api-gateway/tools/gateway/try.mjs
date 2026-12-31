@@ -16,6 +16,8 @@ const deployment = readFileSync('assembly-kubernetes/base/deployment.yaml', 'utf
 const image = /image: (kong\S+)/.exec(deployment)[1];
 // The same settings and the same memory as in the cluster
 const environment = [...deployment.matchAll(/\{ name: (KONG_\w+), value: (?:"([^"]*)"|(\S+)) \}/g)].flatMap(([, key, quoted, plain]) => ['--env', `${key}=${quoted ?? plain}`]);
+/** Where nginx writes a body, inside the container. */
+const bodies = `${/\{ name: KONG_PREFIX, value: (\S+) \}/.exec(deployment)[1]}/client_body_temp`;
 const memory = `${/limits: \{ memory: (\d+)Mi \}/.exec(deployment)[1]}m`;
 const source = JSON.parse(readFileSync('routes.json', 'utf8'));
 // Until a real route allows a larger body, one made only for this try
@@ -129,7 +131,7 @@ exec /usr/local/openresty/nginx/sbin/nginx -e /dev/stderr -c /tmp/n.conf -g 'dae
   const MB = 1024 ** 2;
   const pause = () => new Promise((done) => setTimeout(done, 100));
   /** What the gateway holds on its disk right now. Not execFileSync: it would stop the sending. */
-  const onDisk = async () => Number.parseInt((await promisify(execFile)('docker', ['exec', name, 'du', '-sk', '/tmp/kong/client_body_temp'])).stdout, 10);
+  const onDisk = async () => Number.parseInt((await promisify(execFile)('docker', ['exec', name, 'du', '-sk', bodies])).stdout, 10);
   /** Sends a body in pieces, because fetch loses an answer that comes while it still writes. "answer" is empty until it is there. */
   function sending(path, { method, headers }) {
     const upload = request({ host: '127.0.0.1', port, path, method, headers });
@@ -198,7 +200,7 @@ exec /usr/local/openresty/nginx/sbin/nginx -e /dev/stderr -c /tmp/n.conf -g 'dae
     console.log(`      at most ${Math.round(docker('exec', name, 'cat', '/sys/fs/cgroup/memory.peak') / 1024 ** 2)} MB were used, files in memory included`);
   });
   for (const [how, size] of [['', { 'content-length': 12 * MB }], [' without Content-Length', { 'transfer-encoding': 'chunked' }]]) {
-    const path = large.path.replace(/\{[^}]*\}/g, '4711');
+    const path = large.path.replace(/\{[^{}]*\}/g, '4711');
     check(`${large.methods[0]} ${path} refuses 12 MB${how}, more than the whole gateway takes`, async () => {
       const upload = sending(path, { method: large.methods[0], headers: { authorization: `Bearer ${token()}`, ...size } });
       try {
