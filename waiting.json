@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T23:22:15.031Z",
+  "at": "2026-12-31T23:23:16.814Z",
   "limit": null,
   "tickets": [
     {
@@ -37,10 +37,10 @@
       "issue": 55,
       "title": "Attachments: keep a photo or PDF of a paper or bill",
       "kind": "same-file",
-      "reason": "same file as ticket #292: `api-gateway/routes.json`",
+      "reason": "same file as PR #434: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,292,null,null,null,null]",
-      "since": "2026-12-31T22:53:19.047Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",434,null,null,null,null,null]",
+      "since": "2026-12-31T23:23:16.814Z"
     },
     {
       "repo": "volan",
@@ -299,10 +299,10 @@
       "issue": 292,
       "title": "An insurance and a tax know their parts and which of them are paid",
       "kind": "same-file",
-      "reason": "same file as PR #427: `web/src/app/core/texts/bg.ts`",
+      "reason": "same file as PR #434: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/texts/bg.ts\",427,null,null,null,null,null]",
-      "since": "2026-12-31T22:16:05.234Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",434,null,null,null,null,null]",
+      "since": "2026-12-31T23:23:16.814Z"
     },
     {
       "repo": "volan",
@@ -501,10 +501,10 @@
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
       "kind": "same-file",
-      "reason": "same file as ticket #292: `api-gateway/routes.json`",
+      "reason": "same file as PR #434: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,292,null,null,null,null]",
-      "since": "2026-12-31T21:49:44.535Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",434,null,null,null,null,null]",
+      "since": "2026-12-31T23:23:16.814Z"
     },
     {
       "repo": "volan",
@@ -581,10 +581,10 @@
       "issue": 350,
       "title": "The service knows the parking zones of Sofia and Varna and the text of the message",
       "kind": "same-file",
-      "reason": "same file as ticket #292: `api-gateway/routes.json`",
+      "reason": "same file as PR #434: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,292,null,null,null,null]",
-      "since": "2026-12-31T21:49:44.535Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",434,null,null,null,null,null]",
+      "since": "2026-12-31T23:23:16.814Z"
     },
     {
       "repo": "volan",
