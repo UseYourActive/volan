@@ -19,7 +19,7 @@ test('pictures of every page', async ({ page }, info) => {
   await page.getByLabel('Language').selectOption('Български');
   await expect(page.getByText('Не влязохте във Volan.')).toBeVisible();
   await take('sign-in-ended-bg');
-  await page.getByLabel('Language').selectOption('English');
+  await page.getByLabel('Език').selectOption('English');
   await signIn(page, 'Anna');
   await expect(page.getByText('20 orders')).toBeVisible();
   await take('orders');

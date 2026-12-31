@@ -69,6 +69,7 @@ test('after a refusal a reload stays on the page', async ({ page }) => {
     if (request.url().includes('/authorize')) left.push(request.url());
   });
   await page.goto('/app/');
+  await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible(); // a page that still starts would leave by itself
   await page.evaluate(() => sessionStorage.setItem('was-signed-in', 'yes'));
   await page.goto('/app/signed-in?error=access_denied');
   await expect(page.getByText(NOT_INVITED)).toBeVisible();
@@ -84,6 +85,7 @@ test('somebody who comes back from a page of Keycloak can choose another account
   });
   await withGoogle(page);
   await page.goto('/app/');
+  await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible(); // a page that still starts would leave by itself
   await page.evaluate(() => sessionStorage.setItem('was-signed-in', 'yes'));
   await page.goto('/app/signed-in?error=sign_in_ended');
   await expect(page.getByText(ENDED)).toBeVisible();
