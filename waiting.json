@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:24:11.412Z",
+  "at": "2026-12-31T02:25:01.427Z",
   "limit": null,
   "tickets": [
     {
@@ -96,23 +96,26 @@
       "repo": "volan",
       "issue": 39,
       "title": "Only invited people get in",
-      "kind": "pr",
-      "reason": "PR #126 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,126,null,null,null,null,null]",
-      "since": "2026-12-31T02:19:53.653Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"next\",null,null,126,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T02:25:01.427Z"
     },
     {
       "repo": "volan",
       "issue": 40,
       "title": "The client leads to Google and says who may come in",
       "kind": "running",
-      "reason": "running: ui-tester on PR #104",
+      "reason": "running: designer on PR #104",
       "also": [
-        "next: designer starts for a review"
+        "PR #104 is being changed"
       ],
-      "state": "[\"running\",null,null,104,null,null,null,\"ui-tester\",null]",
-      "since": "2026-12-31T02:21:44.603Z"
+      "state": "[\"running\",null,null,104,null,null,null,\"designer\",null]",
+      "since": "2026-12-31T02:25:01.427Z"
     },
     {
       "repo": "volan",
