@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:23:12.275Z",
+  "at": "2026-12-31T17:24:19.106Z",
   "limit": null,
   "tickets": [
     {
@@ -338,13 +338,13 @@
       "repo": "volan",
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: examiner starts for a review",
       "also": [
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,315,null,null,null,null,null]",
-      "since": "2026-12-31T17:20:48.643Z"
+      "state": "[\"next\",null,null,315,null,null,null,\"examiner\",\"run\"]",
+      "since": "2026-12-31T17:24:19.106Z"
     },
     {
       "repo": "volan",
@@ -390,13 +390,11 @@
       "repo": "volan",
       "issue": 285,
       "title": "Lists of car makes and models in the service",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #309",
-      "also": [
-        "PR #309 is being changed"
-      ],
-      "state": "[\"running\",null,null,309,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T17:21:37.899Z"
+      "kind": "next",
+      "reason": "next: backend-developer starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,309,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T17:24:19.106Z"
     },
     {
       "repo": "volan",
@@ -622,11 +620,13 @@
       "repo": "volan",
       "issue": 324,
       "title": "A service gets a token from Keycloak that opens only the events",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,349,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T17:23:12.275Z"
+      "kind": "running",
+      "reason": "running: platform-engineer on PR #349",
+      "also": [
+        "PR #349 is being changed"
+      ],
+      "state": "[\"running\",null,null,349,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T17:24:19.106Z"
     },
     {
       "repo": "volan",
