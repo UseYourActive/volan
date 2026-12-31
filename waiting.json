@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T12:19:16.401Z",
+  "at": "2026-12-31T12:20:17.016Z",
   "limit": null,
   "tickets": [
     {
@@ -289,16 +289,6 @@
       "repo": "volan",
       "issue": 85,
       "title": "Owner: one night of measuring on your phone",
-      "kind": "needs-owner",
-      "reason": "needs the owner",
-      "also": [],
-      "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T00:48:40.115Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 87,
-      "title": "Owner: the key that signs the app",
       "kind": "needs-owner",
       "reason": "needs the owner",
       "also": [],
