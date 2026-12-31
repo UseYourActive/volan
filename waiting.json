@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T05:05:47.786Z",
+  "at": "2026-12-31T05:06:41.932Z",
   "limit": null,
   "tickets": [
     {
@@ -248,13 +248,11 @@
       "repo": "volan",
       "issue": 63,
       "title": "The app starts on an emulator in the checks",
-      "kind": "running",
-      "reason": "running: examiner on PR #157",
-      "also": [
-        "PR #157 is being changed"
-      ],
-      "state": "[\"running\",null,null,157,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T05:05:00.948Z"
+      "kind": "next",
+      "reason": "next: platform-engineer starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,157,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T05:06:41.932Z"
     },
     {
       "repo": "volan",
