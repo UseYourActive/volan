@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T15:19:48.857Z",
+  "at": "2026-12-31T15:20:34.126Z",
   "limit": null,
   "tickets": [
     {
@@ -441,12 +441,12 @@
       "issue": 285,
       "title": "Lists of car makes and models in the service",
       "kind": "running",
-      "reason": "running: examiner on PR #309",
+      "reason": "running: security-reviewer on PR #309",
       "also": [
-        "next: security-reviewer starts for a review"
+        "PR #309 is being changed"
       ],
-      "state": "[\"running\",null,null,309,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T15:19:01.856Z"
+      "state": "[\"running\",null,null,309,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T15:20:34.126Z"
     },
     {
       "repo": "volan",
