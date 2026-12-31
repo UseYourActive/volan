@@ -2,9 +2,9 @@
 
 ```mermaid
 flowchart LR
-  person([Customer]) --> gateway[API gateway]
+  person([Member, or customer of the example]) --> gateway[API gateway]
   gateway -- /app --> web[web: nginx with the files]
-  gateway -- /orders --> orders[garage]
+  gateway -- /garage and /orders --> garage[garage]
   person -- signs in --> login[Sign-in, OpenID Connect]
   web -- errors of browsers --> collector[Collector of the logs]
 ```
