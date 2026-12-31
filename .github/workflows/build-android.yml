@@ -35,6 +35,15 @@ jobs:
       - name: Format, lint, tests, tested lines, and the app
         # koverXmlReportDebug writes for SonarQube which lines these tests ran; it starts no test again
         run: ./gradlew --console=plain check assembleDebug koverXmlReportDebug
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sonar-android # for the job sonarqube in checks.yml, so that nothing is built or tested twice
+          path: |
+            android/**/built_in_kotlinc/debug/compileDebugKotlin/classes
+            android/**/reports/kover/reportDebug.xml
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: true # by a second attempt of this run
       - name: The libraries that only the job emulator needs, for the cache
         run: ./gradlew --console=plain :app:fetchEmulatorLibraries
       - name: Results of the tests

@@ -57,14 +57,15 @@ function main(env) {
   const measured = measuredParts(repositories.flatMap((r) => r.parts ?? []));
   const built = JSON.parse(env.PARTS);
   giveFolder(HANDED_OVER, measured.map((p) => p.name).filter((name) => built.includes(name)));
-  const always = setting(readFileSync('sonar-project.properties', 'utf8'), 'sonar.coverage.exclusions');
+  const settings = readFileSync('sonar-project.properties', 'utf8');
+  const always = setting(settings, 'sonar.coverage.exclusions');
   const { missing, unbuilt, exclusions } = plan(measured, built, (name) => existsSync(join(HANDED_OVER, `sonar-${name}`)), always);
   if (missing.length) {
     console.log(`::error::Built, but without classes and coverage for SonarQube: ${missing.join(', ')}`);
     return 1;
   }
   // SonarQube stops when a pattern for classes finds nothing, as in a change without Java
-  for (const kind of ['classes', 'test-classes']) mkdirSync(join(HANDED_OVER, 'none', 'target', kind), { recursive: true });
+  for (const pattern of ['sonar.java.binaries', 'sonar.java.test.binaries'].flatMap((key) => setting(settings, key))) mkdirSync(pattern.replace('**', 'none'), { recursive: true });
   const web = join(HANDED_OVER, 'sonar-web', 'lcov.info');
   if (existsSync(web)) writeFileSync(web, fromTheTop(readFileSync(web, 'utf8'), 'web'));
   console.log(`Not built in this run, so without coverage: ${unbuilt.join(', ') || 'none'}`);

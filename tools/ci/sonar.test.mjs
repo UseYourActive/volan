@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, matchesGlob } from 'node:path';
+import { join, matchesGlob, resolve } from 'node:path';
 import { test } from 'node:test';
-import { fromTheTop, giveFolder, measuredParts, plan, setting } from './sonar.mjs';
+import { fromTheTop, giveFolder, HANDED_OVER, measuredParts, plan, setting } from './sonar.mjs';
 
 const settings = readFileSync('sonar-project.properties', 'utf8');
 const checks = readFileSync('.github/workflows/checks.yml', 'utf8');
@@ -50,7 +50,7 @@ test('the build of every measured part hands its results over, where the setting
   }
   const jacoco = setting(settings, 'sonar.coverage.jacoco.xmlReportPaths');
   assert.ok(jacoco.some((p) => matchesGlob('.run/sonar/sonar-garage/app/target/site/jacoco/jacoco.xml', p)));
-  assert.ok(jacoco.some((p) => matchesGlob('.run/sonar/sonar-android/reports/kover/reportDebug.xml', p)));
+  assert.ok(jacoco.some((p) => matchesGlob('.run/sonar/sonar-android/app/build/reports/kover/reportDebug.xml', p)));
   for (const name of ['web', 'devtools']) assert.ok(setting(settings, 'sonar.javascript.lcov.reportPaths').includes(`.run/sonar/sonar-${name}/lcov.info`));
 });
 
@@ -109,6 +109,25 @@ test('a single artifact gets the folder that several have', () => {
     mkdirSync(join(folder, 'empty'));
     giveFolder(join(folder, 'empty'), ['web']);
     assert.deepEqual(readdirSync(join(folder, 'empty')), []);
+  } finally { rmSync(folder, { recursive: true }); }
+});
+
+test('the whole step, for a change of the web client only and for a build that handed nothing over', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'sonar-'));
+  try {
+    mkdirSync(join(folder, 'agents'));
+    mkdirSync(join(folder, HANDED_OVER), { recursive: true });
+    for (const file of ['agents/repositories.json', 'sonar-project.properties']) copyFileSync(file, join(folder, file));
+    writeFileSync(join(folder, HANDED_OVER, 'lcov.info'), 'SF:src/a.ts\n');
+    const step = (...built) => spawnSync(process.execPath, [resolve('tools/ci/sonar.mjs')], { cwd: folder, encoding: 'utf8', env: { ...process.env, PARTS: JSON.stringify(built), GITHUB_OUTPUT: join(folder, 'output') } });
+    assert.equal(step('web', 'iac').status, 0);
+    assert.equal(readFileSync(join(folder, HANDED_OVER, 'sonar-web/lcov.info'), 'utf8'), 'SF:web/src/a.ts\n');
+    assert.match(readFileSync(join(folder, 'output'), 'utf8'), /^uncovered=web\/src\/main\.ts,.*,services\/garage\/\*\*,android\/\*\*\n$/);
+    // SonarQube stops when one of these patterns finds nothing
+    for (const place of ['target/classes', 'target/test-classes', 'compileDebugKotlin/classes']) assert.ok(existsSync(join(folder, HANDED_OVER, 'none', place)), place);
+    const without = step('web', 'garage');
+    assert.equal(without.status, 1);
+    assert.match(without.stdout, /::error::.*: garage\n/);
   } finally { rmSync(folder, { recursive: true }); }
 });
 
