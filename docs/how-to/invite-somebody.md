@@ -10,7 +10,7 @@ Run the commands in the folder `gitops`. Large and small letters make no differe
 1. Invite: `node tools/sign-in/invite.mjs add name@example.com`. It says "Invited.", and "Was invited already." when there was nothing to do
 2. Tell the person yourself; Volan sends no mail. They sign in with exactly this Google account
 3. See who is invited: `node tools/sign-in/invite.mjs list`. Only this command prints addresses, so do not paste its output into a ticket
-4. Take it back: `node tools/sign-in/invite.mjs remove name@example.com`. The person is blocked and their sessions end; a page that is open can go on for up to 10 minutes. Their cars stay, and `add` lets them back in to them
+4. Take it back: `node tools/sign-in/invite.mjs remove name@example.com`. The person is blocked and their sessions end, also in the app; a page that is open can go on for up to 10 minutes. Their cars stay, and `add` lets them back in to them
 
 **It worked when:** `list` shows the address, or does not show it any more.
 

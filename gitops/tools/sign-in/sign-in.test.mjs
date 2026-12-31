@@ -144,7 +144,9 @@ test('the app has only code with PKCE, its own address and the rights of web, an
   const { protocolMappers, name, redirectUris, ...settings } = android;
   assert.deepEqual(settings, { // no baseUrl: Keycloak does not start with one that is no web address
     clientId: 'android', protocol: 'openid-connect', publicClient: true, standardFlowEnabled: true, implicitFlowEnabled: false, directAccessGrantsEnabled: false,
-    serviceAccountsEnabled: false, consentRequired: false, fullScopeAllowed: false, webOrigins: [], attributes: { 'pkce.code.challenge.method': 'S256', 'post.logout.redirect.uris': '+' },
+    serviceAccountsEnabled: false, consentRequired: false, fullScopeAllowed: false, webOrigins: [],
+    // The last three as for trips: Keycloak adds others at the import than through its interface
+    attributes: { 'pkce.code.challenge.method': 'S256', 'backchannel.logout.session.required': 'true', 'backchannel.logout.revoke.offline.tokens': 'false', 'post.logout.redirect.uris': '+' },
     defaultClientScopes: ['basic'], optionalClientScopes: ['profile', 'offline_access'],
   });
   const [audience, roles, ...more] = protocolMappers;

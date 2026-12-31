@@ -336,6 +336,10 @@ async function main() {
       const own = { box: `${name}-without`, at: `http://127.0.0.1:${await freePort()}` };
       const there = (path) => path.replace(address, own.at);
       docker('exec', `${name}-db`, 'createdb', '--username', 'keycloak', 'without');
+      const clientsIn = async (clientId) => {
+        const administrator = await call(`${own.at}/realms/master/protocol/openid-connect/token`, { method: 'POST', body: new URLSearchParams({ grant_type: 'password', client_id: 'admin-cli', username: 'try', password: passwords.admin }) });
+        return JSON.parse((await call(`${own.at}/admin/realms/volan/clients?clientId=${clientId}`, { headers: { authorization: `Bearer ${JSON.parse(administrator.text).access_token}` } })).text);
+      };
       await start({ ...own, KC_DB_URL_DATABASE: 'without', ANDROID_TEST_RETURN: undefined }); // as in every environment but local
       await check('without the two values Keycloak runs, offers no Google, and nobody can invite', async () => {
         for (const kc_idp_hint of [null, 'google']) {
@@ -353,14 +357,13 @@ async function main() {
           assert.equal(answer.status, 401, `"${value}"`);
           assert.doesNotMatch(answer.text, /access_token/);
         }
-        const administrator = await call(`${own.at}/realms/master/protocol/openid-connect/token`, { method: 'POST', body: new URLSearchParams({ grant_type: 'password', client_id: 'admin-cli', username: 'try', password: passwords.admin }) });
-        const answer = await call(`${own.at}/admin/realms/volan/clients?clientId=trips`, { headers: { authorization: `Bearer ${JSON.parse(administrator.text).access_token}` } });
-        assert.deepEqual(JSON.parse(answer.text).map((c) => c.enabled), [false]);
+        assert.deepEqual((await clientsIn('trips')).map((c) => c.enabled), [false]);
       });
       await check('in an environment that does not name the test build of the app, only the release may come back', async () => {
-        const status = async (redirect_uri) => (await call(there(question(secret() + secret(), { ...asApp, redirect_uri, kc_idp_hint: null })))).status;
-        assert.equal(await status(asApp.redirect_uri), 400);
-        assert.notEqual(await status(RELEASE), 400);
+        assert.deepEqual((await clientsIn('android')).map((c) => c.redirectUris), [[RELEASE]]);
+        const words = async (redirect_uri) => wordsOf((await call(there(question(secret() + secret(), { ...asApp, redirect_uri })))).text);
+        assert.match(await words(asApp.redirect_uri), /redirect_uri/);
+        assert.doesNotMatch(await words(RELEASE), /redirect_uri/); // it goes on to the provider, which is not there
       });
       docker('rm', '--force', '--volumes', own.box);
     };
