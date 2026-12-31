@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:14:41.921Z",
+  "at": "2026-12-31T02:15:27.083Z",
   "limit": null,
   "tickets": [
     {
@@ -246,23 +246,13 @@
     },
     {
       "repo": "volan",
-      "issue": 54,
-      "title": "A route may allow a larger body",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T02:14:41.921Z"
-    },
-    {
-      "repo": "volan",
       "issue": 55,
       "title": "Attachments: keep a photo or PDF of a paper or bill",
       "kind": "waits-for",
-      "reason": "waits for ticket #43, #48, #50, #54",
+      "reason": "waits for ticket #43, #48, #50",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[43,48,50,54],null,null,null]",
-      "since": "2026-12-31T00:34:13.452Z"
+      "state": "[\"waits-for\",null,null,null,null,[43,48,50],null,null,null]",
+      "since": "2026-12-31T02:15:27.083Z"
     },
     {
       "repo": "volan",
@@ -439,10 +429,10 @@
       "issue": 77,
       "title": "Photos and PDFs in the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #73, #54, #55",
+      "reason": "waits for ticket #73, #55",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[73,54,55],null,null,null]",
-      "since": "2026-12-31T00:47:54.114Z"
+      "state": "[\"waits-for\",null,null,null,null,[73,55],null,null,null]",
+      "since": "2026-12-31T02:15:27.083Z"
     },
     {
       "repo": "volan",
@@ -680,11 +670,11 @@
       "repo": "volan",
       "issue": 112,
       "title": "[deps] Take the Quarkus security repair 3.40.2.1 and prove that ambiguous paths are refused",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as PR #122: `commons/parent/pom.xml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T02:12:45.913Z"
+      "state": "[\"same-file\",null,\"commons/parent/pom.xml\",122,null,null,null,null,null]",
+      "since": "2026-12-31T02:15:27.083Z"
     },
     {
       "repo": "volan",
