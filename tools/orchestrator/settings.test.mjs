@@ -67,7 +67,30 @@ test('every role can be loaded, and names only tools that are defined', () => {
   assert.ok(ROLES.length >= 20);
   for (const role of ROLES) for (const server of Object.keys(serversOf(role).mcpServers)) assert.ok(SERVERS[server], `${role}: ${server}`);
   const yaml = readFileSync('.github/workflows/agent.yml', 'utf8');
-  for (const server of Object.keys(SERVERS)) assert.match(yaml, new RegExp(`mcp__${server}\\b`), `${server} is not allowed in agent.yml`);
+  const lists = [...yaml.matchAll(/^ +tools: (.+)$/gm)].map((m) => m[1].split(','));
+  assert.equal(lists.length, 2, 'agent.yml lists the tools once for each plan');
+  for (const server of Object.keys(SERVERS)) for (const list of lists) assert.ok(list.includes(`mcp__${server}`), `${server} is not allowed everywhere in agent.yml`);
+});
+
+test('the browser that measures tells nobody outside what it measured, and stays at its version', () => {
+  const { args, env } = SERVERS.devtools;
+  for (const flag of ['--headless', '--isolated', '--no-usage-statistics', '--no-performance-crux']) assert.ok(args.includes(flag), `devtools without ${flag}`);
+  assert.ok(args.some((a) => /^chrome-devtools-mcp@\d+\.\d+\.\d+$/.test(a)), 'devtools without a fixed version');
+  assert.equal(env.CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS, 'true');
+});
+
+test('the rules of Angular come from the major version of the web client, and only for reading', () => {
+  const { args } = SERVERS.angular;
+  const [, major] = args.map((a) => /^@angular\/cli@(\d+)\.\d+\.\d+$/.exec(a)).find(Boolean) ?? [];
+  const wanted = JSON.parse(readFileSync('web/package.json', 'utf8')).devDependencies['@angular/cli'];
+  assert.equal(major, /\d+/.exec(wanted)[0], `agents/mcp.json has another Angular than web/package.json (${wanted})`);
+  assert.ok(args.includes('--read-only'));
+});
+
+test('only the role that needs it gets the tools of Angular or the browser that measures', () => {
+  const rolesWith = (server) => ROLES.filter((role) => server in serversOf(role).mcpServers);
+  assert.deepEqual(rolesWith('angular'), ['frontend-developer']);
+  assert.deepEqual(rolesWith('devtools'), ['ui-tester']);
 });
 
 test('the workflow learns the repositories from one place and refuses others', () => {
