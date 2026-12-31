@@ -33,6 +33,10 @@ test('requirements: own number, a test that exists', () => {
   expect(texts(requirements(repo({ ...test1, 'docs/requirements.md': [
     '| ORD-001 | It MUST | `OrderTest.gone` |', '| ORD-001 | It MUST | `OrderTest` |', '| ORD-002 | It MUST | later |', '| ORD-003 | It MUST | `GoneTest.a` |', ''].join('\n') }))),
   /:1 ORD-001 .*gone/, /:2 ORD-001 is there twice/, /:3 ORD-002 names no test/, /:4 ORD-003 .*GoneTest/);
+  const kotlin = { 'app/src/test/kotlin/PageTest.kt': 'class PageTest { @Test fun itOpens() {} }' };
+  assert.deepEqual(texts(requirements(repo({ ...kotlin, 'docs/requirements.md': '| AND-001 | It MUST | `PageTest.itOpens` |\n' }))), []);
+  expect(texts(requirements(repo({ ...kotlin, 'docs/requirements.md': '| AND-001 | It MUST | `PageTest.itCloses` |\n| AND-002 | It MUST | `OtherTest` |\n' }))),
+    /:1 AND-001 .*PageTest\.itCloses, which does not exist/, /:2 AND-002 .*OtherTest, which does not exist/);
   assert.ok(requirements(repo({ 'docs/requirements.md': '| Id | Rule | Test |\n' })).skipped);
 });
 

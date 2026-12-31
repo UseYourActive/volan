@@ -30,9 +30,10 @@ export function modulesOf(pom) {
 /**
  * What to run for the changed files. Pure, so it can be tested.
  * @param {string[]} files
- * @param {{ ref?: string, pom?: string|null, scripts?: object|null, tools?: boolean }} repository the text of pom.xml, the scripts of package.json
+ * @param {{ ref?: string, pom?: string|null, scripts?: object|null, gradle?: boolean, tools?: boolean }} repository the text of pom.xml, the
+ *   scripts of package.json, whether it has the wrapper of Gradle
  */
-export function plan(files, { ref, pom = null, scripts = null, tools = false }) {
+export function plan(files, { ref, pom = null, scripts = null, gradle = false, tools = false }) {
   if (!files.length) return [];
   const parts = [{ name: 'rules', cmd: 'node', args: ['tools/checks/run.mjs', ...(ref ? ['--base', ref] : [])] }];
   if (tools && files.some((f) => f.startsWith('tools/') || f.startsWith('agents/') || f.startsWith('.github/'))) {
@@ -55,6 +56,8 @@ export function plan(files, { ref, pom = null, scripts = null, tools = false }) 
   if (scripts && files.some((f) => !/^(docs|agents|\.github|tools)\/|\.md$/.test(f))) {
     for (const name of ['lint', 'test', 'build'].filter((s) => scripts[s])) parts.push({ name: `npm run ${name}`, cmd: 'npm', args: ['run', '-s', name] });
   }
+  // The same command as in build-android.yml
+  if (gradle) parts.push({ name: 'check and build', cmd: './gradlew', args: ['--console=plain', 'check', 'assembleDebug'] });
   return parts;
 }
 
@@ -63,7 +66,7 @@ const LIBRARIES = ['library', 'test-data'];
 /**
  * What to run in a repository that holds the whole project: the rules once, and of each changed part its own build.
  * @param {string[]} files
- * @param {{ folder: string, kind: string, pom?, scripts?, tools? }[]} parts what stands in folders; `root` is everything else
+ * @param {{ folder: string, kind: string, pom?, scripts?, gradle?, tools? }[]} parts what stands in folders; `root` is everything else
  */
 export function planParts(files, parts, root) {
   const inside = (folder) => files.filter((f) => f.startsWith(`${folder}/`)).map((f) => f.slice(folder.length + 1));
@@ -77,7 +80,7 @@ export function planParts(files, parts, root) {
   return [...result, ...needed.map((p) => ({ name: `${p.folder}: for the parts that use it`, cmd: 'mvn', args: ['-B', '-ntp', '-q', 'install', '-DskipTests'], cwd: p.folder })), ...built];
 }
 
-const PROBLEM = [/^\[ERROR\]/, /^\s*(not ok|✖|✗|×|FAIL)/, /^(FAIL|BROKEN)\s/, /^\s+\S+:\d+ /, /\.(java|ts|html|mjs):\[?\d+/, /AssertionError|expected .* (but|to)/i];
+const PROBLEM = [/^\[ERROR\]/, /^\s*(not ok|✖|✗|×|FAIL)/, /^(FAIL|BROKEN)\s/, /^\s+\S+:\d+ /, /\.(java|kts?|xml|ts|html|mjs):\[?\d+/, /^\S+ > .* FAILED$|^Execution failed for task/, /AssertionError|expected .* (but|to)/i];
 const NOISE = /^\s*at |node:internal|^\[ERROR\]\s*$|^\[ERROR\] (->|To see|Re-run|For more|\[Help)/;
 /** The lines of a failed part that say what is wrong; without any, its last ones. */
 export function problems(output, max = 20) {
@@ -86,7 +89,7 @@ export function problems(output, max = 20) {
   return (hits.length ? hits : lines.slice(-10)).slice(0, max).map((l) => (l.length > 220 ? `${l.slice(0, 217)}...` : l));
 }
 
-const UNABLE = /Could not transfer artifact|UnknownHostException|Network is unreachable|Connection timed out|ENOTFOUND|EAI_AGAIN|ETIMEDOUT|spawn \S+ ENOENT|Could not find a valid Docker environment|docker daemon running|status code: 40[13]|^BROKEN /im;
+const UNABLE = /Could not transfer artifact|UnknownHostException|Network is unreachable|Connection timed out|ENOTFOUND|EAI_AGAIN|ETIMEDOUT|Could not (GET|HEAD) '|SDK location not found|spawn \S+ ENOENT|Could not find a valid Docker environment|docker daemon running|status code: 40[13]|^BROKEN /im;
 /** Why a part could not run at all (no network, no program, no right to read a library), or null when it found a problem. */
 export function unableReason(output) {
   const line = output.split(/\r?\n/).find((l) => UNABLE.test(l));
@@ -122,7 +125,7 @@ async function main(argv) {
   const { ref, files } = changedFiles(at < 0 ? undefined : argv[at + 1]);
   const about = (folder) => {
     const packageJson = text(join(folder, 'package.json'));
-    return { ref, pom: text(join(folder, 'pom.xml')), scripts: packageJson && JSON.parse(packageJson).scripts, tools: existsSync(join(folder, 'tools')) };
+    return { ref, pom: text(join(folder, 'pom.xml')), scripts: packageJson && JSON.parse(packageJson).scripts, gradle: existsSync(join(folder, 'gradlew')), tools: existsSync(join(folder, 'tools')) };
   };
   const inside = partsIn('.');
   const parts = inside.length ? planParts(files, inside.map((p) => ({ ...p, ...about(p.folder) })), about('.')) : plan(files, about('.'));
@@ -136,9 +139,9 @@ async function main(argv) {
   const run = (part) => new Promise((done) => {
     const started = Date.now();
     let out = '';
-    // On Windows mvn and npm are scripts, which only a shell can start; every argument here comes from this file or is a module name.
+    // On Windows mvn, npm and gradlew are scripts, which only a shell can start; every argument here comes from this file or is a module name.
     const windows = process.platform === 'win32' && part.cmd !== 'node';
-    const child = spawn(part.cmd, windows ? part.args.map((a) => `"${a}"`) : part.args, { cwd: part.cwd, stdio: ['ignore', 'pipe', 'pipe'], shell: windows });
+    const child = spawn(windows ? part.cmd.replace('./gradlew', 'gradlew.bat') : part.cmd, windows ? part.args.map((a) => `"${a}"`) : part.args, { cwd: part.cwd, stdio: ['ignore', 'pipe', 'pipe'], shell: windows });
     child.stdout.on('data', (d) => { out += d; });
     child.stderr.on('data', (d) => { out += d; });
     const end = (status, error) => {

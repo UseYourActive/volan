@@ -9,7 +9,7 @@
     "test-data": { "ci-ok": 10 },
     "business-service": { "ci-ok": 15, "build / test": 8, "build / outside": 12 },
     "web": { "ci-ok": 12 },
-    "project": { "ci-ok": 18 }
+    "project": { "ci-ok": 18, "build-android / app": 10 }
   },
   "scorecardAccepted": {
     "CodeReviewID": "Agents review and merge; an approval by a person is not required.",
@@ -31,6 +31,7 @@
   "builders": {
     "blueprint": "blueprint-keeper",
     "web": "frontend-developer",
+    "android": "frontend-developer",
     "documentation": "docs-keeper",
     "infrastructure": "platform-engineer",
     "gitops": "platform-engineer",
@@ -42,7 +43,7 @@
     { "role": "examiner", "kinds": ["documentation"], "files": "\\.(md|puml|mmd|c4|svg|png)$" },
     {
       "role": "security-reviewer",
-      "files": "^(\\.github|agents|tools)/|auth|security|secret|(^|/)pom\\.xml$|(^|/)package(-lock)?\\.json$|Dockerfile|compose|\\.tf$|(^|/)assembly-kubernetes/"
+      "files": "^(\\.github|agents|tools)/|auth|security|secret|(^|/)pom\\.xml$|(^|/)package(-lock)?\\.json$|Dockerfile|compose|\\.gradle\\.kts$|(^|/)libs\\.versions\\.toml$|(^|/)gradle\\.lockfile$|(^|/)gradle-wrapper\\.properties$|(^|/)AndroidManifest\\.xml$|\\.tf$|(^|/)assembly-kubernetes/"
     },
     { "role": "security-reviewer", "kinds": ["blueprint"], "files": "(^|/)(\\.github|agents|tools)/" },
     { "role": "security-reviewer", "kinds": ["infrastructure", "gitops", "api-gateway"], "files": "\\.(ya?ml|json|tf|hcl)$" },

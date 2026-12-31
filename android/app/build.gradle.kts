@@ -1,0 +1,101 @@
+import com.android.build.api.artifact.SingleArtifact
+
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.kover)
+}
+
+android {
+    namespace = "com.volan.app"
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
+
+    defaultConfig {
+        applicationId = "com.volan.app"
+        minSdk = 31
+        targetSdk = 37
+        versionCode = 1
+        versionName = "0.1.0"
+    }
+
+    buildTypes {
+        debug {
+            // Both fit on one phone
+            applicationIdSuffix = ".test"
+        }
+    }
+
+    buildFeatures {
+        compose = true
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    lint {
+        warningsAsErrors = true
+        // These turn red when somebody else publishes a version, without a change here. Dependabot brings the updates.
+        disable += listOf("AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable")
+    }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+}
+
+// Every version stands in gradle.lockfile, also those that a library brings along. How to renew it: agents/playbooks/library.md
+dependencyLocking {
+    lockAllConfigurations()
+    lockMode = LockMode.STRICT
+}
+
+// Android lint 9.5.3 brings versions with known holes for itself. They are not in the app. Remove this when lint brings newer ones.
+configurations.matching { it.name == "androidLintTool" }.configureEach {
+    resolutionStrategy.force(libs.bouncycastle.pkix, libs.bouncycastle.prov, libs.bouncycastle.util, libs.guava)
+}
+
+dependencies {
+    implementation(platform(libs.compose.bom))
+    implementation(libs.activity.compose)
+    implementation(libs.compose.material3)
+
+    testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.compose.ui.test.junit4)
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+}
+
+kover {
+    reports {
+        variant("debug") {
+            verify {
+                rule("The lowest share of tested lines; it may only rise") {
+                    minBound(90)
+                }
+            }
+        }
+    }
+}
+
+// By itself "check" looks only at rules for all variants together, and the tests run only the debug one
+tasks.named("check") { dependsOn("koverVerifyDebug") }
+
+/** Hands the manifest of the release, as it is after merging, to the tests. */
+class ReleaseManifest(
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    val file: Provider<RegularFile>,
+) : CommandLineArgumentProvider {
+    override fun asArguments() = listOf("-DreleaseManifest=${file.get().asFile}")
+}
+
+androidComponents {
+    onVariants(selector().withBuildType("release")) { release ->
+        val manifest = release.artifacts.get(SingleArtifact.MERGED_MANIFEST)
+        tasks.withType<Test>().configureEach { jvmArgumentProviders.add(ReleaseManifest(manifest)) }
+    }
+}

@@ -38,6 +38,14 @@ updates: # an update we refuse goes into "ignore" here and, with its reason, int
       # We use only long-term versions of Quarkus, 4.0 is not one, and quarkus-jooq 2.2.0, which all queries need, is not proven to work with Quarkus 4.
       - dependency-name: 'io.quarkus.platform:*'
         versions: ['>=4']
+  - package-ecosystem: gradle
+    directories: [/android]
+    schedule: { interval: weekly, day: monday }
+    cooldown: { default-days: 7 } # a hijacked release is usually pulled within a week
+    commit-message: { prefix: build, include: scope }
+    groups:
+      gradle-small: { update-types: [minor, patch] }
+      gradle-large: { group-by: dependency-name, update-types: [major] }
   - package-ecosystem: docker
     directories: [/services/garage/app, /services/garage/db-migration, /web]
     schedule: { interval: weekly, day: monday }
