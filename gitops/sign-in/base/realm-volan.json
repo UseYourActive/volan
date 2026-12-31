@@ -1,0 +1,103 @@
+{
+  "realm": "volan",
+  "displayName": "Volan",
+  "enabled": true,
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "rememberMe": false,
+  "defaultSignatureAlgorithm": "RS256",
+  "accessTokenLifespan": 600,
+  "browserFlow": "sign-in",
+  "authenticationFlows": [
+    {
+      "alias": "sign-in",
+      "description": "Who is signed in already, or another provider. There is no page that asks for a password.",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "builtIn": false,
+      "authenticationExecutions": [
+        { "authenticator": "auth-cookie", "requirement": "ALTERNATIVE", "priority": 10 },
+        { "authenticator": "identity-provider-redirector", "requirement": "ALTERNATIVE", "priority": 20 }
+      ]
+    }
+  ],
+  "requiredActions": [
+    { "alias": "UPDATE_PASSWORD", "name": "Update Password", "providerId": "UPDATE_PASSWORD", "enabled": false, "defaultAction": false, "priority": 30 }
+  ],
+  "roles": {
+    "realm": [
+      { "name": "member", "description": "Somebody who was invited" },
+      { "name": "default-roles-volan", "description": "What everybody gets: nothing. An invitation gives the role member" }
+    ]
+  },
+  "defaultRole": { "name": "default-roles-volan" },
+  "clientScopes": [
+    {
+      "name": "basic",
+      "description": "The number of the person, which never changes",
+      "protocol": "openid-connect",
+      "attributes": { "include.in.token.scope": "false", "display.on.consent.screen": "false" },
+      "protocolMappers": [
+        {
+          "name": "sub", "protocol": "openid-connect", "protocolMapper": "oidc-sub-mapper",
+          "config": { "access.token.claim": "true", "introspection.token.claim": "true" }
+        }
+      ]
+    },
+    {
+      "name": "profile",
+      "description": "The name for the header of the client, only in the ID token",
+      "protocol": "openid-connect",
+      "attributes": { "include.in.token.scope": "true", "display.on.consent.screen": "false" },
+      "protocolMappers": [
+        {
+          "name": "name", "protocol": "openid-connect", "protocolMapper": "oidc-full-name-mapper",
+          "config": { "id.token.claim": "true", "access.token.claim": "false", "userinfo.token.claim": "false", "introspection.token.claim": "false" }
+        }
+      ]
+    }
+  ],
+  "defaultDefaultClientScopes": ["basic"],
+  "defaultOptionalClientScopes": ["profile"],
+  "clients": [
+    {
+      "clientId": "web",
+      "name": "Volan",
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "consentRequired": false,
+      "fullScopeAllowed": false,
+      "redirectUris": ["${WEB_ADDRESS}/signed-in"],
+      "webOrigins": ["${WEB_ORIGIN}"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "${WEB_ADDRESS}/"
+      },
+      "defaultClientScopes": ["basic"],
+      "optionalClientScopes": ["profile"],
+      "protocolMappers": [
+        {
+          "name": "audience", "protocol": "openid-connect", "protocolMapper": "oidc-audience-mapper",
+          "config": { "included.custom.audience": "volan", "access.token.claim": "true", "id.token.claim": "false", "introspection.token.claim": "true" }
+        },
+        {
+          "name": "roles", "protocol": "openid-connect", "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": { "claim.name": "realm_access.roles", "jsonType.label": "String", "multivalued": "true", "access.token.claim": "true", "id.token.claim": "false", "introspection.token.claim": "true" }
+        }
+      ]
+    },
+    { "clientId": "admin-cli", "name": "Not used here", "enabled": false, "publicClient": true, "standardFlowEnabled": false, "directAccessGrantsEnabled": false }
+  ],
+  "scopeMappings": [{ "client": "web", "roles": ["member"] }],
+  "components": {
+    "org.keycloak.keys.KeyProvider": [
+      { "name": "tokens", "providerId": "rsa-generated", "config": { "priority": ["100"], "algorithm": ["RS256"], "keySize": ["2048"] } },
+      { "name": "inside-signatures", "providerId": "hmac-generated", "config": { "priority": ["100"], "algorithm": ["HS512"] } },
+      { "name": "inside-encryption", "providerId": "aes-generated", "config": { "priority": ["100"] } }
+    ]
+  }
+}
