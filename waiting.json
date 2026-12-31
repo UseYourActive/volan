@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T09:43:30.239Z",
+  "at": "2026-12-31T09:44:30.431Z",
   "limit": null,
   "tickets": [
     {
@@ -36,14 +36,13 @@
       "repo": "volan",
       "issue": 41,
       "title": "Start the whole project with Keycloak",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: examiner on PR #211",
       "also": [
-        "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,211,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T09:43:30.239Z"
+      "state": "[\"running\",null,null,211,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T09:44:30.431Z"
     },
     {
       "repo": "volan",
@@ -184,16 +183,6 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[55,44,49,51],null,null,null]",
       "since": "2026-12-31T00:34:13.452Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 57,
-      "title": "Install the client on the home screen",
-      "kind": "pr",
-      "reason": "PR #209 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,209,null,null,null,null,null]",
-      "since": "2026-12-31T09:40:52.338Z"
     },
     {
       "repo": "volan",
@@ -432,10 +421,10 @@
       "issue": 110,
       "title": "Keep a new car that was typed when the sign-in runs out",
       "kind": "same-file",
-      "reason": "same file as PR #209: `web/src/app/app.html`",
+      "reason": "same file as ticket #35: `web/src/app/core/api/api.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/app.html\",209,null,null,null,null,null]",
-      "since": "2026-12-31T08:42:37.060Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",null,35,null,null,null,null]",
+      "since": "2026-12-31T09:44:30.431Z"
     },
     {
       "repo": "volan",
@@ -543,11 +532,11 @@
       "repo": "volan",
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
-      "kind": "waits-for",
-      "reason": "waits for ticket #57",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[57],null,null,null]",
-      "since": "2026-12-31T08:57:23.938Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T09:44:30.431Z"
     }
   ]
 }
