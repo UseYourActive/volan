@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test';
 import { signIn, test } from './pages';
 
-/** The tests with @project also run against the real services, through the gateway. */
+/** The only test that also runs against the real services, through the gateway. */
 test('from signing in to an archived car @project', async ({ page }, info) => {
   // Its own name, because the services keep the cars of earlier runs
   const name = `Family car ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;
@@ -37,7 +37,12 @@ test('from signing in to an archived car @project', async ({ page }, info) => {
   await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
 });
 
-test('a second person does not see the car, also not with its address @project', async ({ page, browser, baseURL }, info) => {
+/** With @people, because it can run against the real services too. Not with @project: both together reach the limit of the gateway. */
+test('a second person does not see the car, also not with its address @people', async ({
+  page,
+  browser,
+  baseURL,
+}, info) => {
   const name = `Private car ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;
   await signIn(page, 'Ben');
   await page.getByRole('link', { name: 'Add a car' }).click();
