@@ -25,9 +25,7 @@ public class Database {
   }
 
   public void clean() {
-    db.execute(
-        "TRUNCATE t_order, t_order_item, t_outbox, t_inbox, t_car, t_fill, t_paper, t_expense,"
-            + " t_phone");
+    db.execute("TRUNCATE t_outbox, t_inbox, t_car, t_fill, t_paper, t_expense, t_phone");
   }
 
   public int count(final String table) {

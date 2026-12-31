@@ -16,4 +16,4 @@ Open this when a service, a contract, an event or a neighbour comes, goes or cha
 
 ## Check
 
-`npm test && npm run build`, then `node tools/site/compare.mjs`.
+`npm test && npm run diagrams && npm run build`, then `node tools/site/compare.mjs`.

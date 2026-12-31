@@ -1,19 +1,170 @@
+@use 'sass:map';
+@use 'sass:string';
 @use '@angular/material' as mat;
+
+/* Part of the client, never asked of another server: docs/design.md, D3. A browser loads only what a page needs */
+@mixin letters($family, $file, $range) {
+  @font-face {
+    font-family: $family;
+    font-weight: 1 1000;
+    font-display: swap;
+    src: url('./fonts/#{$file}.woff2') format('woff2');
+    unicode-range: string.unquote($range);
+  }
+}
+
+$latin: 'U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212';
+$latin-ext: 'U+100-130, U+132-151, U+154-17E, U+192, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3';
+$cyrillic: 'U+301, U+400-45F, U+490-491, U+2116';
+@include letters('Sofia Sans', 'sofia-sans-latin', $latin);
+@include letters('Sofia Sans', 'sofia-sans-latin-ext', $latin-ext);
+@include letters('Sofia Sans', 'sofia-sans-cyrillic', $cyrillic);
+@include letters('Sofia Sans Semi Condensed', 'sofia-sans-semi-condensed-latin', $latin);
+@include letters('Sofia Sans Semi Condensed', 'sofia-sans-semi-condensed-cyrillic', $cyrillic);
+
+$type: 'Sofia Sans', sans-serif;
+$number: 'Sofia Sans Semi Condensed', $type;
+
+/* The values of docs/design/README.md, light and dark */
+$ground: light-dark(#f5f5f2, #111315);
+$apart: light-dark(#eaeae5, #1a1d21);
+$text: light-dark(#111315, #f2f0ec);
+$help: light-dark(#62666e, #a0a4ab);
+$line: light-dark(#d8d8d2, #33373d);
+$accent: light-dark(#d93d1a, #d93d1a);
+
+/* Every role that Material would otherwise fill with a colour of its own palette. Its colours for an error stay */
+$roles: (
+  primary: $accent,
+  on-primary: light-dark(#ffffff, #ffffff),
+  background: $ground,
+  surface: $ground,
+  surface-bright: $ground,
+  surface-container-lowest: $ground,
+  surface-tint: $ground,
+  surface-container-low: $apart,
+  surface-container: $apart,
+  surface-container-high: $apart,
+  surface-container-highest: $apart,
+  surface-dim: $apart,
+  surface-variant: $apart,
+  on-background: $text,
+  on-surface: $text,
+  on-surface-variant: $help,
+  outline: $help,
+  outline-variant: $line,
+  primary-container: $apart,
+  on-primary-container: $text,
+  secondary: $help,
+  on-secondary: $ground,
+  secondary-container: $line,
+  on-secondary-container: $text,
+  tertiary: $help,
+  on-tertiary: $ground,
+  tertiary-container: $line,
+  on-tertiary-container: $text,
+  inverse-surface: $text,
+  inverse-on-surface: $ground,
+  inverse-primary: $ground,
+  neutral10: #111315,
+  neutral-variant20: #111315,
+);
+/* These are the same in light and dark */
+@each $role in (primary, secondary, tertiary) {
+  $roles: map.merge(
+    $roles,
+    (
+      #{$role}-fixed: light-dark(#eaeae5, #eaeae5),
+      #{$role}-fixed-dim: light-dark(#d8d8d2, #d8d8d2),
+      on-#{$role}-fixed: light-dark(#111315, #111315),
+      on-#{$role}-fixed-variant: light-dark(#111315, #111315)
+    )
+  );
+}
+
+/* Nothing is smaller than 14 px, and the one large number has letters of its own */
+$sizes: (
+  display-large: 600 clamp(4rem, 12vw, 5.5rem) #{'/'} 1 $number,
+  headline-medium: 500 1.75rem #{'/'} 2.25rem $type,
+  title-large: 500 1.375rem #{'/'} 1.75rem $type,
+  body-small: 400 0.875rem #{'/'} 1.25rem $type,
+  body-small-size: 0.875rem,
+  body-small-line-height: 1.25rem,
+  label-medium: 500 0.875rem #{'/'} 1.25rem $type,
+  label-medium-size: 0.875rem,
+  label-medium-line-height: 1.25rem,
+  label-small: 500 0.875rem #{'/'} 1.25rem $type,
+  label-small-size: 0.875rem,
+  label-small-line-height: 1.25rem,
+);
+
+/* One corner for everything, and no shadow */
+$forms: ();
+@each $size in (extra-small, small, medium, large, extra-large, full) {
+  $forms: map.set($forms, corner-#{$size}, 4px);
+}
+@each $level in (1, 2, 3, 4, 5) {
+  $forms: map.set($forms, level#{$level}, 0);
+}
 
 /* The look of the whole application. Colours and sizes are chosen here and nowhere else: docs/design.md */
 html {
   color-scheme: light dark;
   @include mat.theme(
     (
-      color: (
-        primary: mat.$cyan-palette,
-        tertiary: mat.$orange-palette,
-      ),
+      color: mat.$cyan-palette,
       typography: (
-        plain-family: "'Segoe UI', Roboto, 'Noto Sans', system-ui, sans-serif",
-        brand-family: "'Segoe UI', Roboto, 'Noto Sans', system-ui, sans-serif",
+        plain-family: $type,
+        brand-family: $type,
       ),
       density: 0,
+    ),
+    map.merge(map.merge($roles, $sizes), $forms)
+  );
+
+  /* Material gives the accent to each of these. Here only the main button has it */
+  $quiet: var(--mat-sys-on-surface);
+  $pressed: color-mix(in srgb, currentColor 12%, transparent);
+  @include mat.button-overrides(
+    (
+      text-label-text-color: $quiet,
+      text-state-layer-color: $quiet,
+      text-ripple-color: $pressed,
+      outlined-label-text-color: $quiet,
+      outlined-state-layer-color: $quiet,
+      outlined-ripple-color: $pressed,
+      /* Lighter than the accent its white text could not be read: it gets darker below the mouse */
+        filled-state-layer-color: var(--mat-sys-scrim),
+      filled-ripple-color: transparent,
+    )
+  );
+  @include mat.checkbox-overrides(
+    (
+      selected-icon-color: $quiet,
+      selected-hover-icon-color: $quiet,
+      selected-focus-icon-color: $quiet,
+      selected-pressed-icon-color: $quiet,
+      selected-hover-state-layer-color: $quiet,
+      selected-focus-state-layer-color: $quiet,
+      unselected-pressed-state-layer-color: $quiet,
+      selected-checkmark-color: var(--mat-sys-surface),
+    )
+  );
+  @include mat.progress-bar-overrides(
+    (
+      active-indicator-color: $quiet,
+    )
+  );
+  @include mat.select-overrides(
+    (
+      focused-arrow-color: $quiet,
+    )
+  );
+  @include mat.form-field-overrides(
+    (
+      outlined-caret-color: $quiet,
+      outlined-focus-label-text-color: $quiet,
+      outlined-focus-outline-color: $quiet,
     )
   );
 
@@ -24,9 +175,10 @@ html {
   --widest: 1100px;
   --reading: 640px;
   --touch: 40px;
-  --round: 8px;
+  --round: 4px;
   --line: 1px solid var(--mat-sys-outline-variant);
   --line-of-control: 1px solid var(--mat-sys-outline);
+  --line-of-urgent: 3px solid var(--mat-sys-primary);
 
   /* What the phone covers when the page fills the screen: the notch, the bar at the bottom. Zero everywhere else */
   --covered-top: env(safe-area-inset-top, 0px);
@@ -44,6 +196,21 @@ body {
   font: var(--mat-sys-body-large);
 }
 
+/* Digits of equal width, everywhere: each "font:" would switch them off again */
+* {
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* The name of a field, small above what is typed: 14 px instead of 12 */
+html .mat-mdc-form-field {
+  --mat-mdc-form-field-floating-label-scale: 0.875;
+}
+
+/* No shadow, so a line says where the list of a choice ends */
+.mat-mdc-select-panel {
+  border: var(--line);
+}
+
 /* What scrolls by must not be read behind the clock or the bar of the phone */
 body::before,
 body::after {
@@ -56,7 +223,7 @@ body::after {
 body::before {
   top: 0;
   height: var(--covered-top);
-  background: var(--mat-sys-surface-container);
+  background: var(--mat-sys-surface);
 }
 
 body::after {
@@ -81,11 +248,11 @@ h1 {
 }
 
 a {
-  color: var(--mat-sys-primary);
+  color: inherit;
 }
 
 :focus-visible {
-  outline: 3px solid var(--mat-sys-primary);
+  outline: 3px solid var(--mat-sys-on-surface);
   outline-offset: 2px;
 }
 
@@ -119,11 +286,10 @@ noscript {
   gap: var(--space-1) var(--space-3);
 }
 
-/* A wide table moves inside its frame, never the whole page */
+/* A wide table moves inside its frame, never the whole page. Lines between the rows, and none around them */
 .table-frame {
   overflow-x: auto;
-  border: var(--line);
-  border-radius: var(--round);
+  border-block: var(--line);
 
   table {
     width: 100%;
@@ -139,7 +305,7 @@ noscript {
 
   th {
     font: var(--mat-sys-title-small);
-    background: var(--mat-sys-surface-container);
+    color: var(--mat-sys-on-surface-variant);
   }
 
   tr:last-child td {
@@ -148,7 +314,6 @@ noscript {
 
   .number {
     text-align: end;
-    font-variant-numeric: tabular-nums;
   }
 }
 
