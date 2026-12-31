@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T11:07:36.162Z",
+  "at": "2026-12-31T11:08:20.078Z",
   "limit": null,
   "tickets": [
     {
@@ -26,11 +26,11 @@
       "repo": "volan",
       "issue": 43,
       "title": "Papers of a car in the service",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T11:07:36.162Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T11:08:20.078Z"
     },
     {
       "repo": "volan",
