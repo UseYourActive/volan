@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T05:24:14.943Z",
+  "at": "2026-12-31T05:25:06.080Z",
   "limit": null,
   "tickets": [
     {
@@ -7,12 +7,12 @@
       "issue": 30,
       "title": "Open a car and change it",
       "kind": "running",
-      "reason": "running: ui-tester on PR #172",
+      "reason": "running: designer on PR #172",
       "also": [
-        "next: designer starts for a review"
+        "PR #172 is being changed"
       ],
-      "state": "[\"running\",null,null,172,null,null,null,\"ui-tester\",null]",
-      "since": "2026-12-31T05:22:07.480Z"
+      "state": "[\"running\",null,null,172,null,null,null,\"designer\",null]",
+      "since": "2026-12-31T05:25:06.080Z"
     },
     {
       "repo": "volan",
@@ -248,13 +248,13 @@
       "repo": "volan",
       "issue": 63,
       "title": "The app starts on an emulator in the checks",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: examiner starts for a review",
       "also": [
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,157,null,null,null,null,null]",
-      "since": "2026-12-31T05:20:30.157Z"
+      "state": "[\"next\",null,null,157,null,null,null,\"examiner\",\"run\"]",
+      "since": "2026-12-31T05:25:06.080Z"
     },
     {
       "repo": "volan",
