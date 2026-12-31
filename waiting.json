@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T15:05:49.657Z",
+  "at": "2026-12-31T15:06:29.578Z",
   "limit": null,
   "tickets": [
     {
@@ -298,21 +298,21 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "same-file",
-      "reason": "same file as ticket #125: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,125,null,null,null,null]",
-      "since": "2026-12-31T15:05:49.657Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T15:06:29.578Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "same-file",
-      "reason": "same file as ticket #55: `services/garage/assembly-kubernetes/base/deployment.yaml`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/base/deployment.yaml\",null,55,null,null,null,null]",
-      "since": "2026-12-31T15:05:49.657Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T15:06:29.578Z"
     },
     {
       "repo": "volan",
@@ -338,11 +338,11 @@
       "repo": "volan",
       "issue": 196,
       "title": "No address of a blocked person in the log of Keycloak",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to start",
+      "kind": "running",
+      "reason": "running: platform-engineer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T15:05:49.657Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T15:06:29.578Z"
     },
     {
       "repo": "volan",
@@ -398,11 +398,13 @@
       "repo": "volan",
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
-      "kind": "next",
-      "reason": "next: security-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,276,null,null,null,\"security-reviewer\",\"run\"]",
-      "since": "2026-12-31T15:05:49.657Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #276",
+      "also": [
+        "PR #276 is being changed"
+      ],
+      "state": "[\"running\",null,null,276,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T15:06:29.578Z"
     },
     {
       "repo": "volan",
