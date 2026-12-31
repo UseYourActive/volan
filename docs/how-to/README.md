@@ -6,3 +6,10 @@ One task, step by step, safe to follow at night: [`<name>.md`](../blueprint/temp
 - [Run Volan with the real sign-in](run-with-the-real-sign-in.md)
 - [Install the app](install-the-app.md)
 - [Put Volan on the home screen](put-volan-on-the-home-screen.md)
+
+For the owner, once or rarely:
+
+- [Make the entry at Google for the sign-in](make-the-entry-for-google-sign-in.md)
+- [Make the entry at Google for messages](make-the-entry-for-google-messages.md)
+- [Make the key that signs the app](make-the-key-of-the-app.md)
+- [Merge a change that the protections refuse](merge-what-the-protections-refuse.md)
