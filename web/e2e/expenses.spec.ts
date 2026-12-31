@@ -291,7 +291,10 @@ test('what is missing is explained at the field, and a failure does not look emp
   await expect(page.getByRole('alert')).toContainText('not available right now');
   await expect(page.getByText(/no expenses|Nothing is here/)).toHaveCount(0);
   await looksRight(page);
+  const refused = page.waitForResponse((r) => r.url().includes('history=true'));
   await link(page, 'Service history').click();
+  await refused; // until then the alert of the list before can still be there
+  await expect(chosen(page)).toHaveText('Service history');
   await expect(page.getByRole('alert')).toContainText('not available right now');
   broken = false;
   await page.getByRole('button', { name: 'Try again' }).click();

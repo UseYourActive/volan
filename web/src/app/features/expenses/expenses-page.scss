@@ -139,6 +139,11 @@ tr:last-child .what::before {
     display: none;
   }
 
+  /* The price takes no more room than it needs */
+  .table-frame .what {
+    width: 100%;
+  }
+
   .table-frame :is(th, td) {
     padding-inline: var(--space-1);
   }
