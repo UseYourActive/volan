@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T16:19:50.755Z",
+  "at": "2026-12-31T16:26:22.873Z",
   "limit": null,
   "tickets": [
     {
@@ -99,7 +99,7 @@
       "kind": "running",
       "reason": "running: code-reviewer on PR #284",
       "also": [
-        "no free place for its next run for a review",
+        "next: examiner starts for a review",
         "no free place for its next run for a review"
       ],
       "state": "[\"running\",null,null,284,null,null,null,\"code-reviewer\",null]",
@@ -292,7 +292,7 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T16:12:17.304Z"
@@ -312,7 +312,7 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T16:12:17.304Z"
@@ -364,7 +364,7 @@
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T16:12:17.304Z"
@@ -413,13 +413,11 @@
       "repo": "volan",
       "issue": 285,
       "title": "Lists of car makes and models in the service",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #309",
-      "also": [
-        "PR #309 is being changed"
-      ],
-      "state": "[\"running\",null,null,309,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T16:19:50.755Z"
+      "kind": "pr",
+      "reason": "PR #309 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,309,null,null,null,null,null]",
+      "since": "2026-12-31T16:26:22.873Z"
     },
     {
       "repo": "volan",
