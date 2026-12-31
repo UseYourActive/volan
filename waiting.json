@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T04:39:24.515Z",
+  "at": "2026-12-31T04:40:12.679Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 30,
       "title": "Open a car and change it",
-      "kind": "next",
-      "reason": "next: designer starts for its mockup",
+      "kind": "running",
+      "reason": "running: designer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"designer\",\"run\"]",
-      "since": "2026-12-31T04:39:24.515Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"designer\",null]",
+      "since": "2026-12-31T04:40:12.679Z"
     },
     {
       "repo": "volan",
