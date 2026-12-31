@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T16:58:44.521Z",
+  "at": "2026-12-31T16:59:52.194Z",
   "limit": null,
   "tickets": [
     {
@@ -339,13 +339,12 @@
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
       "kind": "running",
-      "reason": "running: code-reviewer on PR #315",
+      "reason": "running: examiner on PR #315",
       "also": [
-        "next: examiner starts for a review",
-        "no free place for its next run for a review"
+        "next: security-reviewer starts for a review"
       ],
-      "state": "[\"running\",null,null,315,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T16:58:44.521Z"
+      "state": "[\"running\",null,null,315,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T16:59:52.194Z"
     },
     {
       "repo": "volan",
@@ -391,13 +390,11 @@
       "repo": "volan",
       "issue": 281,
       "title": "Fields that may stay empty say so, and the plate has a real-looking example",
-      "kind": "running",
-      "reason": "running: designer on PR #323",
-      "also": [
-        "PR #323 is being changed"
-      ],
-      "state": "[\"running\",null,null,323,null,null,null,\"designer\",null]",
-      "since": "2026-12-31T16:57:03.882Z"
+      "kind": "pr",
+      "reason": "PR #323 is approved and waits to be merged; 2 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,323,null,null,null,null,null]",
+      "since": "2026-12-31T16:59:52.194Z"
     },
     {
       "repo": "volan",
