@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:16:14.397Z",
+  "at": "2026-12-31T18:19:39.768Z",
   "limit": null,
   "tickets": [
     {
@@ -86,11 +86,11 @@
       "repo": "volan",
       "issue": 68,
       "title": "Keycloak knows the app",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T18:12:37.734Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T18:19:39.768Z"
     },
     {
       "repo": "volan",
@@ -610,11 +610,11 @@
       "repo": "volan",
       "issue": 328,
       "title": "Fix SonarQube rule javascript:S2970: Complete this assertion; 'expect' doesn't assert anything by itself.",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: security-reviewer starts for a review",
       "also": [],
-      "state": "[\"no-free-place\",null,null,375,null,null,null,null,null]",
-      "since": "2026-12-31T18:02:17.169Z"
+      "state": "[\"next\",null,null,375,null,null,null,\"security-reviewer\",\"run\"]",
+      "since": "2026-12-31T18:19:39.768Z"
     },
     {
       "repo": "volan",
@@ -670,13 +670,11 @@
       "repo": "volan",
       "issue": 341,
       "title": "The web client reads CSV files, with their days, numbers and leva",
-      "kind": "running",
-      "reason": "running: designer on PR #368",
-      "also": [
-        "PR #368 is being changed"
-      ],
-      "state": "[\"running\",null,null,368,null,null,null,\"designer\",null]",
-      "since": "2026-12-31T18:16:14.397Z"
+      "kind": "pr",
+      "reason": "PR #368 is approved and waits to be merged; 1 ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,368,null,null,null,null,null]",
+      "since": "2026-12-31T18:19:39.768Z"
     },
     {
       "repo": "volan",
