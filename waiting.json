@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:45:01.578Z",
+  "at": "2026-12-31T02:45:54.388Z",
   "limit": null,
   "tickets": [
     {
@@ -256,11 +256,11 @@
       "repo": "volan",
       "issue": 62,
       "title": "The empty Android app with its checks",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to start",
+      "kind": "running",
+      "reason": "running: platform-engineer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T02:45:01.578Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T02:45:54.388Z"
     },
     {
       "repo": "volan",
@@ -534,16 +534,6 @@
     },
     {
       "repo": "volan",
-      "issue": 105,
-      "title": "A reload while the sign-in does not answer leaves an empty page",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T02:43:03.686Z"
-    },
-    {
-      "repo": "volan",
       "issue": 106,
       "title": "Add to calendar: the button on the page of a car",
       "kind": "waits-for",
@@ -608,11 +598,11 @@
       "repo": "volan",
       "issue": 114,
       "title": "The gateway stops a body without Content-Length at the limit, not after writing all of it to disk",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T01:59:35.120Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T02:45:54.388Z"
     },
     {
       "repo": "volan",
@@ -628,11 +618,11 @@
       "repo": "volan",
       "issue": 120,
       "title": "[deps] Update WireMock and the Maven plugins, keep jOOQ at 3.20.3 until quarkus-jooq follows",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T02:45:01.578Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T02:45:54.388Z"
     },
     {
       "repo": "volan",
@@ -689,10 +679,10 @@
       "issue": 134,
       "title": "[deps] Update @types/node in web from 24.19.5 to 26.6.12",
       "kind": "pr",
-      "reason": "PR #138 is approved and waits to be merged; 1 ticket waits for its files",
+      "reason": "PR #138 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,138,null,null,null,null,null]",
-      "since": "2026-12-31T02:45:01.578Z"
+      "state": "[\"pr\",\"checks\",null,138,null,null,null,null,null]",
+      "since": "2026-12-31T02:45:54.388Z"
     },
     {
       "repo": "volan",
@@ -718,11 +708,11 @@
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
-      "kind": "same-file",
-      "reason": "same file as ticket #29: `services/garage/api-management/offered/events/README.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/api-management/offered/events/README.md\",null,29,null,null,null,null]",
-      "since": "2026-12-31T02:45:01.578Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:45:54.388Z"
     }
   ]
 }
