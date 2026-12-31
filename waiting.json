@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T11:33:00.446Z",
+  "at": "2026-12-31T11:34:03.013Z",
   "limit": null,
   "tickets": [
     {
@@ -27,12 +27,12 @@
       "issue": 43,
       "title": "Papers of a car in the service",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #239",
+      "reason": "running: examiner on PR #239",
       "also": [
         "PR #239 is being changed"
       ],
-      "state": "[\"running\",null,null,239,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T11:33:00.446Z"
+      "state": "[\"running\",null,null,239,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T11:34:03.013Z"
     },
     {
       "repo": "volan",
@@ -78,11 +78,11 @@
       "repo": "volan",
       "issue": 49,
       "title": "Pages for fuel",
-      "kind": "same-file",
-      "reason": "same file as PR #237: `web/src/app/features/cars`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/features/cars\",237,null,null,null,null,null]",
-      "since": "2026-12-31T11:14:33.020Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T11:34:03.013Z"
     },
     {
       "repo": "volan",
@@ -368,16 +368,6 @@
     },
     {
       "repo": "volan",
-      "issue": 110,
-      "title": "Keep a new car that was typed when the sign-in runs out",
-      "kind": "pr",
-      "reason": "PR #237 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,237,null,null,null,null,null]",
-      "since": "2026-12-31T11:30:02.428Z"
-    },
-    {
-      "repo": "volan",
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "same-file",
@@ -430,14 +420,14 @@
       "repo": "volan",
       "issue": 153,
       "title": "Values of Google that come later reach the Keycloak on the laptop",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #240",
       "also": [
-        "no free place for its next run for a review",
+        "next: examiner starts for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,240,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T11:33:00.446Z"
+      "state": "[\"running\",null,null,240,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T11:34:03.013Z"
     },
     {
       "repo": "volan",
@@ -463,11 +453,11 @@
       "repo": "volan",
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
-      "kind": "same-file",
-      "reason": "same file as PR #237: `web/docs/architecture.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"web/docs/architecture.md\",237,null,null,null,null,null]",
-      "since": "2026-12-31T11:14:33.020Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T11:34:03.013Z"
     },
     {
       "repo": "volan",
