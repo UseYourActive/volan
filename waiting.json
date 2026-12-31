@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:16:32.575Z",
+  "at": "2026-12-31T17:17:23.101Z",
   "limit": null,
   "tickets": [
     {
@@ -87,10 +87,10 @@
       "issue": 68,
       "title": "Keycloak knows the app",
       "kind": "same-file",
-      "reason": "same file as ticket #324: `gitops/README.md`",
+      "reason": "same file as PR #349: `gitops/AGENTS.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"gitops/README.md\",null,324,null,null,null,null]",
-      "since": "2026-12-31T17:02:12.724Z"
+      "state": "[\"same-file\",null,\"gitops/AGENTS.md\",349,null,null,null,null,null]",
+      "since": "2026-12-31T17:17:23.101Z"
     },
     {
       "repo": "volan",
@@ -299,10 +299,10 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T17:16:32.575Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T17:17:23.101Z"
     },
     {
       "repo": "volan",
@@ -329,53 +329,53 @@
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T17:16:32.575Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T17:17:23.101Z"
     },
     {
       "repo": "volan",
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,315,null,null,null,null,null]",
-      "since": "2026-12-31T17:16:32.575Z"
+      "state": "[\"next\",null,null,315,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T17:17:23.101Z"
     },
     {
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T17:16:32.575Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T17:17:23.101Z"
     },
     {
       "repo": "volan",
       "issue": 244,
       "title": "Stay signed in when the access token ends, also after the page slept",
       "kind": "same-file",
-      "reason": "same file as PR #323: `web/e2e/cars.spec.ts`",
+      "reason": "same file as PR #349: `gitops/tools/sign-in/try.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/e2e/cars.spec.ts\",323,null,null,null,null,null]",
-      "since": "2026-12-31T16:32:19.333Z"
+      "state": "[\"same-file\",null,\"gitops/tools/sign-in/try.mjs\",349,null,null,null,null,null]",
+      "since": "2026-12-31T17:17:23.101Z"
     },
     {
       "repo": "volan",
       "issue": 270,
       "title": "Improvements of the blueprint to look at (0.12.1)",
       "kind": "same-file",
-      "reason": "same file as PR #315: `tools/checks/quick.mjs`",
+      "reason": "same file as PR #349: `tools/local/cluster.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/checks/quick.mjs\",315,null,null,null,null,null]",
-      "since": "2026-12-31T15:48:19.051Z"
+      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",349,null,null,null,null,null]",
+      "since": "2026-12-31T17:17:23.101Z"
     },
     {
       "repo": "volan",
@@ -623,11 +623,11 @@
       "repo": "volan",
       "issue": 324,
       "title": "A service gets a token from Keycloak that opens only the events",
-      "kind": "running",
-      "reason": "running: platform-engineer",
+      "kind": "pr",
+      "reason": "PR #349 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T17:07:30.814Z"
+      "state": "[\"pr\",\"checks\",null,349,null,null,null,null,null]",
+      "since": "2026-12-31T17:17:23.101Z"
     },
     {
       "repo": "volan",
@@ -664,30 +664,30 @@
       "issue": 328,
       "title": "Fix SonarQube rule javascript:S2970: Complete this assertion; 'expect' doesn't assert anything by itself.",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T17:16:32.575Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T17:17:23.101Z"
     },
     {
       "repo": "volan",
       "issue": 329,
       "title": "Fix SonarQube rule javascript:S2189: 'toMerge' is not modified in this loop.",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T17:16:32.575Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T17:17:23.101Z"
     },
     {
       "repo": "volan",
       "issue": 330,
       "title": "Fix SonarQube rule jssecurity:S5131: Reflected XSS via unsanitized user input",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T17:16:32.575Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T17:17:23.101Z"
     },
     {
       "repo": "volan",
@@ -754,10 +754,10 @@
       "issue": 341,
       "title": "The web client reads CSV files, with their days, numbers and leva",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T17:16:32.575Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T17:17:23.101Z"
     },
     {
       "repo": "volan",
