@@ -7,7 +7,8 @@ Which version runs where, monitoring and alarms. The [start file of the project]
 | What | Command |
 | --- | --- |
 | What runs where | `node tools/gitops/app.mjs list` |
-| Check it | `node tools/gitops/check.mjs && node --test "tools/gitops/*.test.mjs" "monitoring/base/show/*.test.mjs"` |
+| Check it | `node tools/gitops/check.mjs && node --test "tools/gitops/*.test.mjs" "tools/sign-in/*.test.mjs" "monitoring/base/show/*.test.mjs"` |
+| Try the sign-in with the real Keycloak (Docker, a minute) | `node tools/sign-in/try.mjs` |
 
 ## Read
 

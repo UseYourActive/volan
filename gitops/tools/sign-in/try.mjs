@@ -95,6 +95,7 @@ async function main() {
 
   /** The same limits as in sign-in.yaml: no root, nothing to write except three folders, 1 GB. */
   async function start() {
+    const since = Date.now();
     docker('run', '--detach', '--name', name, '--network', name, '--publish', `127.0.0.1:${port}:8080`,
       '--user', '1000:1000', '--read-only', '--memory', '1g', '--memory-swap', '1g', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
       '--tmpfs', '/tmp', '--tmpfs', '/opt/keycloak/data:mode=1777', '--volume', `${base}realm-volan.json:/opt/keycloak/data/import/realm-volan.json:ro`,
@@ -102,7 +103,7 @@ async function main() {
       ...Object.entries(settings).flatMap(([k, v]) => ['--env', `${k}=${v}`]), image, 'start', '--import-realm');
     const until = Date.now() + 120_000;
     for (;;) {
-      try { if ((await call(`${realm}/protocol/openid-connect/certs`)).status === 200) return; } catch { /* not yet */ }
+      try { if ((await call(`${realm}/protocol/openid-connect/certs`)).status === 200) return Math.round((Date.now() - since) / 1000); } catch { /* not yet */ }
       if (docker('inspect', '--format', '{{.State.Running}}', name) !== 'true' || Date.now() > until) throw new Error('Keycloak does not start');
       await pause(500);
     }
@@ -230,7 +231,7 @@ async function main() {
         await pause(500);
       }
     }
-    await start();
+    const first = await start();
     const anna = await people();
     const cookies = jar();
     let tokens;
@@ -306,7 +307,7 @@ async function main() {
     docker('stop', '--time', '20', name);
     docker('rm', '--volumes', name);
     admin = undefined;
-    await start();
+    const second = await start();
     await check('starting twice with the same database changes nothing', async () => assert.deepEqual(await state(), before));
     await check('and loses no person: the same one signs in, with the same number and the same key', async () => {
       const again = await signIn(jar());
@@ -319,7 +320,7 @@ async function main() {
       const answer = await out(`${settings.WEB_ADDRESS}/`);
       assert.equal(answer.headers.get('location'), `${settings.WEB_ADDRESS}/`, `${answer.status}`);
     });
-    console.log(`${passed} of ${passed + failed} passed after ${Math.round((Date.now() - started) / 1000)} s. Memory of Keycloak: ${used}`);
+    console.log(`${passed} of ${passed + failed} passed after ${Math.round((Date.now() - started) / 1000)} s. Keycloak started in ${first} s and ${second} s. Its memory: ${used}`);
   } catch (error) {
     failed += 1;
     console.log(`FAIL  ${error.message}`);

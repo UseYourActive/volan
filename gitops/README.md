@@ -7,11 +7,13 @@ Which version of each service runs where. It is a folder of its own because mach
 | `apps/<environment>/` | One file per service: the commit of its settings and the images made from it. Written by the devtools |
 | `secrets/<environment>/` | Passwords, encrypted |
 | `monitoring/` | OpenObserve, the collectors, and dashboards and alarms as files |
+| `sign-in/` | Keycloak: how it runs, and the realm `volan` as a file |
 | `bootstrap/` | Argo CD itself: applied once for each cluster |
 
 ```shell
 node tools/gitops/app.mjs list                # what runs where
 node tools/gitops/check.mjs                   # can Argo CD use it?
+node tools/sign-in/try.mjs                    # does the real Keycloak give the right tokens? Needs Docker
 ```
 
 How a service looks in Kubernetes stands with the service, in its folder `assembly-kubernetes`.
@@ -30,6 +32,15 @@ How a service looks in Kubernetes stands with the service, in its folder `assemb
 The client sends errors of browsers to a door of its own at the collector (port 4319). Everything that arrives there is called `web`, whatever it says about itself, because anybody can knock at it.
 
 Everybody can add a secret; only the cluster can read it. An old version of a secret stays in Git for ever, encrypted. When a value has become known, change it where it is used, not only here.
+
+## The sign-in
+
+`sign-in/base` holds Keycloak and the realm, `sign-in/overlays/<environment>` its addresses. Only `local` exists so far, and no cluster starts it yet. It needs an empty database with a user of its own and the secret `sign-in-db` with `user password`.
+
+- Nobody has a password here, and there is no page that asks for one. People come from another provider; as long as the realm has none, nobody can sign in.
+- `web` is the only client. Its access token has the number of the person (`sub`), the audience `volan` and the role `member`, no name and no mail address, and ends after 10 minutes.
+- `try.mjs` plays a provider and a person, checks the tokens, starts Keycloak a second time with the same database, and removes everything.
+- The realm file is read only when the database has no realm yet: [why, and what that means for a change](docs/decisions/0003-the-realm-is-made-at-the-first-start.md).
 
 ## A new cluster
 
