@@ -17,7 +17,7 @@ updates: # an update we refuse goes into "ignore" here and, with its reason, int
       npm-small: { update-types: [minor, patch] }
       npm-large: { group-by: dependency-name, update-types: [major] } # one pull request for all folders, not one for each
     ignore:
-      # vitepress-plugin-mermaid 2.0.17, which draws the diagrams of the site, supports only mermaid 10 and 11.
+      # mermaid 12 changes the default layout and look of our diagrams, and nobody has compared them yet.
       - dependency-name: 'mermaid'
         versions: ['>=12']
       # The types must match the oldest Node we support, which is 24.15 in web/package.json, and the daily whole-project run uses Node 24.

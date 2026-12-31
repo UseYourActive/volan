@@ -26,6 +26,8 @@ export function partsFor(files, parts) {
   const found = new Set();
   const add = (which) => parts.filter(which).forEach((p) => found.add(p.name.slice(project.length)));
   for (const file of files) {
+    // Its diagrams are drawn there, wherever the document stands
+    if (file.endsWith('.md')) add((p) => p.kind === 'documentation');
     const part = parts.find((p) => p.folder && file.startsWith(`${p.folder}/`));
     const pipeline = /^\.github\/workflows\/build-(.+)\.yml$/.exec(file)?.[1];
     if (part) {
