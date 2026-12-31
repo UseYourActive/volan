@@ -10,6 +10,8 @@ A fill says what went into a car, when and at how many kilometres. Its consumpti
 
 A paper says from which day to which a car is insured, inspected, has a vignette or has its tax paid; for tax the last day is the last one to pay. Of each kind the one that ends last is current (`PaperCurrentBA`), the others are history. That is never stored either: every answer finds it out from all papers of the car, which a page reads in one query, so changing or deleting one shows at once. Current says nothing about today: a current paper can have ended, or not have begun. What only one kind has, such as the insurer or the result of an inspection, is a small record of its own in `PaperDetailsDO` and a few columns of the same table that are empty for the others; `PaperKindBA` refuses what belongs to another kind. A failed inspection ends on the day it was done, so it never becomes current while a good one ends later. The kind of a paper never changes. Papers are told to no other service.
 
+Before a paper is saved, a client can ask for its days and, for a vignette, its price (`ProposalBF`). They follow from the kind, a chosen day and one or two choices, by rules that stand only here, one class for each; [paper-rules](paper-rules.md) has their sources and says which class to change. Nothing of it is stored, and saving a paper does not compare it with a proposal. Only the inspection looks at the car, at its year. `proposals.time-zone` says whose calendar decides whether the discount of the tax is over. The names of insurers (`InsurerBF`) only help with typing: a paper takes any other one.
+
 An expense is what was spent on a car besides fuel and papers, which have their price themselves. Its service history is not kept anywhere else: it is the same list with only the kinds that say what was done to the car (`ExpenseKind.ofServiceHistory`). Its kilometres are not compared with those of the fills, because a bill is often entered later. `expenses.time-zone` says whose calendar decides whether a day is in the future; it takes the value of the fills. Expenses are told to no other service.
 
 What a car cost in a time is never stored: `CostBF` asks papers, fills and expenses through their boundaries, and the database adds up each of them by kind and month in one query, with the smallest and largest kilometres of the fills and expenses. So the work does not grow with the number of fills in memory, and the sums by kind and by month come from the same rows (`CostCalculationBA`). A paper counts with its full price on the day it begins, also when that is in the future. The kilometres are only those between two readings in the time: what was driven before the first one or after the last one nobody knows, and a wrong reading of an expense makes them wrong, because it is not compared with others. `costs.time-zone` says whose calendar decides which day is today, and `costs.most-years` how long a time can be.
@@ -56,7 +58,7 @@ sequenceDiagram
 | `assembly-kubernetes` | How it runs in a cluster |
 | `localdeployment` | How it runs on one computer |
 | `test-base` | What the tests from outside share |
-| `api-garage-v1-test` | The contract for cars, fills, papers, expenses, costs, makes and models, and the smoke test, against a running service |
+| `api-garage-v1-test` | The contract for cars, fills, papers, expenses, costs, proposals for papers, insurers, makes and models, and the smoke test, against a running service |
 | `system-integration-test` | Whole scenarios, and what happens when a part is away |
 | `load-test` | The speed target |
 
