@@ -23,6 +23,7 @@
     <profile>
       <id>outside</id>
       <modules>
+        <module>api-garage-v1-test</module>
         <module>api-orders-v1-test</module>
         <module>system-integration-test</module>
       </modules>

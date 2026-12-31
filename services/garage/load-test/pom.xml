@@ -38,6 +38,11 @@
         <groupId>io.gatling</groupId>
         <artifactId>gatling-maven-plugin</artifactId>
         <version>4.23.0</version>
+        <configuration>
+          <!-- One after the other. The later ones also run when an earlier one misses its target. -->
+          <runMultipleSimulations>true</runMultipleSimulations>
+          <continueOnAssertionFailure>true</continueOnAssertionFailure>
+        </configuration>
       </plugin>
     </plugins>
   </build>
