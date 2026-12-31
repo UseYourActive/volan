@@ -1,10 +1,13 @@
 package com.volan.app.signin
 
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.core.net.toUri
 import com.volan.app.api.ApiProblem
 import com.volan.app.api.OwnCode
+import com.volan.app.garage.Car
+import com.volan.app.garage.KeptGarage
 import com.volan.app.signin.PlayedVolan.Companion.ANNA
 import com.volan.app.signin.PlayedVolan.Companion.REFRESH
 import com.volan.app.signin.PlayedVolan.Companion.waitUntil
@@ -74,7 +77,7 @@ class SignInTest {
     fun aNewStartKeepsThePersonSignedInWithoutTheBrowser() {
         signedIn()
         val again = volan.signIn()
-        assertEquals(Step.SignedIn(doing = Doing.SIGNING_IN), again.step.value)
+        assertEquals(Step.SignedIn(ANNA, Doing.SIGNING_IN), again.step.value)
         waitUntil("signed in") { again.step.value == Step.SignedIn(ANNA) }
         assertEquals(mapOf("grant_type" to "refresh_token", "refresh_token" to "$REFRESH-1", "client_id" to "android"), volan.asked.last())
         assertTrue("The browser was opened", again.toOpen.isEmpty)
@@ -277,6 +280,33 @@ class SignInTest {
     }
 
     @Test
+    fun aSecondPersonFindsNothingOfTheFirst() {
+        val signIn = signedIn()
+        keepACar()
+        signIn.signOut()
+        intent(signIn)
+        assertEquals("After signing out", emptyList<String>(), volan.context.databaseList().toList())
+
+        // Android took the key away, so nobody was signed out: the data goes at the next start
+        volan.kept.refreshToken = "x"
+        volan.context
+            .getSharedPreferences("person", Context.MODE_PRIVATE)
+            .edit()
+            .putString("token", "unreadable")
+            .commit()
+        keepACar()
+        val later = volan.signIn()
+        assertEquals(Step.SignedOut(volan.address), later.step.value)
+        assertEquals("After a lost key", emptyList<String>(), volan.context.databaseList().toList())
+
+        keepACar()
+        later.chooseServer()
+        later.connect(volan.address)
+        waitUntil("connected") { later.step.value == Step.SignedOut(volan.address) }
+        assertEquals("After a change of the server", emptyList<String>(), volan.context.databaseList().toList())
+    }
+
+    @Test
     fun signingOutEndsTheSessionAndLeavesNothingOfThePerson() {
         val signIn = signedIn()
         signIn.signOut()
@@ -401,6 +431,15 @@ class SignInTest {
         signIn.connect(volan.address)
         waitUntil("the server is found") { signIn.step.value == Step.SignedOut(volan.address) }
         return signIn
+    }
+
+    private fun keepACar() {
+        val kept =
+            CoroutineScope(
+                Dispatchers.Main.immediate,
+            ).async { KeptGarage(volan.context).use { putCars(listOf(Car("1", "Family car"))) } }
+        waitUntil("a car is kept") { kept.isCompleted }
+        assertEquals(listOf("garage"), volan.context.databaseList().filter { it == "garage" })
     }
 
     private fun signedIn(): SignIn {

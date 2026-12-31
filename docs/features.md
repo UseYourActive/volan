@@ -17,7 +17,7 @@ Everything on one page: what works today, what is being built, and what comes la
 | **Nothing typed is lost** | A form for something new is there again after the sign-in ran out |
 | **Everywhere** | English and Bulgarian, light and dark, phone and computer, and an icon on the home screen of a phone |
 
-**The Android app** can be [installed](how-to/install-the-app.md), but so far it has no pages for cars. Version 0.1.0 shows only its name; the next one can sign in with Google.
+**The Android app** can be [installed](how-to/install-the-app.md), but version 0.1.0 shows only its name. The next one signs in with Google and [shows what ends next over all cars](use-cases/see-what-ends-next.md), the cars, and the page of each car, also without a connection. Adding and changing something still needs the browser.
 
 ## Being built
 
@@ -28,7 +28,7 @@ Everything on one page: what works today, what is being built, and what comes la
 | What ends next over all cars, and reminders before it | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | What the car costs in all and for each kilometre; the service can do it, the page follows | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | Photos and PDFs of papers and bills | [#1](https://github.com/UseYourActive/volan/issues/1) |
-| The same in the Android app, readable without a connection, with alerts on the phone | [#2](https://github.com/UseYourActive/volan/issues/2) |
+| The rest in the Android app: adding and changing, papers, fuel and expenses of a car, and alerts on the phone | [#2](https://github.com/UseYourActive/volan/issues/2) |
 | Take over fuel and expenses from a spreadsheet, CarDiary or Drivvo | [#99](https://github.com/UseYourActive/volan/issues/99) |
 | Parking by SMS with zone and plate filled in | [#2](https://github.com/UseYourActive/volan/issues/2) |
 | Deadlines in the calendar you already use | [#99](https://github.com/UseYourActive/volan/issues/99) |

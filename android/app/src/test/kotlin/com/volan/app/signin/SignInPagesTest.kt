@@ -153,34 +153,6 @@ class SignInPagesTest {
     }
 
     @Test
-    fun aPersonWhoIsSignedInSeesTheirNameAndCanSignOut() {
-        page.show { SignedInPage(Step.SignedIn("Anna Schmidt"), {}, { done += "out" }) }
-        page.compose.onNodeWithText("Anna Schmidt").assertIsDisplayed()
-        page.compose.onNodeWithText("Sign out").performClick()
-        assertEquals(listOf("out"), done)
-    }
-
-    @Test
-    fun withoutAConnectionThePersonStaysSignedInAndCanTryAgain() {
-        page.show { SignedInPage(Step.SignedIn(problem = problem), { done += "again" }, {}) }
-        page.compose.onNodeWithText("You are signed in").assertIsDisplayed()
-        page.compose.onNodeWithText("Try again").performClick()
-        page.compose.onNodeWithText("Sign out").assertIsEnabled()
-        assertEquals(listOf("again"), done)
-    }
-
-    @Test
-    fun whileSigningInAndOutTheButtonIsOffAndThePageSaysWhatHappens() {
-        val step = mutableStateOf(Step.SignedIn(doing = Doing.SIGNING_IN))
-        page.show { SignedInPage(step.value, {}, {}) }
-        page.compose.onNodeWithText("Signing you in").assertIsDisplayed()
-        page.compose.onNodeWithText("Sign out").assertIsNotEnabled()
-        step.value = Step.SignedIn("Anna Schmidt", Doing.SIGNING_OUT)
-        page.compose.onNodeWithText("Signing out").assertIsDisplayed()
-        page.compose.onNodeWithText("Sign out").assertIsNotEnabled()
-    }
-
-    @Test
     fun everyControlHasANameAndIsHighEnough() {
         val before = Step.SignedOut(SERVER)
         val steps =
@@ -189,14 +161,13 @@ class SignInPagesTest {
                 Step.ChooseServer(SERVER, before, problem = problem) to 4,
                 before to 2,
                 Step.SignedOut(SERVER, SignedOutWhy.CLOSED, problem = problem) to 3,
-                Step.SignedIn("Anna Schmidt", problem = problem) to 2,
             )
         val shown = mutableStateOf<Step>(before)
         page.show {
             when (val step = shown.value) {
                 is Step.ChooseServer -> ServerPage(step, {}, {})
                 is Step.SignedOut -> WelcomePage(step, {}, {})
-                is Step.SignedIn -> SignedInPage(step, {}, {})
+                is Step.SignedIn -> error("Its pages have a test of their own")
             }
         }
         for ((step, count) in steps) {

@@ -16,7 +16,6 @@ import com.volan.app.shared.untilTheEnd
 import com.volan.app.signin.AddressFault
 import com.volan.app.signin.Doing
 import com.volan.app.signin.ServerPage
-import com.volan.app.signin.SignedInPage
 import com.volan.app.signin.SignedOutWhy
 import com.volan.app.signin.Step
 import com.volan.app.signin.WelcomePage
@@ -136,27 +135,14 @@ class PicturesTest(
     @Test
     fun welcomeOnlyHere() = picture.ofPage("page-welcome-only-here") { Welcome(Step.SignedOut(SERVER, SignedOutWhy.ONLY_HERE)) }
 
-    @Test
-    fun signedIn() = picture.ofPage("page-signed-in") { SignedIn(Step.SignedIn(PERSON)) }
-
-    @Test
-    fun signedInNoConnection() = picture.ofPage("page-signed-in-no-connection") { SignedIn(Step.SignedIn(problem = noConnection)) }
-
-    @Test
-    fun signedInSigningOut() = picture.ofPage("page-signed-in-signing-out") { SignedIn(Step.SignedIn(PERSON, Doing.SIGNING_OUT)) }
-
     @Composable
     private fun Server(step: Step.ChooseServer) = ServerPage(step, {}, {})
 
     @Composable
     private fun Welcome(step: Step.SignedOut) = WelcomePage(step, {}, {})
 
-    @Composable
-    private fun SignedIn(step: Step.SignedIn) = SignedInPage(step, {}, {})
-
     companion object {
         private const val SERVER = "https://volan.the-longest-name-of-a-family.example.com"
-        private const val PERSON = "Anna-Magdalena Schmidt-Oberhausen von der Langen Straße"
         private val noConnection = ApiProblem(OwnCode.NO_CONNECTION, againHelps = true)
         private val TODAY = LocalDate.of(2027, 2, 27)
 

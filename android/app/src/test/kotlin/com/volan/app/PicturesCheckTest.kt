@@ -21,7 +21,7 @@ class PicturesCheckTest {
     private val part = PartRule()
 
     @get:Rule
-    val picture = Pictures(Look.LARGE, part)
+    val picture = Pictures(Look.LARGE, part = part)
 
     @Test
     fun aTextThatIsCutOffIsNoticed() {

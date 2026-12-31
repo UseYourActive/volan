@@ -33,12 +33,17 @@ enum class Look(
     LARGE_BULGARIAN(language = "bg", letters = 2f),
 }
 
-/** Takes the pictures into `app/build/pictures`: `<name>-<look>.png`. */
+/**
+ * Takes the pictures into `app/build/pictures`: `<name>-<look>.png`.
+ *
+ * @param height of the phone in dp. A page that scrolls needs a higher one, so that all of it is in the picture and is checked
+ */
 class Pictures(
     private val look: Look,
+    private val height: Int = 844,
     private val part: PartRule =
         PartRule {
-            RuntimeEnvironment.setQualifiers("+${look.language}-w390dp-h844dp-${if (look.night) "night" else "notnight"}-xhdpi")
+            RuntimeEnvironment.setQualifiers("+${look.language}-w390dp-h${height}dp-${if (look.night) "night" else "notnight"}-xhdpi")
             RuntimeEnvironment.setFontScale(look.letters)
         },
 ) : TestRule by part {

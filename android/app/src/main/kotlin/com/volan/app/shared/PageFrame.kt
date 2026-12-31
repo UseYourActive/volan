@@ -75,7 +75,14 @@ fun PageFrame(
                         }
                     }
                     if (above != null) {
-                        item { Text(above, below, color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.titleLarge) }
+                        item {
+                            Text(
+                                above,
+                                below,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                style = MaterialTheme.typography.titleLarge,
+                            )
+                        }
                     }
                     if (top != null) item { Box(below) { top() } }
                     item { Text(title, below.semantics { heading() }, style = MaterialTheme.typography.headlineMedium) }

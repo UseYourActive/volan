@@ -162,7 +162,14 @@ class Garage(
     /** Shows the car [carId]. An answer for the one before is thrown away. */
     fun open(carId: String) {
         if (shownCar.value?.carId == carId) return
-        shownCar.value = OpenCar(carId, shownHome.value?.cars?.all?.find { it.carId == carId })
+        shownCar.value =
+            OpenCar(
+                carId,
+                shownHome.value
+                    ?.cars
+                    ?.all
+                    ?.find { it.carId == carId },
+            )
         readCar(carId)
     }
 
@@ -251,6 +258,12 @@ class Garage(
     ) {
         val readAt = clock.millis()
         val papers = deadlines.map(::papersOf)
+        kept.use {
+            cars.onSuccess { (all, next) -> replaceCars(all, Reading(Reading.CARS, readAt, next)) }
+            deadlines.onSuccess { said ->
+                replacePapers(papersOf(said), Reading(Reading.PAPERS, readAt), said.cars.map { it.carId.toString() })
+            }
+        }
         val before = shownHome.value ?: Home()
         shownHome.value =
             Home(
@@ -259,12 +272,6 @@ class Garage(
                 nextAfter = cars.fold({ it.second }, { before.nextAfter }),
                 reading = false,
             )
-        kept.use {
-            cars.onSuccess { (all, next) -> replaceCars(all, Reading(Reading.CARS, readAt, next)) }
-            deadlines.onSuccess { said ->
-                replacePapers(papersOf(said), Reading(Reading.PAPERS, readAt), said.cars.map { it.carId.toString() })
-            }
-        }
     }
 
     /** As many as were shown, so that nobody who scrolled far loses their place. */

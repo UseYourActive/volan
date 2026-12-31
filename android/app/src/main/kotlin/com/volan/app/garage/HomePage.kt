@@ -26,6 +26,7 @@ import androidx.compose.ui.semantics.semantics
 import com.volan.app.R
 import com.volan.app.api.ApiProblem
 import com.volan.app.api.sentence
+import com.volan.app.generated.garage.v1.models.PaperKind
 import com.volan.app.shared.Again
 import com.volan.app.shared.Empty
 import com.volan.app.shared.FineLine
@@ -294,9 +295,9 @@ private fun LazyListScope.carsOf(
 @StringRes
 private fun kindOf(paper: Paper) =
     when (paper.kind) {
-        "INSURANCE" -> R.string.paper_insurance // not shown: the word of the contract
-        "INSPECTION" -> R.string.paper_inspection // not shown: the word of the contract
-        "VIGNETTE" -> R.string.paper_vignette // not shown: the word of the contract
-        "TAX" -> R.string.paper_tax // not shown: the word of the contract
+        PaperKind.INSURANCE.value -> R.string.paper_insurance
+        PaperKind.INSPECTION.value -> R.string.paper_inspection
+        PaperKind.VIGNETTE.value -> R.string.paper_vignette
+        PaperKind.TAX.value -> R.string.paper_tax
         else -> R.string.paper_unknown
     }

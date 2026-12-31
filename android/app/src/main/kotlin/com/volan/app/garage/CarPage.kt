@@ -11,6 +11,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import com.volan.app.R
+import com.volan.app.generated.garage.v1.models.Fuel
 import com.volan.app.shared.Again
 import com.volan.app.shared.FineLine
 import com.volan.app.shared.ListRow
@@ -84,10 +85,10 @@ private fun valuesOf(car: Car): List<Pair<Int, Value>> =
 @StringRes
 private fun fuelOf(car: Car) =
     when (car.fuel) {
-        "PETROL" -> R.string.fuel_petrol // not shown: the word of the contract
-        "DIESEL" -> R.string.fuel_diesel // not shown: the word of the contract
-        "LPG" -> R.string.fuel_lpg // not shown: the word of the contract
-        "CNG" -> R.string.fuel_cng // not shown: the word of the contract
-        "ELECTRIC" -> R.string.fuel_electric // not shown: the word of the contract
+        Fuel.PETROL.value -> R.string.fuel_petrol
+        Fuel.DIESEL.value -> R.string.fuel_diesel
+        Fuel.LPG.value -> R.string.fuel_lpg
+        Fuel.CNG.value -> R.string.fuel_cng
+        Fuel.ELECTRIC.value -> R.string.fuel_electric
         else -> null
     }

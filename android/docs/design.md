@@ -17,6 +17,8 @@ The [design guide of the web client](../../web/docs/design.md) holds here too: t
 | `headline-medium` for the `h1` | [`PageFrame`](../app/src/main/kotlin/com/volan/app/shared/PageFrame.kt) |
 | `app-loading`, `app-problem`, `Confirm` | [`Loading`](../app/src/main/kotlin/com/volan/app/shared/Loading.kt), [`Problem`](../app/src/main/kotlin/com/volan/app/shared/Problem.kt), [`Confirm`](../app/src/main/kotlin/com/volan/app/shared/Confirm.kt) |
 | One sentence for an empty list | [`Empty`](../app/src/main/kotlin/com/volan/app/shared/Empty.kt), with the button that fills it |
+| `border-inline-start: var(--line-of-urgent)` and the large number | `urgentMark`, `LargeNumber` and `YearAhead` of [`Urgent`](../app/src/main/kotlin/com/volan/app/shared/Urgent.kt) |
+| A row with a fine line | [`ListRow` and `Sides`](../app/src/main/kotlin/com/volan/app/shared/Rows.kt), in a `PageFrame` with `rows = true` |
 | `Language.money` | [`money`](../app/src/main/kotlin/com/volan/app/shared/Words.kt), and `untilTheEnd` for days |
 | The choice of the language in the page | The settings of Android: Apps → Volan → Language, from Android 13 on. Android 12 only knows the language of the phone |
 
@@ -39,7 +41,7 @@ The [design guide of the web client](../../web/docs/design.md) holds here too: t
 ## A4. Colours of the phone
 
 - **A4.1** Colours never come from the wallpaper. *Check:* `SourcesTest`.
-- **A4.2** Only `MainButton` takes the accent by itself. Another place that D2.4 allows gets a part of its own in `shared/`, and `SourcesTest` names its file. *Check:* `SourcesTest`.
+- **A4.2** Only `MainButton` and the parts of `Urgent.kt` take the accent by themselves. Another place that D2.4 allows gets a part of its own in `shared/`, and `SourcesTest` names its file. *Check:* `SourcesTest`.
 
 ## A5. Letters
 

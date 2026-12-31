@@ -203,6 +203,8 @@ class KeptGarage(
         database?.close()
         database = null
         context.deleteDatabase(FILE)
+        // Room locks this one while it opens the other; Android does not know that they belong together
+        context.getDatabasePath("$FILE.lck").delete()
     }
 
     private companion object {
