@@ -4,7 +4,7 @@
 //   node tools/local/cluster.mjs test          the tests of all services through the gateway, and whether measuring and alarms work
 //   node tools/local/cluster.mjs fill 200      that many made-up cars; the member with the most is called anna
 //   node tools/local/cluster.mjs status        what runs, and what does not
-//   node tools/local/cluster.mjs token anna    a token for a member and customer; add "support" for the other role of the example
+//   node tools/local/cluster.mjs token anna    a token for a member; another role can stand behind the name
 //   node tools/local/cluster.mjs down          removes the cluster and its data
 // The parts of the project are folders of this repository, or repositories next to it (agents/repositories.json). One that is
 // missing is left out.
@@ -91,11 +91,11 @@ function signIn() {
   return { pem: key.export({ type: 'spki', format: 'pem' }), jwks: JSON.stringify({ keys: [{ ...key.export({ format: 'jwk' }), kid: 'local', use: 'sig', alg: 'RS256' }] }) };
 }
 
-/** Whoever is here is invited, so everybody is a member; the other role is for the example. */
-export function token(user, role = 'customer', now = Math.floor(Date.now() / 1000)) {
+/** Whoever is here is invited, so everybody is a member. */
+export function token(user, role = 'member', now = Math.floor(Date.now() / 1000)) {
   const part = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
   const text = `${part({ alg: 'RS256', typ: 'JWT', kid: 'local' })}.${part({
-    iss: 'https://local-identity', aud: NAME, sub: user, preferred_username: user, iat: now, exp: now + 3600, realm_access: { roles: [role, 'member'] },
+    iss: 'https://local-identity', aud: NAME, sub: user, preferred_username: user, iat: now, exp: now + 3600, realm_access: { roles: [role] },
   })}`;
   return `${text}.${sign('RSA-SHA256', Buffer.from(text), createPrivateKey(readFileSync(KEY))).toString('base64url')}`;
 }

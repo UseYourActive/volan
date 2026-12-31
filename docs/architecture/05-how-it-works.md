@@ -2,29 +2,45 @@
 
 What crosses more than one service. What happens inside one stands there.
 
-## A customer places an order
+## A member signs in
 
 ```mermaid
 sequenceDiagram
-  actor C as Customer
+  actor M as Member
   participant W as Web client
+  participant L as Sign-in
   participant G as Gateway
-  participant O as Orders
-  participant K as Catalog
-  participant Q as Events
-  participant S as Shipping
-  C->>W: "Place the order"
-  W->>G: order, token, key of this click
-  G->>O: the token is real
-  O->>K: what does it cost?
-  O->>O: saves order and event together
-  O-->>W: placed
-  O--)Q: order placed
-  Q--)S: send this
-  S--)Q: parcel sent
-  Q--)O: status "shipped"
+  participant S as Garage
+  M->>W: "Sign in"
+  W->>L: leads the member there
+  L-->>W: a code, and for it a token with the role "member"
+  W->>G: "your cars", with the token
+  G->>S: the token is real
+  S->>S: is it a member? which cars are theirs?
+  S-->>W: their cars, and nobody else's
 ```
 
-- **The answer gets lost:** the customer presses again, the key is the same, and the same order comes back.
+- **The account is not invited:** the sign-in gives no token, and the person can choose another account.
+- **The token has ended:** the client says so, and the member signs in again.
+- **The car belongs to somebody else:** the answer is the same as for a car that does not exist.
+
+## A member adds a car
+
+```mermaid
+sequenceDiagram
+  actor M as Member
+  participant W as Web client
+  participant G as Gateway
+  participant S as Garage
+  participant Q as Events
+  M->>W: "Add the car"
+  W->>G: car, token, key of this click
+  G->>S: the token is real
+  S->>S: saves car and event together
+  S-->>W: added
+  S--)Q: car added
+```
+
+- **The answer gets lost:** the member presses again, the key is the same, and the same car comes back.
 - **The queue is away:** the event waits in the database and is sent when the queue is back, in order.
-- **An event arrives twice:** the receiver knows its number and does nothing.
+- **An event arrives twice:** it has the same number, by which a receiver knows it. Nobody receives events yet.

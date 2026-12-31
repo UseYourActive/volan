@@ -22,7 +22,7 @@ Above about 300 ms people press the button twice.
 
 ## How it is measured
 
-`CarLoadTest` in `load-test`, one minute after a warm-up of ten seconds; the median of three runs counts. Until the example is gone, `OrderLoadTest` measures the same target with orders.
+`CarLoadTest` in `load-test`, one minute after a warm-up of ten seconds; the median of three runs counts.
 
 ## Result
 

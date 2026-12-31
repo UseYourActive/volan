@@ -1,6 +1,6 @@
 # volan
 
-Volan is one place for your cars: papers and costs, map and trips, navigation, alerts, and later the phone as a key. It is for its owner and the people they invite, on an Android phone, in the browser and on an iPhone. The whole project is in one repository. The example of the blueprint (orders of a shop) is still in the code until tickets replace it; what Volan becomes stands in [goals](docs/architecture/01-goals.md) and the [decisions](docs/decisions/README.md), and those win over the example.
+Volan is one place for your cars: papers and costs, map and trips, navigation, alerts, and later the phone as a key. It is for its owner and the people they invite, on an Android phone, in the browser and on an iPhone. The whole project is in one repository. What Volan becomes stands in [goals](docs/architecture/01-goals.md) and the [decisions](docs/decisions/README.md).
 
 **The repository is public.** A real position, number plate, VIN, name or paper never gets into code, tests, tickets, logs or pictures. Tests use made-up cars.
 
