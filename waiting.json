@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T04:57:12.565Z",
+  "at": "2026-12-31T04:58:06.160Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 30,
       "title": "Open a car and change it",
-      "kind": "pr",
-      "reason": "PR #172 waits for its checks",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run to repair failed checks",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,172,null,null,null,null,null]",
-      "since": "2026-12-31T04:57:12.565Z"
+      "state": "[\"no-free-place\",null,null,172,null,null,null,null,null]",
+      "since": "2026-12-31T04:58:06.160Z"
     },
     {
       "repo": "volan",
@@ -246,11 +246,13 @@
       "repo": "volan",
       "issue": 63,
       "title": "The app starts on an emulator in the checks",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,157,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T04:57:12.565Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #157",
+      "also": [
+        "PR #157 is being changed"
+      ],
+      "state": "[\"running\",null,null,157,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T04:58:06.160Z"
     },
     {
       "repo": "volan",
@@ -551,40 +553,40 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "same-file",
-      "reason": "same file as PR #170: `.github/dependabot.yml`",
+      "reason": "same file as PR #157: `agents/settings.json`",
       "also": [],
-      "state": "[\"same-file\",null,\".github/dependabot.yml\",170,null,null,null,null,null]",
-      "since": "2026-12-31T04:51:56.517Z"
+      "state": "[\"same-file\",null,\"agents/settings.json\",157,null,null,null,null,null]",
+      "since": "2026-12-31T04:58:06.160Z"
     },
     {
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "same-file",
-      "reason": "same file as PR #170: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",170,null,null,null,null,null]",
-      "since": "2026-12-31T04:51:56.517Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T04:58:06.160Z"
     },
     {
       "repo": "volan",
       "issue": 135,
       "title": "[deps] Keep jOOQ at 3.20.3 until quarkus-jooq moves (update to 3.20.21)",
-      "kind": "pr",
-      "reason": "PR #170 is approved and waits to be merged; 4 tickets wait for its files",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,170,null,null,null,null,null]",
-      "since": "2026-12-31T04:57:12.565Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T04:58:06.160Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T04:57:12.565Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T04:58:06.160Z"
     },
     {
       "repo": "volan",
@@ -620,11 +622,11 @@
       "repo": "volan",
       "issue": 147,
       "title": "[deps] Keep jOOQ at 3.20.3, the version quarkus-jooq 2.2.0 is paired with",
-      "kind": "same-file",
-      "reason": "same file as PR #170: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",170,null,null,null,null,null]",
-      "since": "2026-12-31T04:51:56.517Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T04:58:06.160Z"
     },
     {
       "repo": "volan",
@@ -670,11 +672,11 @@
       "repo": "volan",
       "issue": 167,
       "title": "[deps] Hold jOOQ at 3.20.3 until quarkus-jooq moves with it",
-      "kind": "same-file",
-      "reason": "same file as PR #170: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",170,null,null,null,null,null]",
-      "since": "2026-12-31T04:51:56.517Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T04:58:06.160Z"
     },
     {
       "repo": "volan",
