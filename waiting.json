@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T14:34:46.636Z",
+  "at": "2026-12-31T14:36:33.884Z",
   "limit": null,
   "tickets": [
     {
@@ -16,11 +16,11 @@
       "repo": "volan",
       "issue": 45,
       "title": "What ends next, over all cars",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "next",
+      "reason": "next: designer starts for its mockup",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T14:23:33.104Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"designer\",\"run\"]",
+      "since": "2026-12-31T14:36:33.884Z"
     },
     {
       "repo": "volan",
@@ -46,11 +46,11 @@
       "repo": "volan",
       "issue": 51,
       "title": "Pages for expenses and the service history",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #45: `web/src/app/app.routes.ts`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T14:23:33.104Z"
+      "state": "[\"same-file\",null,\"web/src/app/app.routes.ts\",null,45,null,null,null,null]",
+      "since": "2026-12-31T14:36:33.884Z"
     },
     {
       "repo": "volan",
@@ -66,11 +66,11 @@
       "repo": "volan",
       "issue": 55,
       "title": "Attachments: keep a photo or PDF of a paper or bill",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #45: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T14:23:33.104Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,45,null,null,null,null]",
+      "since": "2026-12-31T14:36:33.884Z"
     },
     {
       "repo": "volan",
@@ -311,31 +311,31 @@
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #45: `services/garage/assembly-kubernetes/overlays/prod/kustomization.yaml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T14:23:33.104Z"
+      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/overlays/prod/kustomization.yaml\",null,45,null,null,null,null]",
+      "since": "2026-12-31T14:36:33.884Z"
     },
     {
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #45: `services/garage/assembly-kubernetes/overlays/prod/settings.env`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T14:23:33.104Z"
+      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/overlays/prod/settings.env\",null,45,null,null,null,null]",
+      "since": "2026-12-31T14:36:33.884Z"
     },
     {
       "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #45: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T14:23:33.104Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,45,null,null,null,null]",
+      "since": "2026-12-31T14:36:33.884Z"
     },
     {
       "repo": "volan",
@@ -351,11 +351,11 @@
       "repo": "volan",
       "issue": 206,
       "title": "A valid token gets 503 quickly, not 401, while the keys of the sign-in are away",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #45: `services/garage/docs/requirements.md`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T14:23:33.104Z"
+      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",null,45,null,null,null,null]",
+      "since": "2026-12-31T14:36:33.884Z"
     },
     {
       "repo": "volan",
@@ -413,13 +413,11 @@
       "repo": "volan",
       "issue": 248,
       "title": "One analysis by SonarQube for the whole repository, with coverage",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #274",
-      "also": [
-        "PR #274 is being changed"
-      ],
-      "state": "[\"running\",null,null,274,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T14:34:46.636Z"
+      "kind": "pr",
+      "reason": "PR #274 is approved and waits to be merged; 3 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,274,null,null,null,null,null]",
+      "since": "2026-12-31T14:36:33.884Z"
     },
     {
       "repo": "volan",
@@ -455,11 +453,11 @@
       "repo": "volan",
       "issue": 285,
       "title": "Lists of car makes and models in the service",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #45: `services/garage/app/src/main/java/com/volan/garage/api/garage/v1/boundary/AlertSettingsResource.java`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T14:23:33.104Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/api/garage/v1/boundary/AlertSettingsResource.java\",null,45,null,null,null,null]",
+      "since": "2026-12-31T14:36:33.884Z"
     },
     {
       "repo": "volan",
@@ -485,11 +483,11 @@
       "repo": "volan",
       "issue": 291,
       "title": "Each kind of paper keeps details of its own, in the service",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #45: `services/garage/app/src/main/java/com/volan/garage/bm/paper/entity/PaperDetailsDO.java`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T14:31:27.024Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/paper/entity/PaperDetailsDO.java\",null,45,null,null,null,null]",
+      "since": "2026-12-31T14:36:33.884Z"
     },
     {
       "repo": "volan",
