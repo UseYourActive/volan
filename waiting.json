@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T01:20:11.532Z",
+  "at": "2026-12-31T01:21:29.549Z",
   "limit": null,
   "tickets": [
     {
@@ -608,21 +608,21 @@
       "repo": "volan",
       "issue": 91,
       "title": "Take the Quarkus security repair 3.40.2.1 now and hold Quarkus 4 until it has a long-term version",
-      "kind": "running",
-      "reason": "running: idea-judge",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"idea-judge\",null]",
-      "since": "2026-12-31T01:20:11.532Z"
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T01:21:29.549Z"
     },
     {
       "repo": "volan",
       "issue": 92,
       "title": "Let Dependabot also watch the images that run in the cluster",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "next",
+      "reason": "next: idea-judge starts for the idea judge",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T00:54:02.598Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"idea-judge\",\"run\"]",
+      "since": "2026-12-31T01:21:29.549Z"
     },
     {
       "repo": "volan",
