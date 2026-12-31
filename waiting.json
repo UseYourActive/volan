@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:40:03.706Z",
+  "at": "2026-12-31T02:42:18.936Z",
   "limit": null,
   "tickets": [
     {
@@ -94,23 +94,13 @@
     },
     {
       "repo": "volan",
-      "issue": 39,
-      "title": "Only invited people get in",
-      "kind": "pr",
-      "reason": "PR #126 is approved and waits to be merged; 5 tickets wait for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,126,null,null,null,null,null]",
-      "since": "2026-12-31T02:36:43.764Z"
-    },
-    {
-      "repo": "volan",
       "issue": 41,
       "title": "Start the whole project with Keycloak",
       "kind": "waits-for",
-      "reason": "waits for ticket #39, #29",
+      "reason": "waits for ticket #29",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[39,29],null,null,null]",
-      "since": "2026-12-31T02:32:03.033Z"
+      "state": "[\"waits-for\",null,null,null,null,[29],null,null,null]",
+      "since": "2026-12-31T02:42:18.936Z"
     },
     {
       "repo": "volan",
@@ -266,11 +256,11 @@
       "repo": "volan",
       "issue": 62,
       "title": "The empty Android app with its checks",
-      "kind": "same-file",
-      "reason": "same file as PR #126: `tools/ci/changed-parts.mjs`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/ci/changed-parts.mjs\",126,null,null,null,null,null]",
-      "since": "2026-12-31T02:19:53.653Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:42:18.936Z"
     },
     {
       "repo": "volan",
@@ -336,11 +326,11 @@
       "repo": "volan",
       "issue": 69,
       "title": "The played sign-in also serves the app",
-      "kind": "same-file",
-      "reason": "same file as PR #126: `web/localdeployment/stand-ins/login.mjs`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/login.mjs\",126,null,null,null,null,null]",
-      "since": "2026-12-31T02:19:53.653Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:42:18.936Z"
     },
     {
       "repo": "volan",
@@ -536,31 +526,21 @@
       "repo": "volan",
       "issue": 94,
       "title": "[deps] Keep @types/node at 24 in web while Node 24.15 is supported",
-      "kind": "same-file",
-      "reason": "same file as PR #130: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",130,null,null,null,null,null]",
-      "since": "2026-12-31T02:33:39.449Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 97,
-      "title": "Decide how events travel on the free server, before garage runs there",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T02:40:03.706Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:42:18.936Z"
     },
     {
       "repo": "volan",
       "issue": 105,
       "title": "A reload while the sign-in does not answer leaves an empty page",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T01:33:53.728Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T02:42:18.936Z"
     },
     {
       "repo": "volan",
@@ -608,11 +588,11 @@
       "repo": "volan",
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
-      "kind": "same-file",
-      "reason": "same file as ticket #112: `.github/workflows/build-garage.yml`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\".github/workflows/build-garage.yml\",null,112,null,null,null,null]",
-      "since": "2026-12-31T02:36:43.764Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:42:18.936Z"
     },
     {
       "repo": "volan",
@@ -636,16 +616,6 @@
     },
     {
       "repo": "volan",
-      "issue": 118,
-      "title": "[deps] Hold back Quarkus 4.0 and take the security patch 3.40.2.1 instead",
-      "kind": "pr",
-      "reason": "PR #130 is approved and waits to be merged; 4 tickets wait for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,130,null,null,null,null,null]",
-      "since": "2026-12-31T02:36:43.764Z"
-    },
-    {
-      "repo": "volan",
       "issue": 119,
       "title": "Use Quarkus 3.40.2.1, the security patch of the line we already use (io.quarkus.platform:quarkus-maven-plugin)",
       "kind": "idea",
@@ -658,11 +628,11 @@
       "repo": "volan",
       "issue": 120,
       "title": "[deps] Update WireMock and the Maven plugins, keep jOOQ at 3.20.3 until quarkus-jooq follows",
-      "kind": "same-kind",
-      "reason": "no files named, and a backend-developer is already at work",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-kind\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T02:32:03.033Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:42:18.936Z"
     },
     {
       "repo": "volan",
@@ -678,11 +648,11 @@
       "repo": "volan",
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
-      "kind": "same-file",
-      "reason": "same file as PR #130: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",130,null,null,null,null,null]",
-      "since": "2026-12-31T02:33:39.449Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:42:18.936Z"
     },
     {
       "repo": "volan",
@@ -708,41 +678,53 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "same-file",
-      "reason": "same file as PR #130: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",130,null,null,null,null,null]",
-      "since": "2026-12-31T02:34:43.231Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:42:18.936Z"
     },
     {
       "repo": "volan",
       "issue": 134,
       "title": "[deps] Update @types/node in web from 24.19.5 to 26.6.12",
-      "kind": "pr",
-      "reason": "PR #138 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,138,null,null,null,null,null]",
-      "since": "2026-12-31T02:39:05.943Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #138",
+      "also": [
+        "PR #138 is being changed"
+      ],
+      "state": "[\"running\",null,null,138,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T02:42:18.936Z"
     },
     {
       "repo": "volan",
       "issue": 135,
       "title": "[deps] Keep jOOQ at 3.20.3 until quarkus-jooq moves (update to 3.20.21)",
-      "kind": "same-file",
-      "reason": "same file as PR #130: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",130,null,null,null,null,null]",
-      "since": "2026-12-31T02:36:43.764Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:42:18.936Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "same-file",
-      "reason": "same file as ticket #125: `tools/checks/lib.mjs`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/checks/lib.mjs\",null,125,null,null,null,null]",
-      "since": "2026-12-31T02:39:05.943Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:42:18.936Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 139,
+      "title": "Decide how events travel on the free server",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
+      "also": [],
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:42:18.936Z"
     }
   ]
 }
