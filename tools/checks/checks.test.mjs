@@ -126,6 +126,28 @@ test('workflows: pinned, limited, nothing from strangers', () => {
   }, /:6 pin/, /:7 text/, /:8 npx/, /:9 .*curl/, /:10 a failure/, /permissions/, /build needs timeout/);
 });
 
+test('workflows: one job saves the Maven cache, and all have the same key', () => {
+  const java = (inputs) => `      - uses: actions/setup-java@${sha} # v6\n        with:\n          java-version: 25\n${inputs.map((l) => `          ${l}\n`).join('')}`;
+  const path = ['cache-dependency-path: |', '  **/pom.xml', '  a.yml'];
+  const saves = java(['cache: maven # saves', ...path]);
+  const reads = java(['cache: maven', 'cache-read-only: true', ...path]);
+  const a = '.github/workflows/a.yml';
+  const b = '.github/workflows/b.yml';
+  clean(workflows.check, { [a]: flow(saves + reads), [b]: flow(reads) });
+  // A single step, or none; caches of others and a comment do not count
+  clean(workflows.check, { [a]: flow(java(['cache: maven'])) });
+  clean(workflows.check, { [a]: flow(reads) });
+  clean(workflows.check, { [a]: flow(java([]) + java(['cache: gradle']) + java(['# cache: maven'])), [b]: flow(java(['cache: gradle'])) });
+  // Two in one workflow, two in two workflows, and every way to write it
+  broken(workflows.check, { [a]: flow(saves + saves) }, /a\.yml:11 2 steps save.*a\.yml:18/, /a\.yml:18 2 steps save.*a\.yml:11/);
+  broken(workflows.check, { [a]: flow(saves), [b]: flow(reads + saves) }, /a\.yml:11 2 steps save.*b\.yml:19/, /b\.yml:19 2 steps save.*a\.yml:11/);
+  broken(workflows.check, { [a]: flow(java(['cache: maven'])), [b]: flow(`      - uses: actions/setup-java@${sha} # v6\n        with: { cache: 'maven', cache-read-only: false }\n`) }, /a\.yml:11 2 steps save/, /b\.yml:9 2 steps save/);
+  broken(workflows.check, { [a]: flow(reads + reads) }, /a\.yml:11 no job saves/);
+  // The one that saves is right about the key, wherever it stands
+  broken(workflows.check, { [a]: flow(java(['cache: maven', 'cache-read-only: true', "cache-dependency-path: '**/pom.xml'"])), [b]: flow(reads + saves) }, /a\.yml:11 another cache-dependency-path than .*b\.yml:19/);
+  broken(workflows.check, { [a]: flow(saves + java(['cache: maven', 'cache-read-only: true'])) }, /a\.yml:18 another cache-dependency-path/);
+});
+
 test('held updates: a reason, an end and a ticket, and Dependabot knows', () => {
   const hold = { name: 'Lib 2', dependency: 'org.lib:*', versions: '>=2', reason: 'why', ticket: 5, until: { release: { repository: 'o/r', from: '4.0' } } };
   const files = (holds, ignored = "      - dependency-name: 'org.lib:*'\n") => ({ 'agents/held-updates.json': JSON.stringify(holds), '.github/dependabot.yml': ignored });

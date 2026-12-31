@@ -223,3 +223,12 @@ test('a report of Gradle names the Kotlin file with its line', (t) => {
   assert.deepEqual(tests.map((x) => [x.tool, x.file, x.line]), [
     ['kotlin', 'android/app/src/test/kotlin/a/b/PageTest.kt', null], ['kotlin', 'android/app/src/test/kotlin/a/b/PageTest.kt', 7]]);
 });
+
+test('a report from the emulator names the file in androidTest', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'emulator-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const reports = join(dir, 'android/app/build/outputs/androidTest-results/connected/shrunk');
+  mkdirSync(reports, { recursive: true });
+  writeFileSync(join(reports, 'TEST-volan(AVD) - 17.xml'), '<testsuites><testsuite name="a.b.StartTest"><testcase name="starts" classname="a.b.StartTest"/></testsuite></testsuites>');
+  assert.deepEqual(collect([reports], dir).tests.map((x) => [x.tool, x.file]), [['kotlin', 'android/app/src/androidTest/kotlin/a/b/StartTest.kt']]);
+});

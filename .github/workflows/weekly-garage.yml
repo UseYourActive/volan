@@ -26,6 +26,10 @@ jobs:
           distribution: temurin
           java-version: 25
           cache: maven
+          cache-read-only: true
+          cache-dependency-path: |
+            **/pom.xml
+            .github/workflows/build-garage.yml
       - name: The libraries of this repository
         run: |
           mvn -B -ntp -q -f ../../commons/pom.xml install -DskipTests
@@ -53,6 +57,10 @@ jobs:
           distribution: temurin
           java-version: 25
           cache: maven
+          cache-read-only: true
+          cache-dependency-path: |
+            **/pom.xml
+            .github/workflows/build-garage.yml
       - name: The libraries of this repository
         run: |
           mvn -B -ntp -q -f ../../commons/pom.xml install -DskipTests

@@ -22,13 +22,19 @@ jobs:
         with:
           distribution: temurin
           java-version: 25
-          cache: maven
+          cache: maven # the only job that saves it: it fetches everything the others need
+          cache-dependency-path: |
+            **/pom.xml
+            .github/workflows/build-garage.yml
       - name: The libraries of this repository
         run: |
           mvn -B -ntp -q -f ../../commons/pom.xml install -DskipTests
           mvn -B -ntp -q -f ../../test-data-generator/pom.xml install -DskipTests
       - name: Build and test
         run: mvn -B -ntp verify
+      - name: Fetch PIT for the cache
+        # Nothing here uses it, but the jobs that put mistakes into the code find it in the cache
+        run: mvn -B -ntp -N org.pitest:pitest-maven:help
       - name: Results of the tests
         if: always()
         run: find . -type d -name surefire-reports -print0 | xargs -0 node ../../tools/ci/test-report.mjs --job garage-test
@@ -64,6 +70,10 @@ jobs:
           distribution: temurin
           java-version: 25
           cache: maven
+          cache-read-only: true
+          cache-dependency-path: |
+            **/pom.xml
+            .github/workflows/build-garage.yml
       - name: The libraries of this repository
         run: |
           mvn -B -ntp -q -f ../../commons/pom.xml install -DskipTests
@@ -88,6 +98,10 @@ jobs:
           distribution: temurin
           java-version: 25
           cache: maven
+          cache-read-only: true
+          cache-dependency-path: |
+            **/pom.xml
+            .github/workflows/build-garage.yml
       - name: The libraries of this repository
         run: |
           mvn -B -ntp -q -f ../../commons/pom.xml install -DskipTests
