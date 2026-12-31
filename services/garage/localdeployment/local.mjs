@@ -21,12 +21,17 @@ const compose = (...args) => execFileSync('docker', ['compose', '-f', join(here,
 
 /** A key of this computer only. It is made once, never leaves the folder .local and is not in Git. */
 function makeKey() {
-  if (existsSync(KEY)) return;
   mkdirSync(join(here, '.local', 'keys'), { recursive: true });
   const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+  try {
+    // Writes only when there is none, in one step
+    writeFileSync(KEY, privateKey.export({ type: 'pkcs8', format: 'pem' }), { mode: 0o600, flag: 'wx' });
+  } catch (error) {
+    if (error.code === 'EEXIST') return;
+    throw error;
+  }
   const jwk = createPublicKey(privateKey).export({ format: 'jwk' });
   writeFileSync(join(here, '.local', 'keys', 'keys.json'), JSON.stringify({ keys: [{ ...jwk, kid: 'local', use: 'sig', alg: 'RS256' }] }));
-  writeFileSync(KEY, privateKey.export({ type: 'pkcs8', format: 'pem' }), { mode: 0o600 });
 }
 
 /** Whoever is here is invited, so everybody is a member. */
