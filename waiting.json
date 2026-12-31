@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:43:41.955Z",
+  "at": "2026-12-31T17:44:55.023Z",
   "limit": null,
   "tickets": [
     {
@@ -368,13 +368,11 @@
       "repo": "volan",
       "issue": 285,
       "title": "Lists of car makes and models in the service",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #309",
-      "also": [
-        "PR #309 is being changed"
-      ],
-      "state": "[\"running\",null,null,309,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T17:42:52.016Z"
+      "kind": "pr",
+      "reason": "PR #309 is approved and waits to be merged; 8 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,309,null,null,null,null,null]",
+      "since": "2026-12-31T17:44:55.023Z"
     },
     {
       "repo": "volan",
@@ -460,11 +458,11 @@
       "repo": "volan",
       "issue": 298,
       "title": "The colours, the type and the distances of the new look, for the web client and the app",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T17:37:09.534Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T17:44:55.023Z"
     },
     {
       "repo": "volan",
@@ -672,11 +670,11 @@
       "repo": "volan",
       "issue": 335,
       "title": "May I drive in? Low-emission zones, first Sofia",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T17:43:41.955Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T17:44:55.023Z"
     },
     {
       "repo": "volan",
