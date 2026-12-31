@@ -41,12 +41,53 @@ function jobs(text) {
   return result;
 }
 
+/** The value of an input of a step: `key: value`, alone on its line or in braces, or a list below `key: |`, on one line. */
+function input(step, key) {
+  const block = new RegExp(`^( *)(?:- )?${key}:\\s*[|>][-+]?\\s*(?:#.*)?\\n((?:\\1 +\\S.*\\n|\\s*\\n)*)`, 'm').exec(step);
+  if (block) return block[2].trim().split(/\s*\n\s*/).join(' ');
+  const value = new RegExp(`(?:^|[{,]) *${key}: *('[^'\\n]*'|"[^"\\n]*"|[^\\s,}#]+)`, 'm').exec(step)?.[1];
+  return value?.replace(/^(['"])(.*)\1$/, '$2');
+}
+
+/** The steps that use the Maven cache of setup-java, with the line, whether they save it, and the files of its key. */
+function mavenCaches(file, text) {
+  const lines = text.split('\n');
+  return lines.flatMap((line, i) => {
+    const dash = /^( *)- /.exec(line)?.[1].length;
+    if (dash === undefined) return [];
+    let to = i + 1;
+    while (to < lines.length && (!lines[to].trim() || lines[to].search(/\S/) > dash)) to++;
+    const step = `${lines.slice(i, to).filter((l) => !/^\s*#/.test(l)).join('\n')}\n`;
+    if (!/^ *(?:- )?uses:\s*['"]?actions\/setup-java@/m.test(step) || input(step, 'cache') !== 'maven') return [];
+    const at = lines.slice(i, to).findIndex((l) => !/^\s*#/.test(l) && /\bcache:/.test(l));
+    return [{ file, line: i + at + 1, saves: input(step, 'cache-read-only') !== 'true', path: input(step, 'cache-dependency-path') ?? '' }];
+  });
+}
+
+/**
+ * All steps share one Maven cache, and the first to save it wins. So one job that fetches everything saves, the others
+ * only read, and all have the same key.
+ */
+function cacheProblems(steps) {
+  if (steps.length < 2) return [];
+  const saving = steps.filter((s) => s.saves);
+  const place = (s) => `${s.file}:${s.line}`;
+  const [model] = saving.length ? saving : steps;
+  return [
+    ...(saving.length > 1 ? saving : []).map((s) => ({ file: s.file, line: s.line, text: `${saving.length} steps save the Maven cache (another one: ${place(saving.find((o) => o !== s))}), and the first wins: only the job that fetches everything may; the others need cache-read-only: true` })),
+    ...(saving.length ? [] : [{ file: model.file, line: model.line, text: 'no job saves the Maven cache, so every job downloads: the one that fetches everything goes without cache-read-only' }]),
+    ...steps.filter((s) => s.path !== model.path).map((s) => ({ file: s.file, line: s.line, text: `another cache-dependency-path than ${place(model)} gives another key, and nothing is found: use the same` })),
+  ];
+}
+
 export function check(root) {
   const all = files(root, /^\.github\/(workflows\/[^/]+|actions\/.+\/action)\.ya?ml$/);
   if (!all.length) return { skipped: 'no pipelines' };
   const problems = [];
+  const caches = [];
   for (const file of all) {
     const text = read(root, file) ?? '';
+    caches.push(...mavenCaches(file, text));
     text.split('\n').forEach((line, i) => {
       if (/^\s*#/.test(line)) return;
       for (const [pattern, why, allowed] of LINE_RULES) {
@@ -60,5 +101,5 @@ export function check(root) {
       if (!/^ {4}uses:/m.test(job.text) && !/^ {4}timeout-minutes:/m.test(job.text)) problems.push({ file, line: job.line, text: `the job ${job.name} needs timeout-minutes, or a hanging step runs for hours` });
     }
   }
-  return { problems, looked: all.length };
+  return { problems: [...problems, ...cacheProblems(caches)], looked: all.length };
 }
