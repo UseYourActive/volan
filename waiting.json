@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T21:10:08.869Z",
+  "at": "2026-12-31T21:11:12.079Z",
   "limit": null,
   "tickets": [
     {
@@ -74,23 +74,13 @@
     },
     {
       "repo": "volan",
-      "issue": 68,
-      "title": "Keycloak knows the app",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T21:10:08.869Z"
-    },
-    {
-      "repo": "volan",
       "issue": 71,
       "title": "The app shows what ends next and the cars, also without a connection",
       "kind": "waits-for",
-      "reason": "waits for ticket #68, #45",
+      "reason": "waits for ticket #45",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[68,45],null,null,null]",
-      "since": "2026-12-31T19:18:23.089Z"
+      "state": "[\"waits-for\",null,null,null,null,[45],null,null,null]",
+      "since": "2026-12-31T21:11:12.079Z"
     },
     {
       "repo": "volan",
@@ -872,11 +862,11 @@
       "repo": "volan",
       "issue": 403,
       "title": "Signing out of the app ends its lasting session at Keycloak, also for a copied token",
-      "kind": "waits-for",
-      "reason": "waits for ticket #68",
+      "kind": "same-file",
+      "reason": "same file as PR #386: `web/localdeployment/stand-ins/login.mjs`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[68],null,null,null]",
-      "since": "2026-12-31T20:06:15.564Z"
+      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/login.mjs\",386,null,null,null,null,null]",
+      "since": "2026-12-31T21:11:12.079Z"
     },
     {
       "repo": "volan",
