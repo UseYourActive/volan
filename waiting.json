@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T13:45:53.409Z",
+  "at": "2026-12-31T13:46:38.525Z",
   "limit": null,
   "tickets": [
     {
@@ -68,14 +68,14 @@
       "repo": "volan",
       "issue": 52,
       "title": "What a car costs: totals and cost per kilometre in the service",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #277",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,277,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T13:45:53.409Z"
+      "state": "[\"running\",null,null,277,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T13:46:38.525Z"
     },
     {
       "repo": "volan",
@@ -423,11 +423,13 @@
       "repo": "volan",
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
-      "kind": "next",
-      "reason": "next: frontend-developer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,276,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T13:45:53.409Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #276",
+      "also": [
+        "PR #276 is being changed"
+      ],
+      "state": "[\"running\",null,null,276,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T13:46:38.525Z"
     },
     {
       "repo": "volan",
