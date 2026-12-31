@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:12:51.415Z",
+  "at": "2026-12-31T10:13:38.523Z",
   "limit": null,
   "tickets": [
     {
@@ -47,10 +47,10 @@
       "issue": 43,
       "title": "Papers of a car in the service",
       "kind": "same-file",
-      "reason": "same file as ticket #48: `services/garage/db-migration/common`",
+      "reason": "same file as PR #222: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",null,48,null,null,null,null]",
-      "since": "2026-12-31T10:12:51.415Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",222,null,null,null,null,null]",
+      "since": "2026-12-31T10:13:38.523Z"
     },
     {
       "repo": "volan",
@@ -96,11 +96,11 @@
       "repo": "volan",
       "issue": 48,
       "title": "Fuel and consumption in the service",
-      "kind": "next",
-      "reason": "next: domain-specialist starts to start",
+      "kind": "running",
+      "reason": "running: domain-specialist",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"domain-specialist\",\"run\"]",
-      "since": "2026-12-31T10:12:51.415Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"domain-specialist\",null]",
+      "since": "2026-12-31T10:13:38.523Z"
     },
     {
       "repo": "volan",
@@ -117,10 +117,10 @@
       "issue": 50,
       "title": "Expenses and service history in the service",
       "kind": "same-file",
-      "reason": "same file as ticket #48: `services/garage/db-migration/common`",
+      "reason": "same file as PR #222: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",null,48,null,null,null,null]",
-      "since": "2026-12-31T10:12:51.415Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",222,null,null,null,null,null]",
+      "since": "2026-12-31T10:13:38.523Z"
     },
     {
       "repo": "volan",
@@ -189,11 +189,11 @@
       "repo": "volan",
       "issue": 67,
       "title": "Calls of the app are generated from the contract",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as PR #222: `web/src/app/core/api/api.ts`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T10:12:51.415Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",222,null,null,null,null,null]",
+      "since": "2026-12-31T10:13:38.523Z"
     },
     {
       "repo": "volan",
@@ -411,21 +411,21 @@
       "repo": "volan",
       "issue": 110,
       "title": "Keep a new car that was typed when the sign-in runs out",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as PR #222: `web/src/app/core/sign-in/sign-in.spec.ts`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T10:12:51.415Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/sign-in/sign-in.spec.ts\",222,null,null,null,null,null]",
+      "since": "2026-12-31T10:13:38.523Z"
     },
     {
       "repo": "volan",
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as PR #222: `tools/local/cluster.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T10:12:51.415Z"
+      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",222,null,null,null,null,null]",
+      "since": "2026-12-31T10:13:38.523Z"
     },
     {
       "repo": "volan",
@@ -441,41 +441,41 @@
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as PR #222: `services/garage/load-test/src/test/java/com/volan/garage/load/OrderLoadTest.java`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T10:12:51.415Z"
+      "state": "[\"same-file\",null,\"services/garage/load-test/src/test/java/com/volan/garage/load/OrderLoadTest.java\",222,null,null,null,null,null]",
+      "since": "2026-12-31T10:13:38.523Z"
     },
     {
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
       "kind": "same-file",
-      "reason": "same file as ticket #48: `services/garage/db-migration/common/V002.00__outbox_and_inbox.sql`",
+      "reason": "same file as PR #222: `services/garage/assembly-kubernetes/overlays/prod/settings.env`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common/V002.00__outbox_and_inbox.sql\",null,48,null,null,null,null]",
-      "since": "2026-12-31T10:12:51.415Z"
+      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/overlays/prod/settings.env\",222,null,null,null,null,null]",
+      "since": "2026-12-31T10:13:38.523Z"
     },
     {
       "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
       "kind": "same-file",
-      "reason": "same file as ticket #48: `api-gateway/routes.json`",
+      "reason": "same file as PR #222: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,48,null,null,null,null]",
-      "since": "2026-12-31T10:12:51.415Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",222,null,null,null,null,null]",
+      "since": "2026-12-31T10:13:38.523Z"
     },
     {
       "repo": "volan",
       "issue": 153,
       "title": "Values of Google that come later reach the Keycloak on the laptop",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as PR #222: `tools/local/cluster.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T10:12:51.415Z"
+      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",222,null,null,null,null,null]",
+      "since": "2026-12-31T10:13:38.523Z"
     },
     {
       "repo": "volan",
@@ -504,20 +504,20 @@
       "issue": 206,
       "title": "A valid token gets 503 quickly, not 401, while the keys of the sign-in are away",
       "kind": "same-file",
-      "reason": "same file as ticket #48: `services/garage/docs/requirements.md`",
+      "reason": "same file as PR #222: `services/garage/app/src/test/java/com/volan/garage/testing/CatalogStandIn.java`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",null,48,null,null,null,null]",
-      "since": "2026-12-31T10:12:51.415Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/test/java/com/volan/garage/testing/CatalogStandIn.java\",222,null,null,null,null,null]",
+      "since": "2026-12-31T10:13:38.523Z"
     },
     {
       "repo": "volan",
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as PR #222: `web/README.md`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T10:12:51.415Z"
+      "state": "[\"same-file\",null,\"web/README.md\",222,null,null,null,null,null]",
+      "since": "2026-12-31T10:13:38.523Z"
     }
   ]
 }
