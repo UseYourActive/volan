@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T00:21:54.428Z",
+  "at": "2026-12-31T00:26:03.405Z",
   "limit": null,
   "tickets": [
     {
@@ -21,6 +21,26 @@
       "also": [],
       "state": "[\"idea\",null,null,null,null,null,null,null,null]",
       "since": "2026-12-31T00:20:57.450Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 24,
+      "title": "[deps] PostgreSQL 17 to 19 in all four places, not only in the compose file",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:26:03.405Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 25,
+      "title": "[deps] Hold mermaid at 11 until vitepress-plugin-mermaid supports 12 or later",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:26:03.405Z"
     }
   ]
 }
