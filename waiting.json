@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T21:23:33.514Z",
+  "at": "2026-12-31T21:24:55.489Z",
   "limit": null,
   "tickets": [
     {
@@ -36,23 +36,13 @@
     },
     {
       "repo": "volan",
-      "issue": 51,
-      "title": "Pages for expenses and the service history",
-      "kind": "pr",
-      "reason": "PR #398 is approved and waits to be merged; 3 tickets wait for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,398,null,null,null,null,null]",
-      "since": "2026-12-31T21:08:10.793Z"
-    },
-    {
-      "repo": "volan",
       "issue": 53,
       "title": "Page: what the car costs",
-      "kind": "waits-for",
-      "reason": "waits for ticket #51",
+      "kind": "same-file",
+      "reason": "same file as PR #404: `web/src/styles.scss`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[51],null,null,null]",
-      "since": "2026-12-31T19:18:23.089Z"
+      "state": "[\"same-file\",null,\"web/src/styles.scss\",404,null,null,null,null,null]",
+      "since": "2026-12-31T21:24:55.489Z"
     },
     {
       "repo": "volan",
@@ -69,10 +59,10 @@
       "issue": 56,
       "title": "Add and open attachments in the client",
       "kind": "waits-for",
-      "reason": "waits for ticket #55, #51",
+      "reason": "waits for ticket #55",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[55,51],null,null,null]",
-      "since": "2026-12-31T14:20:53.031Z"
+      "state": "[\"waits-for\",null,null,null,null,[55],null,null,null]",
+      "since": "2026-12-31T21:24:55.489Z"
     },
     {
       "repo": "volan",
@@ -381,7 +371,7 @@
       "issue": 299,
       "title": "A menu at the side or at the bottom, and a page for signing in, in the new look",
       "kind": "pr",
-      "reason": "PR #404 is approved and waits to be merged; 2 tickets wait for its files",
+      "reason": "PR #404 is approved and waits to be merged; 3 tickets wait for its files",
       "also": [],
       "state": "[\"pr\",\"approved\",null,404,null,null,null,null,null]",
       "since": "2026-12-31T21:05:43.310Z"
@@ -591,10 +581,10 @@
       "issue": 343,
       "title": "Take over expenses, service history and papers from a CSV file",
       "kind": "waits-for",
-      "reason": "waits for ticket #340, #342, #51",
+      "reason": "waits for ticket #340, #342",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[340,342,51],null,null,null]",
-      "since": "2026-12-31T17:12:44.803Z"
+      "state": "[\"waits-for\",null,null,null,null,[340,342],null,null,null]",
+      "since": "2026-12-31T21:24:55.489Z"
     },
     {
       "repo": "volan",
@@ -721,10 +711,10 @@
       "issue": 362,
       "title": "A shared car in the web client: what one may do, and who made an entry",
       "kind": "waits-for",
-      "reason": "waits for ticket #361, #51",
+      "reason": "waits for ticket #361",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[361,51],null,null,null]",
-      "since": "2026-12-31T17:37:09.534Z"
+      "state": "[\"waits-for\",null,null,null,null,[361],null,null,null]",
+      "since": "2026-12-31T21:24:55.489Z"
     },
     {
       "repo": "volan",
