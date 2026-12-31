@@ -108,6 +108,7 @@
   "roles": {
     "realm": [
       { "name": "member", "description": "Somebody who was invited" },
+      { "name": "events-reader", "description": "A service of ours that reads the events of other services. No person has it" },
       { "name": "default-roles-volan", "description": "What everybody gets: nothing in Volan, only what Keycloak adds for its own account pages. An invitation gives the role member" }
     ]
   },
@@ -199,15 +200,42 @@
       "defaultClientScopes": ["basic", "kc-admin-api"],
       "optionalClientScopes": []
     },
+    {
+      "clientId": "trips",
+      "name": "The service trips: reads the events of other services",
+      "protocol": "openid-connect",
+      "enabled": "${TRIPS_ENABLED:false}",
+      "publicClient": false,
+      "secret": "${TRIPS_CLIENT_SECRET}",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "fullScopeAllowed": false,
+      "attributes": { "backchannel.logout.session.required": "true", "backchannel.logout.revoke.offline.tokens": "false", "post.logout.redirect.uris": "+" },
+      "defaultClientScopes": ["basic"],
+      "optionalClientScopes": [],
+      "protocolMappers": [
+        {
+          "name": "audience", "protocol": "openid-connect", "protocolMapper": "oidc-audience-mapper",
+          "config": { "included.custom.audience": "volan", "access.token.claim": "true", "id.token.claim": "false", "introspection.token.claim": "true" }
+        },
+        {
+          "name": "roles", "protocol": "openid-connect", "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": { "claim.name": "realm_access.roles", "jsonType.label": "String", "multivalued": "true", "access.token.claim": "true", "id.token.claim": "false", "introspection.token.claim": "true" }
+        }
+      ]
+    },
     { "clientId": "admin-cli", "name": "Not used here", "enabled": false, "publicClient": true, "standardFlowEnabled": false, "directAccessGrantsEnabled": false }
   ],
-  "scopeMappings": [{ "client": "web", "roles": ["member"] }],
+  "scopeMappings": [{ "client": "web", "roles": ["member"] }, { "client": "trips", "roles": ["events-reader"] }],
   "clientScopeMappings": { "realm-management": [{ "client": "invitations", "roles": ["manage-users"] }] },
   "users": [
     {
       "username": "service-account-invitations", "enabled": true, "serviceAccountClientId": "invitations",
       "clientRoles": { "realm-management": ["manage-users"] }
-    }
+    },
+    { "username": "service-account-trips", "enabled": true, "serviceAccountClientId": "trips", "realmRoles": ["events-reader"] }
   ],
   "components": {
     "org.keycloak.keys.KeyProvider": [

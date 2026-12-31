@@ -5,25 +5,44 @@ import { createServer } from 'node:http';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { played } from './try.mjs';
-import { decide, giveValues, valuesOf, wantedOf } from './values.mjs';
+import { decide, giveValues, readerOf, valuesOf, wantedOf } from './values.mjs';
 
 const realm = JSON.parse(readFileSync(new URL('../../sign-in/base/realm-volan.json', import.meta.url), 'utf8'));
 const env = {
   SIGN_IN_ADDRESS: 'http://k/', ADMIN_CLIENT_ID: 'temporary', ADMIN_CLIENT_SECRET: 'secret-of-admin',
-  GOOGLE_CLIENT_ID: 'new-id', GOOGLE_CLIENT_SECRET: 'secret-of-google', INVITE_CLIENT_SECRET: 'secret-of-invite',
+  GOOGLE_CLIENT_ID: 'new-id', GOOGLE_CLIENT_SECRET: 'secret-of-google', INVITE_CLIENT_SECRET: 'secret-of-invite', TRIPS_CLIENT_SECRET: 'secret-of-trips',
 };
 const MAPPERS = realm.identityProviderMappers.map((m) => m.name);
 const PROVIDERS = '/volan/identity-provider/instances';
 
+const READER = { id: 'r', name: 'events-reader' };
+const EVERYBODY = { id: 'd', name: 'default-roles-volan' };
+/** What a realm has of the reader `trips`: everything, or with `changes` less of it. */
+const withTrips = (changes = {}) => ({ role: READER, client: { id: 'c', clientId: 'trips', secret: 'old', enabled: false, name: 'kept' }, scope: [READER], roles: [READER], ...changes });
+const withoutTrips = { role: null, client: null, scope: [], roles: [] };
+const CLIENT = '/volan/clients/c';
+const ACCOUNT = '/volan/users/s/role-mappings/realm';
+
 /** Plays Keycloak with a state, as far as the script needs it. `faults` has answers for "METHOD path" instead of the right one. */
-function keycloak({ provider = null, mappers = [], faults = {} } = {}) {
-  const here = { provider, mappers: [...mappers], invitations: { id: 'i', clientId: 'invitations', secret: 'old', enabled: false, name: 'kept' }, temporary: true, tokens: 0 };
+function keycloak({ provider = null, mappers = [], trips = withTrips(), faults = {} } = {}) {
+  const here = { trips: { ...trips }, provider, mappers: [...mappers], invitations: { id: 'i', clientId: 'invitations', secret: 'old', enabled: false, name: 'kept' }, temporary: true, tokens: 0 };
   const asked = [];
   const answer = (method, path, body) => {
     const ok = (value) => [200, value];
     switch (`${method} ${path}`) {
       case 'GET /volan/clients?clientId=invitations': return ok([here.invitations]);
       case 'PUT /volan/clients/i': here.invitations = body; return [204];
+      case 'GET /volan/roles/events-reader': return here.trips.role ? ok(here.trips.role) : [404, {}];
+      case 'POST /volan/roles': here.trips.role = { ...body, id: 'r' }; return [201];
+      case 'GET /volan/clients?clientId=trips': return ok(here.trips.client ? [here.trips.client] : []);
+      case 'POST /volan/clients': here.trips.client = { ...body, id: 'c' }; here.trips.roles = [EVERYBODY]; return [201]; // as the real one does
+      case `PUT ${CLIENT}`: here.trips.client = body; return [204];
+      case `GET ${CLIENT}/scope-mappings/realm`: return ok(here.trips.scope);
+      case `POST ${CLIENT}/scope-mappings/realm`: here.trips.scope = [...here.trips.scope, ...body]; return [204];
+      case `GET ${CLIENT}/service-account-user`: return ok({ id: 's' });
+      case `GET ${ACCOUNT}`: return ok(here.trips.roles);
+      case `POST ${ACCOUNT}`: here.trips.roles = [...here.trips.roles, ...body]; return [204];
+      case `DELETE ${ACCOUNT}`: here.trips.roles = here.trips.roles.filter((r) => !body.some((b) => b.id === r.id)); return [204];
       case `GET ${PROVIDERS}/google`: return here.provider ? ok(here.provider) : [404, {}];
       case `GET ${PROVIDERS}/google/mappers`: return ok(here.mappers);
       case `PUT ${PROVIDERS}/google`: here.provider = body; return [204];
@@ -77,7 +96,7 @@ test('the kind of the provider decides whether it is changed or takes the place 
 test('another kind of provider: remove, end the sessions, make, four mappers, the client, and at the end the administrator', async () => {
   const { here, changes, run } = keycloak(fromPlayed());
   await run();
-  assert.deepEqual(changes(), [`DELETE ${PROVIDERS}/google`, 'POST /volan/logout-all', `POST ${PROVIDERS}`, ...Array(4).fill(`POST ${PROVIDERS}/google/mappers`), 'PUT /volan/clients/i', 'DELETE /master/clients/t']);
+  assert.deepEqual(changes(), [`DELETE ${PROVIDERS}/google`, 'POST /volan/logout-all', `POST ${PROVIDERS}`, ...Array(4).fill(`POST ${PROVIDERS}/google/mappers`), 'PUT /volan/clients/i', `PUT ${CLIENT}`, 'DELETE /master/clients/t']);
   assert.deepEqual([here.provider.providerId, here.provider.config.clientId, here.provider.config.issuer], ['google', 'new-id', undefined]);
   assert.deepEqual(here.invitations, { id: 'i', clientId: 'invitations', secret: 'secret-of-invite', enabled: true, name: 'kept' });
   assert.equal(here.temporary, false);
@@ -86,7 +105,7 @@ test('another kind of provider: remove, end the sessions, make, four mappers, th
 test('the same kind of provider is changed in its place, so the links of people stay', async () => {
   const { here, changes, run } = keycloak(fromGoogle());
   await run();
-  assert.deepEqual(changes(), [`PUT ${PROVIDERS}/google`, 'PUT /volan/clients/i', 'DELETE /master/clients/t']);
+  assert.deepEqual(changes(), [`PUT ${PROVIDERS}/google`, 'PUT /volan/clients/i', `PUT ${CLIENT}`, 'DELETE /master/clients/t']);
   assert.deepEqual([here.provider.internalId, here.provider.config.clientId], ['n', 'new-id']);
 });
 
@@ -130,6 +149,71 @@ test('whatever call fails: the step is named, without a secret or the answer, an
       assert.equal(here.temporary, false, call);
     }
   }
+});
+
+const complete = ({ trips }) => [trips.role?.name, trips.client?.secret, trips.client?.enabled, trips.scope.map((r) => r.name), trips.roles.map((r) => r.name)];
+const COMPLETE = ['events-reader', 'secret-of-trips', true, ['events-reader'], ['events-reader']];
+
+test('a realm without the role and the client trips gets both as the realm file has them', async () => {
+  const { here, changes, run } = keycloak({ ...fromGoogle(), trips: withoutTrips });
+  const said = await run();
+  assert.deepEqual(changes(), [
+    `PUT ${PROVIDERS}/google`, 'PUT /volan/clients/i', 'POST /volan/roles', 'POST /volan/clients', `POST ${CLIENT}/scope-mappings/realm`, `POST ${ACCOUNT}`, `DELETE ${ACCOUNT}`, 'DELETE /master/clients/t',
+  ]);
+  const inFile = realm.clients.find((c) => c.clientId === 'trips');
+  assert.deepEqual(here.trips.client, { ...inFile, id: 'c', enabled: true, secret: 'secret-of-trips' });
+  assert.doesNotMatch(JSON.stringify(here.trips), /\$\{/); // only the import replaces these names
+  assert.deepEqual(here.trips.role, { ...realm.roles.realm.find((r) => r.name === 'events-reader'), id: 'r' });
+  assert.deepEqual(complete(here), COMPLETE);
+  assert.equal(said.at(-1), 'The client trips is new and has its secret.');
+  assert.doesNotMatch(said.join(), /secret-of|sign in again/);
+});
+
+test('the client trips that is there gets only its secret, and everything else of it stays', async () => {
+  const { here, run } = keycloak(fromGoogle());
+  assert.equal((await run()).at(-1), 'The client trips has its secret.');
+  assert.deepEqual(here.trips, withTrips({ client: { id: 'c', clientId: 'trips', secret: 'secret-of-trips', enabled: true, name: 'kept' } }));
+});
+
+test('whatever is missing of a half made reader is made', async () => {
+  const { client } = withTrips();
+  for (const trips of [{ ...withoutTrips, role: READER }, { ...withoutTrips, client }, withTrips({ scope: [] }), withTrips({ roles: [] }), withTrips({ roles: [EVERYBODY] }), withTrips({ roles: [READER, EVERYBODY] })]) {
+    const { here, run } = keycloak({ ...fromGoogle(), trips });
+    await run();
+    assert.deepEqual(complete(here), COMPLETE, JSON.stringify(trips));
+  }
+});
+
+test('whatever call for a new reader fails: the step is named without a secret, the administrator is deleted, and the next run does the rest', async () => {
+  const calls = {
+    'GET /volan/roles/events-reader': 'Looking for the role events-reader', 'POST /volan/roles': 'Making the role events-reader',
+    'GET /volan/clients?clientId=trips': 'Looking for the client trips', 'POST /volan/clients': 'Making the client trips',
+    [`GET ${CLIENT}/scope-mappings/realm`]: 'Looking for what the client trips may have', [`POST ${CLIENT}/scope-mappings/realm`]: 'Allowing the client trips its role',
+    [`GET ${CLIENT}/service-account-user`]: 'Looking for the service account of trips', [`GET ${ACCOUNT}`]: 'Looking for the roles of trips',
+    [`POST ${ACCOUNT}`]: 'Giving trips its role', [`DELETE ${ACCOUNT}`]: 'Taking the other roles from trips', [`PUT ${CLIENT}`]: 'Changing the client trips',
+  };
+  const BROKEN = 'secret-of-trips in the text of the answer';
+  for (const [call, step] of Object.entries(calls)) {
+    for (const fault of [[500, BROKEN], [200, BROKEN], new Error(BROKEN)]) {
+      const faults = { [call]: fault };
+      const { here, run, asked } = keycloak({ ...fromGoogle(), trips: call.startsWith('PUT') ? withTrips() : withoutTrips, faults });
+      await assert.rejects(run(), ({ message }) => message.startsWith(`${step} did not work`) && !/secret|text of/.test(message), `${call} ${fault}`);
+      assert.equal(asked.at(-1), 'DELETE /master/clients/t', call);
+      assert.equal(here.temporary, false, call);
+      delete faults[call];
+      here.temporary = true; // a new one for the next run
+      await run();
+      assert.deepEqual(complete(here), COMPLETE, call);
+    }
+  }
+});
+
+test('a realm file without the role or the client of a reader is reported before anything changes', async () => {
+  assert.throws(() => readerOf({ ...realm, clients: [] }, 'trips', 'x'), /no client trips/);
+  assert.throws(() => readerOf({ ...realm, roles: {} }, 'trips', 'x'), /no role events-reader/);
+  const { run, changes } = keycloak(fromGoogle());
+  await assert.rejects(run({ readers: { other: 'x' } }), /no client other/);
+  assert.deepEqual(changes(), ['DELETE /master/clients/t']);
 });
 
 test('a realm without the client is not touched', async () => {
@@ -181,8 +265,8 @@ async function command(changes, { args = [], reply = () => [500, BAD] } = {}) {
   } finally { server.closeAllConnections(); server.close(); }
 }
 
-test('only one of the two values of Google: the command refuses before the first call', async () => {
-  for (const name of ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET']) {
+test('only one of the two values of Google, or no secret of trips: the command refuses before the first call', async () => {
+  for (const name of ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'TRIPS_CLIENT_SECRET']) {
     const { status, text, asked } = await command({ [name]: '' });
     assert.equal(status, 1);
     assert.match(text, new RegExp(`Nothing was changed.*: ${name}\n$`));

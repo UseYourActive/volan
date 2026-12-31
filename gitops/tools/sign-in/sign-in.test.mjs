@@ -11,6 +11,7 @@ const file = (path) => readFileSync(`${root}sign-in/${path}`, 'utf8');
 const realmText = file('base/realm-volan.json');
 const realm = JSON.parse(realmText);
 const web = realm.clients.find((c) => c.clientId === 'web');
+const trips = realm.clients.find((c) => c.clientId === 'trips');
 
 test('the image has a version and a digest', () => {
   assert.match(imageOf(file('base/kustomization.yaml')), /^quay\.io\/keycloak\/keycloak:\d+\.\d+\.\d+@sha256:[0-9a-f]{64}$/);
@@ -111,14 +112,31 @@ test('from every error page a link leads back to the client, which knows the wor
   assert.match(readFileSync(new URL('../../../web/src/app/core/sign-in/sign-in.ts', import.meta.url), 'utf8'), /'sign_in_ended'/);
 });
 
-test('Google and invitations are offered only with their values', () => {
-  const script = file('base/start.sh').replace(/^exec .*$/m, 'echo "$GOOGLE_ENABLED $INVITE_ENABLED"');
+test('Google, invitations and trips are offered only with their values', () => {
+  const script = file('base/start.sh').replace(/^exec .*$/m, 'echo "$GOOGLE_ENABLED $INVITE_ENABLED $TRIPS_ENABLED"');
   const says = (env) => execFileSync('sh', ['-c', script], { encoding: 'utf8', env: { PATH: process.env.PATH, ...env } }).trim();
-  assert.equal(says({}), 'false false');
-  assert.equal(says({ GOOGLE_CLIENT_ID: 'a' }), 'false false');
-  assert.equal(says({ GOOGLE_CLIENT_SECRET: 'b', GOOGLE_CLIENT_ID: '' }), 'false false');
-  assert.equal(says({ GOOGLE_CLIENT_ID: 'a', GOOGLE_CLIENT_SECRET: 'b' }), 'true false');
-  assert.equal(says({ INVITE_CLIENT_SECRET: 'c' }), 'false true');
+  assert.equal(says({}), 'false false false');
+  assert.equal(says({ GOOGLE_CLIENT_ID: 'a' }), 'false false false');
+  assert.equal(says({ GOOGLE_CLIENT_SECRET: 'b', GOOGLE_CLIENT_ID: '' }), 'false false false');
+  assert.equal(says({ GOOGLE_CLIENT_ID: 'a', GOOGLE_CLIENT_SECRET: 'b' }), 'true false false');
+  assert.equal(says({ INVITE_CLIENT_SECRET: 'c' }), 'false true false');
+  assert.equal(says({ TRIPS_CLIENT_SECRET: 'd' }), 'false false true');
+  assert.equal(says({ TRIPS_CLIENT_SECRET: '' }), 'false false false');
+});
+
+test('trips is a service that may only read events: its secret is its only way in, and nobody else may have the role', () => {
+  assert.deepEqual(realm.clients.map((c) => c.clientId), ['web', 'invitations', 'trips', 'admin-cli']);
+  const { protocolMappers, name, ...settings } = trips;
+  assert.deepEqual(settings, {
+    clientId: 'trips', protocol: 'openid-connect', enabled: '${TRIPS_ENABLED:false}', publicClient: false, secret: '${TRIPS_CLIENT_SECRET}', serviceAccountsEnabled: true,
+    standardFlowEnabled: false, implicitFlowEnabled: false, directAccessGrantsEnabled: false, fullScopeAllowed: false, defaultClientScopes: ['basic'], optionalClientScopes: [],
+    // They do nothing without a browser. Keycloak adds some by itself, others at the import than through its interface, so all of them are said
+    attributes: { 'backchannel.logout.session.required': 'true', 'backchannel.logout.revoke.offline.tokens': 'false', 'post.logout.redirect.uris': '+' },
+  });
+  assert.deepEqual(protocolMappers, web.protocolMappers); // garage reads both tokens the same way
+  assert.deepEqual(realm.scopeMappings, [{ client: 'web', roles: ['member'] }, { client: 'trips', roles: ['events-reader'] }]);
+  assert.deepEqual(realm.roles.realm.map((r) => [r.name, r.composites]), [['member', undefined], ['events-reader', undefined], ['default-roles-volan', undefined]]);
+  assert.match(file('base/sign-in.yaml'), /name: TRIPS_CLIENT_SECRET\n\s+valueFrom: \{ secretKeyRef: \{ name: sign-in-trips, key: client-secret, optional: true \} \}/);
 });
 
 test('cookies go only to their path, and end', () => {
@@ -132,12 +150,14 @@ test('cookies go only to their path, and end', () => {
 });
 
 test('the realm file holds nothing secret, no person and no fixed address', () => {
-  const secrets = {};
-  JSON.parse(realmText, (key, value) => { if (/secret|password$|credential|privateKey|certificate/i.test(key)) secrets[key] = value; return value; });
+  const secrets = []; // every one of them: two clients have the same name for theirs
+  JSON.parse(realmText, (key, value) => { if (/secret|password$|credential|privateKey|certificate/i.test(key)) secrets.push([key, value]); return value; });
   // Only the names of values that come from the environment
-  assert.deepEqual(secrets, { clientSecret: '${GOOGLE_CLIENT_SECRET}', secret: '${INVITE_CLIENT_SECRET}' });
-  // Not a person: what the command for invitations may do, and nothing more
-  assert.deepEqual(realm.users, [{ username: 'service-account-invitations', enabled: true, serviceAccountClientId: 'invitations', clientRoles: { 'realm-management': ['manage-users'] } }]);
+  assert.deepEqual(secrets, [['clientSecret', '${GOOGLE_CLIENT_SECRET}'], ['secret', '${INVITE_CLIENT_SECRET}'], ['secret', '${TRIPS_CLIENT_SECRET}']]);
+  // Not persons: what the command for invitations and the reader of events may do, and nothing more
+  assert.deepEqual(realm.users, [
+    { username: 'service-account-invitations', enabled: true, serviceAccountClientId: 'invitations', clientRoles: { 'realm-management': ['manage-users'] } },
+    { username: 'service-account-trips', enabled: true, serviceAccountClientId: 'trips', realmRoles: ['events-reader'] }]);
   assert.doesNotMatch(realmText, /\w@\w/);
   assert.doesNotMatch(realmText, /https?:/);
 });

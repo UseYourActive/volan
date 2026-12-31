@@ -10,7 +10,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const at = args.indexOf('--base');
 const base = at < 0 ? process.env.BASE_REF || null : args.splice(at, 2)[1];
-const all = readdirSync(here).filter((f) => f.endsWith('.mjs') && !f.endsWith('.test.mjs') && !['lib.mjs', 'run.mjs', 'quick.mjs'].includes(f))
+const all = readdirSync(here).filter((f) => f.endsWith('.mjs') && !f.endsWith('.test.mjs') && !['lib.mjs', 'run.mjs', 'quick.mjs', 'actionlint.mjs'].includes(f))
   .map((f) => f.slice(0, -4));
 const unknown = args.filter((a) => !all.includes(a));
 if (unknown.length) {

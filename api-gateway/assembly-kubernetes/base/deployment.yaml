@@ -39,6 +39,9 @@ spec:
             - { name: KONG_HEADERS, value: "off" }
             - { name: KONG_PREFIX, value: /tmp/kong }
             - { name: KONG_NGINX_WORKER_PROCESSES, value: "1" }
+            # For the whole gateway, above the largest limit in routes.json: nginx stops a body without Content-Length
+            # while it reads. The limit of the route is judged only after the whole body is on the disk.
+            - { name: KONG_NGINX_HTTP_CLIENT_MAX_BODY_SIZE, value: 11m }
             - { name: KONG_MEM_CACHE_SIZE, value: 32m }
             - { name: KONG_PROXY_ACCESS_LOG, value: /dev/stdout }
             - { name: KONG_PROXY_ERROR_LOG, value: /dev/stderr }
@@ -67,6 +70,7 @@ spec:
             - { name: settings, mountPath: /etc/gateway, readOnly: true }
       volumes:
         - name: tmp
-          emptyDir: {}
+          # The last net for bodies on the disk: above it only this copy is replaced, and the machine keeps its disk.
+          emptyDir: { sizeLimit: 1Gi }
         - name: settings
           configMap: { name: api-gateway-settings }

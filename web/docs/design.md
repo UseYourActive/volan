@@ -84,6 +84,7 @@ Fill this in first; everything below follows from it.
 - **D7.3** The button can always be pressed; pressing it shows what is missing and moves there. A button that is grey for an unknown reason helps nobody. *Check:* press it on an empty form.
 - **D7.4** Nothing typed is ever lost, also after a refusal, and in a form for something new also after the sign-in ran out. *Check:* the browser test `cars`, "a new car is there again after the sign-in ran out".
 - **D7.5** Enter sends the form. *Check:* the test with the keyboard.
+- **D7.6** A field that may stay empty says so in its name: "Number plate (optional)", never in the text below it. *Check:* send the empty form; is every field without "(optional)" refused?
 
 ## D8. Messages
 
