@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T05:40:19.600Z",
+  "at": "2026-12-31T05:41:18.131Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 31,
       "title": "Archive a car and bring it back",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T05:40:19.600Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T05:41:18.131Z"
     },
     {
       "repo": "volan",
@@ -237,12 +237,12 @@
       "issue": 63,
       "title": "The app starts on an emulator in the checks",
       "kind": "running",
-      "reason": "running: code-reviewer on PR #157",
+      "reason": "running: security-reviewer on PR #157",
       "also": [
-        "next: security-reviewer starts for a review"
+        "PR #157 is being changed"
       ],
-      "state": "[\"running\",null,null,157,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T05:40:19.600Z"
+      "state": "[\"running\",null,null,157,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T05:41:18.131Z"
     },
     {
       "repo": "volan",
