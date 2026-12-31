@@ -1,17 +1,7 @@
 {
-  "at": "2026-12-31T01:24:15.681Z",
+  "at": "2026-12-31T01:25:22.417Z",
   "limit": null,
   "tickets": [
-    {
-      "repo": "volan",
-      "issue": 24,
-      "title": "[deps] PostgreSQL 17 to 19 in all four places, not only in the compose file",
-      "kind": "pr",
-      "reason": "PR #59 is approved and waits to be merged; 1 ticket waits for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,59,null,null,null,null,null]",
-      "since": "2026-12-31T01:19:24.893Z"
-    },
     {
       "repo": "volan",
       "issue": 27,
@@ -36,11 +26,11 @@
       "repo": "volan",
       "issue": 29,
       "title": "Add a car and see it in the list",
-      "kind": "same-file",
-      "reason": "same file as PR #59: `tools/local/cluster.mjs`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",59,null,null,null,null,null]",
-      "since": "2026-12-31T00:41:29.180Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T01:25:22.417Z"
     },
     {
       "repo": "volan",
@@ -148,11 +138,11 @@
       "repo": "volan",
       "issue": 40,
       "title": "The client leads to Google and says who may come in",
-      "kind": "same-file",
-      "reason": "same file as PR #60: `web/docs/architecture.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"web/docs/architecture.md\",60,null,null,null,null,null]",
-      "since": "2026-12-31T00:45:02.876Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T01:25:22.417Z"
     },
     {
       "repo": "volan",
@@ -648,11 +638,11 @@
       "repo": "volan",
       "issue": 95,
       "title": "[deps] Take WireMock 3.13.3 and the Maven plugins, hold jOOQ at 3.20.3",
-      "kind": "same-kind",
-      "reason": "no files named, and a backend-developer is already at work",
+      "kind": "next",
+      "reason": "next: backend-developer starts to start",
       "also": [],
-      "state": "[\"same-kind\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T00:59:32.181Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T01:25:22.417Z"
     },
     {
       "repo": "volan",
