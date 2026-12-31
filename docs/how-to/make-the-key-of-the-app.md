@@ -47,6 +47,6 @@ The commands are for PowerShell on Windows. Paste them one line at a time.
 **If it did not:**
 
 - `keytool` asks "What is your first and last name?": the end of the command was lost while copying. Press Ctrl+C. Without `-validity` the key would end after 90 days
-- "Alias <volan> already exists": there is a key in this folder. If a release was ever signed with it, **keep it**. Only a key that was never used may be deleted and made again
+- `alias <volan> already exists`: there is a key in this folder. If a release was ever signed with it, **keep it**. Only a key that was never used may be deleted and made again
 - The release has no app: the newest run of [Release](https://github.com/UseYourActive/volan/actions/workflows/release.yml) names what is missing. Repair it and press "Run workflow"
 - The computer is lost: take the key from one of the copies and the password from the password manager. The secrets on GitHub cannot be read back
