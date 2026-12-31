@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T23:56:23.978Z",
+  "at": "2026-12-31T23:57:08.460Z",
   "limit": null,
   "tickets": [
     {
@@ -814,13 +814,11 @@
       "repo": "volan",
       "issue": 440,
       "title": "The agents get the rules of our Angular version and can measure a slow page",
-      "kind": "running",
-      "reason": "running: examiner on PR #445",
-      "also": [
-        "PR #445 is approved and waits to be merged; 1 ticket waits for its files"
-      ],
-      "state": "[\"running\",null,null,445,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T23:55:33.144Z"
+      "kind": "pr",
+      "reason": "PR #445 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,445,null,null,null,null,null]",
+      "since": "2026-12-31T23:57:08.460Z"
     },
     {
       "repo": "volan",
@@ -846,13 +844,11 @@
       "repo": "volan",
       "issue": 443,
       "title": "A database script that could block the running service is refused",
-      "kind": "running",
-      "reason": "running: platform-engineer",
-      "also": [
-        "PR #451 is being changed"
-      ],
-      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T23:42:01.416Z"
+      "kind": "pr",
+      "reason": "PR #451 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,451,null,null,null,null,null]",
+      "since": "2026-12-31T23:57:08.460Z"
     },
     {
       "repo": "volan",
@@ -878,11 +874,11 @@
       "repo": "volan",
       "issue": 452,
       "title": "An index that gave up while it was built can be repaired without access to the database by hand",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T23:56:23.978Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T23:57:08.460Z"
     }
   ]
 }
