@@ -1,26 +1,31 @@
 {
-  "at": "2026-12-31T07:39:06.436Z",
+  "at": "2026-12-31T07:39:54.811Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 33,
       "title": "Test the running service with cars",
-      "kind": "next",
-      "reason": "next: test-writer starts to start",
+      "kind": "running",
+      "reason": "running: test-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"test-writer\",\"run\"]",
-      "since": "2026-12-31T07:39:06.436Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"test-writer\",null]",
+      "since": "2026-12-31T07:39:54.811Z"
     },
     {
       "repo": "volan",
       "issue": 34,
       "title": "The client begins with the cars",
-      "kind": "pr",
-      "reason": "PR #197 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,197,null,null,null,null,null]",
-      "since": "2026-12-31T07:39:06.436Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review",
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"next\",null,null,197,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T07:39:54.811Z"
     },
     {
       "repo": "volan",
@@ -354,23 +359,13 @@
     },
     {
       "repo": "volan",
-      "issue": 80,
-      "title": "The service knows the phones of a person",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T07:39:06.436Z"
-    },
-    {
-      "repo": "volan",
       "issue": 81,
       "title": "The service wakes phones through Google",
       "kind": "waits-for",
-      "reason": "waits for ticket #80, #46",
+      "reason": "waits for ticket #46",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[80,46],null,null,null]",
-      "since": "2026-12-31T00:48:40.115Z"
+      "state": "[\"waits-for\",null,null,null,null,[46],null,null,null]",
+      "since": "2026-12-31T07:39:54.811Z"
     },
     {
       "repo": "volan",
@@ -478,11 +473,11 @@
       "repo": "volan",
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
-      "kind": "same-file",
-      "reason": "same file as ticket #66: `.github/workflows/build-web.yml`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\".github/workflows/build-web.yml\",null,66,null,null,null,null]",
-      "since": "2026-12-31T07:30:36.404Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T07:39:54.811Z"
     },
     {
       "repo": "volan",
@@ -498,11 +493,11 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "same-file",
-      "reason": "same file as ticket #125: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,125,null,null,null,null]",
-      "since": "2026-12-31T07:30:36.404Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T07:39:54.811Z"
     },
     {
       "repo": "volan",
@@ -528,11 +523,11 @@
       "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
-      "kind": "same-file",
-      "reason": "same file as ticket #43: `api-gateway/routes.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,43,null,null,null,null]",
-      "since": "2026-12-31T07:39:06.436Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T07:39:54.811Z"
     },
     {
       "repo": "volan",
@@ -548,31 +543,31 @@
       "repo": "volan",
       "issue": 159,
       "title": "[deps] jOOQ 3.20.3 to 3.20.21: take the patch releases and correct the pairing rule",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T07:39:06.436Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T07:39:54.811Z"
     },
     {
       "repo": "volan",
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
-      "kind": "same-file",
-      "reason": "same file as ticket #66: `android/AGENTS.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"android/AGENTS.md\",null,66,null,null,null,null]",
-      "since": "2026-12-31T07:30:36.404Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T07:39:54.811Z"
     },
     {
       "repo": "volan",
       "issue": 196,
       "title": "No address of a blocked person in the log of Keycloak",
-      "kind": "same-file",
-      "reason": "same file as ticket #41: `gitops/sign-in/base/settings.env`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"gitops/sign-in/base/settings.env\",null,41,null,null,null,null]",
-      "since": "2026-12-31T07:30:36.404Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T07:39:54.811Z"
     }
   ]
 }
