@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T23:38:17.089Z",
+  "at": "2026-12-31T23:39:30.074Z",
   "limit": null,
   "tickets": [
     {
@@ -54,23 +54,13 @@
     },
     {
       "repo": "volan",
-      "issue": 71,
-      "title": "The app shows what ends next and the cars, also without a connection",
-      "kind": "pr",
-      "reason": "PR #428 is approved and waits to be merged; 1 ticket waits for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,428,null,null,null,null,null]",
-      "since": "2026-12-31T23:17:38.915Z"
-    },
-    {
-      "repo": "volan",
       "issue": 72,
       "title": "Add, change and archive a car in the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #71, #286",
+      "reason": "waits for ticket #286",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[71,286],null,null,null]",
-      "since": "2026-12-31T19:18:23.089Z"
+      "state": "[\"waits-for\",null,null,null,null,[286],null,null,null]",
+      "since": "2026-12-31T23:39:30.074Z"
     },
     {
       "repo": "volan",
@@ -106,11 +96,11 @@
       "repo": "volan",
       "issue": 76,
       "title": "What a car costs, in the app",
-      "kind": "waits-for",
-      "reason": "waits for ticket #71",
+      "kind": "same-kind",
+      "reason": "no files named, and a frontend-developer is already at work",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[71],null,null,null]",
-      "since": "2026-12-31T19:18:23.089Z"
+      "state": "[\"same-kind\",null,null,null,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T23:39:30.074Z"
     },
     {
       "repo": "volan",
@@ -326,23 +316,13 @@
     },
     {
       "repo": "volan",
-      "issue": 299,
-      "title": "A menu at the side or at the bottom, and a page for signing in, in the new look",
-      "kind": "pr",
-      "reason": "PR #404 is approved and waits to be merged; 6 tickets wait for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,404,null,null,null,null,null]",
-      "since": "2026-12-31T23:24:28.236Z"
-    },
-    {
-      "repo": "volan",
       "issue": 300,
       "title": "The page of a car: the days until something ends, and a line of twelve months",
-      "kind": "waits-for",
-      "reason": "waits for ticket #299",
+      "kind": "same-file",
+      "reason": "same file as ticket #53: `web/src/app/features/cars/car-page.html`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[299],null,null,null]",
-      "since": "2026-12-31T21:49:44.535Z"
+      "state": "[\"same-file\",null,\"web/src/app/features/cars/car-page.html\",null,53,null,null,null,null]",
+      "since": "2026-12-31T23:39:30.074Z"
     },
     {
       "repo": "volan",
@@ -483,16 +463,6 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[326],null,null,null]",
       "since": "2026-12-31T16:38:59.094Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 330,
-      "title": "Fix SonarQube rule jssecurity:S5131: Reflected XSS via unsanitized user input",
-      "kind": "pr",
-      "reason": "PR #429 is approved and waits to be merged; 2 tickets wait for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,429,null,null,null,null,null]",
-      "since": "2026-12-31T23:24:28.236Z"
     },
     {
       "repo": "volan",
@@ -791,10 +761,10 @@
       "issue": 389,
       "title": "Stay signed in when the connection comes back only some seconds after the page woke up",
       "kind": "same-file",
-      "reason": "same file as PR #429: `web/localdeployment/stand-ins/login.mjs`",
+      "reason": "same file as PR #427: `web/src/app/core/api/api.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/login.mjs\",429,null,null,null,null,null]",
-      "since": "2026-12-31T22:41:22.120Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",427,null,null,null,null,null]",
+      "since": "2026-12-31T23:39:30.074Z"
     },
     {
       "repo": "volan",
@@ -810,31 +780,33 @@
       "repo": "volan",
       "issue": 403,
       "title": "Signing out of the app ends its lasting session at Keycloak, also for a copied token",
-      "kind": "same-file",
-      "reason": "same file as PR #429: `web/localdeployment/stand-ins/login.mjs`",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/login.mjs\",429,null,null,null,null,null]",
-      "since": "2026-12-31T22:41:22.120Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T23:39:30.074Z"
     },
     {
       "repo": "volan",
       "issue": 412,
       "title": "Page: what ends next, over all cars",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,427,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T23:38:17.089Z"
+      "kind": "running",
+      "reason": "running: designer on PR #427",
+      "also": [
+        "PR #427 is being changed"
+      ],
+      "state": "[\"running\",null,null,427,null,null,null,\"designer\",null]",
+      "since": "2026-12-31T23:39:30.074Z"
     },
     {
       "repo": "volan",
       "issue": 414,
       "title": "Buttons and checkboxes show the focus of the keyboard with a clear ring",
-      "kind": "waits-for",
-      "reason": "waits for ticket #299",
+      "kind": "same-file",
+      "reason": "same file as PR #427: `web/e2e/pages.ts`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[299],null,null,null]",
-      "since": "2026-12-31T20:53:44.942Z"
+      "state": "[\"same-file\",null,\"web/e2e/pages.ts\",427,null,null,null,null,null]",
+      "since": "2026-12-31T23:39:30.074Z"
     }
   ]
 }
