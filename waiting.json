@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:41:29.030Z",
+  "at": "2026-12-31T10:43:50.055Z",
   "limit": null,
   "tickets": [
     {
@@ -158,14 +158,14 @@
       "repo": "volan",
       "issue": 67,
       "title": "Calls of the app are generated from the contract",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,225,null,null,null,null,null]",
-      "since": "2026-12-31T10:40:22.305Z"
+      "state": "[\"next\",null,null,225,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T10:43:50.055Z"
     },
     {
       "repo": "volan",
