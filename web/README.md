@@ -13,7 +13,7 @@ npm run lint         # types, style of the code, and that colours and texts are 
 npm test             # components
 npm run browser      # once: gets the browser of the tests
 npm run e2e          # the real image in a real browser, desktop and phone
-npm run pictures     # a picture of every page, in test-results/pictures
+npm run pictures     # a picture of every page, in test-results/pictures, and what the design detector measured there
 npm run icons        # after a change of public/icon.svg: the pictures for the home screen
 ```
 

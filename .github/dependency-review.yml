@@ -23,3 +23,12 @@ allow-licenses:
   - LGPL-2.1-only
   - LGPL-2.1-or-later
   - GPL-2.0-only WITH Classpath-exception-2.0
+allow-dependencies-licenses:
+  # The programs of the design detector (impeccable, web/tools/design), a tool for tests only and in no image. Each has the
+  # text of Apache-2.0 in its file LICENSE, but its package.json says "SEE LICENSE IN LICENSE", which GitHub cannot read.
+  # Looked at in version 0.1.55; ticket #247 asks for this exception.
+  - pkg:npm/%40impeccable/cli-darwin-arm64
+  - pkg:npm/%40impeccable/cli-darwin-x64
+  - pkg:npm/%40impeccable/cli-linux-arm64
+  - pkg:npm/%40impeccable/cli-linux-x64
+  - pkg:npm/%40impeccable/cli-windows-x64

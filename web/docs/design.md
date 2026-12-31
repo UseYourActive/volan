@@ -6,6 +6,8 @@ Each rule has a check that is answered with yes or no by looking. Whoever refuse
 
 `npm run pictures` makes a picture of every page for desktop, phone and dark mode. **Look at them before you hand in a change of a page.** Tests see that a button exists, not that it hangs over a text.
 
+The same command lets the detector of [Impeccable](https://github.com/pbakaus/impeccable) measure these pages. Too little contrast (D2.3), too small text (D3.1), too long lines (D3.3) and cards inside cards refuse a pull request; what else it finds is a hint in `test-results/pictures/design.md`. A single place that may break one of these rules is an exception in `tools/design/rules.mjs`, with the rule of this page that allows it. How it works: [quality target](../../docs/quality/0001-design-detector.md).
+
 ## D1. Who uses it, and for what
 
 Fill this in first; everything below follows from it.
