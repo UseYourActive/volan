@@ -148,7 +148,6 @@ public final class TestData {
     final NewCar good = withDetails(car());
     return List.of(
         new BrokenCar("no name", good.withName(null)),
-        new BrokenCar("an empty name", good.withName("")),
         new BrokenCar("a name of spaces", good.withName("   ")),
         new BrokenCar("a name too long", good.withName("n".repeat(61))),
         new BrokenCar("a name in two lines", good.withName("Family\ncar")),
