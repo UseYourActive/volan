@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:00:32.438Z",
+  "at": "2026-12-31T10:01:17.109Z",
   "limit": null,
   "tickets": [
     {
@@ -442,11 +442,11 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "same-file",
-      "reason": "same file as ticket #125: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,125,null,null,null,null]",
-      "since": "2026-12-31T10:00:32.438Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T10:01:17.109Z"
     },
     {
       "repo": "volan",
@@ -492,11 +492,11 @@
       "repo": "volan",
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to start",
+      "kind": "running",
+      "reason": "running: platform-engineer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T10:00:32.438Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T10:01:17.109Z"
     },
     {
       "repo": "volan",
