@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T14:38:06.354Z",
+  "at": "2026-12-31T14:38:56.323Z",
   "limit": null,
   "tickets": [
     {
@@ -7,10 +7,10 @@
       "issue": 37,
       "title": "Drop the tables of the example",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T14:23:33.104Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T14:38:56.323Z"
     },
     {
       "repo": "volan",
@@ -99,7 +99,7 @@
       "kind": "running",
       "reason": "running: code-reviewer on PR #284",
       "also": [
-        "no free place for its next run for a review",
+        "next: examiner starts for a review",
         "no free place for its next run for a review"
       ],
       "state": "[\"running\",null,null,284,null,null,null,\"code-reviewer\",null]",
@@ -342,10 +342,10 @@
       "issue": 196,
       "title": "No address of a blocked person in the log of Keycloak",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T14:23:33.104Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T14:38:56.323Z"
     },
     {
       "repo": "volan",
@@ -401,13 +401,11 @@
       "repo": "volan",
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #276",
-      "also": [
-        "PR #276 is being changed"
-      ],
-      "state": "[\"running\",null,null,276,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T14:14:27.239Z"
+      "kind": "pr",
+      "reason": "PR #276 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,276,null,null,null,null,null]",
+      "since": "2026-12-31T14:38:56.323Z"
     },
     {
       "repo": "volan",
@@ -444,10 +442,10 @@
       "issue": 281,
       "title": "Fields that may stay empty say so, and the plate has a real-looking example",
       "kind": "same-file",
-      "reason": "same file as PR #297: `web/docs/design.md`",
+      "reason": "same file as PR #276: `web/docs/design.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/docs/design.md\",297,null,null,null,null,null]",
-      "since": "2026-12-31T14:34:05.372Z"
+      "state": "[\"same-file\",null,\"web/docs/design.md\",276,null,null,null,null,null]",
+      "since": "2026-12-31T14:38:56.323Z"
     },
     {
       "repo": "volan",
