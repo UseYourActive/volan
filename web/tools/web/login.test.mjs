@@ -52,6 +52,34 @@ test('the app and a page of this computer get their code', async () => {
   }
 });
 
+const linksOf = (html) => [...html.matchAll(/<a href="([^"]*)">/g)].map(([, link]) => link.replace(/&#(\d+);/g, (_, code) => String.fromCharCode(code)));
+
+test('the page to choose a person has nothing from the address, and its links sign in with what was asked', async () => {
+  const strange = 'strange"><script>alert(1)</script>';
+  const answer = await authorize({ person: strange, state: strange, scope: strange, nonce: strange, [strange]: strange });
+  const html = await answer.text();
+  assert.equal(answer.status, 200);
+  assert.doesNotMatch(html, /strange|script/);
+  const links = linksOf(html);
+  assert.equal(links.length, 4);
+  for (const [at, person] of [[0, 'anna'], [1, 'ben'], [1, 'ben']]) { // going back and choosing again works too
+    const chosen = await fetch(`${address}${links[at]}`, { redirect: 'manual' });
+    assert.equal(chosen.status, 302);
+    assert.equal(new URL(chosen.headers.get('location')).searchParams.get('state'), strange);
+    const { status, body } = await redeem(codeOf(chosen));
+    assert.equal(status, 200);
+    assert.equal(claims(body.access_token).sub, person);
+    assert.equal(claims(body.id_token).nonce, strange);
+  }
+});
+
+test('a link to choose a person that is not known any more gives no code', async () => {
+  const answer = await get('/authorize', { asked: 'strange', person: 'anna' });
+  assert.equal(answer.status, 400);
+  assert.equal(answer.headers.get('location'), null);
+  assert.doesNotMatch(await answer.text(), /strange/);
+});
+
 test('nobody is sent to any other address with a code', async () => {
   for (const back of REFUSED) {
     const answer = await authorize({ redirect_uri: back });
