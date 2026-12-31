@@ -560,13 +560,14 @@ async function main() {
       const own = { client_id: 'trips', client_secret: passwords.trips };
       await refused({ ...own, grant_type: 'password', username: 'anna@example.com', password: secret() }, 'unauthorized_client');
       const verifier = secret() + secret();
-      await refused({ ...own, grant_type: 'authorization_code', code: await codeFor(verifier, cookies), redirect_uri: back, code_verifier: verifier }, 'unauthorized_client');
+      await refused({ ...own, grant_type: 'authorization_code', code: await codeFor(verifier, cookies), redirect_uri: back, code_verifier: verifier }, 'invalid_grant'); // a code belongs to the client that asked for it, and trips gets none:
       const { page } = await browse(question(secret() + secret(), { client_id: 'trips' }), cookies); // signed in, so nothing else can be the reason
       assert.ok(page?.status >= 400, `the way to a code: ${page?.status}`);
     });
-    await check('trips may not look at people or clients in the interface for administrators', async () => {
+    await check('trips is not let into the interface for administrators', async () => {
+      // 401 and not 403: without the scope kc-admin-api Keycloak does not take the token there at all, so it asks for no role
       const authorization = `Bearer ${await tokenOfTrips(passwords.trips)}`;
-      for (const path of ['/volan/users', '/volan/clients']) assert.equal((await call(`${address}/admin/realms${path}`, { headers: { authorization } })).status, 403, path);
+      for (const path of ['/volan/users', '/volan/clients']) assert.equal((await call(`${address}/admin/realms${path}`, { headers: { authorization } })).status, 401, path);
     });
     await check('nobody who was invited has the role events-reader, and the token of web does not have it even when somebody gives it by hand', async () => {
       const path = `/volan/users/${anna}/role-mappings/realm`;

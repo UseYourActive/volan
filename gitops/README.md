@@ -59,7 +59,7 @@ All but the first are read when the realm is made. A value that comes later or c
 
 ### A service that reads events
 
-A service that reads the events of other services has a client of its own in the realm. With its secret it gets a token (`client_credentials`) with the audience `volan`, a `sub` and only the role `events-reader`, which ends after 10 minutes. The role opens the events and nothing else, and no person has it: even when somebody gives it to one by hand, `web` does not put it into the token. `trips` is the first of these clients. Each reader has its own, so that one can be shut out alone.
+A service that reads the events of other services has a client of its own in the realm. With its secret it gets a token (`client_credentials`) with the audience `volan`, a `sub` and only the role `events-reader`, which ends after 10 minutes. The role opens the events and nothing else, Keycloak's interface for administrators answers 401, and no person has the role: even when somebody gives it to one by hand, `web` does not put it into the token. `trips` is the first of these clients. Each reader has its own, so that one can be shut out alone.
 
 A further reader needs, each time like `trips`:
 

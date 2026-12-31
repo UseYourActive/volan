@@ -130,6 +130,8 @@ test('trips is a service that may only read events: its secret is its only way i
   assert.deepEqual(settings, {
     clientId: 'trips', protocol: 'openid-connect', enabled: '${TRIPS_ENABLED:false}', publicClient: false, secret: '${TRIPS_CLIENT_SECRET}', serviceAccountsEnabled: true,
     standardFlowEnabled: false, implicitFlowEnabled: false, directAccessGrantsEnabled: false, fullScopeAllowed: false, defaultClientScopes: ['basic'], optionalClientScopes: [],
+    // They do nothing without a browser. Keycloak adds some by itself, others at the import than through its interface, so all of them are said
+    attributes: { 'backchannel.logout.session.required': 'true', 'backchannel.logout.revoke.offline.tokens': 'false', 'post.logout.redirect.uris': '+' },
   });
   assert.deepEqual(protocolMappers, web.protocolMappers); // garage reads both tokens the same way
   assert.deepEqual(realm.scopeMappings, [{ client: 'web', roles: ['member'] }, { client: 'trips', roles: ['events-reader'] }]);

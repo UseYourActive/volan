@@ -212,6 +212,7 @@
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": false,
       "fullScopeAllowed": false,
+      "attributes": { "backchannel.logout.session.required": "true", "backchannel.logout.revoke.offline.tokens": "false", "post.logout.redirect.uris": "+" },
       "defaultClientScopes": ["basic"],
       "optionalClientScopes": [],
       "protocolMappers": [
