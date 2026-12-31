@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T14:04:29.653Z",
+  "at": "2026-12-31T14:05:56.178Z",
   "limit": null,
   "tickets": [
     {
@@ -17,10 +17,10 @@
       "issue": 45,
       "title": "What ends next, over all cars",
       "kind": "same-file",
-      "reason": "same file as PR #277: `api-gateway/routes.json`",
+      "reason": "same file as PR #275: `web/src/app/app.routes.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",277,null,null,null,null,null]",
-      "since": "2026-12-31T13:18:58.117Z"
+      "state": "[\"same-file\",null,\"web/src/app/app.routes.ts\",275,null,null,null,null,null]",
+      "since": "2026-12-31T14:05:56.178Z"
     },
     {
       "repo": "volan",
@@ -47,12 +47,12 @@
       "issue": 49,
       "title": "Pages for fuel",
       "kind": "running",
-      "reason": "running: ui-tester on PR #275",
+      "reason": "running: code-reviewer on PR #275",
       "also": [
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,275,null,null,null,\"ui-tester\",null]",
-      "since": "2026-12-31T14:02:15.683Z"
+      "state": "[\"running\",null,null,275,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T14:05:56.178Z"
     },
     {
       "repo": "volan",
@@ -66,33 +66,23 @@
     },
     {
       "repo": "volan",
-      "issue": 52,
-      "title": "What a car costs: totals and cost per kilometre in the service",
-      "kind": "pr",
-      "reason": "PR #277 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,277,null,null,null,null,null]",
-      "since": "2026-12-31T13:54:20.260Z"
-    },
-    {
-      "repo": "volan",
       "issue": 53,
       "title": "Page: what the car costs",
       "kind": "waits-for",
-      "reason": "waits for ticket #52, #51",
+      "reason": "waits for ticket #51",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[52,51],null,null,null]",
-      "since": "2026-12-31T12:43:14.073Z"
+      "state": "[\"waits-for\",null,null,null,null,[51],null,null,null]",
+      "since": "2026-12-31T14:05:56.178Z"
     },
     {
       "repo": "volan",
       "issue": 55,
       "title": "Attachments: keep a photo or PDF of a paper or bill",
-      "kind": "same-file",
-      "reason": "same file as PR #277: `api-gateway/routes.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",277,null,null,null,null,null]",
-      "since": "2026-12-31T13:18:58.117Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T14:05:56.178Z"
     },
     {
       "repo": "volan",
@@ -179,10 +169,10 @@
       "issue": 76,
       "title": "What a car costs, in the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #71, #52",
+      "reason": "waits for ticket #71",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[71,52],null,null,null]",
-      "since": "2026-12-31T00:47:54.114Z"
+      "state": "[\"waits-for\",null,null,null,null,[71],null,null,null]",
+      "since": "2026-12-31T14:05:56.178Z"
     },
     {
       "repo": "volan",
@@ -350,11 +340,11 @@
       "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
-      "kind": "same-file",
-      "reason": "same file as PR #277: `api-gateway/routes.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",277,null,null,null,null,null]",
-      "since": "2026-12-31T13:18:58.117Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T14:05:56.178Z"
     },
     {
       "repo": "volan",
@@ -370,11 +360,11 @@
       "repo": "volan",
       "issue": 206,
       "title": "A valid token gets 503 quickly, not 401, while the keys of the sign-in are away",
-      "kind": "same-file",
-      "reason": "same file as PR #277: `services/garage/docs/requirements.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",277,null,null,null,null,null]",
-      "since": "2026-12-31T13:18:58.117Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T14:05:56.178Z"
     },
     {
       "repo": "volan",
@@ -420,14 +410,13 @@
       "repo": "volan",
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: examiner on PR #276",
       "also": [
-        "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,276,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T14:04:29.653Z"
+      "state": "[\"running\",null,null,276,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T14:05:56.178Z"
     },
     {
       "repo": "volan",
