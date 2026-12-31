@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T15:32:59.593Z",
+  "at": "2026-12-31T15:33:40.455Z",
   "limit": null,
   "tickets": [
     {
@@ -96,11 +96,13 @@
       "repo": "volan",
       "issue": 70,
       "title": "Sign in from the app through the browser of the phone",
-      "kind": "next",
-      "reason": "next: frontend-developer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,284,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T15:32:59.593Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #284",
+      "also": [
+        "PR #284 is being changed"
+      ],
+      "state": "[\"running\",null,null,284,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T15:33:40.455Z"
     },
     {
       "repo": "volan",
@@ -388,11 +390,13 @@
       "repo": "volan",
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
-      "kind": "next",
-      "reason": "next: security-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,276,null,null,null,\"security-reviewer\",\"run\"]",
-      "since": "2026-12-31T15:32:59.593Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #276",
+      "also": [
+        "PR #276 is being changed"
+      ],
+      "state": "[\"running\",null,null,276,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T15:33:40.455Z"
     },
     {
       "repo": "volan",
