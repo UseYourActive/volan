@@ -30,13 +30,13 @@ A judgement, not a measurement.
 | --- | --- | --- | --- |
 | 1 | Reminders that always arrive | Without them nobody changes the app | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | 2 | The Android app, usable without a connection | Fuel is noted at the pump, not at a desk | [#2](https://github.com/UseYourActive/volan/issues/2) |
-| 3 | Take over data from CarDiary, Drivvo or a spreadsheet | Moving must take minutes | [#332](https://github.com/UseYourActive/volan/issues/332) |
+| 3 | Take over data from CarDiary, Drivvo or a spreadsheet | Moving must take minutes | [#99](https://github.com/UseYourActive/volan/issues/99) |
 | 4 | Receipt and dashboard read by the camera | CarApp.bg does it free, CarDiary for money | [#99](https://github.com/UseYourActive/volan/issues/99) |
-| 5 | One car for several people | A partner or parent notes fuel; the owner decides who sees the position | [#334](https://github.com/UseYourActive/volan/issues/334) |
+| 5 | One car for several people | A partner or parent notes fuel; the owner decides who sees the position | [#357](https://github.com/UseYourActive/volan/issues/357) |
 | 6 | A history that a buyer believes | Each entry with bill, date and rising kilometres | [#99](https://github.com/UseYourActive/volan/issues/99) |
 | 7 | Friends on the way, A over B to C | The reason to tell others about Volan | [#200](https://github.com/UseYourActive/volan/issues/200) |
-| 8 | SMS parking with zone and plate filled in | Only Carreta lists it | [#333](https://github.com/UseYourActive/volan/issues/333) |
-| 9 | "May I drive in?" for low-emission zones | The zone in Sofia is set to grow from 2027 | [#335](https://github.com/UseYourActive/volan/issues/335) |
+| 8 | SMS parking with zone and plate filled in | Only Carreta lists it | [#2](https://github.com/UseYourActive/volan/issues/2) |
+| 9 | "May I drive in?" for low-emission zones | The zone in Sofia is set to grow from 2027 | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | 10 | Fault codes in plain words | For cars whose maker offers no app | [#5](https://github.com/UseYourActive/volan/issues/5) |
 
 **What we do not copy:** booking workshops, valuing cars, reports about the police and live traffic. Others do them well, and they need partners or millions of users.

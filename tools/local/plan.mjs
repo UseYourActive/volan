@@ -148,23 +148,38 @@ export function keycloakSecrets(known, google, chance) {
   return { secrets, played, first: !known['sign-in-invitations'] && !before };
 }
 
-/** The secrets of the clients as `giveValues` of gitops/tools/sign-in/values.mjs takes them. */
-export function clientValues(secrets) {
+/**
+ * The app as this cluster has to know it: its client, and where its test build comes back to.
+ * @param {(name: string) => string} read gives the text of a file of gitops
+ * @param {{ appOf: Function, settingsOf: Function }} tools of gitops/tools/sign-in: values.mjs and try.mjs
+ */
+export function appIn(read, { appOf, settingsOf }) {
+  const testReturn = settingsOf(read('sign-in/overlays/local/addresses.env')).ANDROID_TEST_RETURN;
+  return { testReturn, app: appOf(JSON.parse(read('sign-in/base/realm-volan.json')), testReturn) };
+}
+
+/** The values of the clients as `giveValues` of gitops/tools/sign-in/values.mjs takes them, from `appIn` and `keycloakSecrets`. */
+export function clientValues({ secrets, testReturn }) {
   const google = secrets['sign-in-google'];
   return {
     google: { id: google['client-id'], secret: google['client-secret'] },
     invite: secrets['sign-in-invitations']['client-secret'],
     readers: { trips: secrets['sign-in-trips']['client-secret'] },
+    testReturn,
   };
 }
 
 /** Every secret of a client, so that none reaches the screen. */
 export const clientSecrets = (secrets) => Object.values(secrets).map((s) => s['client-secret']).filter(Boolean);
 
-/** Stands for the values that Keycloak got, without saying them. */
-export function markOf({ secrets, played }) {
+/**
+ * Stands for the values that Keycloak got, without saying them.
+ * @param {{ secrets: object, played: boolean, app?: object }} wanted `app` comes from `appIn`: when the
+ * realm file changes the client of the app, a realm that is there gets the change with the next "up"
+ */
+export function markOf({ secrets, played, app }) {
   const { 'sign-in-google': google, 'sign-in-invitations': invitations, 'sign-in-trips': trips } = secrets;
-  return createHash('sha256').update(JSON.stringify([played, google['client-id'], google['client-secret'], invitations['client-secret'], trips['client-secret']])).digest('hex');
+  return createHash('sha256').update(JSON.stringify([played, google['client-id'], google['client-secret'], invitations['client-secret'], trips['client-secret'], app])).digest('hex');
 }
 
 /** What the cluster remembers after success. */
