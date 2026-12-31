@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:20:23.888Z",
+  "at": "2026-12-31T18:21:18.062Z",
   "limit": null,
   "tickets": [
     {
@@ -288,11 +288,11 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #270: `tools/ci/changed-parts.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T17:54:11.027Z"
+      "state": "[\"same-file\",null,\"tools/ci/changed-parts.mjs\",null,270,null,null,null,null]",
+      "since": "2026-12-31T18:21:18.062Z"
     },
     {
       "repo": "volan",
@@ -328,11 +328,11 @@
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #55: `services/garage/app/pom.xml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T17:57:03.247Z"
+      "state": "[\"same-file\",null,\"services/garage/app/pom.xml\",null,55,null,null,null,null]",
+      "since": "2026-12-31T18:21:18.062Z"
     },
     {
       "repo": "volan",
@@ -348,11 +348,11 @@
       "repo": "volan",
       "issue": 270,
       "title": "Improvements of the blueprint to look at (0.12.1)",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "next",
+      "reason": "next: backend-developer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T18:15:26.505Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T18:21:18.062Z"
     },
     {
       "repo": "volan",
@@ -610,13 +610,11 @@
       "repo": "volan",
       "issue": 328,
       "title": "Fix SonarQube rule javascript:S2970: Complete this assertion; 'expect' doesn't assert anything by itself.",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #375",
-      "also": [
-        "PR #375 is being changed"
-      ],
-      "state": "[\"running\",null,null,375,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T18:20:23.888Z"
+      "kind": "pr",
+      "reason": "PR #375 is approved and waits to be merged; 1 ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,375,null,null,null,null,null]",
+      "since": "2026-12-31T18:21:18.062Z"
     },
     {
       "repo": "volan",
@@ -782,11 +780,11 @@
       "repo": "volan",
       "issue": 358,
       "title": "Decide who may see and change a shared car, and how somebody gets in",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #286: `services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T18:12:37.734Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java\",null,286,null,null,null,null]",
+      "since": "2026-12-31T18:21:18.062Z"
     },
     {
       "repo": "volan",
