@@ -1,9 +1,10 @@
 // Plays the sign-in (OpenID Connect, code with PKCE) for a browser on this computer. There are no passwords: whoever opens
-// it chooses a person. So it sends nobody anywhere but to this computer.
+// it chooses a person. So it sends nobody anywhere but to this computer and to the app of Volan.
+// With offline_access it gives refresh tokens. They work once and are kept in memory, so a restart ends every session.
 // It can also play Google for Keycloak (gitops/tools/sign-in/try.mjs): only the ID token has the made-up address.
 // The devtools start the same file in the local cluster, with the key of the cluster.
 //   KEY file with the private key, PORT, ADDRESS as the browser sees it, ISSUER and AUDIENCE as the services expect them
-import { createHash, createPrivateKey, createPublicKey, randomUUID, sign } from 'node:crypto';
+import { createHash, createPrivateKey, createPublicKey, randomUUID, sign, verify } from 'node:crypto';
 import { readFileSync, realpathSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
@@ -18,8 +19,12 @@ export const PEOPLE = {
 const HOUR = 3600;
 const escape = (text) => String(text).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-/** Only pages of this computer get a code. */
+/** The app and its test version, letter by letter: any app can claim an address that only looks similar. */
+const APPS = ['com.volan.app:/signed-in', 'com.volan.app.test:/signed-in'];
+
+/** Only pages of this computer and the app get a code. */
 export function isHere(address) {
+  if (APPS.includes(address)) return true;
   try {
     const { protocol, hostname } = new URL(address);
     return protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(hostname);
@@ -28,29 +33,38 @@ export function isHere(address) {
 
 export function login({ key, address, issuer = address, audience = 'volan', now = () => Math.floor(Date.now() / 1000) }) {
   const secret = createPrivateKey(key);
+  const open = createPublicKey(secret);
   const codes = new Map();
-  const jwks = { keys: [{ ...createPublicKey(secret).export({ format: 'jwk' }), kid: 'local', use: 'sig', alg: 'RS256' }] };
+  const sessions = new Map(); // every refresh token ever given, also the used ones, leads to its session
+  const jwks = { keys: [{ ...open.export({ format: 'jwk' }), kid: 'local', use: 'sig', alg: 'RS256' }] };
   const part = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
   const token = (claims) => {
     const text = `${part({ alg: 'RS256', typ: 'JWT', kid: 'local' })}.${part({ iss: issuer, iat: now(), exp: now() + HOUR, ...claims })}`;
     return `${text}.${sign('RSA-SHA256', Buffer.from(text), secret).toString('base64url')}`;
   };
+  /** What an ID token of this sign-in says, also when its hour is over; nothing for any other text. */
+  const claimsOf = (idToken) => {
+    const [head, claims, signature = ''] = idToken.split('.');
+    return verify('RSA-SHA256', Buffer.from(`${head}.${claims}`), open, Buffer.from(signature, 'base64url')) ? JSON.parse(Buffer.from(claims, 'base64url')) : {};
+  };
   const metadata = {
     issuer, authorization_endpoint: `${address}/authorize`, token_endpoint: `${address}/token`, end_session_endpoint: `${address}/sign-out`,
-    jwks_uri: `${address}/keys`, response_types_supported: ['code'], subject_types_supported: ['public'], id_token_signing_alg_values_supported: ['RS256'],
+    jwks_uri: `${address}/keys`, response_types_supported: ['code'], grant_types_supported: ['authorization_code', 'refresh_token'],
+    scopes_supported: ['openid', 'profile', 'offline_access'], code_challenge_methods_supported: ['S256'], subject_types_supported: ['public'], id_token_signing_alg_values_supported: ['RS256'],
   };
 
-  const page = (answer, status, title, body) => answer.writeHead(status, { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': "default-src 'none'" })
+  const page = (answer, status, title, body, headers = {}) => answer.writeHead(status, { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': "default-src 'none'", ...headers })
     .end(`<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>${title}</title><h1>${title}</h1>${body}</html>`);
   const json = (answer, status, value) => answer.writeHead(status, { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'cache-control': 'no-store' }).end(JSON.stringify(value));
   const send = (answer, to, headers = {}) => answer.writeHead(302, { location: to, ...headers }).end();
 
+  const personOf = (request) => /(?:^|; )person=(\w+)/.exec(request.headers.cookie ?? '')?.[1];
+
   function authorize(request, answer, url) {
     const ask = Object.fromEntries(url.searchParams);
-    if (!isHere(ask.redirect_uri)) return page(answer, 400, 'Not from here', '<p>This sign-in is only for pages on this computer.</p>');
+    if (!isHere(ask.redirect_uri)) return page(answer, 400, 'Not from here', '<p>This sign-in is only for pages on this computer and the app.</p>');
     if (ask.response_type !== 'code' || ask.code_challenge_method !== 'S256' || !ask.code_challenge) return page(answer, 400, 'Not safe', '<p>A code with PKCE (S256) is needed.</p>');
-    const known = /(?:^|; )person=(\w+)/.exec(request.headers.cookie ?? '')?.[1];
-    const person = ask.person ?? known;
+    const person = ask.person ?? personOf(request);
     if (!Object.hasOwn(PEOPLE, person ?? '')) {
       const links = Object.entries(PEOPLE).map(([id, { name, role }]) => `<li><a href="${escape(`${url.pathname}?${new URLSearchParams({ ...ask, person: id })}`)}">${escape(name)}</a> (${role})</li>`);
       return page(answer, 200, 'Who are you?', `<p>The sign-in of this computer has no passwords.</p><ul>${links.join('')}</ul>`);
@@ -66,17 +80,53 @@ export function login({ key, address, issuer = address, audience = 'volan', now 
   async function exchange(request, answer) {
     let body = '';
     for await (const chunk of request) if ((body += chunk).length > 10_000) return json(answer, 413, { error: 'invalid_request' });
-    const { code, code_verifier: verifier = '', redirect_uri: back } = Object.fromEntries(new URLSearchParams(body));
+    const ask = Object.fromEntries(new URLSearchParams(body));
+    return ask.grant_type === 'refresh_token' ? refresh(ask, answer) : redeem(ask, answer);
+  }
+
+  function redeem({ code, code_verifier: verifier = '', redirect_uri: back }, answer) {
     const known = codes.get(code);
     codes.delete(code); // works once
     if (!known || known.until < now() || known.redirect_uri !== back || createHash('sha256').update(verifier).digest('base64url') !== known.code_challenge) return json(answer, 400, { error: 'invalid_grant' });
-    const { name, role, email, confirmed } = PEOPLE[known.person];
-    const who = { sub: known.person, preferred_username: known.person, name };
+    const { person, client_id: client, scope, nonce } = known;
+    const lasting = (scope ?? '').split(' ').includes('offline_access');
+    return give(answer, { person, client, scope, ...(lasting ? { id: randomUUID() } : {}) }, nonce);
+  }
+
+  function refresh({ refresh_token: used, client_id: client }, answer) {
+    const session = sessions.get(used);
+    if (!session || session.client !== client) return json(answer, 400, { error: 'invalid_grant' });
+    if (session.newest !== used) session.ended = true; // two have the same token, and one of them may have stolen it
+    return session.ended ? json(answer, 400, { error: 'invalid_grant' }) : give(answer, session);
+  }
+
+  /** The tokens of a session. Only a lasting one has an id and gets a refresh token, which takes the place of the one before. */
+  function give(answer, session, nonce) {
+    const { person, client, scope, id } = session;
+    const { name, role, email, confirmed } = PEOPLE[person];
+    if (id) {
+      session.newest = randomUUID();
+      sessions.set(session.newest, session);
+    }
     return json(answer, 200, {
-      token_type: 'Bearer', expires_in: HOUR, scope: known.scope,
-      access_token: token({ ...who, aud: audience, realm_access: { roles: [role, 'member'] } }),
-      id_token: token({ sub: known.person, name, given_name: name.split(' ')[0], family_name: name.split(' ')[1], email, email_verified: confirmed, aud: known.client_id, ...(known.nonce ? { nonce: known.nonce } : {}) }),
+      token_type: 'Bearer', expires_in: HOUR, scope,
+      access_token: token({ sub: person, preferred_username: person, name, aud: audience, realm_access: { roles: [role, 'member'] } }),
+      id_token: token({ sub: person, name, given_name: name.split(' ')[0], family_name: name.split(' ')[1], email, email_verified: confirmed, aud: client, ...(nonce ? { nonce } : {}), ...(id ? { sid: id } : {}) }),
+      ...(id ? { refresh_token: session.newest } : {}),
     });
+  }
+
+  /** Ends the session that the ID token names. Without an ID token, all of the person this browser remembers. */
+  function signOut(request, answer, url) {
+    const { id_token_hint: hint, post_logout_redirect_uri: to, state } = Object.fromEntries(url.searchParams);
+    const sid = hint && claimsOf(hint).sid;
+    const person = personOf(request);
+    for (const session of sessions.values()) if (hint ? session.id === sid : session.person === person) session.ended = true;
+    const forget = { 'set-cookie': 'person=; Max-Age=0; Path=/' };
+    if (!isHere(to)) return page(answer, 200, 'Signed out', '', forget);
+    const back = new URL(to);
+    if (state) back.searchParams.set('state', state);
+    return send(answer, back.href, forget);
   }
 
   return createServer(async (request, answer) => {
@@ -88,10 +138,7 @@ export function login({ key, address, issuer = address, audience = 'volan', now 
         case 'GET /keys': return json(answer, 200, jwks);
         case 'GET /authorize': return authorize(request, answer, url);
         case 'POST /token': return await exchange(request, answer);
-        case 'GET /sign-out': {
-          const to = url.searchParams.get('post_logout_redirect_uri');
-          return isHere(to) ? send(answer, to, { 'set-cookie': 'person=; Max-Age=0; Path=/' }) : page(answer, 200, 'Signed out', '');
-        }
+        case 'GET /sign-out': return signOut(request, answer, url);
         default: return json(answer, 404, { error: 'not_found' });
       }
     } catch (error) {
