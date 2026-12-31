@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T13:07:26.876Z",
+  "at": "2026-12-31T13:10:32.718Z",
   "limit": null,
   "tickets": [
     {
@@ -126,11 +126,11 @@
       "repo": "volan",
       "issue": 70,
       "title": "Sign in from the app through the browser of the phone",
-      "kind": "running",
-      "reason": "running: designer",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"designer\",null]",
-      "since": "2026-12-31T13:07:26.876Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T13:10:32.718Z"
     },
     {
       "repo": "volan",
@@ -338,21 +338,21 @@
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #45: `services/garage/assembly-kubernetes/overlays/prod/kustomization.yaml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T13:07:26.876Z"
+      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/overlays/prod/kustomization.yaml\",null,45,null,null,null,null]",
+      "since": "2026-12-31T13:10:32.718Z"
     },
     {
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #45: `services/garage/assembly-kubernetes/overlays/prod/settings.env`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T13:07:26.876Z"
+      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/overlays/prod/settings.env\",null,45,null,null,null,null]",
+      "since": "2026-12-31T13:10:32.718Z"
     },
     {
       "repo": "volan",
