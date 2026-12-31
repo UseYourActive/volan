@@ -1,18 +1,16 @@
 {
-  "at": "2026-12-31T00:59:32.181Z",
+  "at": "2026-12-31T01:01:15.468Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 24,
       "title": "[deps] PostgreSQL 17 to 19 in all four places, not only in the compose file",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #59",
-      "also": [
-        "PR #59 is being changed"
-      ],
-      "state": "[\"running\",null,null,59,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T00:54:52.566Z"
+      "kind": "pr",
+      "reason": "PR #59 is approved and waits to be merged; 1 ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,59,null,null,null,null,null]",
+      "since": "2026-12-31T01:01:15.468Z"
     },
     {
       "repo": "volan",
