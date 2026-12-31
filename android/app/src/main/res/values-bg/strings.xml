@@ -21,6 +21,15 @@
     <string name="problem_car_archived">Тази кола е архивирана. Върнете я, за да я промените.</string>
     <string name="problem_car_not_found">Няма такава кола.</string>
     <string name="problem_phone_not_found">Този телефон не е регистриран за известия.</string>
+    <string name="problem_paper_not_found">Няма такъв документ.</string>
+    <string name="problem_paper_ends_before_it_begins">Последният ден е преди първия. Изберете по-късен последен ден.</string>
+    <string name="problem_failed_inspection_ends_the_same_day">Неуспешният преглед важи само за деня, в който е направен. Изберете същия последен ден.</string>
+    <string name="problem_paper_kind_is_fixed">Видът на документа не може да се промени. Изтрийте го и добавете нов.</string>
+    <string name="problem_fill_not_found">Няма такова зареждане.</string>
+    <string name="problem_fuel_missing">Изберете горивото.</string>
+    <string name="problem_odometer_does_not_fit">Това не съвпада с другите зареждания: по-късен ден не може да има по-малко километри. Проверете километрите и деня.</string>
+    <string name="problem_expense_not_found">Няма такъв разход.</string>
+    <string name="problem_make_not_found">Тази марка я няма в списъка.</string>
 
     <string name="ends_today">изтича днес</string>
     <plurals name="ends_in_days">
