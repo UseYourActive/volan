@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T16:10:17.602Z",
+  "at": "2026-12-31T16:11:29.812Z",
   "limit": null,
   "tickets": [
     {
@@ -289,10 +289,10 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "no-free-place",
-      "reason": "no free place: 3 PRs wait for their checks",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"waiting-prs\",null,null]",
-      "since": "2026-12-31T16:10:17.602Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T16:11:29.812Z"
     },
     {
       "repo": "volan",
@@ -309,22 +309,20 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 PRs wait for their checks",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"waiting-prs\",null,null]",
-      "since": "2026-12-31T16:10:17.602Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T16:11:29.812Z"
     },
     {
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
-      "kind": "running",
-      "reason": "running: examiner on PR #311",
-      "also": [
-        "PR #311 is being changed"
-      ],
-      "state": "[\"running\",null,null,311,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T16:08:10.668Z"
+      "kind": "pr",
+      "reason": "PR #311 is approved and waits to be merged; no ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,311,null,null,null,null,null]",
+      "since": "2026-12-31T16:11:29.812Z"
     },
     {
       "repo": "volan",
@@ -360,21 +358,24 @@
       "repo": "volan",
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
-      "kind": "pr",
-      "reason": "PR #315 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,315,null,null,null,null,null]",
-      "since": "2026-12-31T16:10:17.602Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"next\",null,null,315,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T16:11:29.812Z"
     },
     {
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "no-free-place",
-      "reason": "no free place: 3 PRs wait for their checks",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"waiting-prs\",null,null]",
-      "since": "2026-12-31T16:10:17.602Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T16:11:29.812Z"
     },
     {
       "repo": "volan",
@@ -410,11 +411,11 @@
       "repo": "volan",
       "issue": 281,
       "title": "Fields that may stay empty say so, and the plate has a real-looking example",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to start",
+      "kind": "running",
+      "reason": "running: frontend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T16:10:17.602Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T16:11:29.812Z"
     },
     {
       "repo": "volan",
@@ -590,11 +591,11 @@
       "repo": "volan",
       "issue": 313,
       "title": "A service can read the feed of another one, and failed events are put aside",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T16:10:17.602Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T16:11:29.812Z"
     },
     {
       "repo": "volan",
