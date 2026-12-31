@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:52:52.244Z",
+  "at": "2026-12-31T04:53:45.829Z",
   "limit": null,
   "tickets": [
     {
@@ -573,13 +573,13 @@
       "repo": "volan",
       "issue": 135,
       "title": "[deps] Keep jOOQ at 3.20.3 until quarkus-jooq moves (update to 3.20.21)",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #170",
       "also": [
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,170,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T04:52:52.244Z"
+      "state": "[\"running\",null,null,170,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T04:53:45.829Z"
     },
     {
       "repo": "volan",
@@ -615,11 +615,11 @@
       "repo": "volan",
       "issue": 145,
       "title": "Maven waits longer when Maven Central refuses a download",
-      "kind": "pr",
-      "reason": "PR #162 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,162,null,null,null,null,null]",
-      "since": "2026-12-31T04:50:00.125Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T04:53:45.829Z"
     },
     {
       "repo": "volan",
