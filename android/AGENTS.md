@@ -6,9 +6,9 @@ The Android app. The [start file of the project](../AGENTS.md) holds here too. C
 
 | What | Command |
 | --- | --- |
-| Everything the pipeline checks, and the app | `./gradlew check assembleDebug` |
+| Format, lint, tests that need no emulator, tested lines, and the app | `./gradlew check assembleDebug` |
 | Put the code into its usual form | `./gradlew spotlessApply` |
-| Only the tests | `./gradlew testDebugUnitTest` |
+| Only the tests that need no emulator | `./gradlew testDebugUnitTest` |
 | The shrunk app on an emulator, as in the pipeline | `node tools/emulator.mjs` ([what it needs](README.md#start-it-on-an-emulator)) |
 | Tests of the script for the emulator | `node --test "tools/*.test.mjs"` |
 | Only Android lint | `./gradlew lintDebug` |
