@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:37:09.534Z",
+  "at": "2026-12-31T17:37:53.635Z",
   "limit": null,
   "tickets": [
     {
@@ -339,10 +339,10 @@
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
       "kind": "pr",
-      "reason": "PR #315 is approved and waits to be merged; 2 tickets wait for its files",
+      "reason": "PR #315 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,315,null,null,null,null,null]",
-      "since": "2026-12-31T17:32:11.552Z"
+      "state": "[\"pr\",\"checks\",null,315,null,null,null,null,null]",
+      "since": "2026-12-31T17:37:53.635Z"
     },
     {
       "repo": "volan",
@@ -359,10 +359,10 @@
       "issue": 244,
       "title": "Stay signed in when the access token ends, also after the page slept",
       "kind": "same-file",
-      "reason": "same file as PR #349: `gitops/tools/sign-in/try.mjs`",
+      "reason": "same file as PR #368: `web/docs/requirements.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"gitops/tools/sign-in/try.mjs\",349,null,null,null,null,null]",
-      "since": "2026-12-31T17:17:23.101Z"
+      "state": "[\"same-file\",null,\"web/docs/requirements.md\",368,null,null,null,null,null]",
+      "since": "2026-12-31T17:37:53.635Z"
     },
     {
       "repo": "volan",
@@ -373,16 +373,6 @@
       "also": [],
       "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",349,null,null,null,null,null]",
       "since": "2026-12-31T17:17:23.101Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 281,
-      "title": "Fields that may stay empty say so, and the plate has a real-looking example",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T17:37:09.534Z"
     },
     {
       "repo": "volan",
@@ -409,10 +399,10 @@
       "issue": 287,
       "title": "Choose make and model from lists in the client",
       "kind": "waits-for",
-      "reason": "waits for ticket #298, #286, #281",
+      "reason": "waits for ticket #298, #286",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[298,286,281],null,null,null]",
-      "since": "2026-12-31T14:39:42.020Z"
+      "state": "[\"waits-for\",null,null,null,null,[298,286],null,null,null]",
+      "since": "2026-12-31T17:37:53.635Z"
     },
     {
       "repo": "volan",
@@ -449,10 +439,10 @@
       "issue": 294,
       "title": "Forms of their own for vignette and inspection",
       "kind": "waits-for",
-      "reason": "waits for ticket #298, #291, #293, #281",
+      "reason": "waits for ticket #298, #291, #293",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[298,291,293,281],null,null,null]",
-      "since": "2026-12-31T14:39:42.020Z"
+      "state": "[\"waits-for\",null,null,null,null,[298,291,293],null,null,null]",
+      "since": "2026-12-31T17:37:53.635Z"
     },
     {
       "repo": "volan",
@@ -688,16 +678,6 @@
     },
     {
       "repo": "volan",
-      "issue": 334,
-      "title": "One car for several people",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T17:32:11.552Z"
-    },
-    {
-      "repo": "volan",
       "issue": 335,
       "title": "May I drive in? Low-emission zones, first Sofia",
       "kind": "idea",
@@ -742,7 +722,9 @@
       "title": "The web client reads CSV files, with their days, numbers and leva",
       "kind": "running",
       "reason": "running: frontend-developer",
-      "also": [],
+      "also": [
+        "PR #368 is being changed"
+      ],
       "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
       "since": "2026-12-31T17:33:02.068Z"
     },
