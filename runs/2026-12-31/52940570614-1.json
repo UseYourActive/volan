@@ -1,0 +1,36 @@
+{
+  "role": "platform-engineer",
+  "repo": "volan",
+  "issue": 41,
+  "pr": 211,
+  "reason": "changes-requested",
+  "mode": "build",
+  "runId": 52940570614,
+  "attempt": 1,
+  "key": "plan",
+  "startedAt": "2026-12-31T09:34:33.000Z",
+  "finishedAt": "2026-12-31T09:37:21.717Z",
+  "durationMs": 168717,
+  "turns": 13,
+  "modelMs": 144014,
+  "tokens": {
+    "input": 16,
+    "output": 6869,
+    "cacheRead": 326804,
+    "cacheWrite": 38010,
+    "total": 371699
+  },
+  "costUsd": 0.5071167,
+  "model": "claude-opus-5-6",
+  "phasesMs": {
+    "preparation": 7000,
+    "reading": 25233,
+    "changing": 0,
+    "checking": 154920,
+    "handingIn": 23389
+  },
+  "failedCommands": 2,
+  "repeatedCommands": 0,
+  "timelineEstimated": false,
+  "result": "done"
+}
