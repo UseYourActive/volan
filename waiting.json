@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T13:26:24.112Z",
+  "at": "2026-12-31T13:29:39.829Z",
   "limit": null,
   "tickets": [
     {
@@ -7,7 +7,7 @@
       "issue": 37,
       "title": "Drop the tables of the example",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 5 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T13:04:12.156Z"
@@ -70,11 +70,14 @@
       "repo": "volan",
       "issue": 52,
       "title": "What a car costs: totals and cost per kilometre in the service",
-      "kind": "pr",
-      "reason": "PR #277 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,277,null,null,null,null,null]",
-      "since": "2026-12-31T13:19:46.203Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"no-free-place\",null,null,277,null,null,null,null,null]",
+      "since": "2026-12-31T13:29:39.829Z"
     },
     {
       "repo": "volan",
@@ -333,7 +336,7 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 5 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T13:11:16.642Z"
@@ -343,7 +346,7 @@
       "issue": 139,
       "title": "Decide how events travel on the free server",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 5 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T13:11:16.642Z"
@@ -363,7 +366,7 @@
       "issue": 196,
       "title": "No address of a blocked person in the log of Keycloak",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 5 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T13:04:12.156Z"
