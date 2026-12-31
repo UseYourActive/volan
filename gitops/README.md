@@ -13,7 +13,8 @@ Which version of each service runs where. It is a folder of its own because mach
 ```shell
 node tools/gitops/app.mjs list                # what runs where
 node tools/gitops/check.mjs                   # can Argo CD use it?
-node tools/sign-in/try.mjs                    # does the real Keycloak give the right tokens? Needs Docker
+node tools/sign-in/try.mjs                    # does the real Keycloak let in the right people, with the right tokens? Needs Docker
+node tools/sign-in/invite.mjs list            # who may come in; add and remove change it
 ```
 
 How a service looks in Kubernetes stands with the service, in its folder `assembly-kubernetes`.
@@ -35,11 +36,22 @@ Everybody can add a secret; only the cluster can read it. An old version of a se
 
 ## The sign-in
 
-`sign-in/base` holds Keycloak and the realm, `sign-in/overlays/<environment>` its addresses. Only `local` exists so far, and no cluster starts it yet. It needs an empty database with a user of its own and the secret `sign-in-db` with `user password`.
+`sign-in/base` holds Keycloak and the realm, `sign-in/overlays/<environment>` its addresses. Only `local` exists so far, and no cluster starts it yet. It needs an empty database with a user of its own, and these secrets in its namespace:
 
-- In the realm `volan` nobody has a password, and no page asks for one. Keycloak's own realm `master` is at the same address and has a page with a password for administrators; there is no administrator, so nobody gets in there. People come from another provider; as long as `volan` has none, nobody can sign in.
+| Secret | Values | Without it |
+| --- | --- | --- |
+| `sign-in-db` | `user password` | It does not start |
+| `sign-in-google` | `client-id client-secret` | It runs and offers no Google, so nobody can sign in |
+| `sign-in-invitations` | `client-secret`, made by chance | It runs, and `invite.mjs` is not let in |
+
+The last two are read when the realm is made. A value that comes later or changes needs a new database.
+
+- In the realm `volan` nobody has a password, and no page asks for one. Keycloak's own realm `master` is at the same address and has a page with a password for administrators; there is no administrator, so nobody gets in there. People come from Google, and the sign-in leads straight there.
+- Signing in makes nobody. The first time, the flow `invited` looks for somebody in the realm with the address that Google has confirmed, and links the two; from then on the number at Google counts. Everybody else reads the same page, whatever the reason is.
+- `invite.mjs` puts people into the realm: [how to invite somebody](../docs/how-to/invite-somebody.md). It uses the client `invitations`, which may look after people and do nothing else.
+- Keycloak logs every refused sign-in. It names the number at the provider and not the address, because of two mappers in the realm file.
 - `web` is the only client of ours. The clients that Keycloak makes itself are still there, and `account`, `account-console` and `security-admin-console` can be used to sign in; only `admin-cli` is switched off. Their tokens do not have the audience `volan`. The access token of `web` has the number of the person (`sub`), the audience `volan` and the role `member`, no name and no mail address, and ends after 10 minutes.
-- `try.mjs` plays a provider and a person, checks the tokens, starts Keycloak a second time with the same database, and removes everything.
+- `try.mjs` lets `login.mjs` of the client play Google, invites people with `invite.mjs`, checks who gets in and with which token, starts Keycloak a second time with the same database, and removes everything.
 - The realm file is read only when the database has no realm yet: [why, and what that means for a change](docs/decisions/0003-the-realm-is-made-at-the-first-start.md).
 
 ## A new cluster

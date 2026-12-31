@@ -16,7 +16,7 @@ The settings of the sign-in are a file in Git, `sign-in/base/realm-volan.json`. 
 
 ## Decision
 
-Kustomize puts the file into a ConfigMap, and Keycloak starts with `--import-realm`: it makes the realm when the database has none, and MUST leave one that is there alone. Addresses come from the environment (`${WEB_ADDRESS}`), so there is one file for all. The key that signs is made by Keycloak at the first start and is only in the database. What runs in a cluster has no administrator.
+Kustomize puts the file into a ConfigMap, and Keycloak starts with `--import-realm` (`sign-in/base/start.sh`): it makes the realm when the database has none, and MUST leave one that is there alone. Addresses come from the environment (`${WEB_ADDRESS}`), so there is one file for all. The key that signs is made by Keycloak at the first start and is only in the database. What runs in a cluster has no administrator.
 
 A change of the file therefore reaches only a new database. While only the laptop runs Volan, a new database is the way to get it. The first ticket that changes the realm of an environment that keeps its people MUST bring a script that adds the change through the interface for administrators.
 

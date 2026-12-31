@@ -4,5 +4,6 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 
 | Id | Rule | Test |
 | --- | --- | --- |
+| SIG-001 | Whoever is not invited MUST NOT get an account or a token | `sign-in`, `invite` |
 
 Before you add one, ask: can I imagine the test? If not, the sentence is not finished.

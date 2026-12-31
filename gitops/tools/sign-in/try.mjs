@@ -1,17 +1,21 @@
-// Starts the real Keycloak with the realm of this repository and a database, signs a made-up person in and checks the tokens.
+// Starts the real Keycloak with the realm of this repository and a database, signs made-up people in and checks the tokens.
 // Usage: node tools/sign-in/try.mjs       Needs Docker. It removes what it started.
-// Volan has no passwords, so the person comes from another provider, as later from Google: a second realm plays it. Only
-// that one has a password, made here and thrown away.
+// Volan has no passwords, so people come from another provider. Here login.mjs of the client plays Google; Google itself is
+// never asked. Everything else is as in a cluster: the realm, start.sh, the limits, and invite.mjs, which invites the people.
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { createHash, randomBytes, verify } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { createHash, generateKeyPairSync, randomBytes, verify } from 'node:crypto';
+import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { signingKey } from '../../../api-gateway/tools/gateway/build.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const base = `${root}sign-in/base/`;
+const LOGIN = fileURLToPath(new URL('../../../web/localdeployment/stand-ins/login.mjs', import.meta.url));
+const NODE = /image: (node:\S+)/.exec(readFileSync(new URL('../../../tools/local/manifests/sign-in.yaml', import.meta.url), 'utf8'))[1];
 const POSTGRES = 'postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325';
 
 /** The image Kubernetes would start: name, version and digest from kustomization.yaml. */
@@ -24,6 +28,18 @@ export function imageOf(kustomization) {
 
 /** The lines of a settings file, as Kubernetes reads them. */
 export const settingsOf = (text) => Object.fromEntries(text.split(/\r?\n/).filter((l) => l && !l.startsWith('#')).map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1)]));
+
+/** The realm with login.mjs in the place of Google: at `address` for the browser, at `inside` for Keycloak. Every other setting stays. */
+export function played(realm, address, inside) {
+  const provider = realm.identityProviders.find((p) => p.alias === 'google');
+  if (provider?.providerId !== 'google') throw new Error('The realm has no Google');
+  const where = { issuer: address, authorizationUrl: `${address}/authorize`, tokenUrl: `${inside}/token`, jwksUrl: `${inside}/keys`, useJwksUrl: 'true' };
+  const instead = { ...provider, providerId: 'oidc', config: { ...provider.config, ...where, clientAuthMethod: 'client_secret_post' } };
+  return { ...realm, identityProviders: realm.identityProviders.map((p) => (p === provider ? instead : p)) };
+}
+
+/** What somebody reads on a page: without what is different each time. */
+export const wordsOf = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
 /** What a token says. Whether its signature is right is another question. */
 export const claimsOf = (token) => JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString('utf8'));
@@ -41,9 +57,6 @@ export const endsAfter = (seconds, { iat, exp }) => exp - iat === seconds || exp
 export const withoutRandom = ({ jti, sid, ...said }) => said;
 
 export const challengeOf = (verifier) => createHash('sha256').update(verifier).digest('base64url');
-
-/** Where the form of a page sends its answers; null when the page has none. */
-export const formOf = (html) => /<form[^>]*\saction="([^"]+)"/.exec(html)?.[1].replaceAll('&amp;', '&') ?? null;
 
 /** Remembers cookies as a browser does, as far as a sign-in at one address needs it. */
 export function jar() {
@@ -78,8 +91,13 @@ async function main() {
   const image = imageOf(readFileSync(`${base}kustomization.yaml`, 'utf8'));
   const port = await freePort();
   const address = `http://127.0.0.1:${port}`;
+  const loginPort = await freePort();
+  const google = `http://127.0.0.1:${loginPort}`;
   const realm = `${address}/realms/volan`;
-  const passwords = { database: secret(), admin: secret(), provider: secret(), anna: secret() };
+  const passwords = { database: secret(), admin: secret(), google: secret(), invite: secret() };
+  const folder = mkdtempSync(join(tmpdir(), 'sign-in-try-'));
+  chmodSync(folder, 0o755); // the programs in the containers are somebody else
+  const file = (named, text) => { const path = join(folder, named); writeFileSync(path, text); return path; };
   const settings = {
     ...settingsOf(readFileSync(`${base}settings.env`, 'utf8')),
     ...settingsOf(readFileSync(`${root}sign-in/overlays/local/addresses.env`, 'utf8')),
@@ -89,6 +107,7 @@ async function main() {
   };
   const back = `${settings.WEB_ADDRESS}/signed-in`;
 
+  let admin;
   /** With its own time limit. Not AbortSignal.timeout: its timer lets Node end in the middle. */
   async function call(url, options = {}) {
     const patience = new AbortController();
@@ -100,22 +119,31 @@ async function main() {
   }
 
   /** The same limits as in sign-in.yaml: no root, nothing to write except three folders, 1 GB. */
-  async function start() {
+  async function start({ realmFile = `${base}realm-volan.json`, box = name, at = address, also = [], ...changes } = {}) {
     const since = Date.now();
-    docker('run', '--detach', '--name', name, '--network', name, '--publish', `127.0.0.1:${port}:8080`,
+    docker('run', '--detach', '--name', box, '--network', name, '--publish', `127.0.0.1:${new URL(at).port}:8080`,
       '--user', '1000:1000', '--read-only', '--memory', '1g', '--memory-swap', '1g', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
-      '--tmpfs', '/tmp', '--tmpfs', '/opt/keycloak/data:mode=1777', '--volume', `${base}realm-volan.json:/opt/keycloak/data/import/realm-volan.json:ro`,
+      '--tmpfs', '/tmp', '--tmpfs', '/opt/keycloak/data:mode=1777', '--volume', `${realmFile}:/opt/keycloak/data/import/realm-volan.json:ro`,
+      '--volume', `${base}start.sh:/start/start.sh:ro`, ...also,
       '--volume', '/opt/keycloak/lib/quarkus', // Docker puts a copy of the folder of the image into it
-      ...Object.entries(settings).flatMap(([k, v]) => ['--env', `${k}=${v}`]), image, 'start', '--import-realm');
+      ...Object.entries({ ...settings, KC_HOSTNAME: at, ...changes }).flatMap(([k, v]) => ['--env', `${k}=${v}`]), '--entrypoint', 'sh', image, '/start/start.sh');
     const until = Date.now() + 120_000;
     for (;;) {
-      try { if ((await call(`${realm}/protocol/openid-connect/certs`)).status === 200) return Math.round((Date.now() - since) / 1000); } catch { /* not yet */ }
-      if (docker('inspect', '--format', '{{.State.Running}}', name) !== 'true' || Date.now() > until) throw new Error('Keycloak does not start');
+      try { if ((await call(`${at}/realms/volan/protocol/openid-connect/certs`)).status === 200) return Math.round((Date.now() - since) / 1000); } catch { /* not yet */ }
+      if (docker('inspect', '--format', '{{.State.Running}}', box) !== 'true' || Date.now() > until) throw new Error('Keycloak does not start');
       await pause(500);
     }
   }
 
-  let admin;
+  const log = () => { const out = spawnSync('docker', ['logs', name], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }); return out.stdout + out.stderr; };
+  /** The command as somebody types it. */
+  const invite = (...args) => {
+    const { status, stdout, stderr } = spawnSync(process.execPath, [fileURLToPath(new URL('invite.mjs', import.meta.url)), ...args],
+      { encoding: 'utf8', env: { ...process.env, SIGN_IN_ADDRESS: address, INVITE_CLIENT_SECRET: passwords.invite } });
+    return { status, text: (stdout + stderr).trim() };
+  };
+  const invited = (...args) => { const { status, text } = invite(...args); assert.equal(status, 0, text); return text; };
+
   async function manage(path, { method = 'GET', body } = {}) {
     if (!admin) {
       const answer = await call(`${address}/realms/master/protocol/openid-connect/token`, {
@@ -132,76 +160,45 @@ async function main() {
     return headers.get('location')?.split('/').at(-1) ?? (text ? JSON.parse(text) : null);
   }
 
-  /** Anna is known at the provider and was invited to Volan. */
-  async function people() {
-    const person = { username: 'anna', firstName: 'Anna', lastName: 'Muster', email: 'anna@example.com', emailVerified: true, enabled: true };
-    await manage('', {
-      method: 'POST',
-      body: {
-        realm: 'provider', enabled: true, users: [{ ...person, credentials: [{ type: 'password', value: passwords.anna }] }],
-        clients: [{ clientId: 'volan', secret: passwords.provider, redirectUris: [`${realm}/broker/made-up/endpoint`] }],
-      },
-    });
-    const [there] = await manage('/provider/users?username=anna');
-    const at = (host, what) => `${host}/realms/provider/protocol/openid-connect/${what}`;
-    const inside = 'http://127.0.0.1:8080';
-    await manage('/volan/identity-provider/instances', {
-      method: 'POST',
-      body: {
-        alias: 'made-up', providerId: 'oidc', enabled: true,
-        config: {
-          clientId: 'volan', clientSecret: passwords.provider, clientAuthMethod: 'client_secret_post', defaultScope: 'openid profile email', syncMode: 'IMPORT',
-          issuer: `${address}/realms/provider`, authorizationUrl: at(address, 'auth'), tokenUrl: at(inside, 'token'), jwksUrl: at(inside, 'certs'), useJwksUrl: 'true', validateSignature: 'true',
-        },
-      },
-    });
-    const id = await manage('/volan/users', { method: 'POST', body: person });
-    await manage(`/volan/users/${id}/role-mappings/realm`, { method: 'POST', body: [await manage('/volan/roles/member')] });
-    await manage(`/volan/users/${id}/federated-identity/made-up`, { method: 'POST', body: { identityProvider: 'made-up', userId: there.id, userName: 'anna' } });
-    return id;
-  }
+  /** Everybody who can sign in, as Keycloak has them. */
+  const people = () => manage('/volan/users');
 
   const question = (verifier, changes = {}) => {
     const all = {
       client_id: 'web', response_type: 'code', scope: 'openid profile', redirect_uri: back, state: 'state-1', nonce: 'nonce-1',
-      ...(verifier ? { code_challenge: challengeOf(verifier), code_challenge_method: 'S256' } : {}), kc_idp_hint: 'made-up', ...changes,
+      ...(verifier ? { code_challenge: challengeOf(verifier), code_challenge_method: 'S256' } : {}), kc_idp_hint: 'google', ...changes,
     };
     return `${realm}/protocol/openid-connect/auth?${new URLSearchParams(Object.entries(all).filter(([, v]) => v !== null))}`;
   };
 
   /** Goes through the pages as a browser: ends at the address of the client, or at a page that leads nowhere. */
-  async function browse(url, cookies = jar()) {
-    let options = {};
+  async function browse(url, cookies = jar(), person = 'anna') {
     for (let step = 0; step < 15; step++) {
       const { pathname, origin } = new URL(url);
-      assert.equal(origin, address, `leads to ${origin}`);
-      const answer = await call(url, { ...options, headers: { cookie: cookies.header(pathname) } });
-      cookies.take(answer.headers);
-      options = {};
+      assert.ok([address, google].includes(origin), `leads to ${origin}`);
+      if (origin === google) url += `&person=${person}`; // chosen on the page of the played Google
+      const answer = await call(url, { headers: origin === address ? { cookie: cookies.header(pathname) } : {} });
+      if (origin === address) cookies.take(answer.headers);
       const to = answer.headers.get('location');
-      if (to) {
-        if (to.startsWith(settings.WEB_ORIGIN)) return { back: new URL(to), cookies };
-        url = new URL(to, url).href;
-      } else if (/\stype="password"/.test(answer.text) && pathname.startsWith('/realms/provider/')) {
-        url = formOf(answer.text);
-        options = { method: 'POST', body: new URLSearchParams({ username: 'anna', password: passwords.anna }) };
-      } else return { page: answer, cookies };
+      if (!to) return { page: answer, cookies };
+      if (to.startsWith(settings.WEB_ORIGIN)) return { back: new URL(to), cookies };
+      url = new URL(to, url).href;
     }
     throw new Error('goes round in circles');
   }
 
   const token = (fields) => call(`${realm}/protocol/openid-connect/token`, { method: 'POST', body: new URLSearchParams({ client_id: 'web', ...fields }) });
-  const codeFor = async (verifier, cookies) => {
-    const { back: to, page } = await browse(question(verifier), cookies);
-    assert.ok(to, `no way back to the client: ${page?.status} ${page?.text.replace(/<[^>]*>|\s+/g, ' ').slice(0, 300)}`);
+  const codeFor = async (verifier, cookies, person) => {
+    const { back: to, page } = await browse(question(verifier), cookies, person);
+    assert.ok(to, `no way back to the client: ${page?.status} ${wordsOf(page?.text ?? '').slice(0, 300)}`);
     assert.equal(to.origin + to.pathname, back);
     assert.equal(to.searchParams.get('state'), 'state-1');
     assert.ok(to.searchParams.get('code'), `no code: ${to.search}`);
     return to.searchParams.get('code');
   };
-  async function signIn(cookies) {
+  async function signIn(cookies, person) {
     const verifier = secret() + secret();
-    const answer = await token({ grant_type: 'authorization_code', code: await codeFor(verifier, cookies), redirect_uri: back, code_verifier: verifier });
+    const answer = await token({ grant_type: 'authorization_code', code: await codeFor(verifier, cookies, person), redirect_uri: back, code_verifier: verifier });
     assert.equal(answer.status, 200, answer.text);
     return JSON.parse(answer.text);
   }
@@ -211,13 +208,19 @@ async function main() {
     assert.equal(JSON.parse(answer.text).error, error);
     assert.doesNotMatch(answer.text, /access_token/);
   };
+  /** Somebody comes back from the provider and stands before a page: no code, no token. */
+  const turnedAway = async (person, cookies) => {
+    const { page, back: to } = await browse(question(secret() + secret()), cookies, person);
+    assert.ok(page, `${person} gets in: ${to}`);
+    return { status: page.status, words: wordsOf(page.text) };
+  };
   const published = async () => JSON.parse((await call(`${realm}/protocol/openid-connect/certs`)).text);
   /** Everything of the realm that a second start could change. The order of lists has no meaning. */
   const state = async () => {
     const sorted = (value) => (Array.isArray(value) ? value.map(sorted).sort((a, b) => (JSON.stringify(a) < JSON.stringify(b) ? -1 : 1))
       : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, v]) => [k, sorted(v)])) : value);
     return sorted({
-      realm: await manage('/volan/partial-export?exportClients=true&exportGroupsAndRoles=true', { method: 'POST' }), users: await manage('/volan/users'), keys: await published(),
+      realm: await manage('/volan/partial-export?exportClients=true&exportGroupsAndRoles=true', { method: 'POST' }), users: await people(), keys: await published(),
     });
   };
 
@@ -237,12 +240,74 @@ async function main() {
         await pause(500);
       }
     }
-    const first = await start();
-    const anna = await people();
+    docker('run', '--detach', '--name', `${name}-google`, '--network', name, '--publish', `127.0.0.1:${loginPort}:8004`,
+      '--user', '1000:1000', '--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
+      '--volume', `${LOGIN}:/program/login.mjs:ro`, '--volume', `${file('key.pem', generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey.export({ type: 'pkcs8', format: 'pem' }))}:/key.pem:ro`,
+      '--env', 'KEY=/key.pem', '--env', 'PORT=8004', '--env', `ADDRESS=${google}`, '--env', `ISSUER=${google}`, NODE, 'node', '/program/login.mjs');
+
+    // The file as it is and without a value, in a Keycloak and a database of its own, beside the other one.
+    const without = async () => {
+      const own = { box: `${name}-without`, at: `http://127.0.0.1:${await freePort()}` };
+      const there = (path) => path.replace(address, own.at);
+      docker('exec', `${name}-db`, 'createdb', '--username', 'keycloak', 'without');
+      await start({ ...own, KC_DB_URL_DATABASE: 'without' });
+      await check('without the two values Keycloak runs, offers no Google, and nobody can invite', async () => {
+        for (const kc_idp_hint of [null, 'google']) {
+          const answer = await call(there(question(secret() + secret(), { kc_idp_hint })));
+          assert.equal(answer.headers.get('location'), null);
+          assert.match(wordsOf(answer.text), /Volan/);
+          assert.doesNotMatch(answer.text, /google/i);
+        }
+        const answer = await call(there(`${realm}/protocol/openid-connect/token`), { method: 'POST', body: new URLSearchParams({ grant_type: 'client_credentials', client_id: 'invitations', client_secret: '${INVITE_CLIENT_SECRET}' }) });
+        assert.equal(answer.status, 401);
+      });
+      docker('rm', '--force', '--volumes', own.box);
+    };
+    // The other one has the realm twice: `volan` with the played provider, and `offered`, which is the file with the real Google.
+    const asItIs = JSON.parse(readFileSync(`${base}realm-volan.json`, 'utf8'));
+    const values = {
+      realmFile: file('realm-volan.json', JSON.stringify(played(asItIs, google, `http://${name}-google:8004`))),
+      also: ['--volume', `${file('realm-offered.json', JSON.stringify({ ...asItIs, realm: 'offered' }))}:/opt/keycloak/data/import/realm-offered.json:ro`],
+      GOOGLE_CLIENT_ID: 'made-up', GOOGLE_CLIENT_SECRET: passwords.google, INVITE_CLIENT_SECRET: passwords.invite,
+    };
+    const others = Promise.allSettled([without()]);
+    const first = await start(values);
+    await check('with the two values the way leads to Google, with and without the hint of the client', async () => {
+      const there = (path) => path.replace('/realms/volan', '/realms/offered');
+      for (const kc_idp_hint of [null, 'google']) { // Google is not asked: only where the way leads is looked at
+        const cookies = jar();
+        const answer = await call(there(question(secret() + secret(), { kc_idp_hint })));
+        cookies.take(answer.headers);
+        const next = new URL(answer.headers.get('location'));
+        const to = new URL((await call(next.href, { headers: { cookie: cookies.header(next.pathname) } })).headers.get('location'));
+        assert.equal(to.origin, 'https://accounts.google.com');
+        assert.equal(to.searchParams.get('client_id'), 'made-up');
+        assert.equal(to.searchParams.get('redirect_uri'), there(`${realm}/broker/google/endpoint`));
+        assert.ok(!to.href.includes(passwords.google));
+      }
+    });
+    const unknown = await turnedAway('eva'); // before she is invited
+    const files = () => execFileSync('git', ['status', '--porcelain', '--untracked-files=all'], { cwd: root, encoding: 'utf8' });
+    const untouched = files();
+    const said = [];
+    await check('an invitation makes one person, however often and in whatever spelling', async () => {
+      assert.equal(invited('list'), 'Nobody is invited.');
+      for (const spelling of ['Anna@Example.com', 'anna@example.com', 'ANNA@example.com']) said.push(invited('add', spelling));
+      said.push(invited('add', 'eva@example.com'));
+      assert.deepEqual(said, ['Invited.', 'Was invited already.', 'Was invited already.', 'Invited.']);
+      assert.deepEqual((await people()).map((p) => p.email).sort(), ['anna@example.com', 'eva@example.com']);
+      assert.equal(invited('list'), 'anna@example.com\neva@example.com');
+    });
+    await check('inviting puts no address into the output, the log of Keycloak or a file', () => {
+      assert.doesNotMatch(said.join('\n'), /@|anna|eva/i);
+      assert.doesNotMatch(log(), /anna|eva@|example\.com/i);
+      assert.equal(files(), untouched);
+    });
+    const anna = (await people()).find((p) => p.email === 'anna@example.com')?.id;
     const cookies = jar();
     let tokens;
 
-    await check('code with PKCE gives a token', async () => { tokens = await signIn(cookies); assert.equal(tokens.token_type, 'Bearer'); });
+    await check('an invited person signs in through the provider: code with PKCE gives a token', async () => { tokens = await signIn(cookies); assert.equal(tokens.token_type, 'Bearer'); });
     if (!tokens) throw new Error('without a token there is nothing more to check');
     const access = claimsOf(tokens.access_token);
     const id = claimsOf(tokens.id_token);
@@ -278,9 +343,9 @@ async function main() {
     });
     await check('the access token has neither name nor mail address', () => {
       for (const claim of ['name', 'email', 'preferred_username', 'given_name', 'family_name']) assert.ok(!Object.hasOwn(access, claim), claim);
-      assert.doesNotMatch(JSON.stringify(withoutRandom(access)), /anna|muster|example\.com/i);
+      assert.doesNotMatch(JSON.stringify(withoutRandom(access)), /anna|schmidt|example\.com/i);
     });
-    await check('the name for the header is in the ID token', () => { assert.equal(id.name, 'Anna Muster'); assert.equal(id.sub, anna); assert.equal(id.aud, 'web'); assert.ok(!Object.hasOwn(id, 'email')); });
+    await check('the name for the header is in the ID token', () => { assert.equal(id.name, 'Anna Schmidt'); assert.equal(id.sub, anna); assert.equal(id.aud, 'web'); assert.ok(!Object.hasOwn(id, 'email')); });
     await check('exactly one published key is for RS256, the gateway accepts it, and it signed the tokens', async () => {
       const keys = await published();
       assert.equal(keys.keys.filter((k) => k.alg === 'RS256').length, 1);
@@ -297,10 +362,11 @@ async function main() {
       assert.ok(!['name', 'email', 'preferred_username'].some((c) => Object.hasOwn(rest, c)));
     });
     await check('nobody can use a password or register', async () => {
-      await refused({ grant_type: 'password', username: 'anna', password: passwords.anna }, 'unauthorized_client');
-      const { page } = await browse(question(secret() + secret(), { kc_idp_hint: null }));
-      assert.ok(page, 'leads to the client');
-      assert.doesNotMatch(page.text, /type="password"|registrations/);
+      await refused({ grant_type: 'password', username: 'anna', password: secret() }, 'unauthorized_client');
+      const { back: to } = await browse(question(secret() + secret(), { kc_idp_hint: null }));
+      assert.ok(to?.searchParams.get('code'), 'a page of its own stands in the way');
+      const { page } = await browse(question(secret() + secret(), { kc_idp_hint: 'unknown', prompt: 'login' }));
+      assert.doesNotMatch(page?.text ?? '', /type="password"|registrations/);
       const form = await browse(question(secret() + secret(), { kc_idp_hint: null }).replace('/auth?', '/registrations?'));
       assert.doesNotMatch(form.page?.text ?? '', /type="password"|name="email"/);
     });
@@ -312,12 +378,58 @@ async function main() {
       assert.equal(await allowed('https://foreign.example'), null);
     });
 
+    let refusal;
+    await check('somebody who is not invited gets no token and no account', async () => {
+      refusal = await turnedAway('ben');
+      assert.match(refusal.words, /only for people who were invited/);
+      assert.doesNotMatch(refusal.words, /ben|example\.com|google|exist/i);
+      assert.equal((await people()).length, 2);
+    });
+    await check('an invited address that the provider calls not confirmed gets no token, and reads the same', async () => {
+      const eva = await turnedAway('eva');
+      assert.equal(eva.words, refusal.words);
+      assert.deepEqual(eva, unknown, 'is not the same as before she was invited');
+      assert.equal(await manage(`/volan/users/${(await people()).find((p) => p.email === 'eva@example.com').id}/federated-identity`).then((l) => l.length), 0);
+    });
+    await check('after `remove` no sign-in and no refresh, and the page is the same', async () => {
+      const own = jar();
+      invited('add', 'ben@example.com');
+      const ben = await signIn(own, 'ben');
+      assert.deepEqual(claimsOf(ben.access_token).realm_access?.roles, ['member']);
+      const renewed = await token({ grant_type: 'refresh_token', refresh_token: ben.refresh_token });
+      assert.equal(renewed.status, 200, 'the session has to live before');
+      assert.doesNotMatch(invited('remove', 'Ben@Example.com'), /@|ben\b/i);
+      await refused({ grant_type: 'refresh_token', refresh_token: JSON.parse(renewed.text).refresh_token }, 'invalid_grant');
+      assert.equal((await turnedAway('ben', own)).words, refusal.words, 'in the same browser');
+      assert.equal((await turnedAway('ben')).words, refusal.words, 'in another browser');
+      assert.equal(invited('list'), 'anna@example.com\neva@example.com');
+      assert.equal(invited('add', 'ben@example.com'), 'Invited again.');
+      assert.equal(claimsOf((await signIn(jar(), 'ben')).access_token).sub, claimsOf(ben.access_token).sub, 'and is the same person as before');
+      invited('remove', 'ben@example.com');
+    });
+    await check('an invitation that was taken back before the first sign-in lets nobody in', async () => {
+      invited('add', 'sam@example.com');
+      invited('remove', 'sam@example.com');
+      assert.equal((await turnedAway('sam')).words, refusal.words);
+      assert.ok(!(await people()).some((p) => p.email === 'sam@example.com'), 'nothing is kept of somebody who never came');
+      assert.equal(invite('remove', 'nobody@example.com').status, 1);
+    });
+    await check('no address of anybody is in the log of Keycloak', () => assert.doesNotMatch(log(), /@example\.com/i));
+    await check('the command for invitations can do nothing but look after people', async () => {
+      const got = JSON.parse((await token({ grant_type: 'client_credentials', client_id: 'invitations', client_secret: passwords.invite })).text).access_token;
+      const may = async (path) => (await call(`${address}/admin/realms${path}`, { headers: { authorization: `Bearer ${got}` } })).status;
+      assert.equal(await may('/volan/users'), 200);
+      for (const path of ['/volan/clients', '/volan/identity-provider/instances', '/volan/events', '/master/users']) assert.equal(await may(path), 403, path);
+      assert.ok(![claimsOf(got).aud].flat().includes('volan'));
+      await refused({ grant_type: 'client_credentials', client_id: 'invitations', client_secret: secret() }, 'unauthorized_client');
+    });
+
     const before = await state();
     const used = docker('stats', '--no-stream', '--format', '{{.MemUsage}}', name);
     docker('stop', '--time', '20', name);
     docker('rm', '--volumes', name);
     admin = undefined;
-    const second = await start();
+    const second = await start(values);
     await check('starting twice with the same database changes nothing', async () => assert.deepEqual(await state(), before));
     await check('and loses no person: the same one signs in, with the same number and the same key', async () => {
       const again = await signIn(jar());
@@ -330,6 +442,7 @@ async function main() {
       const answer = await out(`${settings.WEB_ADDRESS}/`);
       assert.equal(answer.headers.get('location'), `${settings.WEB_ADDRESS}/`, `${answer.status}`);
     });
+    for (const { reason } of await others) if (reason) throw reason;
     console.log(`${passed} of ${passed + failed} passed after ${Math.round((Date.now() - started) / 1000)} s. Keycloak started in ${first} s and ${second} s. Its memory: ${used}`);
   } catch (error) {
     failed += 1;
@@ -339,9 +452,10 @@ async function main() {
       try { console.log(docker('logs', '--tail', '30', name)); } catch { /* it was never started */ }
       process.exitCode = 1;
     }
-    for (const args of [['rm', '--force', '--volumes', name, `${name}-db`], ['network', 'rm', name]]) {
+    for (const args of [...[name, `${name}-without`, `${name}-google`, `${name}-db`].map((one) => ['rm', '--force', '--volumes', one]), ['network', 'rm', name]]) {
       try { docker(...args); } catch { /* it was never started */ }
     }
+    rmSync(folder, { recursive: true, force: true });
   }
 }
 
