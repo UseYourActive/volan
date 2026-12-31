@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T12:17:46.361Z",
+  "at": "2026-12-31T12:19:16.401Z",
   "limit": null,
   "tickets": [
     {
@@ -76,11 +76,14 @@
       "repo": "volan",
       "issue": 50,
       "title": "Expenses and service history in the service",
-      "kind": "pr",
-      "reason": "PR #250 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,250,null,null,null,null,null]",
-      "since": "2026-12-31T12:13:14.298Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"no-free-place\",null,null,250,null,null,null,null,null]",
+      "since": "2026-12-31T12:19:16.401Z"
     },
     {
       "repo": "volan",
@@ -147,10 +150,10 @@
       "issue": 70,
       "title": "Sign in from the app through the browser of the phone",
       "kind": "same-file",
-      "reason": "same file as PR #240: `tools/local/cluster.mjs`",
+      "reason": "same file as PR #255: `tools/local/cluster.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",240,null,null,null,null,null]",
-      "since": "2026-12-31T12:13:14.298Z"
+      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",255,null,null,null,null,null]",
+      "since": "2026-12-31T12:19:16.401Z"
     },
     {
       "repo": "volan",
@@ -349,10 +352,10 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "same-file",
-      "reason": "same file as PR #240: `tools/local/plan.test.mjs`",
+      "reason": "same file as PR #255: `tools/local/cluster.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/local/plan.test.mjs\",240,null,null,null,null,null]",
-      "since": "2026-12-31T11:27:11.637Z"
+      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",255,null,null,null,null,null]",
+      "since": "2026-12-31T12:19:16.401Z"
     },
     {
       "repo": "volan",
@@ -369,20 +372,20 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: all 2 places for agents are taken",
+      "reason": "no free place: 2 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T12:13:14.298Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T12:19:16.401Z"
     },
     {
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
       "kind": "no-free-place",
-      "reason": "no free place: all 2 places for agents are taken",
+      "reason": "no free place: 2 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T12:13:14.298Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T12:19:16.401Z"
     },
     {
       "repo": "volan",
@@ -451,10 +454,10 @@
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "no-free-place",
-      "reason": "no free place: all 2 places for agents are taken",
+      "reason": "no free place: 2 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T12:13:14.298Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T12:19:16.401Z"
     },
     {
       "repo": "volan",
