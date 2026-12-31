@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T05:52:52.095Z",
+  "at": "2026-12-31T05:54:27.315Z",
   "limit": null,
   "tickets": [
     {
@@ -257,10 +257,10 @@
       "issue": 66,
       "title": "Theme, texts and pictures of the app",
       "kind": "same-file",
-      "reason": "same file as PR #182: `web/src/app/core/texts/en.ts`",
+      "reason": "same file as PR #183: `web/src/app/core/texts/en.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/texts/en.ts\",182,null,null,null,null,null]",
-      "since": "2026-12-31T05:51:24.821Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/texts/en.ts\",183,null,null,null,null,null]",
+      "since": "2026-12-31T05:54:27.315Z"
     },
     {
       "repo": "volan",
@@ -509,10 +509,10 @@
       "issue": 110,
       "title": "Keep a new car that was typed when the sign-in runs out",
       "kind": "same-file",
-      "reason": "same file as PR #182: `web/src/app/core/texts/en.ts`",
+      "reason": "same file as PR #183: `web/src/app/core/sign-in/sign-in.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/texts/en.ts\",182,null,null,null,null,null]",
-      "since": "2026-12-31T05:51:24.821Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/sign-in/sign-in.ts\",183,null,null,null,null,null]",
+      "since": "2026-12-31T05:54:27.315Z"
     },
     {
       "repo": "volan",
@@ -529,30 +529,30 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "same-file",
-      "reason": "same file as PR #157: `agents/settings.json`",
+      "reason": "same file as PR #183: `gitops/tools/sign-in/try.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/settings.json\",157,null,null,null,null,null]",
-      "since": "2026-12-31T05:44:20.909Z"
+      "state": "[\"same-file\",null,\"gitops/tools/sign-in/try.mjs\",183,null,null,null,null,null]",
+      "since": "2026-12-31T05:54:27.315Z"
     },
     {
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 PRs wait for their checks",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T05:52:11.727Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"waiting-prs\",null,null]",
+      "since": "2026-12-31T05:54:27.315Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 PRs wait for their checks",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T05:52:11.727Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"waiting-prs\",null,null]",
+      "since": "2026-12-31T05:54:27.315Z"
     },
     {
       "repo": "volan",
@@ -578,11 +578,11 @@
       "repo": "volan",
       "issue": 150,
       "title": "Somebody who is refused gets from the page of Keycloak back to Volan, in their language",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #183 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T05:45:55.966Z"
+      "state": "[\"pr\",\"checks\",null,183,null,null,null,null,null]",
+      "since": "2026-12-31T05:54:27.315Z"
     },
     {
       "repo": "volan",
@@ -619,10 +619,10 @@
       "issue": 167,
       "title": "[deps] Hold jOOQ at 3.20.3 until quarkus-jooq moves with it",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 PRs wait for their checks",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T05:45:10.431Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"waiting-prs\",null,null]",
+      "since": "2026-12-31T05:54:27.315Z"
     },
     {
       "repo": "volan",
