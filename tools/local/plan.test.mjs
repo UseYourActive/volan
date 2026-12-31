@@ -5,8 +5,9 @@ import { resolve } from 'node:path';
 import { test } from 'node:test';
 import {
   ADMINISTRATOR, administratorJob, changed, chosenSignIn, endOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets, markOf, placeOf,
-  repositories, signInFiles, signInOf, standIns, tight, unready, unwell, without,
+  providerDuring, providerIn, rememberedOf, repositories, signInFiles, signInOf, standIns, tight, unready, unwell, without,
 } from './plan.mjs';
+import { giveValues } from '../../gitops/tools/sign-in/values.mjs';
 
 const project = [
   { name: 'my-shop-devtools', kind: 'devtools' }, { name: 'my-shop-documentation', kind: 'documentation' }, { name: 'my-shop-gitops', kind: 'gitops' },
@@ -218,9 +219,47 @@ test('a Job ends in one of two ways', () => {
 test('who has to sign in again is told so, with the words of values.mjs', () => {
   const said = [...file('gitops/tools/sign-in/values.mjs').matchAll(/'(Google has [^']+)'/g)].map((m) => m[1]);
   assert.equal(said.length, 2);
-  assert.match(handedOver([said[0]], false), /changed to Google .*everybody has to sign in again$/);
-  assert.match(handedOver([said[0]], true), /changed to the page that plays Google, and everybody has to sign in again$/);
-  assert.doesNotMatch(handedOver([said[1]], false), /sign in again/);
+  assert.match(handedOver([said[0]], false, 'played'), /changed to Google .*everybody has to sign in again$/);
+  assert.match(handedOver([said[0]], true, 'google'), /changed to the page that plays Google, and everybody has to sign in again$/);
+  assert.match(handedOver([said[0]], false, 'google'), /sign in again/, 'the provider was gone');
+  assert.doesNotMatch(handedOver([said[1]], false, 'google'), /sign in again/);
+});
+
+test('when a run broke off after the sessions ended, the next one says that everybody has to sign in again', async () => {
+  const mapper = { name: 'first name', identityProviderAlias: 'google' };
+  const realm = { realm: 'volan', identityProviders: [{ alias: 'google', providerId: 'google', config: {} }], identityProviderMappers: [mapper] };
+  let provider = { alias: 'google', providerId: 'oidc' };
+  let works = false;
+  let ended = 0;
+  const ask = async (address, { method, body }) => {
+    const { pathname } = new URL(address);
+    const answer = (status, value) => new Response(value === undefined ? null : JSON.stringify(value), { status });
+    if (pathname.endsWith('/token')) return answer(200, { access_token: 'made-up', expires_in: 60 });
+    if (pathname.endsWith('/clients')) return answer(200, ['invitations', 'temporary'].map((clientId) => ({ id: clientId, clientId })));
+    if (pathname.endsWith('/mappers')) return method === 'GET' ? answer(200, []) : answer(works ? 201 : 500);
+    if (pathname.endsWith('/logout-all')) ended++;
+    if (pathname.includes('/identity-provider/') && method === 'GET') return answer(provider ? 200 : 404, provider);
+    if (pathname.endsWith('/google') && method === 'DELETE') provider = null;
+    if (pathname.endsWith('/instances')) provider = JSON.parse(body);
+    return answer(204);
+  };
+  const give = () => giveValues({ at: 'http://sign-in', admin: { id: 'temporary', secret: 'made-up' }, google: GOOGLE, invite: 'made-up', realm, ask });
+  const first = keycloakSecrets({}, null, chances());
+  let last = rememberedOf(first).provider;
+  last = providerDuring(last, false);
+  await assert.rejects(give, /first name/);
+  assert.equal(ended, 1);
+  works = true;
+  const said = await give();
+  assert.doesNotMatch(said.join(), /sign in again/); // it knows only its own run
+  assert.match(handedOver(said, false, last), /changed to Google .*everybody has to sign in again$/);
+  assert.match(handedOver(said, true, last), /sign in again/, 'also when the file was changed back meanwhile');
+
+  // Stopped before that, nothing has changed yet, and the kind from before is still remembered
+  assert.match(handedOver(said, false, 'played'), /sign in again/);
+  assert.doesNotMatch(handedOver(said, true, 'played'), /sign in again/);
+  assert.equal(providerDuring('google', false), 'google', 'other values of Google end no session');
+  assert.deepEqual([providerIn({}), providerIn(first.secrets), providerIn(keycloakSecrets(first.secrets, GOOGLE, chances()).secrets)], [undefined, 'played', 'google']);
 });
 
 test('the database of Keycloak is made only once, and nothing foreign gets into the SQL', () => {

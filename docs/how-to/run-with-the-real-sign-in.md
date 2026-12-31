@@ -31,7 +31,10 @@ With the page that plays Google a browser can check it too. Invite Anna and Ben,
 - **Everybody has to sign in again** when the page that plays Google gives way to Google, or the other way round; `up` says so. The invitations stay, and whoever has the same address as before finds their cars again. `anna@example.com` is a made-up address, so with Google invite the real ones
 - Without a change of the values `up` leaves Keycloak alone
 - When `up` breaks off, run it again: it repeats this step until it has worked
-- Google shows its own page for wrong values. `up` cannot know whether they are right, because it does not ask Google
+- `up` cannot know whether the values are right, because it does not ask Google. Only signing in shows it:
+  - A wrong client id: Google shows an error page of its own, before anybody can sign in
+  - A wrong client secret: Google lets the person choose their account, and then **Keycloak** shows "Unexpected error when authenticating with identity provider"
+  - In both cases correct the file and run `up` again
 
 **If it did not:**
 

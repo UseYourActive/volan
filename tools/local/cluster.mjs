@@ -18,8 +18,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PARTS } from '../orchestrator/settings.mjs';
 import {
-  ADMINISTRATOR, administratorJob, changed, chosenSignIn, endOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets, markOf,
-  repositories, runsHere, signInFiles, signInOf, standIns, tight, unready, unwell, without,
+  ADMINISTRATOR, administratorJob, changed, chosenSignIn, endOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets, providerDuring,
+  providerIn, rememberedOf, repositories, runsHere, signInFiles, signInOf, standIns, tight, unready, unwell, without,
 } from './plan.mjs';
 import { isHere, neighbours, oldCopies } from './repositories.mjs';
 
@@ -249,19 +249,19 @@ function googleHere() {
   return google;
 }
 
-/** The mark of the values that Keycloak got last. It stands where its database is, because both go together. */
-const MARK = 'sign-in-values';
-const remember = (mark) => kubectl(['annotate', 'namespace', 'data', mark ? `${MARK}=${mark}` : `${MARK}-`, '--overwrite']);
+/** The mark of the values that Keycloak got last, and its provider. They stand where its database is, because all go together. */
+const MEMORY = { mark: 'sign-in-values', provider: 'sign-in-provider' };
+const remember = (what) => kubectl(['annotate', 'namespace', 'data', ...Object.entries(what).map(([name, value]) => (value ? `${MEMORY[name]}=${value}` : `${MEMORY[name]}-`)), '--overwrite']);
 
 /** Gives a Keycloak that has its realm already the values, with an administrator who is there only for this. */
-async function handOver(wanted, { namespace, address, realm }) {
+async function handOver(wanted, last, { namespace, address, realm }) {
   const { giveValues } = await import(pathToFileURL(join(root, 'gitops/tools/sign-in/values.mjs')));
   const inside = (args, options) => kubectl(['-n', namespace, ...args], options);
   const clear = () => inside(['delete', `job/${ADMINISTRATOR}`, `secret/${ADMINISTRATOR}`, '--ignore-not-found', '--cascade=foreground', '--timeout=120s']);
   const admin = { id: `temporary-${randomBytes(6).toString('hex')}`, secret: randomBytes(24).toString('base64url') };
   hidden.push(admin.secret);
   say('Giving the sign-in its values');
-  await remember(null); // from here on nobody knows what it has, also when the file is changed back after an error
+  await remember({ mark: null }); // from here on nobody knows what it has, also when the file is changed back after an error
   await clear(); // of a run that was stopped
   let said;
   try {
@@ -278,6 +278,7 @@ async function handOver(wanted, { namespace, address, realm }) {
       }
       await new Promise((r) => setTimeout(r, 1000));
     }
+    await remember({ provider: providerDuring(last, wanted.played) });
     said = await giveValues({
       at: address, admin, realm, invite: wanted.secrets['sign-in-invitations']['client-secret'],
       google: { id: wanted.secrets['sign-in-google']['client-id'], secret: wanted.secrets['sign-in-google']['client-secret'] },
@@ -287,7 +288,7 @@ async function handOver(wanted, { namespace, address, realm }) {
     throw error;
   }
   await clear();
-  say(handedOver(said, wanted.played));
+  say(handedOver(said, wanted.played, last));
 }
 
 /** The real sign-in, from the files of gitops. @returns the public key that signs its tokens */
@@ -312,6 +313,9 @@ async function keycloak(all, signIn, google) {
     writeFileSync(realmFile, JSON.stringify(withPlayed(JSON.parse(readFileSync(realmFile, 'utf8')), at('provider'), `http://sign-in.outside:${PORTS.provider[1]}`), null, 2));
   } else await kubectl(['-n', 'outside', 'delete', 'deployment,service', 'sign-in', '--ignore-not-found']); // nobody chooses who to be beside the real Google
 
+  const { annotations = {} } = JSON.parse(await kubectl(['get', 'namespace', 'data', '-o', 'json'])).metadata;
+  const last = annotations[MEMORY.provider] ?? providerIn(known);
+  if (last) await remember({ provider: last }); // before the secrets change, which say it in an older cluster
   await kubectl(['-n', 'data', 'exec', '-i', 'deployment/postgres', '--', 'psql', '-q', '-U', 'postgres', '-v', 'ON_ERROR_STOP=1'], { input: keycloakDatabase(secrets['sign-in-db']) });
   await apply(JSON.stringify({ apiVersion: 'v1', kind: 'List', items: Object.entries(secrets).map(([name, stringData]) => ({ apiVersion: 'v1', kind: 'Secret', metadata: { namespace, name }, stringData })) }));
   await apply(await run('kubectl', ['kustomize', 'sign-in/overlays/local'], { cwd: gitops.copy }));
@@ -331,9 +335,8 @@ async function keycloak(all, signIn, google) {
       await new Promise((r) => setTimeout(r, 1000));
     }
   }
-  const mark = await kubectl(['get', 'namespace', 'data', '-o', `jsonpath={.metadata.annotations.${MARK}}`]);
-  if (handsOver(wanted, mark)) await handOver(wanted, { namespace, address: signIn.address, realm: JSON.parse(readFileSync(realmFile, 'utf8')) });
-  await remember(markOf(wanted)); // only now, so that a run that broke off is repeated
+  if (handsOver(wanted, annotations[MEMORY.mark])) await handOver(wanted, last, { namespace, address: signIn.address, realm: JSON.parse(readFileSync(realmFile, 'utf8')) });
+  await remember(rememberedOf(wanted)); // only now, so that a run that broke off is repeated
   return key;
 }
 

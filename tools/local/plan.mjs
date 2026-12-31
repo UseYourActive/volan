@@ -152,6 +152,9 @@ export function markOf({ secrets, played }) {
   return createHash('sha256').update(JSON.stringify([played, google['client-id'], google['client-secret'], invitations['client-secret']])).digest('hex');
 }
 
+/** What the cluster remembers after success. */
+export const rememberedOf = (wanted) => ({ mark: markOf(wanted), provider: kindOf(wanted.played) });
+
 /** Whether a Keycloak that is there has to get the values. Without a mark nobody knows what it has: a run before broke off. */
 export const handsOver = (wanted, mark) => !wanted.first && markOf(wanted) !== mark;
 
@@ -193,10 +196,23 @@ export function administratorJob({ metadata: { namespace }, spec: { template: { 
 /** How a Job ended: 'Complete', 'Failed', or undefined while it runs. */
 export const endOf = ({ status }) => (status?.conditions ?? []).find((c) => ['Complete', 'Failed'].includes(c.type) && c.status === 'True')?.type;
 
-/** What `up` says after the values were handed over. @param {string[]} said by values.mjs */
-export function handedOver(said, played) {
+const kindOf = (played) => (played ? 'played' : 'google');
+/** The provider that Keycloak has, for a cluster that does not remember it yet: its secret says so until it is changed. */
+export const providerIn = (known) => (known['sign-in-google'] ? kindOf(known['sign-in-google']['client-id'] === PLAYED) : undefined);
+/**
+ * What the cluster remembers as the provider while the values are handed over. When another kind takes its place, the
+ * sessions end in the middle of it. A run that breaks off after that leaves 'changing', so that the next one still says it.
+ */
+export const providerDuring = (last, played) => (last === kindOf(played) ? last : 'changing');
+
+/**
+ * What `up` says after the values were handed over.
+ * @param {string[]} said by values.mjs, which knows only its own run
+ * @param {string} last the provider that the cluster remembered before
+ */
+export function handedOver(said, played, last) {
   const who = played ? 'the page that plays Google' : 'Google with the values of .local/google.json';
-  return said.some((line) => line.includes('sign in again')) ? `The provider of the sign-in changed to ${who}, and everybody has to sign in again` : `The sign-in has the values of its provider: ${who}`;
+  return last !== kindOf(played) || said.some((line) => line.includes('sign in again')) ? `The provider of the sign-in changed to ${who}, and everybody has to sign in again` : `The sign-in has the values of its provider: ${who}`;
 }
 
 /** Makes the database of Keycloak when it is not there. It can run again and again, also in a cluster that began without Keycloak. */
