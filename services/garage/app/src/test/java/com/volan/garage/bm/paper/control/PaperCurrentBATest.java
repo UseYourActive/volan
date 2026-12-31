@@ -69,6 +69,6 @@ class PaperCurrentBATest {
     return new PaperBE(
         UUID.randomUUID(),
         position,
-        new PaperDetailsDO(kind, until.minusYears(1), until, null, null));
+        new PaperDetailsDO(kind, until.minusYears(1), until, null, null, null, null, null, null));
   }
 }

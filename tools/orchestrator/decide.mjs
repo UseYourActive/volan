@@ -413,23 +413,26 @@ export function decideWithReasons(state) {
     noteMissed(action, add(action));
   }
   // When as many PRs wait to be merged as agents may work, more would only become conflicts.
-  while (candidates.length && toMerge < slots && inProgress < slots && inProgress + waiting < slots + WAITING_PRS && running.length + started.length < slots) {
-    if (!free(candidates[0])) {
-      note(candidates[0].number, whyNotFree(candidates[0]));
-      postponed.push(candidates.shift());
-      continue;
+  // No turn of the loop changes this number, so it is asked once.
+  if (toMerge < slots) {
+    while (candidates.length && inProgress < slots && inProgress + waiting < slots + WAITING_PRS && running.length + started.length < slots) {
+      if (!free(candidates[0])) {
+        note(candidates[0].number, whyNotFree(candidates[0]));
+        postponed.push(candidates.shift());
+        continue;
+      }
+      const roles = new Set([...running, ...started].map((r) => r.role));
+      const urgent = candidates.filter((i) => later(i) === later(candidates[0]) && priority(i) === priority(candidates[0]) && free(i));
+      const next = (repairing ? undefined : urgent.find(isSecurity)) ?? urgent.find((i) => !roles.has(roleOf(i))) ?? candidates[0];
+      if (isSecurity(next)) repairing = true;
+      taken.push(filesOfTicket(next));
+      held.push({ files: filesOfTicket(next), issue: next.number });
+      inWork.push(next);
+      candidates.splice(candidates.indexOf(next), 1);
+      inProgress++;
+      const action = firstRun(next, 'start');
+      noteMissed(action, add(action));
     }
-    const roles = new Set([...running, ...started].map((r) => r.role));
-    const urgent = candidates.filter((i) => later(i) === later(candidates[0]) && priority(i) === priority(candidates[0]) && free(i));
-    const next = (repairing ? undefined : urgent.find(isSecurity)) ?? urgent.find((i) => !roles.has(roleOf(i))) ?? candidates[0];
-    if (isSecurity(next)) repairing = true;
-    taken.push(filesOfTicket(next));
-    held.push({ files: filesOfTicket(next), issue: next.number });
-    inWork.push(next);
-    candidates.splice(candidates.indexOf(next), 1);
-    inProgress++;
-    const action = firstRun(next, 'start');
-    noteMissed(action, add(action));
   }
 
   // Why the free candidates that are left did not start: the first limit of the loop above that holds.

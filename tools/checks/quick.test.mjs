@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
-import { modulesOf, outcomeOf, plan, planParts, problems, resultOf, unableReason } from './quick.mjs';
+import { gradleTasks, modulesOf, outcomeOf, plan, planParts, problems, resultOf, unableReason } from './quick.mjs';
 
 const POM = `<project><modules><module>api-management</module><module>app</module></modules>
 <profiles><profile><id>outside</id><modules><module>system-test</module></modules></profile></profiles></project>`;
@@ -68,13 +71,25 @@ test('in a repository of the whole project each part runs in its folder, after t
   const [library, java, web] = ['<project/>', POM, null];
   const parts = [{ folder: 'commons', kind: 'library', pom: library }, { folder: 'test-data', kind: 'test-data', pom: library },
     { folder: 'services/orders', kind: 'business-service', pom: java }, { folder: 'web', kind: 'web', pom: web, scripts: { test: 'x' } },
-    { folder: 'android', kind: 'android', gradle: true }];
+    { folder: 'android', kind: 'android', gradle: ['check'] }];
   const ask = (...files) => planParts(files, parts, { ref: 'origin/main', pom: POM, tools: true }).map((p) => `${p.name}@${p.cwd ?? ''}`);
   assert.deepEqual(ask('services/orders/app/src/main/java/A.java'), [
     'rules@', 'commons: for the parts that use it@commons', 'test-data: for the parts that use it@test-data', 'services/orders: build and tests (app)@services/orders']);
   assert.deepEqual(ask('web/src/a.ts'), ['rules@', 'web: npm run test@web']);
   assert.deepEqual(ask('android/app/src/main/AndroidManifest.xml'), ['rules@', 'android: check and build@android']);
+  assert.deepEqual(ask('android/README.md'), ['rules@']);
   assert.deepEqual(ask('tools/x.mjs'), ['rules@', 'tests of the tools@']);
   assert.deepEqual(ask('pom.xml'), ['rules@']);
   assert.deepEqual(ask(), []);
+});
+
+test('an Android app is also put together, and nothing starts without the wrapper', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'gradle-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  assert.equal(gradleTasks(dir), null);
+  writeFileSync(join(dir, 'gradlew'), '');
+  assert.deepEqual(gradleTasks(dir), ['check']);
+  mkdirSync(join(dir, 'app/src/main'), { recursive: true });
+  writeFileSync(join(dir, 'app/src/main/AndroidManifest.xml'), '<manifest/>');
+  assert.deepEqual(gradleTasks(dir), ['check', 'assembleDebug']);
 });

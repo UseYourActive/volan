@@ -54,8 +54,10 @@ p {
   margin: 0;
 }
 
+/* The accent beside the word: as a text it is too pale in this size */
 .ended {
-  color: var(--mat-sys-error);
+  padding-inline-start: var(--space-1);
+  border-inline-start: var(--line-of-urgent);
 }
 
 .none {
@@ -72,7 +74,6 @@ summary {
   width: fit-content;
   padding: var(--space-1) 0;
   line-height: var(--space-3);
-  color: var(--mat-sys-primary);
   cursor: pointer;
 }
 

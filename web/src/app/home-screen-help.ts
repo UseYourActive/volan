@@ -25,7 +25,6 @@ import { Language } from './core/texts/language';
       width: fit-content;
       padding: var(--space-1) 0;
       line-height: var(--space-3);
-      color: var(--mat-sys-primary);
       cursor: pointer;
     }
 

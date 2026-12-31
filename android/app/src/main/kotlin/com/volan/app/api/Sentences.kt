@@ -21,6 +21,15 @@ private val SENTENCES =
         "CAR_ARCHIVED" to R.string.problem_car_archived,
         "CAR_NOT_FOUND" to R.string.problem_car_not_found,
         "PHONE_NOT_FOUND" to R.string.problem_phone_not_found,
+        "PAPER_NOT_FOUND" to R.string.problem_paper_not_found,
+        "PAPER_ENDS_BEFORE_IT_BEGINS" to R.string.problem_paper_ends_before_it_begins,
+        "FAILED_INSPECTION_ENDS_THE_SAME_DAY" to R.string.problem_failed_inspection_ends_the_same_day,
+        "PAPER_KIND_IS_FIXED" to R.string.problem_paper_kind_is_fixed,
+        "FILL_NOT_FOUND" to R.string.problem_fill_not_found,
+        "FUEL_MISSING" to R.string.problem_fuel_missing,
+        "ODOMETER_DOES_NOT_FIT" to R.string.problem_odometer_does_not_fit,
+        "EXPENSE_NOT_FOUND" to R.string.problem_expense_not_found,
+        "MAKE_NOT_FOUND" to R.string.problem_make_not_found,
     )
 
 /** The only place that turns a code into words. */

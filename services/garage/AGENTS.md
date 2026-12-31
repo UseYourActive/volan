@@ -16,6 +16,7 @@ A business service. The [start file of the project](../../AGENTS.md) holds here 
 - [What it is and how to run it](README.md)
 - [How it is built](docs/architecture.md)
 - [What it must do](docs/requirements.md)
+- [The rules behind the days and prices of papers](docs/paper-rules.md), with their sources
 
 ## Playbooks
 
