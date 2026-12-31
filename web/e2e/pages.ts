@@ -33,7 +33,7 @@ export async function tabTo(page: Page, wanted: Locator, steps = 15): Promise<vo
 }
 
 /** Waits until nothing fades or moves any more: in the middle of a fade every colour is a wrong one. */
-async function standsStill(page: Page): Promise<void> {
+export async function standsStill(page: Page): Promise<void> {
   await page.evaluate(async () => {
     const frame = () => new Promise((done) => requestAnimationFrame(done));
     const running = () =>

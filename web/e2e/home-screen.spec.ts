@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { looksRight, signIn, tabTo, test } from './pages';
+import { looksRight, signIn, standsStill, tabTo, test } from './pages';
 
 const HELP = 'Put Volan on the home screen';
 
@@ -119,13 +119,30 @@ test('nothing to press or to read lies below the notch or the bar at the bottom'
   await free('car');
   await page.getByRole('button', { name: 'Archive the car' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
+  await standsStill(page);
   expect(await covered(page), 'the question').toEqual([]);
   await page.keyboard.press('Escape');
 
   await page.getByRole('link', { name: 'Change the car' }).click();
   await expect(page.getByLabel('Name')).toHaveValue('Family car');
   await free('form');
-  await page.getByRole('combobox', { name: 'Fuel' }).click();
-  await expect(page.getByRole('option', { name: 'CNG' })).toBeVisible();
-  expect(await covered(page), 'the choice of the fuel').toEqual([]);
+  // So low that the list of the fuels does not fit: it reaches the edge of the window, upwards or downwards
+  const size = page.viewportSize();
+  await page.setViewportSize({ width: size?.width ?? 0, height: 400 });
+  const fuel = page.getByRole('combobox', { name: 'Fuel' });
+  for (const [where, y] of [
+    ['upwards', 260],
+    ['downwards', 80],
+  ] as const) {
+    await fuel.evaluate((e, to) => scrollBy(0, e.getBoundingClientRect().top - to), y);
+    await fuel.press('Enter');
+    await expect(page.getByRole('option', { name: 'CNG' })).toBeVisible();
+    await standsStill(page); // for an instant the list is at another place
+    expect(await covered(page), `the choice of the fuel, ${where}`).toEqual([]);
+    const list = await page.getByRole('listbox').boundingBox();
+    expect(list?.y, where).toBeGreaterThanOrEqual(TOP);
+    expect((list?.y ?? 0) + (list?.height ?? NaN), where).toBeLessThanOrEqual(400 - BOTTOM);
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('listbox')).toHaveCount(0);
+  }
 });
