@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:54:31.189Z",
+  "at": "2026-12-31T04:55:24.947Z",
   "limit": null,
   "tickets": [
     {
@@ -573,13 +573,11 @@
       "repo": "volan",
       "issue": 135,
       "title": "[deps] Keep jOOQ at 3.20.3 until quarkus-jooq moves (update to 3.20.21)",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #170",
-      "also": [
-        "no free place for its next run for a review"
-      ],
-      "state": "[\"running\",null,null,170,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T04:53:45.829Z"
+      "kind": "next",
+      "reason": "next: security-reviewer starts for a review",
+      "also": [],
+      "state": "[\"next\",null,null,170,null,null,null,\"security-reviewer\",\"run\"]",
+      "since": "2026-12-31T04:55:24.947Z"
     },
     {
       "repo": "volan",
@@ -690,6 +688,16 @@
       "also": [],
       "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
       "since": "2026-12-31T04:48:19.368Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 171,
+      "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
+      "kind": "waits-for",
+      "reason": "waits for ticket #63",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[63],null,null,null]",
+      "since": "2026-12-31T04:55:24.947Z"
     }
   ]
 }
