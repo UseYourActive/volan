@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T20:52:06.852Z",
+  "at": "2026-12-31T20:52:59.543Z",
   "limit": null,
   "tickets": [
     {
@@ -288,11 +288,11 @@
       "repo": "volan",
       "issue": 206,
       "title": "A valid token gets 503 quickly, not 401, while the keys of the sign-in are away",
-      "kind": "same-file",
-      "reason": "same file as ticket #45: `services/garage/docs/requirements.md`",
+      "kind": "next",
+      "reason": "next: backend-developer starts to start",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",null,45,null,null,null,null]",
-      "since": "2026-12-31T19:58:39.232Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T20:52:59.543Z"
     },
     {
       "repo": "volan",
@@ -309,10 +309,10 @@
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "same-file",
-      "reason": "same file as ticket #55: `services/garage/app/pom.xml`",
+      "reason": "same file as ticket #206: `commons/parent/pom.xml`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/pom.xml\",null,55,null,null,null,null]",
-      "since": "2026-12-31T19:46:15.964Z"
+      "state": "[\"same-file\",null,\"commons/parent/pom.xml\",null,206,null,null,null,null]",
+      "since": "2026-12-31T20:52:59.543Z"
     },
     {
       "repo": "volan",
@@ -388,11 +388,13 @@
       "repo": "volan",
       "issue": 299,
       "title": "A menu at the side or at the bottom, and a page for signing in, in the new look",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,404,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T20:52:06.852Z"
+      "kind": "running",
+      "reason": "running: designer on PR #404",
+      "also": [
+        "PR #404 is being changed"
+      ],
+      "state": "[\"running\",null,null,404,null,null,null,\"designer\",null]",
+      "since": "2026-12-31T20:52:59.543Z"
     },
     {
       "repo": "volan",
@@ -789,10 +791,10 @@
       "issue": 369,
       "title": "A car knows its ecological group, in the service",
       "kind": "same-file",
-      "reason": "same file as ticket #45: `services/garage/docs/requirements.md`",
+      "reason": "same file as ticket #286: `services/garage/app/src/main/java/com/volan/garage/bm/car/entity/CarDetailsDO.java`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",null,45,null,null,null,null]",
-      "since": "2026-12-31T20:49:02.577Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/entity/CarDetailsDO.java\",null,286,null,null,null,null]",
+      "since": "2026-12-31T20:52:59.543Z"
     },
     {
       "repo": "volan",
