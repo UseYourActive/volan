@@ -1,19 +1,19 @@
 {
-  "at": "2026-12-31T06:49:13.477Z",
+  "at": "2026-12-31T06:49:57.395Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 32,
       "title": "Made-up cars in the test data generator",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #186",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,186,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T06:49:13.477Z"
+      "state": "[\"running\",null,null,186,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T06:49:57.395Z"
     },
     {
       "repo": "volan",
