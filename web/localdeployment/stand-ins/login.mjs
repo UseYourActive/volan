@@ -51,6 +51,7 @@ export function login({ key, address, issuer = address, audience = 'volan', now 
   };
   const metadata = {
     issuer, authorization_endpoint: `${address}/authorize`, token_endpoint: `${address}/token`, end_session_endpoint: `${address}/sign-out`,
+    revocation_endpoint: `${address}/revoke`,
     jwks_uri: `${address}/keys`, response_types_supported: ['code'], grant_types_supported: ['authorization_code', 'refresh_token'],
     scopes_supported: ['openid', 'profile', 'offline_access'], code_challenge_methods_supported: ['S256'], subject_types_supported: ['public'], id_token_signing_alg_values_supported: ['RS256'],
   };
@@ -84,12 +85,14 @@ export function login({ key, address, issuer = address, audience = 'volan', now 
     return send(answer, back.href, { 'set-cookie': `person=${person}; HttpOnly; SameSite=Lax; Path=/` });
   }
 
-  async function exchange(request, answer) {
+  /** Hands the fields of a form to the work. */
+  async function withForm(request, answer, work) {
     let body = '';
     for await (const chunk of request) if ((body += chunk).length > 10_000) return json(answer, 413, { error: 'invalid_request' });
-    const ask = Object.fromEntries(new URLSearchParams(body));
-    return ask.grant_type === 'refresh_token' ? refresh(ask, answer) : redeem(ask, answer);
+    return work(Object.fromEntries(new URLSearchParams(body)), answer);
   }
+
+  const exchange = (ask, answer) => (ask.grant_type === 'refresh_token' ? refresh(ask, answer) : redeem(ask, answer));
 
   function redeem({ code, code_verifier: verifier = '', redirect_uri: back }, answer) {
     const known = codes.get(code);
@@ -120,6 +123,15 @@ export function login({ key, address, issuer = address, audience = 'volan', now 
     });
   }
 
+  /** Ends the session of a refresh token, also of a used one. As Keycloak does, it answers 200 for a token that it does not know (any more). */
+  function revoke({ token: given, client_id: client }, answer) {
+    const session = sessions.get(given);
+    if (session && session.client !== client) return json(answer, 400, { error: 'invalid_request' });
+    if (!session || session.ended) return json(answer, 200, { error: 'invalid_token' });
+    session.ended = true;
+    return answer.writeHead(200, { 'access-control-allow-origin': '*', 'cache-control': 'no-store' }).end();
+  }
+
   /** Ends the session that the ID token names. Without an ID token, all of the person this browser remembers. */
   function signOut(request, answer, url) {
     const { id_token_hint: hint, post_logout_redirect_uri: to, state } = Object.fromEntries(url.searchParams);
@@ -141,7 +153,8 @@ export function login({ key, address, issuer = address, audience = 'volan', now 
         case 'GET /.well-known/openid-configuration': return json(answer, 200, metadata);
         case 'GET /keys': return json(answer, 200, jwks);
         case 'GET /authorize': return authorize(request, answer, url);
-        case 'POST /token': return await exchange(request, answer);
+        case 'POST /token': return await withForm(request, answer, exchange);
+        case 'POST /revoke': return await withForm(request, answer, revoke);
         case 'GET /sign-out': return signOut(request, answer, url);
         default: return json(answer, 404, { error: 'not_found' });
       }

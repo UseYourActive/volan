@@ -82,6 +82,14 @@ class ServersTest {
     }
 
     @Test
+    fun aSignInThatTakesTokensBackWithoutEncryptionIsRefused() {
+        val onlyHere = Servers { it == "127.0.0.1" }
+        assertEquals("${volan.address}/login/revoke", runBlocking { onlyHere.find(volan.address) }.revocation.toString())
+        volan.metadata = { volan.addresses().replace("${volan.address}/login/revoke", "http://volan.example.com/revoke") }
+        assertEquals(AddressFault.NO_VOLAN, faultOf { runBlocking { onlyHere.find(volan.address) } })
+    }
+
+    @Test
     fun aServerThatIsNotReadyIsNoWrongAddress() {
         volan.config = { MockResponse(503) }
         assertEquals("SYSTEM_UNAVAILABLE", problem().code)

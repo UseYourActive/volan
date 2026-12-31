@@ -9,7 +9,9 @@ import androidx.core.net.toUri
 import com.volan.app.R
 import com.volan.app.api.ApiProblem
 import com.volan.app.api.OwnCode
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.AuthState
 import net.openid.appauth.AuthorizationException
@@ -23,8 +25,15 @@ import net.openid.appauth.GrantTypeValues
 import net.openid.appauth.ResponseTypeValues
 import net.openid.appauth.TokenRequest
 import net.openid.appauth.TokenResponse
+import okhttp3.FormBody
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody
+import okio.BufferedSink
+import java.io.IOException
 import java.io.InterruptedIOException
 import java.net.HttpURLConnection
+import java.net.HttpURLConnection.HTTP_OK
 import java.net.URL
 import java.time.Duration
 import kotlin.coroutines.resume
@@ -48,10 +57,23 @@ class Tokens(
 /** The sign-in no longer knows this person: signing in again is the only way. */
 class SignInEnded : Exception()
 
-/** Speaks OpenID Connect with the sign-in. All of the protocol is in the library AppAuth. */
+/**
+ * Speaks OpenID Connect with the sign-in. The protocol is in the library AppAuth, except for [revoke], which it does not have.
+ *
+ * @param patience how long [revoke] waits for its answer
+ */
 class Provider(
     private val context: Context,
+    patience: Duration = Duration.ofSeconds(15),
 ) {
+    private val revoking =
+        OkHttpClient
+            .Builder()
+            .callTimeout(patience)
+            .readTimeout(Duration.ZERO) // only the limit of the whole call counts
+            .followRedirects(false) // the token goes to no other address
+            .build()
+
     /** Where the browser comes back to: `com.volan.app:/signed-in`. */
     private val back = "${context.packageName}:/signed-in".toUri()
 
@@ -107,6 +129,37 @@ class Provider(
                 .setRefreshToken(refreshToken)
                 .build(),
         )
+
+    /**
+     * Gives a refresh token back (RFC 7009): it and its session stop working, also for a copy.
+     *
+     * @return whether that is sure. A 200 is, whatever its body says: `invalid_token` means that the sign-in does not know it any more
+     */
+    suspend fun revoke(
+        place: SignInPlace,
+        refreshToken: String,
+    ): Boolean {
+        val address = place.revocation ?: return false
+        val form =
+            FormBody
+                .Builder()
+                .add("client_id", CLIENT)
+                .add("token", refreshToken)
+                .build()
+        val request =
+            Request
+                .Builder()
+                .url(address)
+                .post(SentOnce(form))
+                .build()
+        return withContext(Dispatchers.IO) {
+            try {
+                revoking.newCall(request).execute().use { it.code == HTTP_OK }
+            } catch (_: IOException) {
+                false
+            }
+        }
+    }
 
     private fun tab() = CustomTabsIntent.Builder().build()
 
@@ -172,6 +225,19 @@ class Provider(
                 ApiProblem(OwnCode.UNKNOWN, againHelps = true)
             }
         }
+
+    /** Otherwise the library sends a call again by itself, such as after a 503 with `Retry-After: 0`. */
+    private class SentOnce(
+        private val body: RequestBody,
+    ) : RequestBody() {
+        override fun contentType() = body.contentType()
+
+        override fun contentLength() = body.contentLength()
+
+        override fun writeTo(sink: BufferedSink) = body.writeTo(sink)
+
+        override fun isOneShot() = true
+    }
 
     private companion object {
         /**
