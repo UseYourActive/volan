@@ -18,10 +18,13 @@ Whoever gets the token is the customer for its lifetime. A browser keeps `localS
 
 The client signs in with OpenID Connect (code with PKCE). Tokens MUST NOT be written into any storage of the browser. After a reload the client asks the sign-in again, which knows the person by its own cookie and answers without a question.
 
+The refresh token too is only in memory. With it the client renews the access token before it ends; Keycloak gives it without `offline_access`.
+
 ## Rejected
 
 - **`localStorage` or `sessionStorage`.** Good, because a reload needs no way to the sign-in. Bad, because every script can read it, also later.
 - **A server that keeps the tokens and gives the browser a cookie.** Good, because no script ever sees a token. Bad, because it is a service more with state, and every call goes through it.
+- **Renewing in a hidden frame.** Good, because no refresh token is needed. Bad, because the policy of the page would have to allow a frame of the sign-in (`frame-src`), and a page of ours would have to be allowed in a frame.
 
 ## Price
 
