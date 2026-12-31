@@ -298,9 +298,12 @@ async function keycloak(all, signIn, google) {
   const [{ played: withPlayed }, { signingKey }] = await Promise.all(['gitops/tools/sign-in/try.mjs', 'api-gateway/tools/gateway/build.mjs'].map((f) => import(pathToFileURL(join(root, f)))));
   const there = JSON.parse(await kubectl(['-n', namespace, 'get', 'secrets', '-o', 'json'])).items;
   const known = Object.fromEntries(there.map(({ metadata, data = {} }) => [metadata.name, Object.fromEntries(Object.entries(data).map(([k, v]) => [k, Buffer.from(v, 'base64').toString('utf8')]))]));
-  const wanted = keycloakSecrets(known, google, () => randomBytes(24).toString('base64url'));
+  // Argo CD brings this one later. Another password until then would leave Keycloak and its database with two different ones
+  const database = JSON.parse(readFileSync(join(gitops.folder, 'secrets/local.json'), 'utf8'))[`${namespace}/sign-in-db`];
+  const wanted = keycloakSecrets({ ...(database && { 'sign-in-db': database }), ...known }, google, () => randomBytes(24).toString('base64url'));
   const { secrets, played } = wanted;
-  hidden.push(...['sign-in-google', 'sign-in-invitations'].map((name) => secrets[name]['client-secret']), secrets['sign-in-db'].password);
+  hidden.push(...['sign-in-google', 'sign-in-invitations'].map((name) => secrets[name]['client-secret']));
+  if (!database) hidden.push(secrets['sign-in-db'].password); // the one of gitops is public, and an ordinary word
   const realmFile = join(gitops.copy, 'sign-in/base/realm-volan.json');
 
   if (played) {
