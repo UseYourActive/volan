@@ -24,6 +24,6 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | WEB-018 | A member MUST be able to add, renew, change and delete the papers of their car, and MUST be asked before one is deleted | `papers` |
 | WEB-019 | Papers that could not be read MUST NOT look like missing papers | `papers`, `papers-section` |
 | WEB-020 | A member MUST be able to note, change and delete the fills of their car with a phone and with the keyboard alone, and an amount MUST be understood with a comma and with a point | `fuel`, `new-fill-page`, `decimal` |
-| WEB-021 | A fill without a consumption MUST say why in words, never with 0 | `fuel-page`, `fills-of-car` |
+| WEB-021 | A fill without a consumption MUST say why in words, never with 0. While the reason depends on older fills that are not shown yet, it MUST say that the consumption cannot be calculated | `fuel-page`, `fills-of-car` |
 
 Before you add one, ask: can I imagine the test? If not, the sentence is not finished.

@@ -6,11 +6,11 @@
 
 ## Steps
 
-1. The member opens the car. Under "Fuel and consumption" they see the last consumption, and choose it.
+1. The member opens the car. Under the link "Fuel and consumption" they see the last consumption. They choose the link.
 2. The fills are there, newest first: day, kilometres, amount, price and consumption. They choose "Note a fill".
 3. Today, the fuel of the last fill and "Filled up completely" are filled in, and the last kilometres are named. They write the kilometres, the amount and what they paid. A comma and a point both work.
 4. The price of one litre is shown while they type. It is the same as at the pump, or a number is wrong.
-5. They choose "Note the fill". The list says that it was noted, and shows the consumption.
+5. They choose "Note the fill". The list says that it was noted, and shows the consumption or why there is none.
 6. To correct or delete a fill they choose its day. Before it is deleted the page asks, because it cannot be brought back.
 
 An electric car is measured in kWh, one that drives with CNG in kilograms.
@@ -21,6 +21,7 @@ An electric car is measured in kWh, one that drives with CNG in kilograms.
 | --- | --- | --- |
 | 1 | The fills cannot be loaded | What did not work, and "Try again". The rest of the car is there |
 | 2 | The consumption cannot be calculated | Why: not filled up, a fill before is missing, no kilometres in between, or the first full tank |
+| 2 | The reason depends on older fills that are not shown yet | "Cannot be calculated". When "Show more" has brought those fills, the reason is there |
 | 2 | The car is archived | Its fills, without a way to change them |
 | 3 | An earlier fill was forgotten | "I forgot to note a fill before this one": then no wrong consumption is calculated |
 | 5 | A value is not possible | At the field, what to write. Nothing is sent |
