@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T14:38:56.323Z",
+  "at": "2026-12-31T14:39:42.020Z",
   "limit": null,
   "tickets": [
     {
@@ -18,7 +18,9 @@
       "title": "What ends next, over all cars",
       "kind": "running",
       "reason": "running: designer",
-      "also": [],
+      "also": [
+        "waits for ticket #298"
+      ],
       "state": "[\"running\",null,null,null,null,null,null,\"designer\",null]",
       "since": "2026-12-31T14:37:21.310Z"
     },
@@ -46,21 +48,21 @@
       "repo": "volan",
       "issue": 51,
       "title": "Pages for expenses and the service history",
-      "kind": "same-file",
-      "reason": "same file as ticket #45: `web/src/app/app.routes.ts`",
+      "kind": "waits-for",
+      "reason": "waits for ticket #298",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/app.routes.ts\",null,45,null,null,null,null]",
-      "since": "2026-12-31T14:36:33.884Z"
+      "state": "[\"waits-for\",null,null,null,null,[298],null,null,null]",
+      "since": "2026-12-31T14:39:42.020Z"
     },
     {
       "repo": "volan",
       "issue": 53,
       "title": "Page: what the car costs",
       "kind": "waits-for",
-      "reason": "waits for ticket #51",
+      "reason": "waits for ticket #298, #51",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[51],null,null,null]",
-      "since": "2026-12-31T14:05:56.178Z"
+      "state": "[\"waits-for\",null,null,null,null,[298,51],null,null,null]",
+      "since": "2026-12-31T14:39:42.020Z"
     },
     {
       "repo": "volan",
@@ -97,73 +99,72 @@
       "issue": 70,
       "title": "Sign in from the app through the browser of the phone",
       "kind": "running",
-      "reason": "running: code-reviewer on PR #284",
+      "reason": "running: examiner on PR #284",
       "also": [
-        "next: examiner starts for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,284,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T14:38:06.354Z"
+      "state": "[\"running\",null,null,284,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T14:39:42.020Z"
     },
     {
       "repo": "volan",
       "issue": 71,
       "title": "The app shows what ends next and the cars, also without a connection",
       "kind": "waits-for",
-      "reason": "waits for ticket #70, #45",
+      "reason": "waits for ticket #298, #70, #45",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[70,45],null,null,null]",
-      "since": "2026-12-31T05:40:19.600Z"
+      "state": "[\"waits-for\",null,null,null,null,[298,70,45],null,null,null]",
+      "since": "2026-12-31T14:39:42.020Z"
     },
     {
       "repo": "volan",
       "issue": 72,
       "title": "Add, change and archive a car in the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #71, #285, #286",
+      "reason": "waits for ticket #298, #71, #285, #286",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[71,285,286],null,null,null]",
-      "since": "2026-12-31T14:22:01.899Z"
+      "state": "[\"waits-for\",null,null,null,null,[298,71,285,286],null,null,null]",
+      "since": "2026-12-31T14:39:42.020Z"
     },
     {
       "repo": "volan",
       "issue": 73,
       "title": "Papers of a car in the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #72, #295",
+      "reason": "waits for ticket #298, #72, #295",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[72,295],null,null,null]",
-      "since": "2026-12-31T14:31:27.024Z"
+      "state": "[\"waits-for\",null,null,null,null,[298,72,295],null,null,null]",
+      "since": "2026-12-31T14:39:42.020Z"
     },
     {
       "repo": "volan",
       "issue": 74,
       "title": "Fuel in the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #72",
+      "reason": "waits for ticket #298, #72",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[72],null,null,null]",
-      "since": "2026-12-31T11:00:35.090Z"
+      "state": "[\"waits-for\",null,null,null,null,[298,72],null,null,null]",
+      "since": "2026-12-31T14:39:42.020Z"
     },
     {
       "repo": "volan",
       "issue": 75,
       "title": "Expenses and service history in the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #72",
+      "reason": "waits for ticket #298, #72",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[72],null,null,null]",
-      "since": "2026-12-31T13:04:12.156Z"
+      "state": "[\"waits-for\",null,null,null,null,[298,72],null,null,null]",
+      "since": "2026-12-31T14:39:42.020Z"
     },
     {
       "repo": "volan",
       "issue": 76,
       "title": "What a car costs, in the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #71",
+      "reason": "waits for ticket #298, #71",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[71],null,null,null]",
-      "since": "2026-12-31T14:05:56.178Z"
+      "state": "[\"waits-for\",null,null,null,null,[298,71],null,null,null]",
+      "since": "2026-12-31T14:39:42.020Z"
     },
     {
       "repo": "volan",
@@ -401,11 +402,11 @@
       "repo": "volan",
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
-      "kind": "pr",
-      "reason": "PR #276 waits for its checks",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run to solve a merge conflict",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,276,null,null,null,null,null]",
-      "since": "2026-12-31T14:38:56.323Z"
+      "state": "[\"no-free-place\",null,null,276,null,null,null,null,null]",
+      "since": "2026-12-31T14:39:42.020Z"
     },
     {
       "repo": "volan",
@@ -472,10 +473,10 @@
       "issue": 287,
       "title": "Choose make and model from lists in the client",
       "kind": "waits-for",
-      "reason": "waits for ticket #286, #281",
+      "reason": "waits for ticket #298, #286, #281",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[286,281],null,null,null]",
-      "since": "2026-12-31T14:22:01.899Z"
+      "state": "[\"waits-for\",null,null,null,null,[298,286,281],null,null,null]",
+      "since": "2026-12-31T14:39:42.020Z"
     },
     {
       "repo": "volan",
@@ -512,20 +513,20 @@
       "issue": 294,
       "title": "Forms of their own for vignette and inspection",
       "kind": "waits-for",
-      "reason": "waits for ticket #291, #293, #281",
+      "reason": "waits for ticket #298, #291, #293, #281",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[291,293,281],null,null,null]",
-      "since": "2026-12-31T14:31:27.024Z"
+      "state": "[\"waits-for\",null,null,null,null,[298,291,293,281],null,null,null]",
+      "since": "2026-12-31T14:39:42.020Z"
     },
     {
       "repo": "volan",
       "issue": 295,
       "title": "Forms of their own for insurance and tax, with their parts",
       "kind": "waits-for",
-      "reason": "waits for ticket #292, #293, #294",
+      "reason": "waits for ticket #298, #292, #293, #294",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[292,293,294],null,null,null]",
-      "since": "2026-12-31T14:31:27.024Z"
+      "state": "[\"waits-for\",null,null,null,null,[298,292,293,294],null,null,null]",
+      "since": "2026-12-31T14:39:42.020Z"
     },
     {
       "repo": "volan",
@@ -536,6 +537,46 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[291],null,null,null]",
       "since": "2026-12-31T14:31:27.024Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 298,
+      "title": "The colours, the type and the distances of the new look, for the web client and the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #247",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[247],null,null,null]",
+      "since": "2026-12-31T14:39:42.020Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 299,
+      "title": "A menu at the side or at the bottom, and a page for signing in, in the new look",
+      "kind": "waits-for",
+      "reason": "waits for ticket #298",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[298],null,null,null]",
+      "since": "2026-12-31T14:39:42.020Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 300,
+      "title": "The page of a car: the days until something ends, and a line of twelve months",
+      "kind": "waits-for",
+      "reason": "waits for ticket #299, #45",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[299,45],null,null,null]",
+      "since": "2026-12-31T14:39:42.020Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 301,
+      "title": "The photo of the own car, without its background",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for the ticket writer",
+      "also": [],
+      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T14:39:42.020Z"
     }
   ]
 }
