@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T12:37:49.302Z",
+  "at": "2026-12-31T12:38:36.664Z",
   "limit": null,
   "tickets": [
     {
@@ -77,13 +77,12 @@
       "issue": 50,
       "title": "Expenses and service history in the service",
       "kind": "running",
-      "reason": "running: code-reviewer on PR #250",
+      "reason": "running: examiner on PR #250",
       "also": [
-        "next: examiner starts for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,250,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T12:37:49.302Z"
+      "state": "[\"running\",null,null,250,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T12:38:36.664Z"
     },
     {
       "repo": "volan",
