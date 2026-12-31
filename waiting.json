@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T05:52:11.727Z",
+  "at": "2026-12-31T05:52:52.095Z",
   "limit": null,
   "tickets": [
     {
@@ -237,10 +237,10 @@
       "issue": 63,
       "title": "The app starts on an emulator in the checks",
       "kind": "pr",
-      "reason": "PR #157 is approved and waits to be merged; 3 tickets wait for its files",
+      "reason": "PR #157 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,157,null,null,null,null,null]",
-      "since": "2026-12-31T05:52:11.727Z"
+      "state": "[\"pr\",\"checks\",null,157,null,null,null,null,null]",
+      "since": "2026-12-31T05:52:52.095Z"
     },
     {
       "repo": "volan",
