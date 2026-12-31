@@ -32,6 +32,34 @@ class MainTest {
   }
 
   @Test
+  void anOtherProgramReadsOurCars() throws Exception {
+    final List<JsonNode> lines = run("cars", "200", "--members", "4", "--seed", "7");
+    final List<NewCar> cars = TestData.of(7).cars(200, 4);
+
+    assertThat(lines).hasSize(200);
+    for (int i = 0; i < 200; i++) {
+      final NewCar car = cars.get(i);
+      final JsonNode line = lines.get(i);
+      assertThat(line.get("key").asText()).isEqualTo(car.key().toString());
+      assertThat(line.get("owner").asText()).isEqualTo(car.owner());
+      assertThat(line.get("name").asText()).isEqualTo(car.name());
+      assertThat(line.get("plate").textValue()).isEqualTo(car.plate());
+      assertThat(line.get("make").textValue()).isEqualTo(car.make());
+      assertThat(line.get("model").textValue()).isEqualTo(car.model());
+      assertThat(line.get("year").isNull() ? null : line.get("year").intValue())
+          .isEqualTo(car.year());
+      assertThat(line.get("fuel").textValue()).isEqualTo(car.fuel());
+    }
+  }
+
+  @Test
+  void withoutMembersThereIsOneForTenCars() throws Exception {
+    assertThat(run("cars", "200", "--seed", "7"))
+        .isEqualTo(run("cars", "200", "--members", "20", "--seed", "7"));
+    assertThat(run("cars", "5", "--members", "0")).hasSize(5);
+  }
+
+  @Test
   void namesWithSignsSurvive() throws Exception {
     assertThat(run("customers", "300"))
         .extracting(c -> c.get("name").asText())
@@ -54,7 +82,12 @@ class MainTest {
             List.of("orders"),
             List.of("orders", "many"),
             List.of("orders", "5", "--seed"),
-            List.of("cars", "5"))) {
+            List.of("cars"),
+            List.of("cars", "many"),
+            List.of("cars", "5", "--members"),
+            List.of("cars", "5", "--members", "-1"),
+            List.of("cars", "5", "--seed", "x"),
+            List.of("boats", "5"))) {
       assertThatIllegalArgumentException()
           .isThrownBy(() -> Main.write(wrong, System.out))
           .withMessageMatching(".+");

@@ -64,6 +64,13 @@
       <artifactId>commons-test-support</artifactId>
     </dependency>
     <dependency>
+      <!-- Made-up cars, the same for every service of the project -->
+      <groupId>com.volan</groupId>
+      <artifactId>volan-test-data</artifactId>
+      <version>0.1.0</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
       <!-- Only the tests bring the tables themselves; everywhere else a job does. -->
       <groupId>io.quarkus</groupId>
       <artifactId>quarkus-flyway</artifactId>

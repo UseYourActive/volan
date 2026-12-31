@@ -9,4 +9,4 @@
 | Events | Saved together with the data, sent afterwards, accepted twice | The decisions of the services |
 | Logs, traces, measurements | OpenTelemetry to one address in the cluster | `gitops` |
 | Switches | OpenFeature; a missing answer means the safe value | `feature-flags` |
-| Test data | One idea of a customer and an order | `test-data-generator` |
+| Test data | One idea of a car, a customer and an order | `test-data-generator` |

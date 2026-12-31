@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { newest, release } from './release.mjs';
+import { missingApp, newest, release, versionCode } from './release.mjs';
 
 const start = '# Changelog\n\nText.\n\n## [Unreleased]\n';
 const two = `${start}\n- Soon\n\n## [0.2.0] - 2026-12-31\n\n### Added\n\n- Notes\n\n## [0.1.0] - 2026-12-30\n\n- First\n`;
@@ -28,4 +28,23 @@ test('a version is released once, from the commit that brought it', () => {
   assert.match(notes, /Notes/);
   assert.throws(() => release({ ...input, run: run('Server Error (HTTP 502)') }), /gh/, 'no answer is not a no');
   assert.equal(release({ ...input, changelog: start, run }), 'No version yet');
+});
+
+test('a newer version has a higher number, and a part above 999 is refused before there is a tag', () => {
+  assert.equal(versionCode('1.2.3'), 1002003);
+  assert.ok(versionCode('0.10.0') > versionCode('0.9.9'));
+  assert.equal(versionCode('999.999.999'), 999999999);
+  for (const version of ['1.1000.0', '1.0.1000', '1000.0.0']) assert.throws(() => versionCode(version), /above 999/);
+  assert.throws(() => versionCode('1.2'), /not a version/);
+  const run = () => assert.fail('GitHub must not be asked');
+  assert.throws(() => release({ changelog: '## [1.1000.0] - 2026-12-31\n\n- Notes\n', repository: 'o/r', commit: 'abc', run }), /above 999/);
+});
+
+test('an app is built only for a release that has none', () => {
+  const having = (...names) => () => JSON.stringify({ assets: names.map((name) => ({ name })) });
+  const input = { changelog: two, repository: 'o/r' };
+  assert.deepEqual(missingApp({ ...input, run: having() }), { version: '0.2.0', code: 2000 });
+  assert.deepEqual(missingApp({ ...input, run: having('volan-0.2.0.apk.sha256') }), { version: '0.2.0', code: 2000 });
+  assert.equal(missingApp({ ...input, run: having('volan-0.2.0.apk', 'volan-0.2.0.apk.sha256') }), null);
+  assert.equal(missingApp({ ...input, changelog: start, run: () => assert.fail('nothing to ask for') }), null);
 });
