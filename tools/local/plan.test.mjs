@@ -5,9 +5,10 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 import {
-  ADMINISTRATOR, administratorJob, changed, chosenSignIn, clientSecrets, clientValues, endOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets,
+  ADMINISTRATOR, administratorJob, appIn, changed, chosenSignIn, clientSecrets, clientValues, endOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets,
   markOf, placeOf, providerDuring, providerIn, rememberedOf, repositories, signInFiles, signInOf, standIns, tight, unready, unwell, without,
 } from './plan.mjs';
+import { settingsOf } from '../../gitops/tools/sign-in/try.mjs';
 import { appOf, giveValues } from '../../gitops/tools/sign-in/values.mjs';
 
 const project = [
@@ -198,10 +199,20 @@ test('a cluster from before the client of the app, or with another one, gets it 
   for (const other of [appOf(realm), appOf({ ...realm, offlineSessionIdleTimeout: 1 }, 'made.up:/')]) assert.equal(handsOver({ ...next, app: other }, markOf(next)), true);
 });
 
+test('the cluster knows the test build of the app from the files of gitops, and hands both over', () => {
+  const { app, testReturn } = appIn((name) => file(`gitops/${name}`), { appOf, settingsOf });
+  assert.equal(testReturn, 'com.volan.app.test:/signed-in');
+  assert.deepEqual(app.client.redirectUris, ['com.volan.app:/signed-in', testReturn]);
+  assert.equal(clientValues({ ...keycloakSecrets({}, null, chances()), app, testReturn }).testReturn, testReturn);
+
+  const released = appIn((name) => (name.endsWith('.env') ? 'KC_HOSTNAME=made-up' : file(`gitops/${name}`)), { appOf, settingsOf });
+  assert.deepEqual([released.testReturn, released.app.client.redirectUris], [undefined, ['com.volan.app:/signed-in']]);
+});
+
 test('each client is handed its own secret, and none of them reaches the screen', () => {
   const { secrets } = keycloakSecrets({}, GOOGLE, chances());
   const [invite, trips] = ['sign-in-invitations', 'sign-in-trips'].map((name) => secrets[name]['client-secret']);
-  assert.deepEqual(clientValues(secrets), { google: GOOGLE, invite, readers: { trips } });
+  assert.deepEqual(clientValues({ secrets, testReturn: 'made.up:/' }), { google: GOOGLE, invite, readers: { trips }, testReturn: 'made.up:/' });
   assert.deepEqual(new Set(clientSecrets(secrets)), new Set([GOOGLE.secret, invite, trips]));
 });
 

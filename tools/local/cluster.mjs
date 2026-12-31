@@ -18,7 +18,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PARTS } from '../orchestrator/settings.mjs';
 import {
-  ADMINISTRATOR, administratorJob, changed, chosenSignIn, clientSecrets, clientValues, endOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets,
+  ADMINISTRATOR, administratorJob, appIn, changed, chosenSignIn, clientSecrets, clientValues, endOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets,
   providerDuring, providerIn, rememberedOf, repositories, runsHere, signInFiles, signInOf, standIns, tight, unready, unwell, without,
 } from './plan.mjs';
 import { isHere, neighbours, oldCopies } from './repositories.mjs';
@@ -263,7 +263,7 @@ const MEMORY = { mark: 'sign-in-values', provider: 'sign-in-provider' };
 const remember = (what) => kubectl(['annotate', 'namespace', 'data', ...Object.entries(what).map(([name, value]) => (value ? `${MEMORY[name]}=${value}` : `${MEMORY[name]}-`)), '--overwrite']);
 
 /** Gives a Keycloak that has its realm already the values, with an administrator who is there only for this. */
-async function handOver(wanted, last, { namespace, address, realm, testReturn }) {
+async function handOver(wanted, last, { namespace, address, realm }) {
   const { giveValues } = await import(pathToFileURL(join(root, 'gitops/tools/sign-in/values.mjs')));
   const inside = (args, options) => kubectl(['-n', namespace, ...args], options);
   const clear = () => inside(['delete', `job/${ADMINISTRATOR}`, `secret/${ADMINISTRATOR}`, '--ignore-not-found', '--cascade=foreground', '--timeout=120s']);
@@ -288,7 +288,7 @@ async function handOver(wanted, last, { namespace, address, realm, testReturn })
       await new Promise((r) => setTimeout(r, 1000));
     }
     await remember({ provider: providerDuring(last, wanted.played) });
-    said = await giveValues({ at: address, admin, realm, testReturn, ...clientValues(wanted.secrets) });
+    said = await giveValues({ at: address, admin, realm, ...clientValues(wanted) });
   } catch (error) {
     await clear().catch((also) => { throw new Error(`${error.message}\n${also.message}`); });
     throw error;
@@ -307,13 +307,11 @@ async function keycloak(all, signIn, google) {
   const known = Object.fromEntries(there.map(({ metadata, data = {} }) => [metadata.name, Object.fromEntries(Object.entries(data).map(([k, v]) => [k, Buffer.from(v, 'base64').toString('utf8')]))]));
   // Argo CD brings this one later. Another password until then would leave Keycloak and its database with two different ones
   const database = JSON.parse(readFileSync(join(gitops.folder, 'secrets/local.json'), 'utf8'))[`${namespace}/sign-in-db`];
-  const realmFile = join(gitops.copy, 'sign-in/base/realm-volan.json');
-  const testReturn = settingsOf(readFileSync(join(gitops.copy, 'sign-in/overlays/local/addresses.env'), 'utf8')).ANDROID_TEST_RETURN;
-  const app = appOf(JSON.parse(readFileSync(realmFile, 'utf8')), testReturn);
-  const wanted = { app, ...keycloakSecrets({ ...(database && { 'sign-in-db': database }), ...known }, google, () => randomBytes(24).toString('base64url')) };
+  const wanted = { ...appIn((name) => readFileSync(join(gitops.copy, name), 'utf8'), { appOf, settingsOf }), ...keycloakSecrets({ ...(database && { 'sign-in-db': database }), ...known }, google, () => randomBytes(24).toString('base64url')) };
   const { secrets, played } = wanted;
   hidden.push(...clientSecrets(secrets));
   if (!database) hidden.push(secrets['sign-in-db'].password); // the one of gitops is public, and an ordinary word
+  const realmFile = join(gitops.copy, 'sign-in/base/realm-volan.json');
 
   if (played) {
     if (!web) throw new Error('Without the client nobody plays Google: .local/google.json is needed');
@@ -343,7 +341,7 @@ async function keycloak(all, signIn, google) {
       await new Promise((r) => setTimeout(r, 1000));
     }
   }
-  if (handsOver(wanted, annotations[MEMORY.mark])) await handOver(wanted, last, { namespace, address: signIn.address, testReturn, realm: JSON.parse(readFileSync(realmFile, 'utf8')) });
+  if (handsOver(wanted, annotations[MEMORY.mark])) await handOver(wanted, last, { namespace, address: signIn.address, realm: JSON.parse(readFileSync(realmFile, 'utf8')) });
   await remember(rememberedOf(wanted)); // only now, so that a run that broke off is repeated
   return key;
 }
