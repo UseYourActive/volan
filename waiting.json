@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T13:23:11.437Z",
+  "at": "2026-12-31T13:25:37.119Z",
   "limit": null,
   "tickets": [
     {
@@ -46,15 +46,15 @@
       "repo": "volan",
       "issue": 49,
       "title": "Pages for fuel",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,275,null,null,null,null,null]",
-      "since": "2026-12-31T13:11:16.642Z"
+      "state": "[\"next\",null,null,275,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T13:25:37.119Z"
     },
     {
       "repo": "volan",
@@ -422,13 +422,11 @@
       "repo": "volan",
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
-      "kind": "running",
-      "reason": "running: examiner on PR #276",
-      "also": [
-        "no free place for its next run for a review"
-      ],
-      "state": "[\"running\",null,null,276,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T13:21:20.404Z"
+      "kind": "next",
+      "reason": "next: frontend-developer starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,276,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T13:25:37.119Z"
     },
     {
       "repo": "volan",
