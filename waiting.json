@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T05:44:20.909Z",
+  "at": "2026-12-31T05:45:10.431Z",
   "limit": null,
   "tickets": [
     {
@@ -17,10 +17,10 @@
       "issue": 32,
       "title": "Made-up cars in the test data generator",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T05:40:19.600Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T05:45:10.431Z"
     },
     {
       "repo": "volan",
@@ -237,12 +237,12 @@
       "issue": 63,
       "title": "The app starts on an emulator in the checks",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #157",
+      "reason": "running: code-reviewer on PR #157",
       "also": [
         "PR #157 is being changed"
       ],
-      "state": "[\"running\",null,null,157,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T05:41:18.131Z"
+      "state": "[\"running\",null,null,157,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T05:45:10.431Z"
     },
     {
       "repo": "volan",
@@ -541,20 +541,20 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T05:31:02.696Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T05:45:10.431Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T05:44:20.909Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T05:45:10.431Z"
     },
     {
       "repo": "volan",
@@ -578,23 +578,13 @@
     },
     {
       "repo": "volan",
-      "issue": 146,
-      "title": "Only the job that needs everything saves the Maven cache",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T05:44:20.909Z"
-    },
-    {
-      "repo": "volan",
       "issue": 150,
       "title": "Somebody who is refused gets from the page of Keycloak back to Volan, in their language",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T05:39:04.449Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T05:45:10.431Z"
     },
     {
       "repo": "volan",
@@ -631,10 +621,10 @@
       "issue": 167,
       "title": "[deps] Hold jOOQ at 3.20.3 until quarkus-jooq moves with it",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T05:31:02.696Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T05:45:10.431Z"
     },
     {
       "repo": "volan",
@@ -651,10 +641,10 @@
       "issue": 178,
       "title": "The tests of commons-flags notice at least 80 of 100 mistakes",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T05:44:20.909Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T05:45:10.431Z"
     }
   ]
 }
