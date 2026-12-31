@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:27:46.480Z",
+  "at": "2026-12-31T18:31:15.822Z",
   "limit": null,
   "tickets": [
     {
@@ -677,10 +677,10 @@
       "issue": 341,
       "title": "The web client reads CSV files, with their days, numbers and leva",
       "kind": "pr",
-      "reason": "PR #368 waits for its checks",
+      "reason": "PR #368 is approved and waits to be merged; 1 ticket waits for its files",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,368,null,null,null,null,null]",
-      "since": "2026-12-31T18:20:23.888Z"
+      "state": "[\"pr\",\"approved\",null,368,null,null,null,null,null]",
+      "since": "2026-12-31T18:31:15.822Z"
     },
     {
       "repo": "volan",
