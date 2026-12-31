@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T12:50:59.669Z",
+  "at": "2026-12-31T12:57:13.545Z",
   "limit": null,
   "tickets": [
     {
@@ -67,10 +67,10 @@
       "issue": 50,
       "title": "Expenses and service history in the service",
       "kind": "pr",
-      "reason": "PR #250 waits for its checks",
+      "reason": "PR #250 is approved and waits to be merged; 4 tickets wait for its files",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,250,null,null,null,null,null]",
-      "since": "2026-12-31T12:48:31.464Z"
+      "state": "[\"pr\",\"approved\",null,250,null,null,null,null,null]",
+      "since": "2026-12-31T12:57:13.545Z"
     },
     {
       "repo": "volan",
@@ -473,6 +473,16 @@
       "also": [],
       "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
       "since": "2026-12-31T12:09:14.290Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 270,
+      "title": "Improvements of the blueprint to look at (0.12.1)",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T12:57:13.545Z"
     }
   ]
 }
