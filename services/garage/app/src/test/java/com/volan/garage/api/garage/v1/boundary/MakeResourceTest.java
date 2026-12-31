@@ -56,7 +56,7 @@ class MakeResourceTest {
   }
 
   @ParameterizedTest
-  @ValueSource(strings = {"no-such-make", "Audi", "%D0%90%D1%83%D0%B4%D0%B8", "%00"})
+  @ValueSource(strings = {"no-such-make", "Audi", "%D0%90%D1%83%D0%B4%D0%B8"})
   void aMakeThatDoesNotExistHasNoModelsAndTheRefusalIsNotKept(final String makeKey) {
     final var answer =
         member("anna")

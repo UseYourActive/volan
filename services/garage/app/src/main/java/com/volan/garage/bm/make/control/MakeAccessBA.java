@@ -26,8 +26,7 @@ public class MakeAccessBA {
   }
 
   public boolean exists(final String makeKey) {
-    // PostgreSQL refuses this character in every text, and that would look like a fault of ours.
-    return makeKey.indexOf('\0') < 0 && db.fetchExists(T_MAKE, T_MAKE.MAKE_KEY.eq(makeKey));
+    return db.fetchExists(T_MAKE, T_MAKE.MAKE_KEY.eq(makeKey));
   }
 
   public List<ModelDO> findModels(final String makeKey) {
