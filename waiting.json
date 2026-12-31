@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:44:40.856Z",
+  "at": "2026-12-31T10:45:39.692Z",
   "limit": null,
   "tickets": [
     {
@@ -76,13 +76,14 @@
       "repo": "volan",
       "issue": 48,
       "title": "Fuel and consumption in the service",
-      "kind": "running",
-      "reason": "running: domain-specialist on PR #223",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
-        "PR #223 is being changed"
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,223,null,null,null,\"domain-specialist\",null]",
-      "since": "2026-12-31T10:32:11.388Z"
+      "state": "[\"next\",null,null,223,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T10:45:39.692Z"
     },
     {
       "repo": "volan",
@@ -500,6 +501,16 @@
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
       "since": "2026-12-31T10:33:42.364Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 230,
+      "title": "Decide whether jqwik gets an exception in the dependency review",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T10:45:39.692Z"
     }
   ]
 }
