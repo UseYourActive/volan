@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:51:33.102Z",
+  "at": "2026-12-31T10:52:25.960Z",
   "limit": null,
   "tickets": [
     {
@@ -159,12 +159,12 @@
       "issue": 67,
       "title": "Calls of the app are generated from the contract",
       "kind": "running",
-      "reason": "running: examiner on PR #225",
+      "reason": "running: security-reviewer on PR #225",
       "also": [
-        "next: security-reviewer starts for a review"
+        "PR #225 is being changed"
       ],
-      "state": "[\"running\",null,null,225,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T10:51:33.102Z"
+      "state": "[\"running\",null,null,225,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T10:52:25.960Z"
     },
     {
       "repo": "volan",
@@ -452,11 +452,11 @@
       "repo": "volan",
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
-      "kind": "pr",
-      "reason": "PR #221 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,221,null,null,null,null,null]",
-      "since": "2026-12-31T10:48:40.375Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T10:52:25.960Z"
     },
     {
       "repo": "volan",
