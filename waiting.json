@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T22:42:57.830Z",
+  "at": "2026-12-31T22:43:59.410Z",
   "limit": null,
   "tickets": [
     {
@@ -57,12 +57,12 @@
       "issue": 71,
       "title": "The app shows what ends next and the cars, also without a connection",
       "kind": "running",
-      "reason": "running: examiner on PR #428",
+      "reason": "running: code-reviewer on PR #428",
       "also": [
         "PR #428 is being changed"
       ],
-      "state": "[\"running\",null,null,428,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T22:42:57.830Z"
+      "state": "[\"running\",null,null,428,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T22:43:59.410Z"
     },
     {
       "repo": "volan",
