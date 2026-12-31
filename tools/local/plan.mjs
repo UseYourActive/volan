@@ -161,10 +161,14 @@ export function clientValues(secrets) {
 /** Every secret of a client, so that none reaches the screen. */
 export const clientSecrets = (secrets) => Object.values(secrets).map((s) => s['client-secret']).filter(Boolean);
 
-/** Stands for the values that Keycloak got, without saying them. */
-export function markOf({ secrets, played }) {
+/**
+ * Stands for the values that Keycloak got, without saying them.
+ * @param {{ secrets: object, played: boolean, app?: object }} wanted `app` is the answer of `appOf` of values.mjs: when the
+ * realm file changes the client of the app, a realm that is there gets the change with the next "up"
+ */
+export function markOf({ secrets, played, app }) {
   const { 'sign-in-google': google, 'sign-in-invitations': invitations, 'sign-in-trips': trips } = secrets;
-  return createHash('sha256').update(JSON.stringify([played, google['client-id'], google['client-secret'], invitations['client-secret'], trips['client-secret']])).digest('hex');
+  return createHash('sha256').update(JSON.stringify([played, google['client-id'], google['client-secret'], invitations['client-secret'], trips['client-secret'], app])).digest('hex');
 }
 
 /** What the cluster remembers after success. */

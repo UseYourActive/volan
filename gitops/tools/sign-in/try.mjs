@@ -3,7 +3,7 @@
 // Volan has no passwords, so people come from another provider. Here login.mjs of the client plays Google; Google itself is
 // never asked. Everything else is as in a cluster: the realm, start.sh, the limits, and invite.mjs, which invites the people.
 // At the end values.mjs changes the values of the realm several times, each time with a temporary administrator of its own,
-// and makes the client trips in a realm from before it.
+// and makes the clients trips and android in a realm from before them.
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash, generateKeyPairSync, randomBytes, verify } from 'node:crypto';
@@ -135,7 +135,7 @@ async function main() {
   /** As in sign-in.yaml: no root, and nothing to write except three folders. Docker puts a copy of the folder of the image into the last one. */
   const LIMITS = ['--user', '1000:1000', '--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
     '--tmpfs', '/tmp', '--tmpfs', '/opt/keycloak/data:mode=1777', '--volume', '/opt/keycloak/lib/quarkus'];
-  const environment = (values) => Object.entries(values).flatMap(([k, v]) => ['--env', `${k}=${v}`]);
+  const environment = (values) => Object.entries(values).filter(([, v]) => v !== undefined).flatMap(([k, v]) => ['--env', `${k}=${v}`]);
 
   /** The same limits as in sign-in.yaml, with 1 GB. */
   async function start({ realmFile = `${base}realm-volan.json`, box = name, at = address, also = [], ...changes } = {}) {
@@ -197,9 +197,14 @@ async function main() {
   /** Everybody who can sign in, as Keycloak has them. */
   const people = (inRealm = 'volan') => manage(`/${inRealm}/users`);
 
+  /** How the two clients for people ask; the app as AppAuth does it, in its test build. */
+  const asWeb = { client_id: 'web', scope: 'openid profile', redirect_uri: back };
+  const asApp = { client_id: 'android', scope: 'openid profile offline_access', redirect_uri: settings.ANDROID_TEST_RETURN };
+  const RELEASE = 'com.volan.app:/signed-in';
+
   const question = (verifier, changes = {}) => {
     const all = {
-      client_id: 'web', response_type: 'code', scope: 'openid profile', redirect_uri: back, state: 'state-1', nonce: 'nonce-1',
+      ...asWeb, response_type: 'code', state: 'state-1', nonce: 'nonce-1',
       ...(verifier ? { code_challenge: challengeOf(verifier), code_challenge_method: 'S256' } : {}), kc_idp_hint: 'google', ...changes,
     };
     return `${realm}/protocol/openid-connect/auth?${new URLSearchParams(Object.entries(all).filter(([, v]) => v !== null))}`;
@@ -224,27 +229,36 @@ async function main() {
       if (origin === address) cookies.take(answer.headers);
       const to = answer.headers.get('location');
       if (!to) return { page: answer, cookies };
-      if (to.startsWith(settings.WEB_ORIGIN)) return { back: new URL(to), cookies };
+      if (to.startsWith(settings.WEB_ORIGIN) || to.startsWith('com.volan.app')) return { back: new URL(to), cookies };
       url = new URL(to, url).href;
     }
     throw new Error('goes round in circles');
   }
 
   const token = (fields, inRealm = 'volan') => call(inThe(inRealm, `${realm}/protocol/openid-connect/token`), { method: 'POST', body: new URLSearchParams({ client_id: 'web', ...fields }) });
-  const codeFor = async (verifier, cookies, person, inRealm = 'volan') => {
-    const { back: to, page } = await browse(inThe(inRealm, question(verifier)), cookies, person);
+  const codeFor = async (verifier, cookies, person, inRealm = 'volan', as = asWeb) => {
+    const { back: to, page } = await browse(inThe(inRealm, question(verifier, as)), cookies, person);
     assert.ok(to, `no way back to the client: ${page?.status} ${wordsOf(page?.text ?? '').slice(0, 300)}`);
-    assert.equal(to.origin + to.pathname, back);
+    assert.equal(to.href.split('?')[0], as.redirect_uri);
     assert.equal(to.searchParams.get('state'), 'state-1');
     assert.ok(to.searchParams.get('code'), `no code: ${to.search}`);
     return to.searchParams.get('code');
   };
-  async function signIn(cookies, person, inRealm) {
+  async function signIn(cookies, person, inRealm, as = asWeb) {
     const verifier = secret() + secret();
-    const answer = await token({ grant_type: 'authorization_code', code: await codeFor(verifier, cookies, person, inRealm), redirect_uri: back, code_verifier: verifier }, inRealm);
+    const { client_id, redirect_uri } = as;
+    const answer = await token({ client_id, grant_type: 'authorization_code', code: await codeFor(verifier, cookies, person, inRealm, as), redirect_uri, code_verifier: verifier }, inRealm);
     assert.equal(answer.status, 200, answer.text);
     return JSON.parse(answer.text);
   }
+  const signInApp = (cookies = jar(), person = 'anna', inRealm = 'volan') => signIn(cookies, person, inRealm, asApp);
+  /** What the app sends to stay signed in. */
+  const lasting = (value) => ({ client_id: 'android', grant_type: 'refresh_token', refresh_token: value });
+  const renewApp = async (value, inRealm) => {
+    const answer = await token(lasting(value), inRealm);
+    assert.equal(answer.status, 200, answer.text);
+    return JSON.parse(answer.text);
+  };
   const refused = async (fields, error) => {
     const answer = await token(fields);
     assert.ok(answer.status === 400 || answer.status === 401, `${answer.status}`);
@@ -276,6 +290,17 @@ async function main() {
       allowed: await names(`/${inRealm}/clients/${id}/scope-mappings/realm`), account: [account.username, account.enabled], has: await names(`/${inRealm}/users/${account.id}/role-mappings/realm`),
     };
   };
+  /** The client android with what it may, without the numbers that are different in each realm. */
+  const appIn = async (inRealm) => {
+    const [{ id, protocolMappers, ...client }] = await manage(`/${inRealm}/clients?clientId=android`);
+    const { redirectUris, optionalClientScopes } = client;
+    return {
+      client: { ...client, redirectUris: redirectUris.sort(), optionalClientScopes: optionalClientScopes.sort() }, mappers: protocolMappers.map(({ id: own, ...mapper }) => mapper).sort((a, b) => (a.name < b.name ? -1 : 1)),
+      allowed: (await manage(`/${inRealm}/clients/${id}/scope-mappings/realm`)).map((r) => r.name),
+    };
+  };
+  /** How long somebody stays signed in, and how often a refresh token works. */
+  const lastingIn = ({ revokeRefreshToken, refreshTokenMaxReuse, offlineSessionIdleTimeout }) => ({ revokeRefreshToken, refreshTokenMaxReuse, offlineSessionIdleTimeout });
   /** Everything of the realm that a second start could change. The order of lists has no meaning. */
   const state = async () => {
     const sorted = (value) => (Array.isArray(value) ? value.map(sorted).sort((a, b) => (JSON.stringify(a) < JSON.stringify(b) ? -1 : 1))
@@ -311,7 +336,7 @@ async function main() {
       const own = { box: `${name}-without`, at: `http://127.0.0.1:${await freePort()}` };
       const there = (path) => path.replace(address, own.at);
       docker('exec', `${name}-db`, 'createdb', '--username', 'keycloak', 'without');
-      await start({ ...own, KC_DB_URL_DATABASE: 'without' });
+      await start({ ...own, KC_DB_URL_DATABASE: 'without', ANDROID_TEST_RETURN: undefined }); // as in every environment but local
       await check('without the two values Keycloak runs, offers no Google, and nobody can invite', async () => {
         for (const kc_idp_hint of [null, 'google']) {
           const answer = await call(there(question(secret() + secret(), { kc_idp_hint })));
@@ -332,17 +357,24 @@ async function main() {
         const answer = await call(`${own.at}/admin/realms/volan/clients?clientId=trips`, { headers: { authorization: `Bearer ${JSON.parse(administrator.text).access_token}` } });
         assert.deepEqual(JSON.parse(answer.text).map((c) => c.enabled), [false]);
       });
+      await check('in an environment that does not name the test build of the app, only the release may come back', async () => {
+        const status = async (redirect_uri) => (await call(there(question(secret() + secret(), { ...asApp, redirect_uri, kc_idp_hint: null })))).status;
+        assert.equal(await status(asApp.redirect_uri), 400);
+        assert.notEqual(await status(RELEASE), 400);
+      });
       docker('rm', '--force', '--volumes', own.box);
     };
     // The other one has three realms: `volan` with the played provider, `offered`, which is the file with the real Google, and
-    // `before`, which is `volan` as it was before the client trips and its role.
+    // `before`, which is `volan` as it was before the client trips and its role, and before the app.
     const asItIs = JSON.parse(readFileSync(`${base}realm-volan.json`, 'utf8'));
     const withPlayed = played(asItIs, google, `http://${name}-google:8004`);
+    const { revokeRefreshToken, refreshTokenMaxReuse, offlineSessionIdleTimeout, ...older } = withPlayed;
+    const isNew = (client) => ['trips', 'android'].includes(client);
     const fromBefore = {
-      ...withPlayed, realm: 'before', roles: { realm: withPlayed.roles.realm.filter((r) => r.name !== 'events-reader') }, clients: withPlayed.clients.filter((c) => c.clientId !== 'trips'),
-      scopeMappings: withPlayed.scopeMappings.filter((m) => m.client !== 'trips'), users: withPlayed.users.filter((u) => u.serviceAccountClientId !== 'trips'),
+      ...older, realm: 'before', roles: { realm: withPlayed.roles.realm.filter((r) => r.name !== 'events-reader') }, clients: withPlayed.clients.filter((c) => !isNew(c.clientId)),
+      scopeMappings: withPlayed.scopeMappings.filter((m) => !isNew(m.client)), users: withPlayed.users.filter((u) => u.serviceAccountClientId !== 'trips'),
     };
-    assert.doesNotMatch(JSON.stringify(fromBefore), /trips|events-reader/i);
+    assert.doesNotMatch(JSON.stringify(fromBefore), /trips|events-reader|android/i);
     const values = {
       realmFile: file('realm-volan.json', JSON.stringify(withPlayed)),
       also: ['--volume', `${file('realm-offered.json', JSON.stringify({ ...asItIs, realm: 'offered' }))}:/opt/keycloak/data/import/realm-offered.json:ro`,
@@ -458,6 +490,57 @@ async function main() {
       assert.equal(await allowed('https://foreign.example'), null);
     });
 
+    await check('the app: code with PKCE gives an access token and a refresh token that ends after 60 days without use', async () => {
+      const got = await signInApp(cookies); // in the browser where somebody is signed in already, as on a phone
+      assert.equal(got.token_type, 'Bearer');
+      const { typ, iat, exp } = claimsOf(got.refresh_token);
+      assert.equal(typ, 'Offline');
+      assert.ok(endsAfter(60 * 24 * 60 * 60, { iat, exp }), `${exp - iat} s`);
+      const release = { ...asApp, redirect_uri: RELEASE };
+      assert.ok((await signIn(jar(), 'anna', 'volan', release)).refresh_token, 'the release');
+    });
+    await check('the app gets no code without PKCE or with the weak kind, and no token without the right verifier', async () => {
+      for (const changes of [{}, { code_challenge: 'x'.repeat(43), code_challenge_method: 'plain' }]) {
+        const { back: to } = await browse(question(null, { ...asApp, ...changes }), cookies);
+        assert.equal(to.searchParams.get('code'), null);
+        assert.equal(to.searchParams.get('error'), 'invalid_request');
+      }
+      const fields = async () => ({ client_id: 'android', grant_type: 'authorization_code', code: await codeFor(secret() + secret(), cookies, 'anna', 'volan', asApp), redirect_uri: asApp.redirect_uri });
+      await refused(await fields(), 'invalid_grant');
+      await refused({ ...await fields(), code_verifier: secret() + secret() }, 'invalid_grant');
+    });
+    await check('any other return address of the app is refused, also the one of web', async () => {
+      for (const to of ['com.volan.app.shrunk:/signed-in', 'com.volan.app:/other', 'com.volan.app:/signed-in/more', 'com.volan.app://signed-in', 'com.foreign.app:/signed-in', 'https://foreign.example/signed-in', back]) {
+        const { page } = await browse(question(secret() + secret(), { ...asApp, redirect_uri: to }), cookies);
+        assert.equal(page?.status, 400, to);
+      }
+    });
+    await check('the access token of the app says the same as the one of web about the person, also a renewed one, and has neither name nor address', async () => {
+      const got = await signInApp();
+      for (const text of [got.access_token, (await renewApp(got.refresh_token)).access_token]) {
+        const claims = claimsOf(text);
+        assert.deepEqual([claims.sub, claims.aud, claims.realm_access, claims.iss, claims.resource_access], [access.sub, access.aud, access.realm_access, access.iss, undefined]);
+        assert.equal(claims.azp, 'android');
+        assert.ok(endsAfter(600, claims), `${claims.exp - claims.iat} s`);
+        for (const claim of ['name', 'email', 'preferred_username', 'given_name', 'family_name']) assert.ok(!Object.hasOwn(claims, claim), claim);
+        assert.doesNotMatch(JSON.stringify(withoutRandom(claims)), /anna|schmidt|example\.com/i);
+      }
+      assert.equal(claimsOf(got.id_token).name, 'Anna Schmidt');
+    });
+    await check('a refresh token of the app works once: a second time it is refused, and the session has ended, also for the newest token', async () => {
+      const got = await signInApp();
+      const next = await renewApp(got.refresh_token);
+      assert.notEqual(next.refresh_token, got.refresh_token);
+      const newest = await renewApp(next.refresh_token);
+      await refused(lasting(got.refresh_token), 'invalid_grant');
+      await refused(lasting(newest.refresh_token), 'invalid_grant');
+    });
+    await check('web cannot get offline_access, and its refresh token is one that ends with the session', async () => {
+      const { back: to } = await browse(question(secret() + secret(), { scope: 'openid profile offline_access' }), cookies);
+      assert.deepEqual([to?.searchParams.get('code'), to?.searchParams.get('error')], [null, 'invalid_scope']);
+      assert.equal(claimsOf(tokens.refresh_token).typ, 'Refresh');
+    });
+
     let refusal;
     await check('somebody who is not invited gets no token and no account', async () => {
       refusal = await turnedAway('ben');
@@ -486,6 +569,25 @@ async function main() {
       assert.equal(invited('add', 'ben@example.com'), 'Invited again.');
       assert.equal(claimsOf((await signIn(jar(), 'ben')).access_token).sub, claimsOf(ben.access_token).sub, 'and is the same person as before');
       invited('remove', 'ben@example.com');
+    });
+    await check('after `remove` the app gets no new token, also not when the person is invited again', async () => {
+      invited('add', 'ben@example.com');
+      const { refresh_token: lives } = await renewApp((await signInApp(jar(), 'ben')).refresh_token); // the session has to live before
+      invited('remove', 'ben@example.com');
+      await refused(lasting(lives), 'invalid_grant');
+      invited('add', 'ben@example.com');
+      await refused(lasting(lives), 'invalid_grant');
+      invited('remove', 'ben@example.com');
+    });
+    await check('somebody who is not invited reads the page in their language with the app too, without a link, and gets no token', async () => {
+      for (const lang of ['bg', 'en']) {
+        const texts = textsIn(lang);
+        const { page, back: to } = await browse(question(secret() + secret(), { ...asApp, ui_locales: lang }), jar(), 'sam');
+        assert.equal(to, undefined);
+        assert.equal(page.status, 401);
+        assert.deepEqual(errorPageOf(page.text), { lang, title: texts.errorTitle, text: texts.federatedIdentityUnavailableMessage, link: undefined, to: undefined });
+        assert.doesNotMatch(page.text, /access_token|[?&]code=/);
+      }
     });
     await check('an invitation that was taken back before the first sign-in lets nobody in', async () => {
       invited('add', 'sam@example.com');
@@ -585,6 +687,7 @@ async function main() {
       assert.equal(invited('list'), 'anna@example.com\neva@example.com');
     });
 
+    const onThePhone = await signInApp();
     const before = await state();
     const used = docker('stats', '--no-stream', '--format', '{{.MemUsage}}', name);
     docker('stop', '--time', '20', name);
@@ -597,6 +700,7 @@ async function main() {
       assert.equal(claimsOf(again.access_token).sub, access.sub);
       assert.ok(signedBy(again.access_token, signingKey(before.keys)));
     });
+    await check('and the app stays signed in', async () => assert.equal(claimsOf((await renewApp(onThePhone.refresh_token)).access_token).sub, access.sub));
     await check('signing out leads back to the client, and to no foreign address', async () => {
       const out = (to) => call(`${realm}/protocol/openid-connect/logout?${new URLSearchParams({ id_token_hint: tokens.id_token, post_logout_redirect_uri: to })}`);
       assert.equal((await out('https://foreign.example/')).status, 400);
@@ -625,13 +729,13 @@ async function main() {
     };
     const asCommand = (own) => {
       const { status, stdout, stderr } = spawnSync(process.execPath, [fileURLToPath(new URL('values.mjs', import.meta.url))], {
-        encoding: 'utf8', env: { ...process.env, SIGN_IN_ADDRESS: address, ADMIN_CLIENT_ID: own.id, ADMIN_CLIENT_SECRET: own.secret, GOOGLE_CLIENT_ID: 'made-up-later', GOOGLE_CLIENT_SECRET: googleSecret, INVITE_CLIENT_SECRET: newInvite, TRIPS_CLIENT_SECRET: newTrips },
+        encoding: 'utf8', env: { ...process.env, SIGN_IN_ADDRESS: address, ADMIN_CLIENT_ID: own.id, ADMIN_CLIENT_SECRET: own.secret, GOOGLE_CLIENT_ID: 'made-up-later', GOOGLE_CLIENT_SECRET: googleSecret, INVITE_CLIENT_SECRET: newInvite, TRIPS_CLIENT_SECRET: newTrips, ANDROID_TEST_RETURN: asApp.redirect_uri },
       });
       assert.equal(status, 0, stdout + stderr);
       return stdout + stderr;
     };
     const toPlayed = (id, invitation, trips, changes) => async (own) => (await giveValues({
-      at: address, admin: own, google: { id, secret: googleSecret }, invite: invitation, readers: { trips }, realm: withPlayed, ...changes,
+      at: address, admin: own, google: { id, secret: googleSecret }, invite: invitation, readers: { trips }, testReturn: asApp.redirect_uri, realm: withPlayed, ...changes,
     })).join('\n');
     const provider = () => manage('/volan/identity-provider/instances/google');
     const mapperNames = async () => (await manage('/volan/identity-provider/instances/google/mappers')).map((m) => m.name).sort();
@@ -654,13 +758,16 @@ async function main() {
       assert.deepEqual(await linksOf(), links);
       assert.equal(claimsOf((await signIn(jar())).access_token).sub, access.sub);
     });
-    await check('a realm from before trips gets the client and its role, also after a run that broke off: the same as in a new realm, and everybody stays and stays signed in', async () => {
+    await check('a realm from before trips and the app gets both clients and the role, also after a run that broke off: the same as in a new realm, and everybody stays and stays signed in', async () => {
       const member = [await manage('/before/roles/member')];
       for (const [person, enabled] of [['anna', true], ['ben', false]]) {
         const id = await manage('/before/users', { method: 'POST', body: { username: `${person}@example.com`, email: `${person}@example.com`, enabled } });
         await manage(`/before/users/${id}/role-mappings/realm`, { method: 'POST', body: member });
       }
       const own = await signIn(jar(), 'anna', 'before');
+      const settingsBefore = await manage('/before');
+      assert.deepEqual(await manage('/before/clients?clientId=android'), []);
+      assert.notDeepEqual(lastingIn(settingsBefore), lastingIn(await manage('/volan')));
       const there = await kept('before');
       assert.deepEqual(membersIn(there), [['anna@example.com', true, true], ['ben@example.com', false, true]]);
       assert.equal((await token(asTrips(passwords.trips), 'before')).status, 401, 'trips is not there yet');
@@ -676,14 +783,22 @@ async function main() {
       await changeValues(toPlayed('made-up', passwords.invite, passwords.trips, inBefore));
 
       assert.deepEqual(await tripsIn('before'), await tripsIn('volan'));
+      assert.deepEqual(await appIn('before'), await appIn('volan'));
+      assert.deepEqual(await manage('/before'), { ...settingsBefore, ...lastingIn(await manage('/volan')) }, 'nothing else of the realm changes');
       const said = async (inRealm) => { const { iss, sub, iat, exp, ...rest } = withoutRandom(claimsOf(await tokenOfTrips(passwords.trips, inRealm))); return { ...rest, number: Boolean(sub), minutes: endsAfter(600, { iat, exp }) }; };
       assert.deepEqual(await said('before'), await said('volan'));
       assert.deepEqual(await kept('before'), there);
       const renewed = await token({ grant_type: 'refresh_token', refresh_token: own.refresh_token }, 'before');
       assert.equal(renewed.status, 200, 'the session goes on');
       assert.equal(claimsOf(JSON.parse(renewed.text).access_token).sub, claimsOf(own.access_token).sub);
+      const app = await signInApp(jar(), 'anna', 'before');
+      const next = await renewApp(app.refresh_token, 'before');
+      assert.equal(claimsOf(next.access_token).sub, claimsOf(own.access_token).sub);
+      assert.deepEqual(claimsOf(next.access_token).realm_access?.roles, ['member']);
+      assert.equal((await token(lasting(app.refresh_token), 'before')).status, 400, 'works only once here too');
     });
     const session = await signIn(jar());
+    const appSession = await signInApp();
     await check('from the played provider to the values of Google: the way leads to Google with the new client id', async () => {
       const lives = await token({ grant_type: 'refresh_token', refresh_token: session.refresh_token });
       assert.equal(lives.status, 200, 'the session has to live before');
@@ -697,7 +812,10 @@ async function main() {
       assert.deepEqual([to.origin, to.searchParams.get('client_id')], ['https://accounts.google.com', 'made-up-later']);
     });
     await check('everybody who was invited is still there with the same number, role and state, and the keys are the same', async () => assert.deepEqual(await kept(), everybody));
-    await check('a refresh token that came from the old provider is refused', () => refused({ grant_type: 'refresh_token', refresh_token: session.refresh_token }, 'invalid_grant'));
+    await check('a refresh token that came from the old provider is refused, also in the app', async () => {
+      await refused({ grant_type: 'refresh_token', refresh_token: session.refresh_token }, 'invalid_grant');
+      await refused(lasting(appSession.refresh_token), 'invalid_grant');
+    });
     await check('invitations works with its new secret, not with the old one, and may do no more than before', async () => {
       await refused({ grant_type: 'client_credentials', client_id: 'invitations', client_secret: passwords.invite }, 'unauthorized_client');
       const answer = await token({ grant_type: 'client_credentials', client_id: 'invitations', client_secret: newInvite });

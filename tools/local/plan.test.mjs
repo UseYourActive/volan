@@ -8,7 +8,7 @@ import {
   ADMINISTRATOR, administratorJob, changed, chosenSignIn, clientSecrets, clientValues, endOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets,
   markOf, placeOf, providerDuring, providerIn, rememberedOf, repositories, signInFiles, signInOf, standIns, tight, unready, unwell, without,
 } from './plan.mjs';
-import { giveValues } from '../../gitops/tools/sign-in/values.mjs';
+import { appOf, giveValues } from '../../gitops/tools/sign-in/values.mjs';
 
 const project = [
   { name: 'my-shop-devtools', kind: 'devtools' }, { name: 'my-shop-documentation', kind: 'documentation' }, { name: 'my-shop-gitops', kind: 'gitops' },
@@ -189,6 +189,15 @@ test('a cluster from before the client trips gets its secret once, and hands it 
   assert.equal(handsOver(further, markOf(next)), false);
 });
 
+test('a cluster from before the client of the app, or with another one, gets it once', () => {
+  const realm = JSON.parse(file('gitops/sign-in/base/realm-volan.json'));
+  const before = keycloakSecrets({}, null, chances());
+  const next = { ...before, first: false, app: appOf(realm, 'made.up:/') };
+  assert.equal(handsOver(next, markOf(before)), true);
+  assert.equal(handsOver(next, markOf(next)), false);
+  for (const other of [appOf(realm), appOf({ ...realm, offlineSessionIdleTimeout: 1 }, 'made.up:/')]) assert.equal(handsOver({ ...next, app: other }, markOf(next)), true);
+});
+
 test('each client is handed its own secret, and none of them reaches the screen', () => {
   const { secrets } = keycloakSecrets({}, GOOGLE, chances());
   const [invite, trips] = ['sign-in-invitations', 'sign-in-trips'].map((name) => secrets[name]['client-secret']);
@@ -251,9 +260,12 @@ test('who has to sign in again is told so, with the words of values.mjs', () => 
   assert.doesNotMatch(handedOver([said[1]], false, 'google'), /sign in again/);
 });
 
+/** What `giveValues` needs of the realm file for the app. */
+const pick = ({ clients, scopeMappings, revokeRefreshToken, refreshTokenMaxReuse, offlineSessionIdleTimeout }) => ({ clients, scopeMappings, revokeRefreshToken, refreshTokenMaxReuse, offlineSessionIdleTimeout });
+
 test('when a run broke off after the sessions ended, the next one says that everybody has to sign in again', async () => {
   const mapper = { name: 'first name', identityProviderAlias: 'google' };
-  const realm = { realm: 'volan', identityProviders: [{ alias: 'google', providerId: 'google', config: {} }], identityProviderMappers: [mapper] };
+  const realm = { realm: 'volan', identityProviders: [{ alias: 'google', providerId: 'google', config: {} }], identityProviderMappers: [mapper], ...pick(JSON.parse(file('gitops/sign-in/base/realm-volan.json'))) };
   let provider = { alias: 'google', providerId: 'oidc' };
   let works = false;
   let ended = 0;
@@ -261,8 +273,9 @@ test('when a run broke off after the sessions ended, the next one says that ever
     const { pathname } = new URL(address);
     const answer = (status, value) => new Response(value === undefined ? null : JSON.stringify(value), { status });
     if (pathname.endsWith('/token')) return answer(200, { access_token: 'made-up', expires_in: 60 });
-    if (pathname.endsWith('/clients')) return answer(200, ['invitations', 'temporary'].map((clientId) => ({ id: clientId, clientId })));
+    if (pathname.endsWith('/clients')) return answer(200, ['invitations', 'temporary', 'android'].map((clientId) => ({ id: clientId, clientId })));
     if (pathname.endsWith('/mappers')) return method === 'GET' ? answer(200, []) : answer(works ? 201 : 500);
+    if (pathname.endsWith('/scope-mappings/realm')) return answer(200, [{ name: 'member' }]);
     if (pathname.endsWith('/logout-all')) ended++;
     if (pathname.includes('/identity-provider/') && method === 'GET') return answer(provider ? 200 : 404, provider);
     if (pathname.endsWith('/google') && method === 'DELETE') provider = null;

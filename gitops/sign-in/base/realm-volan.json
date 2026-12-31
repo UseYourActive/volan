@@ -7,6 +7,9 @@
   "rememberMe": false,
   "defaultSignatureAlgorithm": "RS256",
   "accessTokenLifespan": 600,
+  "revokeRefreshToken": true,
+  "refreshTokenMaxReuse": 0,
+  "offlineSessionIdleTimeout": 5184000,
   "browserFlow": "sign-in",
   "internationalizationEnabled": true,
   "supportedLocales": ["en", "bg"],
@@ -186,6 +189,40 @@
       ]
     },
     {
+      "clientId": "android",
+      "name": "Volan on Android",
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "consentRequired": false,
+      "fullScopeAllowed": false,
+      "redirectUris": ["com.volan.app:/signed-in", "${ANDROID_TEST_RETURN:com.volan.app:/signed-in}"],
+      "webOrigins": [],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "+"
+      },
+      "defaultClientScopes": ["basic"],
+      "optionalClientScopes": ["profile", "offline_access"],
+      "protocolMappers": [
+        {
+          "name": "audience", "protocol": "openid-connect", "protocolMapper": "oidc-audience-mapper",
+          "config": { "included.custom.audience": "volan", "access.token.claim": "true", "id.token.claim": "false", "introspection.token.claim": "true" }
+        },
+        {
+          "name": "roles", "protocol": "openid-connect", "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": { "claim.name": "realm_access.roles", "jsonType.label": "String", "multivalued": "true", "access.token.claim": "true", "id.token.claim": "false", "introspection.token.claim": "true" }
+        },
+        {
+          "name": "no role for staying signed in", "protocol": "openid-connect", "protocolMapper": "oidc-role-name-mapper",
+          "config": { "role": "offline_access", "new.role.name": "keycloak.offline_access" }
+        }
+      ]
+    },
+    {
       "clientId": "invitations",
       "name": "Invites people: tools/sign-in/invite.mjs",
       "protocol": "openid-connect",
@@ -228,7 +265,7 @@
     },
     { "clientId": "admin-cli", "name": "Not used here", "enabled": false, "publicClient": true, "standardFlowEnabled": false, "directAccessGrantsEnabled": false }
   ],
-  "scopeMappings": [{ "client": "web", "roles": ["member"] }, { "client": "trips", "roles": ["events-reader"] }],
+  "scopeMappings": [{ "client": "web", "roles": ["member"] }, { "client": "android", "roles": ["member"] }, { "client": "trips", "roles": ["events-reader"] }],
   "clientScopeMappings": { "realm-management": [{ "client": "invitations", "roles": ["manage-users"] }] },
   "users": [
     {
