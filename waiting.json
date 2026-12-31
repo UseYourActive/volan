@@ -1,20 +1,20 @@
 {
-  "at": "2026-12-31T03:32:10.207Z",
+  "at": "2026-12-31T03:32:55.946Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 29,
       "title": "Add a car and see it in the list",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: examiner on PR #148",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,148,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T03:32:10.207Z"
+      "state": "[\"running\",null,null,148,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T03:32:55.946Z"
     },
     {
       "repo": "volan",
