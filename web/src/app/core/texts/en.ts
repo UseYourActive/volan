@@ -327,8 +327,7 @@ export const en = {
       SYSTEM_UNAVAILABLE: 'The service is not available right now. Please try again in a few minutes.',
       IDEMPOTENCY_KEY_REUSED:
         'This was already sent with other details. Look whether it is there before you add it again.',
-      IMPORT_CHECK_OUTDATED:
-        'Something changed since the check, so nothing was saved. Check the entries again.',
+      IMPORT_CHECK_OUTDATED: 'Something changed since the check, so nothing was saved. Check the entries again.',
       CAR_ARCHIVED: 'This car is archived. Bring it back to change it.',
       CAR_NOT_FOUND: 'This car does not exist.',
       PAPER_NOT_FOUND: 'This paper does not exist.',

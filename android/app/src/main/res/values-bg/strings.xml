@@ -28,6 +28,7 @@
     <string name="problem_fill_not_found">Няма такова зареждане.</string>
     <string name="problem_fuel_missing">Изберете горивото.</string>
     <string name="problem_odometer_does_not_fit">Това не съвпада с другите зареждания: по-късен ден не може да има по-малко километри. Проверете километрите и деня.</string>
+    <string name="problem_import_check_outdated">Нещо се е променило след проверката и нищо не е запазено. Проверете записите отново.</string>
     <string name="problem_expense_not_found">Няма такъв разход.</string>
     <string name="problem_make_not_found">Тази марка я няма в списъка.</string>
 

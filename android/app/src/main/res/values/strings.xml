@@ -32,6 +32,7 @@
     <string name="problem_fill_not_found">This fill does not exist.</string>
     <string name="problem_fuel_missing">Choose the fuel.</string>
     <string name="problem_odometer_does_not_fit">This does not fit your other fills: a later day cannot have fewer kilometres. Check the kilometres and the day.</string>
+    <string name="problem_import_check_outdated">Something changed since the check, so nothing was saved. Check the entries again.</string>
     <string name="problem_expense_not_found">This expense does not exist.</string>
     <string name="problem_make_not_found">This make is not in the list.</string>
 
