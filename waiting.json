@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T14:43:59.545Z",
+  "at": "2026-12-31T14:44:42.888Z",
   "limit": null,
   "tickets": [
     {
@@ -572,11 +572,11 @@
       "repo": "volan",
       "issue": 301,
       "title": "The photo of the own car, without its background",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T14:43:59.545Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T14:44:42.888Z"
     }
   ]
 }
