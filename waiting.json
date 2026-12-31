@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T04:42:49.243Z",
+  "at": "2026-12-31T04:43:52.321Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 30,
       "title": "Open a car and change it",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T04:42:49.243Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T04:43:52.321Z"
     },
     {
       "repo": "volan",
@@ -266,16 +266,6 @@
     },
     {
       "repo": "volan",
-      "issue": 65,
-      "title": "CodeQL also reads the code of the app",
-      "kind": "pr",
-      "reason": "PR #161 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,161,null,null,null,null,null]",
-      "since": "2026-12-31T04:34:45.910Z"
-    },
-    {
-      "repo": "volan",
       "issue": 66,
       "title": "Theme, texts and pictures of the app",
       "kind": "same-file",
@@ -308,11 +298,11 @@
       "repo": "volan",
       "issue": 69,
       "title": "The played sign-in also serves the app",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "running",
+      "reason": "running: frontend-developer",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T04:39:24.515Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T04:43:52.321Z"
     },
     {
       "repo": "volan",
@@ -620,13 +610,11 @@
       "repo": "volan",
       "issue": 145,
       "title": "Maven waits longer when Maven Central refuses a download",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #162",
-      "also": [
-        "PR #162 is being changed"
-      ],
-      "state": "[\"running\",null,null,162,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T04:39:24.515Z"
+      "kind": "pr",
+      "reason": "PR #162 is approved and waits to be merged; 1 ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,162,null,null,null,null,null]",
+      "since": "2026-12-31T04:43:52.321Z"
     },
     {
       "repo": "volan",
