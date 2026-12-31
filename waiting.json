@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T19:34:45.407Z",
+  "at": "2026-12-31T19:35:29.445Z",
   "limit": null,
   "tickets": [
     {
@@ -383,12 +383,12 @@
       "issue": 293,
       "title": "The service proposes the days and the price of a paper from the rules in force",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #392",
+      "reason": "running: examiner on PR #392",
       "also": [
         "PR #392 is being changed"
       ],
-      "state": "[\"running\",null,null,392,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T19:33:55.574Z"
+      "state": "[\"running\",null,null,392,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T19:35:29.445Z"
     },
     {
       "repo": "volan",
