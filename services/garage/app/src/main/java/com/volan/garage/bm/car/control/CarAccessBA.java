@@ -12,6 +12,7 @@ import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -91,6 +92,15 @@ public class CarAccessBA {
     return new CarPageDO(
         page.stream().map(CarAccessBA::toCar).toList(),
         rows.size() > size ? page.getLast().get(T_CAR.POSITION) : null);
+  }
+
+  /** Newest first. */
+  public List<CarBE> findInUse(final String ownerId) {
+    return db.selectFrom(T_CAR)
+        .where(T_CAR.OWNER_ID.eq(ownerId))
+        .and(T_CAR.ARCHIVED_AT.isNull())
+        .orderBy(T_CAR.POSITION.desc())
+        .fetch(CarAccessBA::toCar);
   }
 
   private static Condition isOf(final UUID carId, final String ownerId) {
