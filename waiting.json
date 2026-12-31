@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T07:30:36.404Z",
+  "at": "2026-12-31T07:31:26.103Z",
   "limit": null,
   "tickets": [
     {
@@ -359,10 +359,10 @@
       "issue": 80,
       "title": "The service knows the phones of a person",
       "kind": "pr",
-      "reason": "PR #192 waits for its checks",
+      "reason": "PR #192 is approved and waits to be merged; 7 tickets wait for its files",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,192,null,null,null,null,null]",
-      "since": "2026-12-31T07:24:37.508Z"
+      "state": "[\"pr\",\"approved\",null,192,null,null,null,null,null]",
+      "since": "2026-12-31T07:31:26.103Z"
     },
     {
       "repo": "volan",
