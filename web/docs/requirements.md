@@ -29,6 +29,7 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | WEB-023 | A member MUST be able to note, change and delete the expenses of their car with a phone and with the keyboard alone | `expenses`, `new-expense-page`, `edit-expense-page` |
 | WEB-024 | The service history MUST show only maintenance, repairs and tyres, and its address MUST open it again after a reload and with the back button | `expenses`, `expenses-page` |
 | WEB-025 | A month whose expenses are not all shown yet MUST say so and MUST NOT show a sum | `expenses-page` |
-| WEB-026 | The pages, the language, the name of the person and signing out MUST be reachable from every page for somebody who is signed in, at the left of a wide window and at the bottom of a phone, and the end of every page MUST be free of the menu | `menu` |
+| WEB-026 | Somebody MUST stay signed in when the access token ends, as long as the sign-in still knows them | `renewal`, `sign-in` |
+| WEB-027 | The pages, the language, the name of the person and signing out MUST be reachable from every page for somebody who is signed in, at the left of a wide window and at the bottom of a phone, and the end of every page MUST be free of the menu | `menu` |
 
 Before you add one, ask: can I imagine the test? If not, the sentence is not finished.
