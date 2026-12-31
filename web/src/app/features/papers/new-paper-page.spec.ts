@@ -67,6 +67,14 @@ describe('NewPaperPage', () => {
     expect(values()).toEqual(['Vignette', '2026-12-31', '2027-12-30', '', '']);
   });
 
+  it.each([
+    ['en', ['Kind', 'First day', 'Last day', 'Price in euro (optional)', 'Note (optional)']],
+    ['bg', ['Вид', 'Първи ден', 'Последен ден', 'Цена в евро (по желание)', 'Бележка (по желание)']],
+  ])('says in the name of a field that it may stay empty: %s', async (language, names) => {
+    const { page } = await show(undefined, language);
+    expect([...page.querySelectorAll('mat-label')].map((label) => label.textContent.trim())).toEqual(names);
+  });
+
   it('ignores what is wrong in the address', async () => {
     const { page, values } = await show({ kind: 'constructor', from: '2027-02-30' });
     expect(page.querySelector('h1')?.textContent).toBe('Add a paper');
