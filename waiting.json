@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T01:42:36.426Z",
+  "at": "2026-12-31T01:43:51.629Z",
   "limit": null,
   "tickets": [
     {
@@ -106,13 +106,11 @@
       "repo": "volan",
       "issue": 38,
       "title": "Keycloak gives the tokens that volan accepts",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #89",
-      "also": [
-        "PR #89 is approved and waits to be merged; no ticket waits for its files"
-      ],
-      "state": "[\"running\",null,null,89,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T01:41:41.968Z"
+      "kind": "pr",
+      "reason": "PR #89 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,89,null,null,null,null,null]",
+      "since": "2026-12-31T01:43:51.629Z"
     },
     {
       "repo": "volan",
@@ -128,13 +126,11 @@
       "repo": "volan",
       "issue": 40,
       "title": "The client leads to Google and says who may come in",
-      "kind": "running",
-      "reason": "running: ui-tester on PR #104",
-      "also": [
-        "PR #104 is being changed"
-      ],
-      "state": "[\"running\",null,null,104,null,null,null,\"ui-tester\",null]",
-      "since": "2026-12-31T01:41:41.968Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for requested changes",
+      "also": [],
+      "state": "[\"no-free-place\",null,null,104,null,null,null,null,null]",
+      "since": "2026-12-31T01:43:51.629Z"
     },
     {
       "repo": "volan",
@@ -630,13 +626,11 @@
       "repo": "volan",
       "issue": 95,
       "title": "[deps] Take WireMock 3.13.3 and the Maven plugins, hold jOOQ at 3.20.3",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
-      "also": [
-        "no free place for its next run for a review"
-      ],
-      "state": "[\"no-free-place\",null,null,109,null,null,null,null,null]",
-      "since": "2026-12-31T01:42:36.426Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [],
+      "state": "[\"next\",null,null,109,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T01:43:51.629Z"
     },
     {
       "repo": "volan",
