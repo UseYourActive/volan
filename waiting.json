@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:32:11.388Z",
+  "at": "2026-12-31T10:33:42.364Z",
   "limit": null,
   "tickets": [
     {
@@ -450,13 +450,14 @@
       "repo": "volan",
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
-      "kind": "running",
-      "reason": "running: platform-engineer on PR #221",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
-        "PR #221 is being changed"
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,221,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T10:11:59.981Z"
+      "state": "[\"next\",null,null,221,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T10:33:42.364Z"
     },
     {
       "repo": "volan",
@@ -487,6 +488,16 @@
       "also": [],
       "state": "[\"same-file\",null,\"web/AGENTS.md\",null,67,null,null,null,null]",
       "since": "2026-12-31T10:18:02.520Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 224,
+      "title": "The quick check also runs actionlint when a workflow changed",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for the ticket writer",
+      "also": [],
+      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T10:33:42.364Z"
     }
   ]
 }
