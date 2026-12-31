@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:47:31.039Z",
+  "at": "2026-12-31T04:48:19.368Z",
   "limit": null,
   "tickets": [
     {
@@ -688,11 +688,11 @@
       "repo": "volan",
       "issue": 168,
       "title": "The emulator job finds all its libraries in the cache of Gradle",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T04:47:31.039Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T04:48:19.368Z"
     }
   ]
 }
