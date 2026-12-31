@@ -1,15 +1,11 @@
 import { inject, Injectable } from '@angular/core';
 import createClient, { type Middleware } from 'openapi-fetch';
-import type { components as GarageParts, paths as GaragePaths } from './generated/garage-v1';
-import type { components, paths } from './generated/orders-v1';
+import type { components, paths } from './generated/garage-v1';
 import { SignIn } from '../sign-in/sign-in';
 
-export type Car = GarageParts['schemas']['Car'];
-export type CarDetails = GarageParts['schemas']['CarDetails'];
-export type Fuel = GarageParts['schemas']['Fuel'];
-export type Order = components['schemas']['Order'];
-export type OrderPage = components['schemas']['OrderPage'];
-export type PlaceOrder = components['schemas']['PlaceOrder'];
+export type Car = components['schemas']['Car'];
+export type CarDetails = components['schemas']['CarDetails'];
+export type Fuel = components['schemas']['Fuel'];
 type Problem = components['schemas']['Problem'];
 
 const PATIENCE = 15_000;
@@ -48,8 +44,7 @@ export class Api {
   };
 
   // After the token above: a field is made in the order it is written
-  readonly orders = this.client<paths>();
-  readonly garage = this.client<GaragePaths>();
+  readonly garage = this.client<paths>();
 
   /** A call without an answer ends after a while, and a lost connection has the form of every other problem. */
   private async send(request: Request): Promise<Response> {

@@ -1,6 +1,6 @@
 # web
 
-The web client of volan: members add, see, change and archive their cars; whoever signs in lands on their cars. The pages of the example, orders, are still there at `/app/orders`, but no page leads to them. Angular, one application for all services.
+The web client of volan: members add, see, change and archive their cars; whoever signs in lands on their cars. Angular, one application for all services.
 
 ## Run it on your computer
 
@@ -8,7 +8,7 @@ You need Node 24.15 or newer, and Docker for the real image.
 
 ```shell
 npm ci --ignore-scripts
-npm start            # http://127.0.0.1:4200/app/ with every change at once; sign-in, cars and orders are played, no service is needed
+npm start            # http://127.0.0.1:4200/app/ with every change at once; sign-in and cars are played, no service is needed
 npm run lint         # types, style of the code, and that colours and texts are where they belong
 npm test             # components
 npm run browser      # once: gets the browser of the tests
@@ -17,7 +17,7 @@ npm run pictures     # a picture of every page, in test-results/pictures
 npm run icons        # after a change of public/icon.svg: the pictures for the home screen
 ```
 
-The sign-in asks who you are, without a password: Anna has many cars and orders, Ben and Sam have none. The same sign-in also serves the app: it sends people back to `com.volan.app:/signed-in` and `com.volan.app.test:/signed-in`, and with `offline_access` it gives a refresh token that works once. A restart ends these sessions.
+The sign-in asks who you are, without a password: Anna has many cars, Ben and Sam have none; everybody is a member. The same sign-in also serves the app: it sends people back to `com.volan.app:/signed-in` and `com.volan.app.test:/signed-in`, and with `offline_access` it gives a refresh token that works once. A restart ends these sessions.
 
 With the real services: `node tools/local/cluster.mjs up` in the devtools.
 

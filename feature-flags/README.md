@@ -11,15 +11,17 @@ Which feature is on, for each service and environment. It is a folder of its own
 ## A flag
 
 ```json
-"order-cancellation": {
-  "purpose": "Customers can cancel an order. Off only when cancelling does damage",
-  "ticket": "volan#1",
+"reminders": {
+  "purpose": "Volan reminds before a paper of a car ends. Off only when it reminds of the wrong things",
+  "ticket": "volan#46",
   "kind": "permanent",
   "on": ["local", "test", "prod"]
 }
 ```
 
 `kind` is `permanent` for a switch you keep for emergencies, or `temporary` for a feature on its way to everybody. A temporary flag also has `until`, a date. From two weeks before it, the devtools open a ticket to remove it.
+
+This one is made up: no service has a flag now. A service without flags keeps its file with `{}`.
 
 After a change:
 

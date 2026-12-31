@@ -10,9 +10,7 @@ import java.util.List;
  */
 public final class Main {
 
-  private static final String USAGE =
-      "Use: cars <count> [--members <count>] [--seed <number>] | orders <count> [--customers <count>] [--seed <number>] | customers <count> [--seed"
-          + " <number>] | products";
+  private static final String USAGE = "Use: cars <count> [--members <count>] [--seed <number>]";
 
   private Main() {}
 
@@ -34,15 +32,9 @@ public final class Main {
     final TestData data = TestData.of(option(args, "--seed", 1));
     final List<? extends Record> all =
         switch (args.getFirst()) {
-          case "products" -> Product.ALL;
-          case "customers" -> data.customers(count(args));
           case "cars" -> {
             final int count = count(args);
             yield data.cars(count, people(args, "--members", count));
-          }
-          case "orders" -> {
-            final int count = count(args);
-            yield data.orders(count, people(args, "--customers", count));
           }
           default -> throw new IllegalArgumentException("Not known: " + args.getFirst());
         };

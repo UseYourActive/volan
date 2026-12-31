@@ -35,6 +35,10 @@ final class Client {
     return RestAssured.given().config(CONFIG).baseUri(BASE_URL).contentType(ContentType.JSON);
   }
 
+  static RequestSpecification signedIn(final String name) {
+    return nobody().auth().oauth2(Tokens.of(name));
+  }
+
   static RequestSpecification signedIn(final String name, final String role) {
     return nobody().auth().oauth2(Tokens.of(name, role));
   }

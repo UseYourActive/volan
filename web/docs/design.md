@@ -36,7 +36,7 @@ Fill this in first; everything below follows from it.
 ## D3. Type
 
 - **D3.1** Sizes come from the theme, for example `font: var(--mat-sys-title-small)`. No `font-size`. *Check:* `npm run lint`.
-- **D3.2** Sentence case everywhere, also on buttons: "Place the order". *Check:* read them.
+- **D3.2** Sentence case everywhere, also on buttons: "Add a car". *Check:* read them.
 - **D3.3** Lines of text are at most `var(--reading)` wide. *Check:* the picture of the desktop.
 
 | Name | For |
@@ -58,18 +58,18 @@ Fill this in first; everything below follows from it.
 - **D5.1** More than five equal things are a table, not cards. *Check:* count.
 - **D5.2** Numbers are on the right, with digits of equal width (`class="number"`). *Check:* look down a column.
 - **D5.3** A list comes in pages with "Show more", and says how many are shown. *Check:* the test with many entries.
-- **D5.4** The link of a row has a name that is understood alone: "Open the order of June 28", not "Open". *Check:* read only the links.
+- **D5.4** The link of a row has a name that is understood alone: "Family car", not "Open". *Check:* read only the links.
 
 ## D6. Buttons
 
 | Kind | When | Example |
 | --- | --- | --- |
-| `matButton="filled"` | The one main action | Place the order |
-| `matButton="outlined"` | A second action | Add a product, Show more |
-| `matButton` | Small ones, and "no" in a question | Sign out, Keep it |
+| `matButton="filled"` | The one main action | Add the car |
+| `matButton="outlined"` | A second action | Archive the car, Show more |
+| `matButton` | Small ones, and "no" in a question | Sign out, Keep it in the list |
 
 - **D6.1** At most one filled button per page. *Check:* count.
-- **D6.2** A button says what happens: "Cancel the order", never "OK" or "Yes". *Check:* cover the text above it; is it still clear?
+- **D6.2** A button says what happens: "Archive the car", never "OK" or "Yes". *Check:* cover the text above it; is it still clear?
 - **D6.3** What cannot be undone asks first (`Confirm`). The question says what is lost, and the button repeats the action. *Check:* click it.
 - **D6.4** While it works, the button is switched off and stays where it is. *Check:* a slow answer in the browser test.
 

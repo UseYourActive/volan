@@ -21,7 +21,7 @@
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <!-- Realistic customers and orders, the same for every service of the project -->
+      <!-- Realistic cars, the same for every service of the project -->
       <groupId>com.volan</groupId>
       <artifactId>volan-test-data</artifactId>
       <version>0.1.0</version>

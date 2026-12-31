@@ -18,12 +18,12 @@ node tools/gateway/try.mjs                    # starts the real Kong and knocks 
 ## A route
 
 ```json
-{ "name": "order", "service": "garage", "methods": ["GET"], "path": "/orders/v1/orders/{id}" }
+{ "name": "car", "service": "garage", "methods": ["GET", "PUT"], "path": "/garage/v1/cars/{carId}" }
 ```
 
-What is not listed does not exist for the outside: the answer is 404. `{id}` stands for exactly one part of a path. A route also takes:
+What is not listed does not exist for the outside: the answer is 404. `{carId}` stands for exactly one part of a path. A route also takes:
 
-- `answerWithin`: seconds until the gateway gives up, 10 without it. More than the slowest call of the service, or customers see an error while the work goes on.
+- `answerWithin`: seconds until the gateway gives up, 10 without it. More than the slowest call of the service, or people see an error while the work goes on.
 - `open`: the reason why this path needs no token. Without it every path does.
 - `kilobytes`: the largest body of this route, a whole number above the common limit in `limits` and at most 10,240 (10 MB). Only for paths that take files; every other path keeps the common limit. A caller that asks first with `Expect: 100-continue`, as curl does above 1 MB, gets 417 instead of 413 (`curl -H 'Expect:'` turns it off).
 - `below`: also everything under this path. Only for the files of the client, which everybody may read.
