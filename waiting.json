@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T20:17:33.372Z",
+  "at": "2026-12-31T20:18:16.807Z",
   "limit": null,
   "tickets": [
     {
@@ -78,13 +78,11 @@
       "repo": "volan",
       "issue": 68,
       "title": "Keycloak knows the app",
-      "kind": "running",
-      "reason": "running: examiner on PR #390",
-      "also": [
-        "PR #390 is being changed"
-      ],
-      "state": "[\"running\",null,null,390,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T20:17:33.372Z"
+      "kind": "pr",
+      "reason": "PR #390 is approved and waits to be merged; 1 ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,390,null,null,null,null,null]",
+      "since": "2026-12-31T20:18:16.807Z"
     },
     {
       "repo": "volan",
