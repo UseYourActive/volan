@@ -32,10 +32,10 @@ A judgement, not a measurement.
 | 2 | The Android app, usable without a connection | Fuel is noted at the pump, not at a desk | [#2](https://github.com/UseYourActive/volan/issues/2) |
 | 3 | Take over data from CarDiary, Drivvo or a spreadsheet | Moving must take minutes | [#332](https://github.com/UseYourActive/volan/issues/332) |
 | 4 | Receipt and dashboard read by the camera | CarApp.bg does it free, CarDiary for money | [#99](https://github.com/UseYourActive/volan/issues/99) |
-| 5 | One car for several people | A partner or parent notes fuel; the owner decides who sees the position | [#333](https://github.com/UseYourActive/volan/issues/333) |
+| 5 | One car for several people | A partner or parent notes fuel; the owner decides who sees the position | [#334](https://github.com/UseYourActive/volan/issues/334) |
 | 6 | A history that a buyer believes | Each entry with bill, date and rising kilometres | [#99](https://github.com/UseYourActive/volan/issues/99) |
 | 7 | Friends on the way, A over B to C | The reason to tell others about Volan | [#200](https://github.com/UseYourActive/volan/issues/200) |
-| 8 | SMS parking with zone and plate filled in | Only Carreta lists it | [#334](https://github.com/UseYourActive/volan/issues/334) |
+| 8 | SMS parking with zone and plate filled in | Only Carreta lists it | [#333](https://github.com/UseYourActive/volan/issues/333) |
 | 9 | "May I drive in?" for low-emission zones | The zone in Sofia is set to grow from 2027 | [#335](https://github.com/UseYourActive/volan/issues/335) |
 | 10 | Fault codes in plain words | For cars whose maker offers no app | [#5](https://github.com/UseYourActive/volan/issues/5) |
 
