@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T03:44:57.023Z",
+  "at": "2026-12-31T03:48:08.610Z",
   "limit": null,
   "tickets": [
     {
@@ -317,10 +317,10 @@
       "issue": 68,
       "title": "Keycloak knows the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #41, #70",
+      "reason": "waits for ticket #41, #70, #153",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[41,70],null,null,null]",
-      "since": "2026-12-31T00:48:40.115Z"
+      "state": "[\"waits-for\",null,null,null,null,[41,70,153],null,null,null]",
+      "since": "2026-12-31T03:48:08.610Z"
     },
     {
       "repo": "volan",
@@ -596,16 +596,6 @@
     },
     {
       "repo": "volan",
-      "issue": 128,
-      "title": "Values of Google that come later have to reach a realm that is there already",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T03:44:10.139Z"
-    },
-    {
-      "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "same-file",
@@ -703,6 +693,26 @@
       "also": [],
       "state": "[\"idea\",null,null,null,null,null,null,null,null]",
       "since": "2026-12-31T03:28:07.558Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 152,
+      "title": "A script gives a realm that is there new values for Google, and loses nobody",
+      "kind": "waits-for",
+      "reason": "waits for ticket #150",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[150],null,null,null]",
+      "since": "2026-12-31T03:48:08.610Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 153,
+      "title": "Values of Google that come later reach the Keycloak on the laptop",
+      "kind": "waits-for",
+      "reason": "waits for ticket #41, #152",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[41,152],null,null,null]",
+      "since": "2026-12-31T03:48:08.610Z"
     }
   ]
 }
