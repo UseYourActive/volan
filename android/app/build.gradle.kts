@@ -81,6 +81,9 @@ kover {
     }
 }
 
+// By itself "check" looks only at rules for all variants together, and the tests run only the debug one
+tasks.named("check") { dependsOn("koverVerifyDebug") }
+
 /** Hands the manifest of the release, as it is after merging, to the tests. */
 class ReleaseManifest(
     @get:InputFile
