@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:23:19.414Z",
+  "at": "2026-12-31T06:24:06.544Z",
   "limit": null,
   "tickets": [
     {
@@ -7,12 +7,12 @@
       "issue": 31,
       "title": "Archive a car and bring it back",
       "kind": "running",
-      "reason": "running: ui-tester on PR #182",
+      "reason": "running: designer on PR #182",
       "also": [
-        "next: designer starts for a review"
+        "PR #182 is being changed"
       ],
-      "state": "[\"running\",null,null,182,null,null,null,\"ui-tester\",null]",
-      "since": "2026-12-31T06:23:19.414Z"
+      "state": "[\"running\",null,null,182,null,null,null,\"designer\",null]",
+      "since": "2026-12-31T06:24:06.544Z"
     },
     {
       "repo": "volan",
@@ -573,10 +573,10 @@
       "issue": 150,
       "title": "Somebody who is refused gets from the page of Keycloak back to Volan, in their language",
       "kind": "pr",
-      "reason": "PR #183 waits for its checks",
+      "reason": "PR #183 is approved and waits to be merged; 3 tickets wait for its files",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,183,null,null,null,null,null]",
-      "since": "2026-12-31T06:20:50.940Z"
+      "state": "[\"pr\",\"approved\",null,183,null,null,null,null,null]",
+      "since": "2026-12-31T06:24:06.544Z"
     },
     {
       "repo": "volan",
