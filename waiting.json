@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T21:50:27.794Z",
+  "at": "2026-12-31T21:54:20.856Z",
   "limit": null,
   "tickets": [
     {
@@ -854,11 +854,11 @@
       "repo": "volan",
       "issue": 412,
       "title": "Page: what ends next, over all cars",
-      "kind": "running",
-      "reason": "running: designer",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"designer\",null]",
-      "since": "2026-12-31T21:50:27.794Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T21:54:20.856Z"
     },
     {
       "repo": "volan",
