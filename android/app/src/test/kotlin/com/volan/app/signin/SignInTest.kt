@@ -31,6 +31,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.io.File
 import java.time.Duration
+import java.util.concurrent.CountDownLatch
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -86,7 +87,8 @@ class SignInTest {
         assertEquals("$REFRESH-1", volan.kept.refreshToken)
         val files = files()
         assertTrue("Nothing was stored: $files", files.any { it.name == "person.xml" })
-        for (file in files) for (secret in listOf(REFRESH, "access-1")) assertFalse("$secret stands in $file", secret in file.readText())
+        val secrets = listOf(REFRESH, "access-1", volan.idTokens.last())
+        for (file in files) for (secret in secrets) assertFalse("$secret stands in $file", secret in file.readText())
     }
 
     @Test
@@ -297,6 +299,30 @@ class SignInTest {
     }
 
     @Test
+    fun aCallDuringSigningOutStoresNothingAgain() {
+        val signIn = signedIn()
+        time += Duration.ofHours(1) // the access token is over, so a call would need a new one
+        val config = volan.config
+        val token = volan.token
+        val configMayCome = CountDownLatch(1)
+        val tokenMayCome = CountDownLatch(1)
+        volan.token = { token(it).also { tokenMayCome.await() } }
+        volan.config = { config().also { configMayCome.await() } }
+        signIn.signOut()
+        signIn.renew()
+        assertEquals("Trying again took the place of signing out", Step.SignedIn(ANNA, Doing.SIGNING_OUT), signIn.step.value)
+        val call = CoroutineScope(Dispatchers.Main.immediate).async { runCatching { signIn.token() } }
+        // Without the refusal the refresh has now reached the server, and its answer comes after everything was removed
+        waitUntil("the call was refused or asks the server") { call.isCompleted || volan.asked.size == 2 }
+        configMayCome.countDown()
+        signOutRequest(signIn)
+        tokenMayCome.countDown()
+        waitUntil("the call is over") { call.isCompleted }
+        assertNothingOfThePersonIsLeft()
+        assertEquals("NOT_SIGNED_IN", (call.getCompleted().exceptionOrNull() as ApiProblem).code)
+    }
+
+    @Test
     fun signingOutWithoutAnAnswerSaysThatTheServerMayStillKnowIt() {
         val signIn = signedIn()
         signIn.signOut()
@@ -430,6 +456,7 @@ class SignInTest {
 
     private fun assertNothingOfThePersonIsLeft() {
         assertNull(volan.kept.refreshToken)
-        assertEquals(emptyList<File>(), files().filter { "person" in it.name || ANNA in it.readText() || REFRESH in it.readText() })
+        val traces = listOf(ANNA, REFRESH, "access-") + volan.idTokens
+        assertEquals(emptyList<File>(), files().filter { file -> "person" in file.name || traces.any { it in file.readText() } })
     }
 }

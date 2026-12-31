@@ -31,6 +31,9 @@ class PlayedVolan : ExternalResource() {
     val address get() = "http://127.0.0.1:${server.port}"
     val kept by lazy { Kept(context) { SecretKeySpec(ByteArray(32) { 7 }, "AES") } }
 
+    /** Every ID token that was given. */
+    val idTokens = CopyOnWriteArrayList<String>()
+
     /** What was sent to the token address, the oldest first. */
     val asked: List<Map<String, String>> get() = given
 
@@ -91,6 +94,7 @@ class PlayedVolan : ExternalResource() {
             listOf("""{"alg":"RS256"}""", claims, "x").joinToString(".") {
                 Base64.getUrlEncoder().withoutPadding().encodeToString(it.toByteArray())
             }
+        idTokens += id
         return json(
             """{"token_type":"Bearer","expires_in":$lasts,"access_token":"access-$number","refresh_token":"$REFRESH-$number","id_token":"$id"}""",
         )

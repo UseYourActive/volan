@@ -88,6 +88,7 @@ class SignIn(
 
     /** Asks the sign-in once more after it could not be reached. */
     fun renew() {
+        if ((shown.value as? Step.SignedIn)?.doing == Doing.SIGNING_OUT) return
         shown.value = Step.SignedIn(doing = Doing.SIGNING_IN)
         scope.launch {
             try {
@@ -248,7 +249,9 @@ class SignIn(
     private suspend fun place(server: String) = place ?: servers.find(server).also { place = it }
 
     private suspend fun valid(): Tokens {
-        val step = shown.value as? Step.SignedIn ?: throw ApiProblem("NOT_SIGNED_IN")
+        val step = shown.value as? Step.SignedIn
+        // While signing out nothing new is asked for: the answer could come after everything was removed, and be stored
+        if (step == null || step.doing == Doing.SIGNING_OUT) throw ApiProblem("NOT_SIGNED_IN")
         fresh?.takeIf { now() < it.until }?.let { return it.tokens }
         try {
             val tokens = refresh()
@@ -259,7 +262,7 @@ class SignIn(
             throw e
         } catch (_: SignInEnded) {
             val server = kept.address
-            if (shown.value == step && step.doing != Doing.SIGNING_OUT && server != null) {
+            if (shown.value == step && server != null) {
                 forget()
                 shown.value = Step.SignedOut(server, SignedOutWhy.ENDED)
             }
