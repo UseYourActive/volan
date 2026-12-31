@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T15:31:34.257Z",
+  "at": "2026-12-31T15:32:59.593Z",
   "limit": null,
   "tickets": [
     {
@@ -96,11 +96,11 @@
       "repo": "volan",
       "issue": 70,
       "title": "Sign in from the app through the browser of the phone",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for requested changes",
+      "kind": "next",
+      "reason": "next: frontend-developer starts for requested changes",
       "also": [],
-      "state": "[\"no-free-place\",null,null,284,null,null,null,null,null]",
-      "since": "2026-12-31T15:19:48.857Z"
+      "state": "[\"next\",null,null,284,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T15:32:59.593Z"
     },
     {
       "repo": "volan",
@@ -388,13 +388,11 @@
       "repo": "volan",
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
-      "kind": "running",
-      "reason": "running: examiner on PR #276",
-      "also": [
-        "no free place for its next run for a review"
-      ],
-      "state": "[\"running\",null,null,276,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T15:31:34.257Z"
+      "kind": "next",
+      "reason": "next: security-reviewer starts for a review",
+      "also": [],
+      "state": "[\"next\",null,null,276,null,null,null,\"security-reviewer\",\"run\"]",
+      "since": "2026-12-31T15:32:59.593Z"
     },
     {
       "repo": "volan",
