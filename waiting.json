@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T05:45:55.966Z",
+  "at": "2026-12-31T05:47:21.780Z",
   "limit": null,
   "tickets": [
     {
@@ -16,11 +16,11 @@
       "repo": "volan",
       "issue": 32,
       "title": "Made-up cars in the test data generator",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "next",
+      "reason": "next: backend-developer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T05:45:10.431Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T05:47:21.780Z"
     },
     {
       "repo": "volan",
@@ -236,13 +236,11 @@
       "repo": "volan",
       "issue": 63,
       "title": "The app starts on an emulator in the checks",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #157",
-      "also": [
-        "PR #157 is being changed"
-      ],
-      "state": "[\"running\",null,null,157,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T05:45:10.431Z"
+      "kind": "pr",
+      "reason": "PR #157 is approved and waits to be merged; 3 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,157,null,null,null,null,null]",
+      "since": "2026-12-31T05:47:21.780Z"
     },
     {
       "repo": "volan",
