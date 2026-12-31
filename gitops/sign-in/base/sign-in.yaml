@@ -44,8 +44,7 @@ spec:
       containers:
         - name: keycloak
           image: keycloak
-          # Makes the realm when the database has none, and leaves one that is there alone.
-          args: [start, --import-realm]
+          command: [sh, /start/start.sh]
           ports: [{ name: http, containerPort: 8080 }, { name: health, containerPort: 9000 }]
           envFrom:
             - configMapRef: { name: sign-in-settings }
@@ -55,6 +54,13 @@ spec:
               valueFrom: { secretKeyRef: { name: sign-in-db, key: user } }
             - name: KC_DB_PASSWORD
               valueFrom: { secretKeyRef: { name: sign-in-db, key: password } }
+            # Without these secrets it starts as well: then there is no Google, and nobody can be invited.
+            - name: GOOGLE_CLIENT_ID
+              valueFrom: { secretKeyRef: { name: sign-in-google, key: client-id, optional: true } }
+            - name: GOOGLE_CLIENT_SECRET
+              valueFrom: { secretKeyRef: { name: sign-in-google, key: client-secret, optional: true } }
+            - name: INVITE_CLIENT_SECRET
+              valueFrom: { secretKeyRef: { name: sign-in-invitations, key: client-secret, optional: true } }
           startupProbe:
             httpGet: { path: /health/started, port: health }
             periodSeconds: 3
@@ -78,6 +84,7 @@ spec:
             # Its log of transactions. Without a place to write, every start takes half a minute longer.
             - { name: data, mountPath: /opt/keycloak/data }
             - { name: realm, mountPath: /opt/keycloak/data/import, readOnly: true }
+            - { name: start, mountPath: /start, readOnly: true }
             - { name: tmp, mountPath: /tmp }
       volumes:
         - name: program
@@ -88,3 +95,5 @@ spec:
           emptyDir: {}
         - name: realm
           configMap: { name: sign-in-realm }
+        - name: start
+          configMap: { name: sign-in-start }

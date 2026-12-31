@@ -4,7 +4,7 @@ import { generateKeyPairSync, sign } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { challengeOf, claimsOf, endsAfter, formOf, imageOf, jar, settingsOf, signedBy, withoutRandom } from './try.mjs';
+import { challengeOf, claimsOf, endsAfter, imageOf, jar, played, settingsOf, signedBy, withoutRandom, wordsOf } from './try.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const file = (path) => readFileSync(`${root}sign-in/${path}`, 'utf8');
@@ -48,9 +48,37 @@ test('a random number is no name', () => {
   assert.deepEqual(withoutRandom({ sub: '1', name: 'Anna', jti: 'x-anna', sid: 'yANNAz' }), { sub: '1', name: 'Anna' });
 });
 
-test('the address of a form is found', () => {
-  assert.equal(formOf('<form id="x" class="y" action="http://127.0.0.1/a?b=1&amp;c=2" method="post">'), 'http://127.0.0.1/a?b=1&c=2');
-  assert.equal(formOf('<p>nothing</p>'), null);
+test('the words of a page are what somebody reads', () => {
+  assert.equal(wordsOf('<h1 class="x">We are\n sorry</h1><script>const a = 1;</script><p>Not <b>you</b></p>'), 'We are sorry Not you');
+});
+
+test('the played provider is Google in everything but its place', () => {
+  const own = played(realm, 'http://127.0.0.1:1', 'http://inside');
+  const [now, before] = [own, realm].map((r) => r.identityProviders[0]);
+  assert.equal(now.providerId, 'oidc');
+  assert.equal(before.providerId, 'google');
+  assert.deepEqual({ ...now, providerId: 'google', config: before.config }, before);
+  for (const [name, value] of Object.entries(before.config)) assert.equal(now.config[name], value);
+  assert.throws(() => played({ identityProviders: [] }, '', ''), /no Google/);
+});
+
+test('only somebody who is in the realm and whose address is confirmed gets in with Google, and nobody is made', () => {
+  const [google] = realm.identityProviders;
+  const flow = realm.authenticationFlows.find((f) => f.alias === google.firstBrokerLoginFlowAlias);
+  assert.deepEqual(flow.authenticationExecutions.map((e) => [e.authenticator, e.requirement]), [['idp-detect-existing-broker-user', 'REQUIRED'], ['idp-auto-link', 'REQUIRED']]);
+  assert.deepEqual([google.trustEmail, google.config.filteredByClaim, google.config.claimFilterName, google.config.claimFilterValue], [false, 'true', 'email_verified', 'true']);
+  assert.equal(realm.registrationAllowed, false);
+  assert.equal(new Set(Object.values(realm.localizationTexts.en)).size, 1); // whatever the reason is, the page says the same
+});
+
+test('Google and invitations are offered only with their values', () => {
+  const script = file('base/start.sh').replace(/^exec .*$/m, 'echo "$GOOGLE_ENABLED $INVITE_ENABLED"');
+  const says = (env) => execFileSync('sh', ['-c', script], { encoding: 'utf8', env: { PATH: process.env.PATH, ...env } }).trim();
+  assert.equal(says({}), 'false false');
+  assert.equal(says({ GOOGLE_CLIENT_ID: 'a' }), 'false false');
+  assert.equal(says({ GOOGLE_CLIENT_SECRET: 'b', GOOGLE_CLIENT_ID: '' }), 'false false');
+  assert.equal(says({ GOOGLE_CLIENT_ID: 'a', GOOGLE_CLIENT_SECRET: 'b' }), 'true false');
+  assert.equal(says({ INVITE_CLIENT_SECRET: 'c' }), 'false true');
 });
 
 test('cookies go only to their path, and end', () => {
@@ -64,10 +92,13 @@ test('cookies go only to their path, and end', () => {
 });
 
 test('the realm file holds nothing secret, no person and no fixed address', () => {
-  const names = [];
-  JSON.parse(realmText, (key, value) => { names.push(key); return value; });
-  assert.deepEqual(names.filter((n) => /secret|password$|credential|privateKey|certificate/i.test(n)), []);
-  assert.equal(realm.users, undefined);
+  const secrets = {};
+  JSON.parse(realmText, (key, value) => { if (/secret|password$|credential|privateKey|certificate/i.test(key)) secrets[key] = value; return value; });
+  // Only the names of values that come from the environment
+  assert.deepEqual(secrets, { clientSecret: '${GOOGLE_CLIENT_SECRET}', secret: '${INVITE_CLIENT_SECRET}' });
+  // Not a person: what the command for invitations may do, and nothing more
+  assert.deepEqual(realm.users, [{ username: 'service-account-invitations', enabled: true, serviceAccountClientId: 'invitations', clientRoles: { 'realm-management': ['manage-users'] } }]);
+  assert.doesNotMatch(realmText, /\w@\w/);
   assert.doesNotMatch(realmText, /https?:/);
 });
 

@@ -8,6 +8,55 @@
   "defaultSignatureAlgorithm": "RS256",
   "accessTokenLifespan": 600,
   "browserFlow": "sign-in",
+  "localizationTexts": {
+    "en": {
+      "federatedIdentityUnavailableMessage": "You cannot get into Volan with this account. Volan is only for people who were invited. If you were, ask whoever invited you.",
+      "federatedIdentityUnmatchedEssentialClaimMessage": "You cannot get into Volan with this account. Volan is only for people who were invited. If you were, ask whoever invited you.",
+      "accountDisabledMessage": "You cannot get into Volan with this account. Volan is only for people who were invited. If you were, ask whoever invited you."
+    }
+  },
+  "identityProviders": [
+    {
+      "alias": "google",
+      "displayName": "Google",
+      "providerId": "google",
+      "enabled": "${GOOGLE_ENABLED:false}",
+      "trustEmail": false,
+      "storeToken": false,
+      "addReadTokenRoleOnCreate": false,
+      "firstBrokerLoginFlowAlias": "invited",
+      "config": {
+        "clientId": "${GOOGLE_CLIENT_ID}",
+        "clientSecret": "${GOOGLE_CLIENT_SECRET}",
+        "defaultScope": "openid profile email",
+        "syncMode": "IMPORT",
+        "validateSignature": "true",
+        "pkceEnabled": "true",
+        "pkceMethod": "S256",
+        "filteredByClaim": "true",
+        "claimFilterName": "email_verified",
+        "claimFilterValue": "true"
+      }
+    }
+  ],
+  "identityProviderMappers": [
+    {
+      "name": "first name", "identityProviderAlias": "google", "identityProviderMapper": "oidc-user-attribute-idp-mapper",
+      "config": { "syncMode": "FORCE", "claim": "given_name", "user.attribute": "firstName" }
+    },
+    {
+      "name": "last name", "identityProviderAlias": "google", "identityProviderMapper": "oidc-user-attribute-idp-mapper",
+      "config": { "syncMode": "FORCE", "claim": "family_name", "user.attribute": "lastName" }
+    },
+    {
+      "name": "number instead of address, for finding", "identityProviderAlias": "google", "identityProviderMapper": "oidc-username-idp-mapper",
+      "config": { "syncMode": "IMPORT", "target": "LOCAL", "template": "${CLAIM.sub}" }
+    },
+    {
+      "name": "number instead of address, for the log", "identityProviderAlias": "google", "identityProviderMapper": "oidc-username-idp-mapper",
+      "config": { "syncMode": "IMPORT", "target": "BROKER_USERNAME", "template": "${CLAIM.sub}" }
+    }
+  ],
   "authenticationFlows": [
     {
       "alias": "sign-in",
@@ -17,12 +66,25 @@
       "builtIn": false,
       "authenticationExecutions": [
         { "authenticator": "auth-cookie", "requirement": "ALTERNATIVE", "priority": 10 },
-        { "authenticator": "identity-provider-redirector", "requirement": "ALTERNATIVE", "priority": 20 }
+        { "authenticator": "identity-provider-redirector", "authenticatorConfig": "straight to google", "requirement": "ALTERNATIVE", "priority": 20 }
+      ]
+    },
+    {
+      "alias": "invited",
+      "description": "The first time with another provider: only somebody who is in the realm already. Nobody is made here.",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "builtIn": false,
+      "authenticationExecutions": [
+        { "authenticator": "idp-detect-existing-broker-user", "requirement": "REQUIRED", "priority": 10 },
+        { "authenticator": "idp-auto-link", "requirement": "REQUIRED", "priority": 20 }
       ]
     }
   ],
+  "authenticatorConfig": [{ "alias": "straight to google", "config": { "defaultProvider": "google" } }],
   "requiredActions": [
-    { "alias": "UPDATE_PASSWORD", "name": "Update Password", "providerId": "UPDATE_PASSWORD", "enabled": false, "defaultAction": false, "priority": 30 }
+    { "alias": "UPDATE_PASSWORD", "name": "Update Password", "providerId": "UPDATE_PASSWORD", "enabled": false, "defaultAction": false, "priority": 30 },
+    { "alias": "VERIFY_PROFILE", "name": "Verify Profile", "providerId": "VERIFY_PROFILE", "enabled": false, "defaultAction": false, "priority": 100 }
   ],
   "roles": {
     "realm": [
@@ -53,6 +115,18 @@
         {
           "name": "name", "protocol": "openid-connect", "protocolMapper": "oidc-full-name-mapper",
           "config": { "id.token.claim": "true", "access.token.claim": "false", "userinfo.token.claim": "false", "introspection.token.claim": "false" }
+        }
+      ]
+    },
+    {
+      "name": "kc-admin-api",
+      "description": "Keycloak's own interface for administrators takes only tokens with this; only for the client invitations",
+      "protocol": "openid-connect",
+      "attributes": { "include.in.token.scope": "true", "display.on.consent.screen": "false" },
+      "protocolMappers": [
+        {
+          "name": "admin-api-audience", "protocol": "openid-connect", "protocolMapper": "oidc-admin-api-audience-mapper",
+          "config": { "access.token.claim": "true", "introspection.token.claim": "true", "lightweight.claim": "true" }
         }
       ]
     }
@@ -90,9 +164,31 @@
         }
       ]
     },
+    {
+      "clientId": "invitations",
+      "name": "Invites people: tools/sign-in/invite.mjs",
+      "protocol": "openid-connect",
+      "enabled": "${INVITE_ENABLED:false}",
+      "publicClient": false,
+      "secret": "${INVITE_CLIENT_SECRET}",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "fullScopeAllowed": false,
+      "defaultClientScopes": ["basic", "kc-admin-api"],
+      "optionalClientScopes": []
+    },
     { "clientId": "admin-cli", "name": "Not used here", "enabled": false, "publicClient": true, "standardFlowEnabled": false, "directAccessGrantsEnabled": false }
   ],
   "scopeMappings": [{ "client": "web", "roles": ["member"] }],
+  "clientScopeMappings": { "realm-management": [{ "client": "invitations", "roles": ["manage-users"] }] },
+  "users": [
+    {
+      "username": "service-account-invitations", "enabled": true, "serviceAccountClientId": "invitations",
+      "clientRoles": { "realm-management": ["manage-users"] }
+    }
+  ],
   "components": {
     "org.keycloak.keys.KeyProvider": [
       { "name": "tokens", "providerId": "rsa-generated", "config": { "priority": ["100"], "algorithm": ["RS256"], "keySize": ["2048"] } },

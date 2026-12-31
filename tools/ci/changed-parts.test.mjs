@@ -16,6 +16,12 @@ test('a change builds its part, and whoever is built from it', () => {
   assert.deepEqual(ask(), []);
 });
 
+test('the played sign-in is also tried where gitops uses it', () => {
+  const file = 'web/localdeployment/stand-ins/login.mjs';
+  assert.ok(readFileSync(file, 'utf8'));
+  assert.deepEqual(partsFor([file], [...parts, part('gitops', 'gitops')]), ['web', 'gitops']);
+});
+
 test('the top is the site or the tools, a pipeline belongs to its part, and what all pipelines use builds all', () => {
   assert.deepEqual(ask('docs/index.md'), ['documentation']);
   assert.deepEqual(ask('tools/orchestrator/run.mjs'), ['devtools']);
