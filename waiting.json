@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T02:49:28.346Z",
+  "at": "2026-12-31T02:50:19.592Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 29,
       "title": "Add a car and see it in the list",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "next",
+      "reason": "next: designer starts for its mockup",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T02:48:42.735Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"designer\",\"run\"]",
+      "since": "2026-12-31T02:50:19.592Z"
     },
     {
       "repo": "volan",
@@ -326,11 +326,11 @@
       "repo": "volan",
       "issue": 69,
       "title": "The played sign-in also serves the app",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #29: `web/localdeployment/stand-ins/login.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T02:42:18.936Z"
+      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/login.mjs\",null,29,null,null,null,null]",
+      "since": "2026-12-31T02:50:19.592Z"
     },
     {
       "repo": "volan",
@@ -527,10 +527,10 @@
       "issue": 94,
       "title": "[deps] Keep @types/node at 24 in web while Node 24.15 is supported",
       "kind": "same-file",
-      "reason": "same file as ticket #62: `.github/dependabot.yml`",
+      "reason": "same file as PR #140: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"same-file\",null,\".github/dependabot.yml\",null,62,null,null,null,null]",
-      "since": "2026-12-31T02:45:01.578Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",140,null,null,null,null,null]",
+      "since": "2026-12-31T02:50:19.592Z"
     },
     {
       "repo": "volan",
@@ -618,11 +618,11 @@
       "repo": "volan",
       "issue": 120,
       "title": "[deps] Update WireMock and the Maven plugins, keep jOOQ at 3.20.3 until quarkus-jooq follows",
-      "kind": "running",
-      "reason": "running: backend-developer",
+      "kind": "pr",
+      "reason": "PR #140 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T02:45:54.388Z"
+      "state": "[\"pr\",\"checks\",null,140,null,null,null,null,null]",
+      "since": "2026-12-31T02:50:19.592Z"
     },
     {
       "repo": "volan",
@@ -639,10 +639,10 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "same-file",
-      "reason": "same file as ticket #62: `.github/dependabot.yml`",
+      "reason": "same file as PR #140: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"same-file\",null,\".github/dependabot.yml\",null,62,null,null,null,null]",
-      "since": "2026-12-31T02:45:01.578Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",140,null,null,null,null,null]",
+      "since": "2026-12-31T02:50:19.592Z"
     },
     {
       "repo": "volan",
@@ -669,20 +669,20 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "same-file",
-      "reason": "same file as ticket #62: `tools/ci/changed-parts.mjs`",
+      "reason": "same file as PR #140: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/ci/changed-parts.mjs\",null,62,null,null,null,null]",
-      "since": "2026-12-31T02:45:01.578Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",140,null,null,null,null,null]",
+      "since": "2026-12-31T02:50:19.592Z"
     },
     {
       "repo": "volan",
       "issue": 135,
       "title": "[deps] Keep jOOQ at 3.20.3 until quarkus-jooq moves (update to 3.20.21)",
       "kind": "same-file",
-      "reason": "same file as ticket #62: `.github/dependabot.yml`",
+      "reason": "same file as PR #140: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"same-file\",null,\".github/dependabot.yml\",null,62,null,null,null,null]",
-      "since": "2026-12-31T02:45:01.578Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",140,null,null,null,null,null]",
+      "since": "2026-12-31T02:50:19.592Z"
     },
     {
       "repo": "volan",
@@ -698,11 +698,11 @@
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #29: `services/garage/api-management/offered/events/README.md`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T02:45:54.388Z"
+      "state": "[\"same-file\",null,\"services/garage/api-management/offered/events/README.md\",null,29,null,null,null,null]",
+      "since": "2026-12-31T02:50:19.592Z"
     }
   ]
 }
