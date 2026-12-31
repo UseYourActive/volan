@@ -4,12 +4,14 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
+import com.volan.app.R
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import java.io.File
 
 /** The app and the web client are one look. The web client writes the list of its colours (web/tools/web/theme.mjs). */
@@ -24,6 +26,14 @@ class ThemeTest {
         assertTrue("Only ${light.size} roles found: does ColorScheme still have a getter for each?", light.size > 40)
         for ((mode, roles) in mapOf("light" to light, "dark" to dark)) {
             assertEquals(mode, roles.mapValues { (role, _) -> web.optJSONObject(role)?.getString(mode) }, roles.mapValues { hex(it.value) })
+        }
+    }
+
+    @Test
+    fun theWindowHasTheGroundBeforeTheFirstPage() {
+        for ((qualifier, scheme) in mapOf("+notnight" to LightColours, "+night" to DarkColours)) {
+            RuntimeEnvironment.setQualifiers(qualifier)
+            assertEquals(qualifier, scheme.surface.toArgb(), RuntimeEnvironment.getApplication().getColor(R.color.ground))
         }
     }
 
@@ -80,16 +90,16 @@ class ThemeTest {
         /** Every text and the background it stands on, also those that a part of Material chooses by itself. */
         val PAIRS =
             listOf(
-                // The page, and a link or a small button on it
+                // The page, and a link or a small button on it. The accent is no text of this size
                 "on-surface" to "surface",
                 "on-surface-variant" to "surface",
-                "primary" to "surface",
                 // The main button
                 "on-primary" to "primary",
                 // A question: its title, its text, "no"
                 "on-surface" to "surface-container-high",
                 "on-surface-variant" to "surface-container-high",
-                "primary" to "surface-container-high",
+                // Marked text
+                "on-surface" to "outline-variant",
                 // A problem, with "Try again"
                 "on-error-container" to "error-container",
             )

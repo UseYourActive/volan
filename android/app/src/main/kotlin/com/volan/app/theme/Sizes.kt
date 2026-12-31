@@ -8,7 +8,10 @@ object Sizes {
     val Space2 = 16.dp
     val Space3 = 24.dp
     val Space4 = 40.dp
-    val Round = 8.dp
+
+    /** From the edge of the phone to everything that is read. */
+    val Edge = Space3
+    val Round = 4.dp
 
     /** The widest a line of text gets, for a phone that lies on its side. */
     val Reading = 640.dp
