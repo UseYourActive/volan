@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:13:26.829Z",
+  "at": "2026-12-31T17:14:16.431Z",
   "limit": null,
   "tickets": [
     {
@@ -366,16 +366,6 @@
     },
     {
       "repo": "volan",
-      "issue": 249,
-      "title": "Owner: let our pipeline do the analysis of SonarQube",
-      "kind": "needs-owner",
-      "reason": "needs the owner",
-      "also": [],
-      "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T12:09:14.290Z"
-    },
-    {
-      "repo": "volan",
       "issue": 270,
       "title": "Improvements of the blueprint to look at (0.12.1)",
       "kind": "same-file",
@@ -700,11 +690,11 @@
       "repo": "volan",
       "issue": 333,
       "title": "SMS parking with city, zone and plate filled in",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T16:55:27.819Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T17:14:16.431Z"
     },
     {
       "repo": "volan",
