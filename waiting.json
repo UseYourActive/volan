@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:44:55.023Z",
+  "at": "2026-12-31T17:45:58.102Z",
   "limit": null,
   "tickets": [
     {
@@ -369,10 +369,10 @@
       "issue": 285,
       "title": "Lists of car makes and models in the service",
       "kind": "pr",
-      "reason": "PR #309 is approved and waits to be merged; 8 tickets wait for its files",
+      "reason": "PR #309 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,309,null,null,null,null,null]",
-      "since": "2026-12-31T17:44:55.023Z"
+      "state": "[\"pr\",\"checks\",null,309,null,null,null,null,null]",
+      "since": "2026-12-31T17:45:58.102Z"
     },
     {
       "repo": "volan",
@@ -458,11 +458,11 @@
       "repo": "volan",
       "issue": 298,
       "title": "The colours, the type and the distances of the new look, for the web client and the app",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to start",
+      "kind": "running",
+      "reason": "running: frontend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T17:44:55.023Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T17:45:58.102Z"
     },
     {
       "repo": "volan",
