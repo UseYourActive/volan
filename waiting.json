@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T12:07:36.703Z",
+  "at": "2026-12-31T12:08:25.764Z",
   "limit": null,
   "tickets": [
     {
@@ -137,10 +137,10 @@
       "issue": 67,
       "title": "Calls of the app are generated from the contract",
       "kind": "pr",
-      "reason": "PR #225 is approved and waits to be merged; no ticket waits for its files",
+      "reason": "PR #225 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,225,null,null,null,null,null]",
-      "since": "2026-12-31T12:07:36.703Z"
+      "state": "[\"pr\",\"checks\",null,225,null,null,null,null,null]",
+      "since": "2026-12-31T12:08:25.764Z"
     },
     {
       "repo": "volan",
