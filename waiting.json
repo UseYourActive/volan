@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:08:03.367Z",
+  "at": "2026-12-31T02:08:49.460Z",
   "limit": null,
   "tickets": [
     {
@@ -558,11 +558,11 @@
       "repo": "volan",
       "issue": 92,
       "title": "Let Dependabot also watch the images that run in the cluster",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T02:08:03.367Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T02:08:49.460Z"
     },
     {
       "repo": "volan",
