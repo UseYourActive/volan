@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T23:39:30.074Z",
+  "at": "2026-12-31T23:41:00.177Z",
   "limit": null,
   "tickets": [
     {
@@ -780,11 +780,11 @@
       "repo": "volan",
       "issue": 403,
       "title": "Signing out of the app ends its lasting session at Keycloak, also for a copied token",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to start",
+      "kind": "running",
+      "reason": "running: frontend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T23:39:30.074Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T23:41:00.177Z"
     },
     {
       "repo": "volan",
@@ -807,6 +807,56 @@
       "also": [],
       "state": "[\"same-file\",null,\"web/e2e/pages.ts\",427,null,null,null,null,null]",
       "since": "2026-12-31T23:39:30.074Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 440,
+      "title": "The agents get the rules of our Angular version and can measure a slow page",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
+      "also": [],
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T23:41:00.177Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 441,
+      "title": "Trial: the backend developer works with the Quarkus agent server",
+      "kind": "waits-for",
+      "reason": "waits for ticket #440",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[440],null,null,null]",
+      "since": "2026-12-31T23:41:00.177Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 442,
+      "title": "Trial: agents for the app look things up with the Android command line",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
+      "also": [],
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T23:41:00.177Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 443,
+      "title": "A database script that could block the running service is refused",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
+      "also": [],
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T23:41:00.177Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 444,
+      "title": "The speed of our pages is measured in every pull request of the client",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
+      "also": [],
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T23:41:00.177Z"
     }
   ]
 }
