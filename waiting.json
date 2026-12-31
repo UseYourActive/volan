@@ -1,26 +1,16 @@
 {
-  "at": "2026-12-31T21:42:32.863Z",
+  "at": "2026-12-31T21:49:44.535Z",
   "limit": null,
   "tickets": [
-    {
-      "repo": "volan",
-      "issue": 45,
-      "title": "What ends next, over all cars",
-      "kind": "pr",
-      "reason": "PR #415 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,415,null,null,null,null,null]",
-      "since": "2026-12-31T21:37:59.376Z"
-    },
     {
       "repo": "volan",
       "issue": 46,
       "title": "Reminders before a paper ends",
       "kind": "waits-for",
-      "reason": "waits for ticket #45, #292",
+      "reason": "waits for ticket #292",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[45,292],null,null,null]",
-      "since": "2026-12-31T17:56:18.834Z"
+      "state": "[\"waits-for\",null,null,null,null,[292],null,null,null]",
+      "since": "2026-12-31T21:49:44.535Z"
     },
     {
       "repo": "volan",
@@ -66,11 +56,11 @@
       "repo": "volan",
       "issue": 71,
       "title": "The app shows what ends next and the cars, also without a connection",
-      "kind": "waits-for",
-      "reason": "waits for ticket #45",
+      "kind": "next",
+      "reason": "next: designer starts for its mockup",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[45],null,null,null]",
-      "since": "2026-12-31T21:11:12.079Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"designer\",\"run\"]",
+      "since": "2026-12-31T21:49:44.535Z"
     },
     {
       "repo": "volan",
@@ -313,10 +303,10 @@
       "issue": 286,
       "title": "The service saves only makes and models of the list",
       "kind": "same-file",
-      "reason": "same file as PR #415: `services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java`",
+      "reason": "same file as ticket #412: `web/localdeployment/stand-ins/garage.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java\",415,null,null,null,null,null]",
-      "since": "2026-12-31T21:01:03.400Z"
+      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",null,412,null,null,null,null]",
+      "since": "2026-12-31T21:49:44.535Z"
     },
     {
       "repo": "volan",
@@ -332,11 +322,11 @@
       "repo": "volan",
       "issue": 292,
       "title": "An insurance and a tax know their parts and which of them are paid",
-      "kind": "waits-for",
-      "reason": "waits for ticket #45",
+      "kind": "same-file",
+      "reason": "same file as PR #404: `web/src/app/core/texts/bg.ts`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[45],null,null,null]",
-      "since": "2026-12-31T19:05:31.158Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/texts/bg.ts\",404,null,null,null,null,null]",
+      "since": "2026-12-31T21:49:44.535Z"
     },
     {
       "repo": "volan",
@@ -362,11 +352,11 @@
       "repo": "volan",
       "issue": 296,
       "title": "The kilometres of an inspection count for the cost per 100 km",
-      "kind": "same-file",
-      "reason": "same file as PR #415: `services/garage/app/src/main/java/com/volan/garage/bm/paper/boundary/PaperBF.java`",
+      "kind": "next",
+      "reason": "next: backend-developer starts to start",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/paper/boundary/PaperBF.java\",415,null,null,null,null,null]",
-      "since": "2026-12-31T21:01:03.400Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T21:49:44.535Z"
     },
     {
       "repo": "volan",
@@ -383,10 +373,10 @@
       "issue": 300,
       "title": "The page of a car: the days until something ends, and a line of twelve months",
       "kind": "waits-for",
-      "reason": "waits for ticket #299, #45",
+      "reason": "waits for ticket #299",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[299,45],null,null,null]",
-      "since": "2026-12-31T14:39:42.020Z"
+      "state": "[\"waits-for\",null,null,null,null,[299],null,null,null]",
+      "since": "2026-12-31T21:49:44.535Z"
     },
     {
       "repo": "volan",
@@ -443,10 +433,10 @@
       "issue": 316,
       "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
       "kind": "same-file",
-      "reason": "same file as PR #415: `services/garage/localdeployment/compose.yaml`",
+      "reason": "same file as ticket #286: `services/garage/app/src/test/java/com/volan/garage/api/garage/v1/boundary/CarResourceTest.java`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/localdeployment/compose.yaml\",415,null,null,null,null,null]",
-      "since": "2026-12-31T21:01:03.400Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/test/java/com/volan/garage/api/garage/v1/boundary/CarResourceTest.java\",null,286,null,null,null,null]",
+      "since": "2026-12-31T21:49:44.535Z"
     },
     {
       "repo": "volan",
@@ -543,10 +533,10 @@
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
       "kind": "same-file",
-      "reason": "same file as PR #415: `api-gateway/routes.json`",
+      "reason": "same file as ticket #292: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",415,null,null,null,null,null]",
-      "since": "2026-12-31T21:01:03.400Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,292,null,null,null,null]",
+      "since": "2026-12-31T21:49:44.535Z"
     },
     {
       "repo": "volan",
@@ -623,10 +613,10 @@
       "issue": 350,
       "title": "The service knows the parking zones of Sofia and Varna and the text of the message",
       "kind": "same-file",
-      "reason": "same file as PR #415: `services/garage/app/src/main/java/com/volan/garage/bm/car/boundary/CarBF.java`",
+      "reason": "same file as ticket #292: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/boundary/CarBF.java\",415,null,null,null,null,null]",
-      "since": "2026-12-31T21:01:03.400Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,292,null,null,null,null]",
+      "since": "2026-12-31T21:49:44.535Z"
     },
     {
       "repo": "volan",
@@ -673,10 +663,10 @@
       "issue": 358,
       "title": "Decide who may see and change a shared car, and how somebody gets in",
       "kind": "same-file",
-      "reason": "same file as PR #415: `services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java`",
+      "reason": "same file as ticket #286: `services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java\",415,null,null,null,null,null]",
-      "since": "2026-12-31T21:01:03.400Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java\",null,286,null,null,null,null]",
+      "since": "2026-12-31T21:49:44.535Z"
     },
     {
       "repo": "volan",
@@ -773,10 +763,10 @@
       "issue": 369,
       "title": "A car knows its ecological group, in the service",
       "kind": "same-file",
-      "reason": "same file as PR #415: `services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java`",
+      "reason": "same file as ticket #286: `services/garage/app/src/main/java/com/volan/garage/bm/car/entity/CarDetailsDO.java`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java\",415,null,null,null,null,null]",
-      "since": "2026-12-31T21:01:03.400Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/entity/CarDetailsDO.java\",null,286,null,null,null,null]",
+      "since": "2026-12-31T21:49:44.535Z"
     },
     {
       "repo": "volan",
@@ -864,11 +854,11 @@
       "repo": "volan",
       "issue": 412,
       "title": "Page: what ends next, over all cars",
-      "kind": "waits-for",
-      "reason": "waits for ticket #45",
+      "kind": "next",
+      "reason": "next: designer starts for its mockup",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[45],null,null,null]",
-      "since": "2026-12-31T20:49:02.577Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"designer\",\"run\"]",
+      "since": "2026-12-31T21:49:44.535Z"
     },
     {
       "repo": "volan",
