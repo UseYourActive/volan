@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T15:48:19.051Z",
+  "at": "2026-12-31T15:49:18.207Z",
   "limit": null,
   "tickets": [
     {
@@ -96,13 +96,14 @@
       "repo": "volan",
       "issue": 70,
       "title": "Sign in from the app through the browser of the phone",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #284",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
       "also": [
-        "PR #284 is being changed"
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,284,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T15:33:40.455Z"
+      "state": "[\"no-free-place\",null,null,284,null,null,null,null,null]",
+      "since": "2026-12-31T15:49:18.207Z"
     },
     {
       "repo": "volan",
@@ -291,7 +292,7 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T15:45:27.303Z"
@@ -311,7 +312,7 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T15:45:27.303Z"
@@ -360,18 +361,21 @@
       "repo": "volan",
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
-      "kind": "pr",
-      "reason": "PR #315 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,315,null,null,null,null,null]",
-      "since": "2026-12-31T15:48:19.051Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"no-free-place\",null,null,315,null,null,null,null,null]",
+      "since": "2026-12-31T15:49:18.207Z"
     },
     {
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T15:45:27.303Z"
@@ -411,7 +415,7 @@
       "issue": 281,
       "title": "Fields that may stay empty say so, and the plate has a real-looking example",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T15:45:27.303Z"
@@ -420,14 +424,14 @@
       "repo": "volan",
       "issue": 285,
       "title": "Lists of car makes and models in the service",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #309",
       "also": [
-        "no free place for its next run for a review",
+        "next: examiner starts for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,309,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T15:48:19.051Z"
+      "state": "[\"running\",null,null,309,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T15:49:18.207Z"
     },
     {
       "repo": "volan",
@@ -514,7 +518,7 @@
       "issue": 298,
       "title": "The colours, the type and the distances of the new look, for the web client and the app",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T15:45:27.303Z"
@@ -591,16 +595,6 @@
     },
     {
       "repo": "volan",
-      "issue": 312,
-      "title": "Garage offers its events as a feed over HTTP",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T15:44:39.939Z"
-    },
-    {
-      "repo": "volan",
       "issue": 313,
       "title": "A service can read the feed of another one, and failed events are put aside",
       "kind": "idea",
@@ -618,6 +612,36 @@
       "also": [],
       "state": "[\"idea\",null,null,null,null,null,null,null,null]",
       "since": "2026-12-31T15:44:39.939Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 316,
+      "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
+      "kind": "waits-for",
+      "reason": "waits for ticket #139",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[139],null,null,null]",
+      "since": "2026-12-31T15:49:18.207Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 317,
+      "title": "Every car has its CarAdded again, also when it was deleted",
+      "kind": "waits-for",
+      "reason": "waits for ticket #316",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[316],null,null,null]",
+      "since": "2026-12-31T15:49:18.207Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 318,
+      "title": "Other services read the events of garage in order over HTTP",
+      "kind": "waits-for",
+      "reason": "waits for ticket #316",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[316],null,null,null]",
+      "since": "2026-12-31T15:49:18.207Z"
     }
   ]
 }
