@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T05:09:31.788Z",
+  "at": "2026-12-31T05:10:25.121Z",
   "limit": null,
   "tickets": [
     {
@@ -298,13 +298,11 @@
       "repo": "volan",
       "issue": 69,
       "title": "The played sign-in also serves the app",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #169",
-      "also": [
-        "PR #169 is being changed"
-      ],
-      "state": "[\"running\",null,null,169,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T05:09:31.788Z"
+      "kind": "pr",
+      "reason": "PR #169 is approved and waits to be merged; no ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,169,null,null,null,null,null]",
+      "since": "2026-12-31T05:10:25.121Z"
     },
     {
       "repo": "volan",
@@ -573,10 +571,10 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "same-file",
-      "reason": "same file as ticket #125: `tools/checks/lib.mjs`",
+      "reason": "same file as ticket #146: `.github/workflows/weekly-garage.yml`",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/checks/lib.mjs\",null,125,null,null,null,null]",
-      "since": "2026-12-31T05:09:31.788Z"
+      "state": "[\"same-file\",null,\".github/workflows/weekly-garage.yml\",null,146,null,null,null,null]",
+      "since": "2026-12-31T05:10:25.121Z"
     },
     {
       "repo": "volan",
@@ -602,21 +600,21 @@
       "repo": "volan",
       "issue": 146,
       "title": "Only the job that needs everything saves the Maven cache",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T04:58:53.442Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T05:10:25.121Z"
     },
     {
       "repo": "volan",
       "issue": 147,
       "title": "[deps] Keep jOOQ at 3.20.3, the version quarkus-jooq 2.2.0 is paired with",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T05:09:31.788Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T05:10:25.121Z"
     },
     {
       "repo": "volan",
