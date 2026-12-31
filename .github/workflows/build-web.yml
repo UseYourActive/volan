@@ -27,7 +27,7 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
-      - run: node --test "tools/web/*.test.mjs"
+      - run: node --test "tools/**/*.test.mjs"
       - name: Results of the tests
         if: always()
         run: node ../tools/ci/test-report.mjs --job web-test test-results/unit.xml
@@ -98,10 +98,14 @@ jobs:
           arm --entrypoint uname web-app:arm -m | tee /dev/stderr | grep -qx aarch64
           arm --entrypoint nginx web-app:arm -v
       - name: In a browser, with pictures of every page
+        id: browser
         env:
           IMAGE_IS_BUILT: '1'
           PICTURES: '1'
         run: npm run e2e
+      - name: What the design detector measured on these pages
+        if: always() && steps.browser.outcome != 'skipped'
+        run: node tools/design/report.mjs
       - name: Results of the tests
         if: always()
         run: node ../tools/ci/test-report.mjs --job web-outside test-results/browser.xml
@@ -115,7 +119,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: pictures-web-${{ github.run_attempt }} # for the reviewer and the designer; with traces of failed tests
+          name: pictures-web-${{ github.run_attempt }} # for the reviewer and the designer; with design.md of the detector and traces of failed tests
           path: |
             web/test-results/pictures
             web/playwright-report
