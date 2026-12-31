@@ -5,7 +5,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Test
 
 /** The whole way through a real browser, with the played sign-in that `tools/emulator.mjs` starts on the computer. */
-class SignInTest {
+class BrowserTest {
     private val phone = InstrumentationRegistry.getInstrumentation()
 
     @Test
