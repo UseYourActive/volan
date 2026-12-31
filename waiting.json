@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:00:34.815Z",
+  "at": "2026-12-31T17:02:12.724Z",
   "limit": null,
   "tickets": [
     {
@@ -86,11 +86,11 @@
       "repo": "volan",
       "issue": 68,
       "title": "Keycloak knows the app",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #324: `gitops/README.md`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T16:58:44.521Z"
+      "state": "[\"same-file\",null,\"gitops/README.md\",null,324,null,null,null,null]",
+      "since": "2026-12-31T17:02:12.724Z"
     },
     {
       "repo": "volan",
@@ -400,11 +400,11 @@
       "repo": "volan",
       "issue": 285,
       "title": "Lists of car makes and models in the service",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run to repair failed checks",
+      "kind": "next",
+      "reason": "next: backend-developer starts to repair failed checks",
       "also": [],
-      "state": "[\"no-free-place\",null,null,309,null,null,null,null,null]",
-      "since": "2026-12-31T17:00:34.815Z"
+      "state": "[\"next\",null,null,309,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T17:02:12.724Z"
     },
     {
       "repo": "volan",
@@ -630,13 +630,13 @@
       "repo": "volan",
       "issue": 324,
       "title": "A service gets a token from Keycloak that opens only the events",
-      "kind": "blocked",
-      "reason": "blocked: waits for the ticket writer to correct it",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [
-        "no free place for its next run for the ticket writer"
+        "blocked: waits for the ticket writer to correct it"
       ],
-      "state": "[\"blocked\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T16:58:44.521Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T17:02:12.724Z"
     },
     {
       "repo": "volan",
@@ -702,11 +702,11 @@
       "repo": "volan",
       "issue": 332,
       "title": "Take over data from CarDiary, Drivvo or a spreadsheet",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for the ticket writer",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T16:55:27.819Z"
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T17:02:12.724Z"
     },
     {
       "repo": "volan",
