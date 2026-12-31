@@ -24,10 +24,10 @@ So: the owner's own car is the picture, one thing per page is large, lists are r
 
 ## Draw it
 
-1. Open https://stitch.withgoogle.com and sign in
-2. Choose **App** (mobile), and the best model that is offered
-3. Add pictures of the apps you like with the plus sign, two or three, if the model takes pictures
-4. Paste this text, with the colour of your own car, and send it
+1. Open https://stitch.withgoogle.com and sign in. It is a website; nothing is installed
+2. Click into the large box "Describe your design". Leave "Stitch Agent" as it is
+3. If you like, add two or three pictures of apps with the paper clip
+4. Paste this text, with the colour of your own car, and press the arrow that points up. The drafts appear on the next page
 
    ```text
    Design a phone app called Volan. It is a private companion for one person's own car in Bulgaria: papers that expire, fuel, costs, repairs, where the car is parked, and navigation. It is a tool people open for thirty seconds next to the car, in bright sun or at night. It is not a marketing page.
