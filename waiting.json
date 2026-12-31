@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:00:36.477Z",
+  "at": "2026-12-31T18:01:26.903Z",
   "limit": null,
   "tickets": [
     {
@@ -628,13 +628,13 @@
       "repo": "volan",
       "issue": 328,
       "title": "Fix SonarQube rule javascript:S2970: Complete this assertion; 'expect' doesn't assert anything by itself.",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #375",
       "also": [
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,375,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T18:00:36.477Z"
+      "state": "[\"running\",null,null,375,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T18:01:26.903Z"
     },
     {
       "repo": "volan",
