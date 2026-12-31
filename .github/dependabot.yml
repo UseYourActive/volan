@@ -37,7 +37,7 @@ updates: # an update we refuse goes into "ignore" here and, with its reason, int
         versions: ['>=1.10']
       # jOOQ must be the version quarkus-jooq was built with, and quarkus-jooq 2.2.0 is paired with jOOQ 3.20.3.
       - dependency-name: 'org.jooq:*'
-        versions: ['>3.20.3']
+        versions: ['>=3.20.4']
       # We use only long-term versions of Quarkus, 4.0 is not one, and quarkus-jooq 2.2.0, which all queries need, is not proven to work with Quarkus 4.
       - dependency-name: 'io.quarkus.platform:*'
         versions: ['>=4']
