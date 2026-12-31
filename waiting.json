@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T02:52:11.659Z",
+  "at": "2026-12-31T02:53:00.737Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 29,
       "title": "Add a car and see it in the list",
-      "kind": "running",
-      "reason": "running: designer",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"designer\",null]",
-      "since": "2026-12-31T02:51:22.706Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:53:00.737Z"
     },
     {
       "repo": "volan",
@@ -326,11 +326,11 @@
       "repo": "volan",
       "issue": 69,
       "title": "The played sign-in also serves the app",
-      "kind": "same-file",
-      "reason": "same file as ticket #29: `web/localdeployment/stand-ins/login.mjs`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/login.mjs\",null,29,null,null,null,null]",
-      "since": "2026-12-31T02:50:19.592Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:53:00.737Z"
     },
     {
       "repo": "volan",
@@ -608,13 +608,13 @@
       "repo": "volan",
       "issue": 120,
       "title": "[deps] Update WireMock and the Maven plugins, keep jOOQ at 3.20.3 until quarkus-jooq follows",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #140",
       "also": [
-        "no free place for its next run for a review"
+        "next: security-reviewer starts for a review"
       ],
-      "state": "[\"next\",null,null,140,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T02:52:11.659Z"
+      "state": "[\"running\",null,null,140,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T02:53:00.737Z"
     },
     {
       "repo": "volan",
@@ -681,30 +681,30 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T02:51:22.706Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:53:00.737Z"
     },
     {
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
-      "kind": "same-file",
-      "reason": "same file as ticket #29: `services/garage/api-management/offered/events/README.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/api-management/offered/events/README.md\",null,29,null,null,null,null]",
-      "since": "2026-12-31T02:50:19.592Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:53:00.737Z"
     },
     {
       "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
-      "kind": "same-file",
-      "reason": "same file as ticket #29: `api-gateway/routes.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,29,null,null,null,null]",
-      "since": "2026-12-31T02:51:22.706Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:53:00.737Z"
     }
   ]
 }
