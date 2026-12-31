@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:47:54.047Z",
+  "at": "2026-12-31T10:48:40.375Z",
   "limit": null,
   "tickets": [
     {
@@ -77,13 +77,12 @@
       "issue": 48,
       "title": "Fuel and consumption in the service",
       "kind": "running",
-      "reason": "running: code-reviewer on PR #223",
+      "reason": "running: examiner on PR #223",
       "also": [
-        "next: examiner starts for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,223,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T10:46:35.910Z"
+      "state": "[\"running\",null,null,223,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T10:48:40.375Z"
     },
     {
       "repo": "volan",
@@ -455,10 +454,10 @@
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
       "kind": "pr",
-      "reason": "PR #221 is approved and waits to be merged; no ticket waits for its files",
+      "reason": "PR #221 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,221,null,null,null,null,null]",
-      "since": "2026-12-31T10:47:54.047Z"
+      "state": "[\"pr\",\"checks\",null,221,null,null,null,null,null]",
+      "since": "2026-12-31T10:48:40.375Z"
     },
     {
       "repo": "volan",
