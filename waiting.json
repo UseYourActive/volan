@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T19:52:25.145Z",
+  "at": "2026-12-31T19:53:07.919Z",
   "limit": null,
   "tickets": [
     {
@@ -400,11 +400,11 @@
       "repo": "volan",
       "issue": 299,
       "title": "A menu at the side or at the bottom, and a page for signing in, in the new look",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to start",
+      "kind": "running",
+      "reason": "running: frontend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T19:52:25.145Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T19:53:07.919Z"
     },
     {
       "repo": "volan",
@@ -872,11 +872,11 @@
       "repo": "volan",
       "issue": 399,
       "title": "After a reload, \"back\" leads to the page before and not to the same page again",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T19:52:25.145Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T19:53:07.919Z"
     },
     {
       "repo": "volan",
