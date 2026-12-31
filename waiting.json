@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T20:08:42.591Z",
+  "at": "2026-12-31T20:13:39.453Z",
   "limit": null,
   "tickets": [
     {
@@ -78,13 +78,11 @@
       "repo": "volan",
       "issue": 68,
       "title": "Keycloak knows the app",
-      "kind": "running",
-      "reason": "running: platform-engineer on PR #390",
-      "also": [
-        "PR #390 is being changed"
-      ],
-      "state": "[\"running\",null,null,390,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T19:55:59.218Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [],
+      "state": "[\"next\",null,null,390,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T20:13:39.453Z"
     },
     {
       "repo": "volan",
@@ -881,6 +879,16 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[68],null,null,null]",
       "since": "2026-12-31T20:06:15.564Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 405,
+      "title": "Signing out of the app also ends its lasting session at Keycloak",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
+      "also": [],
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T20:13:39.453Z"
     }
   ]
 }
