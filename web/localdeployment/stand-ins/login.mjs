@@ -1,5 +1,6 @@
 // Plays the sign-in (OpenID Connect, code with PKCE) for a browser on this computer. There are no passwords: whoever opens
 // it chooses a person. So it sends nobody anywhere but to this computer.
+// It can also play Google for Keycloak (gitops/tools/sign-in/try.mjs): only the ID token has the made-up address.
 // The devtools start the same file in the local cluster, with the key of the cluster.
 //   KEY file with the private key, PORT, ADDRESS as the browser sees it, ISSUER and AUDIENCE as the services expect them
 import { createHash, createPrivateKey, createPublicKey, randomUUID, sign } from 'node:crypto';
@@ -8,9 +9,10 @@ import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
 
 export const PEOPLE = {
-  anna: { name: 'Anna Schmidt', role: 'customer' },
-  ben: { name: "Ben O'Neill", role: 'customer' },
-  sam: { name: 'Sam Support', role: 'support' },
+  anna: { name: 'Anna Schmidt', role: 'customer', email: 'anna@example.com', confirmed: true },
+  ben: { name: "Ben O'Neill", role: 'customer', email: 'ben@example.com', confirmed: true },
+  sam: { name: 'Sam Support', role: 'support', email: 'sam@example.com', confirmed: true },
+  eva: { name: 'Eva Unconfirmed', role: 'customer', email: 'eva@example.com', confirmed: false },
 };
 const HOUR = 3600;
 const escape = (text) => String(text).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -67,12 +69,12 @@ export function login({ key, address, issuer = address, audience = 'volan', now 
     const known = codes.get(code);
     codes.delete(code); // works once
     if (!known || known.until < now() || known.redirect_uri !== back || createHash('sha256').update(verifier).digest('base64url') !== known.code_challenge) return json(answer, 400, { error: 'invalid_grant' });
-    const { name, role } = PEOPLE[known.person];
+    const { name, role, email, confirmed } = PEOPLE[known.person];
     const who = { sub: known.person, preferred_username: known.person, name };
     return json(answer, 200, {
       token_type: 'Bearer', expires_in: HOUR, scope: known.scope,
       access_token: token({ ...who, aud: audience, realm_access: { roles: [role] } }),
-      id_token: token({ ...who, aud: known.client_id, ...(known.nonce ? { nonce: known.nonce } : {}) }),
+      id_token: token({ sub: known.person, name, given_name: name.split(' ')[0], family_name: name.split(' ')[1], email, email_verified: confirmed, aud: known.client_id, ...(known.nonce ? { nonce: known.nonce } : {}) }),
     });
   }
 
