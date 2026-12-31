@@ -10,17 +10,23 @@ import CarPage from './car-page';
 const OTHER = '4f0d6c1e-1111-4222-8333-444455556666';
 
 describe('CarPage', () => {
-  /** The section asks for the papers by itself; what it shows is in papers-section.spec. */
+  /** The sections ask by themselves; what they show is in papers-section.spec and last-consumption.spec. */
   let papers: () => Response;
+  let fills: () => Response;
   const server = (...answers: Parameters<typeof played>) => {
     const asked = played(...answers);
     const others = fetch as unknown as (request: Request) => Promise<Response>;
-    vi.stubGlobal('fetch', (request: Request) =>
-      new URL(request.url).pathname.endsWith('/papers') ? Promise.resolve(papers()) : others(request),
-    );
+    vi.stubGlobal('fetch', (request: Request) => {
+      const { pathname } = new URL(request.url);
+      if (pathname.endsWith('/papers')) return Promise.resolve(papers());
+      return pathname.endsWith('/fills') ? Promise.resolve(fills()) : others(request);
+    });
     return asked;
   };
-  beforeEach(() => (papers = () => json({ papers: [] })));
+  beforeEach(() => {
+    papers = () => json({ papers: [] });
+    fills = () => json({ fills: [] });
+  });
 
   const show = async ({ carId = car().carId, answered = true } = {}) => {
     TestBed.configureTestingModule({ providers: [surroundings] });
@@ -213,6 +219,15 @@ describe('CarPage', () => {
     expect(facts()).toEqual([['Number plate', 'TEST 001']]);
     expect(link('Change the car')).toBeDefined();
     expect(button()?.textContent?.trim()).toBe('Archive the car');
+  });
+
+  it('leads to the fills, and fills that cannot be read do not take away the car', async () => {
+    fills = () => json({ code: 'SYSTEM_UNAVAILABLE' }, 503);
+    server(json(car()));
+    const { page, title, link } = await show();
+    expect(link('Fuel and consumption')).toBe(`/cars/${car().carId}/fuel`);
+    expect(page.querySelector('app-last-consumption [role=alert]')?.textContent).toContain('not available right now');
+    expect(title()).toBe('Family car');
   });
 
   it('archiving the car takes the buttons away from its papers', async () => {

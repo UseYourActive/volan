@@ -1,6 +1,6 @@
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { SETTINGS } from '../app/core/settings';
-import type { Car, Paper } from '../app/core/api/api';
+import type { Car, Fill, Paper } from '../app/core/api/api';
 
 /** The surroundings of a component in a test. The real sign-in is never asked. */
 export const surroundings = [
@@ -22,6 +22,18 @@ export const paper = (changes: Partial<Paper> = {}): Paper => ({
   validFrom: '2026-04-01',
   validUntil: '2027-03-31',
   current: true,
+  ...changes,
+});
+
+export const fill = (changes: Partial<Fill> = {}): Fill => ({
+  fillId: '7f0d6c1e-1111-4222-8333-444455556666',
+  filledOn: '2026-12-28',
+  odometerKm: 84650,
+  fuel: 'PETROL',
+  amountMilli: 45500,
+  totalCents: 6240,
+  full: true,
+  missedBefore: false,
   ...changes,
 });
 
