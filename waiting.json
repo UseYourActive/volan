@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:35:34.744Z",
+  "at": "2026-12-31T02:36:43.764Z",
   "limit": null,
   "tickets": [
     {
@@ -97,10 +97,10 @@
       "issue": 39,
       "title": "Only invited people get in",
       "kind": "pr",
-      "reason": "PR #126 waits for its checks",
+      "reason": "PR #126 is approved and waits to be merged; 5 tickets wait for its files",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,126,null,null,null,null,null]",
-      "since": "2026-12-31T02:32:53.780Z"
+      "state": "[\"pr\",\"approved\",null,126,null,null,null,null,null]",
+      "since": "2026-12-31T02:36:43.764Z"
     },
     {
       "repo": "volan",
@@ -546,11 +546,11 @@
       "repo": "volan",
       "issue": 96,
       "title": "Keep all copies of garage within the connections PostgreSQL has",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T02:35:34.744Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T02:36:43.764Z"
     },
     {
       "repo": "volan",
@@ -618,11 +618,11 @@
       "repo": "volan",
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #112: `.github/workflows/build-garage.yml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T02:34:43.231Z"
+      "state": "[\"same-file\",null,\".github/workflows/build-garage.yml\",null,112,null,null,null,null]",
+      "since": "2026-12-31T02:36:43.764Z"
     },
     {
       "repo": "volan",
@@ -648,13 +648,11 @@
       "repo": "volan",
       "issue": 118,
       "title": "[deps] Hold back Quarkus 4.0 and take the security patch 3.40.2.1 instead",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #130",
-      "also": [
-        "PR #130 is being changed"
-      ],
-      "state": "[\"running\",null,null,130,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T02:35:34.744Z"
+      "kind": "pr",
+      "reason": "PR #130 is approved and waits to be merged; 4 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,130,null,null,null,null,null]",
+      "since": "2026-12-31T02:36:43.764Z"
     },
     {
       "repo": "volan",
@@ -730,21 +728,21 @@
       "repo": "volan",
       "issue": 134,
       "title": "[deps] Update @types/node in web from 24.19.5 to 26.6.12",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T02:35:34.744Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T02:36:43.764Z"
     },
     {
       "repo": "volan",
       "issue": 135,
       "title": "[deps] Keep jOOQ at 3.20.3 until quarkus-jooq moves (update to 3.20.21)",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
+      "kind": "same-file",
+      "reason": "same file as PR #130: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T02:35:34.744Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",130,null,null,null,null,null]",
+      "since": "2026-12-31T02:36:43.764Z"
     }
   ]
 }
