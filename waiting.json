@@ -1,21 +1,20 @@
 {
-  "at": "2026-12-31T05:17:43.654Z",
+  "at": "2026-12-31T05:18:36.559Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 30,
       "title": "Open a car and change it",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #172",
+      "kind": "next",
+      "reason": "next: examiner starts for a review",
       "also": [
-        "no free place for its next run for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,172,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T05:15:36.386Z"
+      "state": "[\"next\",null,null,172,null,null,null,\"examiner\",\"run\"]",
+      "since": "2026-12-31T05:18:36.559Z"
     },
     {
       "repo": "volan",
