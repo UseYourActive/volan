@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T05:36:51.766Z",
+  "at": "2026-12-31T05:39:04.449Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 30,
       "title": "Open a car and change it",
-      "kind": "pr",
-      "reason": "PR #172 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,172,null,null,null,null,null]",
-      "since": "2026-12-31T05:31:47.717Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T05:39:04.449Z"
     },
     {
       "repo": "volan",
@@ -269,10 +269,10 @@
       "issue": 66,
       "title": "Theme, texts and pictures of the app",
       "kind": "same-file",
-      "reason": "same file as PR #172: `web/src/app/core/texts/en.ts`",
+      "reason": "same file as PR #157: `android/AGENTS.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/texts/en.ts\",172,null,null,null,null,null]",
-      "since": "2026-12-31T04:57:12.565Z"
+      "state": "[\"same-file\",null,\"android/AGENTS.md\",157,null,null,null,null,null]",
+      "since": "2026-12-31T05:39:04.449Z"
     },
     {
       "repo": "volan",
@@ -398,11 +398,11 @@
       "repo": "volan",
       "issue": 80,
       "title": "The service knows the phones of a person",
-      "kind": "same-file",
-      "reason": "same file as PR #172: `api-gateway/routes.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",172,null,null,null,null,null]",
-      "since": "2026-12-31T04:57:12.565Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T05:39:04.449Z"
     },
     {
       "repo": "volan",
@@ -570,28 +570,28 @@
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
-      "kind": "same-file",
-      "reason": "same file as PR #172: `services/garage/api-management/offered/events/README.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/api-management/offered/events/README.md\",172,null,null,null,null,null]",
-      "since": "2026-12-31T04:57:12.565Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T05:39:04.449Z"
     },
     {
       "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
-      "kind": "same-file",
-      "reason": "same file as PR #172: `api-gateway/routes.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",172,null,null,null,null,null]",
-      "since": "2026-12-31T04:57:12.565Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T05:39:04.449Z"
     },
     {
       "repo": "volan",
       "issue": 146,
       "title": "Only the job that needs everything saves the Maven cache",
       "kind": "pr",
-      "reason": "PR #176 is approved and waits to be merged; 3 tickets wait for its files",
+      "reason": "PR #176 is approved and waits to be merged; 4 tickets wait for its files",
       "also": [],
       "state": "[\"pr\",\"approved\",null,176,null,null,null,null,null]",
       "since": "2026-12-31T05:35:57.473Z"
@@ -600,11 +600,11 @@
       "repo": "volan",
       "issue": 150,
       "title": "Somebody who is refused gets from the page of Keycloak back to Volan, in their language",
-      "kind": "same-file",
-      "reason": "same file as PR #172: `web/src/app/core/texts/en.ts`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/texts/en.ts\",172,null,null,null,null,null]",
-      "since": "2026-12-31T04:57:12.565Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T05:39:04.449Z"
     },
     {
       "repo": "volan",
@@ -630,11 +630,11 @@
       "repo": "volan",
       "issue": 159,
       "title": "[deps] jOOQ 3.20.3 to 3.20.21: take the patch releases and correct the pairing rule",
-      "kind": "same-kind",
-      "reason": "no files named, and a backend-developer is already at work",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-kind\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T04:39:24.515Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T05:39:04.449Z"
     },
     {
       "repo": "volan",
@@ -658,13 +658,13 @@
     },
     {
       "repo": "volan",
-      "issue": 177,
-      "title": "The tests of commons-flags notice too few mistakes",
-      "kind": "running",
-      "reason": "running: ticket-writer",
+      "issue": 178,
+      "title": "The tests of commons-flags notice at least 80 of 100 mistakes",
+      "kind": "same-file",
+      "reason": "same file as PR #176: `.github/workflows/weekly-commons.yml`",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T05:35:01.558Z"
+      "state": "[\"same-file\",null,\".github/workflows/weekly-commons.yml\",176,null,null,null,null,null]",
+      "since": "2026-12-31T05:39:04.449Z"
     }
   ]
 }
