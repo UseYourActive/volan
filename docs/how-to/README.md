@@ -4,3 +4,4 @@ One task, step by step, safe to follow at night: [`<name>.md`](../blueprint/temp
 
 - [Invite somebody](invite-somebody.md)
 - [Install the app](install-the-app.md)
+- [Put Volan on the home screen](put-volan-on-the-home-screen.md)

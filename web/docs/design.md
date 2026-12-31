@@ -51,6 +51,7 @@ Fill this in first; everything below follows from it.
 - **D4.1** Distances are `--space-1` to `--space-4`. What belongs together is nearer than what does not. *Check:* `npm run lint`, then half close your eyes: do you see the groups?
 - **D4.2** On a phone nothing moves sideways except a wide table in its frame (`.table-frame`). *Check:* the browser tests measure it.
 - **D4.3** Everything to press is at least `--touch` high. *Check:* the picture of the phone.
+- **D4.4** Nothing to press or to read lies below the notch or the bar of the phone. Whatever is fixed to an edge of the window adds `--covered-top` or `--covered-bottom`. *Check:* the browser test `home-screen`.
 
 ## D5. Tables and lists
 
