@@ -1,0 +1,36 @@
+{
+  "role": "test-writer",
+  "repo": "volan",
+  "issue": null,
+  "pr": null,
+  "reason": "scheduled",
+  "mode": "build",
+  "runId": 52873134321,
+  "attempt": 1,
+  "key": "plan",
+  "startedAt": "2026-12-31T00:46:31.000Z",
+  "finishedAt": "2026-12-31T00:52:23.262Z",
+  "durationMs": 352262,
+  "turns": 16,
+  "modelMs": 321689,
+  "tokens": {
+    "input": 18,
+    "output": 8183,
+    "cacheRead": 415121,
+    "cacheWrite": 51037,
+    "total": 474359
+  },
+  "costUsd": 0.6554227,
+  "model": "claude-opus-5-6",
+  "phasesMs": {
+    "preparation": 10000,
+    "reading": 21614,
+    "changing": 2251,
+    "checking": 398727,
+    "handingIn": 8501
+  },
+  "failedCommands": 1,
+  "repeatedCommands": 0,
+  "timelineEstimated": false,
+  "result": "done"
+}
