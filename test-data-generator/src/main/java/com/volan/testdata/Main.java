@@ -6,12 +6,12 @@ import java.util.List;
 
 /**
  * For everything that is not written in Java: one JSON object per line. {@code java -jar
- * test-data.jar orders 1000 --seed 7}
+ * test-data.jar cars 1000 --seed 7}
  */
 public final class Main {
 
   private static final String USAGE =
-      "Use: orders <count> [--customers <count>] [--seed <number>] | customers <count> [--seed"
+      "Use: cars <count> [--members <count>] [--seed <number>] | orders <count> [--customers <count>] [--seed <number>] | customers <count> [--seed"
           + " <number>] | products";
 
   private Main() {}
@@ -36,14 +36,22 @@ public final class Main {
         switch (args.getFirst()) {
           case "products" -> Product.ALL;
           case "customers" -> data.customers(count(args));
+          case "cars" -> {
+            final int count = count(args);
+            yield data.cars(count, people(args, "--members", count));
+          }
           case "orders" -> {
             final int count = count(args);
-            final long customers = option(args, "--customers", Math.max(1, count / 10));
-            yield data.orders(count, Math.toIntExact(Math.max(1, customers)));
+            yield data.orders(count, people(args, "--customers", count));
           }
           default -> throw new IllegalArgumentException("Not known: " + args.getFirst());
         };
     all.forEach(one -> out.print(Json.of(one) + "\n"));
+  }
+
+  /** Without an answer one for ten things, and never nobody. */
+  private static int people(final List<String> args, final String name, final int things) {
+    return Math.toIntExact(Math.max(1, option(args, name, things / 10)));
   }
 
   private static int count(final List<String> args) {

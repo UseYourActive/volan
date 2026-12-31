@@ -1,7 +1,7 @@
 // The service on this computer.
 //   node localdeployment/local.mjs up              builds the images and starts everything (after: mvn package)
 //   node localdeployment/local.mjs token anna      a token for a member and customer; add "support" for the other role of the example
-//   node localdeployment/local.mjs fill orders.jsonl   orders of the generator, see fill.mjs
+//   node localdeployment/local.mjs fill cars.jsonl     made-up cars of the generator, see fill.mjs
 //   node localdeployment/local.mjs down            stops everything and removes its data
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createPrivateKey, createPublicKey, generateKeyPairSync, sign } from 'node:crypto';
