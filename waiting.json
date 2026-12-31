@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T04:25:13.373Z",
+  "at": "2026-12-31T04:27:56.438Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 29,
       "title": "Add a car and see it in the list",
-      "kind": "pr",
-      "reason": "PR #148 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,148,null,null,null,null,null]",
-      "since": "2026-12-31T04:23:00.454Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T04:27:56.438Z"
     },
     {
       "repo": "volan",
@@ -321,11 +321,11 @@
       "repo": "volan",
       "issue": 69,
       "title": "The played sign-in also serves the app",
-      "kind": "same-file",
-      "reason": "same file as PR #148: `web/localdeployment/stand-ins/login.mjs`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/login.mjs\",148,null,null,null,null,null]",
-      "since": "2026-12-31T03:10:33.292Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T04:27:56.438Z"
     },
     {
       "repo": "volan",
@@ -623,21 +623,21 @@
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
-      "kind": "same-file",
-      "reason": "same file as PR #148: `services/garage/api-management/offered/events/README.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/api-management/offered/events/README.md\",148,null,null,null,null,null]",
-      "since": "2026-12-31T03:10:33.292Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T04:27:56.438Z"
     },
     {
       "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
-      "kind": "same-file",
-      "reason": "same file as PR #148: `api-gateway/routes.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",148,null,null,null,null,null]",
-      "since": "2026-12-31T03:10:33.292Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T04:27:56.438Z"
     },
     {
       "repo": "volan",
@@ -673,11 +673,11 @@
       "repo": "volan",
       "issue": 150,
       "title": "Somebody who is refused gets from the page of Keycloak back to Volan, in their language",
-      "kind": "same-file",
-      "reason": "same file as PR #148: `web/src/app/core/texts/en.ts`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/texts/en.ts\",148,null,null,null,null,null]",
-      "since": "2026-12-31T03:26:00.941Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T04:27:56.438Z"
     },
     {
       "repo": "volan",
@@ -703,11 +703,11 @@
       "repo": "volan",
       "issue": 159,
       "title": "[deps] jOOQ 3.20.3 to 3.20.21: take the patch releases and correct the pairing rule",
-      "kind": "same-kind",
-      "reason": "no files named, and a backend-developer is already at work",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-kind\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T04:13:57.754Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T04:27:56.438Z"
     }
   ]
 }
