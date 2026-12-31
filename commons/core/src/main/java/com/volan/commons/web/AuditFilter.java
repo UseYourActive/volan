@@ -45,6 +45,6 @@ public class AuditFilter implements ContainerResponseFilter {
 
   /** A line break in an address would let a caller write audit lines of their own. */
   private static String oneLine(final String text) {
-    return text.replaceAll("[\n\r]", "_");
+    return text.replaceAll("\\R", "_");
   }
 }
