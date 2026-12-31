@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:34:00.520Z",
+  "at": "2026-12-31T04:34:45.910Z",
   "limit": null,
   "tickets": [
     {
@@ -269,10 +269,10 @@
       "issue": 65,
       "title": "CodeQL also reads the code of the app",
       "kind": "pr",
-      "reason": "PR #161 is approved and waits to be merged; no ticket waits for its files",
+      "reason": "PR #161 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,161,null,null,null,null,null]",
-      "since": "2026-12-31T04:34:00.520Z"
+      "state": "[\"pr\",\"checks\",null,161,null,null,null,null,null]",
+      "since": "2026-12-31T04:34:45.910Z"
     },
     {
       "repo": "volan",
@@ -621,13 +621,12 @@
       "issue": 145,
       "title": "Maven waits longer when Maven Central refuses a download",
       "kind": "running",
-      "reason": "running: code-reviewer on PR #162",
+      "reason": "running: examiner on PR #162",
       "also": [
-        "next: examiner starts for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,162,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T04:34:00.520Z"
+      "state": "[\"running\",null,null,162,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T04:34:45.910Z"
     },
     {
       "repo": "volan",
