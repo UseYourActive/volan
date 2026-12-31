@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:28:51.727Z",
+  "at": "2026-12-31T04:29:57.504Z",
   "limit": null,
   "tickets": [
     {
@@ -268,11 +268,13 @@
       "repo": "volan",
       "issue": 65,
       "title": "CodeQL also reads the code of the app",
-      "kind": "next",
-      "reason": "next: examiner starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,161,null,null,null,\"examiner\",\"run\"]",
-      "since": "2026-12-31T04:28:51.727Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #161",
+      "also": [
+        "PR #161 is being changed"
+      ],
+      "state": "[\"running\",null,null,161,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T04:29:57.504Z"
     },
     {
       "repo": "volan",
