@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:56:25.146Z",
+  "at": "2026-12-31T19:02:55.490Z",
   "limit": null,
   "tickets": [
     {
@@ -288,11 +288,11 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "pr",
-      "reason": "PR #385 waits for its checks",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to repair failed checks",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,385,null,null,null,null,null]",
-      "since": "2026-12-31T18:52:42.744Z"
+      "state": "[\"next\",null,null,385,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T19:02:55.490Z"
     },
     {
       "repo": "volan",
