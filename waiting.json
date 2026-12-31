@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:12:37.734Z",
+  "at": "2026-12-31T18:13:30.388Z",
   "limit": null,
   "tickets": [
     {
@@ -87,7 +87,7 @@
       "issue": 68,
       "title": "Keycloak knows the app",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T18:12:37.734Z"
@@ -289,7 +289,7 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T17:54:11.027Z"
@@ -308,13 +308,11 @@
       "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #376",
-      "also": [
-        "PR #376 is approved and waits to be merged; 2 tickets wait for its files"
-      ],
-      "state": "[\"running\",null,null,376,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T18:12:37.734Z"
+      "kind": "pr",
+      "reason": "PR #376 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,376,null,null,null,null,null]",
+      "since": "2026-12-31T18:13:30.388Z"
     },
     {
       "repo": "volan",
@@ -331,7 +329,7 @@
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T17:54:11.027Z"
@@ -341,7 +339,7 @@
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T17:57:03.247Z"
@@ -390,11 +388,11 @@
       "repo": "volan",
       "issue": 291,
       "title": "Each kind of paper keeps details of its own, in the service",
-      "kind": "pr",
-      "reason": "PR #377 waits for its checks",
+      "kind": "next",
+      "reason": "next: backend-developer starts to repair failed checks",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,377,null,null,null,null,null]",
-      "since": "2026-12-31T18:12:37.734Z"
+      "state": "[\"next\",null,null,377,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T18:13:30.388Z"
     },
     {
       "repo": "volan",
@@ -631,7 +629,7 @@
       "issue": 329,
       "title": "Fix SonarQube rule javascript:S2189: 'toMerge' is not modified in this loop.",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T17:53:29.713Z"
@@ -641,7 +639,7 @@
       "issue": 330,
       "title": "Fix SonarQube rule jssecurity:S5131: Reflected XSS via unsanitized user input",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T17:53:29.713Z"
@@ -794,7 +792,7 @@
       "issue": 358,
       "title": "Decide who may see and change a shared car, and how somebody gets in",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T18:12:37.734Z"
