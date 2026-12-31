@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T13:53:35.203Z",
+  "at": "2026-12-31T13:54:20.260Z",
   "limit": null,
   "tickets": [
     {
@@ -67,10 +67,10 @@
       "issue": 52,
       "title": "What a car costs: totals and cost per kilometre in the service",
       "kind": "pr",
-      "reason": "PR #277 is approved and waits to be merged; 4 tickets wait for its files",
+      "reason": "PR #277 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,277,null,null,null,null,null]",
-      "since": "2026-12-31T13:53:35.203Z"
+      "state": "[\"pr\",\"checks\",null,277,null,null,null,null,null]",
+      "since": "2026-12-31T13:54:20.260Z"
     },
     {
       "repo": "volan",
@@ -431,13 +431,12 @@
       "issue": 248,
       "title": "One analysis by SonarQube for the whole repository, with coverage",
       "kind": "running",
-      "reason": "running: code-reviewer on PR #274",
+      "reason": "running: examiner on PR #274",
       "also": [
-        "next: examiner starts for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,274,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T13:53:35.203Z"
+      "state": "[\"running\",null,null,274,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T13:54:20.260Z"
     },
     {
       "repo": "volan",
