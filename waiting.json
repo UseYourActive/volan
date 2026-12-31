@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T15:35:19.311Z",
+  "at": "2026-12-31T15:36:00.629Z",
   "limit": null,
   "tickets": [
     {
@@ -300,31 +300,31 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "same-file",
-      "reason": "same file as ticket #125: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,125,null,null,null,null]",
-      "since": "2026-12-31T15:35:19.311Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T15:36:00.629Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "same-file",
-      "reason": "same file as ticket #55: `services/garage/assembly-kubernetes/base/deployment.yaml`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/base/deployment.yaml\",null,55,null,null,null,null]",
-      "since": "2026-12-31T15:35:19.311Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T15:36:00.629Z"
     },
     {
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
-      "kind": "next",
-      "reason": "next: architect starts to start",
+      "kind": "running",
+      "reason": "running: architect",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"architect\",\"run\"]",
-      "since": "2026-12-31T15:35:19.311Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"architect\",null]",
+      "since": "2026-12-31T15:36:00.629Z"
     },
     {
       "repo": "volan",
@@ -351,10 +351,10 @@
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
       "kind": "same-file",
-      "reason": "same file as PR #276: `web/AGENTS.md`",
+      "reason": "same file as PR #284: `web/README.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/AGENTS.md\",276,null,null,null,null,null]",
-      "since": "2026-12-31T13:06:42.246Z"
+      "state": "[\"same-file\",null,\"web/README.md\",284,null,null,null,null,null]",
+      "since": "2026-12-31T15:36:00.629Z"
     },
     {
       "repo": "volan",
@@ -391,10 +391,10 @@
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
       "kind": "pr",
-      "reason": "PR #276 is approved and waits to be merged; 5 tickets wait for its files",
+      "reason": "PR #276 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,276,null,null,null,null,null]",
-      "since": "2026-12-31T15:35:19.311Z"
+      "state": "[\"pr\",\"checks\",null,276,null,null,null,null,null]",
+      "since": "2026-12-31T15:36:00.629Z"
     },
     {
       "repo": "volan",
