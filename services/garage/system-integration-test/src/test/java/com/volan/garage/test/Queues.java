@@ -69,10 +69,10 @@ final class Queues {
     }
   }
 
-  /** Waits until this many events of the order were heard. */
-  static List<String> waitForEvents(final UUID orderId, final int count) {
-    await().atMost(PATIENCE).until(() -> eventsOf(orderId).size() >= count);
-    return eventsOf(orderId);
+  /** Waits until this many events about this order or car were heard. */
+  static List<String> waitForEvents(final UUID key, final int count) {
+    await().atMost(PATIENCE).until(() -> eventsOf(key).size() >= count);
+    return eventsOf(key);
   }
 
   static void waitForDeadLetter(final UUID orderId) {
@@ -88,7 +88,7 @@ final class Queues {
                     .anyMatch(m -> m.body().contains(orderId.toString())));
   }
 
-  private static synchronized List<String> eventsOf(final UUID orderId) {
+  private static synchronized List<String> eventsOf(final UUID key) {
     final String queue = QUEUES + "events-seen.fifo";
     SQS.receiveMessage(m -> m.queueUrl(queue).maxNumberOfMessages(10).waitTimeSeconds(1))
         .messages()
@@ -99,7 +99,7 @@ final class Queues {
             });
     final List<String> types = new ArrayList<>();
     HEARD.stream()
-        .filter(e -> e.get("key").asText().equals(orderId.toString()))
+        .filter(e -> e.get("key").asText().equals(key.toString()))
         .forEach(e -> types.add(e.get("type").asText()));
     return types;
   }

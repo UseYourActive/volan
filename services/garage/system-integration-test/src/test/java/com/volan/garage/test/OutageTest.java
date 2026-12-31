@@ -3,6 +3,7 @@ package com.volan.garage.test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
+import com.volan.garage.generated.contract.garage.v1.model.CarDetails;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -46,6 +47,37 @@ class OutageTest {
     compose("up", "--detach", "--wait", "--no-deps", "app");
 
     assertThat(Queues.waitForEvents(orderId, 1)).containsExactly("OrderPlaced");
+  }
+
+  @Test
+  void whileTheQueuesAreAwayMembersNoticeNothingAndNoEventOfACarIsLost() throws Exception {
+    final UUID carId;
+    compose("pause", "aws");
+    try {
+      carId = Cars.added("anna").getCarId();
+      Cars.change("anna", carId, new CarDetails().name("Old van")).then().statusCode(200);
+      Cars.archive("anna", carId).then().statusCode(200);
+    } finally {
+      compose("unpause", "aws");
+    }
+
+    assertThat(Queues.waitForEvents(carId, 3))
+        .containsExactly("CarAdded", "CarChanged", "CarArchived");
+  }
+
+  @Test
+  void anEventOfACarSurvivesTheDeathOfTheService() throws Exception {
+    final UUID carId;
+    compose("pause", "aws");
+    try {
+      carId = Cars.added("anna").getCarId();
+      compose("kill", "app");
+    } finally {
+      compose("unpause", "aws");
+    }
+    compose("up", "--detach", "--wait", "--no-deps", "app");
+
+    assertThat(Queues.waitForEvents(carId, 1)).containsExactly("CarAdded");
   }
 
   @Test
