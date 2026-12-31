@@ -3,7 +3,7 @@ checked: 2026-12-31
 ---
 # How to run Volan with the real sign-in
 
-**When:** real people should sign in to the Volan on your computer · **You need:** what [the README](../../README.md#run-it-on-your-computer) names, and for Google the client id and secret of its entry there
+**When:** real people should sign in to the Volan on your computer · **You need:** what [the README](../../README.md#run-it-on-your-computer) names, and for Google the client id and secret of [its entry there](make-the-entry-for-google-sign-in.md)
 
 1. Only for Google: write `.local/google.json` in the root folder **before the first start**: `{"clientId": "…", "clientSecret": "…"}`. Git ignores it. Without this file a page plays Google, where you choose a made-up person and need no password
 2. Start: `node tools/local/cluster.mjs up --sign-in keycloak`. It ends with "Everything runs"

@@ -1,4 +1,7 @@
-<form [formGroup]="form" (ngSubmit)="check()" novalidate>
+@if (draft(); as draft) {
+  <app-draft-note [draft]="draft" [form]="shown" [working]="working()" (discarded)="empty()" />
+}
+<form #shown="ngForm" [formGroup]="form" (ngSubmit)="check()" novalidate>
   <mat-form-field appearance="outline" subscriptSizing="dynamic">
     <mat-label>{{ t().carForm.name }}</mat-label>
     <input #field matInput required formControlName="name" autocomplete="off" />

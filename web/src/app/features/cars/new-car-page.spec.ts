@@ -1,13 +1,16 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { car, json, server, settled, surroundings } from '../../../testing/server';
+import { SignIn } from '../../core/sign-in/sign-in';
 import { Language } from '../../core/texts/language';
 import NewCarPage from './new-car-page';
 
 describe('NewCarPage', () => {
   const show = () => {
+    TestBed.resetTestingModule();
     TestBed.configureTestingModule({ providers: [surroundings] });
     TestBed.inject(Language).choose('en');
+    vi.spyOn(TestBed.inject(SignIn), 'drafts').mockReturnValue('draft:ben:');
     const fixture = TestBed.createComponent(NewCarPage);
     fixture.autoDetectChanges();
     const page = fixture.nativeElement as HTMLElement;
@@ -24,6 +27,7 @@ describe('NewCarPage', () => {
     };
     return { fixture, page, name, plate, type, send, button: page.querySelector('button') };
   };
+  beforeEach(() => sessionStorage.clear());
   afterEach(() => vi.unstubAllGlobals());
 
   it.each([
@@ -91,5 +95,44 @@ describe('NewCarPage', () => {
     expect(keys[2]).not.toBe(keys[0]);
     expect(page.textContent).toContain('This car was already sent with other details.');
     expect([name.value, plate.value]).toEqual(['Family car', 'TEST 001']);
+  });
+
+  it('a car typed before the sign-in ran out is there again with its key, and is forgotten when it is saved', async () => {
+    const asked = server(json({ code: 'NOT_SIGNED_IN' }, 401), json(car(), 201));
+    const before = show();
+    const typed = ['Family car', 'TEST 001', 'Toyota', 'Corolla', '2015'];
+    before.page.querySelectorAll('input').forEach((field, i) => before.type(field, typed[i] ?? ''));
+    await before.send();
+
+    const { page, send } = show();
+    expect([...page.querySelectorAll('input')].map((field) => field.value)).toEqual(typed);
+    expect(page.textContent).toContain('We kept what you typed. Check it and save.');
+    expect(asked).toHaveLength(1);
+    await send();
+    const keys = asked.map((r) => r.headers.get('Idempotency-Key'));
+    expect(keys[0]).toBeTruthy();
+    expect(keys[1]).toBe(keys[0]);
+    expect(sessionStorage).toHaveLength(0);
+  });
+
+  it('discarding a kept car also takes away why it was refused, and leads to the first field', async () => {
+    server(json({ code: 'SYSTEM_UNAVAILABLE' }, 503));
+    const before = show();
+    before.type(before.name, 'Family car');
+    const { fixture, page, name, send } = show();
+    await send();
+    expect(page.querySelector('[role=alert]')).not.toBeNull();
+    const button = (place: ParentNode) =>
+      [...place.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Discard what you typed');
+    button(page)?.click();
+    await settled(fixture);
+    const question = document.querySelector('mat-dialog-container');
+    if (!question) throw new Error('nobody asks');
+    button(question)?.click();
+    await vi.waitFor(() => expect(name.value).toBe(''));
+    await settled(fixture);
+    expect(page.querySelector('[role=alert]')).toBeNull();
+    expect(page.textContent).not.toContain('Write a name for the car.');
+    expect(document.activeElement).toBe(name);
   });
 });

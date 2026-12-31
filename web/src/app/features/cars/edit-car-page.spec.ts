@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { car, json, nothing, server, settled, surroundings } from '../../../testing/server';
+import { SignIn } from '../../core/sign-in/sign-in';
 import { Language } from '../../core/texts/language';
 import EditCarPage from './edit-car-page';
 
@@ -168,5 +169,22 @@ describe('EditCarPage', () => {
     late(json(car()));
     await settled({ whenStable: () => Promise.resolve() });
     expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it('neither keeps what is typed over a known car nor puts a draft into it', async () => {
+    sessionStorage.setItem(
+      'draft:anna:car',
+      JSON.stringify({ values: { name: 'Old', plate: '', make: '', model: '', year: '', fuel: null }, key: 'k' }),
+    );
+    const before = { ...sessionStorage };
+    vi.spyOn(SignIn.prototype, 'drafts').mockReturnValue('draft:anna:');
+    server(json(car()));
+    const { page, values, rename } = await show();
+    expect(values()[0]).toBe('Family car');
+    expect(page.textContent).not.toContain('We kept what you typed.');
+    rename('Old van');
+    expect({ ...sessionStorage }).toEqual(before);
+    sessionStorage.clear();
+    vi.restoreAllMocks();
   });
 });

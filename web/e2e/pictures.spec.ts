@@ -58,6 +58,21 @@ test('pictures of a new car', async ({ page }, info) => {
   await expect(page.getByText('Write a name for the car.')).toBeVisible();
   await take('new-car-wrong');
   await page.getByLabel('Name').fill('Family car');
+  await page.getByLabel('Year').fill('18');
+  await page.reload(); // brings back what was typed as after a sign-in that ran out
+  await expect(page.getByText('We kept what you typed.')).toBeVisible();
+  await take('new-car-kept');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('new-car-kept-dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.getByLabel('Language').selectOption('Български');
+  await take('new-car-kept-bg');
+  await page.getByLabel('Език').selectOption('English');
+  await page.getByRole('button', { name: 'Discard what you typed' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await take('new-car-discard');
+  await page.getByRole('button', { name: 'Keep it' }).click();
+  await page.getByLabel('Year').fill('');
   await page.getByRole('button', { name: 'Add the car' }).click();
   await expect(page.getByText('was added')).toBeVisible();
   await expect(page.getByRole('table')).toBeVisible();
