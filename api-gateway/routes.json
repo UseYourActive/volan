@@ -11,12 +11,14 @@
     { "name": "car-fill", "service": "garage", "methods": ["PUT", "DELETE"], "path": "/garage/v1/cars/{carId}/fills/{fillId}" },
     { "name": "car-papers", "service": "garage", "methods": ["GET", "POST"], "path": "/garage/v1/cars/{carId}/papers" },
     { "name": "car-paper", "service": "garage", "methods": ["PUT", "DELETE"], "path": "/garage/v1/cars/{carId}/papers/{paperId}" },
+    { "name": "car-paper-proposal", "service": "garage", "methods": ["GET"], "path": "/garage/v1/cars/{carId}/paper-proposal" },
     { "name": "car-expenses", "service": "garage", "methods": ["GET", "POST"], "path": "/garage/v1/cars/{carId}/expenses" },
     { "name": "car-expense", "service": "garage", "methods": ["PUT", "DELETE"], "path": "/garage/v1/cars/{carId}/expenses/{expenseId}" },
     { "name": "car-costs", "service": "garage", "methods": ["GET"], "path": "/garage/v1/cars/{carId}/costs" },
     { "name": "phone", "service": "garage", "methods": ["PUT", "DELETE"], "path": "/garage/v1/phones/{phoneId}" },
     { "name": "alert-settings", "service": "garage", "methods": ["GET"], "path": "/garage/v1/alert-settings" },
     { "name": "makes", "service": "garage", "methods": ["GET"], "path": "/garage/v1/makes" },
-    { "name": "make-models", "service": "garage", "methods": ["GET"], "path": "/garage/v1/makes/{makeKey}/models" }
+    { "name": "make-models", "service": "garage", "methods": ["GET"], "path": "/garage/v1/makes/{makeKey}/models" },
+    { "name": "insurers", "service": "garage", "methods": ["GET"], "path": "/garage/v1/insurers" }
   ]
 }
