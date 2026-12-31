@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T22:39:10.690Z",
+  "at": "2026-12-31T22:39:54.473Z",
   "limit": null,
   "tickets": [
     {
@@ -260,13 +260,11 @@
       "repo": "volan",
       "issue": 206,
       "title": "A valid token gets 503 quickly, not 401, while the keys of the sign-in are away",
-      "kind": "running",
-      "reason": "running: examiner on PR #417",
-      "also": [
-        "PR #417 is being changed"
-      ],
-      "state": "[\"running\",null,null,417,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T22:39:10.690Z"
+      "kind": "pr",
+      "reason": "PR #417 is approved and waits to be merged; 2 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,417,null,null,null,null,null]",
+      "since": "2026-12-31T22:39:54.473Z"
     },
     {
       "repo": "volan",
@@ -846,11 +844,13 @@
       "repo": "volan",
       "issue": 412,
       "title": "Page: what ends next, over all cars",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to solve a merge conflict",
-      "also": [],
-      "state": "[\"next\",null,null,427,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T22:39:10.690Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #427",
+      "also": [
+        "PR #427 is being changed"
+      ],
+      "state": "[\"running\",null,null,427,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T22:39:54.473Z"
     },
     {
       "repo": "volan",
