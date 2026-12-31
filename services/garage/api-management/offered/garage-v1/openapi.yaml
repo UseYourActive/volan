@@ -2,12 +2,13 @@ openapi: 3.0.3
 info:
   title: Garage
   version: 1.0.0
-  description: The cars of a person with their fills, papers, expenses and what they cost, the phones that hear about them, the makes and models a car can have, and what the law says about a new paper. Every operation needs the role member and shows only what belongs to the caller; the makes, models and insurers are the same for everybody.
+  description: The cars of a person with their fills, papers, expenses and what they cost, what ends next over all cars, the phones that hear about them, the makes and models a car can have, and what the law says about a new paper. Every operation needs the role member and shows only what belongs to the caller; the makes, models and insurers are the same for everybody.
 tags:
   - name: Cars
   - name: Fills
   - name: Papers
   - name: PaperProposals
+  - name: Deadlines
   - name: Insurers
   - name: Expenses
   - name: Costs
@@ -420,6 +421,22 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoCar' }
+  /garage/v1/deadlines:
+    get:
+      tags: [Deadlines]
+      operationId: listDeadlines
+      summary: What ends next, over all cars in use of the caller
+      description: >-
+        The current papers of all cars, the one that ends soonest first, so those that have ended are on top. For each
+        car also the kinds of which it has no paper. Archived cars and papers that are history are not in it.
+      responses:
+        '200':
+          description: The papers and the cars; without any the lists are empty
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Deadlines' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
   /garage/v1/insurers:
     get:
       tags: [Insurers]
@@ -1036,6 +1053,43 @@ components:
           type: array
           items: { $ref: '#/components/schemas/Paper' }
         nextAfter: { type: string, description: Absent on the last page. Its form can change; only send it back }
+    Deadlines:
+      type: object
+      required: [papers, cars]
+      properties:
+        papers:
+          type: array
+          description: The one that ends soonest first, on the same day the one added first. With more than 100 only the first 100
+          maxItems: 100
+          items: { $ref: '#/components/schemas/Deadline' }
+        cars:
+          type: array
+          description: Every car in use, newest first, also one without papers and one that misses none
+          items: { $ref: '#/components/schemas/CarWithMissingPapers' }
+    Deadline:
+      type: object
+      required: [carId, carName, paperId, kind, validUntil, daysLeft]
+      properties:
+        carId: { type: string, format: uuid }
+        carName: { type: string, example: Family car }
+        paperId: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/PaperKind' }
+        validUntil: { type: string, format: date, description: 'The last day it is good, for TAX the last day to pay', example: '2027-03-31' }
+        daysLeft:
+          type: integer
+          format: int32
+          description: From today, by the calendar in Bulgaria, to validUntil. 0 on the last day, negative after it
+          example: 90
+    CarWithMissingPapers:
+      type: object
+      required: [carId, name, missing]
+      properties:
+        carId: { type: string, format: uuid }
+        name: { type: string, example: Family car }
+        missing:
+          type: array
+          description: The kinds of which the car has no paper at all, in the order of PaperKind. One that has ended is not missing
+          items: { $ref: '#/components/schemas/PaperKind' }
     PaperProposal:
       type: object
       required: [validFrom, validUntil]
