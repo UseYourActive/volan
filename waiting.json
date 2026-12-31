@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:48:19.368Z",
+  "at": "2026-12-31T04:49:07.186Z",
   "limit": null,
   "tickets": [
     {
@@ -609,10 +609,10 @@
       "issue": 145,
       "title": "Maven waits longer when Maven Central refuses a download",
       "kind": "pr",
-      "reason": "PR #162 waits for its checks",
+      "reason": "PR #162 is approved and waits to be merged; 1 ticket waits for its files",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,162,null,null,null,null,null]",
-      "since": "2026-12-31T04:44:43.881Z"
+      "state": "[\"pr\",\"approved\",null,162,null,null,null,null,null]",
+      "since": "2026-12-31T04:49:07.186Z"
     },
     {
       "repo": "volan",
