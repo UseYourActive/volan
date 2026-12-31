@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:20:30.558Z",
+  "at": "2026-12-31T10:24:45.957Z",
   "limit": null,
   "tickets": [
     {
@@ -7,10 +7,10 @@
       "issue": 37,
       "title": "Drop the tables of the example",
       "kind": "same-file",
-      "reason": "same file as ticket #48: `services/garage/db-migration/common`",
+      "reason": "same file as PR #223: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",null,48,null,null,null,null]",
-      "since": "2026-12-31T10:15:20.563Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",223,null,null,null,null,null]",
+      "since": "2026-12-31T10:24:45.957Z"
     },
     {
       "repo": "volan",
@@ -27,10 +27,10 @@
       "issue": 43,
       "title": "Papers of a car in the service",
       "kind": "same-file",
-      "reason": "same file as ticket #48: `services/garage/db-migration/common`",
+      "reason": "same file as PR #223: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",null,48,null,null,null,null]",
-      "since": "2026-12-31T10:15:20.563Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",223,null,null,null,null,null]",
+      "since": "2026-12-31T10:24:45.957Z"
     },
     {
       "repo": "volan",
@@ -76,11 +76,11 @@
       "repo": "volan",
       "issue": 48,
       "title": "Fuel and consumption in the service",
-      "kind": "running",
-      "reason": "running: domain-specialist",
+      "kind": "next",
+      "reason": "next: domain-specialist starts to solve a merge conflict",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"domain-specialist\",null]",
-      "since": "2026-12-31T10:13:38.523Z"
+      "state": "[\"next\",null,null,223,null,null,null,\"domain-specialist\",\"run\"]",
+      "since": "2026-12-31T10:24:45.957Z"
     },
     {
       "repo": "volan",
@@ -97,10 +97,10 @@
       "issue": 50,
       "title": "Expenses and service history in the service",
       "kind": "same-file",
-      "reason": "same file as ticket #48: `services/garage/db-migration/common`",
+      "reason": "same file as PR #223: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",null,48,null,null,null,null]",
-      "since": "2026-12-31T10:15:20.563Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",223,null,null,null,null,null]",
+      "since": "2026-12-31T10:24:45.957Z"
     },
     {
       "repo": "volan",
@@ -389,60 +389,60 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T10:15:20.563Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T10:24:45.957Z"
     },
     {
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T10:12:51.415Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T10:24:45.957Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T10:15:20.563Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T10:24:45.957Z"
     },
     {
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
-      "kind": "same-file",
-      "reason": "same file as ticket #48: `services/garage/db-migration/common/V002.00__outbox_and_inbox.sql`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common/V002.00__outbox_and_inbox.sql\",null,48,null,null,null,null]",
-      "since": "2026-12-31T10:15:20.563Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T10:24:45.957Z"
     },
     {
       "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
       "kind": "same-file",
-      "reason": "same file as ticket #48: `api-gateway/routes.json`",
+      "reason": "same file as PR #223: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,48,null,null,null,null]",
-      "since": "2026-12-31T10:15:20.563Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",223,null,null,null,null,null]",
+      "since": "2026-12-31T10:24:45.957Z"
     },
     {
       "repo": "volan",
       "issue": 153,
       "title": "Values of Google that come later reach the Keycloak on the laptop",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T10:15:20.563Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T10:24:45.957Z"
     },
     {
       "repo": "volan",
@@ -461,20 +461,20 @@
       "issue": 196,
       "title": "No address of a blocked person in the log of Keycloak",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T10:12:51.415Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T10:24:45.957Z"
     },
     {
       "repo": "volan",
       "issue": 206,
       "title": "A valid token gets 503 quickly, not 401, while the keys of the sign-in are away",
       "kind": "same-file",
-      "reason": "same file as ticket #48: `services/garage/docs/requirements.md`",
+      "reason": "same file as PR #223: `services/garage/docs/requirements.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",null,48,null,null,null,null]",
-      "since": "2026-12-31T10:15:20.563Z"
+      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",223,null,null,null,null,null]",
+      "since": "2026-12-31T10:24:45.957Z"
     },
     {
       "repo": "volan",
