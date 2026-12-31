@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T20:06:15.564Z",
+  "at": "2026-12-31T20:06:59.325Z",
   "limit": null,
   "tickets": [
     {
@@ -322,11 +322,13 @@
       "repo": "volan",
       "issue": 244,
       "title": "Stay signed in when the access token ends, also after the page slept",
-      "kind": "next",
-      "reason": "next: frontend-developer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,386,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T20:06:15.564Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #386",
+      "also": [
+        "PR #386 is being changed"
+      ],
+      "state": "[\"running\",null,null,386,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T20:06:59.325Z"
     },
     {
       "repo": "volan",
