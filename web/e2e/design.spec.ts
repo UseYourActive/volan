@@ -176,7 +176,7 @@ const OVERLOOKED: {
     what: 'pale text named visually-hidden-x',
     rule: 'low-contrast',
     wrapper: { class: 'visually-hidden-x' },
-    css: PALE,
+    css: 'color:#bbbbbb;font-size:16px', // on the white of its parent: with its own the detector sees it
     tag: 'span',
     text: 'Two words',
   },
