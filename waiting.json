@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:17:22.645Z",
+  "at": "2026-12-31T06:18:14.526Z",
   "limit": null,
   "tickets": [
     {
@@ -536,11 +536,11 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "same-file",
-      "reason": "same file as PR #185: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",185,null,null,null,null,null]",
-      "since": "2026-12-31T05:58:45.750Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T06:18:14.526Z"
     },
     {
       "repo": "volan",
@@ -618,11 +618,11 @@
       "repo": "volan",
       "issue": 167,
       "title": "[deps] Hold jOOQ at 3.20.3 until quarkus-jooq moves with it",
-      "kind": "pr",
-      "reason": "PR #185 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,185,null,null,null,null,null]",
-      "since": "2026-12-31T06:17:22.645Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T06:18:14.526Z"
     },
     {
       "repo": "volan",
