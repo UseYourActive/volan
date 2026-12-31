@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T00:30:41.973Z",
+  "at": "2026-12-31T00:32:18.224Z",
   "limit": null,
   "tickets": [
     {
@@ -36,11 +36,33 @@
       "repo": "volan",
       "issue": 25,
       "title": "[deps] Hold mermaid at 11 until vitepress-plugin-mermaid supports 12 or later",
-      "kind": "pr",
-      "reason": "PR #26 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"next\",null,null,26,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T00:32:18.224Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 27,
+      "title": "Put the deadlines of a car into the calendar of the phone",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,26,null,null,null,null,null]",
-      "since": "2026-12-31T00:30:41.973Z"
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:32:18.224Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 28,
+      "title": "Keep what was typed when the sign-in runs out",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:32:18.224Z"
     }
   ]
 }
