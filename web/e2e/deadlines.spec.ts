@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { answerWith, DEADLINES, PAPERS } from './deadlines';
 import { looksRight, signIn, tabTo, test } from './pages';
 
@@ -40,6 +40,16 @@ test('something ended: two cars with four papers, the soonest first, with the ke
   await page.getByLabel('Language').selectOption('Български');
   await expect(page.getByRole('heading', { name: 'Какво изтича първо' })).toBeVisible();
   await expect(page.getByText('3 дни откакто изтече техническият преглед')).toBeVisible();
+  // The longest day stays in one line, and a long name begins on the line of the words beside it
+  expect((await page.getByText('28 декември 2026 г.', { exact: true }).boundingBox())?.height).toBe(24);
+  const top = async (text: Locator) =>
+    text.evaluate((e) => {
+      const range = document.createRange();
+      range.selectNodeContents(e);
+      return range.getClientRects()[0]?.top;
+    });
+  const long = rows(page, 'Документ').last();
+  expect(await top(long.getByRole('link'))).toBe(await top(long.getByText('След 181 дни')));
   await looksRight(page);
 });
 

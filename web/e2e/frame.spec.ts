@@ -37,7 +37,7 @@ test('whoever signs in at the start page lands on what ends next, with the keybo
 
   // Over the menu, straight to what the page is for
   const skip = page.getByRole('button', { name: 'To the content' });
-  await tabTo(page, skip);
+  await tabTo(page, skip, 30); // behind all the cars of the page
   await page.keyboard.press('Enter');
   await expect(page.getByRole('main')).toBeFocused();
   await page.keyboard.press('Tab');
@@ -71,8 +71,8 @@ for (const language of ['English', 'Български'])
     await page.getByRole('link', { name: 'Anna' }).click();
     await expect(page.getByRole('banner').getByRole('navigation')).toBeVisible();
 
-    // One car stands for all of them; the wrong address is the page with the way back
-    const kind = (path: string) => path.replace(/[0-9a-f-]{36}/, 'one');
+    // One car stands for all of them, and so does one of its papers, fills and expenses; the wrong address is the page with the way back
+    const kind = (path: string) => path.replace(/[0-9a-f-]{36}/g, 'one');
     const seen = new Set<string>();
     const open = ['/app/', '/app/nothing-here'];
     for (let path = open.shift(); path; path = open.shift()) {
@@ -94,9 +94,12 @@ for (const language of ['English', 'Български'])
       '/app/cars/one/edit',
       '/app/cars/one/expenses',
       '/app/cars/one/expenses/new',
+      '/app/cars/one/expenses/one',
       '/app/cars/one/fuel',
       '/app/cars/one/fuel/new',
+      '/app/cars/one/fuel/one',
       '/app/cars/one/papers/new',
+      '/app/cars/one/papers/one',
       '/app/nothing-here',
     ]);
   });

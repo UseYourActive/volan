@@ -65,10 +65,11 @@ td {
 
 /* The whole height of a finger; what stands beside it begins on the line of the name */
 td a {
-  display: inline-flex;
-  align-items: center;
+  display: inline-block;
+  box-sizing: border-box;
   min-width: var(--touch);
   min-height: var(--touch);
+  padding-block: var(--space-1);
 }
 
 .table-frame .value {
@@ -93,8 +94,13 @@ td a {
   color: var(--mat-sys-on-surface-variant);
 }
 
+/* A day such as "28 декември 2026 г." stays in one line; the names give way */
 @media (width < 600px) {
+  .table-frame :is(th, td) {
+    padding-inline: var(--space-1);
+  }
+
   th:first-child {
-    width: 50%;
+    width: 44%;
   }
 }
