@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:30:27.960Z",
+  "at": "2026-12-31T06:31:10.059Z",
   "limit": null,
   "tickets": [
     {
@@ -16,11 +16,13 @@
       "repo": "volan",
       "issue": 32,
       "title": "Made-up cars in the test data generator",
-      "kind": "next",
-      "reason": "next: backend-developer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,186,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T06:30:27.960Z"
+      "kind": "running",
+      "reason": "running: backend-developer on PR #186",
+      "also": [
+        "PR #186 is being changed"
+      ],
+      "state": "[\"running\",null,null,186,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T06:31:10.059Z"
     },
     {
       "repo": "volan",
