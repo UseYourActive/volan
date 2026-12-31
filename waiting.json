@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T13:21:20.404Z",
+  "at": "2026-12-31T13:22:27.452Z",
   "limit": null,
   "tickets": [
     {
@@ -11,16 +11,6 @@
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T13:04:12.156Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 42,
-      "title": "Owner: the entry at Google for the sign-in",
-      "kind": "needs-owner",
-      "reason": "needs the owner",
-      "also": [],
-      "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T00:33:23.114Z"
     },
     {
       "repo": "volan",
