@@ -23,6 +23,11 @@ final class Tokens {
 
   private Tokens() {}
 
+  /** Whoever is invited is a member. */
+  static String of(final String user) {
+    return of(user, "member");
+  }
+
   static String of(final String user, final String role) {
     final String given = System.getenv("TEST_TOKEN");
     return given == null || given.isBlank() ? signed(user, role) : given;

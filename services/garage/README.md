@@ -1,6 +1,6 @@
 # garage
 
-Part of volan. It keeps the cars of people and which phones they use, and still the example: it places, shows and cancels orders.
+Part of volan. It keeps the cars of people and which phones they use.
 
 ## Run it on your computer
 
@@ -23,13 +23,13 @@ The build uses two libraries of this repository. After a change of them, and onc
 
 ```shell
 mvn install -DskipTests
-mvn -P outside verify -pl '!app' -Dgroups='smoke|inside|contract|system'   # like a client, and with the other services played
-mvn -P outside verify -pl '!app' -Dgroups=outage                    # takes the queues, the catalog and the service away
+mvn -P outside verify -pl '!app' -Dgroups='smoke|inside|contract|system'   # like a client, and like another service that hears the events
+mvn -P outside verify -pl '!app' -Dgroups=outage                    # takes the queues and the service away
 ```
 
 `api-garage-v1-test` holds the contract and the smoke test for cars, `system-integration-test` the whole scenarios and the outages.
 
-The speed target: put a token into the variable `TEST_TOKEN`, then `mvn -f load-test/pom.xml gatling:test`. It adds cars, and after that orders; `-Dgatling.simulationClass=com.volan.garage.load.CarLoadTest` runs only the cars.
+The speed target: put a token into the variable `TEST_TOKEN`, then `mvn -f load-test/pom.xml gatling:test`. It adds cars and looks at them.
 
 ## More
 

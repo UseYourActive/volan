@@ -5,7 +5,6 @@ import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.volan.commons.test.TestIdentity;
-import com.volan.garage.testing.CatalogStandIn;
 import io.quarkus.test.common.WithTestResource;
 import io.quarkus.test.junit.QuarkusTest;
 import java.util.Map;
@@ -16,7 +15,6 @@ import org.junit.jupiter.params.provider.ValueSource;
 /** As in every environment for now: none of the values of Google is set. */
 @QuarkusTest
 @WithTestResource(TestIdentity.class)
-@WithTestResource(CatalogStandIn.class)
 class AlertSettingsResourceTest {
 
   static final String ALERT_SETTINGS = "/garage/v1/alert-settings";

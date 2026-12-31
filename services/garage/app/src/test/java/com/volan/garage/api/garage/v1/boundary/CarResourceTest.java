@@ -27,7 +27,6 @@ import com.volan.commons.error.ConflictException;
 import com.volan.commons.error.NotFoundException;
 import com.volan.commons.test.TestIdentity;
 import com.volan.garage.bm.car.boundary.CarBF;
-import com.volan.garage.testing.CatalogStandIn;
 import com.volan.garage.testing.Database;
 import com.volan.testdata.NewCar;
 import com.volan.testdata.TestData;
@@ -61,7 +60,6 @@ import org.junit.jupiter.params.provider.ValueSource;
 /** The whole service, with a real PostgreSQL, the real scripts and signed tokens. */
 @QuarkusTest
 @WithTestResource(TestIdentity.class)
-@WithTestResource(CatalogStandIn.class)
 class CarResourceTest {
 
   private static final Instant NEW_YEARS_EVE = Instant.parse("2026-12-31T23:59:59Z");
@@ -667,6 +665,30 @@ class CarResourceTest {
     change(given(), car, FULL).statusCode(401);
     archive(given(), car).statusCode(401);
     restore(given(), car).statusCode(401);
+  }
+
+  @Test
+  void aTokenForAnotherSystemIsNotEnough() {
+    final String token = TestIdentity.tokenFor("other-system", "anna", "member");
+
+    given().auth().oauth2(token).get(CARS).then().statusCode(401);
+  }
+
+  @Test
+  void anUnreadableBodyIsTheFaultOfTheCaller() {
+    member("anna")
+        .contentType(ContentType.JSON)
+        .header("Idempotency-Key", "click-0001")
+        .body("{\"name\":")
+        .post(CARS)
+        .then()
+        .statusCode(400);
+  }
+
+  @Test
+  void theServiceSaysThatItIsReady() {
+    given().get("/health/ready").then().statusCode(200).body("status", is("UP"));
+    given().get("/health/live").then().statusCode(200).body("status", is("UP"));
   }
 
   @ParameterizedTest

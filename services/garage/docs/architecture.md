@@ -1,6 +1,6 @@
 # Architecture
 
-People add their cars here, see them in a list, open one, change it, and archive it when it is sold. Beside them the example of the blueprint is still there until a later ticket: orders are placed, shown and cancelled, with prices from the catalog and news about parcels from a queue. Every change of a car or an order is told to the other services.
+People add their cars here, see them in a list, open one, change it, and archive it when it is sold. Every change of a car is told to the other services.
 
 A car belongs to the claim `sub` of the token, because a name or an address can change. Only the role `member` has cars, and nobody sees those of others.
 
@@ -12,47 +12,26 @@ An app can also tell which phones a person uses, and the address at which Google
 
 ```mermaid
 flowchart LR
-  customer([Customer]) -->|REST orders-v1| app
   member([Member]) -->|REST garage-v1| app
-  app[garage] -->|price| catalog[catalog]
-  app --> db[(PostgreSQL)]
-  app -->|OrderPlaced, OrderCancelled, OrderShipped, CarAdded, CarChanged, CarArchived, CarRestored| topic{{events topic}}
-  queue{{shipments queue}} -->|ShipmentDispatched| app
-  queue -.->|after 5 tries| dead{{dead letter queue}}
+  app[garage] --> db[(PostgreSQL)]
+  app -->|CarAdded, CarChanged, CarArchived, CarRestored| topic{{events topic}}
 ```
 
-The 5 tries are the default of `iac/modules/queue`; `localdeployment/local.mjs` makes its queues with 3.
+The service reads no queue, and it has no switches: the file of `feature-flags` is mounted for the first one that needs it.
 
-## The life of an order
-
-```mermaid
-stateDiagram-v2
-  [*] --> PLACED
-  PLACED --> SHIPPED: ShipmentDispatched
-  PLACED --> CANCELLED: cancellation
-```
-
-A parcel for a cancelled order cannot be handled by a machine: its message ends in the dead letter queue, and a person decides. An alarm says so. When the reason is repaired, this sends the messages again:
-
-```shell
-aws sqs start-message-move-task --source-arn <address of the dead letter queue>
-```
-
-## What happens when an order is placed
+## What happens when a car is added
 
 ```mermaid
 sequenceDiagram
-  participant C as Customer
-  participant R as OrderResource
-  participant F as OrderBF
-  participant P as catalog
+  participant M as Member
+  participant R as CarResource
+  participant F as CarBF
   participant D as PostgreSQL
   participant T as events topic
-  C->>R: POST /orders (Idempotency-Key)
-  R->>F: place
-  F->>P: price, outside of any transaction
-  F->>D: one transaction: order + event
-  F-->>C: 201
+  M->>R: POST /garage/v1/cars (Idempotency-Key)
+  R->>F: add
+  F->>D: one transaction: car + event
+  F-->>M: 201
   Note over D,T: within a second
   D->>T: the sender takes waiting events in order
 ```
@@ -68,8 +47,7 @@ sequenceDiagram
 | `localdeployment` | How it runs on one computer |
 | `test-base` | What the tests from outside share |
 | `api-garage-v1-test` | The contract for cars and the smoke test, against a running service |
-| `api-orders-v1-test` | The same for the orders of the example |
 | `system-integration-test` | Whole scenarios, and what happens when a part is away |
-| `load-test` | The speed target, for cars and for the orders of the example |
+| `load-test` | The speed target |
 
 The rules for packages are in [structure](../../../docs/blueprint/rules/structure.md).

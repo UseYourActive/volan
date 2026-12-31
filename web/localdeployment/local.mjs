@@ -1,4 +1,4 @@
-// The client on this computer, without any service: the sign-in, the cars and the orders are played.
+// The client on this computer, without any service: the sign-in and the cars are played.
 //   node localdeployment/local.mjs dev      the pages with every change at once: http://127.0.0.1:4200/app/   (npm start)
 //   node localdeployment/local.mjs image    the real image, as it will run:      http://127.0.0.1:4201/app/   (needs Docker)
 //   node localdeployment/local.mjs stop     removes a container that stayed, which happens on Windows after the browser tests
@@ -10,7 +10,6 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { garage } from './stand-ins/garage.mjs';
 import { login } from './stand-ins/login.mjs';
-import { orders } from './stand-ins/orders.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
@@ -52,7 +51,7 @@ async function up(command) {
   const reports = [];
   login({ key, address: `http://127.0.0.1:${PORTS.login}` }).listen(PORTS.login, '127.0.0.1');
   // The image reaches it over the network of Docker, so not only on 127.0.0.1
-  front({ '/orders/': orders(join(here, 'stand-ins', 'orders.jsonl')), '/garage/': garage() }, reports).listen(PORTS.front);
+  front({ '/garage/': garage() }, reports).listen(PORTS.front);
 
   if (command === 'dev') {
     const child = spawn(process.execPath, [join(root, 'node_modules/@angular/cli/bin/ng.js'), 'serve'], { cwd: root, stdio: 'inherit' });

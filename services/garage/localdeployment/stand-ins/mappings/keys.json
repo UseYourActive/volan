@@ -1,0 +1,5 @@
+{
+  "mappings": [
+    {"request":{"method":"GET","urlPath":"/keys"},"response":{"status":200,"headers":{"Content-Type":"application/json"},"bodyFileName":"keys.json"}}
+  ]
+}

@@ -1,17 +1,3 @@
 {
-  "flags": {
-    "order-cancellation": {
-      "state": "ENABLED",
-      "variants": {
-        "on": true,
-        "off": false
-      },
-      "defaultVariant": "on",
-      "metadata": {
-        "purpose": "Customers can cancel an order. Off only when cancelling does damage",
-        "ticket": "volan#1",
-        "kind": "permanent"
-      }
-    }
-  }
+  "flags": {}
 }
