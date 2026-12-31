@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T01:44:43.178Z",
+  "at": "2026-12-31T01:45:35.917Z",
   "limit": null,
   "tickets": [
     {
@@ -96,11 +96,11 @@
       "repo": "volan",
       "issue": 38,
       "title": "Keycloak gives the tokens that volan accepts",
-      "kind": "pr",
-      "reason": "PR #89 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,89,null,null,null,null,null]",
-      "since": "2026-12-31T01:43:51.629Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T01:45:35.917Z"
     },
     {
       "repo": "volan",
@@ -116,11 +116,13 @@
       "repo": "volan",
       "issue": 40,
       "title": "The client leads to Google and says who may come in",
-      "kind": "next",
-      "reason": "next: frontend-developer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,104,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T01:44:43.178Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #104",
+      "also": [
+        "PR #104 is being changed"
+      ],
+      "state": "[\"running\",null,null,104,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T01:45:35.917Z"
     },
     {
       "repo": "volan",
