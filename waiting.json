@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:22:27.443Z",
+  "at": "2026-12-31T06:23:19.414Z",
   "limit": null,
   "tickets": [
     {
@@ -7,13 +7,12 @@
       "issue": 31,
       "title": "Archive a car and bring it back",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #182",
+      "reason": "running: ui-tester on PR #182",
       "also": [
-        "next: ui-tester starts for a review",
-        "no free place for its next run for a review"
+        "next: designer starts for a review"
       ],
-      "state": "[\"running\",null,null,182,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T06:20:50.940Z"
+      "state": "[\"running\",null,null,182,null,null,null,\"ui-tester\",null]",
+      "since": "2026-12-31T06:23:19.414Z"
     },
     {
       "repo": "volan",
