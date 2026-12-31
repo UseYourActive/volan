@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T09:15:52.524Z",
+  "at": "2026-12-31T09:26:10.747Z",
   "limit": null,
   "tickets": [
     {
@@ -188,15 +188,15 @@
       "repo": "volan",
       "issue": 57,
       "title": "Install the client on the home screen",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: examiner starts for a review",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,209,null,null,null,null,null]",
-      "since": "2026-12-31T09:15:02.149Z"
+      "state": "[\"next\",null,null,209,null,null,null,\"examiner\",\"run\"]",
+      "since": "2026-12-31T09:26:10.747Z"
     },
     {
       "repo": "volan",
