@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T11:48:31.595Z",
+  "at": "2026-12-31T11:49:29.995Z",
   "limit": null,
   "tickets": [
     {
@@ -411,13 +411,11 @@
       "repo": "volan",
       "issue": 153,
       "title": "Values of Google that come later reach the Keycloak on the laptop",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #240",
-      "also": [
-        "PR #240 is being changed"
-      ],
-      "state": "[\"running\",null,null,240,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T11:36:32.359Z"
+      "kind": "next",
+      "reason": "next: platform-engineer starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,240,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T11:49:29.995Z"
     },
     {
       "repo": "volan",
