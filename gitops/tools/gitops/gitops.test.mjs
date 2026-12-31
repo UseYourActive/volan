@@ -20,7 +20,7 @@ function copy() {
   const dir = join(top, 'gitops');
   // In a repository of the whole project the services stand next to this folder
   for (const e of ['test', 'prod']) mkdirSync(join(top, 'services/orders/assembly-kubernetes/overlays', e), { recursive: true });
-  for (const path of ['apps', 'bootstrap', 'secrets', 'monitoring']) cpSync(join(root, path), join(dir, path), { recursive: true });
+  for (const path of ['apps', 'bootstrap', 'secrets', 'monitoring', 'sign-in']) cpSync(join(root, path), join(dir, path), { recursive: true });
   // What this project runs by now is not part of any test
   for (const e of ['local', 'test', 'prod']) for (const s of services(dir, e)) rmSync(join(dir, 'apps', e, `${s}.yaml`));
   return dir;
@@ -91,6 +91,12 @@ test('a secret that can be read is refused', () => {
   const dir = copy();
   writeFileSync(join(dir, 'secrets/test/db.yaml'), secret('shop-test', 'db', { password: 'x' }));
   assert.match(run(dir).join(), /not encrypted/);
+});
+
+test('a sign-in that cannot be built is found', () => {
+  const dir = copy();
+  rmSync(join(dir, 'sign-in/base/realm-volan.json'));
+  assert.match(run(dir).join(), /sign-in\/overlays\/local: cannot be built/);
 });
 
 test('keys are written the way age does it', () => {

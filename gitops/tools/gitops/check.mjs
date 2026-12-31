@@ -47,8 +47,11 @@ export function run(root) {
       say(`secrets/${e}/${f}`, !/^sops:$/m.test(content) && 'is not encrypted: use tools/gitops/secret.mjs');
       say(`secrets/${e}/${f}`, foreign(e, content));
     }
-    const built = spawnSync('kubectl', ['kustomize', `monitoring/overlays/${e}`], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-    say(`monitoring/overlays/${e}`, built.status !== 0 && `cannot be built: ${(built.error?.message ?? built.stderr).trim().slice(0, 300)}`);
+    // Not every environment has an overlay for the sign-in yet.
+    for (const path of [`monitoring/overlays/${e}`, `sign-in/overlays/${e}`].filter((x) => x.startsWith('monitoring/') || existsSync(join(root, x)))) {
+      const built = spawnSync('kubectl', ['kustomize', path], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+      say(path, built.status !== 0 && `cannot be built: ${(built.error?.message ?? built.stderr).trim().slice(0, 300)}`);
+    }
   }
   for (const s of services(root, 'prod')) if (!services(root, 'test').includes(s)) say(`apps/prod/${s}.yaml`, 'does not run in test');
   return problems;
