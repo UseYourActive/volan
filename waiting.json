@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:18:40.820Z",
+  "at": "2026-12-31T02:19:53.653Z",
   "limit": null,
   "tickets": [
     {
@@ -7,10 +7,10 @@
       "issue": 29,
       "title": "Add a car and see it in the list",
       "kind": "same-file",
-      "reason": "same file as PR #121: `web/package.json`",
+      "reason": "same file as PR #126: `web/localdeployment/stand-ins/login.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/package.json\",121,null,null,null,null,null]",
-      "since": "2026-12-31T02:14:41.921Z"
+      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/login.mjs\",126,null,null,null,null,null]",
+      "since": "2026-12-31T02:19:53.653Z"
     },
     {
       "repo": "volan",
@@ -96,21 +96,25 @@
       "repo": "volan",
       "issue": 39,
       "title": "Only invited people get in",
-      "kind": "running",
-      "reason": "running: platform-engineer",
+      "kind": "pr",
+      "reason": "PR #126 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T01:53:32.358Z"
+      "state": "[\"pr\",\"checks\",null,126,null,null,null,null,null]",
+      "since": "2026-12-31T02:19:53.653Z"
     },
     {
       "repo": "volan",
       "issue": 40,
       "title": "The client leads to Google and says who may come in",
-      "kind": "pr",
-      "reason": "PR #104 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,104,null,null,null,null,null]",
-      "since": "2026-12-31T02:16:19.024Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"next\",null,null,104,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T02:19:53.653Z"
     },
     {
       "repo": "volan",
@@ -277,10 +281,10 @@
       "issue": 62,
       "title": "The empty Android app with its checks",
       "kind": "same-file",
-      "reason": "same file as PR #124: `.github/dependabot.yml`",
+      "reason": "same file as PR #126: `tools/ci/changed-parts.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\".github/dependabot.yml\",124,null,null,null,null,null]",
-      "since": "2026-12-31T02:17:46.827Z"
+      "state": "[\"same-file\",null,\"tools/ci/changed-parts.mjs\",126,null,null,null,null,null]",
+      "since": "2026-12-31T02:19:53.653Z"
     },
     {
       "repo": "volan",
@@ -347,10 +351,10 @@
       "issue": 69,
       "title": "The played sign-in also serves the app",
       "kind": "same-file",
-      "reason": "same file as ticket #39: `web/localdeployment/stand-ins/login.mjs`",
+      "reason": "same file as PR #126: `web/localdeployment/stand-ins/login.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/login.mjs\",null,39,null,null,null,null]",
-      "since": "2026-12-31T01:52:44.095Z"
+      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/login.mjs\",126,null,null,null,null,null]",
+      "since": "2026-12-31T02:19:53.653Z"
     },
     {
       "repo": "volan",
@@ -546,11 +550,11 @@
       "repo": "volan",
       "issue": 93,
       "title": "Draw the diagrams of the site without the abandoned mermaid plugin",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for the ticket writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T01:27:12.733Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T02:19:53.653Z"
     },
     {
       "repo": "volan",
@@ -586,13 +590,13 @@
       "repo": "volan",
       "issue": 102,
       "title": "[deps] Hold Quarkus 4 until it is a long-term version; take security patch 3.40.2.1 now",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #124",
       "also": [
-        "no free place for its next run for a review"
+        "next: security-reviewer starts for a review"
       ],
-      "state": "[\"next\",null,null,124,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T02:18:40.820Z"
+      "state": "[\"running\",null,null,124,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T02:19:53.653Z"
     },
     {
       "repo": "volan",
@@ -721,10 +725,30 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "same-file",
-      "reason": "same file as PR #124: `.github/dependabot.yml`",
+      "reason": "same file as PR #126: `gitops/tools/sign-in/try.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\".github/dependabot.yml\",124,null,null,null,null,null]",
-      "since": "2026-12-31T02:18:40.820Z"
+      "state": "[\"same-file\",null,\"gitops/tools/sign-in/try.mjs\",126,null,null,null,null,null]",
+      "since": "2026-12-31T02:19:53.653Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 127,
+      "title": "Somebody who is refused stays on the page of Keycloak: correct #40, or lead them back to the client",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T02:19:53.653Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 128,
+      "title": "Values of Google that come later have to reach a realm that is there already",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T02:19:53.653Z"
     }
   ]
 }
