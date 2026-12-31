@@ -8,6 +8,8 @@ import { pathToFileURL } from 'node:url';
 const JAVA = ['library', 'test-data', 'business-service'];
 /** At the top: whatever is no document belongs to the agents and their tools. */
 const SITE = /^(docs\/|\.vitepress\/|tools\/site\/|package(-lock)?\.json$|project\.json$)/;
+/** Plays Google when gitops tries the sign-in (gitops/tools/sign-in/try.mjs). */
+const PLAYED_SIGN_IN = 'web/localdeployment/stand-ins/login.mjs';
 
 /**
  * @param {string[]} files changed paths
@@ -23,6 +25,7 @@ export function partsFor(files, parts) {
     const pipeline = /^\.github\/workflows\/build-(.+)\.yml$/.exec(file)?.[1];
     if (part) {
       add((p) => p === part);
+      if (file === PLAYED_SIGN_IN) add((p) => p.kind === 'gitops');
       // Built from what stands here, so whoever uses it is built again
       const from = JAVA.indexOf(part.kind);
       if (part.kind !== 'business-service' && from >= 0) add((p) => JAVA.indexOf(p.kind) > from);
