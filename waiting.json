@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T03:21:32.137Z",
+  "at": "2026-12-31T03:26:00.941Z",
   "limit": null,
   "tickets": [
     {
@@ -99,10 +99,10 @@
       "issue": 41,
       "title": "Start the whole project with Keycloak",
       "kind": "waits-for",
-      "reason": "waits for ticket #29",
+      "reason": "waits for ticket #29, #150",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[29],null,null,null]",
-      "since": "2026-12-31T02:42:18.936Z"
+      "state": "[\"waits-for\",null,null,null,null,[29,150],null,null,null]",
+      "since": "2026-12-31T03:26:00.941Z"
     },
     {
       "repo": "volan",
@@ -710,6 +710,16 @@
       "also": [],
       "state": "[\"same-file\",null,\".github/dependabot.yml\",142,null,null,null,null,null]",
       "since": "2026-12-31T03:08:15.597Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 150,
+      "title": "Somebody who is refused gets from the page of Keycloak back to Volan, in their language",
+      "kind": "same-file",
+      "reason": "same file as PR #148: `web/src/app/core/texts/en.ts`",
+      "also": [],
+      "state": "[\"same-file\",null,\"web/src/app/core/texts/en.ts\",148,null,null,null,null,null]",
+      "since": "2026-12-31T03:26:00.941Z"
     }
   ]
 }
