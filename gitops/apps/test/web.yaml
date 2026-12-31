@@ -8,11 +8,11 @@ spec:
   project: services
   source:
     repoURL: https://github.com/UseYourActive/volan
-    targetRevision: e9de80c853b3100f668eeae2dcf5cfd1a6ba3b6d
+    targetRevision: dc01f43930a1599cc943b35051ec5a3be6d3bf98
     path: web/assembly-kubernetes/overlays/test
     kustomize:
       images:
-        - app=ghcr.io/useyouractive/volan-web:e9de80c853b3100f668eeae2dcf5cfd1a6ba3b6d@sha256:14162c2fabd921c141ed6de54d8af2a695027ade85a4bf53587e9c071f63433a
+        - app=ghcr.io/useyouractive/volan-web:dc01f43930a1599cc943b35051ec5a3be6d3bf98@sha256:2f1f918c96a350ee78073bf17f0541a97d6a48989fde9d8677e5381f7b02010a
   destination: { server: "https://kubernetes.default.svc", namespace: volan-test }
   syncPolicy:
     automated: { prune: true, selfHeal: true }
