@@ -42,7 +42,7 @@ Fill this in first; everything below follows from it.
 | Name | For |
 | --- | --- |
 | `headline-medium` | The title of a page, one per page |
-| `title-large` | The name of the application |
+| `title-large` | The name of the application, the heading of a section of a page |
 | `title-small` | The head of a table, the name of a value |
 | `body-large` | Everything else |
 

@@ -112,6 +112,45 @@ test('pictures of one car and its form', async ({ page }, info) => {
   await take('edit-car-wrong-bg');
 });
 
+test('pictures of the papers of a car', async ({ page }, info) => {
+  const take = (name: string, fullPage = false) =>
+    page.screenshot({
+      path: `test-results/pictures/${name}-${info.project.name}.png`,
+      animations: 'disabled',
+      fullPage,
+    });
+  await signIn(page, 'Anna', 'cars');
+  await page
+    .getByRole('link', { name: /^Old van/ })
+    .first()
+    .click();
+  await expect(page.getByRole('link', { name: 'Renew the inspection' })).toBeVisible();
+  await take('papers');
+  await page.getByText('Earlier papers (3)').click();
+  await expect(page.getByText('3 papers', { exact: true })).toBeVisible();
+  await take('papers-earlier', true);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('papers-earlier-dark', true);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.getByLabel('Language').selectOption('Български');
+  await take('papers-earlier-bg', true);
+  await page.getByLabel('Език').selectOption('English');
+  await page.getByRole('link', { name: 'Renew the insurance' }).click();
+  await expect(page.getByLabel('Last day')).toBeVisible();
+  await take('renew-paper');
+  await page.getByLabel('Last day').fill('2020-01-01');
+  await page.getByRole('button', { name: 'Add the paper' }).click();
+  await expect(page.getByText(/or a later day/)).toBeVisible();
+  await take('renew-paper-wrong');
+  await page.getByRole('link', { name: 'Back to the car' }).click();
+  await page.getByRole('link', { name: 'Insurance', exact: true }).click();
+  await expect(page.getByLabel('Note')).toHaveValue('Paid in two parts');
+  await take('edit-paper');
+  await page.getByRole('button', { name: 'Delete the paper' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await take('delete-paper');
+});
+
 test('pictures of an archived car', async ({ page }, info) => {
   const take = (name: string) =>
     page.screenshot({ path: `test-results/pictures/${name}-${info.project.name}.png`, animations: 'disabled' });

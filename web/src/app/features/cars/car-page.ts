@@ -17,12 +17,16 @@ import { Language } from '../../core/texts/language';
 import { Confirm, type Question } from '../../shared/confirm';
 import { Loading } from '../../shared/loading';
 import { Problem } from '../../shared/problem';
-import { archive, bringBack, carInAddress, doesNotExist } from './car-in-address';
+import { doesNotExist } from '../../shared/unknown-car';
+import { PapersSection } from '../papers/papers-section';
+import { archive, bringBack, carInAddress } from './car-in-address';
+
+type Done = 'saved' | 'archived' | 'restored' | 'paperAdded' | 'paperDeleted';
 
 /** Everything known about one car. An archived one can only be read, until it is brought back. */
 @Component({
   selector: 'app-car-page',
-  imports: [Loading, MatButtonModule, Problem, RouterLink],
+  imports: [Loading, MatButtonModule, PapersSection, Problem, RouterLink],
   templateUrl: './car-page.html',
   styleUrl: './car-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -54,8 +58,8 @@ export default class CarPage {
     ].filter((fact) => fact.value);
   });
   // These belong to this car and are forgotten when the address names another one
-  /** What was done with the car a moment ago. */
-  protected readonly done = linkedSignal<string, 'saved' | 'archived' | 'restored' | undefined>({
+  /** What was done with the car or its papers a moment ago. */
+  protected readonly done = linkedSignal<string, Done | undefined>({
     source: this.carId,
     computation: () => undefined,
   });
@@ -64,8 +68,12 @@ export default class CarPage {
 
   constructor() {
     // It comes with the way here and not with the address or the history, so a reload does not say it again
-    const { saved } = (inject(Router).currentNavigation()?.extras.info ?? {}) as { saved?: boolean };
-    if (saved) afterNextRender(() => this.done.set('saved'));
+    const { saved, paper } = (inject(Router).currentNavigation()?.extras.info ?? {}) as {
+      saved?: boolean;
+      paper?: 'paperAdded' | 'paperDeleted';
+    };
+    const done = saved ? 'saved' : paper;
+    if (done) afterNextRender(() => this.done.set(done));
   }
 
   protected async archiveOrBringBack({ carId, archivedAt }: Car): Promise<void> {
