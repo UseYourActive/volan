@@ -7,4 +7,4 @@ import java.util.List;
  *
  * @param nextAfter where the next page starts, null on the last one
  */
-public record OrderPage(List<Order> orders, Long nextAfter) {}
+public record OrderPageDO(List<OrderBE> orders, Long nextAfter) {}

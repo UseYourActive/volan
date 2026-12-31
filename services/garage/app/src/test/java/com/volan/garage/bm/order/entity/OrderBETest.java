@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-class OrderTest {
+class OrderBETest {
 
   @ParameterizedTest
   @CsvSource({
@@ -27,7 +27,7 @@ class OrderTest {
   })
   void onlyTheseStepsAreAllowed(
       final OrderStatus from, final OrderStatus to, final boolean allowed) {
-    final Order order = order(from);
+    final OrderBE order = order(from);
 
     if (allowed) {
       assertThat(order.become(to).status()).isEqualTo(to);
@@ -43,19 +43,19 @@ class OrderTest {
 
   @Test
   void onlyTheCustomerAndSupportSeeAnOrder() {
-    final Order order = order(OrderStatus.PLACED);
+    final OrderBE order = order(OrderStatus.PLACED);
 
-    assertThat(new Requester("anna", false).maySee(order)).isTrue();
-    assertThat(new Requester("boris", false).maySee(order)).isFalse();
-    assertThat(new Requester("olga", true).maySee(order)).isTrue();
+    assertThat(new RequesterDO("anna", false).maySee(order)).isTrue();
+    assertThat(new RequesterDO("boris", false).maySee(order)).isFalse();
+    assertThat(new RequesterDO("olga", true).maySee(order)).isTrue();
   }
 
-  private static Order order(final OrderStatus status) {
-    return new Order(
+  private static OrderBE order(final OrderStatus status) {
+    return new OrderBE(
         UUID.randomUUID(),
         "anna",
         status,
         Instant.EPOCH,
-        List.of(new OrderItem("TEA-0001", 2, 499), new OrderItem("CUP-0001", 1, 1000)));
+        List.of(new OrderItemBE("TEA-0001", 2, 499), new OrderItemBE("CUP-0001", 1, 1000)));
   }
 }

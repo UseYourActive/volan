@@ -82,7 +82,11 @@ export function plan(now) {
   }
   if (kinds.includes('documentation') && !now.pages) {
     if (now.private) notes.push('is private: its site is not published; `npm start` there shows it');
-    else add('the site is published by the workflow "Site"', 'POST', '/pages', { build_type: 'workflow' });
+    else {
+      add('the site is published by the workflow "Site"', 'POST', '/pages', { build_type: 'workflow' });
+      // The first push started it before there was a place to publish to.
+      if (!now.empty) add('the site is published for the first time', 'POST', '/actions/workflows/site.yml/dispatches', { ref: now.settings.default_branch ?? 'main' });
+    }
   }
   if (kinds.includes('devtools')) {
     if (now.private) notes.push('is private: GitHub offers no wait timer there, so the pulse beats only while something happens (at most every 30 minutes); after a quiet time wake it with Actions → Pulse → Run workflow');

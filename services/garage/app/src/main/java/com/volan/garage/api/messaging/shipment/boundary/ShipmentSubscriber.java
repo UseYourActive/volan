@@ -2,7 +2,7 @@ package com.volan.garage.api.messaging.shipment.boundary;
 
 import com.volan.commons.messaging.EventEnvelope;
 import com.volan.commons.messaging.QueueListeners;
-import com.volan.garage.bm.order.boundary.OrderFacade;
+import com.volan.garage.bm.order.boundary.OrderBF;
 import io.quarkus.runtime.StartupEvent;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.event.Observes;
@@ -17,11 +17,11 @@ public class ShipmentSubscriber {
   private static final String DISPATCHED = "ShipmentDispatched";
 
   private final QueueListeners listeners;
-  private final OrderFacade orders;
+  private final OrderBF orders;
   private final ShipmentsConfig config;
 
   public ShipmentSubscriber(
-      final QueueListeners listeners, final OrderFacade orders, final ShipmentsConfig config) {
+      final QueueListeners listeners, final OrderBF orders, final ShipmentsConfig config) {
     this.listeners = listeners;
     this.orders = orders;
     this.config = config;

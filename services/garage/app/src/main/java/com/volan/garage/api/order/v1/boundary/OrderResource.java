@@ -2,9 +2,10 @@ package com.volan.garage.api.order.v1.boundary;
 
 import com.volan.commons.web.Audited;
 import com.volan.commons.web.Status;
-import com.volan.garage.bm.order.boundary.OrderFacade;
-import com.volan.garage.bm.order.entity.OrderRequest;
-import com.volan.garage.bm.order.entity.Requester;
+import com.volan.garage.bm.order.boundary.OrderBF;
+import com.volan.garage.bm.order.entity.OrderBE;
+import com.volan.garage.bm.order.entity.OrderRequestDO;
+import com.volan.garage.bm.order.entity.RequesterDO;
 import com.volan.garage.generated.contract.orders.v1.OrdersApi;
 import com.volan.garage.generated.contract.orders.v1.model.Order;
 import com.volan.garage.generated.contract.orders.v1.model.OrderItem;
@@ -27,14 +28,12 @@ public class OrderResource implements OrdersApi {
 
   private static final String SUPPORT = "support";
 
-  private final OrderFacade orders;
+  private final OrderBF orders;
   private final SecurityIdentity identity;
   private final HttpServerResponse response;
 
   public OrderResource(
-      final OrderFacade orders,
-      final SecurityIdentity identity,
-      final HttpServerResponse response) {
+      final OrderBF orders, final SecurityIdentity identity, final HttpServerResponse response) {
     this.orders = orders;
     this.identity = identity;
     this.response = response;
@@ -46,11 +45,11 @@ public class OrderResource implements OrdersApi {
   public Order placeOrder(final String idempotencyKey, final PlaceOrder request) {
     final var order =
         orders.place(
-            new OrderRequest(
+            new OrderRequestDO(
                 requester().userId(),
                 idempotencyKey,
                 request.getItems().stream()
-                    .map(item -> new OrderRequest.Line(item.getSku(), item.getQuantity()))
+                    .map(item -> new OrderRequestDO.Line(item.getSku(), item.getQuantity()))
                     .toList()));
     response.putHeader(HttpHeaders.LOCATION, PATH + "/" + order.id());
     return toContract(order);
@@ -75,11 +74,11 @@ public class OrderResource implements OrdersApi {
     return toContract(orders.cancel(orderId, requester()));
   }
 
-  private Requester requester() {
-    return new Requester(identity.getPrincipal().getName(), identity.hasRole(SUPPORT));
+  private RequesterDO requester() {
+    return new RequesterDO(identity.getPrincipal().getName(), identity.hasRole(SUPPORT));
   }
 
-  private static Order toContract(final com.volan.garage.bm.order.entity.Order order) {
+  private static Order toContract(final OrderBE order) {
     return new Order()
         .orderId(order.id())
         .customerId(order.customerId())
