@@ -1,0 +1,17 @@
+# Written by tools/gitops/app.mjs
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: api-gateway
+  namespace: argocd
+spec:
+  project: services
+  source:
+    repoURL: https://github.com/UseYourActive/volan
+    targetRevision: 3bcca0bbb66bc5b323550e9079092d9bbe2bf153
+    path: api-gateway/assembly-kubernetes/overlays/test
+  destination: { server: "https://kubernetes.default.svc", namespace: volan-test }
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: [CreateNamespace=true, ServerSideApply=true]
+    retry: { limit: 5 }
