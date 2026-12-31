@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:19:50.527Z",
+  "at": "2026-12-31T17:20:48.643Z",
   "limit": null,
   "tickets": [
     {
@@ -338,14 +338,13 @@
       "repo": "volan",
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #315",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
       "also": [
-        "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,315,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T17:18:22.730Z"
+      "state": "[\"no-free-place\",null,null,315,null,null,null,null,null]",
+      "since": "2026-12-31T17:20:48.643Z"
     },
     {
       "repo": "volan",
@@ -394,8 +393,7 @@
       "kind": "running",
       "reason": "running: code-reviewer on PR #309",
       "also": [
-        "no free place for its next run for a review",
-        "no free place for its next run for a review"
+        "next: examiner starts for a review"
       ],
       "state": "[\"running\",null,null,309,null,null,null,\"code-reviewer\",null]",
       "since": "2026-12-31T17:19:05.842Z"
@@ -694,11 +692,11 @@
       "repo": "volan",
       "issue": 334,
       "title": "One car for several people",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for the ticket writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T16:55:27.819Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T17:20:48.643Z"
     },
     {
       "repo": "volan",
