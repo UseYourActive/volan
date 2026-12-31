@@ -89,7 +89,7 @@ class OutboxSenderTest {
     // GIVEN
     RequestId.start("complaint-4711");
     try {
-      append(NOW, "order-1");
+      append(NOW, "car-1");
     } finally {
       RequestId.end();
     }
@@ -102,11 +102,11 @@ class OutboxSenderTest {
         .containsExactly(
             new EventEnvelope(
                 db.select(Outbox.ID).from(Outbox.TABLE).fetchSingle().value1(),
-                "OrderPlaced",
-                "order-1",
+                "CarAdded",
+                "car-1",
                 NOW,
                 "complaint-4711",
-                json.valueToTree(Map.of("total", 5))));
+                json.valueToTree(Map.of("doors", 5))));
   }
 
   @Test
@@ -148,7 +148,7 @@ class OutboxSenderTest {
         .run(
             () -> {
               for (final String key : keys) {
-                outbox.append("OrderPlaced", key, Map.of("total", 5));
+                outbox.append("CarAdded", key, Map.of("doors", 5));
               }
             });
   }
