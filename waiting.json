@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T19:22:45.812Z",
+  "at": "2026-12-31T19:23:28.083Z",
   "limit": null,
   "tickets": [
     {
@@ -293,10 +293,10 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "pr",
-      "reason": "PR #385 is approved and waits to be merged; 1 ticket waits for its files",
+      "reason": "PR #385 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,385,null,null,null,null,null]",
-      "since": "2026-12-31T19:22:45.812Z"
+      "state": "[\"pr\",\"checks\",null,385,null,null,null,null,null]",
+      "since": "2026-12-31T19:23:28.083Z"
     },
     {
       "repo": "volan",
