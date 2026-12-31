@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T20:58:31.671Z",
+  "at": "2026-12-31T20:59:14.900Z",
   "limit": null,
   "tickets": [
     {
@@ -36,11 +36,13 @@
       "repo": "volan",
       "issue": 51,
       "title": "Pages for expenses and the service history",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,398,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T20:58:31.671Z"
+      "kind": "running",
+      "reason": "running: designer on PR #398",
+      "also": [
+        "PR #398 is being changed"
+      ],
+      "state": "[\"running\",null,null,398,null,null,null,\"designer\",null]",
+      "since": "2026-12-31T20:59:14.900Z"
     },
     {
       "repo": "volan",
@@ -77,10 +79,10 @@
       "issue": 68,
       "title": "Keycloak knows the app",
       "kind": "pr",
-      "reason": "PR #390 is approved and waits to be merged; 1 ticket waits for its files",
+      "reason": "PR #390 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,390,null,null,null,null,null]",
-      "since": "2026-12-31T20:58:31.671Z"
+      "state": "[\"pr\",\"checks\",null,390,null,null,null,null,null]",
+      "since": "2026-12-31T20:59:14.900Z"
     },
     {
       "repo": "volan",
