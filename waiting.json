@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:53:29.713Z",
+  "at": "2026-12-31T17:54:11.027Z",
   "limit": null,
   "tickets": [
     {
@@ -288,21 +288,21 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "same-file",
-      "reason": "same file as ticket #270: `tools/ci/changed-parts.mjs`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/ci/changed-parts.mjs\",null,270,null,null,null,null]",
-      "since": "2026-12-31T17:53:29.713Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T17:54:11.027Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "same-file",
-      "reason": "same file as ticket #55: `services/garage/assembly-kubernetes/base/deployment.yaml`",
+      "reason": "same file as ticket #328: `tools/checks/service.test.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/base/deployment.yaml\",null,55,null,null,null,null]",
-      "since": "2026-12-31T17:53:29.713Z"
+      "state": "[\"same-file\",null,\"tools/checks/service.test.mjs\",null,328,null,null,null,null]",
+      "since": "2026-12-31T17:54:11.027Z"
     },
     {
       "repo": "volan",
@@ -328,21 +328,21 @@
       "repo": "volan",
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
-      "kind": "same-file",
-      "reason": "same file as ticket #244: `web/e2e/frame.spec.ts`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"web/e2e/frame.spec.ts\",null,244,null,null,null,null]",
-      "since": "2026-12-31T17:53:29.713Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T17:54:11.027Z"
     },
     {
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
-      "kind": "same-file",
-      "reason": "same file as ticket #55: `services/garage/app/pom.xml`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/pom.xml\",null,55,null,null,null,null]",
-      "since": "2026-12-31T17:53:29.713Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T17:54:11.027Z"
     },
     {
       "repo": "volan",
@@ -638,11 +638,11 @@
       "repo": "volan",
       "issue": 328,
       "title": "Fix SonarQube rule javascript:S2970: Complete this assertion; 'expect' doesn't assert anything by itself.",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T17:53:29.713Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T17:54:11.027Z"
     },
     {
       "repo": "volan",
