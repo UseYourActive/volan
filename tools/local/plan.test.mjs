@@ -3,7 +3,9 @@ import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
-import { changed, placeOf, repositories, standIns, tight, unready, unwell } from './plan.mjs';
+import {
+  changed, chosenSignIn, googleOf, keycloakDatabase, keycloakSecrets, placeOf, repositories, signInFiles, signInOf, standIns, tight, unready, unwell, without,
+} from './plan.mjs';
 
 const project = [
   { name: 'my-shop-devtools', kind: 'devtools' }, { name: 'my-shop-documentation', kind: 'documentation' }, { name: 'my-shop-gitops', kind: 'gitops' },
@@ -74,4 +76,88 @@ test('the cluster does not start on a disk that it would fill', () => {
   const GB = 1024 ** 3;
   assert.deepEqual(tight([{ place: 'D:', free: 15 * GB }]), []);
   assert.deepEqual(tight([{ place: 'C:', free: 1.8 * GB }]), ['C: has only 1.8 GB free, and 15 are needed']);
+});
+
+test('the sign-in is the played one, until somebody chooses; then it is remembered', () => {
+  assert.equal(chosenSignIn([], undefined), 'played');
+  assert.equal(chosenSignIn(['--sign-in', 'keycloak'], undefined), 'keycloak');
+  assert.equal(chosenSignIn([], 'keycloak'), 'keycloak');
+  assert.equal(chosenSignIn(['--sign-in', 'played'], 'keycloak'), 'played');
+  for (const wrong of [['--sign-in'], ['--sign-in', 'google'], ['keycloak'], ['--sign-in', 'keycloak', 'more']]) assert.throws(() => chosenSignIn(wrong, undefined), /Usage/);
+});
+
+const file = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
+/** What the copies get, made from the real files. */
+const copies = (kind, address, gateway = 'http://127.0.0.1:8000') => Object.fromEntries(
+  Object.entries({ 'api-gateway': 'api-gateway', web: 'web', 'business-service': 'services/garage', gitops: 'gitops' }).flatMap(([part, folder]) =>
+    Object.entries(signInFiles({ kind: part }, signInOf(kind, address), { gateway, key: 'the key' })).map(([f, change]) => [`${folder}/${f}`, change(file(`${folder}/${f}`))])));
+const LOCAL = 'assembly-kubernetes/overlays/local';
+
+test('with the played sign-in the copies say what the repository says, except the key of this computer', () => {
+  const { 'api-gateway/keys/local.pem': key, ...others } = copies('played', 'http://127.0.0.1:8004');
+  assert.equal(key, 'the key');
+  assert.equal(Object.keys(others).length, 5);
+  const said = (f, text) => (f.endsWith('.json') ? JSON.parse(text) : text); // how JSON is indented says nothing
+  for (const [f, text] of Object.entries(others)) assert.deepEqual(said(f, text), said(f, file(f)), f);
+});
+
+test('with Keycloak the gateway, the services and the client know the same issuer', () => {
+  const written = copies('keycloak', 'http://127.0.0.1:9004', 'http://127.0.0.1:9000');
+  const issuer = 'http://127.0.0.1:9004/realms/volan';
+  assert.equal(JSON.parse(written['api-gateway/environments.json']).local.issuer, issuer);
+  assert.equal(JSON.parse(written['api-gateway/environments.json']).prod.issuer, JSON.parse(file('api-gateway/environments.json')).prod.issuer);
+  assert.deepEqual(JSON.parse(written[`web/${LOCAL}/config.json`]).signIn, { authority: issuer, clientId: 'web', provider: 'google' });
+  assert.match(written[`web/${LOCAL}/environment.conf`], /default "http:\/\/127\.0\.0\.1:9004";/);
+  const settings = written[`services/garage/${LOCAL}/settings.env`];
+  assert.ok(settings.includes(`TOKEN_ISSUER=${issuer}\n`));
+  assert.ok(settings.includes('TOKEN_KEYS_URL=http://sign-in/realms/volan/protocol/openid-connect/certs\n'));
+  assert.ok(settings.includes('DB_HOST=postgres.data\n'));
+  const addresses = written['gitops/sign-in/overlays/local/addresses.env'];
+  for (const line of ['KC_HOSTNAME=http://127.0.0.1:9004', 'WEB_ORIGIN=http://127.0.0.1:9000', 'WEB_ADDRESS=http://127.0.0.1:9000/app']) assert.ok(addresses.split('\n').includes(line), line);
+  assert.doesNotMatch(Object.values(written).join(), /local-identity|\/login\/keys/);
+});
+
+test('a file that lost the address of the sign-in is reported and not left as it is', () => {
+  const [change] = Object.entries(signInFiles({ kind: 'web' }, signInOf('keycloak', 'http://127.0.0.1:8004'), { gateway: '' })).filter(([f]) => f.endsWith('.conf')).map(([, c]) => c);
+  assert.throws(() => change('map "" $sign_in {}'), /environment\.conf/);
+});
+
+test('the values of Google are read, and a wrong file is reported without its text', () => {
+  assert.deepEqual(googleOf('{"clientId": " made-up ", "clientSecret": "hush"}'), { id: 'made-up', secret: 'hush' });
+  for (const text of ['{"clientId": "made-up", "clientSecret": hush}', '{"clientSecret": "hush"}', '{"clientId": "hush", "clientSecret": ""}', 'null', '"hush"']) {
+    assert.throws(() => googleOf(text), (error) => /google\.json/.test(error.message) && !/hush|made-up/.test(error.message), text);
+  }
+});
+
+test('Keycloak keeps the secrets it began with; without Google the provider is played', () => {
+  let n = 0;
+  const chance = () => `chance-${++n}`;
+  const google = { id: 'made-up', secret: 'hush' };
+  const first = keycloakSecrets({}, null, chance);
+  assert.deepEqual([first.played, first.late], [true, false]);
+  assert.equal(new Set([first.secrets['sign-in-db'].password, first.secrets['sign-in-invitations']['client-secret'], first.secrets['sign-in-google']['client-secret']]).size, 3);
+  assert.deepEqual(keycloakSecrets(first.secrets, null, chance), first);
+  assert.deepEqual(keycloakSecrets(first.secrets, google, chance), { ...first, late: true });
+
+  const real = keycloakSecrets({}, google, chance);
+  assert.deepEqual([real.played, real.late, real.secrets['sign-in-google']], [false, false, { 'client-id': 'made-up', 'client-secret': 'hush' }]);
+  assert.equal(keycloakSecrets(real.secrets, google, chance).late, false);
+  assert.deepEqual(keycloakSecrets(real.secrets, { ...google, secret: 'other' }, chance), { ...real, late: true });
+  assert.deepEqual(keycloakSecrets(real.secrets, null, chance), { ...real, late: true });
+});
+
+test('the database of Keycloak is made only once, and nothing foreign gets into the SQL', () => {
+  const sql = keycloakDatabase({ user: 'keycloak', password: 'a_b-c' });
+  assert.equal(sql.match(/WHERE NOT EXISTS .*\\gexec$/gm).length, 2);
+  assert.throws(() => keycloakDatabase({ user: 'keycloak', password: "x'; DROP" }), /sign-in-db/);
+});
+
+test('a hidden value does not reach the screen', () => {
+  assert.equal(without('kubectl failed: hush and made-up, hush', ['hush', 'made-up', '']), 'kubectl failed: *** and ***, ***');
+});
+
+test('the database stays when its pod goes', () => {
+  const manifest = file('tools/local/manifests/postgres.yaml');
+  assert.match(manifest, /kind: PersistentVolumeClaim\nmetadata: \{ name: postgres, namespace: data \}/);
+  assert.match(manifest, /\{ name: data, persistentVolumeClaim: \{ claimName: postgres \} \}/);
 });
