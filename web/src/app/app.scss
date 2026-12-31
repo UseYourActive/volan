@@ -3,7 +3,8 @@ header {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1) var(--space-2);
-  padding: var(--space-1) var(--space-3);
+  padding: calc(var(--space-1) + var(--covered-top)) calc(var(--space-3) + var(--covered-right)) var(--space-1)
+    calc(var(--space-3) + var(--covered-left));
   border-bottom: var(--line);
   background: var(--mat-sys-surface-container);
 }
@@ -46,13 +47,20 @@ option {
 main {
   max-width: var(--widest);
   margin: 0 auto;
-  padding: var(--space-3);
+  padding: var(--space-3) calc(var(--space-3) + var(--covered-right)) calc(var(--space-3) + var(--covered-bottom))
+    calc(var(--space-3) + var(--covered-left));
   outline: none;
 }
 
 /* The sentences of the welcome page; the pages inside have their own rules */
 main > p {
   max-width: var(--reading);
+}
+
+.home-screen {
+  display: block;
+  max-width: var(--reading);
+  margin-top: var(--space-4);
 }
 
 .opening {
@@ -64,8 +72,9 @@ main > p {
 /* Seen only when the keyboard reaches it */
 .skip {
   position: absolute;
-  inset-inline-start: var(--space-1);
-  transform: translateY(-200%);
+  top: var(--covered-top);
+  inset-inline-start: calc(var(--space-1) + var(--covered-left));
+  transform: translateY(calc(-200% - var(--covered-top)));
 
   &:focus {
     transform: none;

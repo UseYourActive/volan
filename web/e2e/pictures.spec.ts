@@ -10,6 +10,14 @@ test('pictures of every page', async ({ page }, info) => {
   await page.goto('/app/');
   await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
   await take('welcome');
+  await page.getByText('Put Volan on the home screen').click();
+  await take('home-screen-help');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('home-screen-help-dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.getByLabel('Language').selectOption('Български');
+  await take('home-screen-help-bg');
+  await page.getByLabel('Език').selectOption('English');
   await page.goto('/app/signed-in?error=access_denied');
   await expect(page.getByRole('button', { name: 'Choose another account' })).toBeVisible();
   await take('refused');

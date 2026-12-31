@@ -12,6 +12,7 @@
     "lint": "npm run -s gen && node tools/web/check.mjs && node tools/web/theme.mjs --check && prettier --check \"src/**/*.{ts,html,scss}\" \"e2e/**/*.ts\" && tsc -p tsconfig.e2e.json && eslint --max-warnings 0 src e2e playwright.config.ts",
     "test": "npm run -s gen && ng test --no-watch",
     "build": "npm run -s gen && ng build",
+    "icons": "node tools/web/icons.mjs",
     "browser": "playwright install chromium",
     "e2e": "playwright test",
     "pictures": "node -e \"process.env.PICTURES=1;require('node:child_process').execSync('npm run -s e2e -- pictures',{stdio:'inherit'})\""

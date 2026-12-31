@@ -18,5 +18,6 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | WEB-012 | A second try after a lost answer MUST NOT add a second car | `new-car-page` |
 | WEB-013 | A member MUST be able to open and change their car, and a refused change MUST keep everything typed | `cars` |
 | WEB-014 | A car MUST be archived only after a clear yes, and MUST be found among the archived cars and brought back from there | `cars` |
+| WEB-015 | A phone MUST be able to put the client on its home screen, where it opens without the bar of the browser | `frame`, `home-screen` |
 
 Before you add one, ask: can I imagine the test? If not, the sentence is not finished.

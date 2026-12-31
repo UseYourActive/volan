@@ -1,5 +1,6 @@
 # One image for every environment: what differs between them arrives as files in /etc/web.
-FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
+# Always on the platform of the machine that builds: the files are the same for every platform, and emulation is slow.
+FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
 WORKDIR /web
 COPY package.json package-lock.json ./
 # Scripts of libraries do not run: that is how a hijacked one would start
