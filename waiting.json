@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T01:01:15.468Z",
+  "at": "2026-12-31T01:02:23.249Z",
   "limit": null,
   "tickets": [
     {
@@ -7,10 +7,10 @@
       "issue": 24,
       "title": "[deps] PostgreSQL 17 to 19 in all four places, not only in the compose file",
       "kind": "pr",
-      "reason": "PR #59 is approved and waits to be merged; 1 ticket waits for its files",
+      "reason": "PR #59 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,59,null,null,null,null,null]",
-      "since": "2026-12-31T01:01:15.468Z"
+      "state": "[\"pr\",\"checks\",null,59,null,null,null,null,null]",
+      "since": "2026-12-31T01:02:23.249Z"
     },
     {
       "repo": "volan",
@@ -126,14 +126,14 @@
       "repo": "volan",
       "issue": 38,
       "title": "Keycloak gives the tokens that volan accepts",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,89,null,null,null,null,null]",
-      "since": "2026-12-31T00:53:10.673Z"
+      "state": "[\"next\",null,null,89,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T01:02:23.249Z"
     },
     {
       "repo": "volan",
@@ -290,10 +290,10 @@
       "issue": 54,
       "title": "A route may allow a larger body",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T00:53:10.673Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T01:02:23.249Z"
     },
     {
       "repo": "volan",
@@ -340,10 +340,10 @@
       "issue": 62,
       "title": "The empty Android app with its checks",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T00:53:10.673Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T01:02:23.249Z"
     },
     {
       "repo": "volan",
@@ -410,10 +410,10 @@
       "issue": 69,
       "title": "The played sign-in also serves the app",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T00:53:10.673Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T01:02:23.249Z"
     },
     {
       "repo": "volan",
@@ -640,10 +640,10 @@
       "issue": 94,
       "title": "[deps] Keep @types/node at 24 in web while Node 24.15 is supported",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T00:59:32.181Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T01:02:23.249Z"
     },
     {
       "repo": "volan",
