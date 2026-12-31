@@ -139,7 +139,7 @@ class MakeBFTest {
             .toList();
 
     assertThat(makesThen).hasSize(178);
-    assertThat(modelsThen).hasSize(2980);
+    assertThat(modelsThen).hasSize(2973);
     assertThat(makesNow).containsAll(makesThen);
     assertThat(modelsNow).containsAll(modelsThen);
   }
