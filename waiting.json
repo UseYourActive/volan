@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T01:35:03.214Z",
+  "at": "2026-12-31T01:35:54.391Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 28,
       "title": "Keep what was typed when the sign-in runs out",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for the ticket writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T00:39:13.457Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T01:35:54.391Z"
     },
     {
       "repo": "volan",
@@ -107,13 +107,12 @@
       "issue": 38,
       "title": "Keycloak gives the tokens that volan accepts",
       "kind": "running",
-      "reason": "running: code-reviewer on PR #89",
+      "reason": "running: examiner on PR #89",
       "also": [
-        "next: examiner starts for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,89,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T01:35:03.214Z"
+      "state": "[\"running\",null,null,89,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T01:35:54.391Z"
     },
     {
       "repo": "volan",
@@ -129,11 +128,14 @@
       "repo": "volan",
       "issue": 40,
       "title": "The client leads to Google and says who may come in",
-      "kind": "pr",
-      "reason": "PR #104 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,104,null,null,null,null,null]",
-      "since": "2026-12-31T01:33:53.728Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"next\",null,null,104,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T01:35:54.391Z"
     },
     {
       "repo": "volan",
