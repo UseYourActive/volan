@@ -1,16 +1,22 @@
 // Chooses the languages CodeQL analyses: those the repository has, and in a pull request only those of its changed files,
-// because the analysis of a language reads only files of that language.
+// because the analysis of a language reads only files of that language. The app is an analysis of its own: CodeQL reads
+// Kotlin only while it is built, and the Java of the services shall not wait for that.
 import { execFileSync } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const FILES = {
-  'java-kotlin': [/\.(java|kt)$/],
+  'java-kotlin': [/\.java$/],
+  android: [/\.kt$/],
   'javascript-typescript': [/\.([cm]?[jt]s|[jt]sx|html?|vue)$/],
   actions: [/^\.github\/workflows\//, /(^|\/)action\.ya?ml$/],
 };
 /** A changed library can open a hole in code that did not change. */
-const ALSO = { 'java-kotlin': [/(^|\/)pom\.xml$/], 'javascript-typescript': [/(^|\/)package(-lock)?\.json$/] };
+const ALSO = {
+  'java-kotlin': [/(^|\/)pom\.xml$/],
+  android: [/\.gradle\.kts$/, /(^|\/)gradle\.properties$/, /(^|\/)gradle\/(libs\.versions\.toml|wrapper\/)/, /(^|\/)([\w-]+-)?gradle\.lockfile$/],
+  'javascript-typescript': [/(^|\/)package(-lock)?\.json$/],
+};
 /** How the analysis itself works: a change is tried with every language. */
 const ANALYSIS = [/^\.github\/workflows\/codeql\.yml$/, /^\.github\/codeql\//, /^tools\/ci\/languages\.mjs$/];
 

@@ -13,5 +13,15 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | ORD-007 | Every change MUST be told to the other services once and in order, also after a fault | `OutageTest.whileTheQueuesAreAwayCustomersNoticeNothingAndNoEventIsLost` |
 | ORD-008 | 95 of 100 requests SHOULD be answered within 200 ms | `OrderLoadTest` |
 | ORD-009 | Cancelling SHOULD be possible to switch off within minutes, without a release | `OrderResourceTest.cancellingCanBeSwitchedOffAndOnWhileTheServiceRuns` |
+| CAR-001 | A member MUST NOT learn anything about the car of another person | `CarResourceTest.nobodySeesTheCarOfAnother` |
+| CAR-002 | Repeated clicks MUST NOT make a second car | `CarResourceTest.tenClicksAtTheSameMomentAreOneCar` |
+| CAR-003 | Every change of a car MUST be told to the other services once and in order, without its name and plate | `CarResourceTest.theOthersHearOnceAboutEachCarAndOnlyWhoseItIs` |
+
+## Personal data
+
+| What | Why it is kept | Until when |
+| --- | --- | --- |
+| Name and number plate of a car | Its owner recognises it by them in the list. The plate may be left out | Until the owner of the server deletes the car; a better way is [question Q4](../../../docs/open-questions.md) |
+| Whose car it is: the claim `sub` of the token, never a name or an address | Only this person may see it | As long as the car; the copy in the event `CarAdded` stays in the outbox until 7 days after it was sent, also when the car is deleted before |
 
 Before you add one, ask: can I imagine the test? If not, the sentence is not finished.

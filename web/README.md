@@ -1,6 +1,6 @@
 # web
 
-The web client of volan: customers place, see and cancel orders. Angular, one application for all services.
+The web client of volan: members add their cars and see them; the example is still there too: customers place, see and cancel orders. Angular, one application for all services.
 
 ## Run it on your computer
 
@@ -8,7 +8,7 @@ You need Node 24.15 or newer, and Docker for the real image.
 
 ```shell
 npm ci --ignore-scripts
-npm start            # http://127.0.0.1:4200/app/ with every change at once; sign-in and orders are played, no service is needed
+npm start            # http://127.0.0.1:4200/app/ with every change at once; sign-in, cars and orders are played, no service is needed
 npm run lint         # types, style of the code, and that colours and texts are where they belong
 npm test             # components
 npm run browser      # once: gets the browser of the tests
@@ -16,7 +16,7 @@ npm run e2e          # the real image in a real browser, desktop and phone
 npm run pictures     # a picture of every page, in test-results/pictures
 ```
 
-The sign-in asks who you are, without a password: Anna has many orders, Ben and Sam have none.
+The sign-in asks who you are, without a password: Anna has many cars and orders, Ben and Sam have none.
 
 With the real services: `node tools/local/cluster.mjs up` in the devtools.
 

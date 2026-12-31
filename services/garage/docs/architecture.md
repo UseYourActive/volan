@@ -1,13 +1,16 @@
 # Architecture
 
-Orders are placed, shown and cancelled here. Prices come from the catalog, news about parcels from a queue, and every change is told to the other services.
+People add their cars here and see them in a list. Beside them the example of the blueprint is still there until a later ticket: orders are placed, shown and cancelled, with prices from the catalog and news about parcels from a queue. Every change is told to the other services.
+
+A car belongs to the claim `sub` of the token, because a name or an address can change. Only the role `member` has cars, and nobody sees those of others.
 
 ```mermaid
 flowchart LR
   customer([Customer]) -->|REST orders-v1| app
+  member([Member]) -->|REST garage-v1| app
   app[garage] -->|price| catalog[catalog]
   app --> db[(PostgreSQL)]
-  app -->|OrderPlaced, OrderCancelled, OrderShipped| topic{{events topic}}
+  app -->|OrderPlaced, OrderCancelled, OrderShipped, CarAdded| topic{{events topic}}
   queue{{shipments queue}} -->|ShipmentDispatched| app
   queue -.->|after 5 tries| dead{{dead letter queue}}
 ```
