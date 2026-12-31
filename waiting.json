@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T01:51:49.320Z",
+  "at": "2026-12-31T01:52:44.095Z",
   "limit": null,
   "tickets": [
     {
@@ -96,11 +96,11 @@
       "repo": "volan",
       "issue": 39,
       "title": "Only invited people get in",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T01:46:39.750Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T01:52:44.095Z"
     },
     {
       "repo": "volan",
@@ -366,11 +366,11 @@
       "repo": "volan",
       "issue": 69,
       "title": "The played sign-in also serves the app",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #39: `web/localdeployment/stand-ins/login.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T01:02:23.249Z"
+      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/login.mjs\",null,39,null,null,null,null]",
+      "since": "2026-12-31T01:52:44.095Z"
     },
     {
       "repo": "volan",
@@ -607,12 +607,12 @@
       "issue": 95,
       "title": "[deps] Take WireMock 3.13.3 and the Maven plugins, hold jOOQ at 3.20.3",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #109",
+      "reason": "running: code-reviewer on PR #109",
       "also": [
         "PR #109 is being changed"
       ],
-      "state": "[\"running\",null,null,109,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T01:44:43.178Z"
+      "state": "[\"running\",null,null,109,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T01:52:44.095Z"
     },
     {
       "repo": "volan",
