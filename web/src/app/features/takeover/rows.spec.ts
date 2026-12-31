@@ -67,6 +67,15 @@ describe('the separator', () => {
   it('is not needed for a single column', () => {
     expect(table('litres\n45\n40').rows).toHaveLength(2);
   });
+
+  it.each([
+    ['holds no separator', 'litres\n45\n40'],
+    ['holds semicolons only inside quotes', 'note\n"oil; filter"\n"wash; wax"'],
+  ])('stays the tab when the file %s', (_, text) => {
+    const found = table(text);
+    expect(found.separator).toBe('\t');
+    expect(found.rows).toHaveLength(2);
+  });
 });
 
 describe('quotes and rows', () => {
@@ -191,6 +200,9 @@ describe('large and random files', () => {
 
   it('comes to an end with 5 MB of quotes', () => {
     expect(readTable(new Uint8Array(MOST_BYTES).fill(0x22))).toEqual({ refused: 'NO_ROWS' });
+  });
+
+  it('comes to an end with 5 MB of quotes less one, so that the first never ends', () => {
     expect(readTable(new Uint8Array(MOST_BYTES - 1).fill(0x22))).toEqual({ refused: 'OPEN_QUOTE', line: 1 });
   });
 });

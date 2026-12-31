@@ -27,7 +27,7 @@ Both lists show 20 at first, and "Show more" shows the next ones. Archived cars 
 
 ## Rules behind it
 
-PAP-015 and PAP-016 of `services/garage`; WEB-002, WEB-003, WEB-026, WEB-027 and WEB-028 of `web`
+PAP-015 and PAP-016 of `services/garage`; WEB-002, WEB-003, WEB-027, WEB-028 and WEB-029 of `web`
 
 ## Not part of it
 

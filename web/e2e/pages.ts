@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, type Locator, type Page, test as base } from '@playwright/test';
+import { expect, type Locator, type Page, type Request, test as base } from '@playwright/test';
 
 /** Pages that the design detector measures right now. Its own script tries a style that our policy refuses. */
 export const measured = new WeakSet<Page>();
@@ -28,6 +28,31 @@ export async function signIn(page: Page, person: string, to = 'cars'): Promise<v
   await page.getByRole('button', { name: 'Sign in' }).click();
   await page.getByRole('link', { name: person }).click();
   await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
+}
+
+const renews = (request: Request) =>
+  request.method() === 'POST' && !!request.postData()?.includes('grant_type=refresh_token');
+
+/** Every request from now on that asks the sign-in for a new token. */
+export function renewals(page: Page): Request[] {
+  const asked: Request[] = [];
+  page.on('request', (request) => {
+    if (renews(request)) asked.push(request);
+  });
+  return asked;
+}
+
+/** The sign-in no longer knows the person. The browser reports the refused answer, so a test allows `Failed to load resource`. */
+export async function refuseRenewals(page: Page): Promise<void> {
+  await page.route('**/token', (route) =>
+    renews(route.request())
+      ? route.fulfill({
+          status: 400,
+          headers: { 'access-control-allow-origin': '*' },
+          json: { error: 'invalid_grant' },
+        })
+      : route.fallback(),
+  );
 }
 
 /** No name of a field ends in dots because it is too long for the field. */

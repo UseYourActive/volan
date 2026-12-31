@@ -1,6 +1,7 @@
 // Plays the sign-in (OpenID Connect, code with PKCE) for a browser on this computer. There are no passwords: whoever opens
 // it chooses a person. So it sends nobody anywhere but to this computer and to the app of Volan.
-// With offline_access it gives refresh tokens. They work once and are kept in memory, so a restart ends every session.
+// As Keycloak does, it gives a refresh token with every code, also without offline_access. A refresh token works once. They
+// are kept in memory, so a restart ends every session.
 // It can also play Google for Keycloak (gitops/tools/sign-in/try.mjs): only the ID token has the made-up address.
 // The devtools start the same file in the local cluster, with the key of the cluster.
 //   KEY file with the private key, PORT, ADDRESS as the browser sees it, ISSUER and AUDIENCE as the services expect them
@@ -89,8 +90,7 @@ export function login({ key, address, issuer = address, audience = 'volan', now 
     codes.delete(code); // works once
     if (!known || known.until < now() || known.redirect_uri !== back || createHash('sha256').update(verifier).digest('base64url') !== known.code_challenge) return json(answer, 400, { error: 'invalid_grant' });
     const { person, client_id: client, scope, nonce } = known;
-    const lasting = (scope ?? '').split(' ').includes('offline_access');
-    return give(answer, { person, client, scope, ...(lasting ? { id: randomUUID() } : {}) }, nonce);
+    return give(answer, { person, client, scope, id: randomUUID() }, nonce);
   }
 
   function refresh({ refresh_token: used, client_id: client }, answer) {
@@ -100,19 +100,17 @@ export function login({ key, address, issuer = address, audience = 'volan', now 
     return session.ended ? json(answer, 400, { error: 'invalid_grant' }) : give(answer, session);
   }
 
-  /** The tokens of a session. Only a lasting one has an id and gets a refresh token, which takes the place of the one before. */
+  /** The tokens of a session. The refresh token takes the place of the one before. */
   function give(answer, session, nonce) {
     const { person, client, scope, id } = session;
     const { name, email, confirmed } = PEOPLE[person];
-    if (id) {
-      session.newest = randomUUID();
-      sessions.set(session.newest, session);
-    }
+    session.newest = randomUUID();
+    sessions.set(session.newest, session);
     return json(answer, 200, {
       token_type: 'Bearer', expires_in: HOUR, scope,
-      access_token: token({ sub: person, preferred_username: person, name, aud: audience, realm_access: { roles: ['member'] } }),
-      id_token: token({ sub: person, name, given_name: name.split(' ')[0], family_name: name.split(' ')[1], email, email_verified: confirmed, aud: client, ...(nonce ? { nonce } : {}), ...(id ? { sid: id } : {}) }),
-      ...(id ? { refresh_token: session.newest } : {}),
+      access_token: token({ jti: randomUUID(), sub: person, preferred_username: person, name, aud: audience, realm_access: { roles: ['member'] } }),
+      id_token: token({ sub: person, name, given_name: name.split(' ')[0], family_name: name.split(' ')[1], email, email_verified: confirmed, aud: client, ...(nonce ? { nonce } : {}), sid: id }),
+      refresh_token: session.newest,
     });
   }
 

@@ -29,8 +29,9 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | WEB-023 | A member MUST be able to note, change and delete the expenses of their car with a phone and with the keyboard alone | `expenses`, `new-expense-page`, `edit-expense-page` |
 | WEB-024 | The service history MUST show only maintenance, repairs and tyres, and its address MUST open it again after a reload and with the back button | `expenses`, `expenses-page` |
 | WEB-025 | A month whose expenses are not all shown yet MUST say so and MUST NOT show a sum | `expenses-page` |
-| WEB-026 | The first page after signing in MUST show the papers of all cars, what ends soonest first, and MUST say in a word, not by colour alone, what has ended and what ends within 30 days | `deadlines`, `deadlines-page`, `frame` |
-| WEB-027 | A car MUST be named with the kinds of which it has no paper, and somebody without cars MUST read what to do first | `deadlines`, `deadlines-page` |
-| WEB-028 | The days left on the page of what ends next MUST be those of the service, and MUST be asked for again when the page is looked at on a new day | `deadlines-page` |
+| WEB-026 | Somebody MUST stay signed in when the access token ends, as long as the sign-in still knows them | `renewal`, `sign-in` |
+| WEB-027 | The first page after signing in MUST show the papers of all cars, what ends soonest first, and MUST say in a word, not by colour alone, what has ended and what ends within 30 days | `deadlines`, `deadlines-page`, `frame` |
+| WEB-028 | A car MUST be named with the kinds of which it has no paper, and somebody without cars MUST read what to do first | `deadlines`, `deadlines-page` |
+| WEB-029 | The days left on the page of what ends next MUST be those of the service, and MUST be asked for again when the page is looked at on a new day | `deadlines-page` |
 
 Before you add one, ask: can I imagine the test? If not, the sentence is not finished.
