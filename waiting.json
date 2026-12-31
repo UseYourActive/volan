@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:17:29.319Z",
+  "at": "2026-12-31T04:18:21.130Z",
   "limit": null,
   "tickets": [
     {
@@ -7,12 +7,12 @@
       "issue": 29,
       "title": "Add a car and see it in the list",
       "kind": "running",
-      "reason": "running: ui-tester on PR #148",
+      "reason": "running: designer on PR #148",
       "also": [
-        "next: designer starts for a review"
+        "PR #148 is being changed"
       ],
-      "state": "[\"running\",null,null,148,null,null,null,\"ui-tester\",null]",
-      "since": "2026-12-31T04:16:38.971Z"
+      "state": "[\"running\",null,null,148,null,null,null,\"designer\",null]",
+      "since": "2026-12-31T04:18:21.130Z"
     },
     {
       "repo": "volan",
@@ -518,13 +518,13 @@
       "repo": "volan",
       "issue": 94,
       "title": "[deps] Keep @types/node at 24 in web while Node 24.15 is supported",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,156,null,null,null,null,null]",
-      "since": "2026-12-31T04:05:40.576Z"
+      "state": "[\"next\",null,null,156,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T04:18:21.130Z"
     },
     {
       "repo": "volan",
