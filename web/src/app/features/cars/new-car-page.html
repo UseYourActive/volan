@@ -1,0 +1,23 @@
+<h1>{{ t().newCar.title }}</h1>
+<form [formGroup]="form" (ngSubmit)="add()" novalidate>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>{{ t().newCar.name }}</mat-label>
+    <input #name matInput required formControlName="name" autocomplete="off" />
+    <mat-hint>{{ t().newCar.nameHint }}</mat-hint>
+    <mat-error>{{ form.controls.name.hasError('long') ? t().newCar.nameTooLong : t().newCar.nameMissing }}</mat-error>
+  </mat-form-field>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>{{ t().newCar.plate }}</mat-label>
+    <input #plate matInput formControlName="plate" autocomplete="off" autocapitalize="characters" />
+    <mat-hint>{{ t().newCar.plateHint }}</mat-hint>
+    <mat-error>{{ t().newCar.plateTooLong }}</mat-error>
+  </mat-form-field>
+  @if (problem()) {
+    <app-problem [error]="problem()" />
+  }
+  <div class="actions">
+    <button matButton="filled" type="submit" [disabled]="working()" disabledInteractive>
+      {{ working() ? t().newCar.adding : t().newCar.add }}
+    </button>
+  </div>
+</form>

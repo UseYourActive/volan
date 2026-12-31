@@ -1,6 +1,6 @@
 import { provideRouter } from '@angular/router';
 import { SETTINGS } from '../app/core/settings';
-import type { Order } from '../app/core/api/api';
+import type { Car, Order } from '../app/core/api/api';
 
 /** The surroundings of a component in a test. The real sign-in is never asked. */
 export const surroundings = [
@@ -15,6 +15,14 @@ export const order = (changes: Partial<Order> = {}): Order => ({
   totalCents: 998,
   placedAt: '2026-05-01T10:00:00Z',
   items: [{ sku: 'TEA-0001', quantity: 2, unitPriceCents: 499 }],
+  ...changes,
+});
+
+export const car = (changes: Partial<Car> = {}): Car => ({
+  carId: '3f0d6c1e-1111-4222-8333-444455556666',
+  name: 'Family car',
+  plate: 'TEST 001',
+  createdAt: '2026-05-01T10:00:00Z',
   ...changes,
 });
 

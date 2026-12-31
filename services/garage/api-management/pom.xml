@@ -53,6 +53,20 @@
             </configuration>
           </execution>
           <execution>
+            <id>what-we-offer-for-cars</id>
+            <goals>
+              <goal>generate</goal>
+            </goals>
+            <configuration>
+              <inputSpec>${project.basedir}/offered/garage-v1/openapi.yaml</inputSpec>
+              <output>${project.build.directory}/generated-sources/garage-v1</output>
+              <configOptions>
+                <apiPackage>com.volan.garage.generated.contract.garage.v1</apiPackage>
+                <modelPackage>com.volan.garage.generated.contract.garage.v1.model</modelPackage>
+              </configOptions>
+            </configuration>
+          </execution>
+          <execution>
             <id>what-we-use</id>
             <goals>
               <goal>generate</goal>
