@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T15:10:06.697Z",
+  "at": "2026-12-31T15:10:51.903Z",
   "limit": null,
   "tickets": [
     {
@@ -401,11 +401,13 @@
       "repo": "volan",
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,276,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T15:10:06.697Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #276",
+      "also": [
+        "PR #276 is being changed"
+      ],
+      "state": "[\"running\",null,null,276,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T15:10:51.903Z"
     },
     {
       "repo": "volan",
