@@ -21,7 +21,7 @@
     <flagd-core.version>4.0.0</flagd-core.version>
     <archunit.version>1.5.1</archunit.version>
     <assertj.version>3.27.7</assertj.version>
-    <wiremock.version>3.13.2</wiremock.version>
+    <wiremock.version>3.13.3</wiremock.version>
     <openapi-generator.version>7.29.0</openapi-generator.version>
     <!-- Not 1.10 or newer: from there on its authors ask that agents do not use it. -->
     <jqwik.version>1.9.3</jqwik.version>
@@ -219,11 +219,11 @@
         </plugin>
         <plugin>
           <artifactId>maven-compiler-plugin</artifactId>
-          <version>3.14.1</version>
+          <version>3.16.0</version>
         </plugin>
         <plugin>
           <artifactId>maven-surefire-plugin</artifactId>
-          <version>3.5.4</version>
+          <version>3.7.0</version>
           <configuration>
             <systemPropertyVariables>
               <java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>
