@@ -25,6 +25,7 @@ for (const [what, route, text] of [
   ['a very patient route', { answerWithin: 600 }, /between 1 and 60/],
   ['a whole folder that needs a token', { below: true }, /files that everybody/],
   ['a whole folder that can be changed', { below: true, open: 'Files for everybody', methods: ['GET', 'POST'] }, /files that everybody/],
+  ...[0, 64, 10_241, 1.5, '10', null].map((kilobytes) => [`a body of ${JSON.stringify(kilobytes)} kilobytes`, { kilobytes }, /"kilobytes" is a whole number above the common limit of 64 and at most 10240/]),
   ['a misspelled field', { opne: 'because of the status page' }, /not known/],
 ]) {
   test(`refused: ${what}`, () => assert.match(wrong({ ...good, ...route }), text));
@@ -51,6 +52,17 @@ test('every route asks for a token, unless it says why not', () => {
   const { services } = build({ limits, routes: [good, { ...good, name: 'status', path: '/status', open: 'The status page has no users' }] }, { issuer: 'x', key: 'y' });
   assert.equal(services[0].routes[0].plugins[0].name, 'jwt');
   assert.equal(services[1].routes[0].plugins, undefined);
+});
+
+test('a route may allow a larger body, and only this one', () => {
+  const large = { ...good, name: 'photos', path: '/photos', methods: ['POST'], kilobytes: 10_240 };
+  assert.equal(wrong({ ...good, kilobytes: 65 }, large), '');
+  const { plugins, services } = build({ limits, routes: [good, large, { ...large, name: 'open', open: 'Everybody may send one' }] }, { issuer: 'x', key: 'y' });
+  const size = (list) => list.filter((p) => p.name === 'request-size-limiting').map((p) => p.config);
+  const config = (kilobytes) => ({ allowed_payload_size: kilobytes, size_unit: 'kilobytes', require_content_length: false });
+  assert.deepEqual(size(plugins), [config(64)]);
+  assert.deepEqual(services.map((s) => size(s.routes[0].plugins)), [[], [config(10_240)], [config(10_240)]]);
+  assert.deepEqual(services.map((s) => s.routes[0].plugins.some((p) => p.name === 'jwt')), [true, true, false]);
 });
 
 test('a call that changes something is never repeated', () => {
