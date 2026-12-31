@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T11:58:49.941Z",
+  "at": "2026-12-31T11:59:33.212Z",
   "limit": null,
   "tickets": [
     {
@@ -137,12 +137,12 @@
       "issue": 67,
       "title": "Calls of the app are generated from the contract",
       "kind": "running",
-      "reason": "running: code-reviewer on PR #225",
+      "reason": "running: security-reviewer on PR #225",
       "also": [
-        "next: security-reviewer starts for a review"
+        "PR #225 is being changed"
       ],
-      "state": "[\"running\",null,null,225,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T11:58:49.941Z"
+      "state": "[\"running\",null,null,225,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T11:59:33.212Z"
     },
     {
       "repo": "volan",
