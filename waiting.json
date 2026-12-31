@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T23:25:17.436Z",
+  "at": "2026-12-31T23:26:32.634Z",
   "limit": null,
   "tickets": [
     {
@@ -36,11 +36,11 @@
       "repo": "volan",
       "issue": 55,
       "title": "Attachments: keep a photo or PDF of a paper or bill",
-      "kind": "same-file",
-      "reason": "same file as PR #434: `api-gateway/routes.json`",
+      "kind": "running",
+      "reason": "running: architect",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",434,null,null,null,null,null]",
-      "since": "2026-12-31T23:23:16.814Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"architect\",null]",
+      "since": "2026-12-31T23:26:32.634Z"
     },
     {
       "repo": "volan",
@@ -299,10 +299,10 @@
       "issue": 292,
       "title": "An insurance and a tax know their parts and which of them are paid",
       "kind": "same-file",
-      "reason": "same file as PR #434: `api-gateway/routes.json`",
+      "reason": "same file as PR #427: `web/src/app/core/texts/bg.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",434,null,null,null,null,null]",
-      "since": "2026-12-31T23:23:16.814Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/texts/bg.ts\",427,null,null,null,null,null]",
+      "since": "2026-12-31T23:26:32.634Z"
     },
     {
       "repo": "volan",
@@ -399,10 +399,10 @@
       "issue": 316,
       "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
       "kind": "same-file",
-      "reason": "same file as ticket #286: `services/garage/app/src/test/java/com/volan/garage/api/garage/v1/boundary/CarResourceTest.java`",
+      "reason": "same file as ticket #55: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/test/java/com/volan/garage/api/garage/v1/boundary/CarResourceTest.java\",null,286,null,null,null,null]",
-      "since": "2026-12-31T21:49:44.535Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",null,55,null,null,null,null]",
+      "since": "2026-12-31T23:26:32.634Z"
     },
     {
       "repo": "volan",
@@ -498,11 +498,11 @@
       "repo": "volan",
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
-      "kind": "same-file",
-      "reason": "same file as PR #434: `api-gateway/routes.json`",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",434,null,null,null,null,null]",
-      "since": "2026-12-31T23:23:16.814Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T23:26:32.634Z"
     },
     {
       "repo": "volan",
@@ -578,11 +578,11 @@
       "repo": "volan",
       "issue": 350,
       "title": "The service knows the parking zones of Sofia and Varna and the text of the message",
-      "kind": "same-file",
-      "reason": "same file as PR #434: `api-gateway/routes.json`",
+      "kind": "running",
+      "reason": "running: architect",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",434,null,null,null,null,null]",
-      "since": "2026-12-31T23:23:16.814Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"architect\",null]",
+      "since": "2026-12-31T23:26:32.634Z"
     },
     {
       "repo": "volan",
@@ -729,10 +729,10 @@
       "issue": 369,
       "title": "A car knows its ecological group, in the service",
       "kind": "same-file",
-      "reason": "same file as ticket #286: `services/garage/app/src/main/java/com/volan/garage/bm/car/entity/CarDetailsDO.java`",
+      "reason": "same file as ticket #55: `services/garage/db-migration/common/V004.00__details_of_a_car.sql`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/entity/CarDetailsDO.java\",null,286,null,null,null,null]",
-      "since": "2026-12-31T21:49:44.535Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common/V004.00__details_of_a_car.sql\",null,55,null,null,null,null]",
+      "since": "2026-12-31T23:26:32.634Z"
     },
     {
       "repo": "volan",
