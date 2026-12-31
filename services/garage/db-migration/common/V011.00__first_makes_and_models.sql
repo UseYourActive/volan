@@ -2102,7 +2102,7 @@ nissan/urvan|Urvan||
 nissan/vanette|Vanette|Q1814517|Cargo
 nissan/x-trail|X-Trail|Q1135638|
 nissan/xterra|Xterra|Q1809938|
-nsu/1000|1000|Q2646848|
+nsu/1000|1000|Q2646848|Prinz 1000
 nsu/110|110|Q1270424|
 nsu/1200|1200||
 nsu/prinz|Prinz|Q1755807|
@@ -2788,7 +2788,7 @@ tvr/s-series|S Series|Q1481648|
 tvr/sagaris|Sagaris|Q1072587|
 tvr/t350|T350|Q751469|
 tvr/tamora|Tamora|Q1392688|
-tvr/tasmin|Tasmin|Q1544366|280,280i
+tvr/tasmin|Tasmin|Q1544366|200,280,280i
 tvr/tuscan|Tuscan|Q7672228|
 tvr/vixen|Vixen|Q577800|
 ', '

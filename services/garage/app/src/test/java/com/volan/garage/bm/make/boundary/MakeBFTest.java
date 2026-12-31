@@ -149,7 +149,9 @@ class MakeBFTest {
     "Maserati, Biturbo, 222",
     "Maserati, Biturbo, 228",
     "Maserati, Biturbo, 430",
-    "Volvo, 260, 262C"
+    "Volvo, 260, 262C",
+    "NSU, 1000, Prinz 1000",
+    "TVR, Tasmin, 200"
   })
   void anotherNameOfACarOrOfItsGenerationIsASearchName(
       final String make, final String model, final String otherName) {
