@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T12:34:47.497Z",
+  "at": "2026-12-31T12:37:02.827Z",
   "limit": null,
   "tickets": [
     {
@@ -26,13 +26,11 @@
       "repo": "volan",
       "issue": 44,
       "title": "Pages for the papers of a car",
-      "kind": "running",
-      "reason": "running: designer on PR #256",
-      "also": [
-        "PR #256 is being changed"
-      ],
-      "state": "[\"running\",null,null,256,null,null,null,\"designer\",null]",
-      "since": "2026-12-31T12:33:42.611Z"
+      "kind": "pr",
+      "reason": "PR #256 is approved and waits to be merged; 4 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,256,null,null,null,null,null]",
+      "since": "2026-12-31T12:37:02.827Z"
     },
     {
       "repo": "volan",
@@ -78,14 +76,14 @@
       "repo": "volan",
       "issue": 50,
       "title": "Expenses and service history in the service",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,250,null,null,null,null,null]",
-      "since": "2026-12-31T12:19:16.401Z"
+      "state": "[\"next\",null,null,250,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T12:37:02.827Z"
     },
     {
       "repo": "volan",
@@ -354,7 +352,7 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 2 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T12:23:20.923Z"
@@ -364,7 +362,7 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 2 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T12:19:16.401Z"
@@ -374,7 +372,7 @@
       "issue": 139,
       "title": "Decide how events travel on the free server",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 2 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T12:19:16.401Z"
@@ -393,11 +391,11 @@
       "repo": "volan",
       "issue": 153,
       "title": "Values of Google that come later reach the Keycloak on the laptop",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: security-reviewer starts for a review",
       "also": [],
-      "state": "[\"no-free-place\",null,null,240,null,null,null,null,null]",
-      "since": "2026-12-31T12:32:54.943Z"
+      "state": "[\"next\",null,null,240,null,null,null,\"security-reviewer\",\"run\"]",
+      "since": "2026-12-31T12:37:02.827Z"
     },
     {
       "repo": "volan",
@@ -434,7 +432,7 @@
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 2 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T12:23:20.923Z"
@@ -444,7 +442,7 @@
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 2 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T12:19:16.401Z"
@@ -474,7 +472,7 @@
       "issue": 248,
       "title": "One analysis by SonarQube for the whole repository, with coverage",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 2 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T12:23:20.923Z"
