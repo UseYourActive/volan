@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T07:32:12.034Z",
+  "at": "2026-12-31T07:33:20.821Z",
   "limit": null,
   "tickets": [
     {
@@ -16,13 +16,11 @@
       "repo": "volan",
       "issue": 34,
       "title": "The client begins with the cars",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #197",
-      "also": [
-        "PR #197 is being changed"
-      ],
-      "state": "[\"running\",null,null,197,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T07:24:37.508Z"
+      "kind": "next",
+      "reason": "next: frontend-developer starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,197,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T07:33:20.821Z"
     },
     {
       "repo": "volan",
