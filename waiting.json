@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T01:28:52.544Z",
+  "at": "2026-12-31T01:29:38.285Z",
   "limit": null,
   "tickets": [
     {
@@ -656,11 +656,11 @@
       "repo": "volan",
       "issue": 97,
       "title": "Decide how events travel on the free server, before garage runs there",
-      "kind": "next",
-      "reason": "next: idea-judge starts for the idea judge",
+      "kind": "running",
+      "reason": "running: idea-judge",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"idea-judge\",\"run\"]",
-      "since": "2026-12-31T01:28:52.544Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"idea-judge\",null]",
+      "since": "2026-12-31T01:29:38.285Z"
     }
   ]
 }
