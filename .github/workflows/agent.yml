@@ -1,0 +1,277 @@
+name: Agent
+run-name: ${{ inputs.role }} · ${{ inputs.repo }} · issue ${{ inputs.issue || '-' }} · PR ${{ inputs.pr || '-' }} · ${{ inputs.reason }}${{ inputs.rehearse-limit && ' · rehearsal' || '' }}
+# One agent, one job, in one repository of the project. The model gets read access to code (ticket-writer: also to
+# issues, for writing); pushing, pull requests, reviews and labels are done by the tested scripts in tools/orchestrator.
+on:
+  workflow_dispatch:
+    inputs:
+      role: { type: string, required: true }
+      repo: { type: string, required: true, description: Name of the repository to work in }
+      issue: { type: string, default: '' }
+      pr: { type: string, default: '' }
+      reason: { type: string, default: start }
+      # Manual runs only, never set by the orchestrator: stop the model after its first pushed commit, as if the plan
+      # had reached its limit (docs/agents.md).
+      rehearse-limit: { type: boolean, default: false }
+permissions:
+  contents: read
+  packages: read # the shared library, for builds
+concurrency: # several agents at once, but the same work never twice
+  group: agent-${{ inputs.role }}-${{ inputs.repo }}-${{ inputs.issue || '-' }}-${{ inputs.pr || '-' }}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      ROLE: ${{ inputs.role }}
+      REPO: ${{ inputs.repo }}
+      ISSUE: ${{ inputs.issue }}
+      PR: ${{ inputs.pr }}
+      REASON: ${{ inputs.reason }}
+      TARGET_REPOSITORY: ${{ github.repository_owner }}/${{ inputs.repo }}
+      GH_REPO: ${{ github.repository_owner }}/${{ inputs.repo }} # what the program gh works on
+      AWS_REGION: eu-central-1 # the action hands it on even when nobody set it, and Quarkus does not start with an empty one
+    steps:
+      # The tools and roles always come from main of this repository, never from the branch being worked on.
+      - name: Trusted copy of main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: .control
+          persist-credentials: false
+      - name: Repository, role and tools
+        id: project
+        env:
+          SONARQUBE_TOKEN: ${{ secrets.SONAR_READ_TOKEN }} # only whether there is one
+        run: |
+          node .control/tools/orchestrator/settings.mjs check "$REPO"
+          node .control/tools/orchestrator/roles.mjs "$ROLE" > "$RUNNER_TEMP/mcp.json"
+          { echo 'names<<END'; node .control/tools/orchestrator/settings.mjs names "$REPO"; echo END; } >> "$GITHUB_OUTPUT"
+      - name: Token for the model
+        id: reader
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          app-id: ${{ vars.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ steps.project.outputs.names }}
+          permission-contents: read
+          permission-pull-requests: read
+          permission-actions: read
+          permission-checks: read
+          permission-issues: ${{ inputs.role == 'ticket-writer' && 'write' || 'read' }}
+      - name: Token for pushing
+        id: app
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          app-id: ${{ vars.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ inputs.repo }}
+          permission-contents: write # checkpoint.sh pushes the branch every two minutes
+          permission-workflows: write # the pushed commits may change workflow files
+      # By hand, because actions/checkout would empty the folder and .control with it.
+      - name: The repository to work in
+        env:
+          GH_TOKEN: ${{ steps.reader.outputs.token }}
+        run: |
+          git init -q -b main .
+          printf '%s\n' .control/ .agent/ .run/ >> .git/info/exclude
+          git remote add origin "https://github.com/$TARGET_REPOSITORY.git"
+          # The program that runs the model points "origin" at the repository of this workflow; this points it back.
+          if [ "$TARGET_REPOSITORY" != "$GITHUB_REPOSITORY" ]; then
+            git config "url.https://github.com/$TARGET_REPOSITORY.git.insteadOf" "https://x-access-token@github.com/$GITHUB_REPOSITORY.git"
+          fi
+          git -c credential.helper='!gh auth git-credential' fetch -q origin
+          git checkout -q -B main origin/main
+      - name: Prepare
+        id: prepare
+        run: node .control/tools/orchestrator/prepare.mjs
+        env:
+          GH_TOKEN: ${{ steps.reader.outputs.token }}
+          AGENT_BOT: ${{ steps.app.outputs.app-slug }}[bot]
+      - name: Branch
+        id: branch
+        env:
+          BRANCH: ${{ steps.prepare.outputs.branch }}
+          BOT_ID: ${{ steps.prepare.outputs.bot_id }}
+          BOT: ${{ steps.app.outputs.app-slug }}[bot]
+          TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          git config user.name "$BOT"
+          git config user.email "$BOT_ID+$BOT@users.noreply.github.com"
+          bash .control/tools/orchestrator/branch.sh
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "started=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: hashFiles('**/pom.xml') != ''
+        with:
+          distribution: temurin
+          java-version: 25
+          server-id: github
+          server-username: GITHUB_ACTOR
+          server-password: PACKAGES_READ
+      # A key of its own: what an agent downloads is not complete, and must not be taken for the cache of the checks.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: hashFiles('**/pom.xml') != ''
+        with:
+          path: ~/.m2/repository
+          key: agents-${{ inputs.repo }}-maven-${{ hashFiles('**/pom.xml') }}
+          restore-keys: agents-${{ inputs.repo }}-maven-
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      # Before the model starts, because it does not wait long for its tools
+      - name: Tools that come as an image
+        run: |
+          for image in $(jq -r '.mcpServers[] | select(.command == "docker") | .args[-1]' "$RUNNER_TEMP/mcp.json"); do
+            docker pull -q "$image" || echo "::warning::$image could not be fetched"
+          done
+      - name: Tell the agent about checks that fail while it works
+        if: inputs.reason == 'checks-failed' && inputs.pr != ''
+        env:
+          GH_TOKEN: ${{ steps.reader.outputs.token }}
+        run: nohup node .control/tools/orchestrator/checks-watch.mjs > /dev/null 2>&1 &
+      - name: Push commits every two minutes
+        if: steps.prepare.outputs.mode == 'build'
+        env:
+          BRANCH: ${{ steps.prepare.outputs.branch }}
+          TOKEN: ${{ steps.app.outputs.token }}
+        run: nohup bash .control/tools/orchestrator/checkpoint.sh > /dev/null 2>&1 &
+      - name: Rehearse the plan's limit
+        if: steps.prepare.outputs.mode == 'build' && inputs.rehearse-limit
+        env:
+          BRANCH: ${{ steps.prepare.outputs.branch }}
+          TOKEN: ${{ steps.app.outputs.token }}
+          REHEARSAL_LOG: ${{ runner.temp }}/rehearsal.log
+        run: nohup bash .control/tools/orchestrator/rehearse-limit.sh > /dev/null 2>&1 &
+      # When the model begins: preparation ends here in the timeline of the run (timeline.mjs)
+      - name: Model starts
+        id: clock
+        if: always() && steps.branch.outcome == 'success'
+        run: echo "at=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
+      - name: Model (plan)
+        id: plan
+        if: always() && steps.branch.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: ${{ inputs.rehearse-limit && 15 || 50 }} # the rehearsal stops sooner, see above
+        uses: ./.control/.github/actions/agent
+        env:
+          GH_TOKEN: ${{ steps.reader.outputs.token }}
+          PACKAGES_READ: ${{ secrets.PACKAGES_TOKEN || github.token }}
+          SONARQUBE_TOKEN: ${{ secrets.SONAR_READ_TOKEN }}
+          SONARQUBE_ORG: ${{ vars.SONAR_ORGANIZATION }}
+        with:
+          plan-token: ${{ secrets.AGENT_PLAN_TOKEN }}
+          github-token: ${{ steps.reader.outputs.token }}
+          bot-id: ${{ steps.prepare.outputs.bot_id }}
+          bot-name: ${{ steps.app.outputs.app-slug }}[bot]
+          allowed-bots: ${{ steps.app.outputs.app-slug }}[bot]
+          prompt: ${{ steps.prepare.outputs.prompt }}
+          tools: Bash,Read,Grep,Glob,Edit,Write,WebFetch,WebSearch,mcp__context7,mcp__likec4,mcp__playwright,mcp__sonarqube
+          forbidden: ${{ inputs.role == 'ticket-writer' && 'NotebookEdit' || 'Bash(gh issue create:*)' }}
+          mcp-config: ${{ runner.temp }}/mcp.json
+          schema: ${{ steps.prepare.outputs.schema }}
+          model: ${{ vars.AGENT_MODEL }}
+      - name: Is the second plan needed?
+        id: classify
+        env:
+          OUTCOME: ${{ steps.plan.outcome }}
+          LOG: ${{ steps.plan.outputs.execution_file }}
+          # A rehearsal never uses the second plan
+          HAS_SECOND: ${{ secrets.AGENT_PLAN_TOKEN_2 != '' && !inputs.rehearse-limit }}
+        run: |
+          node --input-type=module -e '
+            import { existsSync, readFileSync, appendFileSync } from "node:fs";
+            import { needsBackup } from "./.control/tools/orchestrator/run-result.mjs";
+            const { OUTCOME: outcome, LOG: log, HAS_SECOND: second } = process.env;
+            const executionLog = log && existsSync(log) ? readFileSync(log, "utf8") : "";
+            const backup = second === "true" && needsBackup({ outcome, executionLog });
+            appendFileSync(process.env.GITHUB_OUTPUT, "backup=" + backup + "\n");'
+      - name: Model (second plan)
+        id: backup
+        if: steps.classify.outputs.backup == 'true'
+        continue-on-error: true
+        timeout-minutes: 50
+        uses: ./.control/.github/actions/agent
+        env:
+          GH_TOKEN: ${{ steps.reader.outputs.token }}
+          PACKAGES_READ: ${{ secrets.PACKAGES_TOKEN || github.token }}
+          SONARQUBE_TOKEN: ${{ secrets.SONAR_READ_TOKEN }}
+          SONARQUBE_ORG: ${{ vars.SONAR_ORGANIZATION }}
+        with:
+          plan-token: ${{ secrets.AGENT_PLAN_TOKEN_2 }}
+          github-token: ${{ steps.reader.outputs.token }}
+          bot-id: ${{ steps.prepare.outputs.bot_id }}
+          bot-name: ${{ steps.app.outputs.app-slug }}[bot]
+          allowed-bots: ${{ steps.app.outputs.app-slug }}[bot]
+          prompt: ${{ steps.prepare.outputs.prompt }}
+          tools: Bash,Read,Grep,Glob,Edit,Write,WebFetch,WebSearch,mcp__context7,mcp__likec4,mcp__playwright,mcp__sonarqube
+          forbidden: ${{ inputs.role == 'ticket-writer' && 'NotebookEdit' || 'Bash(gh issue create:*)' }}
+          mcp-config: ${{ runner.temp }}/mcp.json
+          schema: ${{ steps.prepare.outputs.schema }}
+          model: ${{ vars.AGENT_MODEL }}
+      # The pages the browser saw; a rejection of the designer names its screenshot (design.mjs).
+      - name: Screenshots
+        if: always() && (inputs.role == 'ui-tester' || inputs.role == 'designer')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots
+          path: .agent/screenshots
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Fresh token (the first one lasts an hour)
+        id: last
+        if: always() && steps.branch.outcome == 'success'
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          app-id: ${{ vars.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ steps.project.outputs.names }} # work for another repository becomes a ticket there
+          permission-actions: write # finish.mjs starts the orchestrator
+          permission-contents: write # the last push, and the run record on the data branch
+          permission-issues: write # progress notes, comments, labels and new tickets
+          permission-pull-requests: write # opens and edits the pull request, writes the review
+          permission-statuses: write # the verdict agent-review/<role> on the commit
+          permission-workflows: write # the pushed commits may change workflow files
+      - name: Push everything
+        id: push
+        if: always() && steps.last.outcome == 'success' && steps.prepare.outputs.mode == 'build'
+        env:
+          BRANCH: ${{ steps.prepare.outputs.branch }}
+          START: ${{ steps.branch.outputs.sha }}
+          TOKEN: ${{ steps.last.outputs.token }}
+        run: |
+          git rm -rq --cached --ignore-unmatch .agent .control .run # notes of the run, committed by mistake
+          git add -A
+          git diff --cached --quiet || git commit -qm "wip: save unfinished work"
+          if [ "$(git rev-parse HEAD)" != "$START" ]; then
+            bash .control/tools/orchestrator/push.sh # waits for a push of checkpoint.sh that is on its way
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Finish
+        if: always() && steps.last.outcome == 'success'
+        run: node .control/tools/orchestrator/finish.mjs
+        env:
+          GH_TOKEN: ${{ steps.last.outputs.token }}
+          AGENT_BOT: ${{ steps.app.outputs.app-slug }}[bot]
+          MODE: ${{ steps.prepare.outputs.mode }}
+          BRANCH: ${{ steps.prepare.outputs.branch }}
+          HEAD_SHA: ${{ steps.branch.outputs.sha }}
+          CHANGED: ${{ steps.push.outputs.changed }}
+          PLAN_OUTCOME: ${{ steps.plan.outcome }}
+          BACKUP_OUTCOME: ${{ steps.backup.outcome }}
+          RESULT: ${{ steps.backup.outputs.structured_output || steps.plan.outputs.structured_output }}
+          # The acceptance criteria of the ticket when the run began (criteria.mjs)
+          CRITERIA: ${{ steps.prepare.outputs.criteria }}
+          # The commit of this role's last review of the pull request, for the designer's findings (design.mjs)
+          SINCE: ${{ steps.prepare.outputs.since }}
+          # For the run record on the data branch (run-record.mjs)
+          STARTED: ${{ steps.branch.outputs.started }}
+          MODEL_STARTED: ${{ steps.clock.outputs.at }}
+          PLAN_LOG: ${{ steps.plan.outputs.execution_file }}
+          BACKUP_LOG: ${{ steps.backup.outputs.execution_file }}
+          REHEARSAL: ${{ inputs.rehearse-limit }}

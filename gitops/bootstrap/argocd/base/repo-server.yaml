@@ -1,0 +1,41 @@
+# A second container next to the one that reads Git. It is the only place that can open the secrets.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: argocd-repo-server
+spec:
+  template:
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: sops
+          image: ghcr.io/getsops/sops:v3.13.3-alpine@sha256:ae501277bf742f1662e0f881f43dd8fd6798b489a8058e921dbf6cda597140ea
+          command: [/var/run/argocd/argocd-cmp-server]
+          env:
+            - { name: SOPS_AGE_KEY_FILE, value: /age/key }
+          resources:
+            requests: { cpu: 10m, memory: 32Mi }
+            limits: { memory: 128Mi }
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 999
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+            seccompProfile: { type: RuntimeDefault }
+          volumeMounts:
+            - { name: var-files, mountPath: /var/run/argocd }
+            - { name: plugins, mountPath: /home/argocd/cmp-server/plugins }
+            - { name: secrets-plugin, mountPath: /home/argocd/cmp-server/config/plugin.yaml, subPath: plugin.yaml }
+            - { name: secrets-plugin-tmp, mountPath: /tmp }
+            - { name: age-key, mountPath: /age, readOnly: true }
+      volumes:
+        - name: secrets-plugin
+          configMap: { name: secrets-plugin }
+        - name: secrets-plugin-tmp
+          emptyDir: {}
+        # Made once by hand: node tools/gitops/secret.mjs key <environment>
+        - name: age-key
+          secret: { secretName: sops-age }

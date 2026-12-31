@@ -1,0 +1,3 @@
+#!/bin/sh
+# No key or password enters Git. Switched on by: git config core.hooksPath .githooks
+exec node tools/checks/run.mjs secrets

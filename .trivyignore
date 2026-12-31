@@ -1,0 +1,3 @@
+# Findings of Trivy that we accept: one number per line, with its reason and a date to look at it again before it, e.g.
+# The image never opens files of users, so this hole cannot be reached. exp: 2027-06-30
+# CVE-2026-0000 exp:2027-06-30

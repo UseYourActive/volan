@@ -1,0 +1,9 @@
+# Open questions
+
+Search first and write down where you looked. An answered question leaves this list, and the answer goes where it belongs: requirement, decision or contract.
+
+| Id | Question | Why it matters | Used meanwhile | Who knows | Where we looked |
+| --- | --- | --- | --- | --- | --- |
+| Q1 | How long are positions kept? | Privacy, disk | 12 months, then deleted | Owner | Plan of 2026-12-31 |
+| Q2 | How early are papers announced? | Reminders | 30, 7 and 1 days before | Owner | Plan of 2026-12-31 |
+| Q3 | Does an alert reach the phone reliably without the services of Google? | Alerts are the point of steps 2 and 5 | Two ways side by side, measured on the real phone | Step 2 | Reports of users only |

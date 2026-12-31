@@ -1,0 +1,24 @@
+# Called by checks.yml, so its result is part of ci-ok.
+name: Build gitops
+on:
+  workflow_call:
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: gitops
+jobs:
+  gitops:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - run: node --test "tools/gitops/*.test.mjs" "monitoring/base/show/*.test.mjs"
+      - run: node tools/gitops/check.mjs
+      - name: What runs where
+        run: node tools/gitops/app.mjs list >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,41 @@
+# Playbook: a page of the client
+
+Open this when a ticket adds or changes a page or a component. How it must look is in the [design guide](../../docs/design.md), the rules are in [frontend](../../../docs/blueprint/rules/frontend.md).
+
+## Steps
+
+1. Look for the call in `api-management/used`. When it is missing there but offered by the service, copy the whole contract from the service (`api-management/offered`). When the service does not offer it, a ticket there comes first. Never call an address that no contract has.
+2. `npm run gen` makes the types. A new service also gets a client in `core/api/api.ts` and a stand-in in `localdeployment/stand-ins`.
+3. The page lives in `src/app/features/<feature>` and is loaded by a route in `app.routes.ts`, so it costs nothing for people who never open it. Copy the nearest page that exists.
+4. Read with `resource`: its `params` is the question (the number in the address, the filter), so an answer that comes late for an old question is thrown away. Change something with an `async` method that switches the button off, catches the error and shows it.
+5. Draw the three states: loading, empty, failed. Then the page itself.
+6. Every text goes into `core/texts/en.ts`; the compiler then names the other languages. A new code of the service gets a sentence in `problems`.
+7. Test the component with the answers of a server: each state, a refusal, a late answer. Find things by what a person sees, never by a CSS class.
+8. Test in `e2e/` what only a real browser knows: focus, scrolling, the keyboard, history. End with `looksRight(page)` in every state.
+9. `npm run pictures`, and **look at them**, phone first. Go through the checks of the design guide.
+
+## Commands
+
+```bash
+npm start                          # the page with every change at once, nothing else needed
+npm run lint && npm test           # code, colours, texts, components
+npm run e2e -- orders              # browser tests of one file, against the real image
+```
+
+## Example
+
+`features/orders/order-page.ts` with its test: reads one order, cancels it after a question, and keeps the page when the service refuses.
+
+## Known mistakes
+
+- "Nothing there" while the list still loads or after it failed.
+- An effect that copies an answer into a signal: a late answer then overwrites the right one. `resource` with `params` does not have that problem.
+- A field of a class that uses another field written below it: it is still empty at that moment. `Api` once sent every call without a token that way; only the test that refuses any error in the browser noticed.
+- A service that sends a new code: `UNKNOWN` is shown until it has a sentence.
+- A colour, a size or a text in the page. `npm run lint` names the line.
+- A test that waits for a number of milliseconds. Wait for what the person sees.
+- A new address outside, such as a font or a map: the browser refuses it, see `server/headers.conf`.
+
+## Check
+
+`node tools/checks/quick.mjs`, `npm run e2e`, and your own eyes on the pictures.

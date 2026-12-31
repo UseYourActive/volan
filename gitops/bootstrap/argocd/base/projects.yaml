@@ -1,0 +1,42 @@
+# What an application may do. A repository of a service can only fill its own namespace, whatever somebody writes into it.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: services
+spec:
+  sourceRepos: ["https://github.com/UseYourActive/volan"]
+  destinations:
+    - { server: "https://kubernetes.default.svc", namespace: "volan-*" }
+  clusterResourceWhitelist:
+    - { group: "", kind: Namespace }
+  namespaceResourceBlacklist:
+    # Limits of a namespace are set for the services, not by them.
+    - { group: "", kind: ResourceQuota }
+    - { group: "", kind: LimitRange }
+---
+# Monitoring and secrets, both from this repository only.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: platform
+spec:
+  sourceRepos: ["https://github.com/UseYourActive/volan"]
+  destinations:
+    - { server: "https://kubernetes.default.svc", namespace: "volan-*" }
+    - { server: "https://kubernetes.default.svc", namespace: monitoring }
+  clusterResourceWhitelist:
+    - { group: "", kind: Namespace }
+    - { group: rbac.authorization.k8s.io, kind: ClusterRole }
+    - { group: rbac.authorization.k8s.io, kind: ClusterRoleBinding }
+---
+# Only the list of applications itself.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: root
+spec:
+  sourceRepos: ["https://github.com/UseYourActive/volan"]
+  destinations:
+    - { server: "https://kubernetes.default.svc", namespace: argocd }
+  namespaceResourceWhitelist:
+    - { group: argoproj.io, kind: Application }

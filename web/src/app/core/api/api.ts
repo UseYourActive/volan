@@ -1,0 +1,69 @@
+import { inject, Injectable } from '@angular/core';
+import createClient, { type Middleware } from 'openapi-fetch';
+import type { components, paths } from './generated/orders-v1';
+import { SignIn } from '../sign-in/sign-in';
+
+export type Order = components['schemas']['Order'];
+export type OrderPage = components['schemas']['OrderPage'];
+export type PlaceOrder = components['schemas']['PlaceOrder'];
+type Problem = components['schemas']['Problem'];
+
+const PATIENCE = 15_000;
+
+/** Why a call did not work. Its code decides the text; the words of the server are never shown. */
+export class ApiProblem extends Error {
+  constructor(
+    readonly code: string,
+    readonly requestId = '',
+  ) {
+    super(requestId ? `${code} (${requestId})` : code);
+    this.name = 'ApiProblem';
+  }
+}
+
+/** The only way to the server. Addresses, questions and answers have the types of the contracts. */
+@Injectable({ providedIn: 'root' })
+export class Api {
+  private readonly signIn = inject(SignIn);
+
+  private client<P extends object>() {
+    const client = createClient<P>({ baseUrl: location.origin, fetch: (request) => this.send(request) });
+    client.use(this.token);
+    return client;
+  }
+
+  private readonly token: Middleware = {
+    onRequest: ({ request }) => {
+      const token = this.signIn.token();
+      if (token) request.headers.set('Authorization', `Bearer ${token}`);
+      return request;
+    },
+    onResponse: ({ response }) => {
+      if (response.status === 401) this.signIn.expire();
+    },
+  };
+
+  // After the token above: a field is made in the order it is written
+  readonly orders = this.client<paths>();
+
+  /** A call without an answer ends after a while, and a lost connection has the form of every other problem. */
+  private async send(request: Request): Promise<Response> {
+    try {
+      return await fetch(request, { signal: AbortSignal.any([request.signal, AbortSignal.timeout(PATIENCE)]) });
+    } catch (error) {
+      if (request.signal.aborted) throw error; // the page asked for something else meanwhile
+      throw new ApiProblem('NO_CONNECTION');
+    }
+  }
+}
+
+/** The answer itself, or an ApiProblem. */
+export async function answer<T>(call: Promise<{ data?: T; error?: unknown; response: Response }>): Promise<T> {
+  const { data, error, response } = await call;
+  if (response.ok) return data as T;
+  const { code, requestId } = (error ?? {}) as Partial<Problem>;
+  throw new ApiProblem(
+    code ?? (response.status >= 500 ? 'SYSTEM_UNAVAILABLE' : 'UNKNOWN'),
+    requestId ?? response.headers.get('X-Request-Id') ?? '',
+  );
+}

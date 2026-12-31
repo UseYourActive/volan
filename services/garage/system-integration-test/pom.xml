@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.volan</groupId>
+    <artifactId>garage</artifactId>
+    <version>1-SNAPSHOT</version>
+  </parent>
+  <artifactId>garage-system-integration-test</artifactId>
+  <description>Whole scenarios against the running service with its database and queues.</description>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.volan</groupId>
+      <artifactId>garage-test-base</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>software.amazon.awssdk</groupId>
+      <artifactId>sqs</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>software.amazon.awssdk</groupId>
+      <artifactId>url-connection-client</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

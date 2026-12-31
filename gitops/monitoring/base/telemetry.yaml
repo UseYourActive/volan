@@ -1,0 +1,122 @@
+# The one address for everything that measures. Services know only this, so what stands behind it can be exchanged.
+apiVersion: v1
+kind: Service
+metadata:
+  name: telemetry
+spec:
+  selector: { app: telemetry }
+  ports:
+    - { name: grpc, port: 4317, targetPort: grpc }
+    - { name: http, port: 4318, targetPort: http }
+    - { name: browser, port: 4319, targetPort: browser }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: telemetry
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: telemetry } }
+  template:
+    metadata:
+      labels: { app: telemetry }
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: collector
+          image: otel/opentelemetry-collector-k8s:0.167.0@sha256:53f16a8cca602d54c74f5f54da68911ee3a18c04a7ad3be7ef8ec5877c50fa51
+          args: [--config=/etc/telemetry/services.yaml]
+          ports:
+            - { name: grpc, containerPort: 4317 }
+            - { name: http, containerPort: 4318 }
+            - { name: browser, containerPort: 4319 }
+            - { name: health, containerPort: 13133 }
+          env:
+            - name: LOGIN
+              valueFrom: { secretKeyRef: { name: openobserve-login, key: header } }
+          readinessProbe:
+            httpGet: { path: /, port: health }
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /, port: health }
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 256Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          volumeMounts: [{ name: settings, mountPath: /etc/telemetry, readOnly: true }]
+      volumes:
+        - name: settings
+          configMap: { name: telemetry-settings }
+---
+# On every machine: what programs print, also those that do not know OpenTelemetry or die before they can send, and how
+# much memory and processor every pod uses.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: telemetry-node
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: telemetry-node
+rules:
+  - { apiGroups: [""], resources: [nodes/stats], verbs: [get] }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: telemetry-node
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: telemetry-node }
+subjects: [{ kind: ServiceAccount, name: telemetry-node, namespace: monitoring }]
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: telemetry-node
+spec:
+  selector: { matchLabels: { app: telemetry-node } }
+  template:
+    metadata:
+      labels: { app: telemetry-node }
+    spec:
+      serviceAccountName: telemetry-node
+      securityContext:
+        # Only root may read the logs of the machine. It can read them and nothing else.
+        runAsUser: 0
+        runAsGroup: 0
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: collector
+          image: otel/opentelemetry-collector-k8s:0.167.0@sha256:53f16a8cca602d54c74f5f54da68911ee3a18c04a7ad3be7ef8ec5877c50fa51
+          args: [--config=/etc/telemetry/node.yaml]
+          ports: [{ name: health, containerPort: 13133 }]
+          env:
+            - name: LOGIN
+              valueFrom: { secretKeyRef: { name: openobserve-login, key: header } }
+            - name: NODE
+              valueFrom: { fieldRef: { fieldPath: status.hostIP } }
+          readinessProbe:
+            httpGet: { path: /, port: health }
+            periodSeconds: 5
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 256Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL], add: [DAC_READ_SEARCH] }
+          volumeMounts:
+            - { name: settings, mountPath: /etc/telemetry, readOnly: true }
+            - { name: logs, mountPath: /var/log/pods, readOnly: true }
+      volumes:
+        - name: settings
+          configMap: { name: telemetry-settings }
+        - name: logs
+          hostPath: { path: /var/log/pods }

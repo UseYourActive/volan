@@ -1,0 +1,85 @@
+name: Bug
+description: Something behaves wrongly
+labels: ['type:bug']
+body:
+  - type: markdown
+    attributes:
+      value: "One bug per ticket. The fix starts with a test that fails because of the bug."
+  - type: textarea
+    id: summary
+    attributes:
+      label: "What goes wrong"
+      description: "One or two sentences"
+      placeholder: |
+        The order page stays empty after an order was placed.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to repeat"
+      description: "From a fresh start, with the data used"
+      placeholder: |
+        1. Sign in as a customer
+        2. Place an order
+        3. Open the order page
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected result"
+      description: "What should happen"
+      placeholder: |
+        The placed order is shown.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Actual result"
+      description: "What happens instead, with the exact message"
+      placeholder: |
+        An empty page; the console shows ...
+    validations:
+      required: true
+  - type: dropdown
+    id: impact
+    attributes:
+      label: "Impact"
+      description: "How bad it is"
+      options: ["Blocks work: no way around it", "Serious: there is a way around it", "Minor: cosmetic or rare"]
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Environment"
+      description: "Version or commit, browser, how it was started"
+      placeholder: |
+        Version 1.4.0, Firefox, test environment
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Logs and screenshots"
+      description: "Text is better than a picture of text"
+    validations:
+      required: false
+  - type: textarea
+    id: cause
+    attributes:
+      label: "Suspected cause"
+      description: "Only if you have one, with files"
+    validations:
+      required: false
+  - type: textarea
+    id: deps
+    attributes:
+      label: "Dependencies"
+      description: "Exactly in this form, because the orchestrator reads it"
+      placeholder: |
+        Depends on: #1, #2
+    validations:
+      required: false

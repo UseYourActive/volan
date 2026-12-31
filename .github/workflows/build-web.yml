@@ -1,0 +1,150 @@
+# Called by checks.yml, so its result is part of ci-ok.
+name: Build web
+on:
+  workflow_call:
+    secrets:
+      SONAR_TOKEN: { required: false }
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: web
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # SonarQube compares with main
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: node --test "tools/web/*.test.mjs"
+      - name: Results of the tests
+        if: always()
+        run: node ../tools/ci/test-report.mjs --job web-test test-results/unit.xml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: test-results-web-test-${{ github.run_attempt }} # the devtools look for tests that fail only sometimes
+          path: web/test-results.json
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Is SonarQube set up?
+        id: sonar
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}
+        run: |
+          # Without an account, and in a pull request of Dependabot, there is no key
+          if [ -z "$SONAR_TOKEN" ] || [ -z "$SONAR_ORGANIZATION" ]; then echo "SonarQube is not set up for this run"; exit 0; fi
+          echo "project=${GITHUB_REPOSITORY/\//_}_web" >> "$GITHUB_OUTPUT"
+      - name: SonarQube
+        if: steps.sonar.outputs.project
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: https://sonarcloud.io
+        with:
+          projectBaseDir: web
+          args: >
+            -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
+            -Dsonar.projectKey=${{ steps.sonar.outputs.project }}
+            -Dsonar.qualitygate.wait=true
+  outside:
+    # The image as it will run, in a real browser, as desktop and as phone.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run browser -- --with-deps
+      - run: docker build --tag web-app:local .
+      - name: Known holes in the image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: v0.77.0 # of Trivy itself; the action has its own number
+          image-ref: web-app:local
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+      - name: In a browser, with pictures of every page
+        env:
+          IMAGE_IS_BUILT: '1'
+          PICTURES: '1'
+        run: npm run e2e
+      - name: Results of the tests
+        if: always()
+        run: node ../tools/ci/test-report.mjs --job web-outside test-results/browser.xml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: test-results-web-outside-${{ github.run_attempt }} # the devtools look for tests that fail only sometimes
+          path: web/test-results.json
+          retention-days: 7
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: pictures-web-${{ github.run_attempt }} # for the reviewer and the designer; with traces of failed tests
+          path: |
+            web/test-results/pictures
+            web/playwright-report
+          retention-days: 7
+          if-no-files-found: ignore
+  images:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [test, outside]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Watch where this job connects to
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        with:
+          cache-binary: false # what is published is not built from files another run left
+      - name: Publish the image under the commit
+        id: publish
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          name="ghcr.io/${GITHUB_REPOSITORY,,}-web"
+          echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker buildx build --push --sbom=true --provenance=mode=max --metadata-file meta.json \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" --tag "$name:$GITHUB_SHA" .
+          app="$(jq -er '."containerimage.digest"' meta.json)"
+          { echo "name=$name"; echo "app=$app"; } >> "$GITHUB_OUTPUT"
+          { echo "### Published"; echo; echo "- $name@$app"; } >> "$GITHUB_STEP_SUMMARY"
+      # GitHub signs for public repositories, and for private ones only with an Enterprise plan.
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        if: ${{ !github.event.repository.private }}
+        with:
+          subject-name: ${{ steps.publish.outputs.name }}
+          subject-digest: ${{ steps.publish.outputs.app }}

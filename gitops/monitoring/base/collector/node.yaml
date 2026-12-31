@@ -1,0 +1,29 @@
+receivers:
+  file_log:
+    include: [/var/log/pods/*/*/*.log]
+    # Its own words would come back as new ones, for ever.
+    exclude: [/var/log/pods/monitoring_telemetry*/*/*.log]
+    include_file_path: true
+    operators:
+      - { type: container }
+  kubelet_stats:
+    collection_interval: 30s
+    auth_type: serviceAccount
+    endpoint: "https://${env:NODE}:10250"
+    insecure_skip_verify: true # the certificate of a node is signed by itself
+    metric_groups: [pod, container]
+processors:
+  memory_limiter: { check_interval: 1s, limit_percentage: 80, spike_limit_percentage: 25 }
+  batch: { timeout: 5s }
+exporters:
+  otlp_http:
+    endpoint: http://openobserve:5080/api/default
+    headers: { Authorization: "${env:LOGIN}", stream-name: containers }
+    retry_on_failure: { max_elapsed_time: 10m }
+extensions:
+  health_check: { endpoint: "0.0.0.0:13133" }
+service:
+  extensions: [health_check]
+  pipelines:
+    logs: { receivers: [file_log], processors: [memory_limiter, batch], exporters: [otlp_http] }
+    metrics: { receivers: [kubelet_stats], processors: [memory_limiter, batch], exporters: [otlp_http] }

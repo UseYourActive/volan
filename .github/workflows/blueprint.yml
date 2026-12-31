@@ -1,0 +1,59 @@
+name: Blueprint
+# Once a day from the pulse: a new release of the blueprint becomes a pull request in every repository, and what this
+# project learned goes back to it (tools/orchestrator/blueprint.mjs).
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run: { type: boolean, default: false, description: Only show what would happen }
+permissions: {}
+concurrency:
+  group: blueprint
+jobs:
+  sync:
+    if: vars.AGENTS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: main, persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: The repositories of the project
+        id: project
+        run: |
+          { echo 'names<<END'; node tools/orchestrator/settings.mjs names; echo END
+            echo "blueprint=$(node tools/orchestrator/settings.mjs blueprint)"; } >> "$GITHUB_OUTPUT"
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: app
+        with:
+          app-id: ${{ vars.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ steps.project.outputs.names }}
+          permission-actions: write # starts agent.yml
+          permission-checks: read
+          permission-contents: write # the branch with the update, and the data branch
+          permission-issues: write
+          permission-pull-requests: write
+          permission-statuses: read
+          permission-workflows: write # the update may change workflow files
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: blueprint
+        if: steps.project.outputs.blueprint != ''
+        continue-on-error: true # without access the script tells the owner
+        with:
+          app-id: ${{ vars.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ steps.project.outputs.blueprint }}
+          permission-contents: read
+          permission-pull-requests: read
+      - run: node tools/orchestrator/blueprint.mjs
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          BLUEPRINT_TOKEN: ${{ steps.blueprint.outputs.token }}
+          BLUEPRINT_ACCESS: ${{ steps.blueprint.outcome }}
+          DRY_RUN: ${{ inputs.dry-run }}

@@ -1,0 +1,35 @@
+# garage
+
+Part of volan. It places, shows and cancels orders.
+
+## Run it on your computer
+
+You need Java 25, Maven, Node 24 and Docker.
+
+```shell
+mvn package                                   # build and test
+node localdeployment/local.mjs up             # the service with database, queues and stand-ins
+node localdeployment/local.mjs token anna     # a token to call it with
+node localdeployment/local.mjs fill orders.jsonl    # many realistic orders, see localdeployment/fill.mjs
+node localdeployment/local.mjs down           # stop it and remove its data
+```
+
+If a port is taken: set `APP_LOCAL_PORT` (8080) or `AWS_LOCAL_PORT` (4566).
+
+The build uses two libraries of this repository. After a change of them, and once at the beginning: `mvn install -DskipTests` in the root folder.
+
+## Test the running service
+
+```shell
+mvn install -DskipTests
+mvn -P outside verify -pl '!app' -Dgroups='smoke|inside|contract|system'   # like a client, and with the other services played
+mvn -P outside verify -pl '!app' -Dgroups=outage                    # takes the queues, the catalog and the service away
+```
+
+The speed target: put a token into the variable `TEST_TOKEN`, then `mvn -f load-test/pom.xml gatling:test`.
+
+## More
+
+- [How it is built](docs/architecture.md)
+- [What it must do](docs/requirements.md)
+- [Why it is built this way](../../docs/decisions/README.md)

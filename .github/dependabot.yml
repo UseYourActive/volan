@@ -1,0 +1,52 @@
+version: 2
+updates: # an update we refuse goes into "ignore" here and, with its reason, into agents/held-updates.json
+  - package-ecosystem: github-actions
+    directories: [/, /.github/actions/*]
+    schedule: { interval: weekly, day: monday }
+    cooldown: { default-days: 7 } # a hijacked release is usually pulled within a week
+    commit-message: { prefix: build, include: scope }
+    groups:
+      github-actions-small: { update-types: [minor, patch] }
+      github-actions-large: { group-by: dependency-name, update-types: [major] } # one pull request for all folders, not one for each
+  - package-ecosystem: npm
+    directories: [/, /web]
+    schedule: { interval: weekly, day: monday }
+    cooldown: { default-days: 7 } # a hijacked release is usually pulled within a week
+    commit-message: { prefix: build, include: scope }
+    groups:
+      npm-small: { update-types: [minor, patch] }
+      npm-large: { group-by: dependency-name, update-types: [major] } # one pull request for all folders, not one for each
+  - package-ecosystem: maven
+    directories: [/commons, /test-data-generator, /services/garage, /services/garage/load-test]
+    schedule: { interval: weekly, day: monday }
+    cooldown: { default-days: 7 } # a hijacked release is usually pulled within a week
+    commit-message: { prefix: build, include: scope }
+    groups:
+      maven-small: { update-types: [minor, patch] }
+      maven-large: { group-by: dependency-name, update-types: [major] } # one pull request for all folders, not one for each
+    ignore:
+      # From 1.10 on its authors ask that agents do not use it, and agents build this repository.
+      - dependency-name: 'net.jqwik:jqwik'
+        versions: ['>=1.10']
+  - package-ecosystem: docker
+    directories: [/services/garage/app, /services/garage/db-migration, /web]
+    schedule: { interval: weekly, day: monday }
+    cooldown: { default-days: 7 } # a hijacked release is usually pulled within a week
+    commit-message: { prefix: build, include: scope }
+    groups:
+      docker-small: { update-types: [minor, patch] }
+      docker-large: { group-by: dependency-name, update-types: [major] } # one pull request for all folders, not one for each
+  - package-ecosystem: docker-compose
+    directories: [/services/garage/localdeployment]
+    schedule: { interval: weekly, day: monday }
+    cooldown: { default-days: 7 } # a hijacked release is usually pulled within a week
+    commit-message: { prefix: build, include: scope }
+    groups:
+      docker-compose-small: { update-types: [minor, patch] }
+  - package-ecosystem: terraform
+    directories: [/iac/environments/*/*]
+    schedule: { interval: weekly, day: monday }
+    cooldown: { default-days: 7 } # a hijacked release is usually pulled within a week
+    commit-message: { prefix: build, include: scope }
+    groups:
+      terraform-small: { update-types: [minor, patch] }

@@ -1,0 +1,6 @@
+{
+  "signIn": {
+    "authority": "https://login.volan.example/realms/volan",
+    "clientId": "web"
+  }
+}

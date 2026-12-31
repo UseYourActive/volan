@@ -1,0 +1,26 @@
+{
+  "name": "volan-documentation",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node tools/site/status.mjs && vitepress dev",
+    "model": "likec4 start docs/architecture",
+    "test": "node --test \"tools/site/*.test.mjs\"",
+    "build": "likec4 validate docs/architecture && node tools/site/status.mjs && vitepress build && likec4 build docs/architecture -o .vitepress/dist/model --base /volan/model/ --use-hash-history && node tools/site/check.mjs"
+  },
+  "devDependencies": {
+    "likec4": "^1.62.0",
+    "mermaid": "^11.0.0",
+    "vitepress": "^1.6.4",
+    "vitepress-plugin-mermaid": "^2.0.17"
+  },
+  "overrides": {
+    "katex": "^0.19.2",
+    "vitepress": {
+      "vite": "^6.4.6"
+    }
+  }
+}

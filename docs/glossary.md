@@ -1,0 +1,16 @@
+# Words
+
+One word for one thing, in tickets, code, pages and talks. When two teams mean different things by a word, both stand here.
+
+| Word | Means | Not |
+| --- | --- | --- |
+| Car | A vehicle somebody added; it belongs to one person | A device or a tracker |
+| Paper | Something of a car that ends on a day: insurance (Гражданска отговорност), technical inspection (ГТП), vignette, tax | A photo of it, which is an attachment |
+| Reminder | The message before a paper ends | An alert, which is about something that happens now |
+| Trip | From starting to drive until parking | A route, which is a plan |
+| Device | What reports positions: a phone or a tracker | The car |
+| Order | What a customer wants to buy, from the click on. It has a number and never disappears | A basket, which nobody has decided on yet |
+| Place | The customer decides and must pay | Save |
+| Cancel | The customer does not want the order any more, before it is sent | Return, which happens after it arrived |
+| Shipped | The parcel left us | Delivered, which means that it arrived |
+| Product number | Three capital letters, a dash, four digits: `TEA-0001` | The name of the product |

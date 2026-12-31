@@ -1,0 +1,30 @@
+# Playbook: a REST endpoint
+
+Open this when a ticket adds or changes an operation. The contract comes first: the interface, the classes of requests and answers, and the client of the web frontend are generated from it. The rules are in [api](../../../../docs/blueprint/rules/api.md).
+
+## Steps
+
+1. Change `api-management/offered/orders-v1/openapi.yaml`: path, `operationId`, every answer with its schema, and every error with its code. Only add to a version that others already use; the check "contracts" refuses a break.
+2. Build that module, so that the interface exists, and read the generated signature.
+3. Implement it in `app/src/main/java/com/volan/garage/api/order/v1/boundary/OrderResource.java`. The resource translates and checks access; the work is in the facade of `bm`.
+4. An expected failure gets a value in `OrderErrorCode`. Texts for people are made by the client, not here.
+5. Tests: in `OrderResourceTest` the success, each error of the contract, a stranger and somebody without the role; in `api-orders-v1-test` one call from outside.
+6. Other services or the frontend use the changed part: change them in the same pull request, and copy the contract: `node tools/local/repositories.mjs contracts` in the root folder.
+
+## Commands
+
+```bash
+mvn -B -ntp package -pl api-management             # generates the interface
+mvn -B -ntp verify -pl app -am -Dtest=OrderResourceTest -Dsurefire.failIfNoSpecifiedTests=false
+```
+
+## Known mistakes
+
+- Writing the class first and the contract after. They then differ, and nobody notices before the client does.
+- Annotations of the framework on a method of a generated interface. Some are ignored without a word; see the lesson "annotation on the class was ignored".
+- Leaving out `required` in a schema: every field becomes optional for the client.
+- An endpoint without a test for a stranger.
+
+## Check
+
+`node tools/checks/quick.mjs`, then start the service and call the endpoint once with `curl`.

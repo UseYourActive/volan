@@ -1,0 +1,8 @@
+{
+  "order-cancellation": {
+    "purpose": "Customers can cancel an order. Off only when cancelling does damage",
+    "ticket": "volan#1",
+    "kind": "permanent",
+    "on": ["local", "test", "prod"]
+  }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "name": "calls-fail",
+    "why": "5 or more answers of a service in 5 minutes were a 5xx",
+    "step": "Dashboard Services: which address, since when? Then open one failed trace of that time; it holds the exception.",
+    "minutes": 5, "type": "traces", "stream": "default",
+    "sql": "SELECT service_name, count(*) AS n FROM \"default\" WHERE span_kind = '2' AND http_response_status_code LIKE '5%' GROUP BY service_name HAVING count(*) >= 5"
+  },
+  {
+    "name": "answers-are-slow",
+    "why": "One of 20 calls took longer than 2 seconds in the last 10 minutes",
+    "step": "Open the slowest traces of a service: is the time in the database, in another system or in the service?",
+    "minutes": 10, "type": "traces", "stream": "default",
+    "sql": "SELECT service_name, count(*) AS n FROM \"default\" WHERE span_kind = '2' GROUP BY service_name HAVING count(*) >= 20 AND approx_percentile_cont(duration, 0.95) > 2000000"
+  },
+  {
+    "name": "errors-in-the-logs",
+    "why": "A service wrote 10 or more errors in 10 minutes. Also finds work that nobody waits for, such as events and timers",
+    "step": "Read the errors in the logs of that time; the traceId leads to everything that happened before.",
+    "minutes": 10, "type": "logs", "stream": "default",
+    "sql": "SELECT service_name, count(*) AS n FROM \"default\" WHERE severity_number >= 17 GROUP BY service_name HAVING count(*) >= 10"
+  },
+  {
+    "name": "events-are-not-sent",
+    "why": "The oldest waiting event of a service is older than 5 minutes",
+    "step": "Search the logs of the service for OutboxSender: the first error names the queue or topic that refuses.",
+    "minutes": 5, "type": "metrics", "stream": "events_waiting_age",
+    "sql": "SELECT service_name, max(value) AS n FROM \"events_waiting_age\" GROUP BY service_name HAVING max(value) > 300"
+  },
+  {
+    "name": "events-were-given-up",
+    "why": "A queue for events that failed too often is not empty",
+    "step": "Search the logs for the queue: why did the event fail? Repair that first, then send the events again with start-message-move-task of SQS.",
+    "minutes": 5, "type": "metrics", "stream": "events_dead",
+    "sql": "SELECT service_name, max(value) AS n FROM \"events_dead\" GROUP BY service_name HAVING max(value) > 0"
+  },
+  {
+    "name": "a-service-is-silent",
+    "why": "A service sent measurements in the last half an hour, but none in the last 5 minutes",
+    "step": "Does it still run? Argo CD shows its pods, and the logs of the containers show the last words of a program that ended.",
+    "minutes": 30, "type": "metrics", "stream": "jvm_thread_count",
+    "sql": "SELECT service_name, count(*) AS n FROM \"jvm_thread_count\" GROUP BY service_name HAVING max(_timestamp) < to_unixtime(now()) * 1000000 - 300000000"
+  }
+]

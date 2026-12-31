@@ -1,0 +1,101 @@
+@use '@angular/material' as mat;
+
+/* The look of the whole application. Colours and sizes are chosen here and nowhere else: docs/design.md */
+html {
+  color-scheme: light dark;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$cyan-palette,
+        tertiary: mat.$orange-palette,
+      ),
+      typography: (
+        plain-family: "'Segoe UI', Roboto, 'Noto Sans', system-ui, sans-serif",
+        brand-family: "'Segoe UI', Roboto, 'Noto Sans', system-ui, sans-serif",
+      ),
+      density: 0,
+    )
+  );
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --widest: 1100px;
+  --reading: 640px;
+  --touch: 40px;
+  --round: 8px;
+  --line: 1px solid var(--mat-sys-outline-variant);
+  --line-of-control: 1px solid var(--mat-sys-outline);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--mat-sys-on-surface);
+  background: var(--mat-sys-surface);
+  font: var(--mat-sys-body-large);
+}
+
+h1 {
+  font: var(--mat-sys-headline-medium);
+  margin: 0 0 var(--space-3);
+}
+
+a {
+  color: var(--mat-sys-primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--mat-sys-primary);
+  outline-offset: 2px;
+}
+
+/* A title and its main button: next to each other, below each other on a phone */
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+
+/* A wide table moves inside its frame, never the whole page */
+.table-frame {
+  overflow-x: auto;
+  border: var(--line);
+  border-radius: var(--round);
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: var(--space-1) var(--space-2);
+    text-align: start;
+    border-bottom: var(--line);
+  }
+
+  th {
+    font: var(--mat-sys-title-small);
+    background: var(--mat-sys-surface-container);
+  }
+
+  tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .number {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

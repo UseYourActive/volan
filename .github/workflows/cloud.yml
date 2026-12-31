@@ -1,0 +1,146 @@
+name: Cloud
+# The only way into the real cloud. A pull request shows what would happen. After the merge test is changed at once, and
+# production after your approval, with exactly the plan you saw. Every Monday code and cloud are compared.
+# Nothing runs until the variables AWS_ACCOUNT_TEST and AWS_ACCOUNT_PROD hold the numbers of your accounts.
+on:
+  pull_request:
+    paths: ['iac/environments/**', 'iac/modules/**', 'iac/tools/iac/**']
+  push:
+    branches: [main]
+    paths: ['iac/environments/**', 'iac/modules/**', 'iac/tools/iac/**']
+  schedule:
+    - cron: '23 5 * * 1'
+permissions: {}
+concurrency:
+  group: cloud-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: iac
+jobs:
+  plan:
+    if: github.event_name != 'push' && github.actor != 'dependabot[bot]' && (vars.AWS_ACCOUNT_TEST || vars.AWS_ACCOUNT_PROD)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # signs in with a role that only reads
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { environment: test, account: "${{ vars.AWS_ACCOUNT_TEST }}" }
+          - { environment: prod, account: "${{ vars.AWS_ACCOUNT_PROD }}" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        if: matrix.account != ''
+        with:
+          aws-region: eu-central-1
+          role-to-assume: arn:aws:iam::${{ matrix.account }}:role/volan-${{ matrix.environment }}-terraform-plan
+      - name: What would happen
+        if: matrix.account != ''
+        env:
+          ENVIRONMENT: ${{ matrix.environment }}
+        run: |
+          node tools/iac/cloud.mjs plan "$ENVIRONMENT" > "$ENVIRONMENT.md"
+          cat "$ENVIRONMENT.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.account != ''
+        with:
+          name: plan-${{ matrix.environment }} # names and counts only, no values
+          path: iac/${{ matrix.environment }}.md
+          retention-days: 7
+  tell:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: iac/.run/plans
+      - run: node tools/iac/cloud.mjs tell .run/plans
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+
+  test:
+    if: github.event_name == 'push' && vars.AWS_ACCOUNT_TEST
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: test
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          aws-region: eu-central-1
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_TEST }}:role/volan-test-terraform-apply
+      - run: node tools/iac/cloud.mjs apply test
+  prod-plan:
+    if: ${{ !failure() && !cancelled() && github.event_name == 'push' && vars.AWS_ACCOUNT_PROD }}
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      fingerprint: ${{ steps.plan.outputs.fingerprint }}
+      changes: ${{ steps.plan.outputs.changes }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          aws-region: eu-central-1
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_PROD }}:role/volan-prod-terraform-plan
+      - id: plan
+        run: node tools/iac/cloud.mjs plan prod >> "$GITHUB_STEP_SUMMARY"
+  prod:
+    # Waits for the approval that the environment "prod" asks for; tools/setup.mjs of the devtools sets it
+    if: ${{ !failure() && !cancelled() && needs.prod-plan.result == 'success' && needs.prod-plan.outputs.changes != '0' }}
+    needs: prod-plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: prod
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          aws-region: eu-central-1
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_PROD }}:role/volan-prod-terraform-apply
+      - run: node tools/iac/cloud.mjs apply prod "$FINGERPRINT"
+        env:
+          FINGERPRINT: ${{ needs.prod-plan.outputs.fingerprint }}

@@ -1,0 +1,36 @@
+# Called by checks.yml, so its result is part of ci-ok. Nothing in here reaches the cloud.
+name: Build iac
+on:
+  workflow_call:
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: iac
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: node --test "tools/iac/*.test.mjs"
+      - run: node tools/iac/check.mjs
+      - run: node tools/iac/terraform.mjs fmt
+      - run: node tools/iac/terraform.mjs validate
+      - run: node tools/iac/terraform.mjs test
+      - name: Apply it to an AWS that runs only here
+        env:
+          IAC_NETWORK: container:aws
+          FLOCI: floci/floci@sha256:a1e100040c3930a17ac3cf475a26688bd9c11b87ddfed37a3064259312338687
+        run: |
+          docker run --detach --name aws "$FLOCI"
+          terraform() { node tools/iac/terraform.mjs local/messaging "$@"; }
+          terraform init -input=false
+          terraform apply -input=false -auto-approve -var endpoint=http://localhost:4566
+          # A second time nothing may change, or the weekly comparison would complain for ever
+          terraform plan -input=false -detailed-exitcode -var endpoint=http://localhost:4566

@@ -1,0 +1,6 @@
+{
+  "signIn": {
+    "authority": "http://127.0.0.1:8004",
+    "clientId": "web"
+  }
+}

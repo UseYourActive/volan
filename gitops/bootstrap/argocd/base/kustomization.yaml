@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: argocd
+resources:
+  - namespace.yaml
+  - https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.7/manifests/install.yaml
+  - projects.yaml
+configMapGenerator:
+  - name: secrets-plugin
+    files: [plugin.yaml=secrets-plugin.yaml]
+patches:
+  - path: settings.yaml
+  - path: repo-server.yaml
+images:
+  # Amazon's registry refuses anonymous downloads now and then, above all from GitHub's machines. The same image, 8.10.1-alpine.
+  - name: public.ecr.aws/docker/library/redis
+    newName: docker.io/library/redis
+    digest: sha256:ef216d85ec44f4fdf7c0e6df2d1757a4734ed32fbb278cabd3181b5a27353b79

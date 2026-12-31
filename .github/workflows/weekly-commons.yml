@@ -1,0 +1,39 @@
+# What takes too long for every pull request.
+# A failure on main becomes a ticket by itself (tools/orchestrator/unstick.mjs in the devtools).
+name: Weekly commons
+on:
+  schedule:
+    - cron: '17 3 * * 6'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: weekly-commons-${{ github.ref }}
+defaults:
+  run:
+    working-directory: commons
+jobs:
+  mutation:
+    # Do the tests notice a mistake? Here for all classes.
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Put mistakes into all classes
+        run: node ../tools/ci/mutation.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: mutation-report
+          path: 'commons/**/target/pit-reports'
+          if-no-files-found: ignore

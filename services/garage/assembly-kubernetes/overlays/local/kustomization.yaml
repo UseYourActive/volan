@@ -1,0 +1,21 @@
+# The cluster on your computer. Nothing in here is secret or reachable from outside.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: volan-local
+resources: [../../base]
+configMapGenerator:
+  - name: garage-settings
+    envs: [settings.env]
+  - name: garage-db-address
+    envs: [settings.env]
+    options:
+      disableNameSuffixHash: true
+      annotations:
+        argocd.argoproj.io/hook: PreSync
+        argocd.argoproj.io/sync-wave: "-1"
+patches:
+  # In the cloud the pods sign in with their account. The local AWS takes any key, but wants one.
+  - target: { kind: Deployment, name: garage }
+    patch: |-
+      - { op: add, path: /spec/template/spec/containers/0/env/-, value: { name: AWS_ACCESS_KEY_ID, value: local } }
+      - { op: add, path: /spec/template/spec/containers/0/env/-, value: { name: AWS_SECRET_ACCESS_KEY, value: local } }

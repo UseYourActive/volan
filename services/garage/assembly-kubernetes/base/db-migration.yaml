@@ -1,0 +1,39 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: garage-db-migration
+  annotations:
+    # Argo CD waits for its end before it touches the service.
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 2
+  activeDeadlineSeconds: 900
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: db-migration
+          image: db-migration
+          env:
+            - name: DB_HOST
+              valueFrom: { configMapKeyRef: { name: garage-db-address, key: DB_HOST } }
+            - name: DB_NAME
+              valueFrom: { configMapKeyRef: { name: garage-db-address, key: DB_NAME } }
+            - name: FLYWAY_URL
+              value: jdbc:postgresql://$(DB_HOST)/$(DB_NAME)
+            - name: FLYWAY_USER
+              valueFrom: { secretKeyRef: { name: garage-db, key: owner-user } }
+            - name: FLYWAY_PASSWORD
+              valueFrom: { secretKeyRef: { name: garage-db, key: owner-password } }
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { memory: 256Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }

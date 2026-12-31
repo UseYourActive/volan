@@ -1,0 +1,44 @@
+name: Pulse
+# The clock of the automation (tools/orchestrator/pulse.mjs). The environment "pulse" has a wait timer,
+# which uses no machine (tools/setup.mjs sets it to pulseMinutes of agents/settings.json). Each pulse starts the next one; the orchestrator starts one when none is waiting.
+on:
+  workflow_dispatch:
+  schedule: # one more way to come back to life; GitHub leaves out most of these times, so there are more than needed
+    - cron: '7,37 * * * *'
+permissions: {}
+concurrency:
+  group: pulse
+jobs:
+  beat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90 # normally a minute; the last step may wait for the next hour's requests
+    environment: pulse
+    # The job token only reads; the right to start workflows comes from a narrow token of the App.
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: app
+        with:
+          app-id: ${{ vars.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          permission-actions: write
+          permission-contents: read
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: main, persist-credentials: false }
+      - run: node tools/orchestrator/pulse.mjs
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+      - name: Next pulse
+        if: always() && !github.event.repository.private # there the orchestrator starts it when something happens, to save minutes
+        # The limit of requests is renewed every hour. Giving up here would stop everything: GitHub's own schedule above
+        # comes only every few hours.
+        run: |
+          for try in $(seq 14); do
+            if gh workflow run pulse.yml -R "$GITHUB_REPOSITORY" --ref main; then exit 0; fi
+            echo "Attempt $try failed; trying again in four minutes"
+            sleep 240
+          done
+          exit 1
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}

@@ -1,0 +1,24 @@
+# Architecture
+
+```mermaid
+flowchart LR
+  person([Customer]) --> gateway[API gateway]
+  gateway -- /app --> web[web: nginx with the files]
+  gateway -- /orders --> orders[garage]
+  person -- signs in --> login[Sign-in, OpenID Connect]
+  web -- errors of browsers --> collector[Collector of the logs]
+```
+
+| Question | Answer |
+| --- | --- |
+| Where does it run | In the browser. The server holds files only, no data and no keys |
+| How does a page get data | `Api` in `core/api`: types from the contract, the token, a limit of 15 seconds, and one form of error (`ApiProblem`) with a code |
+| Who is the person | `SignIn` in `core/sign-in`. The token stays in memory; after a reload the sign-in gives a new one without asking ([0002](decisions/0002-tokens-only-in-memory.md)) |
+| Who decides what a person may do | The services. The client hides what is not allowed, but that is comfort and no protection |
+| Which texts | `core/texts`: one file per language, checked by the compiler for missing ones. The services send codes, and the client says them in words |
+| What differs between environments | Two files in `/etc/web`, from `assembly-kubernetes/overlays`: `config.json` for the browser, `environment.conf` for the web server ([0001](decisions/0001-one-image-for-all-environments.md)) |
+| What happens with an error in a browser | It goes to `/app/error-report` and from there to the logs of the project, at most five per visit and without personal data; the alarm for errors in the logs then makes a ticket |
+
+## What a browser may do
+
+The web server sends a strict policy with every answer: only scripts from here, no inline ones, calls only to the same address and to the sign-in, and nobody may show the page in a frame. A new address, for example of a map, is refused until it is in `server/headers.conf`. Then ask first whether it is really needed.

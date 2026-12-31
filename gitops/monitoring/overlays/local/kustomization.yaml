@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: monitoring
+resources: [../../base]
+patches:
+  # The door to your computer.
+  - target: { kind: Service, name: openobserve }
+    patch: |-
+      - { op: add, path: /spec/type, value: LoadBalancer }
+      - { op: add, path: /spec/ports/-, value: { name: screen, port: 8002, targetPort: http } }
+  # OpenObserve sends nothing to inside addresses. Here the receiver of alarms is one, and only this one is allowed.
+  - target: { kind: StatefulSet, name: openobserve }
+    patch: |-
+      - { op: add, path: /spec/template/spec/containers/0/env/-, value: { name: ZO_SSRF_ALLOWED_HOSTS, value: alarms.volan-local } }
+# Where an alarm goes, and what it says about where it comes from.
+configMapGenerator:
+  - name: show-target
+    literals: [ENVIRONMENT=test, TICKETS_URL=http://alarms.volan-local/ticket]

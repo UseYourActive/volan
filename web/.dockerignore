@@ -1,0 +1,13 @@
+node_modules
+dist
+.angular
+.git
+.local
+.run
+test-results
+playwright-report
+coverage
+e2e
+docs
+assembly-kubernetes
+localdeployment/.local

@@ -1,0 +1,82 @@
+# The AWS on your computer. Its queues come from the repository iac.
+apiVersion: v1
+kind: Service
+metadata: { name: aws, namespace: outside }
+spec:
+  type: LoadBalancer
+  selector: { app: aws }
+  ports: [{ name: http, port: 4566 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: aws, namespace: outside }
+spec:
+  strategy: { type: Recreate }
+  selector: { matchLabels: { app: aws } }
+  template:
+    metadata: { labels: { app: aws } }
+    spec:
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, fsGroup: 1001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: aws
+          image: floci/floci@sha256:a1e100040c3930a17ac3cf475a26688bd9c11b87ddfed37a3064259312338687
+          readinessProbe: { tcpSocket: { port: 4566 }, periodSeconds: 2 }
+          resources: { requests: { cpu: 50m, memory: 128Mi }, limits: { memory: 768Mi } }
+          securityContext: { runAsNonRoot: true, runAsUser: 1001, runAsGroup: 1001, readOnlyRootFilesystem: true, allowPrivilegeEscalation: false, capabilities: { drop: [ALL] }, seccompProfile: { type: RuntimeDefault } }
+          volumeMounts: [{ name: data, mountPath: /app/data }, { name: tmp, mountPath: /tmp }]
+      volumes: [{ name: data, emptyDir: {} }, { name: tmp, emptyDir: {} }]
+---
+# Gives Argo CD the state of the repositories on this computer, also what is not committed yet.
+apiVersion: v1
+kind: Service
+metadata: { name: git, namespace: outside }
+spec:
+  selector: { app: git }
+  ports: [{ port: 9418 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: git, namespace: outside }
+spec:
+  selector: { matchLabels: { app: git } }
+  template:
+    metadata: { labels: { app: git } }
+    spec:
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, fsGroup: 10000, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: git
+          image: volan-local-git:1
+          imagePullPolicy: Never
+          readinessProbe: { tcpSocket: { port: 9418 }, periodSeconds: 2 }
+          resources: { requests: { cpu: 10m, memory: 16Mi }, limits: { memory: 128Mi } }
+          securityContext: { runAsNonRoot: true, runAsUser: 10000, runAsGroup: 10000, readOnlyRootFilesystem: true, allowPrivilegeEscalation: false, capabilities: { drop: [ALL] }, seccompProfile: { type: RuntimeDefault } }
+          volumeMounts: [{ name: repositories, mountPath: /git, readOnly: true }]
+      volumes: [{ name: repositories, hostPath: { path: /repositories } }]
+---
+# Plays every other system, and the sign-in: it publishes the key with which cluster.mjs signs tokens.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: stand-ins, namespace: volan-local }
+spec:
+  selector: { matchLabels: { app: stand-ins } }
+  template:
+    metadata: { labels: { app: stand-ins } }
+    spec:
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, fsGroup: 1000, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: wiremock
+          image: wiremock/wiremock:3.13.3-alpine
+          readinessProbe: { httpGet: { path: /__admin/health, port: 8080 }, periodSeconds: 2 }
+          resources: { requests: { cpu: 50m, memory: 128Mi }, limits: { memory: 384Mi } }
+          securityContext: { runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, readOnlyRootFilesystem: true, allowPrivilegeEscalation: false, capabilities: { drop: [ALL] }, seccompProfile: { type: RuntimeDefault } }
+          volumeMounts:
+            - { name: mappings, mountPath: /home/wiremock/mappings }
+            - { name: files, mountPath: /home/wiremock/__files }
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - { name: mappings, configMap: { name: stand-in-mappings } }
+        - { name: files, configMap: { name: stand-in-files } }
+        - { name: tmp, emptyDir: {} }

@@ -1,0 +1,42 @@
+{
+  "about": "State of 2026-12-27 around 15:00 UTC, rebuilt from PR 279 (its branch and files) and the lesson 'Two tickets waited for each other': the PR of #196 had changes requested again, all agents were at work, and #280 could not start because that PR changed its files.",
+  "state": {
+    "enabled": true,
+    "now": "2026-12-27T15:00:00Z",
+    "slots": 3,
+    "running": [
+      { "role": "backend-developer", "issue": 114, "pr": null },
+      { "role": "frontend-developer", "issue": 31, "pr": null },
+      { "role": "code-reviewer", "issue": 259, "pr": 270 }
+    ],
+    "closedIssues": [159],
+    "issues": [
+      { "number": 31, "title": "Exam schedule page", "labels": ["agent:working", "role:frontend-developer"], "body": "## Where to look\n- `src/app/pages/ExamsPage.tsx`", "epic": true, "updatedAt": "2026-12-27T14:40:00Z", "trusted": true },
+      { "number": 114, "title": "Import of rooms", "labels": ["agent:working"], "body": "## Where to look\n- `app/src/main/java/com/example/app/rooms`", "epic": true, "updatedAt": "2026-12-27T14:30:00Z", "trusted": true },
+      { "number": 159, "title": "Epic: faster pipelines", "labels": ["epic"], "body": "", "epic": false, "updatedAt": "2026-12-26T10:00:00Z", "trusted": true },
+      { "number": 196, "title": "Shorten the backend checks of a pull request", "labels": ["agent:working", "role:devops-engineer"], "body": "## Where to look\n- `.github/workflows/checks.yml`\n- `tools/ci/changes.mjs`\n- `tools/ci/wait-artifact.sh`", "epic": true, "updatedAt": "2026-12-27T14:20:00Z", "trusted": true },
+      { "number": 259, "title": "Rooms of an exam", "labels": ["agent:working"], "body": "## Where to look\n- `app/src/main/java/com/example/app/exams`", "epic": true, "updatedAt": "2026-12-27T14:50:00Z", "trusted": true },
+      { "number": 280, "title": "Shorten the container job of a pull request by running its independent steps in the background", "labels": ["agent:ready", "role:devops-engineer"], "body": "## Where to look\n- `.github/workflows/checks.yml`\n- `tools/ci/changes.mjs`\n\n## Docs to update\n- `docs/agents.md`", "epic": true, "updatedAt": "2026-12-27T09:00:00Z", "trusted": true }
+    ],
+    "prs": [
+      {
+        "number": 279, "branch": "feature/196-shorten-the-backend-checks-of-a-pull-req", "checks": "success", "conflicting": false, "behind": false,
+        "sameFailureCount": 0, "createdAt": "2026-12-27T08:00:00Z", "updatedAt": "2026-12-27T14:20:00Z",
+        "reviews": { "code-reviewer": "failure", "security-reviewer": "success" },
+        "files": [".github/workflows/checks.yml", "docs/agents.md", "docs/lessons.md", "src/app/setupTests.ts", "vite.config.ts", "tools/ci/changes.mjs", "tools/ci/ci.test.mjs", "tools/ci/wait-artifact.sh", "tools/github/workflows.test.mjs", "tools/orchestrator/decide.mjs"]
+      },
+      {
+        "number": 270, "branch": "feature/259-rooms-of-an-exam", "checks": "success", "conflicting": false, "behind": false,
+        "sameFailureCount": 0, "createdAt": "2026-12-27T11:00:00Z", "updatedAt": "2026-12-27T14:50:00Z", "reviews": {},
+        "files": ["app/src/main/java/com/example/app/exams/control/ExamService.java"]
+      }
+    ]
+  },
+  "reviews": {
+    "about": "The two newest reviews of the code reviewer on PR 279 before 15:00, from GitHub, shortened to their first line, the line that names #280 and the table of criteria.",
+    "279": [
+      {"id": 6520379466, "commit_id": "122cd00c8805c28007cdfec9f355b90e7748a01e", "submitted_at": "2026-12-27T09:20:04Z", "body": "**code-reviewer: changes requested**\n\n- `container` is about 5–6 min. It belongs to #280, which is still OPEN (`gh issue view 280`).\n\n## Acceptance criteria\n\n| Criterion | Verdict | How it was checked |\n| --- | --- | --- |\n| The median time until `ci-ok` of a server change is at most 5 minutes over at least three runs; before and after in the PR | rejected | Ran gh run list on the branch and gh run view --json jobs for each run. 52086099146 (head 122cd00) went from 09:10:21 to 09:17:47 = 7.4 min, with backend at 6.1 min. 52082389629 took 12.0 min (08:36:31 to 08:48:28) and 52080737139 took 6.8 min. The median is 7.4 min, above 5; before the PR it was 7.3. The README table lacks the two newest runs. |\n| The coverage gate counts the same lines and classes as before, with the same thresholds | confirmed | `git diff origin/main...HEAD --stat -- '*pom.xml'` is empty, so the JaCoCo thresholds (0.90/0.90) and the verify command are unchanged. The test diff adds or removes no production code. An earlier review compared the jacoco.xml totals of PR run 52076967120 with the merge base and found them equal; the later commits change only CI shard and test-execution settings, and ReSolveTest is reverted to its main version. |\n| No test, threshold or check is removed | confirmed | Grepped the +/- lines of the diff in *.java, *.ts, *.tsx and *.properties. The changes are: @Execution(CONCURRENT) on two classes, JUnit parallel properties with the default same_thread, two getByLabelText -> getByRole('combobox', {name}) queries with the same expected text, and longer asyncUtilTimeout/testTimeout. No test or assert was removed, and the ci-ok needs are unchanged. |\n| `CI_JOBS` in `tools/orchestrator/decide.mjs` names every job `ci-ok` waits for | confirmed | decide.mjs:26 CI_JOBS = [changes, backend, container, frontend, tools, handbook, docs, security, mutation]. That equals the needs at ci.yml:323. The diff does not touch tools/orchestrator. |"},
+      {"id": 6520452158, "commit_id": "814bf9a220640f0b3569f5792791b8dffaf7d39a", "submitted_at": "2026-12-27T09:36:05Z", "body": "**code-reviewer: changes requested**\n\n- `container`: 09:26:54–09:33:06, **6.2 min**. This job is now the whole critical path. It belongs to #280, and `gh issue view 280` shows it is still OPEN.\n\n## Acceptance criteria\n\n| Criterion | Verdict | How it was checked |\n| --- | --- | --- |\n| The median time until `ci-ok` of a server change is at most 5 minutes over at least three runs; before and after in the PR | rejected | Ran gh run list on the branch and gh run view 52087967423 --json jobs. HEAD 814bf9a took 09:26:35 to 09:33:31 = 6.9 min, with container 6.2 min (#280 still OPEN) and backend 3.9 min. 52086099146 took 7.4 min and 52082389629 took 12.0 min. The median is 7.4 min, above 5, and the README table says the goal is not reached. |\n| The coverage gate counts the same lines and classes as before, with the same thresholds | confirmed | git diff origin/main...HEAD changes no pom.xml. The modules export and auth now run the same verify in the backend-services job, which runs the per-module JaCoCo check. app, api and render stay in backend. workflows.test.mjs asserts that the two verify commands together cover every backend module and that only api and render are verified twice. An earlier review compared the jacoco totals with the merge base and found them equal. |\n| No test, threshold or check is removed | confirmed | Read the diff. The only test changes are @Execution(CONCURRENT) on two classes, the getByRole('combobox') queries with the same expected text, and longer waits. No CI step was removed. Verify moved partly to backend-services, which ci-ok now needs. The 13 shards are listed in mutation-score. node --test over the tools tests passes 190/190. |\n| `CI_JOBS` in `tools/orchestrator/decide.mjs` names every job `ci-ok` waits for | confirmed | decide.mjs:26 lists changes, backend, backend-services, container, frontend, tools, handbook, docs, security and mutation. This equals the ci-ok needs in ci.yml. The orchestrator tests pass. |"}
+    ]
+  }
+}

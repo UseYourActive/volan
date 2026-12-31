@@ -1,0 +1,15 @@
+# Applied once per cluster by a person, after Argo CD itself; see README. From then on apps/test says what runs there.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root
+  namespace: argocd
+spec:
+  project: root
+  source:
+    repoURL: https://github.com/UseYourActive/volan
+    targetRevision: main
+    path: gitops/apps/test
+  destination: { server: "https://kubernetes.default.svc", namespace: argocd }
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }

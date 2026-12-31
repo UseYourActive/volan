@@ -1,0 +1,13 @@
+# What CodeQL looks for and leaves out. Every exclusion carries its reason; a rule is never left out only to empty the list.
+name: Security faults
+# Also the rules of lower severity or precision. Maintainability is left to SonarQube.
+queries:
+  - uses: security-extended
+paths-ignore:
+  - '**/target/**' # generated and built; repaired where it is generated
+  - '**/dist/**'
+  - '**/node_modules/**'
+query-filters:
+  # The tools in tools/ are run by people and pipelines on their own data. Sending and storing files is what they are for.
+  - exclude: { id: js/file-access-to-http }
+  - exclude: { id: js/http-to-file-access }

@@ -1,0 +1,29 @@
+name: Release
+# A new section with a version in CHANGELOG.md becomes a tag and a release on GitHub. Nothing is built here: the images of
+# every version of main are already there, and the same ones go on to production.
+on:
+  push:
+    branches: [main]
+    paths: [CHANGELOG.md]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: release
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # the tag and the release
+    steps:
+      - name: Watch where this job connects to
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node tools/ci/release.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}

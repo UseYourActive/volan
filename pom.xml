@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <!-- Only a list: "mvn install" here builds all of it in the right order. The versions are in commons/parent. -->
+  <groupId>com.volan</groupId>
+  <artifactId>volan</artifactId>
+  <version>1-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <modules>
+    <module>commons</module>
+    <module>test-data-generator</module>
+    <module>services/garage</module>
+  </modules>
+</project>

@@ -1,0 +1,43 @@
+import { provideRouter } from '@angular/router';
+import { SETTINGS } from '../app/core/settings';
+import type { Order } from '../app/core/api/api';
+
+/** The surroundings of a component in a test. The real sign-in is never asked. */
+export const surroundings = [
+  provideRouter([{ path: '**', children: [] }]),
+  { provide: SETTINGS, useValue: { signIn: { authority: 'http://login', clientId: 'web' } } },
+];
+
+export const order = (changes: Partial<Order> = {}): Order => ({
+  orderId: '7b0d6c1e-1111-4222-8333-444455556666',
+  customerId: 'anna',
+  status: 'PLACED',
+  totalCents: 998,
+  placedAt: '2026-05-01T10:00:00Z',
+  items: [{ sku: 'TEA-0001', quantity: 2, unitPriceCents: 499 }],
+  ...changes,
+});
+
+export const json = (body: unknown, status = 200): Response =>
+  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+
+/** Answers the calls of a test one after the other, and keeps what was asked. */
+export function server(...answers: (Response | Error | Promise<Response>)[]): Request[] {
+  const asked: Request[] = [];
+  vi.stubGlobal(
+    'fetch',
+    vi.fn((input: Request) => {
+      asked.push(input);
+      const next = answers.shift();
+      if (!next) return Promise.reject(new Error(`Nobody expected ${input.url}`));
+      return next instanceof Error ? Promise.reject(next) : Promise.resolve(next);
+    }),
+  );
+  return asked;
+}
+
+/** Until everything that was asked is answered and drawn. An answer passes through several promises on its way. */
+export async function settled(fixture: { whenStable(): Promise<unknown> }): Promise<void> {
+  for (let i = 0; i < 5; i++) await new Promise((done) => setTimeout(done));
+  await fixture.whenStable();
+}

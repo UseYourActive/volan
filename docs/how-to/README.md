@@ -1,0 +1,3 @@
+# How to
+
+One task, step by step, safe to follow at night: [`<name>.md`](../blueprint/templates/how-to.md). A step that is always the same becomes a script, and the page gets shorter.

@@ -1,0 +1,52 @@
+{
+  "blueprint": "UseYourActive/ai-friendly-blueprint",
+  "pulseMinutes": 5,
+  "pipeline": { "file": "checks.yml", "name": "Checks" },
+  "optionalChecks": [],
+  "budgets": {
+    "default": { "ci-ok": 8 },
+    "library": { "ci-ok": 12 },
+    "test-data": { "ci-ok": 10 },
+    "business-service": { "ci-ok": 15, "build / test": 8, "build / outside": 12 },
+    "web": { "ci-ok": 12 },
+    "project": { "ci-ok": 18 }
+  },
+  "scorecardAccepted": {
+    "CodeReviewID": "Agents review and merge; an approval by a person is not required.",
+    "BranchProtectionID": "Its points need such approvals and an admin token. main is protected by ci-ok and gate-guard.",
+    "MaintainedID": "Counts the age of the repository; nothing a ticket could repair.",
+    "ContributorsID": "Counts the organisations of the contributors.",
+    "CIIBestPracticesID": "A self-assessment on another site that only the owner can fill in.",
+    "FuzzingID": "Property and mutation tests are used instead.",
+    "SignedReleasesID": "Images carry a proof of origin that GitHub checks, not a signature file."
+  },
+  "longTerm": [
+    { "name": "Java", "product": "eclipse-temurin", "where": [{ "file": "parent/pom.xml", "pattern": "<maven.compiler.release>(\\d+)<" }] },
+    { "name": "Quarkus", "product": "quarkus-framework", "where": [{ "file": "parent/pom.xml", "pattern": "<quarkus.version>([\\d.]+)<" }] },
+    { "name": "Angular", "product": "angular", "everyVersion": true, "where": [{ "file": "package.json", "pattern": "\"@angular/core\": \"[\\^~]?([\\d.]+)" }] },
+    { "name": "Terraform", "product": "terraform", "everyVersion": true, "where": [{ "file": "tools/iac/terraform.mjs", "pattern": "hashicorp/terraform:([\\d.]+)@" }] },
+    { "name": "Argo CD", "product": "argo-cd", "everyVersion": true, "where": [{ "file": "bootstrap/argocd/base/kustomization.yaml", "pattern": "argo-cd/v([\\d.]+)/" }] }
+  ],
+  "documents": "^(?!AGENTS\\.md|agents/).*\\.(md|puml|mmd|c4|svg|png)$",
+  "builders": {
+    "blueprint": "blueprint-keeper",
+    "web": "frontend-developer",
+    "documentation": "docs-keeper",
+    "infrastructure": "platform-engineer",
+    "gitops": "platform-engineer",
+    "api-gateway": "platform-engineer",
+    "feature-flags": "platform-engineer"
+  },
+  "reviews": [
+    { "role": "code-reviewer", "beyondDocuments": ["documentation"] },
+    { "role": "examiner", "kinds": ["documentation"], "files": "\\.(md|puml|mmd|c4|svg|png)$" },
+    {
+      "role": "security-reviewer",
+      "files": "^(\\.github|agents|tools)/|auth|security|secret|(^|/)pom\\.xml$|(^|/)package(-lock)?\\.json$|Dockerfile|compose|\\.tf$|(^|/)assembly-kubernetes/"
+    },
+    { "role": "security-reviewer", "kinds": ["blueprint"], "files": "(^|/)(\\.github|agents|tools)/" },
+    { "role": "security-reviewer", "kinds": ["infrastructure", "gitops", "api-gateway"], "files": "\\.(ya?ml|json|tf|hcl)$" },
+    { "role": "ui-tester", "kinds": ["web"], "files": "^src/.*(?<!\\.(test|spec))\\.(ts|html|s?css)$" },
+    { "role": "designer", "kinds": ["web"], "files": "^(src/.*\\.(html|s?css)|src/app/(features|shared)/.*(?<!\\.spec)\\.ts|public/.+)$" }
+  ]
+}

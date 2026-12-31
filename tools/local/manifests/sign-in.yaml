@@ -1,0 +1,34 @@
+# The sign-in of this computer, for a browser: it asks who you are and wants no password. Its program comes from the repository web.
+apiVersion: v1
+kind: Service
+metadata: { name: sign-in, namespace: outside }
+spec:
+  type: LoadBalancer
+  selector: { app: sign-in }
+  ports: [{ port: 8004 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: sign-in, namespace: outside }
+spec:
+  selector: { matchLabels: { app: sign-in } }
+  template:
+    metadata: { labels: { app: sign-in }, annotations: { settings: SETTINGS } }
+    spec:
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: sign-in
+          image: node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
+          command: [node, /program/login.mjs]
+          env:
+            - { name: PORT, value: "8004" }
+            - { name: KEY, value: /key/private-key.pem }
+            - { name: ADDRESS, value: ADDRESS_OF_THE_BROWSER }
+            - { name: ISSUER, value: "https://local-identity" }
+            - { name: AUDIENCE, value: volan }
+          readinessProbe: { httpGet: { path: /keys, port: 8004 }, periodSeconds: 2 }
+          resources: { requests: { cpu: 10m, memory: 48Mi }, limits: { memory: 128Mi } }
+          securityContext: { runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, readOnlyRootFilesystem: true, allowPrivilegeEscalation: false, capabilities: { drop: [ALL] }, seccompProfile: { type: RuntimeDefault } }
+          volumeMounts: [{ name: program, mountPath: /program }, { name: key, mountPath: /key }]
+      volumes: [{ name: program, configMap: { name: sign-in } }, { name: key, secret: { secretName: sign-in-key } }]

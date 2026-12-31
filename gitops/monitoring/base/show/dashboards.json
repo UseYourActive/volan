@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Services",
+    "about": "How the services answer. Start here",
+    "panels": [
+      { "title": "Calls", "type": "traces", "by": "service_name", "value": "count(*)", "where": "span_kind = '2'" },
+      { "title": "Failed calls (5xx)", "type": "traces", "by": "service_name", "value": "count(*)", "where": "span_kind = '2' AND http_response_status_code LIKE '5%'" },
+      { "title": "Refused calls (4xx)", "type": "traces", "by": "service_name", "value": "count(*)", "where": "span_kind = '2' AND http_response_status_code LIKE '4%'" },
+      { "title": "95 of 100 calls are faster than", "type": "traces", "by": "service_name", "value": "approx_percentile_cont(duration, 0.95)", "where": "span_kind = '2'", "unit": "microseconds" },
+      { "title": "Other systems: 95 of 100 calls are faster than", "type": "traces", "by": "service_name", "value": "approx_percentile_cont(duration, 0.95)", "where": "span_kind = '3'", "unit": "microseconds" },
+      { "title": "Errors in the logs", "type": "logs", "by": "service_name", "value": "count(*)", "where": "severity_number >= 17" }
+    ]
+  },
+  {
+    "title": "Events",
+    "about": "Do the services still talk to each other?",
+    "panels": [
+      { "title": "Age of the oldest event that waits", "type": "metrics", "stream": "events_waiting_age", "by": "service_name", "value": "max(value)", "unit": "seconds" },
+      { "title": "Events that were given up", "type": "metrics", "stream": "events_dead", "by": "queue", "value": "max(value)" }
+    ]
+  },
+  {
+    "title": "Machines",
+    "about": "What the pods use",
+    "panels": [
+      { "title": "Memory", "type": "metrics", "stream": "container_memory_working_set", "by": "k8s_container_name", "value": "max(value)", "unit": "bytes" },
+      { "title": "Processors", "type": "metrics", "stream": "container_cpu_usage", "by": "k8s_container_name", "value": "avg(value)" },
+      { "title": "Memory of Java after cleaning up", "type": "metrics", "stream": "jvm_memory_used_after_last_gc", "by": "host_name", "value": "max(value)", "unit": "bytes" },
+      { "title": "Lines in the logs", "type": "logs", "stream": "containers", "by": "k8s_container_name", "value": "count(*)" }
+    ]
+  }
+]

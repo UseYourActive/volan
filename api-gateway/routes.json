@@ -1,0 +1,11 @@
+{
+  "limits": { "requestsPerMinute": 300, "kilobytes": 64 },
+  "routes": [
+    { "name": "start", "service": "web", "methods": ["GET"], "path": "/", "open": "Only leads to the client" },
+    { "name": "web", "service": "web", "methods": ["GET"], "path": "/app", "below": true, "open": "The files of the client; people sign in after they are loaded" },
+    { "name": "web-errors", "service": "web", "methods": ["POST"], "path": "/app/error-report", "open": "An error can happen before somebody is signed in; size and number are limited there" },
+    { "name": "orders", "service": "garage", "methods": ["GET", "POST"], "path": "/orders/v1/orders" },
+    { "name": "order", "service": "garage", "methods": ["GET"], "path": "/orders/v1/orders/{id}" },
+    { "name": "order-cancellation", "service": "garage", "methods": ["POST"], "path": "/orders/v1/orders/{id}/cancellation" }
+  ]
+}

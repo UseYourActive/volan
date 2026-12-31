@@ -1,0 +1,21 @@
+{
+  "epics": "volan",
+  "repositories": [
+    {
+      "name": "volan",
+      "kind": "project",
+      "parts": [
+        { "name": "volan-documentation", "kind": "documentation", "folder": "" },
+        { "name": "volan-devtools", "kind": "devtools", "folder": "" },
+        { "name": "volan-commons", "kind": "library", "folder": "commons" },
+        { "name": "volan-test-data-generator", "kind": "test-data", "folder": "test-data-generator" },
+        { "name": "volan-garage", "kind": "business-service", "folder": "services/garage" },
+        { "name": "volan-web", "kind": "web", "folder": "web" },
+        { "name": "volan-iac", "kind": "infrastructure", "folder": "iac" },
+        { "name": "volan-gitops", "kind": "gitops", "folder": "gitops" },
+        { "name": "volan-api-gateway", "kind": "api-gateway", "folder": "api-gateway" },
+        { "name": "volan-feature-flags", "kind": "feature-flags", "folder": "feature-flags" }
+      ]
+    }
+  ]
+}

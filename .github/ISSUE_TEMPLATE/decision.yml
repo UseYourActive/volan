@@ -1,0 +1,73 @@
+name: Decision
+description: A choice or a quality target to record
+labels: ['type:decision']
+body:
+  - type: markdown
+    attributes:
+      value: "The result is a document in `docs/decisions` or `docs/quality`, from the template in `docs/blueprint/templates`."
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "Kind"
+      description: "A choice, or a quality target that a test can measure"
+      options: ["A choice between options", "A quality target"]
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Problem"
+      description: "What has to be decided, and why now"
+      placeholder: |
+        Messages are lost when the queue is away.
+    validations:
+      required: true
+  - type: textarea
+    id: drivers
+    attributes:
+      label: "What matters"
+      description: "Limits and goals that decide, most important first"
+      placeholder: |
+        1. No message is lost
+        2. Little to operate
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: "Options"
+      description: "At least two, each with its strongest argument for and against. For a quality target: possible measures and limits"
+      placeholder: |
+        1. Save with the data, then send: nothing lost, one more table
+        2. Send after saving: simple, but can lose a message
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: "Acceptance criteria"
+      description: "What must exist when this is done"
+      placeholder: |
+        - [ ] Accepted decision in docs/decisions
+        - [ ] Follow-up tickets exist
+    validations:
+      required: true
+  - type: textarea
+    id: refs
+    attributes:
+      label: "References"
+      description: "Requirements, decisions, quality targets, screenshots"
+      placeholder: |
+        - docs/requirements.md, ORD-010
+        - docs/decisions/0003-outbox.md
+    validations:
+      required: false
+  - type: textarea
+    id: deps
+    attributes:
+      label: "Dependencies"
+      description: "Exactly in this form, because the orchestrator reads it"
+      placeholder: |
+        Depends on: #1, #2
+    validations:
+      required: false

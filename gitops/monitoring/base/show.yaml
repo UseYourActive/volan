@@ -1,0 +1,46 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: show
+spec:
+  schedule: "*/10 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 300
+      template:
+        metadata:
+          labels: { app: show }
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            seccompProfile: { type: RuntimeDefault }
+          containers:
+            - name: show
+              image: node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
+              command: [node, /show/show.mjs]
+              envFrom:
+                - configMapRef: { name: show-target }
+              env:
+                - name: LOGIN
+                  valueFrom: { secretKeyRef: { name: openobserve-login, key: header } }
+                # May only start workflows of the devtools
+                - name: TICKETS_TOKEN
+                  valueFrom: { secretKeyRef: { name: alarms, key: token, optional: true } }
+              resources:
+                requests: { cpu: 10m, memory: 64Mi }
+                limits: { memory: 128Mi }
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: { drop: [ALL] }
+              volumeMounts: [{ name: show, mountPath: /show, readOnly: true }]
+          volumes:
+            - name: show
+              configMap: { name: show }

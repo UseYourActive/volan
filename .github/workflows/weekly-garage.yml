@@ -1,0 +1,95 @@
+# What takes too long for every pull request, and what can change without a change of ours.
+# A failure on main becomes a ticket by itself (tools/orchestrator/unstick.mjs in the devtools).
+name: Weekly garage
+on:
+  schedule:
+    - cron: '17 3 * * 6'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: weekly-garage-${{ github.ref }}
+defaults:
+  run:
+    working-directory: services/garage
+jobs:
+  mutation:
+    # Do the tests notice a mistake? Here for all classes.
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+      - name: The libraries of this repository
+        run: |
+          mvn -B -ntp -q -f ../../commons/pom.xml install -DskipTests
+          mvn -B -ntp -q -f ../../test-data-generator/pom.xml install -DskipTests
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Put mistakes into all classes
+        run: node ../../tools/ci/mutation.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: mutation-report
+          path: 'services/garage/**/target/pit-reports'
+          if-no-files-found: ignore
+  running:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+      - name: The libraries of this repository
+        run: |
+          mvn -B -ntp -q -f ../../commons/pom.xml install -DskipTests
+          mvn -B -ntp -q -f ../../test-data-generator/pom.xml install -DskipTests
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Build
+        run: mvn -B -ntp package -DskipTests
+      - name: Start everything
+        run: node localdeployment/local.mjs up
+      - name: Is it fast enough?
+        run: TEST_TOKEN="$(node localdeployment/local.mjs token anna)" mvn -B -ntp -f load-test/pom.xml gatling:test
+      # Also when it is too slow: a hole found since the last change must not wait
+      - name: Known holes in the image of the service
+        if: always()
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: v0.77.0 # of Trivy itself; the action has its own number
+          image-ref: garage-app:local
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+      - name: Known holes in the image of the tables
+        if: always()
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: v0.77.0 # of Trivy itself; the action has its own number
+          image-ref: garage-db-migration:local
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: load-report
+          path: services/garage/load-test/target/gatling
+          if-no-files-found: ignore

@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict';
+import { generateKeyPairSync } from 'node:crypto';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { build, pattern, problems, run, signingKey } from './build.mjs';
+
+const limits = { requestsPerMinute: 300, kilobytes: 64 };
+const good = { name: 'order', service: 'orders', methods: ['GET'], path: '/orders/v1/orders/{id}' };
+const wrong = (...routes) => problems({ limits, routes }).join('\n');
+
+test('the routes of this repository are complete and kong.json is up to date', () => {
+  assert.deepEqual(run(fileURLToPath(new URL('../../', import.meta.url)), { check: true }), []);
+});
+
+test('a complete route has no problem', () => assert.equal(wrong(good), ''));
+
+for (const [what, route, text] of [
+  ['a door of the inside', { path: '/orders/internal/orders' }, /only for the inside/],
+  ['the health of a service', { path: '/health/ready' }, /only for the inside/],
+  ['a path that takes everything', { path: '/{anything}' }, /fixed word/],
+  ['a pattern somebody wrote by hand', { path: '/orders/.*' }, /written like/],
+  ['no methods', { methods: [] }, /methods/],
+  ['an unknown method', { methods: ['TRACE'] }, /TRACE/],
+  ['no token without a reason', { open: true }, /reason/],
+  ['a very patient route', { answerWithin: 600 }, /between 1 and 60/],
+  ['a whole folder that needs a token', { below: true }, /files that everybody/],
+  ['a whole folder that can be changed', { below: true, open: 'Files for everybody', methods: ['GET', 'POST'] }, /files that everybody/],
+  ['a misspelled field', { opne: 'because of the status page' }, /not known/],
+]) {
+  test(`refused: ${what}`, () => assert.match(wrong({ ...good, ...route }), text));
+}
+test('refused: two routes for the same door', () => assert.match(wrong(good, { ...good, name: 'other', path: '/orders/v1/orders/{orderId}' }), /twice/));
+test('refused: no limits', () => assert.match(problems({ routes: [good] }).join(), /limits/));
+
+test('a pattern takes exactly its path', () => {
+  const matches = (path, text) => new RegExp(`^${pattern(path).slice(1)}`).test(text);
+  assert.ok(matches('/orders/v1/orders/{id}', '/orders/v1/orders/7'));
+  for (const text of ['/orders/v1/orders', '/orders/v1/orders/7/x', '/orders/v1/orders/', '/orders/v1/ordersX7']) assert.ok(!matches('/orders/v1/orders/{id}', text), text);
+  assert.ok(!matches('/a.b', '/axb'));
+});
+
+test('a folder of files is open below, and its neighbours are not', () => {
+  const folder = { name: 'web', service: 'web', methods: ['GET'], path: '/app', below: true, open: 'The files of the client' };
+  assert.equal(wrong(folder, { name: 'start', service: 'web', methods: ['GET'], path: '/', open: 'Leads to the client' }), '');
+  const matches = (text) => new RegExp(`^${pattern('/app', true).slice(1)}`).test(text);
+  assert.deepEqual(['/app', '/app/', '/app/orders/7', '/application', '/x/app'].map(matches), [true, true, true, false, false]);
+  assert.ok(new RegExp(`^${pattern('/').slice(1)}`).test('/') && !new RegExp(`^${pattern('/').slice(1)}`).test('/orders'));
+});
+
+test('every route asks for a token, unless it says why not', () => {
+  const { services } = build({ limits, routes: [good, { ...good, name: 'status', path: '/status', open: 'The status page has no users' }] }, { issuer: 'x', key: 'y' });
+  assert.equal(services[0].routes[0].plugins[0].name, 'jwt');
+  assert.equal(services[1].routes[0].plugins, undefined);
+});
+
+test('a call that changes something is never repeated', () => {
+  const { services } = build({ limits, routes: [good, { ...good, name: 'orders', methods: ['GET', 'POST'] }] }, { issuer: 'x', key: 'y' });
+  assert.deepEqual(services.map((s) => s.retries), [1, 0]);
+});
+
+test('the key of the sign-in is found among its keys', () => {
+  const jwk = (use) => ({ ...generateKeyPairSync('rsa', { modulusLength: 2048 }).publicKey.export({ format: 'jwk' }), use, alg: use === 'sig' ? 'RS256' : 'RSA-OAEP' });
+  assert.match(signingKey({ keys: [jwk('enc'), jwk('sig')] }), /BEGIN PUBLIC KEY/);
+  assert.throws(() => signingKey({ keys: [jwk('sig'), jwk('sig')] }), /2 keys/);
+});

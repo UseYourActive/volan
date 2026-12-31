@@ -1,0 +1,37 @@
+name: Unstick
+# Started by the pulse every 30 minutes: finds work in any repository that no other workflow would move again
+# (tools/orchestrator/unstick.mjs) and moves it.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: unstick
+jobs:
+  look:
+    if: vars.AGENTS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: main, persist-credentials: false }
+      - name: The repositories of the project
+        id: project
+        run: |
+          { echo 'names<<END'; node tools/orchestrator/settings.mjs names; echo END; } >> "$GITHUB_OUTPUT"
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: app
+        with:
+          app-id: ${{ vars.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ steps.project.outputs.names }}
+          permission-actions: write # reruns failed jobs
+          permission-checks: read
+          permission-contents: write # deletes the branches of closed PRs
+          permission-issues: write # tickets, comments and labels
+          permission-pull-requests: write # closes PRs
+          permission-statuses: read
+      - run: node tools/orchestrator/unstick.mjs
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}

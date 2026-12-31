@@ -1,0 +1,7 @@
+# Findings of zizmor that we accept, each with its reason. Whole files, not lines, so that an unrelated edit does not
+# move an entry. What can be repaired is repaired instead.
+rules:
+  dangerous-triggers:
+    ignore:
+      - gate-guard.yml # judges a pull request with rights it must not have itself; runs only code of main
+      - orchestrator.yml # starts after runs of this repository only, and fetches main with plain git

@@ -1,0 +1,61 @@
+# The service with everything it needs, on one computer. Start it with: node localdeployment/local.mjs up
+# The passwords are for this computer only.
+name: volan-garage
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment: { POSTGRES_PASSWORD: local }
+    volumes: ["./init.sql:/docker-entrypoint-initdb.d/init.sql:ro"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U garage_app -d garagedb"]
+      interval: 2s
+      retries: 30
+
+  migrate:
+    build: ../db-migration
+    image: garage-db-migration:local
+    environment:
+      FLYWAY_LOCATIONS: filesystem:/flyway/sql/common,filesystem:/flyway/sql/local
+      FLYWAY_URL: jdbc:postgresql://postgres/garagedb
+      FLYWAY_USER: garage_owner
+      FLYWAY_PASSWORD: local
+    volumes: ["../db-migration/local:/flyway/sql/local:ro"]
+    depends_on: { postgres: { condition: service_healthy } }
+
+  aws:
+    image: floci/floci@sha256:a1e100040c3930a17ac3cf475a26688bd9c11b87ddfed37a3064259312338687
+    ports: ["127.0.0.1:${AWS_LOCAL_PORT:-4566}:4566"]
+
+  # Plays the catalog, and publishes the key that local.mjs signs tokens with.
+  others:
+    image: wiremock/wiremock:3.13.3-alpine
+    volumes:
+      - ./stand-ins/mappings:/home/wiremock/mappings:ro
+      - ./.local/keys:/home/wiremock/__files:ro
+
+  app:
+    build: { context: .., dockerfile: app/Dockerfile }
+    image: garage-app:local
+    environment:
+      TOKEN_ISSUER: https://local-identity
+      TOKEN_KEYS_URL: http://others:8080/keys
+      DB_HOST: postgres
+      DB_NAME: garagedb
+      DB_USER: garage_app
+      DB_PASSWORD: local
+      AWS_REGION: eu-central-1
+      AWS_ENDPOINT: http://aws:4566
+      AWS_ACCESS_KEY_ID: local
+      AWS_SECRET_ACCESS_KEY: local
+      EVENTS_TOPIC_ARN: arn:aws:sns:eu-central-1:000000000000:garage-events.fifo
+      SHIPMENTS_QUEUE_URL: http://aws:4566/000000000000/garage-shipments.fifo
+      CATALOG_URL: http://others:8080
+      ORDERS_MAX_TOTAL_CENTS: "500000"
+      OTEL_OFF: "${OTEL_OFF:-true}"
+      OTEL_ENDPOINT: "${OTEL_ENDPOINT:-http://localhost:4317}"
+    ports: ["127.0.0.1:${APP_LOCAL_PORT:-8080}:8080"]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health/ready"]
+      interval: 2s
+      retries: 60

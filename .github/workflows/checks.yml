@@ -1,0 +1,159 @@
+name: Checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the checks compare with the base branch
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Tests of the checks
+        run: node --test "tools/checks/*.test.mjs" "tools/ci/*.test.mjs"
+      - name: Checks
+        env:
+          BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
+        run: node tools/checks/run.mjs
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Unsafe pipelines
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          version: 1.33.1
+          config: .github/zizmor.yml
+          min-severity: medium
+          advanced-security: false
+          annotations: true
+      # Libraries of Java are looked at where they are built, inside the image, because a pom.xml does not name them all.
+      - name: Libraries with known holes, unsafe settings, keys in files
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: v0.77.0 # of Trivy itself; the action has its own number
+          scan-type: fs
+          scanners: vuln,misconfig,secret
+          skip-files: '**/pom.xml'
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+  dependencies:
+    # GitHub offers this for public repositories, and for private ones only with a paid plan.
+    if: github.event_name == 'pull_request' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          config-file: ./.github/dependency-review.yml
+  changes:
+    # Builds only what changed since the target branch, and on main since the last green run (tools/ci/changed-parts.mjs)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read # which run on main was green
+    outputs:
+      parts: ${{ steps.parts.outputs.parts }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - id: parts
+        run: node tools/ci/changed-parts.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+  build-documentation:
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.parts), 'documentation')
+    uses: ./.github/workflows/build-documentation.yml
+  build-devtools:
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.parts), 'devtools')
+    uses: ./.github/workflows/build-devtools.yml
+  build-commons:
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.parts), 'commons')
+    uses: ./.github/workflows/build-commons.yml
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }} # only with an account at SonarQube
+  build-test-data-generator:
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.parts), 'test-data-generator')
+    uses: ./.github/workflows/build-test-data-generator.yml
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }} # only with an account at SonarQube
+  build-garage:
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.parts), 'garage')
+    uses: ./.github/workflows/build-garage.yml
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }} # only with an account at SonarQube
+    permissions: # the most a job in there may ask for; each asks for less
+      contents: write
+      packages: write
+      id-token: write
+      attestations: write
+  build-web:
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.parts), 'web')
+    uses: ./.github/workflows/build-web.yml
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }} # only with an account at SonarQube
+    permissions: # the most a job in there may ask for; each asks for less
+      contents: write
+      packages: write
+      id-token: write
+      attestations: write
+  build-iac:
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.parts), 'iac')
+    uses: ./.github/workflows/build-iac.yml
+  build-gitops:
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.parts), 'gitops')
+    uses: ./.github/workflows/build-gitops.yml
+  build-api-gateway:
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.parts), 'api-gateway')
+    uses: ./.github/workflows/build-api-gateway.yml
+  build-feature-flags:
+    needs: changes
+    if: contains(fromJSON(needs.changes.outputs.parts), 'feature-flags')
+    uses: ./.github/workflows/build-feature-flags.yml
+  ci-ok:
+    # The only result the ruleset of the repository asks for. A new job is added to "needs".
+    if: always()
+    needs: [rules, scan, dependencies, changes, build-documentation, build-devtools, build-commons, build-test-data-generator, build-garage, build-web, build-iac, build-gitops, build-api-gateway, build-feature-flags]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Every job passed or was not needed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          case " $RESULTS " in *" failure "*|*" cancelled "*) exit 1 ;; esac

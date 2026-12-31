@@ -1,0 +1,77 @@
+name: Orchestrator
+# Decides the next steps in all repositories of the project (tools/orchestrator/decide.mjs). A check of this repository,
+# an agent run, a label, the ticket upkeep or the pulse starts it. Other repositories need no secret of the agents: the pulse looks at them
+# every few minutes.
+on:
+  workflow_dispatch:
+  issues:
+    types: [labeled, closed]
+  workflow_run:
+    workflows: [Checks, Gate guard, Agent, Ticket upkeep]
+    types: [completed]
+permissions:
+  contents: read # main of this repository; everything else uses the token of the App
+concurrency:
+  group: orchestrator
+jobs:
+  decide:
+    # A run of a fork never reaches the step with the app key: only branches of this repository start the orchestrator.
+    # The code fetched below is always main, never the code of the run that started this one.
+    if: >-
+      vars.AGENTS_ENABLED == 'true' &&
+      (github.event_name != 'workflow_run' ||
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Events often come together. Those of the next seconds are answered by this one run, which saves requests to GitHub.
+      - run: sleep 25
+      # Plain git instead of actions/checkout, like gate-guard.yml: only main is fetched, never the code of the
+      # triggering run, and no credentials stay behind in the working copy.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh repo clone "$GITHUB_REPOSITORY" . -- --quiet --depth 1 --branch main
+      - name: The repositories of the project
+        id: project
+        run: |
+          { echo 'names<<END'; node tools/orchestrator/settings.mjs names; echo END
+            echo "blueprint=$(node tools/orchestrator/settings.mjs blueprint)"; } >> "$GITHUB_OUTPUT"
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: app
+        with:
+          app-id: ${{ vars.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ steps.project.outputs.names }}
+          permission-actions: write # starts agent.yml, ticket-upkeep.yml and the pulse
+          permission-checks: read
+          permission-contents: write # merges, updates branches, builds the merge train, writes the data branch
+          permission-issues: write # labels, comments, ticks the criteria and closes the ticket
+          permission-pull-requests: write # opens and closes the PR of the merge train, updates the branches of PRs
+          permission-statuses: read
+          permission-workflows: write # merges and moves branches over commits that change workflow files; GitHub refuses that without it
+      # Of its own, so that without access to the blueprint only the sync stops
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: blueprint
+        if: steps.project.outputs.blueprint != ''
+        continue-on-error: true
+        with:
+          app-id: ${{ vars.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ steps.project.outputs.blueprint }}
+          permission-actions: read
+          permission-checks: read
+          permission-contents: write # merges what this project gives back
+          permission-issues: read
+          permission-pull-requests: write
+          permission-statuses: read
+          permission-workflows: write
+      - run: node tools/orchestrator/run.mjs
+        env:
+          BLUEPRINT_TOKEN: ${{ steps.blueprint.outputs.token }}
+          BLUEPRINT_ACCESS: ${{ steps.blueprint.outcome }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          AGENTS_ENABLED: ${{ vars.AGENTS_ENABLED }}
+          AGENTS_PARALLEL: ${{ vars.AGENTS_PARALLEL }}
+          AGENT_BOT: ${{ steps.app.outputs.app-slug }}[bot]

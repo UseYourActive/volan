@@ -1,0 +1,175 @@
+openapi: 3.0.3
+info:
+  title: Orders
+  version: 1.0.0
+  description: Places, shows and cancels orders.
+tags:
+  - name: Orders
+security:
+  - token: []
+paths:
+  /orders/v1/orders:
+    get:
+      tags: [Orders]
+      operationId: listOrders
+      summary: The orders of the caller, newest first
+      parameters:
+        - name: after
+          in: query
+          description: The nextAfter of the page before
+          schema: { type: integer, format: int64, minimum: 1 }
+        - name: size
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          description: One page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderPage' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      tags: [Orders]
+      operationId: placeOrder
+      summary: Place an order
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: Made by the client for each click. A repeat with the same key returns the first order.
+          schema: { type: string, minLength: 8, maxLength: 64 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PlaceOrder' }
+      responses:
+        '201':
+          description: The order was placed, or had been placed with this key before
+          headers:
+            Location:
+              description: The address of the order
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /orders/v1/orders/{orderId}:
+    parameters:
+      - $ref: '#/components/parameters/OrderId'
+    get:
+      tags: [Orders]
+      operationId: getOrder
+      summary: One order
+      responses:
+        '200':
+          description: The order
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /orders/v1/orders/{orderId}/cancellation:
+    parameters:
+      - $ref: '#/components/parameters/OrderId'
+    post:
+      tags: [Orders]
+      operationId: cancelOrder
+      summary: Cancel an order that was not shipped
+      responses:
+        '200':
+          description: The cancelled order, also when it was cancelled before
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+components:
+  securitySchemes:
+    token: { type: http, scheme: bearer, bearerFormat: JWT }
+  parameters:
+    OrderId:
+      name: orderId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+  responses:
+    Problem:
+      description: Why it did not work
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+  schemas:
+    PlaceOrder:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          minItems: 1
+          maxItems: 50
+          items: { $ref: '#/components/schemas/PlaceOrderItem' }
+    PlaceOrderItem:
+      type: object
+      required: [sku, quantity]
+      properties:
+        sku: { type: string, pattern: '^[A-Z]{3}-[0-9]{4}$', example: TEA-0001 }
+        quantity: { type: integer, format: int32, minimum: 1, maximum: 99 }
+    Order:
+      type: object
+      required: [orderId, customerId, status, totalCents, placedAt, items]
+      properties:
+        orderId: { type: string, format: uuid }
+        customerId: { type: string }
+        status: { type: string, enum: [PLACED, SHIPPED, CANCELLED] }
+        totalCents: { type: integer, format: int64 }
+        placedAt: { type: string, format: date-time }
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/OrderItem' }
+    OrderItem:
+      type: object
+      required: [sku, quantity, unitPriceCents]
+      properties:
+        sku: { type: string }
+        quantity: { type: integer, format: int32 }
+        unitPriceCents: { type: integer, format: int64 }
+    OrderPage:
+      type: object
+      required: [orders]
+      properties:
+        orders:
+          type: array
+          items: { $ref: '#/components/schemas/Order' }
+        nextAfter:
+          description: Absent on the last page
+          type: integer
+          format: int64
+    Problem:
+      type: object
+      required: [title, status, code]
+      properties:
+        title: { type: string }
+        status: { type: integer, format: int32 }
+        code: { type: string, description: Stable; clients may rely on it, example: ORDER_NOT_FOUND }
+        detail: { type: string }
+        requestId: { type: string }
+        errors:
+          type: array
+          items: { $ref: '#/components/schemas/FieldProblem' }
+    FieldProblem:
+      type: object
+      required: [field, message]
+      properties:
+        field: { type: string }
+        message: { type: string }

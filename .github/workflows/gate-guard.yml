@@ -1,0 +1,26 @@
+name: Gate guard
+# Starts whenever the checks start on a pull request, but always runs the version on main, so a pull request cannot
+# change the rules that judge it. Executes nothing from the pull request. The result is the commit status "gate-guard".
+on:
+  workflow_run:
+    workflows: [Checks]
+    types: [requested]
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+jobs:
+  judge:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Plain git instead of an action, so that no dependency update ever has to change this file.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh repo clone "$GITHUB_REPOSITORY" . -- --quiet --depth 1 --branch main
+      - run: node tools/guard/run.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

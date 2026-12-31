@@ -1,0 +1,39 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: web-smoke-test
+  annotations:
+    # Runs after the new version has started, through the address the gateway uses.
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 2
+  activeDeadlineSeconds: 120
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: smoke-test
+          image: app
+          command: [sh, -ec]
+          args:
+            - |
+              page="$(wget -qO- http://web/app/orders)"
+              # The page, and the script it names
+              script="$(echo "$page" | grep -o 'main-[A-Za-z0-9_-]*\.js' | head -n 1)"
+              wget -qO /dev/null "http://web/app/$script"
+              wget -qO- http://web/app/config.json | grep authority
+              # A file that is missing must be missing
+              wget -SO- http://web/app/main-00000000.js 2>&1 | grep "404 Not Found"
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { memory: 32Mi }
+          securityContext:
+            runAsUser: 101
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }

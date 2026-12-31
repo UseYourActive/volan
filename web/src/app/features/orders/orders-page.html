@@ -1,0 +1,44 @@
+<div class="title-row">
+  <h1>{{ t().orders.title }}</h1>
+  <a matButton="filled" routerLink="/orders/new">{{ t().orders.create }}</a>
+</div>
+@if (orders(); as all) {
+  @if (all.length) {
+    <div class="table-frame">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{{ t().orders.placedAt }}</th>
+            <th scope="col">{{ t().orders.status }}</th>
+            <th scope="col" class="number">{{ t().orders.total }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of all; track order.orderId) {
+            <tr>
+              <td>
+                <a
+                  [routerLink]="['/orders', order.orderId]"
+                  [attr.aria-label]="t().orders.open(language.date(order.placedAt))"
+                  >{{ language.date(order.placedAt) }}</a
+                >
+              </td>
+              <td>{{ t().orders.statuses[order.status] }}</td>
+              <td class="number">{{ language.money(order.totalCents) }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p role="status">{{ t().orders.shown(all.length) }}</p>
+  } @else {
+    <p>{{ t().orders.empty }}</p>
+  }
+}
+@if (problem()) {
+  <app-problem [error]="problem()" canRepeat (again)="load()" />
+} @else if (loading() && !orders()) {
+  <app-loading [text]="t().orders.loading" />
+} @else if (after()) {
+  <button matButton="outlined" type="button" [disabled]="loading()" (click)="load()">{{ t().orders.more }}</button>
+}

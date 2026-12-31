@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: garage
+spec:
+  # No number of copies here: the autoscaler owns it, and Argo CD would fight it.
+  selector: { matchLabels: { app: garage } }
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  template:
+    metadata:
+      labels: { app: garage }
+    spec:
+      serviceAccountName: garage
+      automountServiceAccountToken: false
+      # Longer than the pause before stopping (10) plus the limit of the service (20) and its queue reader (15).
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector: { matchLabels: { app: garage } }
+      containers:
+        - name: app
+          image: app
+          ports: [{ name: http, containerPort: 8080 }]
+          envFrom:
+            - configMapRef: { name: garage-settings }
+          env:
+            - name: DB_USER
+              valueFrom: { secretKeyRef: { name: garage-db, key: app-user } }
+            - name: DB_PASSWORD
+              valueFrom: { secretKeyRef: { name: garage-db, key: app-password } }
+          # Kubernetes needs a moment to stop sending requests before the process may end.
+          lifecycle: { preStop: { exec: { command: [sleep, "10"] } } }
+          startupProbe:
+            httpGet: { path: /health/started, port: http }
+            periodSeconds: 3
+            failureThreshold: 40
+          readinessProbe:
+            httpGet: { path: /health/ready, port: http }
+            periodSeconds: 5
+          # Looks only at the process itself: a restart does not repair a database.
+          livenessProbe:
+            httpGet: { path: /health/live, port: http }
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 100m, memory: 512Mi }
+            limits: { memory: 512Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+            - { name: flags, mountPath: /etc/flags, readOnly: true }
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        # From the repository feature-flags. Without it the service starts and uses the safe values in its code.
+        - name: flags
+          configMap: { name: garage-flags, optional: true }

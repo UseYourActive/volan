@@ -1,0 +1,108 @@
+// The one model of volan; every diagram is a view of it. Reading it as pictures: npm run model
+// metadata.repository names the repository of a part. tools/site/compare.mjs compares that with the real ones.
+specification {
+  element person { style { shape person } }
+  element system
+  element service
+  element client { style { shape browser } }
+  element store { style { shape cylinder } }
+  element queue { style { shape queue } }
+  element external { style { color muted } }
+  relationship event { line dotted }
+}
+
+model {
+  customer = person 'Customer' {
+    description 'Places, sees and cancels orders'
+  }
+  support = person 'Support' {
+    description 'Looks up the orders of customers'
+  }
+
+  volan = system 'volan' {
+    description 'Sells things and sends them'
+
+    web = client 'Web client' {
+      technology 'Angular, nginx'
+      description 'The pages. No data and no rules of its own'
+      metadata { repository 'volan-web' }
+    }
+    gateway = service 'API gateway' {
+      technology 'Kong'
+      description 'The one address: routes, first check of the token, limits'
+      metadata { repository 'volan-api-gateway' }
+    }
+    orders = service 'Orders' {
+      technology 'Java, Quarkus'
+      description 'Places, shows and cancels orders'
+      metadata { repository 'volan-garage' }
+    }
+    ordersDb = store 'Orders database' { technology 'PostgreSQL' }
+    flags = service 'Feature flags' {
+      technology 'flagd'
+      description 'Which feature is on, per service and environment'
+      metadata { repository 'volan-feature-flags' }
+    }
+    events = queue 'Events' {
+      technology 'SNS and SQS, in order'
+      description 'What happened, for whoever wants to know'
+    }
+    observe = service 'OpenObserve' {
+      technology 'OpenTelemetry collectors, OpenObserve'
+      description 'Logs, traces, measurements and alarms'
+      metadata { repository 'volan-gitops' }
+    }
+  }
+
+  login = external 'Sign-in' {
+    technology 'OpenID Connect'
+    description 'Knows the people and their roles'
+  }
+  catalog = external 'Catalog' {
+    description 'Knows products and prices'
+    metadata { repository 'volan-catalog' }
+  }
+  shipping = external 'Shipping' {
+    description 'Sends parcels'
+  }
+
+  customer -> volan.web 'Orders'
+  support -> volan.web 'Looks up orders'
+  volan.web -> login 'Leads people to it, gets a token'
+  volan.web -> volan.gateway 'Calls the services'
+  volan.web -> volan.orders 'Uses the contract orders-v1, through the gateway'
+  volan.web -> volan.observe 'Reports errors of browsers'
+  volan.gateway -> volan.orders 'Passes calls on'
+  volan.gateway -> volan.web 'Passes the pages on'
+  volan.orders -> volan.ordersDb 'Keeps orders, and events until they are sent'
+  volan.orders -> catalog 'Asks for prices'
+  volan.orders -> login 'Reads its keys to check tokens'
+  volan.orders -> volan.flags 'Asks whether cancelling is on'
+  volan.orders -[event]-> volan.events 'Order placed, order cancelled'
+  volan.events -[event]-> shipping 'What to send'
+  shipping -[event]-> volan.events 'Parcel sent'
+  volan.events -[event]-> volan.orders 'Parcel sent'
+  volan.orders -> volan.observe 'Sends logs, traces, measurements'
+}
+
+views {
+  view index {
+    title 'Who uses it, and what is around it'
+    include customer, support, volan, login, catalog, shipping
+  }
+  view services of volan {
+    title 'The services'
+    include customer, support, volan.*, login, catalog, shipping
+    exclude volan.web -> volan.orders
+  }
+  dynamic view placing {
+    title 'A customer places an order'
+    customer -> volan.web 'Presses "Place the order"'
+    volan.web -> volan.gateway 'Sends the order with a key of the click'
+    volan.gateway -> volan.orders 'Token is valid'
+    volan.orders -> catalog 'What does it cost?'
+    volan.orders -> volan.ordersDb 'Order and event, in one transaction'
+    volan.orders -> volan.events 'Order placed, a moment later'
+    volan.events -> shipping 'Send this'
+  }
+}

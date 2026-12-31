@@ -1,0 +1,21 @@
+# gitops
+
+Which version runs where, monitoring and alarms. The [start file of the project](../AGENTS.md) holds here too. Commands and paths on this page are for the folder `gitops/`; commands with `tools/checks` run in the root folder.
+
+## Commands
+
+| What | Command |
+| --- | --- |
+| What runs where | `node tools/gitops/app.mjs list` |
+| Check it | `node tools/gitops/check.mjs && node --test "tools/gitops/*.test.mjs" "monitoring/base/show/*.test.mjs"` |
+
+## Read
+
+- [What it is and how to run it](README.md)
+
+## Playbooks
+
+Open the one that fits the work; each ends with the check to run.
+
+- [Add or change an alarm or a dashboard](agents/playbooks/alarm-or-dashboard.md)
+- [A deploy does not work](agents/playbooks/deploy-problem.md)

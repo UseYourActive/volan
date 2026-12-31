@@ -1,0 +1,61 @@
+name: Whole project
+# Once a day from the pulse: all parts together in a cluster that lives as long as this run. It finds what the pipeline of a
+# single part cannot see. A failure becomes a ticket.
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: whole-project
+jobs:
+  together:
+    if: vars.AGENTS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: main, persist-credentials: false }
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+          cache-dependency-path: '**/pom.xml'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Does the model show what there is?
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node tools/site/compare.mjs
+      - name: Make room
+        # The machine starts with about 14 GB, which all images together fill. Kubernetes then throws programs out.
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          df -h /
+      - name: Start everything
+        run: node tools/local/cluster.mjs up
+      - name: Test it
+        run: node tools/local/cluster.mjs test
+      - name: What the cluster looks like
+        if: failure()
+        run: node tools/local/cluster.mjs status
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        if: failure()
+        id: writer
+        with:
+          app-id: ${{ vars.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+          permission-issues: write
+      - name: A ticket for it
+        if: failure() && steps.writer.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ steps.writer.outputs.token }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          ALARM="$(jq -nc --arg run "$RUN" '{name: "whole-project", environment: "test", text: "The services do not work together. See \($run)",
+            step: "Read the first error of that run. The same on a computer: node tools/local/cluster.mjs up, then test."}')" \
+            node tools/orchestrator/alarm-ticket.mjs

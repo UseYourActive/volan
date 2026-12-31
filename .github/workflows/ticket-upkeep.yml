@@ -1,0 +1,44 @@
+name: Ticket upkeep
+# Started by the pulse, for all repositories: every ticket is linked to the epic it belongs to (epics.mjs), its type and
+# pull request are filled (fields.mjs), and each line "Depends on:" is copied into its field "blocked by" (blocked-by.mjs).
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: ticket-upkeep
+jobs:
+  upkeep:
+    if: vars.AGENTS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: main, persist-credentials: false }
+      - name: The repositories of the project
+        id: project
+        run: |
+          { echo 'names<<END'; node tools/orchestrator/settings.mjs names; echo END; } >> "$GITHUB_OUTPUT"
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: app
+        with:
+          app-id: ${{ vars.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ steps.project.outputs.names }}
+          permission-issues: write
+          permission-actions: write
+          permission-contents: read # limit.json on the data branch: no agent starts while the plan has no capacity
+      - run: node tools/orchestrator/epics.mjs
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          AGENT_BOT: ${{ steps.app.outputs.app-slug }}[bot]
+      - if: always() && steps.app.outcome == 'success'
+        run: node tools/orchestrator/fields.mjs
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+      - if: always() && steps.app.outcome == 'success'
+        run: node tools/orchestrator/blocked-by.mjs
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}

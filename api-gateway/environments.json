@@ -1,0 +1,5 @@
+{
+  "local": { "issuer": "https://local-identity" },
+  "test": { "issuer": "https://login.test.volan.example/realms/volan" },
+  "prod": { "issuer": "https://login.volan.example/realms/volan" }
+}

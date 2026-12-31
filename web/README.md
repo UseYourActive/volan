@@ -1,0 +1,40 @@
+# web
+
+The web client of volan: customers place, see and cancel orders. Angular, one application for all services.
+
+## Run it on your computer
+
+You need Node 24.15 or newer, and Docker for the real image.
+
+```shell
+npm ci --ignore-scripts
+npm start            # http://127.0.0.1:4200/app/ with every change at once; sign-in and orders are played, no service is needed
+npm run lint         # types, style of the code, and that colours and texts are where they belong
+npm test             # components
+npm run browser      # once: gets the browser of the tests
+npm run e2e          # the real image in a real browser, desktop and phone
+npm run pictures     # a picture of every page, in test-results/pictures
+```
+
+The sign-in asks who you are, without a password: Anna has many orders, Ben and Sam have none.
+
+With the real services: `node tools/local/cluster.mjs up` in the devtools.
+
+## Where things are
+
+| Folder | |
+| --- | --- |
+| `src/app/features/<name>` | The pages of one feature. They never use another feature |
+| `src/app/shared` | Parts that several features use: loading, a problem, a question before something final |
+| `src/app/core` | Once per application: settings, sign-in, calls to the services, texts, reports of errors |
+| `src/styles.scss` | The theme. Every colour and size comes from here |
+| `api-management/used` | Copies of the contracts of the services this client calls; the types are made from them |
+| `server` | The web server in the image, with what a browser is allowed to do |
+| `assembly-kubernetes` | How it runs, and what differs between the environments |
+
+## More
+
+- [How a page looks and behaves](docs/design.md)
+- [How it is built](docs/architecture.md)
+- [What it must do](docs/requirements.md)
+- [Why it is built this way](../docs/decisions/README.md)

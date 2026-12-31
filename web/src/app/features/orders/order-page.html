@@ -1,0 +1,53 @@
+<p>
+  <a routerLink="/orders">{{ t().order.back }}</a>
+</p>
+<h1>{{ t().order.title }}</h1>
+@if (order.isLoading()) {
+  <app-loading [text]="t().order.loading" />
+} @else if (order.error()) {
+  <app-problem [error]="order.error()" canRepeat (again)="order.reload()" />
+} @else if (cancelled() ?? order.value(); as shown) {
+  <dl>
+    <div>
+      <dt>{{ t().orders.placedAt }}</dt>
+      <dd>{{ language.date(shown.placedAt) }}</dd>
+    </div>
+    <div>
+      <dt>{{ t().orders.status }}</dt>
+      <dd>{{ t().orders.statuses[shown.status] }}</dd>
+    </div>
+    <div>
+      <dt>{{ t().orders.total }}</dt>
+      <dd>{{ language.money(shown.totalCents) }}</dd>
+    </div>
+  </dl>
+  <div class="table-frame">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ t().order.product }}</th>
+          <th scope="col" class="number">{{ t().order.quantity }}</th>
+          <th scope="col" class="number">{{ t().order.price }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of shown.items; track $index) {
+          <tr>
+            <td>{{ item.sku }}</td>
+            <td class="number">{{ item.quantity }}</td>
+            <td class="number">{{ language.money(item.unitPriceCents) }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  @if (problem()) {
+    <app-problem [error]="problem()" />
+  }
+  <p role="status">{{ cancelled() ? t().order.cancelled : '' }}</p>
+  @if (shown.status === 'PLACED') {
+    <button matButton="outlined" type="button" [disabled]="working()" (click)="cancel(shown.orderId)">
+      {{ t().order.cancel }}
+    </button>
+  }
+}

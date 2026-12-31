@@ -1,0 +1,9 @@
+# The cluster on your computer. The devtools put the port of the sign-in there into the two files.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: volan-local
+resources: [../../base]
+# The name gets a hash of the content, so a changed setting restarts the pods by itself.
+configMapGenerator:
+  - name: web-settings
+    files: [config.json, environment.conf]

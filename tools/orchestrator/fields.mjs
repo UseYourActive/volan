@@ -1,0 +1,282 @@
+// Fills the fields of every ticket that GitHub shows beside its text: the type and the pull request ("Development"). It
+// only fills what is empty, never changes the text of a ticket and never opens a closed one, so a second run changes
+// nothing. Milestones are not used: GitHub keeps them per repository, and the epics already say what belongs together.
+// Usage: GH_TOKEN=... GITHUB_REPOSITORY=owner/devtools node tools/orchestrator/fields.mjs [--dry-run]
+import { appendFileSync } from 'node:fs';
+import { api, graphql, home, inRepo } from './gh.mjs';
+import { EPIC } from './epics.mjs';
+import { REPOSITORIES } from './settings.mjs';
+
+/** Marks the comment that names the pull request of a finished ticket, or why there is none. */
+export const MARK = '<!-- fields:development -->';
+const IDEA = ['idea', 'idea:proposed'];
+
+/** The type of GitHub for a ticket, from its label `type:`; Task for decisions, updates and epics. */
+export function typeOf(issue) {
+  const has = (l) => issue.labels.includes(l);
+  if (has(EPIC) || has('type:decision') || has('type:dependency') || has('retrospective')) return 'Task';
+  if (has('type:bug') || has('security') || has('sonarqube')) return 'Bug';
+  if (has('type:feature') || has('improvement') || IDEA.some(has)) return 'Feature';
+  if (/^\[deps\]/i.test(issue.title)) return 'Task';
+  return /^fix\b/i.test(issue.title) ? 'Bug' : 'Task';
+}
+
+/**
+ * Creates a ticket with its type of GitHub, taken from its labels. When GitHub refuses the type, the ticket is created
+ * without it, and the next upkeep tries again.
+ */
+export async function createIssue(body, call = api) {
+  try {
+    return await call('/{repo}/issues', { method: 'POST', body: { ...body, type: body.type ?? typeOf({ title: body.title, labels: body.labels ?? [] }) } });
+  } catch (error) {
+    if (!/: (403|422) /.test(error.message)) throw error;
+    return call('/{repo}/issues', { method: 'POST', body });
+  }
+}
+
+/** The pull request that built a finished ticket: by its branch `feature/<n>-…`, by its title `(#n)`, or for an update the one it analysed. */
+export function pullRequestOf(issue) {
+  const merged = issue.refs.filter((r) => r.pr && r.merged);
+  const byBranch = merged.find((r) => new RegExp(`(^|/)${issue.number}-`).test(r.branch ?? ''));
+  const byTitle = merged.find((r) => new RegExp(`#${issue.number}\\b`).test(r.title ?? ''));
+  const update = issue.labels.includes('type:dependency') ? (merged[0] ?? issue.refs.find((r) => r.pr)) : undefined;
+  return (byBranch ?? byTitle ?? update)?.number ?? null;
+}
+
+/** Words with which the ticket writer names the tickets an idea became, e.g. "Turned into one ticket: #89". */
+const HANDOFF = /\b(turned into|turns into|became|becomes|split into|handed (on|over) to|covered by|already covered|moved to|continues in|continued in|duplicate of|superseded by|replaced by|new tickets?)\b/i;
+
+/**
+ * The tickets a closed idea became, from the comments of the ticket writer: the numbers right after a hand-over word
+ * ("Turned into one ticket: #89", "a duplicate of #270, #282") or, when that sentence ends in a colon, the number at the
+ * start of each item of the list below it. Text in brackets is left out. Tickets mentioned in passing ("left out while
+ * #34 is open", "after #114 is merged") and tickets that only mention the idea are no hand-over.
+ */
+export function handedOnTo(issue) {
+  const named = [];
+  for (const comment of issue.comments) {
+    let list = false; // a hand-over sentence that ends in a colon names its tickets in the list below it
+    for (const line of comment.replace(/\([^)\n]*\)/g, '').split('\n')) {
+      if (list && /^\s*([-*]|\d+\.)\s/.test(line)) {
+        named.push(...run(line.replace(/^\s*([-*]|\d+\.)\s+(\*\*)?/, '')));
+        continue;
+      }
+      if (list && !line.trim()) continue;
+      list = false;
+      for (const sentence of line.split(/(?<=[.!?;])\s+/)) {
+        const at = sentence.search(HANDOFF);
+        if (at < 0) continue;
+        named.push(...run(sentence.slice(at).replace(HANDOFF, '').replace(/^[^#.]{0,80}?(?=[\w-]*#\d)/, '')));
+        list = /:\s*$/.test(sentence);
+      }
+    }
+  }
+  return [...new Set(named)].filter((n) => n !== issue.number);
+}
+/** The tickets of a run at the start of a text: "#282, #288 and shop-web#290 raise …" gives 282, 288, "shop-web#290". */
+const run = (text) => [...(text.match(/^([\w-]*#\d+\b(\s*(,|and|&|\/)\s*(?=[\w-]*#))?)+/)?.[0] ?? '').matchAll(/([\w-]*)#(\d+)/g)]
+  .map(([all, name, n]) => (name ? all : Number(n)));
+
+/** The comment that shows the pull request of a finished ticket, or the reason why there is none; null when nothing is missing. */
+export function developmentOf(issue, epics = new Set()) {
+  if (issue.state !== 'closed' || issue.labels.includes(EPIC) || issue.closedBy.length || issue.comments.some((c) => c.includes(MARK))) return null;
+  const pr = pullRequestOf(issue);
+  if (pr) return `${MARK}\nDevelopment: #${pr}${issue.labels.includes('type:dependency') ? ' (the update this ticket analysed)' : ''}.`;
+  const became = handedOnTo(issue).filter((n) => !epics.has(n)).map((n) => (typeof n === 'number' ? `#${n}` : n)).join(', ');
+  const idea = !issue.labels.length || issue.labels.some((l) => [...IDEA, 'improvement'].includes(l));
+  const why = issue.labels.includes('retrospective')
+    ? 'the work was done before tickets were used; the commits are listed in the text.'
+    : idea && became ? `this idea was closed and handed on to ${became}, where the work and its pull request are.`
+      : idea && issue.refs.some((r) => !r.pr && r.number !== issue.number && !epics.has(r.number))
+        ? `this idea was closed (${issue.stateReason ?? 'completed'}); its comments name no ticket it became.`
+        : idea ? `this idea was closed (${issue.stateReason ?? 'completed'}) without becoming a ticket.`
+        : issue.stateReason === 'not_planned' ? 'the ticket was closed as not planned.'
+          : `no merged pull request names this ticket in its branch (feature/${issue.number}-…) or title.`;
+  return `${MARK}\nNo pull request: ${why}`;
+}
+
+/**
+ * @param {object} state issues ({ number, title, state, stateReason, labels, type, closedBy, refs, comments }), canType
+ *   (false when the app may not set the type)
+ * @returns {{ type: object[], comment: object[], kept: string[] }}
+ */
+export function plan({ issues, canType = true }) {
+  const type = canType ? issues.filter((i) => !i.type).map((i) => ({ number: i.number, name: typeOf(i) })) : [];
+  const kept = !canType && issues.some((i) => !i.type) ? ['type: the app may not set the type of a ticket'] : [];
+  const epics = new Set(issues.filter((i) => i.labels.includes(EPIC)).map((i) => i.number));
+  const comment = issues.map((i) => ({ number: i.number, body: developmentOf(i, epics) })).filter((c) => c.body);
+  return { type, comment, kept };
+}
+
+/** How many tickets have their fields, after the planned changes. */
+export function count({ issues }, planned = { type: [], comment: [] }) {
+  const typed = new Set(planned.type.map((t) => t.number));
+  const shown = new Set(planned.comment.map((c) => c.number));
+  const finished = issues.filter((i) => i.state === 'closed' && !i.labels.includes(EPIC));
+  return {
+    tickets: issues.length,
+    type: issues.filter((i) => i.type || typed.has(i.number)).length,
+    finished: finished.length,
+    development: finished.filter((i) => i.closedBy.length || i.comments.some((c) => c.includes(MARK)) || shown.has(i.number)).length,
+  };
+}
+
+export const countLine = (c) => `${c.tickets} tickets: ${c.type} with a type; `
+  + `${c.finished} finished, ${c.development} of them show their pull request or why there is none`;
+
+/**
+ * Carries out a plan, one change a second (GitHub allows about 80 changes a minute). When GitHub refuses the first type (no right to set it), the other types are left out and the
+ * reason is kept; the comments go on.
+ */
+export async function apply(planned, { call, pause = () => new Promise((r) => setTimeout(r, 1000)) }) {
+  const done = { type: [], comment: [], kept: [...planned.kept] };
+  for (const t of planned.type) {
+    try {
+      await call(`/{repo}/issues/${t.number}`, { method: 'PATCH', body: { type: t.name } });
+      done.type.push(t);
+    } catch (error) {
+      if (!/: (403|404|422) /.test(error.message)) throw error;
+      done.kept.push(`type: GitHub refused it for #${t.number} (${error.message.split(':').slice(1, 2).join('').trim()}); the app may not set the type`);
+      done.refused = { number: t.number, ...answerOf(error) };
+      break;
+    }
+    await pause();
+  }
+  for (const c of planned.comment) {
+    await call(`/{repo}/issues/${c.number}/comments`, { method: 'POST', body: { body: c.body } });
+    done.comment.push(c);
+    await pause();
+  }
+  return done;
+}
+
+/** The HTTP status and message of an error thrown by `api()`, e.g. `PATCH /x: 403 {"message":"Resource not accessible"}`. */
+export function answerOf(error) {
+  const [, status, text = ''] = error.message.match(/: (\d{3}) ?([\s\S]*)$/) ?? [];
+  let message = text.trim();
+  try { message = JSON.parse(message).message ?? message; } catch { /* not JSON: the text as it is */ }
+  return { status: Number(status), message };
+}
+
+/** Marks the ticket that asks the owner to grant the upkeep app the right to set the type of tickets. */
+export const TYPE_RIGHT = '<!-- fields:type-right -->';
+export const TYPE_RIGHT_TITLE = 'Grant the upkeep app the right to set the type of tickets';
+
+/**
+ * What happens to the owner ticket about the right to set the type: `create` or `update` it when GitHub refused a type,
+ * `close` it once a type was set, else `none`.
+ * @param {{ refused: object|null|undefined, setCount: number, openTicket: object|null|undefined }} state
+ */
+export function typeRight({ refused, setCount, openTicket }) {
+  if (refused) return openTicket ? 'update' : 'create';
+  return setCount > 0 && openTicket ? 'close' : 'none';
+}
+
+const runLink = (env) => (env.GITHUB_SERVER_URL && env.GITHUB_REPOSITORY && env.GITHUB_RUN_ID
+  ? `${env.GITHUB_SERVER_URL}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}` : null);
+
+/** What GitHub answered, when and in which run; the text of the owner ticket and of the comments on it. */
+export function refusalText(refused, { date, env }) {
+  const link = runLink(env);
+  return `GitHub refused to set the type of #${refused.number}: HTTP ${refused.status} ${refused.message}.\n\n`
+    + `- Date of the run: ${date}\n- Run: ${link ?? 'not in GitHub Actions'}`;
+}
+
+/** The text of the owner ticket: the marker, the answer of GitHub and what to do. */
+export function typeRightBody(refused, { date, env }) {
+  return `${TYPE_RIGHT}\n## Goal\nThe ticket upkeep (\`tools/orchestrator/fields.mjs\`) may set the type (Bug, Feature, Task) of every ticket.\n\n`
+    + `## What happened\n${refusalText(refused, { date, env })}\n\n`
+    + '## What to do\n1. Open the installation settings of the GitHub App of the upkeep (Settings → GitHub Apps → Configure).\n'
+    + '2. Under Repository permissions, set Issues: Read and write, and accept the change.\n'
+    + '3. Start the upkeep again (Actions → Ticket upkeep → Run workflow).\n\n'
+    + 'The upkeep closes this ticket by itself once it has set a type.';
+}
+
+/**
+ * Creates, updates or closes the owner ticket about the right to set the type, after `apply()`. Reads the open tickets
+ * labelled `needs-owner` only when something may change; in a dry run it only says what it would do.
+ * @returns {Promise<string|null>} the line for the step summary, or null when nothing happens
+ */
+export async function reportTypeRight(done, { call, dryRun = false, env = process.env, now = new Date() }) {
+  const refused = done.refused ?? null;
+  const setCount = done.type.length;
+  if (!refused && !setCount) return null;
+  const open = await call('/{repo}/issues?state=open&labels=needs-owner&per_page=100');
+  const openTicket = (open ?? []).find((i) => !i.pull_request && (i.body ?? '').includes(TYPE_RIGHT)) ?? null;
+  const action = typeRight({ refused, setCount, openTicket });
+  if (action === 'none') return null;
+  if (dryRun) return `Owner ticket: would ${action}`;
+  const date = now.toISOString().slice(0, 10);
+  if (action === 'create') {
+    // Without a type: GitHub has just refused one, so createIssue() would only try in vain; the next upkeep fills it.
+    const created = await call('/{repo}/issues', { method: 'POST', body: {
+      title: TYPE_RIGHT_TITLE, labels: ['needs-owner', 'P1'], assignees: [home().split('/')[0]], body: typeRightBody(refused, { date, env }),
+    } });
+    return `Owner ticket: #${created.number} created`;
+  }
+  if (action === 'update') {
+    await call(`/{repo}/issues/${openTicket.number}/comments`, { method: 'POST', body: { body: `Refused again.\n\n${refusalText(refused, { date, env })}` } });
+    return `Owner ticket: #${openTicket.number} updated`;
+  }
+  const link = runLink(env);
+  await call(`/{repo}/issues/${openTicket.number}/comments`, { method: 'POST', body: {
+    body: `The upkeep set the type of #${done.type[0].number} on ${date}${link ? ` (${link})` : ''}, so it has the right now. Closing.` } });
+  await call(`/{repo}/issues/${openTicket.number}`, { method: 'PATCH', body: { state: 'closed', state_reason: 'completed' } });
+  return `Owner ticket: #${openTicket.number} closed`;
+}
+
+/** One run of the upkeep on a read state: plans, carries out (unless a dry run), reports the owner ticket; the summary lines. */
+export async function fill({ issues }, { call, dryRun = false, env = process.env, now = new Date(), pause, log = () => {} }) {
+  const planned = plan({ issues });
+  const before = countLine(count({ issues }));
+  for (const t of planned.type) log(`#${t.number} type ${t.name}`);
+  for (const c of planned.comment) log(`#${c.number} ${c.body.split('\n')[1]}`);
+  const done = dryRun ? planned : await apply(planned, { call, ...(pause ? { pause } : {}) });
+  const owner = await reportTypeRight(done, { call, dryRun, env, now });
+  return [`Before: ${before}`, `${dryRun ? 'Planned' : 'After'}: ${countLine(count({ issues }, done))}`, ...done.kept.map((k) => `Left empty: ${k}`),
+    ...(owner ? [owner] : [])];
+}
+
+const QUERY = `query($owner: String!, $name: String!, $after: String) { repository(owner: $owner, name: $name) {
+  issues(first: 40, after: $after) { pageInfo { hasNextPage endCursor } nodes {
+    number title state stateReason issueType { name }
+    labels(first: 30) { nodes { name } }
+    closedByPullRequestsReferences(first: 5, includeClosedPrs: true) { nodes { number } }
+    timelineItems(first: 60, itemTypes: [CROSS_REFERENCED_EVENT]) { nodes { ... on CrossReferencedEvent { isCrossRepository source {
+      __typename ... on PullRequest { number merged headRefName title } ... on Issue { number } } } } }
+    comments(last: 50) { nodes { body } } } } } }`;
+
+export function issueOf(node) {
+  return {
+    number: node.number, title: node.title, state: node.state.toLowerCase(), stateReason: node.stateReason?.toLowerCase() ?? null,
+    labels: node.labels.nodes.map((l) => l.name), type: node.issueType?.name ?? null,
+    closedBy: node.closedByPullRequestsReferences.nodes.map((p) => p.number),
+    refs: node.timelineItems.nodes.filter((n) => !n.isCrossRepository).map((n) => n.source).filter((s) => s?.number).map((s) => ({
+      number: s.number, pr: s.__typename === 'PullRequest', merged: Boolean(s.merged), branch: s.headRefName, title: s.title,
+    })),
+    comments: node.comments.nodes.map((c) => c.body ?? ''),
+  };
+}
+
+async function readState() {
+  const issues = [];
+  for (let after = null; ;) {
+    const { repository } = await graphql(QUERY, { after });
+    issues.push(...repository.issues.nodes.map(issueOf));
+    if (!repository.issues.pageInfo.hasNextPage) return { issues };
+    after = repository.issues.pageInfo.endCursor;
+  }
+}
+
+if (process.argv[1]?.endsWith('fields.mjs')) {
+  for (const { name } of REPOSITORIES) {
+    try {
+      const lines = await inRepo(name, async () => fill(await readState(), { call: api, dryRun: process.argv.includes('--dry-run'), log: console.log }));
+      console.log([name, ...lines].join('\n'));
+      if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Fields of the tickets of ${name}\n${lines.map((l) => `- ${l}`).join('\n')}\n`);
+    } catch (error) { // one repository must not stop the others
+      console.log(`::error::${name}: ${error.message}`);
+      process.exitCode = 1;
+    }
+  }
+}

@@ -1,0 +1,29 @@
+receivers:
+  otlp:
+    protocols:
+      grpc: { endpoint: "0.0.0.0:4317" }
+      http: { endpoint: "0.0.0.0:4318" }
+  # A door of its own for errors in browsers. Anybody can knock there, so what they say about themselves does not count.
+  otlp/browser:
+    protocols:
+      http: { endpoint: "0.0.0.0:4319" }
+processors:
+  resource/browser: { attributes: [{ key: service.name, value: web, action: upsert }] }
+  # The clock of a customer may be wrong, and OpenObserve throws away what has no time or an old one, without a word
+  transform/browser: { log_statements: ["set(log.time, Now())"] }
+  memory_limiter: { check_interval: 1s, limit_percentage: 80, spike_limit_percentage: 25 }
+  batch: { timeout: 2s }
+exporters:
+  otlp_http:
+    endpoint: http://openobserve:5080/api/default
+    headers: { Authorization: "${env:LOGIN}", stream-name: default }
+    retry_on_failure: { max_elapsed_time: 10m } # as long as OpenObserve may need to come back
+extensions:
+  health_check: { endpoint: "0.0.0.0:13133" }
+service:
+  extensions: [health_check]
+  pipelines:
+    traces: { receivers: [otlp], processors: [memory_limiter, batch], exporters: [otlp_http] }
+    metrics: { receivers: [otlp], processors: [memory_limiter, batch], exporters: [otlp_http] }
+    logs: { receivers: [otlp], processors: [memory_limiter, batch], exporters: [otlp_http] }
+    logs/browser: { receivers: [otlp/browser], processors: [memory_limiter, resource/browser, transform/browser, batch], exporters: [otlp_http] }

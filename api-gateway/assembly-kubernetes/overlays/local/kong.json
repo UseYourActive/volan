@@ -1,0 +1,226 @@
+{
+  "_format_version": "3.0",
+  "plugins": [
+    {
+      "name": "correlation-id",
+      "config": {
+        "header_name": "X-Request-Id",
+        "generator": "uuid",
+        "echo_downstream": true
+      }
+    },
+    {
+      "name": "rate-limiting",
+      "config": {
+        "minute": 300,
+        "policy": "local",
+        "limit_by": "ip"
+      }
+    },
+    {
+      "name": "request-size-limiting",
+      "config": {
+        "allowed_payload_size": 64,
+        "size_unit": "kilobytes",
+        "require_content_length": false
+      }
+    },
+    {
+      "name": "opentelemetry",
+      "config": {
+        "traces_endpoint": "http://telemetry.monitoring:4318/v1/traces",
+        "resource_attributes": {
+          "service.name": "api-gateway"
+        }
+      }
+    },
+    {
+      "name": "post-function",
+      "config": {
+        "header_filter": [
+          "if kong.response.get_source() ~= \"service\" then\n  kong.response.set_header(\"Content-Type\", \"application/problem+json\")\n  kong.response.clear_header(\"Content-Length\")\nend"
+        ],
+        "body_filter": [
+          "if kong.response.get_source() ~= \"service\" then\n  local codes = { [401] = \"NOT_SIGNED_IN\", [403] = \"NOT_ALLOWED\", [413] = \"TOO_LARGE\", [429] = \"TOO_MANY_REQUESTS\", [502] = \"SYSTEM_UNAVAILABLE\", [503] = \"SYSTEM_UNAVAILABLE\", [504] = \"SYSTEM_UNAVAILABLE\" }\n  local status = kong.response.get_status()\n  local number = (kong.response.get_header(\"X-Request-Id\") or \"\"):gsub(\"[^%w._-]\", \"\")\n  kong.response.set_raw_body(string.format('{\"title\":\"%s\",\"status\":%d,\"code\":\"%s\",\"detail\":\"The request was refused before it reached a service.\",\"requestId\":\"%s\"}',\n    status < 500 and \"Refused\" or \"Unavailable\", status, codes[status] or \"HTTP_\" .. status, number))\nend"
+        ]
+      }
+    }
+  ],
+  "consumers": [
+    {
+      "username": "sign-in",
+      "jwt_secrets": [
+        {
+          "key": "https://local-identity",
+          "algorithm": "RS256",
+          "rsa_public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwaM9zp3HgZS5RxKf2wfj\n/yiOO8lnt9bCyodUi9zTZD+6pEXh87gJrx38I7pNH4xT98ksFdMDXfE8hZZQiaWu\n6hthZWmvr5XyerS1K7UQXC9c3F0NGEJRs12r3CgwQQ7lVs9UYGuCxBs6nO/XVMrL\ndNqlgbBGu8zPGVxTP5LyJj+P2xzJXv3Sfo3bppvhlTnUke/js42Iq/j0YYTVfKqT\n/JpadcTtotmbe8tndyMYVX+Hzd/BbmPp78LomQxK0RXlr5tkXWm6WJWcUObhWhAl\neDyuYy5BAwmecO/8SLlov5aWaOuE1IzZvw6IMZLmR/qaN5ZnPy3Jcg6zVorFbbUc\nLQIDAQAB\n-----END PUBLIC KEY-----\n"
+        }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "name": "start",
+      "url": "http://web:80",
+      "connect_timeout": 1000,
+      "write_timeout": 10000,
+      "read_timeout": 10000,
+      "retries": 1,
+      "routes": [
+        {
+          "name": "start",
+          "methods": [
+            "GET"
+          ],
+          "paths": [
+            "~/$"
+          ],
+          "strip_path": false,
+          "preserve_host": false
+        }
+      ]
+    },
+    {
+      "name": "web",
+      "url": "http://web:80",
+      "connect_timeout": 1000,
+      "write_timeout": 10000,
+      "read_timeout": 10000,
+      "retries": 1,
+      "routes": [
+        {
+          "name": "web",
+          "methods": [
+            "GET"
+          ],
+          "paths": [
+            "~/app(/.*)?$"
+          ],
+          "strip_path": false,
+          "preserve_host": false
+        }
+      ]
+    },
+    {
+      "name": "web-errors",
+      "url": "http://web:80",
+      "connect_timeout": 1000,
+      "write_timeout": 10000,
+      "read_timeout": 10000,
+      "retries": 0,
+      "routes": [
+        {
+          "name": "web-errors",
+          "methods": [
+            "POST"
+          ],
+          "paths": [
+            "~/app/error-report$"
+          ],
+          "strip_path": false,
+          "preserve_host": false
+        }
+      ]
+    },
+    {
+      "name": "orders",
+      "url": "http://garage:80",
+      "connect_timeout": 1000,
+      "write_timeout": 10000,
+      "read_timeout": 10000,
+      "retries": 0,
+      "routes": [
+        {
+          "name": "orders",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "paths": [
+            "~/orders/v1/orders$"
+          ],
+          "strip_path": false,
+          "preserve_host": false,
+          "plugins": [
+            {
+              "name": "jwt",
+              "config": {
+                "key_claim_name": "iss",
+                "claims_to_verify": [
+                  "exp"
+                ],
+                "uri_param_names": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "order",
+      "url": "http://garage:80",
+      "connect_timeout": 1000,
+      "write_timeout": 10000,
+      "read_timeout": 10000,
+      "retries": 1,
+      "routes": [
+        {
+          "name": "order",
+          "methods": [
+            "GET"
+          ],
+          "paths": [
+            "~/orders/v1/orders/[^/]+$"
+          ],
+          "strip_path": false,
+          "preserve_host": false,
+          "plugins": [
+            {
+              "name": "jwt",
+              "config": {
+                "key_claim_name": "iss",
+                "claims_to_verify": [
+                  "exp"
+                ],
+                "uri_param_names": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "order-cancellation",
+      "url": "http://garage:80",
+      "connect_timeout": 1000,
+      "write_timeout": 10000,
+      "read_timeout": 10000,
+      "retries": 0,
+      "routes": [
+        {
+          "name": "order-cancellation",
+          "methods": [
+            "POST"
+          ],
+          "paths": [
+            "~/orders/v1/orders/[^/]+/cancellation$"
+          ],
+          "strip_path": false,
+          "preserve_host": false,
+          "plugins": [
+            {
+              "name": "jwt",
+              "config": {
+                "key_claim_name": "iss",
+                "claims_to_verify": [
+                  "exp"
+                ],
+                "uri_param_names": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

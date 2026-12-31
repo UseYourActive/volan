@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.volan</groupId>
+    <artifactId>volan-parent</artifactId>
+    <version>0.1.0</version>
+    <relativePath>../../commons/parent/pom.xml</relativePath>
+  </parent>
+  <artifactId>garage</artifactId>
+  <version>1-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <!-- "mvn verify" builds and tests what needs nothing but Docker. The profile "outside" adds the tests that call a
+       running service: -P outside -Dgroups=smoke, contract or system. -->
+  <modules>
+    <module>api-management</module>
+    <module>app</module>
+    <module>test-base</module>
+  </modules>
+
+  <profiles>
+    <profile>
+      <id>outside</id>
+      <modules>
+        <module>api-orders-v1-test</module>
+        <module>system-integration-test</module>
+      </modules>
+    </profile>
+    <profile>
+      <id>load</id>
+      <modules>
+        <module>load-test</module>
+      </modules>
+    </profile>
+  </profiles>
+</project>
