@@ -70,7 +70,7 @@ All but the first are read when the realm is made. A value that comes later or c
 
 - **A refresh token works once**, and each refresh gives a new one. When an old one is used again, Keycloak refuses it and ends the session, so the newest one stops working too. Keycloak has this setting only for the whole realm, so it holds for `web` as well.
 - `invite.mjs remove` ends the sessions of both, and an old refresh token stays refused when the person is invited again. Another kind of provider ends them too.
-- Signing out in the browser does not end the lasting session of the app at Keycloak. It ends when the app gives back its refresh token (`/revoke`), after 60 days, or with `remove`.
+- Signing out in the browser does not end the lasting session of the app at Keycloak. Neither does "Sign out" in the app: it forgets the token on the phone and opens the same page, but [does not give the token back yet](../docs/debt/0002-signing-out-of-the-app-leaves-its-session.md) (`/revoke`), which would end the session. Until then it ends after 60 days without use, when a used token is used again, or with `remove`.
 - For `offline_access` Keycloak needs a role of the same name. A mapper of `android` keeps it out of the access token.
 
 ### A service that reads events
