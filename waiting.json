@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T05:20:30.157Z",
+  "at": "2026-12-31T05:21:20.804Z",
   "limit": null,
   "tickets": [
     {
@@ -7,14 +7,13 @@
       "issue": 30,
       "title": "Open a car and change it",
       "kind": "running",
-      "reason": "running: examiner on PR #172",
+      "reason": "running: security-reviewer on PR #172",
       "also": [
-        "next: security-reviewer starts for a review",
-        "no free place for its next run for a review",
+        "next: ui-tester starts for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,172,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T05:19:39.811Z"
+      "state": "[\"running\",null,null,172,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T05:21:20.804Z"
     },
     {
       "repo": "volan",
@@ -535,40 +534,40 @@
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
       "kind": "same-file",
-      "reason": "same file as PR #157: `agents/settings.json`",
+      "reason": "same file as PR #176: `.github/workflows/build-garage.yml`",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/settings.json\",157,null,null,null,null,null]",
-      "since": "2026-12-31T04:11:11.084Z"
+      "state": "[\"same-file\",null,\".github/workflows/build-garage.yml\",176,null,null,null,null,null]",
+      "since": "2026-12-31T05:21:20.804Z"
     },
     {
       "repo": "volan",
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "same-file",
-      "reason": "same file as PR #157: `agents/settings.json`",
+      "reason": "same file as PR #176: `tools/checks/checks.test.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/settings.json\",157,null,null,null,null,null]",
-      "since": "2026-12-31T05:16:34.196Z"
+      "state": "[\"same-file\",null,\"tools/checks/checks.test.mjs\",176,null,null,null,null,null]",
+      "since": "2026-12-31T05:21:20.804Z"
     },
     {
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T05:16:34.196Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T05:21:20.804Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "same-file",
-      "reason": "same file as ticket #146: `.github/workflows/weekly-garage.yml`",
+      "reason": "same file as PR #176: `.github/workflows/weekly-garage.yml`",
       "also": [],
-      "state": "[\"same-file\",null,\".github/workflows/weekly-garage.yml\",null,146,null,null,null,null]",
-      "since": "2026-12-31T05:10:25.121Z"
+      "state": "[\"same-file\",null,\".github/workflows/weekly-garage.yml\",176,null,null,null,null,null]",
+      "since": "2026-12-31T05:21:20.804Z"
     },
     {
       "repo": "volan",
@@ -594,11 +593,11 @@
       "repo": "volan",
       "issue": 146,
       "title": "Only the job that needs everything saves the Maven cache",
-      "kind": "running",
-      "reason": "running: platform-engineer",
+      "kind": "pr",
+      "reason": "PR #176 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T05:11:10.754Z"
+      "state": "[\"pr\",\"checks\",null,176,null,null,null,null,null]",
+      "since": "2026-12-31T05:21:20.804Z"
     },
     {
       "repo": "volan",
@@ -645,10 +644,10 @@
       "issue": 167,
       "title": "[deps] Hold jOOQ at 3.20.3 until quarkus-jooq moves with it",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T05:16:34.196Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T05:21:20.804Z"
     },
     {
       "repo": "volan",
@@ -659,6 +658,16 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[63],null,null,null]",
       "since": "2026-12-31T04:55:24.947Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 177,
+      "title": "The tests of commons-flags notice too few mistakes",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for the ticket writer",
+      "also": [],
+      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T05:21:20.804Z"
     }
   ]
 }
