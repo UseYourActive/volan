@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T14:27:16.376Z",
+  "at": "2026-12-31T14:28:02.735Z",
   "limit": null,
   "tickets": [
     {
@@ -413,14 +413,14 @@
       "repo": "volan",
       "issue": 248,
       "title": "One analysis by SonarQube for the whole repository, with coverage",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #274",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,274,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T14:27:16.376Z"
+      "state": "[\"running\",null,null,274,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T14:28:02.735Z"
     },
     {
       "repo": "volan",
