@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T22:12:18.932Z",
+  "at": "2026-12-31T22:16:05.234Z",
   "limit": null,
   "tickets": [
     {
@@ -27,10 +27,10 @@
       "issue": 53,
       "title": "Page: what the car costs",
       "kind": "same-file",
-      "reason": "same file as PR #404: `web/src/styles.scss`",
+      "reason": "same file as PR #427: `web/src/app/app.routes.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/styles.scss\",404,null,null,null,null,null]",
-      "since": "2026-12-31T21:24:55.489Z"
+      "state": "[\"same-file\",null,\"web/src/app/app.routes.ts\",427,null,null,null,null,null]",
+      "since": "2026-12-31T22:16:05.234Z"
     },
     {
       "repo": "volan",
@@ -271,10 +271,10 @@
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
       "kind": "same-file",
-      "reason": "same file as PR #404: `web/src/index.html`",
+      "reason": "same file as PR #427: `web/e2e/frame.spec.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/index.html\",404,null,null,null,null,null]",
-      "since": "2026-12-31T20:08:42.591Z"
+      "state": "[\"same-file\",null,\"web/e2e/frame.spec.ts\",427,null,null,null,null,null]",
+      "since": "2026-12-31T22:16:05.234Z"
     },
     {
       "repo": "volan",
@@ -303,10 +303,10 @@
       "issue": 286,
       "title": "The service saves only makes and models of the list",
       "kind": "same-file",
-      "reason": "same file as ticket #412: `web/localdeployment/stand-ins/garage.mjs`",
+      "reason": "same file as PR #427: `web/localdeployment/stand-ins/garage.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",null,412,null,null,null,null]",
-      "since": "2026-12-31T21:49:44.535Z"
+      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",427,null,null,null,null,null]",
+      "since": "2026-12-31T22:16:05.234Z"
     },
     {
       "repo": "volan",
@@ -323,20 +323,20 @@
       "issue": 292,
       "title": "An insurance and a tax know their parts and which of them are paid",
       "kind": "same-file",
-      "reason": "same file as PR #423: `services/garage/app/src/main/java/com/volan/garage/bm/paper/control/PaperAccessBA.java`",
+      "reason": "same file as PR #427: `web/src/app/core/texts/bg.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/paper/control/PaperAccessBA.java\",423,null,null,null,null,null]",
-      "since": "2026-12-31T22:02:01.191Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/texts/bg.ts\",427,null,null,null,null,null]",
+      "since": "2026-12-31T22:16:05.234Z"
     },
     {
       "repo": "volan",
       "issue": 294,
       "title": "Forms of their own for vignette and inspection",
       "kind": "same-file",
-      "reason": "same file as PR #404: `web/e2e/papers.spec.ts`",
+      "reason": "same file as PR #427: `web/localdeployment/stand-ins/garage.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/e2e/papers.spec.ts\",404,null,null,null,null,null]",
-      "since": "2026-12-31T20:08:42.591Z"
+      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",427,null,null,null,null,null]",
+      "since": "2026-12-31T22:16:05.234Z"
     },
     {
       "repo": "volan",
@@ -856,11 +856,11 @@
       "repo": "volan",
       "issue": 412,
       "title": "Page: what ends next, over all cars",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #427 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T21:55:09.192Z"
+      "state": "[\"pr\",\"checks\",null,427,null,null,null,null,null]",
+      "since": "2026-12-31T22:16:05.234Z"
     },
     {
       "repo": "volan",
