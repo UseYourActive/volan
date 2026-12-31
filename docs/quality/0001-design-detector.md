@@ -46,7 +46,7 @@ The limits are those of the detector; where it makes a difference between kinds 
 
 | Date | Value | Conditions |
 | --- | --- | --- |
-| 2026-12-31 | 0 faults, no exception | 150 views; about one second for each view |
+| 2026-12-31 | 0 faults, no exception | 186 views, with the pages for fuel; about one second for each view |
 
 ## When it is missed
 
