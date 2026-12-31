@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:55:15.067Z",
+  "at": "2026-12-31T17:56:18.834Z",
   "limit": null,
   "tickets": [
     {
@@ -24,13 +24,23 @@
     },
     {
       "repo": "volan",
+      "issue": 46,
+      "title": "Reminders before a paper ends",
+      "kind": "waits-for",
+      "reason": "waits for ticket #45, #292",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[45,292],null,null,null]",
+      "since": "2026-12-31T17:56:18.834Z"
+    },
+    {
+      "repo": "volan",
       "issue": 47,
       "title": "Show reminders in the client",
       "kind": "waits-for",
-      "reason": "waits for ticket #295",
+      "reason": "waits for ticket #46, #295",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[295],null,null,null]",
-      "since": "2026-12-31T17:55:15.067Z"
+      "state": "[\"waits-for\",null,null,null,null,[46,295],null,null,null]",
+      "since": "2026-12-31T17:56:18.834Z"
     },
     {
       "repo": "volan",
@@ -97,10 +107,10 @@
       "issue": 72,
       "title": "Add, change and archive a car in the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #298, #71, #285, #286",
+      "reason": "waits for ticket #298, #71, #286",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[298,71,285,286],null,null,null]",
-      "since": "2026-12-31T14:39:42.020Z"
+      "state": "[\"waits-for\",null,null,null,null,[298,71,286],null,null,null]",
+      "since": "2026-12-31T17:56:18.834Z"
     },
     {
       "repo": "volan",
@@ -157,10 +167,10 @@
       "issue": 78,
       "title": "Reminders reach the phone without the services of Google",
       "kind": "waits-for",
-      "reason": "waits for ticket #73",
+      "reason": "waits for ticket #73, #46",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[73],null,null,null]",
-      "since": "2026-12-31T17:55:15.067Z"
+      "state": "[\"waits-for\",null,null,null,null,[73,46],null,null,null]",
+      "since": "2026-12-31T17:56:18.834Z"
     },
     {
       "repo": "volan",
@@ -176,11 +186,11 @@
       "repo": "volan",
       "issue": 81,
       "title": "The service wakes phones through Google",
-      "kind": "same-file",
-      "reason": "same file as PR #349: `tools/local/cluster.mjs`",
+      "kind": "waits-for",
+      "reason": "waits for ticket #46",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",349,null,null,null,null,null]",
-      "since": "2026-12-31T17:55:15.067Z"
+      "state": "[\"waits-for\",null,null,null,null,[46],null,null,null]",
+      "since": "2026-12-31T17:56:18.834Z"
     },
     {
       "repo": "volan",
@@ -289,20 +299,20 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "same-file",
-      "reason": "same file as ticket #328: `tools/checks/service.test.mjs`",
+      "reason": "same file as PR #375: `tools/checks/service.test.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/checks/service.test.mjs\",null,328,null,null,null,null]",
-      "since": "2026-12-31T17:54:11.027Z"
+      "state": "[\"same-file\",null,\"tools/checks/service.test.mjs\",375,null,null,null,null,null]",
+      "since": "2026-12-31T17:56:18.834Z"
     },
     {
       "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T17:55:15.067Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T17:56:18.834Z"
     },
     {
       "repo": "volan",
@@ -328,11 +338,11 @@
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #55: `services/garage/app/pom.xml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T17:54:11.027Z"
+      "state": "[\"same-file\",null,\"services/garage/app/pom.xml\",null,55,null,null,null,null]",
+      "since": "2026-12-31T17:56:18.834Z"
     },
     {
       "repo": "volan",
@@ -356,23 +366,13 @@
     },
     {
       "repo": "volan",
-      "issue": 285,
-      "title": "Lists of car makes and models in the service",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T17:55:15.067Z"
-    },
-    {
-      "repo": "volan",
       "issue": 286,
       "title": "The service saves only makes and models of the list",
-      "kind": "waits-for",
-      "reason": "waits for ticket #285",
+      "kind": "same-file",
+      "reason": "same file as ticket #291: `services/garage/docs/requirements.md`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[285],null,null,null]",
-      "since": "2026-12-31T14:22:01.899Z"
+      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",null,291,null,null,null,null]",
+      "since": "2026-12-31T17:56:18.834Z"
     },
     {
       "repo": "volan",
@@ -388,11 +388,11 @@
       "repo": "volan",
       "issue": 291,
       "title": "Each kind of paper keeps details of its own, in the service",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T17:55:15.067Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T17:56:18.834Z"
     },
     {
       "repo": "volan",
@@ -589,7 +589,7 @@
       "issue": 324,
       "title": "A service gets a token from Keycloak that opens only the events",
       "kind": "pr",
-      "reason": "PR #349 is approved and waits to be merged; 5 tickets wait for its files",
+      "reason": "PR #349 is approved and waits to be merged; 4 tickets wait for its files",
       "also": [],
       "state": "[\"pr\",\"approved\",null,349,null,null,null,null,null]",
       "since": "2026-12-31T17:53:29.713Z"
@@ -628,11 +628,11 @@
       "repo": "volan",
       "issue": 328,
       "title": "Fix SonarQube rule javascript:S2970: Complete this assertion; 'expect' doesn't assert anything by itself.",
-      "kind": "running",
-      "reason": "running: backend-developer",
+      "kind": "pr",
+      "reason": "PR #375 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T17:54:11.027Z"
+      "state": "[\"pr\",\"checks\",null,375,null,null,null,null,null]",
+      "since": "2026-12-31T17:56:18.834Z"
     },
     {
       "repo": "volan",
@@ -859,10 +859,10 @@
       "issue": 364,
       "title": "What ends next and reminders also reach people a car is shared with, in the service",
       "kind": "waits-for",
-      "reason": "waits for ticket #360, #81",
+      "reason": "waits for ticket #360, #46, #81",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[360,81],null,null,null]",
-      "since": "2026-12-31T17:55:15.067Z"
+      "state": "[\"waits-for\",null,null,null,null,[360,46,81],null,null,null]",
+      "since": "2026-12-31T17:56:18.834Z"
     },
     {
       "repo": "volan",
