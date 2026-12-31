@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:48:42.735Z",
+  "at": "2026-12-31T02:49:28.346Z",
   "limit": null,
   "tickets": [
     {
@@ -673,16 +673,6 @@
       "also": [],
       "state": "[\"same-file\",null,\"tools/ci/changed-parts.mjs\",null,62,null,null,null,null]",
       "since": "2026-12-31T02:45:01.578Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 134,
-      "title": "[deps] Update @types/node in web from 24.19.5 to 26.6.12",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T02:48:42.735Z"
     },
     {
       "repo": "volan",
