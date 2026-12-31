@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T16:27:56.582Z",
+  "at": "2026-12-31T16:32:19.333Z",
   "limit": null,
   "tickets": [
     {
@@ -291,10 +291,10 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T16:12:17.304Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T16:32:19.333Z"
     },
     {
       "repo": "volan",
@@ -311,10 +311,10 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T16:12:17.304Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T16:32:19.333Z"
     },
     {
       "repo": "volan",
@@ -350,33 +350,31 @@
       "repo": "volan",
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
-      "also": [
-        "no free place for its next run for a review"
-      ],
-      "state": "[\"no-free-place\",null,null,315,null,null,null,null,null]",
-      "since": "2026-12-31T16:14:48.545Z"
+      "kind": "next",
+      "reason": "next: examiner starts for a review",
+      "also": [],
+      "state": "[\"next\",null,null,315,null,null,null,\"examiner\",\"run\"]",
+      "since": "2026-12-31T16:32:19.333Z"
     },
     {
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T16:12:17.304Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T16:32:19.333Z"
     },
     {
       "repo": "volan",
       "issue": 244,
       "title": "Stay signed in when the access token ends, also after the page slept",
       "kind": "same-file",
-      "reason": "same file as PR #284: `web/localdeployment/stand-ins/login.mjs`",
+      "reason": "same file as PR #323: `web/e2e/cars.spec.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/login.mjs\",284,null,null,null,null,null]",
-      "since": "2026-12-31T15:30:43.145Z"
+      "state": "[\"same-file\",null,\"web/e2e/cars.spec.ts\",323,null,null,null,null,null]",
+      "since": "2026-12-31T16:32:19.333Z"
     },
     {
       "repo": "volan",
@@ -402,11 +400,11 @@
       "repo": "volan",
       "issue": 281,
       "title": "Fields that may stay empty say so, and the plate has a real-looking example",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #323 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T16:11:29.812Z"
+      "state": "[\"pr\",\"checks\",null,323,null,null,null,null,null]",
+      "since": "2026-12-31T16:32:19.333Z"
     },
     {
       "repo": "volan",
@@ -503,10 +501,10 @@
       "issue": 298,
       "title": "The colours, the type and the distances of the new look, for the web client and the app",
       "kind": "same-file",
-      "reason": "same file as ticket #281: `web/docs/design.md`",
+      "reason": "same file as PR #323: `web/docs/design.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/docs/design.md\",null,281,null,null,null,null]",
-      "since": "2026-12-31T16:10:17.602Z"
+      "state": "[\"same-file\",null,\"web/docs/design.md\",323,null,null,null,null,null]",
+      "since": "2026-12-31T16:32:19.333Z"
     },
     {
       "repo": "volan",
