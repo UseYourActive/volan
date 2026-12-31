@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T16:43:18.190Z",
+  "at": "2026-12-31T16:43:58.933Z",
   "limit": null,
   "tickets": [
     {
@@ -86,31 +86,21 @@
       "repo": "volan",
       "issue": 68,
       "title": "Keycloak knows the app",
-      "kind": "waits-for",
-      "reason": "waits for ticket #70",
+      "kind": "same-file",
+      "reason": "same file as ticket #324: `gitops/README.md`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[70],null,null,null]",
-      "since": "2026-12-31T13:04:12.156Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 70,
-      "title": "Sign in from the app through the browser of the phone",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T16:43:18.190Z"
+      "state": "[\"same-file\",null,\"gitops/README.md\",null,324,null,null,null,null]",
+      "since": "2026-12-31T16:43:58.933Z"
     },
     {
       "repo": "volan",
       "issue": 71,
       "title": "The app shows what ends next and the cars, also without a connection",
       "kind": "waits-for",
-      "reason": "waits for ticket #298, #70, #45",
+      "reason": "waits for ticket #298, #45",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[298,70,45],null,null,null]",
-      "since": "2026-12-31T14:39:42.020Z"
+      "state": "[\"waits-for\",null,null,null,null,[298,45],null,null,null]",
+      "since": "2026-12-31T16:43:58.933Z"
     },
     {
       "repo": "volan",
@@ -349,10 +339,10 @@
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
       "kind": "pr",
-      "reason": "PR #315 is approved and waits to be merged; 2 tickets wait for its files",
+      "reason": "PR #315 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,315,null,null,null,null,null]",
-      "since": "2026-12-31T16:35:29.133Z"
+      "state": "[\"pr\",\"checks\",null,315,null,null,null,null,null]",
+      "since": "2026-12-31T16:43:58.933Z"
     },
     {
       "repo": "volan",
