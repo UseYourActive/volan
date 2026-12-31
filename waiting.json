@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T19:18:23.089Z",
+  "at": "2026-12-31T19:19:06.526Z",
   "limit": null,
   "tickets": [
     {
@@ -17,10 +17,10 @@
       "issue": 45,
       "title": "What ends next, over all cars",
       "kind": "same-file",
-      "reason": "same file as ticket #293: `api-gateway/routes.json`",
+      "reason": "same file as ticket #51: `web/src/app/app.routes.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,293,null,null,null,null]",
-      "since": "2026-12-31T19:18:23.089Z"
+      "state": "[\"same-file\",null,\"web/src/app/app.routes.ts\",null,51,null,null,null,null]",
+      "since": "2026-12-31T19:19:06.526Z"
     },
     {
       "repo": "volan",
@@ -46,11 +46,11 @@
       "repo": "volan",
       "issue": 51,
       "title": "Pages for expenses and the service history",
-      "kind": "next",
-      "reason": "next: designer starts for its mockup",
+      "kind": "running",
+      "reason": "running: designer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"designer\",\"run\"]",
-      "since": "2026-12-31T19:18:23.089Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"designer\",null]",
+      "since": "2026-12-31T19:19:06.526Z"
     },
     {
       "repo": "volan",
@@ -355,10 +355,10 @@
       "issue": 286,
       "title": "The service saves only makes and models of the list",
       "kind": "same-file",
-      "reason": "same file as ticket #293: `services/garage/agents/playbooks/domain-rule.md`",
+      "reason": "same file as ticket #51: `web/localdeployment/stand-ins/garage.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/agents/playbooks/domain-rule.md\",null,293,null,null,null,null]",
-      "since": "2026-12-31T19:05:31.158Z"
+      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",null,51,null,null,null,null]",
+      "since": "2026-12-31T19:19:06.526Z"
     },
     {
       "repo": "volan",
