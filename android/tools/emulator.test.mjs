@@ -4,7 +4,8 @@ import { spawnSync } from 'node:child_process';
 import { closeSync, mkdtempSync, openSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { contentOf, crashesIn, googleServices, gradleArguments, waitUntilReady, wrongWith } from './emulator.mjs';
+import { contentOf, crashesIn, googleServices, gradleArguments, reversed, waitUntilReady, wrongWith } from './emulator.mjs';
+import { play } from './played-volan.mjs';
 
 /** A clock that moves only while somebody waits. */
 function played({ readyAfter = Infinity, endsAfter = Infinity }) {
@@ -71,4 +72,18 @@ test('Gradle works offline only when it is asked to', () => {
   assert.deepEqual(gradleArguments(), ['--console=plain', 'connectedShrunkAndroidTest']);
   assert.deepEqual(gradleArguments(['--offline']), ['--console=plain', '--offline', 'connectedShrunkAndroidTest']);
   assert.throws(() => gradleArguments(['--ofline']), /Unknown: --ofline/);
+});
+
+test('the phone reaches the played Volan under the addresses of the laptop', async () => {
+  const { ports: [volan, signIn], stop } = await play([0, 0]);
+  try {
+    assert.deepEqual(reversed([volan, signIn]), [['reverse', 'tcp:8000', `tcp:${volan}`], ['reverse', 'tcp:8004', `tcp:${signIn}`]]);
+    const settings = await (await fetch(`http://127.0.0.1:${volan}/app/config.json`)).json();
+    assert.equal(settings.signIn.authority, 'http://127.0.0.1:8004');
+    assert.equal((await fetch(`http://127.0.0.1:${volan}/`)).status, 404);
+    const addresses = await (await fetch(`http://127.0.0.1:${signIn}/.well-known/openid-configuration`)).json();
+    assert.equal(addresses.token_endpoint, 'http://127.0.0.1:8004/token');
+  } finally {
+    await stop();
+  }
 });

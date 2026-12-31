@@ -131,11 +131,13 @@ class PlayedVolan : ExternalResource() {
             isSo: () -> Boolean,
         ) {
             val end = System.nanoTime() + PATIENCE_MS * 1_000_000
-            while (!isSo() && System.nanoTime() < end) {
+            var so = isSo()
+            while (!so && System.nanoTime() < end) {
                 shadowOf(Looper.getMainLooper()).idle()
                 Thread.yield()
+                so = isSo()
             }
-            assertTrue("Not so after $PATIENCE_MS ms: $what", isSo())
+            assertTrue("Not so after $PATIENCE_MS ms: $what", so)
         }
     }
 }
