@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T22:02:51.616Z",
+  "at": "2026-12-31T22:03:33.095Z",
   "limit": null,
   "tickets": [
     {
@@ -871,16 +871,6 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[299],null,null,null]",
       "since": "2026-12-31T20:53:44.942Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 419,
-      "title": "Reading a CSV file skips separators it does not have, so the test with 5 MB of quotes is reliable",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T22:02:51.616Z"
     }
   ]
 }
