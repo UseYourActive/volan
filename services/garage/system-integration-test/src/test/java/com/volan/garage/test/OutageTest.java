@@ -82,6 +82,9 @@ class OutageTest {
 
   @Test
   void whenTheCatalogIsAwayTheAnswerComesFastAndLaterItWorksAgain() throws Exception {
+    // A service that has just started fetches the keys of the sign-in with the first token, and
+    // the stand-in that is paused below has them too.
+    Orders.customer("anna").get(Orders.PATH).then().statusCode(200);
     compose("pause", "others");
     try {
       // Until the breaker opens each call waits for the time limit of the client.
