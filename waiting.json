@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:11:37.772Z",
+  "at": "2026-12-31T02:12:45.913Z",
   "limit": null,
   "tickets": [
     {
@@ -106,11 +106,13 @@
       "repo": "volan",
       "issue": 40,
       "title": "The client leads to Google and says who may come in",
-      "kind": "pr",
-      "reason": "PR #104 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,104,null,null,null,null,null]",
-      "since": "2026-12-31T02:11:37.772Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #104",
+      "also": [
+        "PR #104 is being changed"
+      ],
+      "state": "[\"running\",null,null,104,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T02:12:45.913Z"
     },
     {
       "repo": "volan",
@@ -286,11 +288,11 @@
       "repo": "volan",
       "issue": 62,
       "title": "The empty Android app with its checks",
-      "kind": "same-file",
-      "reason": "same file as PR #109: `.github/dependabot.yml`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\".github/dependabot.yml\",109,null,null,null,null,null]",
-      "since": "2026-12-31T01:35:03.214Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:12:45.913Z"
     },
     {
       "repo": "volan",
@@ -576,21 +578,11 @@
       "repo": "volan",
       "issue": 94,
       "title": "[deps] Keep @types/node at 24 in web while Node 24.15 is supported",
-      "kind": "same-file",
-      "reason": "same file as PR #109: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",109,null,null,null,null,null]",
-      "since": "2026-12-31T01:35:03.214Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 95,
-      "title": "[deps] Take WireMock 3.13.3 and the Maven plugins, hold jOOQ at 3.20.3",
-      "kind": "pr",
-      "reason": "PR #109 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,109,null,null,null,null,null]",
-      "since": "2026-12-31T02:06:08.360Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:12:45.913Z"
     },
     {
       "repo": "volan",
@@ -616,11 +608,11 @@
       "repo": "volan",
       "issue": 102,
       "title": "[deps] Hold Quarkus 4 until it is a long-term version; take security patch 3.40.2.1 now",
-      "kind": "same-file",
-      "reason": "same file as PR #109: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",109,null,null,null,null,null]",
-      "since": "2026-12-31T01:35:03.214Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:12:45.913Z"
     },
     {
       "repo": "volan",
@@ -678,21 +670,21 @@
       "repo": "volan",
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
-      "kind": "same-file",
-      "reason": "same file as ticket #112: `.github/workflows/build-garage.yml`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\".github/workflows/build-garage.yml\",null,112,null,null,null,null]",
-      "since": "2026-12-31T02:11:37.772Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:12:45.913Z"
     },
     {
       "repo": "volan",
       "issue": 112,
       "title": "[deps] Take the Quarkus security repair 3.40.2.1 and prove that ambiguous paths are refused",
-      "kind": "same-file",
-      "reason": "same file as PR #109: `commons/parent/pom.xml`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"commons/parent/pom.xml\",109,null,null,null,null,null]",
-      "since": "2026-12-31T01:59:35.120Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:12:45.913Z"
     },
     {
       "repo": "volan",
@@ -708,11 +700,11 @@
       "repo": "volan",
       "issue": 118,
       "title": "[deps] Hold back Quarkus 4.0 and take the security patch 3.40.2.1 instead",
-      "kind": "same-file",
-      "reason": "same file as PR #109: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",109,null,null,null,null,null]",
-      "since": "2026-12-31T02:04:13.102Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:12:45.913Z"
     },
     {
       "repo": "volan",
@@ -728,11 +720,11 @@
       "repo": "volan",
       "issue": 120,
       "title": "[deps] Update WireMock and the Maven plugins, keep jOOQ at 3.20.3 until quarkus-jooq follows",
-      "kind": "same-kind",
-      "reason": "no files named, and a backend-developer is already at work",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-kind\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T02:04:13.102Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:12:45.913Z"
     }
   ]
 }
