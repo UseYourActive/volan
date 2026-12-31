@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T05:56:56.360Z",
+  "at": "2026-12-31T05:57:52.022Z",
   "limit": null,
   "tickets": [
     {
@@ -237,10 +237,10 @@
       "issue": 63,
       "title": "The app starts on an emulator in the checks",
       "kind": "pr",
-      "reason": "PR #157 is approved and waits to be merged; 3 tickets wait for its files",
+      "reason": "PR #157 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,157,null,null,null,null,null]",
-      "since": "2026-12-31T05:56:56.360Z"
+      "state": "[\"pr\",\"checks\",null,157,null,null,null,null,null]",
+      "since": "2026-12-31T05:57:52.022Z"
     },
     {
       "repo": "volan",
@@ -548,11 +548,11 @@
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "same-file",
-      "reason": "same file as ticket #125: `tools/checks/lib.mjs`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/checks/lib.mjs\",null,125,null,null,null,null]",
-      "since": "2026-12-31T05:56:56.360Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T05:57:52.022Z"
     },
     {
       "repo": "volan",
@@ -578,11 +578,16 @@
       "repo": "volan",
       "issue": 150,
       "title": "Somebody who is refused gets from the page of Keycloak back to Volan, in their language",
-      "kind": "pr",
-      "reason": "PR #183 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,183,null,null,null,null,null]",
-      "since": "2026-12-31T05:54:27.315Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review",
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"next\",null,null,183,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T05:57:52.022Z"
     },
     {
       "repo": "volan",
@@ -618,11 +623,11 @@
       "repo": "volan",
       "issue": 167,
       "title": "[deps] Hold jOOQ at 3.20.3 until quarkus-jooq moves with it",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T05:56:56.360Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T05:57:52.022Z"
     },
     {
       "repo": "volan",
@@ -638,11 +643,11 @@
       "repo": "volan",
       "issue": 178,
       "title": "The tests of commons-flags notice at least 80 of 100 mistakes",
-      "kind": "running",
-      "reason": "running: test-writer",
+      "kind": "pr",
+      "reason": "PR #184 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"test-writer\",null]",
-      "since": "2026-12-31T05:52:11.727Z"
+      "state": "[\"pr\",\"checks\",null,184,null,null,null,null,null]",
+      "since": "2026-12-31T05:57:52.022Z"
     }
   ]
 }
