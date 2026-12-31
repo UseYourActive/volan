@@ -108,7 +108,7 @@ export function login({ key, address, issuer = address, audience = 'volan', now 
     sessions.set(session.newest, session);
     return json(answer, 200, {
       token_type: 'Bearer', expires_in: HOUR, scope,
-      access_token: token({ sub: person, preferred_username: person, name, aud: audience, realm_access: { roles: ['member'] } }),
+      access_token: token({ jti: randomUUID(), sub: person, preferred_username: person, name, aud: audience, realm_access: { roles: ['member'] } }),
       id_token: token({ sub: person, name, given_name: name.split(' ')[0], family_name: name.split(' ')[1], email, email_verified: confirmed, aud: client, ...(nonce ? { nonce } : {}), sid: id }),
       refresh_token: session.newest,
     });

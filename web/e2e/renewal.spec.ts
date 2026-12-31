@@ -33,6 +33,16 @@ async function watchFor(page: Page, sentence: string): Promise<() => Promise<boo
   return () => page.evaluate(() => document.documentElement.dataset['seen'] === 'yes');
 }
 
+/** Jumps, and waits until the page has taken the new token: then it notes again that somebody is signed in. */
+async function jumpAndRenew(page: Page, jump: number | string): Promise<Tokens> {
+  await page.evaluate(() => sessionStorage.removeItem('was-signed-in'));
+  const next = nextTokens(page, 'refresh_token');
+  await page.clock.fastForward(jump);
+  const renewed = await next;
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('was-signed-in'))).toBe('yes');
+  return renewed;
+}
+
 const newName = (project: string) => `Lasting car ${project} ${crypto.randomUUID().slice(0, 8)}`;
 
 /** Ben has a car, and the form that changes it is open. */
@@ -55,9 +65,7 @@ test('the token is renewed before it ends, and an open form notices nothing @peo
   const asked = renewals(page);
   const wasOver = await watchFor(page, TIME_OVER);
 
-  const next = nextTokens(page, 'refresh_token');
-  await page.clock.fastForward((old.expires_in - 30) * 1000);
-  const renewed = await next;
+  const renewed = await jumpAndRenew(page, (old.expires_in - 30) * 1000);
   expect(renewed.access_token).not.toBe(old.access_token);
   await page.clock.fastForward(90_000); // a minute after the end of the first token
   await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
@@ -94,8 +102,8 @@ test('after a sleep of two hours the form that changes a car is still there', as
   await page.getByRole('link', { name: 'Change the car' }).click();
   await page.getByLabel('Model').fill('Corolla');
 
-  await page.clock.fastForward(SLEPT);
-  await expect.poll(() => asked.length).toBe(2);
+  await jumpAndRenew(page, SLEPT);
+  expect(asked).toHaveLength(2);
   await page.clock.fastForward(20_000); // longer than anybody waits for the renewal
   await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
   await expect(page.getByLabel('Make')).toHaveValue('Toyota');

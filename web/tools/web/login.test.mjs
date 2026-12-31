@@ -82,7 +82,9 @@ test('a refresh token gives a new pair for the same person', async () => {
   assert.equal(claims(body.access_token).sub, claims(first.access_token).sub);
   assert.equal(claims(body.access_token).exp, time + 3600);
   assert.notEqual(body.refresh_token, first.refresh_token);
-  assert.equal((await refresh(body.refresh_token)).status, 200);
+  const again = await refresh(body.refresh_token);
+  assert.equal(again.status, 200);
+  assert.notEqual(again.body.access_token, body.access_token, 'also within the same second');
 });
 
 test('a refresh token used a second time ends its session, and only that one', async () => {
