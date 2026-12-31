@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T11:08:20.078Z",
+  "at": "2026-12-31T11:11:25.830Z",
   "limit": null,
   "tickets": [
     {
@@ -146,11 +146,14 @@
       "repo": "volan",
       "issue": 67,
       "title": "Calls of the app are generated from the contract",
-      "kind": "pr",
-      "reason": "PR #225 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,225,null,null,null,null,null]",
-      "since": "2026-12-31T11:07:36.162Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"no-free-place\",null,null,225,null,null,null,null,null]",
+      "since": "2026-12-31T11:11:25.830Z"
     },
     {
       "repo": "volan",
@@ -389,7 +392,7 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T11:00:35.090Z"
@@ -399,7 +402,7 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T11:00:35.090Z"
@@ -469,7 +472,7 @@
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T11:00:35.090Z"
