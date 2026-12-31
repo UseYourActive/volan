@@ -1,4 +1,4 @@
-// Plays the cars and papers of the service garage for the client: enough to work on pages without starting it. It follows the contract
+// Plays the cars, fills and papers of the service garage for the client: enough to work on pages without starting it. It follows the contract
 // api-management/used/garage-v1; whether the two really fit is tested with the real service (devtools, tools/local/cluster.mjs test).
 import { randomUUID } from 'node:crypto';
 
@@ -44,14 +44,49 @@ function readPaper(body) {
   return { kind, validFrom, validUntil, ...(priceCents !== undefined && { priceCents }), ...(note.trim() && { note: note.trim() }) };
 }
 
+/** The day in Bulgaria now, where the service reads its calendar. */
+const todayThere = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Sofia' }).format(new Date());
+const between = (value, least, most) => Number.isInteger(value) && value >= least && value <= most;
+
+/** Of the old vans: more than fit on a page, with every reason why a consumption is missing, and a second fuel. */
+const someFills = (fuel) => {
+  const all = Array.from({ length: 26 }, (_, i) => ({ filledOn: day(-14 * (26 - i)), odometerKm: 70_000 + 530 * i, fuel, amountMilli: 31_000 + 370 * (i % 7), totalCents: 4250 + 51 * (i % 7), full: i % 6 !== 4, missedBefore: i === 21 }));
+  all[24] = { ...all[24], filledOn: all[23].filledOn, odometerKm: all[23].odometerKm, full: true };
+  if (fuel !== 'ELECTRIC') all[20] = { ...all[20], fuel: fuel === 'PETROL' ? 'LPG' : 'PETROL' };
+  return all.map((said) => ({ fillId: randomUUID(), ...said }));
+};
+
+/** What a person says about a fill as the service keeps it, or the code it refuses it with. */
+function readFill(body, car) {
+  const { filledOn, odometerKm, fuel = car.fuel, amountMilli, totalCents, full, missedBefore = false } = JSON.parse(body);
+  if (!isDay(filledOn) || filledOn > todayThere() || !between(odometerKm, 0, 2_000_000) || !between(amountMilli, 1, 1_000_000) || !between(totalCents, 0, 10_000_000)) return 'INVALID_REQUEST';
+  if (typeof full !== 'boolean' || typeof missedBefore !== 'boolean' || (fuel !== undefined && !FUELS.includes(fuel))) return 'INVALID_REQUEST';
+  return fuel ? { filledOn, odometerKm, fuel, amountMilli, totalCents, full, missedBefore } : 'FUEL_MISSING';
+}
+
+/** The fills, oldest first, each with its place and with its consumption when there is one: from one full tank to the next of the same fuel. */
+function measured(fills) {
+  const since = {};
+  return fills.map((fill, i) => ({ fill, at: [fill.filledOn, fill.odometerKm, i + 1] })).sort((a, b) => a.at[0].localeCompare(b.at[0]) || a.at[1] - b.at[1] || a.at[2] - b.at[2]).map(({ fill, at }) => {
+    const before = since[fill.fuel] ?? { complete: false, amount: 0 };
+    const now = { ...before, complete: before.complete && !fill.missedBefore, amount: before.amount + fill.amountMilli };
+    const km = fill.odometerKm - now.start;
+    since[fill.fuel] = fill.full ? { complete: true, amount: 0, start: fill.odometerKm } : now;
+    return { at, fill: { ...fill, ...(fill.full && now.complete && km > 0 && { consumptionPer100Km: Math.round((now.amount * 100) / km) }) } };
+  });
+}
+
 /** Anna has more cars than fit on a page; the others start with none. */
 export function garage() {
   const all = Array.from({ length: 45 }, (_, i) => make('anna', details(i), new Date(Date.UTC(2026, 0, i + 1)).toISOString()));
-  for (const { car, papers } of all) if (car.name === NAMES[1]) papers.push(...somePapers());
+  for (const { car, papers, fills } of all) if (car.name === NAMES[1]) {
+    papers.push(...somePapers());
+    fills.push(...someFills(car.fuel));
+  }
   const keys = new Map();
 
   function make(owner, said, createdAt = new Date().toISOString()) {
-    return { owner, car: { carId: randomUUID(), ...said, createdAt }, papers: [] };
+    return { owner, car: { carId: randomUUID(), ...said, createdAt }, papers: [], fills: [] };
   }
   const problem = (status, code) => ({ status, type: 'application/problem+json', body: { title: 'Refused', status, code, detail: 'A text nobody should see', requestId: randomUUID() } });
   const ok = (body, status = 200) => ({ status, type: 'application/json', body });
@@ -89,6 +124,39 @@ export function garage() {
     return ok({ ...paper, current: now === paper }, method === 'POST' ? 201 : 200);
   }
 
+  /** The fills of one car. In `fills` they stand in the order they were added. */
+  function fillsOf({ car, fills }, fillId, { method, url, headers, body }) {
+    const shown = (id) => measured(fills).find(({ fill }) => fill.fillId === id).fill;
+    if (method === 'GET' && !fillId) {
+      const after = url.searchParams.get('after');
+      const size = Number(url.searchParams.get('size') ?? 20);
+      const sorted = measured(fills).reverse();
+      const rest = sorted.slice(after ? sorted.findIndex(({ at }) => at.join('_') === after) + 1 : 0);
+      return ok({ fills: rest.slice(0, size).map(({ fill }) => fill), ...(rest.length > size && { nextAfter: rest[size - 1].at.join('_') }) });
+    }
+    if (!(fillId ? ['PUT', 'DELETE'] : ['POST']).includes(method)) return problem(405, 'HTTP_405');
+    const said = method === 'DELETE' ? undefined : readFill(body, car);
+    if (said === 'INVALID_REQUEST' || (method === 'POST' && !headers['idempotency-key'])) return problem(400, 'INVALID_REQUEST');
+    const at = fills.findIndex((f) => f.fillId === fillId);
+    if (fillId && at < 0) return problem(404, 'FILL_NOT_FOUND');
+    const key = `${car.carId} fill ${headers['idempotency-key']}`;
+    const before = method === 'POST' && keys.get(key);
+    if (before) return JSON.stringify(said) === before.said ? ok(shown(before.fillId), 201) : problem(409, 'IDEMPOTENCY_KEY_REUSED');
+    if (car.archivedAt) return problem(409, 'CAR_ARCHIVED');
+    if (typeof said === 'string') return problem(422, said);
+    if (method === 'DELETE') fills.splice(at, 1);
+    if (method === 'DELETE') return { status: 204, body: undefined };
+    const others = fills.filter((f) => f.fillId !== fillId);
+    if (others.some((f) => (f.filledOn < said.filledOn && f.odometerKm > said.odometerKm) || (f.filledOn > said.filledOn && f.odometerKm < said.odometerKm))) return problem(422, 'ODOMETER_DOES_NOT_FIT');
+    const fill = { fillId: fillId ?? randomUUID(), ...said };
+    if (fillId) fills[at] = fill;
+    else {
+      fills.push(fill);
+      keys.set(key, { fillId: fill.fillId, said: JSON.stringify(said) });
+    }
+    return ok(shown(fill.fillId), method === 'POST' ? 201 : 200);
+  }
+
   /** @param {{ method: string, url: URL, headers: object, body: string }} call */
   return ({ method, url, headers, body }) => {
     let who;
@@ -98,6 +166,11 @@ export function garage() {
     if (ofPapers) {
       const mine = all.find((c) => c.owner === who.sub && c.car.carId === ofPapers[1]);
       return mine ? papersOf(mine, ofPapers[2], { method, url, headers, body }) : problem(404, 'CAR_NOT_FOUND');
+    }
+    const ofFills = /^\/garage\/v1\/cars\/([^/]+)\/fills(?:\/([^/]+))?$/.exec(url.pathname);
+    if (ofFills) {
+      const mine = all.find((c) => c.owner === who.sub && c.car.carId === ofFills[1]);
+      return mine ? fillsOf(mine, ofFills[2], { method, url, headers, body }) : problem(404, 'CAR_NOT_FOUND');
     }
     const archive = /^\/garage\/v1\/cars\/([^/]+)\/archive$/.exec(url.pathname);
     if (archive) {

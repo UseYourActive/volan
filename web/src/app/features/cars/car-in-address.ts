@@ -1,6 +1,6 @@
 import { inject, resource, type Signal } from '@angular/core';
 import { answer, Api, ApiProblem, type Car } from '../../core/api/api';
-import { refuseWhatIsNoCar } from '../../shared/unknown-car';
+import { readCar } from '../../shared/read-car';
 
 const ARCHIVED = 'CAR_ARCHIVED';
 
@@ -11,12 +11,7 @@ export function carInAddress(carId: Signal<string>) {
   const api = inject(Api);
   return resource({
     params: () => carId(),
-    loader: async ({ params, abortSignal }) => {
-      refuseWhatIsNoCar(params);
-      return answer(
-        api.garage.GET('/garage/v1/cars/{carId}', { params: { path: { carId: params } }, signal: abortSignal }),
-      );
-    },
+    loader: ({ params, abortSignal }) => readCar(api, params, abortSignal),
   });
 }
 

@@ -18,6 +18,7 @@ import { MatSelectModule } from '@angular/material/select';
 import type { Paper, PaperDetails, PaperKind } from '../../core/api/api';
 import { Language } from '../../core/texts/language';
 import { hasPossibleYear, yearFrom } from '../../shared/day';
+import { partsOf } from '../../shared/decimal';
 import { type Draft, DraftNote } from '../../shared/draft';
 import { Problem } from '../../shared/problem';
 import { KINDS } from './papers-of-car';
@@ -28,11 +29,7 @@ const LONGEST_NOTE = 200;
 /** Spaces at the ends do not count, because they are not sent. */
 const textOf = (field: AbstractControl) => (field.value as string).trim();
 
-/** What was typed in cents, or undefined when it is no amount. A comma and a point both separate the cents. */
-function centsOf(text: string): number | undefined {
-  const [, euros, cents = ''] = /^(\d+)(?:[.,](\d{1,2}))?$/.exec(text.replace(/\s/g, '')) ?? [];
-  return euros === undefined ? undefined : Number(euros) * 100 + Number(cents.padEnd(2, '0'));
-}
+const centsOf = (text: string) => partsOf(text, 2);
 
 const needed: ValidatorFn = (field) => (textOf(field) ? null : { missing: true });
 const possibleYear: ValidatorFn = (field) => (!textOf(field) || hasPossibleYear(textOf(field)) ? null : { year: true });
