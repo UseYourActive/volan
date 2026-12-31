@@ -67,8 +67,9 @@ sequenceDiagram
 | `assembly-kubernetes` | How it runs in a cluster |
 | `localdeployment` | How it runs on one computer |
 | `test-base` | What the tests from outside share |
-| `api-orders-v1-test` | The contract and the smoke test, against a running service |
+| `api-garage-v1-test` | The contract for cars and the smoke test, against a running service |
+| `api-orders-v1-test` | The same for the orders of the example |
 | `system-integration-test` | Whole scenarios, and what happens when a part is away |
-| `load-test` | The speed target |
+| `load-test` | The speed target, for cars and for the orders of the example |
 
 The rules for packages are in [structure](../../../docs/blueprint/rules/structure.md).
