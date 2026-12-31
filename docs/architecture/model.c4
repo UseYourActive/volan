@@ -36,7 +36,7 @@ model {
     }
     garage = service 'Garage' {
       technology 'Java, Quarkus'
-      description 'Keeps the cars of members, their fills, and which phones they use'
+      description 'Keeps the cars of members, their fills and papers, and which phones they use'
       metadata { repository 'volan-garage' }
     }
     garageDb = store 'Garage database' { technology 'PostgreSQL' }
@@ -68,7 +68,7 @@ model {
   volan.gateway -> volan.garage 'Passes calls on'
   volan.gateway -> volan.web 'Passes the pages on'
   volan.gateway -> volan.observe 'Sends traces'
-  volan.garage -> volan.garageDb 'Keeps cars, fills, phones, and events until they are sent'
+  volan.garage -> volan.garageDb 'Keeps cars, fills, papers, phones, and events until they are sent'
   volan.garage -> login 'Reads its keys to check tokens'
   volan.garage -> volan.flags 'Reads its switches from a mounted file; it has none now'
   volan.garage -[event]-> volan.events 'Car added, changed, archived, brought back'
