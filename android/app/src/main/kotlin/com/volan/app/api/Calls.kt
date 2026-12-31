@@ -63,7 +63,7 @@ class Calls(
     ): T {
         val token = token()
         return withContext(Dispatchers.IO) {
-            json
+            json // set up before the generated code reads or writes
             var number: String? = null
             val client =
                 client
