@@ -1,18 +1,16 @@
 {
-  "at": "2026-12-31T05:08:41.674Z",
+  "at": "2026-12-31T05:09:31.788Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 30,
       "title": "Open a car and change it",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #172",
-      "also": [
-        "PR #172 is being changed"
-      ],
-      "state": "[\"running\",null,null,172,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T05:05:00.948Z"
+      "kind": "pr",
+      "reason": "PR #172 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,172,null,null,null,null,null]",
+      "since": "2026-12-31T05:09:31.788Z"
     },
     {
       "repo": "volan",
@@ -300,11 +298,13 @@
       "repo": "volan",
       "issue": 69,
       "title": "The played sign-in also serves the app",
-      "kind": "next",
-      "reason": "next: security-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,169,null,null,null,\"security-reviewer\",\"run\"]",
-      "since": "2026-12-31T05:08:41.674Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #169",
+      "also": [
+        "PR #169 is being changed"
+      ],
+      "state": "[\"running\",null,null,169,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T05:09:31.788Z"
     },
     {
       "repo": "volan",
@@ -562,21 +562,21 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #147: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T04:58:06.160Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,147,null,null,null,null]",
+      "since": "2026-12-31T05:09:31.788Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #125: `tools/checks/lib.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T04:58:06.160Z"
+      "state": "[\"same-file\",null,\"tools/checks/lib.mjs\",null,125,null,null,null,null]",
+      "since": "2026-12-31T05:09:31.788Z"
     },
     {
       "repo": "volan",
@@ -612,11 +612,11 @@
       "repo": "volan",
       "issue": 147,
       "title": "[deps] Keep jOOQ at 3.20.3, the version quarkus-jooq 2.2.0 is paired with",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "next",
+      "reason": "next: backend-developer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T04:58:06.160Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T05:09:31.788Z"
     },
     {
       "repo": "volan",
@@ -662,11 +662,11 @@
       "repo": "volan",
       "issue": 167,
       "title": "[deps] Hold jOOQ at 3.20.3 until quarkus-jooq moves with it",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #147: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T04:58:06.160Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,147,null,null,null,null]",
+      "since": "2026-12-31T05:09:31.788Z"
     },
     {
       "repo": "volan",
