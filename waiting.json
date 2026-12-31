@@ -1,18 +1,18 @@
 {
-  "at": "2026-12-31T07:01:34.872Z",
+  "at": "2026-12-31T07:02:26.368Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 32,
       "title": "Made-up cars in the test data generator",
-      "kind": "next",
-      "reason": "next: examiner starts for a review",
+      "kind": "running",
+      "reason": "running: examiner on PR #186",
       "also": [
-        "no free place for its next run for a review"
+        "next: security-reviewer starts for a review"
       ],
-      "state": "[\"next\",null,null,186,null,null,null,\"examiner\",\"run\"]",
-      "since": "2026-12-31T07:01:34.872Z"
+      "state": "[\"running\",null,null,186,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T07:02:26.368Z"
     },
     {
       "repo": "volan",
@@ -369,12 +369,12 @@
       "issue": 80,
       "title": "The service knows the phones of a person",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #192",
+      "reason": "running: examiner on PR #192",
       "also": [
         "PR #192 is being changed"
       ],
-      "state": "[\"running\",null,null,192,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T06:59:31.803Z"
+      "state": "[\"running\",null,null,192,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T07:02:26.368Z"
     },
     {
       "repo": "volan",
