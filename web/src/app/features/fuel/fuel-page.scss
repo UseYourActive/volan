@@ -1,0 +1,72 @@
+h1 {
+  min-width: 0;
+  margin: 0;
+}
+
+.title-row {
+  margin-bottom: var(--space-1);
+}
+
+/* The name can be one word of 60 letters */
+.car {
+  margin: 0 0 var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+/* It is there before it says something, or a screen reader stays silent; until then it takes no room */
+.done {
+  margin: 0;
+
+  &:not(:empty) {
+    margin-bottom: var(--space-2);
+  }
+}
+
+td {
+  vertical-align: top;
+
+  p {
+    margin: 0;
+  }
+}
+
+/* The whole height of a finger; every value stands on the line of its day */
+.row {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+}
+
+tr:has(.row) .number {
+  padding-top: var(--space-2);
+}
+
+.value {
+  white-space: nowrap;
+}
+
+.none {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+/* A phone has two columns, and the other values in a line below the day. A screen reader hears each value once */
+@media (width < 600px) {
+  .wide {
+    display: none;
+  }
+
+  .table-frame :is(th, td) {
+    padding-inline: var(--space-1);
+  }
+
+  /* Enough for the longest day in one line; a reason on the other side may take two */
+  th:first-child {
+    width: 60%;
+  }
+}
+
+@media (width >= 600px) {
+  .narrow {
+    display: none;
+  }
+}
