@@ -27,9 +27,9 @@
     "dependency": "io.quarkus.platform:*",
     "versions": ">=4",
     "reason": "We use only long-term versions of Quarkus, 4.0 is not one, and quarkus-jooq 2.2.0, which all queries need, is not proven to work with Quarkus 4.",
-    "ticket": 102,
+    "ticket": 118,
     "until": {
-      "date": "2027-03-31"
+      "date": "2027-05-31"
     }
   }
 ]
