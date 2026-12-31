@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { closeSync, mkdtempSync, openSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { contentOf, crashesIn, googleServices, waitUntilReady, wrongWith } from './emulator.mjs';
+import { contentOf, crashesIn, googleServices, gradleArguments, waitUntilReady, wrongWith } from './emulator.mjs';
 
 /** A clock that moves only while somebody waits. */
 function played({ readyAfter = Infinity, endsAfter = Infinity }) {
@@ -65,4 +65,10 @@ test('what the emulator said last is read through the file it writes to', () => 
     closeSync(file);
     rmSync(folder, { recursive: true });
   }
+});
+
+test('Gradle works offline only when it is asked to', () => {
+  assert.deepEqual(gradleArguments(), ['--console=plain', 'connectedShrunkAndroidTest']);
+  assert.deepEqual(gradleArguments(['--offline']), ['--console=plain', '--offline', 'connectedShrunkAndroidTest']);
+  assert.throws(() => gradleArguments(['--ofline']), /Unknown: --ofline/);
 });

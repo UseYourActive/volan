@@ -6,7 +6,8 @@
 //   start             ends when the phone is ready, or after "startMinutes" with a sentence about it; the last
 //                     question may take 20 seconds longer
 //   check             prints that the image has no services of Google, and fails when it has
-//   test              the tests in src/androidTest, with the shrunk build
+//   test [--offline]  the tests in src/androidTest, with the shrunk build; with --offline Gradle downloads nothing and
+//                     names the library that is missing in its cache
 //   crash             prints from the log of the phone why the app fell over
 import { spawn, spawnSync } from 'node:child_process';
 import { closeSync, existsSync, fstatSync, mkdirSync, openSync, readFileSync, readSync, rmSync } from 'node:fs';
@@ -152,10 +153,18 @@ function check() {
   console.log(`The image has ${count} packages, and ${GOOGLE} is not one of them.`);
 }
 
-function test() {
+/** What Gradle is started with; `options` is what stands behind `test` on the command line. */
+export function gradleArguments(options = []) {
+  const unknown = options.filter((o) => o !== '--offline');
+  if (unknown.length) throw new Error(`Unknown: ${unknown.join(' ')}. After "test" there is only --offline.`);
+  return ['--console=plain', ...options, 'connectedShrunkAndroidTest'];
+}
+
+function test(...options) {
+  const args = gradleArguments(options);
   rmSync(RESULTS, { recursive: true, force: true });
   const windows = process.platform === 'win32';
-  const result = spawnSync(windows ? 'gradlew.bat' : './gradlew', ['--console=plain', 'connectedShrunkAndroidTest'],
+  const result = spawnSync(windows ? 'gradlew.bat' : './gradlew', args,
     { cwd: ANDROID, stdio: 'inherit', shell: windows, env: { ...process.env, ANDROID_SERIAL: SERIAL } });
   const results = collect([RESULTS]);
   const wrong = wrongWith(results);
@@ -191,7 +200,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const command = { run, install, start, check, test, crash, stop }[process.argv[2] ?? 'run'];
   try {
     if (!command) throw new Error(`Unknown: ${process.argv[2]}. The head of this file says what there is.`);
-    await command();
+    await command(...process.argv.slice(3));
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
