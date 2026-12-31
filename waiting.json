@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T19:50:50.545Z",
+  "at": "2026-12-31T19:52:25.145Z",
   "limit": null,
   "tickets": [
     {
@@ -7,10 +7,10 @@
       "issue": 45,
       "title": "What ends next, over all cars",
       "kind": "same-file",
-      "reason": "same file as PR #392: `api-gateway/routes.json`",
+      "reason": "same file as PR #398: `web/src/app/app.routes.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",392,null,null,null,null,null]",
-      "since": "2026-12-31T19:22:45.812Z"
+      "state": "[\"same-file\",null,\"web/src/app/app.routes.ts\",398,null,null,null,null,null]",
+      "since": "2026-12-31T19:52:25.145Z"
     },
     {
       "repo": "volan",
@@ -36,11 +36,11 @@
       "repo": "volan",
       "issue": 51,
       "title": "Pages for expenses and the service history",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #398 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T19:22:45.812Z"
+      "state": "[\"pr\",\"checks\",null,398,null,null,null,null,null]",
+      "since": "2026-12-31T19:52:25.145Z"
     },
     {
       "repo": "volan",
@@ -76,13 +76,11 @@
       "repo": "volan",
       "issue": 68,
       "title": "Keycloak knows the app",
-      "kind": "running",
-      "reason": "running: platform-engineer on PR #390",
-      "also": [
-        "PR #390 is being changed"
-      ],
-      "state": "[\"running\",null,null,390,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T19:42:38.320Z"
+      "kind": "pr",
+      "reason": "PR #390 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,390,null,null,null,null,null]",
+      "since": "2026-12-31T19:52:25.145Z"
     },
     {
       "repo": "volan",
@@ -301,10 +299,10 @@
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
       "kind": "same-file",
-      "reason": "same file as PR #386: `web/README.md`",
+      "reason": "same file as PR #398: `web/e2e/frame.spec.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/README.md\",386,null,null,null,null,null]",
-      "since": "2026-12-31T19:05:31.158Z"
+      "state": "[\"same-file\",null,\"web/e2e/frame.spec.ts\",398,null,null,null,null,null]",
+      "since": "2026-12-31T19:52:25.145Z"
     },
     {
       "repo": "volan",
@@ -333,10 +331,10 @@
       "issue": 286,
       "title": "The service saves only makes and models of the list",
       "kind": "same-file",
-      "reason": "same file as PR #392: `services/garage/docs/requirements.md`",
+      "reason": "same file as PR #398: `web/localdeployment/stand-ins/garage.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",392,null,null,null,null,null]",
-      "since": "2026-12-31T19:22:45.812Z"
+      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",398,null,null,null,null,null]",
+      "since": "2026-12-31T19:52:25.145Z"
     },
     {
       "repo": "volan",
@@ -402,11 +400,11 @@
       "repo": "volan",
       "issue": 299,
       "title": "A menu at the side or at the bottom, and a page for signing in, in the new look",
-      "kind": "same-file",
-      "reason": "same file as ticket #51: `web/src/app/features/cars/cars-page.html`",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/features/cars/cars-page.html\",null,51,null,null,null,null]",
-      "since": "2026-12-31T19:18:23.089Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T19:52:25.145Z"
     },
     {
       "repo": "volan",
@@ -869,6 +867,26 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[244],null,null,null]",
       "since": "2026-12-31T19:08:27.729Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 399,
+      "title": "After a reload, \"back\" leads to the page before and not to the same page again",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
+      "also": [],
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T19:52:25.145Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 400,
+      "title": "Signing out of the app ends its lasting session at Keycloak",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T19:52:25.145Z"
     }
   ]
 }
