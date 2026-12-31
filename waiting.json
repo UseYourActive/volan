@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T05:34:16.156Z",
+  "at": "2026-12-31T05:35:01.558Z",
   "limit": null,
   "tickets": [
     {
@@ -246,13 +246,14 @@
       "repo": "volan",
       "issue": 63,
       "title": "The app starts on an emulator in the checks",
-      "kind": "running",
-      "reason": "running: platform-engineer on PR #157",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
-        "PR #157 is being changed"
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,157,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T05:28:31.033Z"
+      "state": "[\"next\",null,null,157,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T05:35:01.558Z"
     },
     {
       "repo": "volan",
@@ -662,11 +663,11 @@
       "repo": "volan",
       "issue": 177,
       "title": "The tests of commons-flags notice too few mistakes",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T05:34:16.156Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T05:35:01.558Z"
     }
   ]
 }
