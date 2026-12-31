@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:34:12.906Z",
+  "at": "2026-12-31T17:36:07.831Z",
   "limit": null,
   "tickets": [
     {
@@ -618,13 +618,13 @@
       "repo": "volan",
       "issue": 324,
       "title": "A service gets a token from Keycloak that opens only the events",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #349",
       "also": [
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,349,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T17:34:12.906Z"
+      "state": "[\"running\",null,null,349,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T17:36:07.831Z"
     },
     {
       "repo": "volan",
