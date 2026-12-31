@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T00:29:06.873Z",
+  "at": "2026-12-31T00:29:52.630Z",
   "limit": null,
   "tickets": [
     {
@@ -36,11 +36,11 @@
       "repo": "volan",
       "issue": 25,
       "title": "[deps] Hold mermaid at 11 until vitepress-plugin-mermaid supports 12 or later",
-      "kind": "next",
-      "reason": "next: docs-keeper starts to start",
+      "kind": "running",
+      "reason": "running: docs-keeper",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"docs-keeper\",\"run\"]",
-      "since": "2026-12-31T00:29:06.873Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"docs-keeper\",null]",
+      "since": "2026-12-31T00:29:52.630Z"
     }
   ]
 }
