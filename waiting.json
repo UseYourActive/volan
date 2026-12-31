@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:01:12.303Z",
+  "at": "2026-12-31T02:03:28.055Z",
   "limit": null,
   "tickets": [
     {
@@ -109,8 +109,7 @@
       "kind": "running",
       "reason": "running: examiner on PR #104",
       "also": [
-        "no free place for its next run for a review",
-        "no free place for its next run for a review"
+        "PR #104 is being changed"
       ],
       "state": "[\"running\",null,null,104,null,null,null,\"examiner\",null]",
       "since": "2026-12-31T02:01:12.303Z"
@@ -249,13 +248,13 @@
       "repo": "volan",
       "issue": 54,
       "title": "A route may allow a larger body",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,113,null,null,null,null,null]",
-      "since": "2026-12-31T02:01:12.303Z"
+      "state": "[\"next\",null,null,113,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T02:03:28.055Z"
     },
     {
       "repo": "volan",
@@ -708,6 +707,26 @@
       "also": [],
       "state": "[\"idea\",null,null,null,null,null,null,null,null]",
       "since": "2026-12-31T01:59:35.120Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 118,
+      "title": "[deps] Hold back Quarkus 4.0 and take the security patch 3.40.2.1 instead",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T02:03:28.055Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 119,
+      "title": "Use Quarkus 3.40.2.1, the security patch of the line we already use (io.quarkus.platform:quarkus-maven-plugin)",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T02:03:28.055Z"
     }
   ]
 }
