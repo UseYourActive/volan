@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T15:54:01.657Z",
+  "at": "2026-12-31T15:54:57.726Z",
   "limit": null,
   "tickets": [
     {
@@ -96,13 +96,13 @@
       "repo": "volan",
       "issue": 70,
       "title": "Sign in from the app through the browser of the phone",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: examiner on PR #284",
       "also": [
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,284,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T15:54:01.657Z"
+      "state": "[\"running\",null,null,284,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T15:54:57.726Z"
     },
     {
       "repo": "volan",
@@ -423,11 +423,13 @@
       "repo": "volan",
       "issue": 285,
       "title": "Lists of car makes and models in the service",
-      "kind": "next",
-      "reason": "next: backend-developer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,309,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T15:54:01.657Z"
+      "kind": "running",
+      "reason": "running: backend-developer on PR #309",
+      "also": [
+        "PR #309 is being changed"
+      ],
+      "state": "[\"running\",null,null,309,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T15:54:57.726Z"
     },
     {
       "repo": "volan",
