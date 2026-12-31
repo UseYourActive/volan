@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T06:33:43.637Z",
+  "at": "2026-12-31T06:37:39.576Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 31,
       "title": "Archive a car and bring it back",
-      "kind": "pr",
-      "reason": "PR #182 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,182,null,null,null,null,null]",
-      "since": "2026-12-31T06:30:27.960Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T06:37:39.576Z"
     },
     {
       "repo": "volan",
@@ -247,10 +247,10 @@
       "issue": 66,
       "title": "Theme, texts and pictures of the app",
       "kind": "same-file",
-      "reason": "same file as PR #182: `web/src/app/core/texts/en.ts`",
+      "reason": "same file as ticket #86: `.github/workflows/build-web.yml`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/texts/en.ts\",182,null,null,null,null,null]",
-      "since": "2026-12-31T06:28:34.374Z"
+      "state": "[\"same-file\",null,\".github/workflows/build-web.yml\",null,86,null,null,null,null]",
+      "since": "2026-12-31T06:37:39.576Z"
     },
     {
       "repo": "volan",
@@ -376,11 +376,11 @@
       "repo": "volan",
       "issue": 80,
       "title": "The service knows the phones of a person",
-      "kind": "same-file",
-      "reason": "same file as PR #182: `api-gateway/routes.json`",
+      "kind": "next",
+      "reason": "next: backend-developer starts to start",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",182,null,null,null,null,null]",
-      "since": "2026-12-31T05:51:24.821Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T06:37:39.576Z"
     },
     {
       "repo": "volan",
@@ -499,10 +499,10 @@
       "issue": 110,
       "title": "Keep a new car that was typed when the sign-in runs out",
       "kind": "same-file",
-      "reason": "same file as PR #182: `web/src/app/shared/confirm.ts`",
+      "reason": "same file as ticket #66: `web/src/app/core/texts/en.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/shared/confirm.ts\",182,null,null,null,null,null]",
-      "since": "2026-12-31T06:28:34.374Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/texts/en.ts\",null,66,null,null,null,null]",
+      "since": "2026-12-31T06:37:39.576Z"
     },
     {
       "repo": "volan",
@@ -528,41 +528,41 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "same-file",
-      "reason": "same file as ticket #125: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,125,null,null,null,null]",
-      "since": "2026-12-31T06:33:43.637Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T06:37:39.576Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "same-file",
-      "reason": "same file as ticket #125: `tools/checks/lib.mjs`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/checks/lib.mjs\",null,125,null,null,null,null]",
-      "since": "2026-12-31T06:33:43.637Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T06:37:39.576Z"
     },
     {
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
-      "kind": "same-file",
-      "reason": "same file as PR #182: `services/garage/api-management/offered/events/README.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/api-management/offered/events/README.md\",182,null,null,null,null,null]",
-      "since": "2026-12-31T05:51:24.821Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T06:37:39.576Z"
     },
     {
       "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
       "kind": "same-file",
-      "reason": "same file as PR #182: `api-gateway/routes.json`",
+      "reason": "same file as ticket #80: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",182,null,null,null,null,null]",
-      "since": "2026-12-31T05:51:24.821Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,80,null,null,null,null]",
+      "since": "2026-12-31T06:37:39.576Z"
     },
     {
       "repo": "volan",
