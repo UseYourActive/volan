@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T01:53:32.358Z",
+  "at": "2026-12-31T01:55:11.904Z",
   "limit": null,
   "tickets": [
     {
@@ -246,11 +246,11 @@
       "repo": "volan",
       "issue": 54,
       "title": "A route may allow a larger body",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T01:02:23.249Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T01:55:11.904Z"
     },
     {
       "repo": "volan",
@@ -606,13 +606,11 @@
       "repo": "volan",
       "issue": 95,
       "title": "[deps] Take WireMock 3.13.3 and the Maven plugins, hold jOOQ at 3.20.3",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #109",
-      "also": [
-        "PR #109 is being changed"
-      ],
-      "state": "[\"running\",null,null,109,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T01:52:44.095Z"
+      "kind": "pr",
+      "reason": "PR #109 is approved and waits to be merged; 3 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,109,null,null,null,null,null]",
+      "since": "2026-12-31T01:55:11.904Z"
     },
     {
       "repo": "volan",
@@ -705,6 +703,16 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[30],null,null,null]",
       "since": "2026-12-31T01:44:43.178Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 111,
+      "title": "Publish every image for ARM as well as x64",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
+      "also": [],
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T01:55:11.904Z"
     }
   ]
 }
