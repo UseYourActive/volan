@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:55:24.947Z",
+  "at": "2026-12-31T04:56:11.945Z",
   "limit": null,
   "tickets": [
     {
@@ -573,11 +573,13 @@
       "repo": "volan",
       "issue": 135,
       "title": "[deps] Keep jOOQ at 3.20.3 until quarkus-jooq moves (update to 3.20.21)",
-      "kind": "next",
-      "reason": "next: security-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,170,null,null,null,\"security-reviewer\",\"run\"]",
-      "since": "2026-12-31T04:55:24.947Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #170",
+      "also": [
+        "PR #170 is being changed"
+      ],
+      "state": "[\"running\",null,null,170,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T04:56:11.945Z"
     },
     {
       "repo": "volan",
