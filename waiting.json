@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T14:05:56.178Z",
+  "at": "2026-12-31T14:08:37.257Z",
   "limit": null,
   "tickets": [
     {
@@ -46,13 +46,11 @@
       "repo": "volan",
       "issue": 49,
       "title": "Pages for fuel",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #275",
-      "also": [
-        "no free place for its next run for a review"
-      ],
-      "state": "[\"running\",null,null,275,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T14:05:56.178Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
+      "also": [],
+      "state": "[\"no-free-place\",null,null,275,null,null,null,null,null]",
+      "since": "2026-12-31T14:08:37.257Z"
     },
     {
       "repo": "volan",
@@ -413,7 +411,7 @@
       "kind": "running",
       "reason": "running: examiner on PR #276",
       "also": [
-        "no free place for its next run for a review"
+        "next: security-reviewer starts for a review"
       ],
       "state": "[\"running\",null,null,276,null,null,null,\"examiner\",null]",
       "since": "2026-12-31T14:05:56.178Z"
