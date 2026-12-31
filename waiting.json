@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T00:50:31.275Z",
+  "at": "2026-12-31T00:51:19.231Z",
   "limit": null,
   "tickets": [
     {
@@ -9,7 +9,7 @@
       "kind": "running",
       "reason": "running: code-reviewer on PR #59",
       "also": [
-        "no free place for its next run for a review",
+        "next: examiner starts for a review",
         "no free place for its next run for a review"
       ],
       "state": "[\"running\",null,null,59,null,null,null,\"code-reviewer\",null]",
@@ -129,13 +129,11 @@
       "repo": "volan",
       "issue": 38,
       "title": "Keycloak gives the tokens that volan accepts",
-      "kind": "running",
-      "reason": "running: platform-engineer",
-      "also": [
-        "PR #89 is being changed"
-      ],
-      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T00:37:29.551Z"
+      "kind": "pr",
+      "reason": "PR #89 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,89,null,null,null,null,null]",
+      "since": "2026-12-31T00:51:19.231Z"
     },
     {
       "repo": "volan",
@@ -292,10 +290,10 @@
       "issue": 54,
       "title": "A route may allow a larger body",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T00:50:31.275Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T00:51:19.231Z"
     },
     {
       "repo": "volan",
@@ -342,10 +340,10 @@
       "issue": 62,
       "title": "The empty Android app with its checks",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T00:48:40.115Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T00:51:19.231Z"
     },
     {
       "repo": "volan",
@@ -412,10 +410,10 @@
       "issue": 69,
       "title": "The played sign-in also serves the app",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T00:50:31.275Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T00:51:19.231Z"
     },
     {
       "repo": "volan",
