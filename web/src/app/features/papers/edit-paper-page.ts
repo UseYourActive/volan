@@ -17,7 +17,7 @@ import { Language } from '../../core/texts/language';
 import { Confirm, type Question } from '../../shared/confirm';
 import { Loading } from '../../shared/loading';
 import { Problem } from '../../shared/problem';
-import { doesNotExist } from '../cars/car-in-address';
+import { doesNotExist } from '../../shared/unknown-car';
 import { PaperForm } from './paper-form';
 import { NO_PAPER, papersOf } from './papers-of-car';
 

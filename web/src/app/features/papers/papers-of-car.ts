@@ -1,5 +1,5 @@
-import { answer, Api, ApiProblem, type Paper, type PaperKind } from '../../core/api/api';
-import { isNumberOfACar, NO_CAR } from '../cars/car-in-address';
+import { answer, type Api, type Paper, type PaperKind } from '../../core/api/api';
+import { refuseWhatIsNoCar } from '../../shared/unknown-car';
 
 export const NO_PAPER = 'PAPER_NOT_FOUND';
 /** The most the service gives at once. */
@@ -14,7 +14,7 @@ export const isKind = (text: string | undefined): text is PaperKind => KINDS.som
  * the first page can still have a paper on the next one.
  */
 export async function papersOf(api: Api, carId: string, signal: AbortSignal): Promise<Paper[]> {
-  if (!isNumberOfACar(carId)) throw new ApiProblem(NO_CAR);
+  refuseWhatIsNoCar(carId);
   const all: Paper[] = [];
   let after: string | undefined;
   do {

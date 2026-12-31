@@ -18,7 +18,13 @@ describe('PapersSection', () => {
     fixture.autoDetectChanges();
     if (answered) await settled(fixture);
     const page = fixture.nativeElement as HTMLElement;
-    const text = (element: Element) => element.textContent.replace(/\s+/g, ' ').trim();
+    /** What stands in different parts is read apart. */
+    const text = (element: Element) => {
+      const parts = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      const words: string[] = [];
+      while (parts.nextNode()) words.push(parts.currentNode.textContent?.trim() ?? '');
+      return words.filter(Boolean).join(' ');
+    };
     const rows = () => [...page.querySelectorAll('li')].map(text);
     const links = () => [...page.querySelectorAll('a')].map((a) => [text(a), a.getAttribute('href')]);
     const press = async (name: string) => {
@@ -121,7 +127,8 @@ describe('PapersSection', () => {
   it('reads every page before it says that a kind has no paper', async () => {
     let second = (_answer: Response): void => undefined;
     const asked = server(list([paper()], '2027-03-31_7'), new Promise<Response>((done) => (second = done)));
-    const { fixture, page, rows } = await show();
+    const { fixture, page, rows } = await show({ answered: false });
+    await vi.waitFor(() => expect(asked).toHaveLength(2));
     expect(new URL(asked[1]?.url ?? '').searchParams.get('after')).toBe('2027-03-31_7');
     expect(page.textContent).toContain('Loading the papers');
     expect(rows()).toEqual([]);

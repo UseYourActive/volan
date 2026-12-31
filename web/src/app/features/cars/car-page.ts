@@ -17,8 +17,9 @@ import { Language } from '../../core/texts/language';
 import { Confirm, type Question } from '../../shared/confirm';
 import { Loading } from '../../shared/loading';
 import { Problem } from '../../shared/problem';
+import { doesNotExist } from '../../shared/unknown-car';
 import { PapersSection } from '../papers/papers-section';
-import { archive, bringBack, carInAddress, doesNotExist } from './car-in-address';
+import { archive, bringBack, carInAddress } from './car-in-address';
 
 type Done = 'saved' | 'archived' | 'restored' | 'paperAdded' | 'paperDeleted';
 

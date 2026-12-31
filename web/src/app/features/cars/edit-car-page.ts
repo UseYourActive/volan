@@ -18,8 +18,9 @@ import { answer, Api, type CarDetails } from '../../core/api/api';
 import { Language } from '../../core/texts/language';
 import { Loading } from '../../shared/loading';
 import { Problem } from '../../shared/problem';
+import { doesNotExist } from '../../shared/unknown-car';
 import { CarForm } from './car-form';
-import { bringBack, carInAddress, doesNotExist, isArchived } from './car-in-address';
+import { bringBack, carInAddress, isArchived } from './car-in-address';
 
 @Component({
   selector: 'app-edit-car-page',
