@@ -3,7 +3,7 @@ checked: 2026-12-31
 ---
 # What Volan can do
 
-Everything on one page: what works today, what is being built, and what comes later. The numbers lead to the epics with their tickets, which are always up to date.
+Everything on one page: what works today, what is being built, and what comes later. The numbers lead to the epics with their tickets. **How far each of them is**, with a bar, is on the page [Status](https://UseYourActive.github.io/volan/status), which makes itself anew after every change.
 
 ## Works today, in the browser
 
@@ -17,7 +17,7 @@ Everything on one page: what works today, what is being built, and what comes la
 | **Nothing typed is lost** | A form for something new is there again after the sign-in ran out |
 | **Everywhere** | English and Bulgarian, light and dark, phone and computer, and an icon on the home screen of a phone |
 
-**The Android app** can be [installed](how-to/install-the-app.md), but so far it shows only its name.
+**The Android app** can be [installed](how-to/install-the-app.md), but so far it has no pages for cars. Version 0.1.0 shows only its name; the next one can sign in with Google.
 
 ## Being built
 
@@ -29,6 +29,8 @@ Everything on one page: what works today, what is being built, and what comes la
 | What the car costs in all and for each kilometre; the service can do it, the page follows | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | Photos and PDFs of papers and bills | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | The same in the Android app, readable without a connection, with alerts on the phone | [#2](https://github.com/UseYourActive/volan/issues/2) |
+| Take over fuel and expenses from a spreadsheet, CarDiary or Drivvo | [#99](https://github.com/UseYourActive/volan/issues/99) |
+| Parking by SMS with zone and plate filled in | [#2](https://github.com/UseYourActive/volan/issues/2) |
 | Deadlines in the calendar you already use | [#99](https://github.com/UseYourActive/volan/issues/99) |
 
 ## Later
@@ -37,9 +39,13 @@ Everything on one page: what works today, what is being built, and what comes la
 | --- | --- |
 | **Map and trips:** where the car is and was, parking spot, zones, business and private trips, the year in review | [#3](https://github.com/UseYourActive/volan/issues/3) |
 | **Navigation:** search, route, voice in Bulgarian and English, speed limits, cost of a route, music, vignette check and weather on the way | [#4](https://github.com/UseYourActive/volan/issues/4) |
+| **One car for several people:** the owner invites, and decides who may change something | [#357](https://github.com/UseYourActive/volan/issues/357) |
+| **Low-emission zones:** may I drive in, first for Sofia | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | **Friends:** on the map, and picked up on the way from A over B to C | [#200](https://github.com/UseYourActive/volan/issues/200) |
 | **Less typing:** receipts read by the camera, export, history for a buyer, official checks, fuel prices, service plan | [#99](https://github.com/UseYourActive/volan/issues/99) |
 | **Tracker in the car:** position without the phone, alerts for theft and battery, fault codes in plain words | [#5](https://github.com/UseYourActive/volan/issues/5) |
 | **The phone as a key** | [#6](https://github.com/UseYourActive/volan/issues/6) |
+
+Behind the scenes, after most of this: [several small services](https://github.com/UseYourActive/volan/issues/355) instead of one large one.
 
 In which order and why: [goals](architecture/01-goals.md). What it will not do stands there too.
