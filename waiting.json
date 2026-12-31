@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:52:00.797Z",
+  "at": "2026-12-31T18:52:42.744Z",
   "limit": null,
   "tickets": [
     {
@@ -288,11 +288,11 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #385 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T18:47:27.629Z"
+      "state": "[\"pr\",\"checks\",null,385,null,null,null,null,null]",
+      "since": "2026-12-31T18:52:42.744Z"
     },
     {
       "repo": "volan",
@@ -329,10 +329,10 @@
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "same-file",
-      "reason": "same file as ticket #132: `.github/dependabot.yml`",
+      "reason": "same file as PR #385: `.github/dependabot.yml`",
       "also": [],
-      "state": "[\"same-file\",null,\".github/dependabot.yml\",null,132,null,null,null,null]",
-      "since": "2026-12-31T18:46:41.157Z"
+      "state": "[\"same-file\",null,\".github/dependabot.yml\",385,null,null,null,null,null]",
+      "since": "2026-12-31T18:52:42.744Z"
     },
     {
       "repo": "volan",
@@ -600,13 +600,11 @@
       "repo": "volan",
       "issue": 329,
       "title": "Fix SonarQube rule javascript:S2189: 'toMerge' is not modified in this loop.",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #384",
-      "also": [
-        "PR #384 is being changed"
-      ],
-      "state": "[\"running\",null,null,384,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T18:52:00.797Z"
+      "kind": "pr",
+      "reason": "PR #384 is approved and waits to be merged; no ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,384,null,null,null,null,null]",
+      "since": "2026-12-31T18:52:42.744Z"
     },
     {
       "repo": "volan",
