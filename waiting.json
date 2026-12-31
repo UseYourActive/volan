@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T15:26:33.043Z",
+  "at": "2026-12-31T15:27:29.631Z",
   "limit": null,
   "tickets": [
     {
@@ -299,7 +299,7 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T15:16:30.402Z"
@@ -309,7 +309,7 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T15:16:30.402Z"
@@ -319,7 +319,7 @@
       "issue": 139,
       "title": "Decide how events travel on the free server",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T15:16:30.402Z"
@@ -371,7 +371,7 @@
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T15:16:30.402Z"
@@ -400,11 +400,14 @@
       "repo": "volan",
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
-      "kind": "pr",
-      "reason": "PR #276 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,276,null,null,null,null,null]",
-      "since": "2026-12-31T15:18:19.828Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"no-free-place\",null,null,276,null,null,null,null,null]",
+      "since": "2026-12-31T15:27:29.631Z"
     },
     {
       "repo": "volan",
@@ -421,7 +424,7 @@
       "issue": 270,
       "title": "Improvements of the blueprint to look at (0.12.1)",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T15:16:30.402Z"
@@ -440,11 +443,13 @@
       "repo": "volan",
       "issue": 285,
       "title": "Lists of car makes and models in the service",
-      "kind": "next",
-      "reason": "next: backend-developer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,309,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T15:26:33.043Z"
+      "kind": "running",
+      "reason": "running: backend-developer on PR #309",
+      "also": [
+        "PR #309 is being changed"
+      ],
+      "state": "[\"running\",null,null,309,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T15:27:29.631Z"
     },
     {
       "repo": "volan",
