@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:29:07.386Z",
+  "at": "2026-12-31T02:31:09.569Z",
   "limit": null,
   "tickets": [
     {
@@ -108,11 +108,11 @@
       "repo": "volan",
       "issue": 40,
       "title": "The client leads to Google and says who may come in",
-      "kind": "pr",
-      "reason": "PR #104 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,104,null,null,null,null,null]",
-      "since": "2026-12-31T02:28:21.852Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T02:31:09.569Z"
     },
     {
       "repo": "volan",
