@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T01:51:05.280Z",
+  "at": "2026-12-31T01:51:49.320Z",
   "limit": null,
   "tickets": [
     {
@@ -286,11 +286,11 @@
       "repo": "volan",
       "issue": 61,
       "title": "Build the images for ARM as well as x64",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T01:51:05.280Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T01:51:49.320Z"
     },
     {
       "repo": "volan",
