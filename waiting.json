@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T12:44:47.890Z",
+  "at": "2026-12-31T12:46:55.350Z",
   "limit": null,
   "tickets": [
     {
@@ -66,13 +66,11 @@
       "repo": "volan",
       "issue": 50,
       "title": "Expenses and service history in the service",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #250",
-      "also": [
-        "PR #250 is being changed"
-      ],
-      "state": "[\"running\",null,null,250,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T12:44:04.234Z"
+      "kind": "pr",
+      "reason": "PR #250 is approved and waits to be merged; 4 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,250,null,null,null,null,null]",
+      "since": "2026-12-31T12:46:55.350Z"
     },
     {
       "repo": "volan",
@@ -350,21 +348,21 @@
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #45: `services/garage/assembly-kubernetes/overlays/prod/kustomization.yaml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T12:44:47.890Z"
+      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/overlays/prod/kustomization.yaml\",null,45,null,null,null,null]",
+      "since": "2026-12-31T12:46:55.350Z"
     },
     {
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #45: `services/garage/assembly-kubernetes/overlays/prod/settings.env`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T12:44:47.890Z"
+      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/overlays/prod/settings.env\",null,45,null,null,null,null]",
+      "since": "2026-12-31T12:46:55.350Z"
     },
     {
       "repo": "volan",
@@ -442,21 +440,21 @@
       "repo": "volan",
       "issue": 244,
       "title": "Stay signed in when the access token ends, also after the page slept",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #70: `web/src/app/core/sign-in/sign-in.ts`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T12:44:04.234Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/sign-in/sign-in.ts\",null,70,null,null,null,null]",
+      "since": "2026-12-31T12:46:55.350Z"
     },
     {
       "repo": "volan",
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T12:44:04.234Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T12:46:55.350Z"
     },
     {
       "repo": "volan",
