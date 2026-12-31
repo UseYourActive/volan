@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T12:04:18.129Z",
+  "at": "2026-12-31T12:05:43.152Z",
   "limit": null,
   "tickets": [
     {
@@ -475,6 +475,16 @@
       "also": [],
       "state": "[\"same-file\",null,\"web/docs/requirements.md\",null,44,null,null,null,null]",
       "since": "2026-12-31T12:03:36.213Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 247,
+      "title": "The design detector of Impeccable checks every page of the web client",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "also": [],
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T12:05:43.152Z"
     }
   ]
 }
