@@ -50,7 +50,7 @@ const possibleYear: ValidatorFn = (field) => {
     Problem,
     ReactiveFormsModule,
   ],
-  // Inside an empty field of half the width a name with "(optional)" is cut off, and it covers the list of the fuels
+  // Inside an empty field a long name covers the list of the fuels, and on a small phone it is cut off
   providers: [{ provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: { floatLabel: 'always' } }],
   templateUrl: './car-form.html',
   styleUrl: './car-form.scss',
