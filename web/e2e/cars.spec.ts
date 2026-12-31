@@ -350,17 +350,18 @@ test('a car archived meanwhile is offered back instead of the form, and nothing 
   await page.getByRole('link', { name: 'Change the car' }).click();
   await page.getByLabel('Make').fill('Toyota');
   // Another window does it: the same person, with the token of this one
-  const [request] = await Promise.all([
-    page.waitForRequest((r) => r.method() === 'PUT'),
-    page.route(ONE_CAR, async (route) => {
+  await page.route(
+    ONE_CAR,
+    async (route) => {
       const { authorization = '' } = await route.request().allHeaders();
       await page.request.put(`${route.request().url()}/archive`, { headers: { authorization } });
-      await page.unroute(ONE_CAR);
       await route.continue();
-    }),
-    page.getByRole('button', { name: 'Save the changes' }).click(),
-  ]);
-  expect((await request.response())?.status()).toBe(409);
+    },
+    { times: 1 },
+  );
+  const refusal = page.waitForResponse((r) => r.request().method() === 'PUT');
+  await page.getByRole('button', { name: 'Save the changes' }).click();
+  expect((await refusal).status()).toBe(409);
   await expect(page.getByRole('alert')).toContainText('This car is archived. Bring it back to change it.');
   await expect(page.getByLabel('Make')).toBeHidden();
   await expect(page.getByRole('button', { name: 'Bring back' })).toBeFocused();
