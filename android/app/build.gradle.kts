@@ -48,6 +48,13 @@ android {
         compose = true
     }
 
+    androidResources {
+        // The settings of Android then offer these languages for the app; res/resources.properties names the one in values/
+        generateLocaleConfig = true
+        // Without this line a German phone would mix the German words of a library with English ones of the app
+        localeFilters += listOf("en", "bg")
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -84,6 +91,8 @@ dependencies {
     testImplementation(libs.compose.ui.test.junit4)
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
 
     androidTestImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.runner)
@@ -107,6 +116,21 @@ tasks.named("check") { dependsOn("koverVerifyDebug") }
 // EmulatorTestsTest counts them. Without this line Gradle would not run it again after a new one
 tasks.withType<Test>().configureEach {
     inputs.dir("src/androidTest").withPropertyName("emulatorTests").withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
+// The colours of the web client, for ThemeTest, and the pictures of the parts and pages. Both have to be known to Gradle: a changed
+// colour runs the tests again, and a result from the cache brings its pictures along
+val pictures = layout.buildDirectory.dir("pictures")
+tasks.withType<Test>().configureEach {
+    val webColours = rootDir.resolve("../web/src/theme-colours.json")
+    inputs.file(webColours).withPropertyName("webColours").withPathSensitivity(PathSensitivity.NONE)
+    inputs.dir("src/main/kotlin").withPropertyName("sources").withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(pictures).withPropertyName("pictures")
+    systemProperty("robolectric.graphicsMode", "NATIVE")
+    systemProperty("roborazzi.test.record", "true")
+    // A picture of a part that is gone would stay
+    val old = pictures.map { it.asFile }
+    doFirst { old.get().deleteRecursively() }
 }
 
 /** Hands the manifest of the release, as it is after merging, to the tests. */
