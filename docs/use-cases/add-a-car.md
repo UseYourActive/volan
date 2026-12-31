@@ -26,4 +26,4 @@ CAR-001, CAR-002 and CAR-003 of `services/garage`; WEB-002, WEB-003, WEB-004, WE
 ## Not part of it
 
 - [Opening and changing a car](open-and-change-a-car.md)
-- Archiving a car: a later ticket
+- [Archiving a car](archive-a-car.md)
