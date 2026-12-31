@@ -1,0 +1,36 @@
+{
+  "role": "idea-judge",
+  "repo": "volan",
+  "issue": 91,
+  "pr": null,
+  "reason": "judge",
+  "mode": "judge",
+  "runId": 52877639291,
+  "attempt": 1,
+  "key": "plan",
+  "startedAt": "2026-12-31T01:19:39.000Z",
+  "finishedAt": "2026-12-31T01:20:20.650Z",
+  "durationMs": 41650,
+  "turns": 7,
+  "modelMs": 25369,
+  "tokens": {
+    "input": 8,
+    "output": 2151,
+    "cacheRead": 105350,
+    "cacheWrite": 30442,
+    "total": 137951
+  },
+  "costUsd": 0.3078171,
+  "model": "claude-opus-5-6",
+  "phasesMs": {
+    "preparation": 4000,
+    "reading": 12239,
+    "changing": 0,
+    "checking": 2030,
+    "handingIn": 5164
+  },
+  "failedCommands": 0,
+  "repeatedCommands": 0,
+  "timelineEstimated": false,
+  "result": "done"
+}
