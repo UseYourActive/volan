@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T09:39:04.353Z",
+  "at": "2026-12-31T09:40:04.570Z",
   "limit": null,
   "tickets": [
     {
@@ -186,13 +186,11 @@
       "repo": "volan",
       "issue": 57,
       "title": "Install the client on the home screen",
-      "kind": "running",
-      "reason": "running: ui-tester on PR #209",
-      "also": [
-        "PR #209 is being changed"
-      ],
-      "state": "[\"running\",null,null,209,null,null,null,\"ui-tester\",null]",
-      "since": "2026-12-31T09:38:17.334Z"
+      "kind": "pr",
+      "reason": "PR #209 is approved and waits to be merged; 1 ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,209,null,null,null,null,null]",
+      "since": "2026-12-31T09:40:04.570Z"
     },
     {
       "repo": "volan",
@@ -443,7 +441,7 @@
       "kind": "running",
       "reason": "running: examiner on PR #214",
       "also": [
-        "no free place for its next run for a review"
+        "next: security-reviewer starts for a review"
       ],
       "state": "[\"running\",null,null,214,null,null,null,\"examiner\",null]",
       "since": "2026-12-31T09:39:04.353Z"
@@ -463,10 +461,10 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T08:57:23.938Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T09:40:04.570Z"
     },
     {
       "repo": "volan",
@@ -513,10 +511,10 @@
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T08:57:23.938Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T09:40:04.570Z"
     },
     {
       "repo": "volan",
@@ -533,10 +531,10 @@
       "issue": 206,
       "title": "A valid token gets 503 quickly, not 401, while the keys of the sign-in are away",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T09:02:56.324Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T09:40:04.570Z"
     },
     {
       "repo": "volan",
