@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T21:08:10.793Z",
+  "at": "2026-12-31T21:10:08.869Z",
   "limit": null,
   "tickets": [
     {
@@ -76,11 +76,11 @@
       "repo": "volan",
       "issue": 68,
       "title": "Keycloak knows the app",
-      "kind": "pr",
-      "reason": "PR #390 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,390,null,null,null,null,null]",
-      "since": "2026-12-31T20:59:14.900Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T21:10:08.869Z"
     },
     {
       "repo": "volan",
