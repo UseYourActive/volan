@@ -1,17 +1,7 @@
 {
-  "at": "2026-12-31T19:42:38.320Z",
+  "at": "2026-12-31T19:46:15.964Z",
   "limit": null,
   "tickets": [
-    {
-      "repo": "volan",
-      "issue": 37,
-      "title": "Drop the tables of the example",
-      "kind": "pr",
-      "reason": "PR #391 is approved and waits to be merged; 2 tickets wait for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,391,null,null,null,null,null]",
-      "since": "2026-12-31T19:27:02.546Z"
-    },
     {
       "repo": "volan",
       "issue": 45,
@@ -288,16 +278,6 @@
     },
     {
       "repo": "volan",
-      "issue": 132,
-      "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "pr",
-      "reason": "PR #385 is approved and waits to be merged; 1 ticket waits for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,385,null,null,null,null,null]",
-      "since": "2026-12-31T19:34:45.407Z"
-    },
-    {
-      "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "same-file",
@@ -331,10 +311,10 @@
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "same-file",
-      "reason": "same file as PR #385: `.github/dependabot.yml`",
+      "reason": "same file as ticket #55: `services/garage/app/pom.xml`",
       "also": [],
-      "state": "[\"same-file\",null,\".github/dependabot.yml\",385,null,null,null,null,null]",
-      "since": "2026-12-31T18:52:42.744Z"
+      "state": "[\"same-file\",null,\"services/garage/app/pom.xml\",null,55,null,null,null,null]",
+      "since": "2026-12-31T19:46:15.964Z"
     },
     {
       "repo": "volan",
