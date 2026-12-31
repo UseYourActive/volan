@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:44:43.881Z",
+  "at": "2026-12-31T04:45:33.279Z",
   "limit": null,
   "tickets": [
     {
@@ -675,6 +675,16 @@
       "also": [],
       "state": "[\"same-kind\",null,null,null,null,null,null,\"backend-developer\",null]",
       "since": "2026-12-31T04:39:24.515Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 167,
+      "title": "[deps] Hold jOOQ at 3.20.3 until quarkus-jooq moves with it",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T04:45:33.279Z"
     }
   ]
 }
