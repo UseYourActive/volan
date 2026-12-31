@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:34:43.231Z",
+  "at": "2026-12-31T02:35:34.744Z",
   "limit": null,
   "tickets": [
     {
@@ -534,16 +534,6 @@
     },
     {
       "repo": "volan",
-      "issue": 93,
-      "title": "Draw the diagrams of the site without the abandoned mermaid plugin",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T02:29:07.386Z"
-    },
-    {
-      "repo": "volan",
       "issue": 94,
       "title": "[deps] Keep @types/node at 24 in web while Node 24.15 is supported",
       "kind": "same-file",
@@ -556,11 +546,11 @@
       "repo": "volan",
       "issue": 96,
       "title": "Keep all copies of garage within the connections PostgreSQL has",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T01:28:52.544Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T02:35:34.744Z"
     },
     {
       "repo": "volan",
@@ -658,11 +648,13 @@
       "repo": "volan",
       "issue": 118,
       "title": "[deps] Hold back Quarkus 4.0 and take the security patch 3.40.2.1 instead",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,130,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T02:34:43.231Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #130",
+      "also": [
+        "PR #130 is being changed"
+      ],
+      "state": "[\"running\",null,null,130,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T02:35:34.744Z"
     },
     {
       "repo": "volan",
@@ -733,6 +725,26 @@
       "also": [],
       "state": "[\"same-file\",null,\"agents/held-updates.json\",130,null,null,null,null,null]",
       "since": "2026-12-31T02:34:43.231Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 134,
+      "title": "[deps] Update @types/node in web from 24.19.5 to 26.6.12",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T02:35:34.744Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 135,
+      "title": "[deps] Keep jOOQ at 3.20.3 until quarkus-jooq moves (update to 3.20.21)",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T02:35:34.744Z"
     }
   ]
 }
