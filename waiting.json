@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T20:47:22.996Z",
+  "at": "2026-12-31T20:48:11.108Z",
   "limit": null,
   "tickets": [
     {
@@ -36,13 +36,11 @@
       "repo": "volan",
       "issue": 51,
       "title": "Pages for expenses and the service history",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #398",
-      "also": [
-        "PR #398 is being changed"
-      ],
-      "state": "[\"running\",null,null,398,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T20:43:28.922Z"
+      "kind": "pr",
+      "reason": "PR #398 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,398,null,null,null,null,null]",
+      "since": "2026-12-31T20:48:11.108Z"
     },
     {
       "repo": "volan",
@@ -392,13 +390,11 @@
       "repo": "volan",
       "issue": 299,
       "title": "A menu at the side or at the bottom, and a page for signing in, in the new look",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #404",
-      "also": [
-        "PR #404 is being changed"
-      ],
-      "state": "[\"running\",null,null,404,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T20:36:51.698Z"
+      "kind": "pr",
+      "reason": "PR #404 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,404,null,null,null,null,null]",
+      "since": "2026-12-31T20:48:11.108Z"
     },
     {
       "repo": "volan",
@@ -881,6 +877,16 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[68],null,null,null]",
       "since": "2026-12-31T20:06:15.564Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 411,
+      "title": "The keyboard focus of the buttons is clearly visible",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
+      "also": [],
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T20:48:11.108Z"
     }
   ]
 }
