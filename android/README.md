@@ -27,7 +27,7 @@ The test build is called `com.volan.app.test`, the release `com.volan.app`. So b
 | `app/src/main` | The app: code, texts, manifest |
 | `app/src/test` | Tests that need no phone; Robolectric plays Android |
 | `gradle/libs.versions.toml` | Every library and tool with its version |
-| `app/gradle.lockfile` | Every version that is really used, also what a library brings along. Generated, and read by Trivy |
+| `app/gradle.lockfile` | Every version the module `app` uses, also what a library brings along; not what the plugins of Gradle bring. Generated, and read by Trivy |
 
 ## Use it for another project
 

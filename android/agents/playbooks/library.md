@@ -18,7 +18,8 @@ Open this when a ticket needs a new library or another version.
 
 ## Known mistakes
 
-- The lock file edited by hand, or forgotten: the build then stops with "dependency lock state".
+- The lock file forgotten after going to a higher version: the build stops, mostly with "dependency lock state".
+- The lock file forgotten after going back to a lower version: the build stays green and still uses the higher, locked one. Look into `app/gradle.lockfile` whether your version stands there.
 - A known hole hidden in `.trivyignore`, although a newer version exists. Look first which configuration of the lock file has it: `androidLintTool` is only the tool, not the app.
 
 ## Check
