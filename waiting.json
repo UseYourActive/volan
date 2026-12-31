@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:18:22.730Z",
+  "at": "2026-12-31T17:19:05.842Z",
   "limit": null,
   "tickets": [
     {
@@ -391,14 +391,14 @@
       "repo": "volan",
       "issue": 285,
       "title": "Lists of car makes and models in the service",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #309",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,309,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T17:18:22.730Z"
+      "state": "[\"running\",null,null,309,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T17:19:05.842Z"
     },
     {
       "repo": "volan",
@@ -809,6 +809,56 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[345,343,344],null,null,null]",
       "since": "2026-12-31T17:12:44.803Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 350,
+      "title": "The service knows the parking zones of Sofia and Varna and the text of the message",
+      "kind": "same-file",
+      "reason": "same file as PR #309: `api-gateway/routes.json`",
+      "also": [],
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",309,null,null,null,null,null]",
+      "since": "2026-12-31T17:19:05.842Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 351,
+      "title": "Pay for parking: the message with number and plate filled in, in the app",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
+      "also": [],
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T17:19:05.842Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 352,
+      "title": "The phone reminds before the paid parking ends",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
+      "also": [],
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T17:19:05.842Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 353,
+      "title": "Paid parking becomes an expense with one tap, in the app",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
+      "also": [],
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T17:19:05.842Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 354,
+      "title": "Parking zones of Burgas and Plovdiv, from sources of the cities",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
+      "also": [],
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T17:19:05.842Z"
     }
   ]
 }
