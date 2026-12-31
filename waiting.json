@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T23:30:34.598Z",
+  "at": "2026-12-31T23:33:23.738Z",
   "limit": null,
   "tickets": [
     {
@@ -36,11 +36,11 @@
       "repo": "volan",
       "issue": 55,
       "title": "Attachments: keep a photo or PDF of a paper or bill",
-      "kind": "running",
-      "reason": "running: architect",
+      "kind": "next",
+      "reason": "next: backend-developer starts to start",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"architect\",null]",
-      "since": "2026-12-31T23:26:32.634Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T23:33:23.738Z"
     },
     {
       "repo": "volan",
