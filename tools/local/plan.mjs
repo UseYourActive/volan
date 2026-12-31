@@ -141,8 +141,9 @@ export function keycloakSecrets(known, google, chance) {
     'sign-in-invitations': known['sign-in-invitations'] ?? { 'client-secret': chance() },
     'sign-in-google': google ? { 'client-id': google.id, 'client-secret': google.secret } : before?.['client-id'] === PLAYED ? before : { 'client-id': PLAYED, 'client-secret': chance() },
   };
-  // Without any secret Keycloak has never run here, so it makes its realm with exactly these values
-  return { secrets, played, first: !Object.keys(secrets).some((name) => known[name]) };
+  // Without both of them Keycloak has never run here, so it makes its realm with exactly these values. The secret of the
+  // database says nothing about that: it comes from gitops, also with the played sign-in
+  return { secrets, played, first: !known['sign-in-invitations'] && !before };
 }
 
 /** Stands for the values that Keycloak got, without saying them. */

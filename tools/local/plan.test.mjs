@@ -153,6 +153,7 @@ test('the values are handed over only when Keycloak has others, or nobody knows 
   const first = keycloakSecrets({}, null, chance);
   const mark = markOf(first);
   assert.equal(handsOver(first, ''), false, 'the first start: the realm is made with them');
+  assert.equal(handsOver(keycloakSecrets({ 'sign-in-db': first.secrets['sign-in-db'] }, null, chance), ''), false, 'gitops brings the secret of the database before the first start');
   assert.equal(handsOver(keycloakSecrets(first.secrets, null, chance), mark), false, 'the same values');
   assert.equal(handsOver(keycloakSecrets(first.secrets, null, chance), ''), true, 'a run before broke off');
 
