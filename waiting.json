@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T09:02:13.318Z",
+  "at": "2026-12-31T09:02:56.324Z",
   "limit": null,
   "tickets": [
     {
@@ -440,11 +440,11 @@
       "repo": "volan",
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to start",
+      "kind": "running",
+      "reason": "running: platform-engineer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T09:02:13.318Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T09:02:56.324Z"
     },
     {
       "repo": "volan",
@@ -530,11 +530,11 @@
       "repo": "volan",
       "issue": 206,
       "title": "A valid token gets 503 quickly, not 401, while the keys of the sign-in are away",
-      "kind": "same-file",
-      "reason": "same file as ticket #43: `services/garage/docs/requirements.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",null,43,null,null,null,null]",
-      "since": "2026-12-31T09:02:13.318Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T09:02:56.324Z"
     },
     {
       "repo": "volan",
