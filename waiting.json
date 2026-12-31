@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T07:13:08.658Z",
+  "at": "2026-12-31T07:13:54.282Z",
   "limit": null,
   "tickets": [
     {
@@ -539,10 +539,10 @@
       "issue": 152,
       "title": "A script gives a realm that is there new values for Google, and loses nobody",
       "kind": "pr",
-      "reason": "PR #190 is approved and waits to be merged; 1 ticket waits for its files",
+      "reason": "PR #190 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,190,null,null,null,null,null]",
-      "since": "2026-12-31T07:13:08.658Z"
+      "state": "[\"pr\",\"checks\",null,190,null,null,null,null,null]",
+      "since": "2026-12-31T07:13:54.282Z"
     },
     {
       "repo": "volan",
