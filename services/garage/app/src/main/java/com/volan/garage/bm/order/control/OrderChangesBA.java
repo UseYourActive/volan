@@ -4,12 +4,12 @@ import com.volan.commons.error.ConflictException;
 import com.volan.commons.error.NotFoundException;
 import com.volan.commons.messaging.Inbox;
 import com.volan.commons.messaging.Outbox;
-import com.volan.garage.bm.order.entity.Order;
+import com.volan.garage.bm.order.entity.OrderBE;
 import com.volan.garage.bm.order.entity.OrderErrorCode;
-import com.volan.garage.bm.order.entity.OrderItem;
-import com.volan.garage.bm.order.entity.OrderRequest;
+import com.volan.garage.bm.order.entity.OrderItemBE;
+import com.volan.garage.bm.order.entity.OrderRequestDO;
 import com.volan.garage.bm.order.entity.OrderStatus;
-import com.volan.garage.bm.order.entity.Requester;
+import com.volan.garage.bm.order.entity.RequesterDO;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.metrics.LongCounter;
@@ -28,23 +28,23 @@ import org.jboss.logging.Logger;
  */
 @ApplicationScoped
 @Transactional
-public class OrderChanges {
+public class OrderChangesBA {
 
-  private static final Logger LOG = Logger.getLogger(OrderChanges.class);
+  private static final Logger LOG = Logger.getLogger(OrderChangesBA.class);
 
-  private final OrderRepository repository;
+  private final OrderAccessBA access;
   private final Outbox outbox;
   private final Inbox inbox;
   private final Clock clock;
   private final LongCounter counter;
 
-  public OrderChanges(
-      final OrderRepository repository,
+  public OrderChangesBA(
+      final OrderAccessBA access,
       final Outbox outbox,
       final Inbox inbox,
       final Clock clock,
       final Meter meter) {
-    this.repository = repository;
+    this.access = access;
     this.outbox = outbox;
     this.inbox = inbox;
     this.clock = clock;
@@ -53,21 +53,21 @@ public class OrderChanges {
   }
 
   /** A repeated click gets the first order. */
-  public Order place(final OrderRequest request, final List<OrderItem> items) {
-    final Order order =
-        new Order(
+  public OrderBE place(final OrderRequestDO request, final List<OrderItemBE> items) {
+    final OrderBE order =
+        new OrderBE(
             UUID.randomUUID(),
             request.customerId(),
             OrderStatus.PLACED,
             // As exact as the database, so the first answer and later ones are the same.
             clock.instant().truncatedTo(ChronoUnit.MICROS),
             items);
-    if (repository.insert(order, request.idempotencyKey())) {
+    if (access.insert(order, request.idempotencyKey())) {
       announce("OrderPlaced", order);
       return order;
     }
-    final Order earlier =
-        repository.findByKey(request.customerId(), request.idempotencyKey()).orElseThrow();
+    final OrderBE earlier =
+        access.findByKey(request.customerId(), request.idempotencyKey()).orElseThrow();
     if (!request.asksFor(earlier)) {
       throw new ConflictException(
           OrderErrorCode.IDEMPOTENCY_KEY_REUSED, "This key belongs to an order with other items");
@@ -75,9 +75,9 @@ public class OrderChanges {
     return earlier;
   }
 
-  public Order cancel(final UUID orderId, final Requester requester) {
-    final Order order =
-        repository
+  public OrderBE cancel(final UUID orderId, final RequesterDO requester) {
+    final OrderBE order =
+        access
             .findForChange(orderId)
             .filter(requester::maySee)
             .orElseThrow(() -> notFound(orderId));
@@ -93,7 +93,7 @@ public class OrderChanges {
       LOG.infof("Event %s was handled before", eventId);
       return;
     }
-    final Order order = repository.findForChange(orderId).orElseThrow(() -> notFound(orderId));
+    final OrderBE order = access.findForChange(orderId).orElseThrow(() -> notFound(orderId));
     change(order, OrderStatus.SHIPPED, "OrderShipped");
   }
 
@@ -101,14 +101,14 @@ public class OrderChanges {
     return new NotFoundException(OrderErrorCode.ORDER_NOT_FOUND, "There is no order " + orderId);
   }
 
-  private Order change(final Order order, final OrderStatus next, final String event) {
-    final Order changed = order.become(next);
-    repository.updateStatus(changed.id(), changed.status());
+  private OrderBE change(final OrderBE order, final OrderStatus next, final String event) {
+    final OrderBE changed = order.become(next);
+    access.updateStatus(changed.id(), changed.status());
     announce(event, changed);
     return changed;
   }
 
-  private void announce(final String event, final Order order) {
+  private void announce(final String event, final OrderBE order) {
     outbox.append(
         event,
         order.id().toString(),

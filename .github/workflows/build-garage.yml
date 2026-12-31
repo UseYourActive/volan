@@ -173,10 +173,11 @@ jobs:
           name="ghcr.io/${GITHUB_REPOSITORY,,}-garage"
           echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
           publish() { # image, folder, Dockerfile
-            docker buildx build --push --sbom=true --provenance=mode=max --metadata-file meta.json \
+            push() { docker buildx build --push --sbom=true --provenance=mode=max --metadata-file meta.json \
               --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
               --label "org.opencontainers.image.revision=$GITHUB_SHA" \
-              --tag "$1:$GITHUB_SHA" --file "$3" "$2"
+              --tag "$1:$GITHUB_SHA" --file "$3" "$2"; }
+            push "$@" || { sleep 20; push "$@"; } # the registry sometimes loses a layer; the second try takes the rest from the cache
             jq -er '."containerimage.digest"' meta.json
           }
           app="$(publish "$name" . app/Dockerfile | tail -n 1)"

@@ -1,9 +1,9 @@
 package com.volan.garage.bm.order.entity;
 
 /** Who asks, without anything of HTTP or tokens. */
-public record Requester(String userId, boolean support) {
+public record RequesterDO(String userId, boolean support) {
 
-  public boolean maySee(final Order order) {
+  public boolean maySee(final OrderBE order) {
     return support || order.customerId().equals(userId);
   }
 }

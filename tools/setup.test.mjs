@@ -73,6 +73,8 @@ test('the site is published once, and only for a public project', () => {
   const pages = (more) => plan(fresh({ kind: 'documentation', ...more })).steps.filter((s) => s.path === '/pages');
   assert.deepEqual(pages().map((s) => s.body), [{ build_type: 'workflow' }]);
   assert.equal(pages({ pages: true }).length, 0);
+  const starts = (more) => plan(fresh({ kind: 'documentation', ...more })).steps.filter((s) => s.path === '/actions/workflows/site.yml/dispatches').length;
+  assert.deepEqual([starts({ empty: false }), starts({ empty: true }), starts({ empty: false, pages: true })], [1, 0, 0]);
   assert.equal(pages({ private: true }).length, 0);
   assert.match(plan(fresh({ kind: 'documentation', private: true })).notes.join(), /not published/);
 });

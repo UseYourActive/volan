@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
@@ -58,6 +59,15 @@ test('every image of the surroundings has a fixed version', () => {
   const images = readdirSync(folder).flatMap((f) => [...readFileSync(new URL(f, folder), 'utf8').matchAll(/image: (\S+)/g)].map((m) => m[1]));
   assert.ok(images.length >= 4);
   for (const image of images) assert.match(image, /:[\w.-]*\d|@sha256:/);
+});
+
+test('the tests, the compose files and the cluster use the same PostgreSQL', () => {
+  // An update from outside changes only the compose file, and then the tests prove nothing about what runs.
+  const root = new URL('../../', import.meta.url);
+  const files = execFileSync('git', ['ls-files', '-z', '--', '*.yaml', '*.yml', '*.properties'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
+  const places = files.flatMap((f) => [...readFileSync(new URL(f, root), 'utf8').matchAll(/(?:image: |image-name=)(postgres:\S+)/g)].map((m) => ({ f, image: m[1] })));
+  assert.ok(places.some(({ f }) => f === 'tools/local/manifests/postgres.yaml'));
+  assert.equal(new Set(places.map(({ image }) => image)).size, 1, places.map(({ f, image }) => `${f}: ${image}`).join('\n'));
 });
 
 test('the cluster does not start on a disk that it would fill', () => {
