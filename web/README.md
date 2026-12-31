@@ -28,6 +28,7 @@ With the real services: `node tools/local/cluster.mjs up` in the devtools.
 | `src/app/shared` | Parts that several features use: loading, a problem, a question before something final |
 | `src/app/core` | Once per application: settings, sign-in, calls to the services, texts, reports of errors |
 | `src/styles.scss` | The theme. Every colour and size comes from here |
+| `src/theme-colours.json` | The colours that Sass makes of it, for the test of the Android app. Generated: `node tools/web/theme.mjs` |
 | `api-management/used` | Copies of the contracts of the services this client calls; the types are made from them |
 | `server` | The web server in the image, with what a browser is allowed to do |
 | `assembly-kubernetes` | How it runs, and what differs between the environments |

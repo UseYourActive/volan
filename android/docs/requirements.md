@@ -9,5 +9,9 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | AND-003 | The release MUST NOT allow calls without encryption | `ReleaseManifestTest.httpIsNotAllowed` |
 | AND-004 | The release MUST NOT ask for a permission that has no written reason | `ReleaseManifestTest.onlyPermissionsWithAReasonAreAsked` |
 | AND-005 | The app MUST start and show its name also after shrinking, on a phone without the services of Google | `StartTest.theShrunkAppStartsAndShowsItsName` |
+| AND-006 | Every colour of the app MUST be the one of the same name in the web client, light and dark | `ThemeTest.everyRoleHasTheColourOfTheWebClient` |
+| AND-007 | Text MUST reach a contrast of 4.5:1 on its background, light and dark | `ThemeTest.textCanBeReadOnItsBackground` |
+| AND-008 | The settings of Android MUST offer English and Bulgarian for the app | `LanguagesTest.theSettingsOfAndroidOfferEnglishAndBulgarian` |
+| AND-009 | A page MUST NOT contain a text, a colour or a size of its own | `SourcesTest.aPageTakesItsTextsColoursAndSizesFromOnePlace` |
 
 Before you add one, ask: can I imagine the test? If not, the sentence is not finished.

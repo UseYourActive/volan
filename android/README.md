@@ -47,6 +47,7 @@ When it fails, it prints why the app fell over. The whole log of the phone is `b
 | Place | |
 | --- | --- |
 | `app/src/main` | The app: code, texts, manifest |
+| `app/build/pictures` | A picture of every part and page, after `./gradlew testDebugUnitTest` |
 | `app/src/test` | Tests that need no phone; Robolectric plays Android |
 | `app/src/androidTest` | The few tests that need an emulator |
 | `tools/emulator.mjs`, `tools/emulator.json` | Starts the emulator; which image, and how long it may take |
@@ -72,4 +73,5 @@ These pages name them too.
 
 - [How it is built](docs/architecture.md)
 - [What it must do](docs/requirements.md)
+- [How a page looks and behaves on a phone](docs/design.md)
 - [Why a native app](../docs/decisions/0002-android-app-and-web-app.md)

@@ -8,7 +8,8 @@ The Android app. The [start file of the project](../AGENTS.md) holds here too. C
 | --- | --- |
 | Format, lint, tests that need no emulator, tested lines, and the app | `./gradlew check assembleDebug` |
 | Put the code into its usual form | `./gradlew spotlessApply` |
-| Only the tests that need no emulator | `./gradlew testDebugUnitTest` |
+| Only the tests that need no emulator; they also take the pictures | `./gradlew testDebugUnitTest` |
+| Only a picture of every part and page, into `app/build/pictures` | `./gradlew testDebugUnitTest --tests "*PicturesTest*"` |
 | The shrunk app on an emulator, as in the pipeline | `node tools/emulator.mjs` ([what it needs](README.md#start-it-on-an-emulator)) |
 | Does a release install over the one before, on an emulator | `node tools/update.mjs` |
 | Tests of the scripts, also of signing | `node --test "tools/*.test.mjs"` |
@@ -21,9 +22,11 @@ The Android app. The [start file of the project](../AGENTS.md) holds here too. C
 - [What it is and how to start it on a phone](README.md)
 - [How it is built](docs/architecture.md)
 - [What it must do](docs/requirements.md)
+- [How a page looks and behaves on a phone](docs/design.md)
 
 ## Playbooks
 
 Open the one that fits the work; each ends with the check to run.
 
+- [Playbook: a page of the app](agents/playbooks/app-page.md)
 - [Playbook: a library of the app comes or changes](agents/playbooks/library.md)
