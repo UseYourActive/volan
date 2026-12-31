@@ -25,7 +25,7 @@ It needs Docker with about 5 GB of free memory and 15 GB of free disk (on Window
 
 ```shell
 node tools/local/cluster.mjs up         # everything, in a small Kubernetes; again after every change
-node tools/local/cluster.mjs fill 200   # made-up cars, most of them of Anna
+node tools/local/cluster.mjs fill 200   # made-up cars; the member with the most is called anna
 node tools/local/cluster.mjs test       # the tests of all services through the gateway, and of the client in a browser
 node tools/local/cluster.mjs status     # what runs, and why something does not
 node tools/local/cluster.mjs down       # removes it with its data

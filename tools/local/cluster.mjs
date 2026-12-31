@@ -2,7 +2,7 @@
 // not committed), the gateway, a database, an AWS, and OpenObserve.
 //   node tools/local/cluster.mjs up            starts everything, or brings a running cluster to the state of your folders
 //   node tools/local/cluster.mjs test          the tests of all services through the gateway, and whether measuring and alarms work
-//   node tools/local/cluster.mjs fill 200      that many made-up cars, most of them of anna
+//   node tools/local/cluster.mjs fill 200      that many made-up cars; the member with the most is called anna
 //   node tools/local/cluster.mjs status        what runs, and what does not
 //   node tools/local/cluster.mjs token anna    a token for a member and customer; add "support" for the other role of the example
 //   node tools/local/cluster.mjs down          removes the cluster and its data
