@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T13:19:46.203Z",
+  "at": "2026-12-31T13:20:36.151Z",
   "limit": null,
   "tickets": [
     {
@@ -432,26 +432,27 @@
       "repo": "volan",
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #276",
       "also": [
-        "no free place for its next run for a review",
+        "next: examiner starts for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,276,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T13:19:46.203Z"
+      "state": "[\"running\",null,null,276,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T13:20:36.151Z"
     },
     {
       "repo": "volan",
       "issue": 248,
       "title": "One analysis by SonarQube for the whole repository, with coverage",
-      "kind": "running",
-      "reason": "running: platform-engineer on PR #274",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
       "also": [
-        "PR #274 is being changed"
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,274,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T13:06:42.246Z"
+      "state": "[\"no-free-place\",null,null,274,null,null,null,null,null]",
+      "since": "2026-12-31T13:20:36.151Z"
     },
     {
       "repo": "volan",
