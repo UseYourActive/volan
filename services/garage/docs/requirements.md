@@ -15,11 +15,12 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | ORD-009 | Cancelling SHOULD be possible to switch off within minutes, without a release | `OrderResourceTest.cancellingCanBeSwitchedOffAndOnWhileTheServiceRuns` |
 | CAR-001 | A member MUST NOT learn anything about the car of another person | `CarResourceTest.nobodySeesTheCarOfAnother` |
 | CAR-002 | Repeated clicks MUST NOT make a second car | `CarResourceTest.tenClicksAtTheSameMomentAreOneCar` |
-| CAR-003 | Every change of a car MUST be told to the other services once and in order, without anything the owner says about it | `CarResourceTest.theOthersHearOnceAboutEachCarAndOnlyWhoseItIs` |
+| CAR-003 | Every change of a car MUST be told to the other services once and in order, also after a fault, and without anything the owner says about it | `CarResourceTest.theOthersHearOnceAboutEachCarAndOnlyWhoseItIs`, also after a fault: `OutageTest.whileTheQueuesAreAwayMembersNoticeNothingAndNoEventOfACarIsLost` |
 | CAR-004 | A member MUST be able to open and change their car; the same content again MUST change nothing and tell nobody | `CarResourceTest.theOthersHearOnlyAboutARealChange` |
 | CAR-005 | The year of a car MUST be from 1900 to next year | `CarResourceTest.aYearBeforeOrAfterThemIsRefused` |
 | CAR-006 | A member MUST be able to archive their car and bring it back; an archived car MUST be only in the list of archived cars, and doing either again MUST change nothing and tell nobody | `CarResourceTest.archivingAndBringingBackTwiceIsLikeOnce` |
 | CAR-007 | An archived car MUST NOT be changed until it is brought back | `CarResourceTest.anArchivedCarIsNotChanged` |
+| CAR-008 | 95 of 100 requests about cars SHOULD be answered within 200 ms | `CarLoadTest` |
 | PHN-001 | A phone told again MUST stay one phone, with the newest address | `PhoneResourceTest.aNewAddressReplacesTheOldOne` |
 | PHN-002 | A person MUST have at most 10 phones; one more pushes out the one not seen longest | `PhoneResourceTest.theEleventhPhonePushesOutTheOneNotSeenLongest` |
 | PHN-003 | A member MUST NOT learn anything about the phone of another person, nor change it by its id | `PhoneResourceTest.aForeignPhoneLooksLikeNoPhoneAndStaysAsItIs` |

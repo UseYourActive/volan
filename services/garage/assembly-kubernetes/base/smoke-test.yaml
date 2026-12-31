@@ -24,7 +24,7 @@ spec:
             - |
               wget -qO- http://garage/health/ready
               # Without a token the answer has to be 401: the service is there, and closed.
-              wget -SO- http://garage/orders/v1/orders 2>&1 | grep "401 Unauthorized"
+              wget -SO- http://garage/garage/v1/cars 2>&1 | grep "401 Unauthorized"
           resources:
             requests: { cpu: 10m, memory: 16Mi }
             limits: { memory: 32Mi }
