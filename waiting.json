@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T01:23:27.130Z",
+  "at": "2026-12-31T01:24:15.681Z",
   "limit": null,
   "tickets": [
     {
@@ -628,11 +628,11 @@
       "repo": "volan",
       "issue": 93,
       "title": "Draw the diagrams of the site without the abandoned mermaid plugin",
-      "kind": "next",
-      "reason": "next: idea-judge starts for the idea judge",
+      "kind": "running",
+      "reason": "running: idea-judge",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"idea-judge\",\"run\"]",
-      "since": "2026-12-31T01:23:27.130Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"idea-judge\",null]",
+      "since": "2026-12-31T01:24:15.681Z"
     },
     {
       "repo": "volan",
