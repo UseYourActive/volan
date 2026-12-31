@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:13:48.955Z",
+  "at": "2026-12-31T02:14:41.921Z",
   "limit": null,
   "tickets": [
     {
@@ -7,10 +7,10 @@
       "issue": 29,
       "title": "Add a car and see it in the list",
       "kind": "same-file",
-      "reason": "same file as PR #104: `web/src/app/app.html`",
+      "reason": "same file as PR #121: `web/package.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/app.html\",104,null,null,null,null,null]",
-      "since": "2026-12-31T01:33:53.728Z"
+      "state": "[\"same-file\",null,\"web/package.json\",121,null,null,null,null,null]",
+      "since": "2026-12-31T02:14:41.921Z"
     },
     {
       "repo": "volan",
@@ -248,11 +248,11 @@
       "repo": "volan",
       "issue": 54,
       "title": "A route may allow a larger body",
-      "kind": "pr",
-      "reason": "PR #113 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,113,null,null,null,null,null]",
-      "since": "2026-12-31T02:13:48.955Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T02:14:41.921Z"
     },
     {
       "repo": "volan",
