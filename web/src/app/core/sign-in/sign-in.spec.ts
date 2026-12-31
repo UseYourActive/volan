@@ -10,6 +10,7 @@ describe('SignIn', () => {
   const user = (changes = {}) =>
     ({
       access_token: 'secret',
+      refresh_token: 'secret too',
       expired: false,
       profile: { sub: 'anna', name: 'Anna' },
       state: '/cars/new',
@@ -211,21 +212,135 @@ describe('SignIn', () => {
     expect(signIn.token()).toBeNull();
   });
 
+  /** Signed in as Anna. What the library reports is played: a renewed token, a renewal that failed, and the end of the token. */
+  const annaIsIn = async (changes = {}) => {
+    const anna = { ...(user(changes) as object), expired: false };
+    vi.spyOn(UserManager.prototype, 'signinRedirectCallback').mockResolvedValue(anna as never);
+    const addUserLoaded = vi.fn<(renewed: (user: never) => void) => void>();
+    const addSilentRenewError = vi.fn<(failed: () => void) => void>();
+    const addAccessTokenExpired = vi.fn<(ended: () => void) => void>();
+    const events = {
+      addUserLoaded,
+      addSilentRenewError,
+      addAccessTokenExpired,
+      addAccessTokenExpiring: vi.fn(),
+      removeAccessTokenExpiring: vi.fn(),
+    };
+    vi.spyOn(UserManager.prototype, 'events', 'get').mockReturnValue(events as never);
+    at('/signed-in?code=1');
+    const signIn = TestBed.inject(SignIn);
+    await signIn.start();
+    return {
+      signIn,
+      renew: (changes = {}) => addUserLoaded.mock.calls[0]?.[0](user(changes)),
+      fail: () => addSilentRenewError.mock.calls[0]?.[0](),
+      /** The time of the token is over. The library notices it a little later. */
+      over: () => (anna.expired = true),
+      noticed: () => addAccessTokenExpired.mock.calls[0]?.[0](),
+    };
+  };
+
+  describe('when the token has ended', () => {
+    const NEW = { access_token: 'new' };
+    beforeEach(() => vi.useFakeTimers());
+    afterEach(() => vi.useRealTimers());
+
+    it('after a sleep, waits for the renewal and stays signed in', async () => {
+      const { signIn, renew, over, noticed } = await annaIsIn();
+      over();
+      noticed();
+      vi.advanceTimersByTime(7_999);
+      expect([signIn.state(), signIn.token()]).toEqual(['signed-in', null]);
+      renew(NEW);
+      vi.advanceTimersByTime(60_000);
+      expect([signIn.state(), signIn.token()]).toEqual(['signed-in', 'new']);
+    });
+
+    it('after a sleep, says it as soon as the renewal is refused', async () => {
+      const { signIn, fail, over, noticed } = await annaIsIn();
+      over();
+      noticed();
+      expect(signIn.state()).toBe('signed-in');
+      fail();
+      expect(signIn.state()).toBe('expired');
+    });
+
+    it('after a sleep, says it without an answer after 8 seconds, and a later answer signs nobody in', async () => {
+      const forgotten = vi.spyOn(UserManager.prototype, 'removeUser');
+      const { signIn, renew, over, noticed } = await annaIsIn();
+      over();
+      noticed();
+      vi.advanceTimersByTime(8_000);
+      expect(signIn.state()).toBe('expired');
+      forgotten.mockClear();
+      renew(NEW);
+      expect([signIn.state(), signIn.token()]).toEqual(['expired', null]);
+      expect(forgotten).toHaveBeenCalledOnce();
+    });
+
+    it('a renewal refused before the end leaves the token until then', async () => {
+      const { signIn, fail, over, noticed } = await annaIsIn();
+      fail();
+      expect([signIn.state(), signIn.token()]).toEqual(['signed-in', 'secret']);
+      over();
+      noticed();
+      expect(signIn.state()).toBe('expired');
+    });
+
+    it('says it at once when the sign-in gave no refresh token', async () => {
+      const { signIn, over, noticed } = await annaIsIn({ refresh_token: undefined });
+      over();
+      noticed();
+      expect(signIn.state()).toBe('expired');
+    });
+
+    it('a call waits for the new token, also before the library noticed the end', async () => {
+      const { signIn, renew, over } = await annaIsIn();
+      expect(await signIn.tokenForCall()).toBe('secret');
+      over();
+      const token = signIn.tokenForCall();
+      renew(NEW);
+      expect(await token).toBe('new');
+    });
+
+    it('a call does not wait longer than the page', async () => {
+      const { signIn, over, noticed } = await annaIsIn();
+      over();
+      const token = signIn.tokenForCall();
+      noticed();
+      vi.advanceTimersByTime(8_000);
+      expect(await token).toBeNull();
+      expect(await signIn.tokenForCall()).toBeNull();
+    });
+
+    it.each([
+      ['does not answer', () => Promise.reject(new Error('away')), 'signed-out'],
+      ['has not answered yet', () => new Promise<void>(() => undefined), 'signed-in'],
+    ])('a renewal that answers after signing out changes nothing, when the sign-in %s', async (_, reply, state) => {
+      vi.spyOn(UserManager.prototype, 'signoutRedirect').mockImplementation(reply);
+      const { signIn, renew, over, noticed } = await annaIsIn();
+      const forgotten = vi.spyOn(UserManager.prototype, 'removeUser');
+      over();
+      noticed();
+      void signIn.signOut();
+      await vi.advanceTimersByTimeAsync(0);
+      expect(signIn.state()).toBe(state);
+      forgotten.mockClear();
+      renew(NEW);
+      await vi.advanceTimersByTimeAsync(60_000);
+      expect([signIn.state(), signIn.token(), signIn.drafts()]).toEqual([state, null, null]);
+      expect(sessionStorage.getItem('was-signed-in')).toBeNull();
+      expect(forgotten).toHaveBeenCalledOnce();
+    });
+  });
+
   describe('what was typed into forms', () => {
     const ANNAS = 'draft:anna:car';
     /** Signed in as Anna, with a draft of hers and something that is no draft. */
-    const signedIn = async () => {
+    const signedIn = () => {
       sessionStorage.setItem(ANNAS, 'typed');
       sessionStorage.setItem('other', 'stays');
-      vi.spyOn(UserManager.prototype, 'signinRedirectCallback').mockResolvedValue(user());
-      const addUserLoaded = vi.fn<(renewed: (user: never) => void) => void>();
-      const events = { addUserLoaded, addAccessTokenExpired: vi.fn(), addAccessTokenExpiring: vi.fn() };
-      vi.spyOn(UserManager.prototype, 'events', 'get').mockReturnValue(events as never);
-      at('/signed-in?code=1');
-      const signIn = TestBed.inject(SignIn);
-      await signIn.start();
-      const renew = (changes = {}) => addUserLoaded.mock.calls[0]?.[0](user(changes));
-      return { signIn, renew };
+      return annaIsIn();
     };
     const left = () => Object.keys(sessionStorage).filter((key) => key.startsWith('draft:'));
 

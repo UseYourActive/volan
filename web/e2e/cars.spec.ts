@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { expectWholeNames, looksRight, signIn, tabTo, test } from './pages';
+import { expectWholeNames, looksRight, refuseRenewals, signIn, tabTo, test } from './pages';
 
 const CALLS = '**/garage/v1/cars**';
 /** A browser reports every refused answer, and these tests ask for them. */
@@ -606,13 +606,13 @@ test('a new car is there again, to the last letter, when the time is over while 
   page,
   allowed,
 }, info) => {
-  // The library tries to renew the token in a frame at the last moment, which the policy of the page refuses
-  allowed.push(/frame/i);
+  allowed.push(REFUSED);
   await page.clock.install();
   const name = `Kept car ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;
   await signIn(page, 'Ben', 'cars/new');
   // A year that is not finished is no reason to lose it
   await fillCar(page, '', '18');
+  await refuseRenewals(page);
   await page.getByLabel('Name').pressSequentially(name);
   await page.clock.fastForward('02:00:00');
   await expect(page.getByText(TIME_OVER)).toBeVisible();
@@ -682,6 +682,7 @@ test('signing out leaves nothing of a form, also when the sign-in does not answe
   const asked = page.waitForRequest('**/sign-out?*');
   await page.getByRole('button', { name: 'Sign out' }).click();
   await asked;
+  await page.waitForURL('chrome-error://**'); // its own error page would interrupt the next step
   await page.goto('/app/');
   await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
   expect(await drafts(page)).toEqual([]);
