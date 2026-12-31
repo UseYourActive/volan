@@ -35,7 +35,7 @@ export interface Choice {
 }
 
 /** When two separate equally many rows, the first one here counts: it is the rarer one inside a text. */
-const SEPARATORS: readonly Separator[] = ['\t', ';', ','];
+const SEPARATORS = ['\t', ';', ','] as const satisfies readonly Separator[];
 
 export function readTable(bytes: Uint8Array, choice: Choice = {}): Table | Refusal {
   if (bytes.length > MOST_BYTES) return { refused: 'TOO_LARGE' };
@@ -84,8 +84,10 @@ interface Split {
 
 /** The separator that gives the same number of columns, at least two, in the most rows. */
 function bestSplit(text: string): Split {
-  const splits = SEPARATORS.map((separator) => split(text, separator));
-  return splits.reduce((best, next) => (evenRows(next) > evenRows(best) ? next : best));
+  const [first, ...others] = SEPARATORS;
+  return others
+    .map((separator) => split(text, separator))
+    .reduce((best, next) => (evenRows(next) > evenRows(best) ? next : best), split(text, first));
 }
 
 function evenRows({ rows }: Split): number {
@@ -108,14 +110,15 @@ function split(text: string, separator: Separator): Split {
   let cells: string[] = [];
   let textBehindQuote = false;
   // Every turn reads one cell and goes behind the sign that ends it, so it always moves on
-  for (let at = 0; at <= text.length; at++) {
+  let at = 0;
+  while (at <= text.length) {
     const cell = readCell(text, at, separator, openQuote === undefined);
     if (cell.quoteIsOpen) openQuote = line;
     cells.push(cell.text);
     textBehindQuote ||= cell.textBehindQuote;
     line += cell.lineBreaks;
-    at = cell.end;
-    if (text[at] === separator) continue;
+    at = cell.end + 1;
+    if (text[cell.end] === separator) continue;
     line++;
     if (cells.some((filled) => filled.trim())) rows.push({ line: firstLine, cells, textBehindQuote });
     firstLine = line;
