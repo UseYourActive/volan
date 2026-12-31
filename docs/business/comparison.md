@@ -27,7 +27,7 @@ Read from the apps' own pages and store entries on 2026-12-31. The apps were not
 | Receipt read by the camera | later | yes | paid | | | | | | | | |
 | Photos of bills and papers | in work | partly | paid | | paid | | | | | | |
 | Export of the data | later | | paid | | paid | | | yes | | | |
-| Import from other apps | no plan | | | | yes | | | | | | |
+| Import from other apps | in work | | | | yes | | | | | | |
 | Deadlines in your own calendar | in work | | yes | | | | | | | | |
 | Find or book a workshop | will not | yes | partly | | | | partly | | | partly | |
 | What the car is worth | will not | yes | | | | | | | | | |
@@ -46,8 +46,8 @@ Read from the apps' own pages and store entries on 2026-12-31. The apps were not
 | Fuel prices on the way | later | | | | yes | yes | yes\* | | | | |
 | Cost of the route, tolls | later | | | | | partly | yes\* | | | | |
 | Vignette warning on the route | later | | | | | partly | | | | | |
-| Low-emission zones | no plan | | | | | partly | | | | | |
-| SMS parking | no plan | | | yes | | | | | | | |
+| Low-emission zones | later | | | | | partly | | | | | |
+| SMS parking | in work | | | yes | | | | | | | |
 
 ### Friends and family
 
@@ -57,7 +57,7 @@ Read from the apps' own pages and store entries on 2026-12-31. The apps were not
 | Route over friends, best order | later | | | | | | | | | | |
 | Share where you are | later | | | | | yes\* | yes | partly | | | |
 | Split the cost of a drive | later | | | | | | | | | | |
-| One car, several people | no plan | | paid | | paid | | | | | | yes |
+| One car, several people | later | | paid | | paid | | | | | | yes |
 
 ### The car itself
 
