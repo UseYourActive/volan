@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T07:13:54.282Z",
+  "at": "2026-12-31T07:17:24.523Z",
   "limit": null,
   "tickets": [
     {
@@ -356,11 +356,14 @@
       "repo": "volan",
       "issue": 80,
       "title": "The service knows the phones of a person",
-      "kind": "pr",
-      "reason": "PR #192 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,192,null,null,null,null,null]",
-      "since": "2026-12-31T07:09:49.858Z"
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #192",
+      "also": [
+        "next: examiner starts for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"running\",null,null,192,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T07:17:24.523Z"
     },
     {
       "repo": "volan",
@@ -478,41 +481,41 @@
       "repo": "volan",
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
-      "kind": "same-file",
-      "reason": "same file as ticket #66: `.github/workflows/build-web.yml`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\".github/workflows/build-web.yml\",null,66,null,null,null,null]",
-      "since": "2026-12-31T07:13:08.658Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T07:17:24.523Z"
     },
     {
       "repo": "volan",
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
-      "kind": "same-file",
-      "reason": "same file as PR #190: `gitops/tools/sign-in/try.mjs`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"gitops/tools/sign-in/try.mjs\",190,null,null,null,null,null]",
-      "since": "2026-12-31T06:48:25.744Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T07:17:24.523Z"
     },
     {
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "same-file",
-      "reason": "same file as ticket #125: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,125,null,null,null,null]",
-      "since": "2026-12-31T07:13:08.658Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T07:17:24.523Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "same-file",
-      "reason": "same file as ticket #33: `services/garage/load-test/src/test/java/com/volan/garage/load/OrderLoadTest.java`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/load-test/src/test/java/com/volan/garage/load/OrderLoadTest.java\",null,33,null,null,null,null]",
-      "since": "2026-12-31T07:13:08.658Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T07:17:24.523Z"
     },
     {
       "repo": "volan",
@@ -536,23 +539,13 @@
     },
     {
       "repo": "volan",
-      "issue": 152,
-      "title": "A script gives a realm that is there new values for Google, and loses nobody",
-      "kind": "pr",
-      "reason": "PR #190 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,190,null,null,null,null,null]",
-      "since": "2026-12-31T07:13:54.282Z"
-    },
-    {
-      "repo": "volan",
       "issue": 153,
       "title": "Values of Google that come later reach the Keycloak on the laptop",
       "kind": "waits-for",
-      "reason": "waits for ticket #41, #152",
+      "reason": "waits for ticket #41",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[41,152],null,null,null]",
-      "since": "2026-12-31T03:48:08.610Z"
+      "state": "[\"waits-for\",null,null,null,null,[41],null,null,null]",
+      "since": "2026-12-31T07:17:24.523Z"
     },
     {
       "repo": "volan",
@@ -568,21 +561,21 @@
       "repo": "volan",
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
-      "kind": "same-file",
-      "reason": "same file as ticket #66: `android/AGENTS.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"android/AGENTS.md\",null,66,null,null,null,null]",
-      "since": "2026-12-31T07:13:08.658Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T07:17:24.523Z"
     },
     {
       "repo": "volan",
-      "issue": 191,
-      "title": "The address of a blocked person without a link gets into the log of Keycloak",
-      "kind": "running",
-      "reason": "running: ticket-writer",
+      "issue": 196,
+      "title": "No address of a blocked person in the log of Keycloak",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T07:10:44.117Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T07:17:24.523Z"
     }
   ]
 }
