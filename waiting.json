@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T07:05:46.972Z",
+  "at": "2026-12-31T07:06:46.684Z",
   "limit": null,
   "tickets": [
     {
@@ -7,10 +7,10 @@
       "issue": 32,
       "title": "Made-up cars in the test data generator",
       "kind": "pr",
-      "reason": "PR #186 is approved and waits to be merged; 2 tickets wait for its files",
+      "reason": "PR #186 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,186,null,null,null,null,null]",
-      "since": "2026-12-31T07:05:46.972Z"
+      "state": "[\"pr\",\"checks\",null,186,null,null,null,null,null]",
+      "since": "2026-12-31T07:06:46.684Z"
     },
     {
       "repo": "volan",
@@ -550,13 +550,13 @@
       "repo": "volan",
       "issue": 152,
       "title": "A script gives a realm that is there new values for Google, and loses nobody",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: examiner on PR #190",
       "also": [
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,190,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T07:05:46.972Z"
+      "state": "[\"running\",null,null,190,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T07:06:46.684Z"
     },
     {
       "repo": "volan",
