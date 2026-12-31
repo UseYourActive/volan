@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:33:02.068Z",
+  "at": "2026-12-31T17:34:12.906Z",
   "limit": null,
   "tickets": [
     {
@@ -618,13 +618,13 @@
       "repo": "volan",
       "issue": 324,
       "title": "A service gets a token from Keycloak that opens only the events",
-      "kind": "running",
-      "reason": "running: platform-engineer on PR #349",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
-        "PR #349 is being changed"
+        "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,349,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T17:24:19.106Z"
+      "state": "[\"next\",null,null,349,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T17:34:12.906Z"
     },
     {
       "repo": "volan",
