@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T01:19:24.893Z",
+  "at": "2026-12-31T01:20:11.532Z",
   "limit": null,
   "tickets": [
     {
@@ -126,11 +126,13 @@
       "repo": "volan",
       "issue": 38,
       "title": "Keycloak gives the tokens that volan accepts",
-      "kind": "next",
-      "reason": "next: platform-engineer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,89,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T01:19:24.893Z"
+      "kind": "running",
+      "reason": "running: platform-engineer on PR #89",
+      "also": [
+        "PR #89 is being changed"
+      ],
+      "state": "[\"running\",null,null,89,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T01:20:11.532Z"
     },
     {
       "repo": "volan",
@@ -606,11 +608,11 @@
       "repo": "volan",
       "issue": 91,
       "title": "Take the Quarkus security repair 3.40.2.1 now and hold Quarkus 4 until it has a long-term version",
-      "kind": "next",
-      "reason": "next: idea-judge starts for the idea judge",
+      "kind": "running",
+      "reason": "running: idea-judge",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"idea-judge\",\"run\"]",
-      "since": "2026-12-31T01:19:24.893Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"idea-judge\",null]",
+      "since": "2026-12-31T01:20:11.532Z"
     },
     {
       "repo": "volan",
