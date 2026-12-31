@@ -1,1 +1,3 @@
-[{ "name": "car-parking", "service": "garage", "methods": ["GET"], "path": "/garage/v1/cars/{carId}/parking" }]
+[
+  { "name": "car-parking", "service": "garage", "methods": ["GET"], "path": "/garage/v1/cars/{carId}/parking" }
+]
