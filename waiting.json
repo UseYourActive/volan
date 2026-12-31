@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T05:51:24.821Z",
+  "at": "2026-12-31T05:52:11.727Z",
   "limit": null,
   "tickets": [
     {
@@ -237,10 +237,10 @@
       "issue": 63,
       "title": "The app starts on an emulator in the checks",
       "kind": "pr",
-      "reason": "PR #157 waits for its checks",
+      "reason": "PR #157 is approved and waits to be merged; 3 tickets wait for its files",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,157,null,null,null,null,null]",
-      "since": "2026-12-31T05:48:10.194Z"
+      "state": "[\"pr\",\"approved\",null,157,null,null,null,null,null]",
+      "since": "2026-12-31T05:52:11.727Z"
     },
     {
       "repo": "volan",
@@ -538,21 +538,21 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "same-file",
-      "reason": "same file as ticket #125: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,125,null,null,null,null]",
-      "since": "2026-12-31T05:51:24.821Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T05:52:11.727Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "same-file",
-      "reason": "same file as ticket #125: `tools/checks/lib.mjs`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/checks/lib.mjs\",null,125,null,null,null,null]",
-      "since": "2026-12-31T05:51:24.821Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T05:52:11.727Z"
     },
     {
       "repo": "volan",
@@ -638,11 +638,11 @@
       "repo": "volan",
       "issue": 178,
       "title": "The tests of commons-flags notice at least 80 of 100 mistakes",
-      "kind": "next",
-      "reason": "next: test-writer starts to start",
+      "kind": "running",
+      "reason": "running: test-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"test-writer\",\"run\"]",
-      "since": "2026-12-31T05:51:24.821Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"test-writer\",null]",
+      "since": "2026-12-31T05:52:11.727Z"
     }
   ]
 }
