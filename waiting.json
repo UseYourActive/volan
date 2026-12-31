@@ -1,17 +1,7 @@
 {
-  "at": "2026-12-31T19:07:46.228Z",
+  "at": "2026-12-31T19:08:27.729Z",
   "limit": null,
   "tickets": [
-    {
-      "repo": "volan",
-      "issue": 37,
-      "title": "Drop the tables of the example",
-      "kind": "running",
-      "reason": "running: backend-developer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T19:06:19.331Z"
-    },
     {
       "repo": "volan",
       "issue": 37,
@@ -908,13 +898,13 @@
     },
     {
       "repo": "volan",
-      "issue": 387,
-      "title": "Stay signed in when the connection comes back only after the page woke up",
-      "kind": "running",
-      "reason": "running: ticket-writer",
+      "issue": 389,
+      "title": "Stay signed in when the connection comes back only some seconds after the page woke up",
+      "kind": "waits-for",
+      "reason": "waits for ticket #244",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T19:05:31.158Z"
+      "state": "[\"waits-for\",null,null,null,null,[244],null,null,null]",
+      "since": "2026-12-31T19:08:27.729Z"
     }
   ]
 }
