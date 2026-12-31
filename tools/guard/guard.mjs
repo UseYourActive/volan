@@ -5,7 +5,7 @@
 const PROTECTED = [/(^|\/)\.github\/workflows\/gate-guard\.yml$/, /(^|\/)tools\/guard\//];
 /** Every workflow is watched, because each may hold a job that ci-ok waits for. */
 const WORKFLOW = /(?:^|\/)\.github\/workflows\/[^/]+\.ya?ml$/;
-const TEST_FILE = /(^|\/)src\/(?:test|androidTest)\/|\.(test|spec)\.(m?js|tsx?)$/;
+const TEST_FILE = /(^|\/)src\/(?:test|androidTest)\/.*$|\.(test|spec)\.(m?js|tsx?)$/;
 /** Limits that may only rise: in a pom.xml `<name>90</name>` whose name ends in minimum or threshold. */
 const THRESHOLD = /<([\w.-]*(?:minimum|threshold))>\s*([\d.]+)\s*</gi;
 /** Which files run.mjs has to fetch. */
