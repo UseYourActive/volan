@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:11:13.711Z",
+  "at": "2026-12-31T10:11:59.981Z",
   "limit": null,
   "tickets": [
     {
@@ -481,11 +481,13 @@
       "repo": "volan",
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,221,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T10:11:13.711Z"
+      "kind": "running",
+      "reason": "running: platform-engineer on PR #221",
+      "also": [
+        "PR #221 is being changed"
+      ],
+      "state": "[\"running\",null,null,221,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T10:11:59.981Z"
     },
     {
       "repo": "volan",
