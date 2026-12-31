@@ -31,6 +31,14 @@ flowchart LR
 
 The service reads no queue, and it has no switches: the file of `feature-flags` is mounted for the first one that needs it.
 
+## What happens while the sign-in is away
+
+The service checks each token with the keys of the sign-in. It fetches them with the first call that has a token, and again when they ran out, after an hour or when the sign-in says so. While they cannot be fetched, a call with a token gets 503 `SYSTEM_UNAVAILABLE` with `Retry-After`, never 401: a client signs its person out after 401. Nobody can tell a forged token from a valid one then, so both get 503. A call without a token still gets 401.
+
+One call fetches, for at most 3 seconds, and the others wait for it. A failure counts for 5 seconds for everybody, then the next call tries again; so valid tokens work soon after the sign-in is back, without a restart. This is in `commons/sign-in`. "Ready" does not ask the sign-in, so the service starts without it.
+
+A token that names a key the service does not know gets 401, also when the sign-in has changed its key and went away right after: it looks like a forged one.
+
 ## What happens when a car is added
 
 ```mermaid

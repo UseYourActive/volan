@@ -44,6 +44,7 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | MAK-002 | Two makes, or two models of one make, MUST NOT have the same name or search name when capitals, marks on letters, spaces and hyphens do not count | `MakeBFTest.noTwoMakesAndNoTwoModelsOfAMakeAreCalledTheSame`, `NameComparisonBATest` |
 | ALR-001 | Without the settings of Google the service MUST start and say that Google is not set up | `AlertSettingsResourceTest.withoutTheSettingsTheServiceRunsAndSaysThatGoogleIsNotSetUp` |
 | ALR-002 | With only some of the settings of Google the service MUST NOT start | `FirebaseSettingsBATest.withOnlySomeValuesTheServiceDoesNotStart` |
+| TOK-001 | While the keys of the sign-in cannot be fetched, a call with a token MUST be answered with 503 within 4 seconds, never with 401 | `SignInAwayTest.aServiceThatStartsWhileTheSignInHangsSaysSoQuickly`, `SignInAwayTest.whenTheKeysRanOutItIsAwayAndBackWithoutARestart`, with the real service: `OutageTest.whileTheSignInIsAwayAMemberIsToldSoQuicklyAndIsNotSignedOut` |
 
 ## Personal data
 
