@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T20:41:50.255Z",
+  "at": "2026-12-31T20:42:43.793Z",
   "limit": null,
   "tickets": [
     {
@@ -36,13 +36,11 @@
       "repo": "volan",
       "issue": 51,
       "title": "Pages for expenses and the service history",
-      "kind": "running",
-      "reason": "running: examiner on PR #398",
-      "also": [
-        "PR #398 is being changed"
-      ],
-      "state": "[\"running\",null,null,398,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T20:40:47.247Z"
+      "kind": "next",
+      "reason": "next: frontend-developer starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,398,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T20:42:43.793Z"
     },
     {
       "repo": "volan",
@@ -78,11 +76,13 @@
       "repo": "volan",
       "issue": 68,
       "title": "Keycloak knows the app",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,390,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T20:41:50.255Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #390",
+      "also": [
+        "PR #390 is being changed"
+      ],
+      "state": "[\"running\",null,null,390,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T20:42:43.793Z"
     },
     {
       "repo": "volan",
