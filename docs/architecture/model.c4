@@ -34,7 +34,7 @@ model {
     }
     orders = service 'Orders' {
       technology 'Java, Quarkus'
-      description 'Places, shows and cancels orders'
+      description 'Keeps the cars of people; places, shows and cancels orders'
       metadata { repository 'volan-garage' }
     }
     ordersDb = store 'Orders database' { technology 'PostgreSQL' }
@@ -70,16 +70,16 @@ model {
   support -> volan.web 'Looks up orders'
   volan.web -> login 'Leads people to it, gets a token'
   volan.web -> volan.gateway 'Calls the services'
-  volan.web -> volan.orders 'Uses the contract orders-v1, through the gateway'
+  volan.web -> volan.orders 'Uses the contracts garage-v1 and orders-v1, through the gateway'
   volan.web -> volan.observe 'Reports errors of browsers'
   volan.gateway -> volan.orders 'Passes calls on'
   volan.gateway -> volan.web 'Passes the pages on'
   volan.gateway -> volan.observe 'Sends traces'
-  volan.orders -> volan.ordersDb 'Keeps orders, and events until they are sent'
+  volan.orders -> volan.ordersDb 'Keeps cars, orders, and events until they are sent'
   volan.orders -> catalog 'Asks for prices'
   volan.orders -> login 'Reads its keys to check tokens'
   volan.orders -> volan.flags 'Reads whether cancelling is on, from a mounted file'
-  volan.orders -[event]-> volan.events 'Order placed, cancelled, shipped'
+  volan.orders -[event]-> volan.events 'Car added; order placed, cancelled, shipped'
   volan.events -[event]-> shipping 'What to send'
   shipping -[event]-> volan.events 'Parcel sent'
   volan.events -[event]-> volan.orders 'Parcel sent'
