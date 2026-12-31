@@ -69,7 +69,7 @@ export function check(root, { base, start } = {}) {
     const code = withoutComments(text);
     for (const m of code.matchAll(NEEDS_GUARD)) say(`${m[0].replace(/\s+/g, ' ').toUpperCase()} needs IF [NOT] EXISTS, so that it can run twice`, lineAt(code, m.index));
     for (const m of code.matchAll(NOT_NULL)) {
-      if (!/\bDEFAULT\b|\bGENERATED\b/i.test(m[0])) say('a new NOT NULL column without DEFAULT fails on a table with rows: add it, fill it, then SET NOT NULL', lineAt(code, m.index));
+      if (!/\bDEFAULT\b|\bGENERATED\b/i.test(m[0])) say('a new NOT NULL column without DEFAULT fails on a table with rows: add it, fill it, then add CHECK (... IS NOT NULL) NOT VALID and validate it', lineAt(code, m.index));
     }
   }
   if (base) {

@@ -61,8 +61,10 @@ class ScriptLimitsTest {
     migrate();
     script("V002.00__change.sql", "ALTER TABLE t_used ADD COLUMN note TEXT");
 
-    try (Connection holder = DriverManager.getConnection(url, user, password);
-        var threads = Executors.newVirtualThreadPerTaskExecutor()) {
+    // The holder is closed first: otherwise a script without a limit would never end, nor this
+    // test.
+    try (var threads = Executors.newVirtualThreadPerTaskExecutor();
+        Connection holder = DriverManager.getConnection(url, user, password)) {
       holder.setAutoCommit(false);
       holder.createStatement().execute("SELECT * FROM " + TABLE);
 
@@ -117,7 +119,10 @@ class ScriptLimitsTest {
     Files.writeString(scripts.resolve(name), sql + ";\n");
   }
 
-  /** On a connection of its own as in an environment, never on one of the service. */
+  /**
+   * On a connection of its own as in an environment, never on one of the service. Without the
+   * settings a script could wait forever, so the test stops listening after 30 seconds.
+   */
   private void migrate() throws IOException {
     final var settings = new Properties();
     try (var file = Files.newBufferedReader(DB_MIGRATION.resolve("flyway.conf"))) {
@@ -127,7 +132,7 @@ class ScriptLimitsTest {
         (name, value) -> value.toString().replace("/flyway/sql", DB_MIGRATION.toString()));
     Flyway.configure()
         .configuration(settings)
-        .dataSource(url, user, password)
+        .dataSource(url + "&socketTimeout=30", user, password)
         .schemas(SCHEMA)
         .locations("filesystem:" + scripts)
         .load()

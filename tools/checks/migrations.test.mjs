@@ -138,7 +138,7 @@ const EXAMPLES = {
   'changing-column-type': 'ALTER TABLE t_car ALTER COLUMN a TYPE BIGINT;',
   'constraint-missing-not-valid': 'ALTER TABLE t_car ADD CONSTRAINT c CHECK (a > 0);',
   'disallowed-unique-constraint': 'ALTER TABLE t_car ADD CONSTRAINT u UNIQUE (a);',
-  'dropping-foreign-key-constraint': 'ALTER TABLE t_car DROP CONSTRAINT IF EXISTS fk_a;',
+  'dropping-foreign-key-constraint': 'ALTER TABLE t_car DROP CONSTRAINT IF EXISTS t_car_a_fkey;',
   'identifier-too-long': `CREATE TABLE IF NOT EXISTS t_${'a'.repeat(70)} (a BIGINT);`,
   'prefer-bigint-over-smallint': 'CREATE TABLE IF NOT EXISTS t_a (a SMALLINT);',
   'prefer-identity': 'CREATE TABLE IF NOT EXISTS t_a (a BIGSERIAL);',
