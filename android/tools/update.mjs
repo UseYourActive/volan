@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { versionCode } from '../../tools/ci/release.mjs';
 import { fingerprints, sign, tool } from '../../tools/ci/sign-app.mjs';
-import { call, install, must, SERIAL, sdk, start, stop } from './emulator.mjs';
+import { call, install, must, SERIAL, sdk, start, stop, waitUntilReady } from './emulator.mjs';
 import { madeKey } from './made-key.mjs';
 
 const ANDROID = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -37,9 +37,14 @@ const installed = () => {
   const text = phone('shell', 'dumpsys', 'package', APP);
   return { version: /versionName=(\S+)/.exec(text)?.[1], code: /versionCode=(\d+)/.exec(text)?.[1], first: /firstInstallTime=(.+)/.exec(text)?.[1] };
 };
-function starts(version) {
-  const answer = phone('shell', 'am', 'start', '-W', '-n', `${APP}/.MainActivity`);
-  expect(`${version} starts`, /Status: ok/.test(answer) && phone('shell', 'pidof', APP), answer);
+/** Waits for the page: after an update Android opens the app again by itself, and an answer in between names no process. */
+async function starts(version) {
+  phone('shell', 'am', 'start', '-W', '-n', `${APP}/.MainActivity`);
+  const inFront = () => ask('shell', 'pidof', APP).status === 0 &&
+    phone('shell', 'dumpsys', 'activity', 'activities').split('\n').some((l) => l.includes('topResumedActivity=') && l.includes(` ${APP}/`));
+  await waitUntilReady({ ready: inFront, ended: () => null, limitMs: 60_000 }).catch(() => { throw new Error(`${version} was not in front within a minute.`); });
+  const crashes = phone('logcat', '-b', 'crash', '-d');
+  expect(`${version} starts`, !crashes.includes(APP), crashes);
 }
 
 /** One after the other: both builds write to the same folder. */
@@ -47,7 +52,7 @@ async function buildBoth(folder) {
   return [await build(OLD, folder), await build(NEW, folder)];
 }
 
-function tryOut(folder, [older, newer]) {
+async function tryOut(folder, [older, newer]) {
   const key = madeKey(folder, 'right');
   const other = madeKey(folder, 'other');
   const signed = (version, unsigned, env, to) => sign({ unsigned, folder: join(folder, to), version, code: versionCode(version), env });
@@ -67,7 +72,7 @@ function tryOut(folder, [older, newer]) {
   phone('install', first);
   const before = installed();
   expect(`${OLD} is installed, number ${before.code}`, before.version === OLD && before.code === String(versionCode(OLD)), JSON.stringify(before));
-  starts(OLD);
+  await starts(OLD);
   phone('shell', `mkdir -p ${dirname(KEPT)} && echo made-by-${OLD} > ${KEPT}`);
 
   const foreign = ask('install', '-r', signed(NEW, newer, other, 'foreign'));
@@ -78,7 +83,7 @@ function tryOut(folder, [older, newer]) {
   expect(`${NEW} is installed over it, number ${after.code}`, after.version === NEW && after.code === String(versionCode(NEW)) && after.first === before.first, JSON.stringify({ before, after }));
   const kept = phone('shell', 'cat', KEPT);
   expect(`the data is still there: ${kept}`, kept === `made-by-${OLD}`, kept);
-  starts(NEW);
+  await starts(NEW);
 }
 
 const folder = mkdtempSync(join(tmpdir(), 'update-'));
@@ -88,7 +93,7 @@ try {
   const [phoneStarted, built] = await Promise.allSettled([start(), buildBoth(folder)]);
   try {
     for (const { status, reason } of [phoneStarted, built]) if (status === 'rejected') throw reason;
-    tryOut(folder, built.value);
+    await tryOut(folder, built.value);
   } finally {
     if (phoneStarted.status === 'fulfilled') stop();
   }

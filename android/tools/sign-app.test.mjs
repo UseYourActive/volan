@@ -23,8 +23,10 @@ before(() => {
   const manifest = join(folder, 'AndroidManifest.xml');
   writeFileSync(manifest, '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.example.app"><application android:hasCode="false"/></manifest>');
   unsigned = join(folder, 'unsigned.apk');
-  tool('aapt2', ['link', '--manifest', manifest, '-I', join(process.env.ANDROID_HOME, 'platforms', 'android-36', 'android.jar'),
-    '--min-sdk-version', '31', '--target-sdk-version', '36', '--version-name', '1.2.3', '--version-code', '1002003', '-o', unsigned]);
+  const platforms = join(process.env.ANDROID_HOME, 'platforms');
+  const platform = readdirSync(platforms).find((p) => existsSync(join(platforms, p, 'android.jar')));
+  tool('aapt2', ['link', '--manifest', manifest, '-I', join(platforms, platform, 'android.jar'),
+    '--min-sdk-version', '31', '--target-sdk-version', '34', '--version-name', '1.2.3', '--version-code', '1002003', '-o', unsigned]);
   key = madeKey(folder, 'right');
   other = madeKey(folder, 'other');
 });
