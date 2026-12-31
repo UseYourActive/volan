@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T01:22:17.961Z",
+  "at": "2026-12-31T01:23:27.130Z",
   "limit": null,
   "tickets": [
     {
@@ -618,21 +618,21 @@
       "repo": "volan",
       "issue": 92,
       "title": "Let Dependabot also watch the images that run in the cluster",
-      "kind": "running",
-      "reason": "running: idea-judge",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"idea-judge\",null]",
-      "since": "2026-12-31T01:22:17.961Z"
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T01:23:27.130Z"
     },
     {
       "repo": "volan",
       "issue": 93,
       "title": "Draw the diagrams of the site without the abandoned mermaid plugin",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "next",
+      "reason": "next: idea-judge starts for the idea judge",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T00:54:02.598Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"idea-judge\",\"run\"]",
+      "since": "2026-12-31T01:23:27.130Z"
     },
     {
       "repo": "volan",
