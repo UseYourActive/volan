@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T05:11:10.754Z",
+  "at": "2026-12-31T05:12:55.516Z",
   "limit": null,
   "tickets": [
     {
@@ -608,11 +608,11 @@
       "repo": "volan",
       "issue": 147,
       "title": "[deps] Keep jOOQ at 3.20.3, the version quarkus-jooq 2.2.0 is paired with",
-      "kind": "pr",
-      "reason": "PR #173 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,173,null,null,null,null,null]",
-      "since": "2026-12-31T05:11:10.754Z"
+      "state": "[\"next\",null,null,173,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T05:12:55.516Z"
     },
     {
       "repo": "volan",
