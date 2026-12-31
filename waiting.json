@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T12:24:16.802Z",
+  "at": "2026-12-31T12:25:05.063Z",
   "limit": null,
   "tickets": [
     {
@@ -395,13 +395,13 @@
       "repo": "volan",
       "issue": 153,
       "title": "Values of Google that come later reach the Keycloak on the laptop",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "running",
+      "reason": "running: examiner on PR #240",
       "also": [
-        "running: examiner on PR #240"
+        "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T12:24:16.802Z"
+      "state": "[\"running\",null,null,240,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T12:25:05.063Z"
     },
     {
       "repo": "volan",
@@ -502,6 +502,86 @@
       "also": [],
       "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",240,null,null,null,null,null]",
       "since": "2026-12-31T12:24:16.802Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 259,
+      "title": "Security: Clear-text logging of sensitive information (js/clear-text-logging)",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T12:25:05.063Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 260,
+      "title": "Security: Potential file system race condition (js/file-system-race)",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T12:25:05.063Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 261,
+      "title": "Security: Missing regular expression anchor (js/regex/missing-regexp-anchor)",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T12:25:05.063Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 262,
+      "title": "Security: Incomplete URL substring sanitization (js/incomplete-url-substring-sanitization)",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T12:25:05.063Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 263,
+      "title": "Security: Bad HTML filtering regexp (js/bad-tag-filter)",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T12:25:05.063Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 264,
+      "title": "Security: Log Injection (java/log-injection)",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T12:25:05.063Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 265,
+      "title": "Fix SonarQube rule java:S1845: Rename field \"seed\" to prevent any misunderstanding/clash with field \"SEED\".",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T12:25:05.063Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 266,
+      "title": "Fix SonarQube rule java:S5443: Make sure publicly writable directories are used safely here.",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T12:25:05.063Z"
     }
   ]
 }
