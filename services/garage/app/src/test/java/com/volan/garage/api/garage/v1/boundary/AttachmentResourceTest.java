@@ -28,6 +28,7 @@ import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.notNullValue;
 
 import com.volan.commons.test.TestIdentity;
+import com.volan.garage.bm.attachment.control.AttachmentsConfig;
 import com.volan.garage.bm.attachment.control.ContentPlacesBA;
 import com.volan.garage.testing.Database;
 import com.volan.garage.testing.FillSteps;
@@ -74,6 +75,7 @@ class AttachmentResourceTest {
 
   @Inject Database database;
   @Inject ContentPlacesBA places;
+  @Inject AttachmentsConfig config;
 
   private String car;
   private String expense;
@@ -234,7 +236,7 @@ class AttachmentResourceTest {
   }
 
   @ParameterizedTest
-  @ValueSource(strings = {"size=0", "size=101", "after=0", "paperId=1", "expenseId="})
+  @ValueSource(strings = {"size=0", "size=101", "after=0", "paperId=1", "expenseId=1"})
   void aListThatCannotBeIsRefused(final String query) {
     listAttachments(member("anna"), car, "?" + query)
         .statusCode(400)
@@ -440,7 +442,8 @@ class AttachmentResourceTest {
   @Test
   void whileAllPlacesAreTakenAFileIsToldToComeBack() {
     final String attachment = added(BILL);
-    final List<Runnable> taken = IntStream.range(0, 5).mapToObj(_ -> places.take()).toList();
+    final List<Runnable> taken =
+        IntStream.range(0, config.atOnce()).mapToObj(_ -> places.take()).toList();
     try {
       final List<ValidatableResponse> answers =
           atOnce(
@@ -472,10 +475,11 @@ class AttachmentResourceTest {
     database.whileNoAttachmentCanBeSaved(
         () -> attach(member("anna"), car, expense, BILL).statusCode(500));
 
-    // All five are free again: each of these would wait for a missing one and then fail
-    final List<Runnable> taken = IntStream.range(0, 5).mapToObj(_ -> places.take()).toList();
+    // All are free again: each of these would wait for a missing one and then fail
+    final List<Runnable> taken =
+        IntStream.range(0, config.atOnce()).mapToObj(_ -> places.take()).toList();
     taken.forEach(Runnable::run);
-    assertThat(taken).hasSize(5);
+    assertThat(taken).hasSize(config.atOnce());
   }
 
   @Test

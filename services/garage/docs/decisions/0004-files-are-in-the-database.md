@@ -18,7 +18,7 @@ A photo or a PDF of a paper, a fill or an expense has to be kept somewhere. It i
 
 The content MUST be in PostgreSQL, in the column `content` (`bytea`) of a table of its own, `t_attachment`. A foreign key with `ON DELETE CASCADE` ties it to exactly one paper, fill or expense. Only the query that opens one file MAY read `content`; lists, counts and repeats name their other columns.
 
-A file has at most 10 MB, an entry at most 5 files, and at most 5 files are in the memory of a pod at once.
+A file has at most 10 MB, an entry at most 5 files, and at most 3 files are in the memory of a pod at once.
 
 ## Rejected
 
