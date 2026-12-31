@@ -1,3 +1,5 @@
+@use '@angular/material' as mat;
+
 form {
   display: flex;
   flex-direction: column;
@@ -10,10 +12,22 @@ form {
   justify-content: flex-end;
 }
 
-/* Also on a phone: one below the other would push the button off the screen */
+/* On a phone they are below each other: a name with "(optional)" does not fit into half of its width */
 .pair {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start; /* or the fuel grows with the hint of the year */
   gap: var(--space-2);
+}
+
+@media (width >= 600px) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Lower fields, 44px as in the drawing: with one more row the button stays on the screen */
+@media (width < 600px) {
+  :host {
+    @include mat.form-field-density(-3);
+  }
 }

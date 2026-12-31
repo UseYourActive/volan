@@ -20,5 +20,15 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | AND-014 | A field or a word of a list that the contract does not know MUST NOT stop the app | `CallsTest.whatTheContractDoesNotKnowDoesNotStopTheApp` |
 | AND-015 | The log of the phone MUST NOT hold the token, the address or the body of a call | `ShrunkCallsTest.theLogOfThePhoneSaysNothingAboutARefusedCall` |
 | AND-016 | The app MUST read an answer also after shrinking | `ShrunkCallsTest.theShrunkAppReadsAnAnswer` |
+| AND-017 | The refresh token MUST be stored only encrypted, with a key of the Android Keystore | `SignInTest.theStoredFileDoesNotHoldTheRefreshToken`, for the key `BrowserTest.aPersonSignsInThroughTheBrowserAndSignsOut` |
+| AND-018 | The access token and the ID token MUST NOT stand in a file of the app | `SignInTest.theStoredFileDoesNotHoldTheRefreshToken` |
+| AND-019 | A person MUST stay signed in after a restart of the app, without the browser | `SignInTest.aNewStartKeepsThePersonSignedInWithoutTheBrowser` |
+| AND-020 | Calls at the same moment MUST refresh the token once | `SignInTest.tenCallsAtOnceRefreshOnce` |
+| AND-021 | Only a refused refresh (`invalid_grant`) MUST end the sign-in; a missing connection or a fault of the server MUST NOT | `SignInTest.aRefusedRefreshSignsOutAndRemovesTheData`, `SignInTest.noConnectionKeepsTheSignInAndTryingAgainHelps`, `SignInTest.aFaultOfTheServerKeepsTheSignIn` |
+| AND-022 | An answer of the browser that was not asked for, or has a foreign `state`, MUST change nothing | `SignInTest.onlyTheAnswerThatIsWaitedForIsLetThrough`, `SignInAnswerActivityTest.aForeignAnswerEndsThere` |
+| AND-023 | After signing out no file of the app MUST hold data of the person, also when a call is made meanwhile | `SignInTest.signingOutEndsTheSessionAndLeavesNothingOfThePerson`, `SignInTest.aCallDuringSigningOutStoresNothingAgain` |
+| AND-024 | The release MUST refuse the address of a server with `http` | `ServersTest.theReleaseRefusesAnAddressWithHttpAndTheTestBuildTakesIt` |
+| AND-025 | Every control of the way into Volan MUST have a name for a screen reader and be at least 48 dp high | `SignInPagesTest.everyControlHasANameAndIsHighEnough` |
+| AND-026 | A person MUST be able to sign in and out through a browser of the phone, also after shrinking | `BrowserTest.aPersonSignsInThroughTheBrowserAndSignsOut` |
 
 Before you add one, ask: can I imagine the test? If not, the sentence is not finished.

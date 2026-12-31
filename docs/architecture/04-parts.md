@@ -12,17 +12,20 @@ flowchart LR
   web & garage --> login[Sign-in]
   garage -. events .-> queue[[Events]]
   garage & gateway & web --> observe[OpenObserve]
-  android[Android app]
+  android[Android app] -- where is the sign-in --> gateway
+  android --> login
 ```
 
 | Part | Decides | Never |
 | --- | --- | --- |
 | Web client | How something is shown | What somebody is allowed to do |
-| Android app | How something is shown on the phone. So far it only shows its name; its calls to the garage are ready, but no page uses them | What somebody is allowed to do |
+| Android app | How something is shown on the phone. So far people sign in with it; its calls to the garage are ready, but no page uses them | What somebody is allowed to do |
 | API gateway | Which path is open, whether a token is real | Whose car it is |
 | Garage (`garage`) | Everything about a car, its fills, papers and expenses, what it costs, and which phones a person uses | Who is invited |
 | Feature flags | Whether a feature is on. No feature has a switch now | What the feature does |
 
 A service owns its data. Another one gets it through the contract or an event, never from the database.
+
+The garage holds all business code so far, in parts that reach each other only through their boundaries. When most features are built it is split into several services; the plan stands in [epic #355](https://github.com/UseYourActive/volan/issues/355). Until then nothing may join the tables of two parts.
 
 `node tools/site/compare.mjs` compares the model with the repositories; the devtools do it once a day.

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="definitions_a" targetNamespace="https://useyouractive.github.io/volan/business">
+<bpmn:collaboration id="C_a"><bpmn:participant id="Pool_a" name="A paper never runs out unnoticed" processRef="Process_a"/></bpmn:collaboration>
+<bpmn:process id="Process_a" isExecutable="false">
+<bpmn:laneSet id="Lanes_a">
+<bpmn:lane id="Lane_Owner" name="Owner"><bpmn:flowNodeRef>s_a</bpmn:flowNodeRef><bpmn:flowNodeRef>a_a</bpmn:flowNodeRef><bpmn:flowNodeRef>q_a</bpmn:flowNodeRef><bpmn:flowNodeRef>r_a</bpmn:flowNodeRef></bpmn:lane>
+<bpmn:lane id="Lane_Volan" name="Volan"><bpmn:flowNodeRef>b_a</bpmn:flowNodeRef><bpmn:flowNodeRef>c_a</bpmn:flowNodeRef><bpmn:flowNodeRef>d_a</bpmn:flowNodeRef><bpmn:flowNodeRef>k_a</bpmn:flowNodeRef><bpmn:flowNodeRef>e_a</bpmn:flowNodeRef></bpmn:lane>
+<bpmn:lane id="Lane_Insurer" name="Insurer"><bpmn:flowNodeRef>i_a</bpmn:flowNodeRef></bpmn:lane>
+</bpmn:laneSet>
+<bpmn:startEvent id="s_a" name="Paper bought"><bpmn:outgoing>F_s_a_a</bpmn:outgoing></bpmn:startEvent>
+<bpmn:task id="a_a" name="Enters it with its dates"><bpmn:incoming>F_s_a_a</bpmn:incoming><bpmn:outgoing>F_a_b_a</bpmn:outgoing></bpmn:task>
+<bpmn:task id="b_a" name="Shows the days left"><bpmn:incoming>F_a_b_a</bpmn:incoming><bpmn:outgoing>F_b_c_a</bpmn:outgoing></bpmn:task>
+<bpmn:intermediateCatchEvent id="c_a" name="30, 7, 1 days left"><bpmn:incoming>F_b_c_a</bpmn:incoming><bpmn:incoming>F_q_c_a</bpmn:incoming><bpmn:outgoing>F_c_d_a</bpmn:outgoing><bpmn:timerEventDefinition id="T_c_a"/></bpmn:intermediateCatchEvent>
+<bpmn:task id="d_a" name="Sends a reminder"><bpmn:incoming>F_c_d_a</bpmn:incoming><bpmn:outgoing>F_d_q_a</bpmn:outgoing></bpmn:task>
+<bpmn:exclusiveGateway id="q_a" name="Renew now?"><bpmn:incoming>F_d_q_a</bpmn:incoming><bpmn:outgoing>F_q_i_a</bpmn:outgoing><bpmn:outgoing>F_q_c_a</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:task id="i_a" name="Issues the new paper"><bpmn:incoming>F_q_i_a</bpmn:incoming><bpmn:outgoing>F_i_r_a</bpmn:outgoing></bpmn:task>
+<bpmn:task id="r_a" name="Renews it in Volan"><bpmn:incoming>F_i_r_a</bpmn:incoming><bpmn:outgoing>F_r_k_a</bpmn:outgoing></bpmn:task>
+<bpmn:task id="k_a" name="Keeps the old one as history"><bpmn:incoming>F_r_k_a</bpmn:incoming><bpmn:outgoing>F_k_e_a</bpmn:outgoing></bpmn:task>
+<bpmn:endEvent id="e_a" name="Covered"><bpmn:incoming>F_k_e_a</bpmn:incoming></bpmn:endEvent>
+<bpmn:sequenceFlow id="F_s_a_a" sourceRef="s_a" targetRef="a_a"/>
+<bpmn:sequenceFlow id="F_a_b_a" sourceRef="a_a" targetRef="b_a"/>
+<bpmn:sequenceFlow id="F_b_c_a" sourceRef="b_a" targetRef="c_a"/>
+<bpmn:sequenceFlow id="F_c_d_a" sourceRef="c_a" targetRef="d_a"/>
+<bpmn:sequenceFlow id="F_d_q_a" sourceRef="d_a" targetRef="q_a"/>
+<bpmn:sequenceFlow id="F_q_i_a" name="Yes" sourceRef="q_a" targetRef="i_a"/>
+<bpmn:sequenceFlow id="F_i_r_a" sourceRef="i_a" targetRef="r_a"/>
+<bpmn:sequenceFlow id="F_r_k_a" sourceRef="r_a" targetRef="k_a"/>
+<bpmn:sequenceFlow id="F_k_e_a" sourceRef="k_a" targetRef="e_a"/>
+<bpmn:sequenceFlow id="F_q_c_a" name="Not yet" sourceRef="q_a" targetRef="c_a"/>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="D_a"><bpmndi:BPMNPlane id="Plane_a" bpmnElement="C_a">
+<bpmndi:BPMNShape id="Pool_a_di" bpmnElement="Pool_a" isHorizontal="true"><dc:Bounds x="100" y="90" width="1630" height="330"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Lane_Owner_di" bpmnElement="Lane_Owner" isHorizontal="true"><dc:Bounds x="130" y="90" width="1600" height="110"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Lane_Volan_di" bpmnElement="Lane_Volan" isHorizontal="true"><dc:Bounds x="130" y="200" width="1600" height="110"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Lane_Insurer_di" bpmnElement="Lane_Insurer" isHorizontal="true"><dc:Bounds x="130" y="310" width="1600" height="110"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="s_a_di" bpmnElement="s_a"><dc:Bounds x="277" y="127" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="245" y="168" width="100" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="a_a_di" bpmnElement="a_a" bioc:fill="#F7D9D0" bioc:stroke="#8F2409" color:background-color="#F7D9D0" color:border-color="#8F2409"><dc:Bounds x="393" y="111" width="104" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="b_a_di" bpmnElement="b_a" bioc:fill="#F7D9D0" bioc:stroke="#8F2409" color:background-color="#F7D9D0" color:border-color="#8F2409"><dc:Bounds x="543" y="221" width="104" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="c_a_di" bpmnElement="c_a"><dc:Bounds x="727" y="237" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="695" y="217" width="100" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="d_a_di" bpmnElement="d_a" bioc:fill="#FFFFFF" bioc:stroke="#111315" color:background-color="#FFFFFF" color:border-color="#111315"><dc:Bounds x="843" y="221" width="104" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="q_a_di" bpmnElement="q_a" isMarkerVisible="true"><dc:Bounds x="1020" y="120" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="995" y="100" width="100" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="i_a_di" bpmnElement="i_a" bioc:fill="#D8D8D2" bioc:stroke="#111315" color:background-color="#D8D8D2" color:border-color="#111315"><dc:Bounds x="1143" y="331" width="104" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="r_a_di" bpmnElement="r_a" bioc:fill="#F7D9D0" bioc:stroke="#8F2409" color:background-color="#F7D9D0" color:border-color="#8F2409"><dc:Bounds x="1293" y="111" width="104" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="k_a_di" bpmnElement="k_a" bioc:fill="#F7D9D0" bioc:stroke="#8F2409" color:background-color="#F7D9D0" color:border-color="#8F2409"><dc:Bounds x="1443" y="221" width="104" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="e_a_di" bpmnElement="e_a"><dc:Bounds x="1627" y="237" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1595" y="278" width="100" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="F_s_a_a_di" bpmnElement="F_s_a_a"><di:waypoint x="313" y="145"/><di:waypoint x="393" y="145"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_a_b_a_di" bpmnElement="F_a_b_a"><di:waypoint x="497" y="145"/><di:waypoint x="523" y="145"/><di:waypoint x="523" y="255"/><di:waypoint x="543" y="255"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_b_c_a_di" bpmnElement="F_b_c_a"><di:waypoint x="647" y="255"/><di:waypoint x="727" y="255"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_c_d_a_di" bpmnElement="F_c_d_a"><di:waypoint x="763" y="255"/><di:waypoint x="843" y="255"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_d_q_a_di" bpmnElement="F_d_q_a"><di:waypoint x="947" y="255"/><di:waypoint x="1000" y="255"/><di:waypoint x="1000" y="145"/><di:waypoint x="1020" y="145"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_q_i_a_di" bpmnElement="F_q_i_a"><di:waypoint x="1070" y="145"/><di:waypoint x="1123" y="145"/><di:waypoint x="1123" y="365"/><di:waypoint x="1143" y="365"/><bpmndi:BPMNLabel><dc:Bounds x="1075" y="127" width="23" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_i_r_a_di" bpmnElement="F_i_r_a"><di:waypoint x="1247" y="365"/><di:waypoint x="1273" y="365"/><di:waypoint x="1273" y="145"/><di:waypoint x="1293" y="145"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_r_k_a_di" bpmnElement="F_r_k_a"><di:waypoint x="1397" y="145"/><di:waypoint x="1423" y="145"/><di:waypoint x="1423" y="255"/><di:waypoint x="1443" y="255"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_k_e_a_di" bpmnElement="F_k_e_a"><di:waypoint x="1547" y="255"/><di:waypoint x="1627" y="255"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_q_c_a_di" bpmnElement="F_q_c_a"><di:waypoint x="1045" y="170"/><di:waypoint x="1045" y="302"/><di:waypoint x="745" y="302"/><di:waypoint x="745" y="273"/><bpmndi:BPMNLabel><dc:Bounds x="1050" y="171" width="51" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>

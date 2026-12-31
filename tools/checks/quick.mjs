@@ -27,6 +27,9 @@ export function modulesOf(pom) {
   return { always: names(pom.replace(/<profiles>[\s\S]*<\/profiles>/, '')), profiles };
 }
 
+/** What actionlint reads (it compares workflows with the inputs of our own actions), and the script that starts it. */
+const FOR_ACTIONLINT = /^(\.github\/(workflows\/|actions\/|actionlint\.ya?ml$)|tools\/checks\/actionlint\.mjs$)/;
+
 /**
  * What to run for the changed files. Pure, so it can be tested.
  * @param {string[]} files
@@ -38,6 +41,9 @@ export function plan(files, { ref, pom = null, scripts = null, gradle = false, t
   const parts = [{ name: 'rules', cmd: 'node', args: ['tools/checks/run.mjs', ...(ref ? ['--base', ref] : [])] }];
   if (tools && files.some((f) => f.startsWith('tools/') || f.startsWith('agents/') || f.startsWith('.github/'))) {
     parts.push({ name: 'tests of the tools', cmd: 'node', args: ['--test', 'tools/**/*.test.mjs'] });
+  }
+  if (tools && files.some((f) => FOR_ACTIONLINT.test(f))) {
+    parts.push({ name: 'actionlint', cmd: 'node', args: ['tools/checks/actionlint.mjs'], found: 1 });
   }
   if (pom) {
     const { always, profiles } = modulesOf(pom);
@@ -80,7 +86,7 @@ export function planParts(files, parts, root) {
   return [...result, ...needed.map((p) => ({ name: `${p.folder}: for the parts that use it`, cmd: 'mvn', args: ['-B', '-ntp', '-q', 'install', '-DskipTests'], cwd: p.folder })), ...built];
 }
 
-const PROBLEM = [/^\[ERROR\]/, /^\s*(not ok|✖|✗|×|FAIL)/, /^(FAIL|BROKEN)\s/, /^\s+\S+:\d+ /, /\.(java|kts?|xml|ts|html|mjs):\[?\d+/, /^\S+ > .* FAILED$|^Execution failed for task/, /AssertionError|expected .* (but|to)/i];
+const PROBLEM = [/^\[ERROR\]/, /^\s*(not ok|✖|✗|×|FAIL)/, /^(FAIL|BROKEN)\s/, /^\s+\S+:\d+ /, /\.(java|kts?|xml|ts|html|mjs|ya?ml):\[?\d+/, /^\S+ > .* FAILED$|^Execution failed for task/, /AssertionError|expected .* (but|to)/i];
 const NOISE = /^\s*at |node:internal|^\[ERROR\]\s*$|^\[ERROR\] (->|To see|Re-run|For more|\[Help)/;
 /** The lines of a failed part that say what is wrong; without any, its last ones. */
 export function problems(output, max = 20) {
@@ -94,6 +100,15 @@ const UNABLE = /Could not transfer artifact|UnknownHostException|Network is unre
 export function unableReason(output) {
   const line = output.split(/\r?\n/).find((l) => UNABLE.test(l));
   return line ? line.replace(/^\[ERROR\]\s*/, '').trim().slice(0, 200) : null;
+}
+
+/**
+ * How a part ended. `found` of a part is the exit code that alone means a problem was found, whatever the text says:
+ * a message of actionlint can quote words of the workflow that look like an outage.
+ */
+export function outcomeOf({ name, found }, status, out) {
+  const reason = status === 0 || (found !== undefined && status === found) ? null : unableReason(out);
+  return { name, state: status === 0 ? 'passed' : reason ? 'unable' : 'failed', reason, out };
 }
 
 export function resultOf(outcomes, stamp) {
@@ -147,8 +162,7 @@ async function main(argv) {
     const end = (status, error) => {
       if (error) out += `\n${error}`;
       log.push(`\n=== ${part.name} (${Math.round((Date.now() - started) / 1000)} s, exit ${status})\n$ ${part.cmd} ${part.args.join(' ')}\n${out}`);
-      const reason = status === 0 ? null : unableReason(out);
-      done({ name: part.name, state: status === 0 ? 'passed' : reason ? 'unable' : 'failed', reason, out });
+      done(outcomeOf(part, status, out));
     };
     child.on('error', (error) => end(null, error));
     child.on('close', (status) => { if (status !== null) end(status); });

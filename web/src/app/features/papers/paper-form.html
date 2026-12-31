@@ -45,14 +45,14 @@
     </mat-form-field>
   </div>
   <mat-form-field appearance="outline" subscriptSizing="dynamic">
-    <mat-label>{{ t().paperForm.price }}</mat-label>
+    <mat-label>{{ t().optional(t().paperForm.price) }}</mat-label>
     <input #field matInput formControlName="price" autocomplete="off" inputmode="decimal" />
     <mat-hint>{{ t().paperForm.priceHint }}</mat-hint>
     <mat-error>{{ t().paperForm.priceWrong }}</mat-error>
   </mat-form-field>
   <!-- design D7.5 exception: a note may have several lines, so Enter makes a new one and does not send the form -->
   <mat-form-field appearance="outline" subscriptSizing="dynamic">
-    <mat-label>{{ t().paperForm.note }}</mat-label>
+    <mat-label>{{ t().optional(t().paperForm.note) }}</mat-label>
     <textarea #field matInput rows="2" formControlName="note" autocomplete="off"></textarea>
     <mat-hint>{{ t().paperForm.noteHint }}</mat-hint>
     <mat-error>{{ t().paperForm.noteTooLong }}</mat-error>
