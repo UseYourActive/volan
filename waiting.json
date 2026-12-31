@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T22:48:48.698Z",
+  "at": "2026-12-31T22:53:19.047Z",
   "limit": null,
   "tickets": [
     {
@@ -37,10 +37,10 @@
       "issue": 55,
       "title": "Attachments: keep a photo or PDF of a paper or bill",
       "kind": "same-file",
-      "reason": "same file as PR #417: `services/garage/app/pom.xml`",
+      "reason": "same file as ticket #292: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/pom.xml\",417,null,null,null,null,null]",
-      "since": "2026-12-31T21:19:13.217Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,292,null,null,null,null]",
+      "since": "2026-12-31T22:53:19.047Z"
     },
     {
       "repo": "volan",
@@ -56,13 +56,11 @@
       "repo": "volan",
       "issue": 71,
       "title": "The app shows what ends next and the cars, also without a connection",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #428",
-      "also": [
-        "PR #428 is being changed"
-      ],
-      "state": "[\"running\",null,null,428,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T22:46:42.764Z"
+      "kind": "pr",
+      "reason": "PR #428 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,428,null,null,null,null,null]",
+      "since": "2026-12-31T22:53:19.047Z"
     },
     {
       "repo": "volan",
@@ -258,16 +256,6 @@
     },
     {
       "repo": "volan",
-      "issue": 206,
-      "title": "A valid token gets 503 quickly, not 401, while the keys of the sign-in are away",
-      "kind": "pr",
-      "reason": "PR #417 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,417,null,null,null,null,null]",
-      "since": "2026-12-31T22:40:38.089Z"
-    },
-    {
-      "repo": "volan",
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
       "kind": "same-file",
@@ -281,10 +269,10 @@
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "same-file",
-      "reason": "same file as PR #417: `commons/parent/pom.xml`",
+      "reason": "same file as ticket #55: `services/garage/app/pom.xml`",
       "also": [],
-      "state": "[\"same-file\",null,\"commons/parent/pom.xml\",417,null,null,null,null,null]",
-      "since": "2026-12-31T21:19:13.217Z"
+      "state": "[\"same-file\",null,\"services/garage/app/pom.xml\",null,55,null,null,null,null]",
+      "since": "2026-12-31T22:53:19.047Z"
     },
     {
       "repo": "volan",
@@ -340,13 +328,11 @@
       "repo": "volan",
       "issue": 296,
       "title": "The kilometres of an inspection count for the cost per 100 km",
-      "kind": "running",
-      "reason": "running: examiner on PR #423",
-      "also": [
-        "PR #423 is being changed"
-      ],
-      "state": "[\"running\",null,null,423,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T22:48:48.698Z"
+      "kind": "pr",
+      "reason": "PR #423 is approved and waits to be merged; 1 ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,423,null,null,null,null,null]",
+      "since": "2026-12-31T22:53:19.047Z"
     },
     {
       "repo": "volan",
@@ -514,11 +500,13 @@
       "repo": "volan",
       "issue": 330,
       "title": "Fix SonarQube rule jssecurity:S5131: Reflected XSS via unsanitized user input",
-      "kind": "pr",
-      "reason": "PR #429 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,429,null,null,null,null,null]",
-      "since": "2026-12-31T22:41:22.120Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #429",
+      "also": [
+        "PR #429 is being changed"
+      ],
+      "state": "[\"running\",null,null,429,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T22:53:19.047Z"
     },
     {
       "repo": "volan",
