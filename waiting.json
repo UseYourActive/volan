@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T16:11:29.812Z",
+  "at": "2026-12-31T16:12:17.304Z",
   "limit": null,
   "tickets": [
     {
@@ -289,10 +289,10 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T16:11:29.812Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T16:12:17.304Z"
     },
     {
       "repo": "volan",
@@ -309,20 +309,20 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T16:11:29.812Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T16:12:17.304Z"
     },
     {
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
       "kind": "pr",
-      "reason": "PR #311 is approved and waits to be merged; no ticket waits for its files",
+      "reason": "PR #311 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,311,null,null,null,null,null]",
-      "since": "2026-12-31T16:11:29.812Z"
+      "state": "[\"pr\",\"checks\",null,311,null,null,null,null,null]",
+      "since": "2026-12-31T16:12:17.304Z"
     },
     {
       "repo": "volan",
@@ -358,24 +358,24 @@
       "repo": "volan",
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #315",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,315,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T16:11:29.812Z"
+      "state": "[\"running\",null,null,315,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T16:12:17.304Z"
     },
     {
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T16:11:29.812Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T16:12:17.304Z"
     },
     {
       "repo": "volan",
@@ -421,11 +421,14 @@
       "repo": "volan",
       "issue": 285,
       "title": "Lists of car makes and models in the service",
-      "kind": "pr",
-      "reason": "PR #309 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,309,null,null,null,null,null]",
-      "since": "2026-12-31T16:07:29.390Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"no-free-place\",null,null,309,null,null,null,null,null]",
+      "since": "2026-12-31T16:12:17.304Z"
     },
     {
       "repo": "volan",
