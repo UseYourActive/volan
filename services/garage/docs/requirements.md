@@ -15,13 +15,16 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | ORD-009 | Cancelling SHOULD be possible to switch off within minutes, without a release | `OrderResourceTest.cancellingCanBeSwitchedOffAndOnWhileTheServiceRuns` |
 | CAR-001 | A member MUST NOT learn anything about the car of another person | `CarResourceTest.nobodySeesTheCarOfAnother` |
 | CAR-002 | Repeated clicks MUST NOT make a second car | `CarResourceTest.tenClicksAtTheSameMomentAreOneCar` |
-| CAR-003 | Every change of a car MUST be told to the other services once and in order, without its name and plate | `CarResourceTest.theOthersHearOnceAboutEachCarAndOnlyWhoseItIs` |
+| CAR-003 | Every change of a car MUST be told to the other services once and in order, without anything the owner says about it | `CarResourceTest.theOthersHearOnceAboutEachCarAndOnlyWhoseItIs` |
+| CAR-004 | A member MUST be able to open and change their car; the same content again MUST change nothing and tell nobody | `CarResourceTest.theOthersHearOnlyAboutARealChange` |
+| CAR-005 | The year of a car MUST be from 1900 to next year | `CarResourceTest.aYearBeforeOrAfterThemIsRefused` |
 
 ## Personal data
 
 | What | Why it is kept | Until when |
 | --- | --- | --- |
 | Name and number plate of a car | Its owner recognises it by them in the list. The plate may be left out | Until the owner of the server deletes the car; a better way is [question Q4](../../../docs/open-questions.md) |
-| Whose car it is: the claim `sub` of the token, never a name or an address | Only this person may see it | As long as the car; the copy in the event `CarAdded` stays in the outbox until 7 days after it was sent, also when the car is deleted before |
+| Make, model, year and fuel of a car | A workshop asks for them, and the fuel decides the unit of a fill. All may be left out | As long as the car |
+| Whose car it is: the claim `sub` of the token, never a name or an address | Only this person may see it | As long as the car; the copies in the events `CarAdded` and `CarChanged` stay in the outbox until 7 days after they were sent, also when the car is deleted before |
 
 Before you add one, ask: can I imagine the test? If not, the sentence is not finished.

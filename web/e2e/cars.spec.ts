@@ -24,7 +24,10 @@ test('somebody adds a car and reads its name in the list, with the keyboard alon
   });
   await page.keyboard.press('Tab');
   await expect(page.getByLabel('Name')).toBeFocused();
-  await page.keyboard.press('Tab');
+  for (const label of ['Number plate', 'Make', 'Model', 'Year', 'Fuel']) {
+    await page.keyboard.press('Tab');
+    await expect(page.getByLabel(label, { exact: true })).toBeFocused();
+  }
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Add the car' })).toBeFocused();
   await page.keyboard.press('Enter');

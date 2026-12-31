@@ -4,8 +4,14 @@ dd {
   overflow-wrap: anywhere;
 }
 
+/* The space is below the row: a long name pushes the button under it */
 h1 {
   min-width: 0;
+  margin: 0;
+}
+
+.title-row {
+  margin-bottom: var(--space-3);
 }
 
 /* It is there before it says something, or a screen reader stays silent; until then it takes no room */
