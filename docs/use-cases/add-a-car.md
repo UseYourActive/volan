@@ -6,7 +6,7 @@
 
 ## Steps
 
-1. The member signs in and is at their cars; from every other page "Your cars" leads there. They choose "Add a car".
+1. The member signs in and chooses "Your cars" in the menu, then "Add a car". Whoever has no car yet finds "Add a car" on the first page after signing in too.
 2. They write what they call the car and, if they like, its number plate, make, model, year and fuel.
 3. They choose "Add the car".
 4. The list says that the car was added, and shows it first.

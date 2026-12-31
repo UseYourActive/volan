@@ -14,10 +14,10 @@ sequenceDiagram
   M->>W: "Sign in"
   W->>L: leads the member there
   L-->>W: a code, and for it a token with the role "member"
-  W->>G: "your cars", with the token
+  W->>G: "what ends next", with the token
   G->>S: the token is real
-  S->>S: is it a member? which cars are theirs?
-  S-->>W: their cars, and nobody else's
+  S->>S: is it a member? which cars and papers are theirs?
+  S-->>W: what ends next over their cars, and nobody else's
 ```
 
 - **The account is not invited:** the sign-in gives no token, and the person can choose another account.

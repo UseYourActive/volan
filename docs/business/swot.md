@@ -9,7 +9,7 @@ The facts about other apps stand in the [comparison](comparison.md).
 
 | Strengths | Weaknesses |
 | --- | --- |
-| One plan for papers, road, friends and the car | Today only cars, papers, fuel and expenses work; no reminders yet |
+| One plan for papers, road, friends and the car | Today only cars, papers with what ends next, fuel and expenses work; no reminders yet |
 | Private first: every request is checked for whose car it is; no ads, no sold data | The Android app can only sign in, it has no pages yet; there is no iPhone app |
 | Any make and age, several cars for free | No users, no ratings, no known name |
 | Costs almost nothing to run, so no pressure to earn | Runs on one laptop until the free server is there |
