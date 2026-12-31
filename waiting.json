@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:36:07.831Z",
+  "at": "2026-12-31T17:37:09.534Z",
   "limit": null,
   "tickets": [
     {
@@ -378,11 +378,11 @@
       "repo": "volan",
       "issue": 281,
       "title": "Fields that may stay empty say so, and the plate has a real-looking example",
-      "kind": "pr",
-      "reason": "PR #323 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,323,null,null,null,null,null]",
-      "since": "2026-12-31T17:26:33.843Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T17:37:09.534Z"
     },
     {
       "repo": "volan",
@@ -478,11 +478,11 @@
       "repo": "volan",
       "issue": 298,
       "title": "The colours, the type and the distances of the new look, for the web client and the app",
-      "kind": "same-file",
-      "reason": "same file as PR #323: `web/docs/design.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"web/docs/design.md\",323,null,null,null,null,null]",
-      "since": "2026-12-31T16:32:19.333Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T17:37:09.534Z"
     },
     {
       "repo": "volan",
@@ -845,6 +845,106 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[350],null,null,null]",
       "since": "2026-12-31T17:19:50.527Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 358,
+      "title": "Decide who may see and change a shared car, and how somebody gets in",
+      "kind": "same-file",
+      "reason": "same file as PR #349: `gitops/sign-in/base/realm-volan.json`",
+      "also": [],
+      "state": "[\"same-file\",null,\"gitops/sign-in/base/realm-volan.json\",349,null,null,null,null,null]",
+      "since": "2026-12-31T17:37:09.534Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 359,
+      "title": "The owner shares a car by a link that works once, and ends it, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #358",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[358],null,null,null]",
+      "since": "2026-12-31T17:37:09.534Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 360,
+      "title": "Somebody a car is shared with reads it, and a stranger still gets nothing",
+      "kind": "waits-for",
+      "reason": "waits for ticket #359",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[359],null,null,null]",
+      "since": "2026-12-31T17:37:09.534Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 361,
+      "title": "Somebody a car is shared with notes fuel and expenses, and each entry says who made it",
+      "kind": "waits-for",
+      "reason": "waits for ticket #360",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[360],null,null,null]",
+      "since": "2026-12-31T17:37:09.534Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 362,
+      "title": "A shared car in the web client: what one may do, and who made an entry",
+      "kind": "waits-for",
+      "reason": "waits for ticket #361, #51",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[361,51],null,null,null]",
+      "since": "2026-12-31T17:37:09.534Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 363,
+      "title": "Share this car: make a link, open it, and end the sharing, in the web client",
+      "kind": "waits-for",
+      "reason": "waits for ticket #359, #362",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[359,362],null,null,null]",
+      "since": "2026-12-31T17:37:09.534Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 364,
+      "title": "What ends next and reminders also reach people a car is shared with, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #360, #46, #81",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[360,46,81],null,null,null]",
+      "since": "2026-12-31T17:37:09.534Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 365,
+      "title": "Switch the reminders of a shared car on and off, in the web client",
+      "kind": "waits-for",
+      "reason": "waits for ticket #363, #364, #47",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[363,364,47],null,null,null]",
+      "since": "2026-12-31T17:37:09.534Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 366,
+      "title": "A shared car in the app: what one may do, and who made an entry",
+      "kind": "waits-for",
+      "reason": "waits for ticket #361, #72, #73, #74, #75",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[361,72,73,74,75],null,null,null]",
+      "since": "2026-12-31T17:37:09.534Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 367,
+      "title": "People a car is shared with also get its picture and the text for parking, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #360, #302, #350",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[360,302,350],null,null,null]",
+      "since": "2026-12-31T17:37:09.534Z"
     }
   ]
 }
