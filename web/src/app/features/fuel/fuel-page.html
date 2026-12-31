@@ -40,7 +40,10 @@
                 <p>{{ row.fuel }}</p>
               }
               <!-- design D5.2 exception: three values in one line on a phone, so that the consumption is seen without moving sideways -->
-              <p class="narrow">{{ row.together }}</p>
+              <p class="narrow">
+                <span class="value">{{ row.kilometres }}</span> · <span class="value">{{ row.amount }}</span> ·
+                <span class="value">{{ row.price }}</span>
+              </p>
             </td>
             <td class="number wide value">{{ row.kilometres }}</td>
             <td class="number wide value">{{ row.amount }}</td>

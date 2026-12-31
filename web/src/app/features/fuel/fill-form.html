@@ -6,20 +6,8 @@
     <mat-form-field appearance="outline" subscriptSizing="dynamic">
       <mat-label>{{ t().fillForm.kilometres }}</mat-label>
       <input #field matInput required formControlName="odometer" autocomplete="off" inputmode="numeric" />
-      <mat-hint>
-        {{
-          last() === undefined
-            ? t().fillForm.kilometresHint
-            : t().fillForm.kilometresLast(language.kilometres(last() ?? 0))
-        }}
-      </mat-hint>
-      <mat-error>
-        {{
-          form.controls.odometer.hasError('unfit')
-            ? t().problem.codes.ODOMETER_DOES_NOT_FIT
-            : t().fillForm.kilometresWrong
-        }}
-      </mat-error>
+      <mat-hint>{{ kilometresHint() }}</mat-hint>
+      <mat-error>{{ kilometresError() }}</mat-error>
     </mat-form-field>
     <mat-form-field appearance="outline" subscriptSizing="dynamic">
       <mat-label>{{ t().fillForm.fuel }}</mat-label>
@@ -68,15 +56,7 @@
       formControlName="day"
       (input)="dayTyped()"
     />
-    <mat-error>
-      @if (form.controls.day.hasError('late')) {
-        {{ t().fillForm.dayTooLate }}
-      } @else if (form.controls.day.hasError('year')) {
-        {{ t().fillForm.yearWrong }}
-      } @else {
-        {{ t().fillForm.dayMissing }}
-      }
-    </mat-error>
+    <mat-error>{{ dayError() }}</mat-error>
   </mat-form-field>
   <div class="choices">
     <mat-checkbox formControlName="full">{{ t().fillForm.full }}</mat-checkbox>

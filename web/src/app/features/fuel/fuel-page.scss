@@ -38,7 +38,7 @@ td {
 }
 
 tr:has(.row) .number {
-  line-height: var(--touch);
+  padding-top: var(--space-2);
 }
 
 .value {
@@ -53,6 +53,15 @@ tr:has(.row) .number {
 @media (width < 600px) {
   .wide {
     display: none;
+  }
+
+  .table-frame :is(th, td) {
+    padding-inline: var(--space-1);
+  }
+
+  /* Enough for the longest day in one line; a reason on the other side may take two */
+  th:first-child {
+    width: 60%;
   }
 }
 

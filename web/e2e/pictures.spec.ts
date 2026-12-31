@@ -151,7 +151,8 @@ test('pictures of the papers of a car', async ({ page }, info) => {
   await take('delete-paper');
 });
 
-test('pictures of the fills of a car', async ({ page }, info) => {
+test('pictures of the fills of a car', async ({ page, allowed }, info) => {
+  allowed.push(/Failed to load resource/); // the refused kilometres
   const take = (name: string, fullPage = false) =>
     page.screenshot({
       path: `test-results/pictures/${name}-${info.project.name}.png`,

@@ -69,18 +69,14 @@ export default class FuelPage {
     const { fuel: texts, fuels, fuelUnits } = this.t();
     return fills.map((fill, at) => {
       const unit = fuelUnits[UNITS[fill.fuel]];
-      const kilometres = this.language.kilometres(fill.odometerKm);
-      const amount = unit.amount(this.language.amount(fill.amountMilli));
-      const price = this.language.money(fill.totalCents);
       return {
         fillId: fill.fillId,
         day: this.language.day(fill.filledOn),
         // The usual fuel of the car is not repeated in every line
         fuel: fill.fuel === this.car()?.fuel ? '' : fuels[fill.fuel],
-        kilometres,
-        amount,
-        price,
-        together: [kilometres, amount, price].join(' · '),
+        kilometres: this.language.kilometres(fill.odometerKm),
+        amount: unit.amount(this.language.amount(fill.amountMilli)),
+        price: this.language.money(fill.totalCents),
         measured: hasConsumption(fill),
         consumption: hasConsumption(fill)
           ? unit.consumption(this.language.consumption(fill.consumptionPer100Km))

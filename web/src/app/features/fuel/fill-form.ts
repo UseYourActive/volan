@@ -69,7 +69,7 @@ const possibleDay: ValidatorFn = ({ value }: AbstractControl<string>) => {
 export class FillForm implements OnInit {
   private readonly build = inject(NonNullableFormBuilder);
   private readonly injector = inject(Injector);
-  protected readonly language = inject(Language);
+  private readonly language = inject(Language);
   protected readonly t = this.language.texts;
 
   /** What the form is filled with, once: a later value does not overwrite what was typed. */
@@ -102,6 +102,11 @@ export class FillForm implements OnInit {
     this.typed();
     const fuel = this.form.controls.fuel.value;
     return fuel ? this.t().fuelUnits[UNITS[fuel]] : undefined;
+  });
+  protected readonly kilometresHint = computed(() => {
+    const { kilometresHint, kilometresLast } = this.t().fillForm;
+    const last = this.last();
+    return last === undefined ? kilometresHint : kilometresLast(this.language.kilometres(last));
   });
   /** What one litre cost, to compare it with the pump. */
   protected readonly check = computed(() => {
@@ -149,6 +154,20 @@ export class FillForm implements OnInit {
       missedBefore: missedBefore ?? false,
     });
     this.draft()?.open(this.form);
+  }
+
+  protected kilometresError(): string {
+    const { fillForm, problem } = this.t();
+    return this.form.controls.odometer.hasError('unfit')
+      ? problem.codes.ODOMETER_DOES_NOT_FIT
+      : fillForm.kilometresWrong;
+  }
+
+  protected dayError(): string {
+    const { dayMissing, dayTooLate, yearWrong } = this.t().fillForm;
+    const { day } = this.form.controls;
+    if (day.hasError('late')) return dayTooLate;
+    return day.hasError('year') ? yearWrong : dayMissing;
   }
 
   /** Whether the kilometres fit depends on the day too, so a refusal of them is old when it changes. */

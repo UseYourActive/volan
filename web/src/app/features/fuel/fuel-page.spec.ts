@@ -36,19 +36,19 @@ describe('FuelPage', () => {
       [...page.querySelectorAll('button')].find((b) => words(b) === name)?.click();
       await settled(fixture);
     };
-    return { fixture, page, rows, link, press };
+    return { fixture, page, words, rows, link, press };
   };
   afterEach(() => vi.unstubAllGlobals());
 
   it('shows day, kilometres, amount, price and consumption, and leads to each fill', async () => {
     const asked = server(json(PETROL), list([fill({ consumptionPer100Km: 6249 })]));
-    const { page, rows, link } = await show();
+    const { page, words, rows, link } = await show();
     expect(asked.map((r) => new URL(r.url).pathname)).toEqual([
       `/garage/v1/cars/${car().carId}`,
       `/garage/v1/cars/${car().carId}/fills`,
     ]);
     expect(rows()).toEqual([['28 December 2026', '84,650 km', '45.50 l', '€62.40', '6.2 l/100 km']]);
-    expect(page.querySelector('.narrow')?.textContent).toBe('84,650 km · 45.50 l · €62.40');
+    expect(words(page.querySelector('.narrow')!)).toBe('84,650 km · 45.50 l · €62.40');
     expect(link('28 December 2026')).toBe(`/cars/${car().carId}/fuel/${fill().fillId}`);
     expect(link('Note a fill')).toBe(`/cars/${car().carId}/fuel/new`);
     expect(link('Back to the car')).toBe(`/cars/${car().carId}`);
