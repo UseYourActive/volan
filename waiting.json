@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T11:18:52.207Z",
+  "at": "2026-12-31T11:19:55.067Z",
   "limit": null,
   "tickets": [
     {
@@ -7,10 +7,10 @@
       "issue": 37,
       "title": "Drop the tables of the example",
       "kind": "same-file",
-      "reason": "same file as ticket #43: `services/garage/db-migration/common`",
+      "reason": "same file as PR #239: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",null,43,null,null,null,null]",
-      "since": "2026-12-31T11:07:36.162Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",239,null,null,null,null,null]",
+      "since": "2026-12-31T11:19:55.067Z"
     },
     {
       "repo": "volan",
@@ -26,11 +26,11 @@
       "repo": "volan",
       "issue": 43,
       "title": "Papers of a car in the service",
-      "kind": "running",
-      "reason": "running: backend-developer",
+      "kind": "pr",
+      "reason": "PR #239 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T11:08:20.078Z"
+      "state": "[\"pr\",\"checks\",null,239,null,null,null,null,null]",
+      "since": "2026-12-31T11:19:55.067Z"
     },
     {
       "repo": "volan",
@@ -87,10 +87,10 @@
       "issue": 50,
       "title": "Expenses and service history in the service",
       "kind": "same-file",
-      "reason": "same file as ticket #43: `services/garage/db-migration/common`",
+      "reason": "same file as PR #239: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",null,43,null,null,null,null]",
-      "since": "2026-12-31T11:07:36.162Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",239,null,null,null,null,null]",
+      "since": "2026-12-31T11:19:55.067Z"
     },
     {
       "repo": "volan",
@@ -146,14 +146,13 @@
       "repo": "volan",
       "issue": 67,
       "title": "Calls of the app are generated from the contract",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #225",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
       "also": [
-        "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,225,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T11:15:19.675Z"
+      "state": "[\"no-free-place\",null,null,225,null,null,null,null,null]",
+      "since": "2026-12-31T11:19:55.067Z"
     },
     {
       "repo": "volan",
@@ -371,15 +370,14 @@
       "repo": "volan",
       "issue": 110,
       "title": "Keep a new car that was typed when the sign-in runs out",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
-        "no free place for its next run for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,237,null,null,null,null,null]",
-      "since": "2026-12-31T11:18:52.207Z"
+      "state": "[\"next\",null,null,237,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T11:19:55.067Z"
     },
     {
       "repo": "volan",
@@ -396,7 +394,7 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T11:00:35.090Z"
@@ -406,7 +404,7 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T11:00:35.090Z"
@@ -415,21 +413,21 @@
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
-      "kind": "same-file",
-      "reason": "same file as ticket #43: `services/garage/db-migration/common/V002.00__outbox_and_inbox.sql`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common/V002.00__outbox_and_inbox.sql\",null,43,null,null,null,null]",
-      "since": "2026-12-31T11:07:36.162Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T11:19:55.067Z"
     },
     {
       "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
       "kind": "same-file",
-      "reason": "same file as ticket #43: `api-gateway/routes.json`",
+      "reason": "same file as PR #239: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,43,null,null,null,null]",
-      "since": "2026-12-31T11:07:36.162Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",239,null,null,null,null,null]",
+      "since": "2026-12-31T11:19:55.067Z"
     },
     {
       "repo": "volan",
@@ -456,10 +454,10 @@
       "issue": 206,
       "title": "A valid token gets 503 quickly, not 401, while the keys of the sign-in are away",
       "kind": "same-file",
-      "reason": "same file as ticket #43: `services/garage/docs/requirements.md`",
+      "reason": "same file as PR #239: `services/garage/docs/requirements.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",null,43,null,null,null,null]",
-      "since": "2026-12-31T11:07:36.162Z"
+      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",239,null,null,null,null,null]",
+      "since": "2026-12-31T11:19:55.067Z"
     },
     {
       "repo": "volan",
@@ -476,7 +474,7 @@
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T11:00:35.090Z"
