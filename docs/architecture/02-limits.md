@@ -4,7 +4,7 @@ What we cannot choose, and what follows from it.
 
 | Limit | From | What follows |
 | --- | --- | --- |
-| Paid services are the last choice | Owner | Open software on one server; a free server of 2 cores (ARM) and 12 GB must be enough for everything, so images have to be built for ARM too; today the pipeline builds them only for x64 |
+| Paid services are the last choice | Owner | Open software on one server; a free server of 2 cores (ARM) and 12 GB must be enough for everything, so every image is published for ARM and for x64, under one address |
 | Personal data stays in the EU | Law | No foreign service gets positions, names or papers. Maps, routes and search run on our server |
 | The code is public | Owner | No real data anywhere outside the database |
 | The first phone is a Xiaomi with the Chinese system | Owner | Nothing may depend on the services of Google on the phone; background work needs settings the app explains |

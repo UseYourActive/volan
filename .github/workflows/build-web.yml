@@ -84,6 +84,19 @@ jobs:
           severity: HIGH,CRITICAL
           ignore-unfixed: true
           exit-code: '1'
+      - name: Let this machine run programs for ARM
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+        with:
+          image: docker.io/tonistiigi/binfmt:qemu-v10.2.3@sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0
+          platforms: arm64
+          cache-image: false
+      - name: The image for ARM starts
+        # The server is an ARM machine. Everything else is tested with the image for x64, from the same Dockerfile.
+        run: |
+          docker build --platform linux/arm64 --tag web-app:arm .
+          arm() { timeout 120 docker run --rm --platform linux/arm64 "$@"; }
+          arm --entrypoint uname web-app:arm -m | tee /dev/stderr | grep -qx aarch64
+          arm --entrypoint nginx web-app:arm -v
       - name: In a browser, with pictures of every page
         env:
           IMAGE_IS_BUILT: '1'
@@ -126,6 +139,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Let this machine run programs for ARM
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+        with:
+          image: docker.io/tonistiigi/binfmt:qemu-v10.2.3@sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0
+          platforms: arm64
+          cache-image: false # what is published is not built from files another run left
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
         with:
           cache-binary: false # what is published is not built from files another run left
@@ -136,13 +155,19 @@ jobs:
         run: |
           name="ghcr.io/${GITHUB_REPOSITORY,,}-web"
           echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
-          push() { docker buildx build --push --sbom=true --provenance=mode=max --metadata-file meta.json \
+          push() { docker buildx build --platform linux/amd64,linux/arm64 --push --sbom=true --provenance=mode=max --metadata-file meta.json \
             --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
             --label "org.opencontainers.image.revision=$GITHUB_SHA" --tag "$name:$GITHUB_SHA" .; }
           push || { sleep 20; push; } # the registry sometimes loses a layer; the second try takes the rest from the cache
           app="$(jq -er '."containerimage.digest"' meta.json)"
           { echo "name=$name"; echo "app=$app"; } >> "$GITHUB_OUTPUT"
           { echo "### Published"; echo; echo "- $name@$app"; } >> "$GITHUB_STEP_SUMMARY"
+      - name: The image is there for x64 and for ARM
+        env:
+          IMAGE: ${{ steps.publish.outputs.name }}@${{ steps.publish.outputs.app }}
+        run: |
+          raw="$(docker buildx imagetools inspect --raw "$IMAGE")" || { sleep 20; raw="$(docker buildx imagetools inspect --raw "$IMAGE")"; }
+          node ../tools/ci/platforms.mjs <<< "$raw"
       # GitHub signs for public repositories, and for private ones only with an Enterprise plan.
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         if: ${{ !github.event.repository.private }}
