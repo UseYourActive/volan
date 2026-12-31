@@ -1,6 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { crashesIn, googleServices, waitUntilReady, wrongWith } from './emulator.mjs';
+import { spawnSync } from 'node:child_process';
+import { closeSync, mkdtempSync, openSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { contentOf, crashesIn, googleServices, waitUntilReady, wrongWith } from './emulator.mjs';
 
 /** A clock that moves only while somebody waits. */
 function played({ readyAfter = Infinity, endsAfter = Infinity }) {
@@ -48,4 +52,17 @@ test('a run is good only when a test passed and nothing failed, whatever Gradle 
 test('from the log of the phone only the crash is shown', () => {
   const crash = '12-31 04:03:03.719  4035  4035 E AndroidRuntime: Caused by: java.lang.IllegalStateException: no';
   assert.deepEqual(crashesIn(`12-31 04:03:03.000  1  1 I ActivityManager: Start\n${crash}\n12-31 04:03:04.000  1  1 I AndroidRuntime: VM exiting`), [crash]);
+});
+
+test('what the emulator said last is read through the file it writes to', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'emulator-'));
+  const file = openSync(join(folder, 'said.txt'), 'a+');
+  try {
+    assert.equal(contentOf(file), '');
+    spawnSync(process.execPath, ['-e', 'console.log("first"); console.error("last")'], { stdio: ['ignore', file, file] });
+    assert.equal(contentOf(file), 'first\nlast\n');
+  } finally {
+    closeSync(file);
+    rmSync(folder, { recursive: true });
+  }
 });

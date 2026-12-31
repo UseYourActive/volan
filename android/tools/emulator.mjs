@@ -9,7 +9,7 @@
 //   test              the tests in src/androidTest, with the shrunk build
 //   crash             prints from the log of the phone why the app fell over
 import { spawn, spawnSync } from 'node:child_process';
-import { closeSync, existsSync, mkdirSync, openSync, readFileSync, rmSync } from 'node:fs';
+import { closeSync, existsSync, fstatSync, mkdirSync, openSync, readFileSync, readSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { collect } from '../../tools/ci/test-report.mjs';
@@ -105,6 +105,12 @@ async function install() {
   throw new Error(`${image} could not be downloaded in three tries.`);
 }
 
+/** All of an open file. From its beginning, because the emulator writes through the same descriptor and moves its place. */
+export function contentOf(file) {
+  const text = Buffer.alloc(fstatSync(file).size);
+  return text.toString('utf8', 0, readSync(file, text, 0, text.length, 0));
+}
+
 /** The emulator starts further programs, which would stay behind alone. */
 function endAll(emulator) {
   if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(emulator.pid), '/t', '/f']);
@@ -117,10 +123,9 @@ async function start() {
   rmSync(FOLDER, { recursive: true, force: true });
   mkdirSync(FOLDER, { recursive: true });
   must('Making the phone', call(script('avdmanager'), ['create', 'avd', '--name', NAME, '--package', image, '--device', device], { env: environment() }));
-  const out = openSync(OWN_LOG, 'a');
+  const out = openSync(OWN_LOG, 'a+');
   const emulator = spawn(sdk('emulator', 'emulator'), ['-avd', NAME, '-port', String(PORT), '-no-window', '-no-audio', '-no-boot-anim', '-no-snapshot',
     '-no-metrics', '-gpu', 'swiftshader', '-logcat', '*:V', '-logcat-output', PHONE_LOG], { env: environment(), detached: true, stdio: ['ignore', out, out] });
-  closeSync(out);
   let end = null;
   emulator.on('error', (error) => { end = error.message; });
   emulator.on('exit', (code, signal) => { end ??= signal ?? `exit ${code}`; });
@@ -133,9 +138,10 @@ async function start() {
     console.log(`The phone is ready after ${seconds} s.`);
   } catch (error) {
     if (end === null) endAll(emulator);
-    const last = readFileSync(OWN_LOG, 'utf8').trimEnd().split('\n').slice(-15).join('\n');
+    const last = contentOf(out).trimEnd().split('\n').slice(-15).join('\n');
     throw new Error(`${error.message} It said last:\n${last || '(nothing)'}`);
   } finally {
+    closeSync(out);
     emulator.unref();
   }
 }
