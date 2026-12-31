@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:13:12.280Z",
+  "at": "2026-12-31T04:13:57.754Z",
   "limit": null,
   "tickets": [
     {
@@ -704,11 +704,11 @@
       "repo": "volan",
       "issue": 159,
       "title": "[deps] jOOQ 3.20.3 to 3.20.21: take the patch releases and correct the pairing rule",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
+      "kind": "same-kind",
+      "reason": "no files named, and a backend-developer is already at work",
       "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T04:13:12.280Z"
+      "state": "[\"same-kind\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T04:13:57.754Z"
     }
   ]
 }
