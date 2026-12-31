@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { type AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, type ValidatorFn } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MatFormFieldModule } from '@angular/material/form-field';
+import { MAT_FORM_FIELD_DEFAULT_OPTIONS, MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import type { Car, CarDetails, Fuel } from '../../core/api/api';
@@ -50,6 +50,8 @@ const possibleYear: ValidatorFn = (field) => {
     Problem,
     ReactiveFormsModule,
   ],
+  // Inside an empty field a long name covers the list of the fuels, and on a small phone it is cut off
+  providers: [{ provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: { floatLabel: 'always' } }],
   templateUrl: './car-form.html',
   styleUrl: './car-form.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

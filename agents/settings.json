@@ -9,7 +9,7 @@
     "test-data": { "ci-ok": 10 },
     "business-service": { "ci-ok": 15, "build / test": 8, "build / outside": 12 },
     "web": { "ci-ok": 12 },
-    "project": { "ci-ok": 18, "build-android / app": 10, "build-android / emulator": 12 }
+    "project": { "ci-ok": 18, "build-android / app": 10, "build-android / emulator": 12, "build-web / outside": 10 }
   },
   "scorecardAccepted": {
     "CodeReviewID": "Agents review and merge; an approval by a person is not required.",

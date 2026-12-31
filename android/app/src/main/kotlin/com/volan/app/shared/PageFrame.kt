@@ -32,12 +32,14 @@ import com.volan.app.theme.Sizes
  * All of it scrolls, also the title: with large letters a fixed one would take half of the phone. A long list gives its
  * entries with `items`, so that only the visible ones are drawn.
  *
+ * @param above a line over the title that is no heading, such as the name of the app before somebody is signed in
  * @param onBack only where a page lies above this one; the page also hands it to `BackHandler` when the gesture has to do more
  */
 @Composable
 fun PageFrame(
     title: String,
     modifier: Modifier = Modifier,
+    above: String? = null,
     onBack: (() -> Unit)? = null,
     content: LazyListScope.() -> Unit,
 ) {
@@ -56,6 +58,9 @@ fun PageFrame(
                             Modifier.offset(x = -Sizes.Space1),
                         ) { Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back)) }
                     }
+                }
+                if (above != null) {
+                    item { Text(above, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleLarge) }
                 }
                 item { Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium) }
                 content()

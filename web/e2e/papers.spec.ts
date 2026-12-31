@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { looksRight, signIn, tabTo, test } from './pages';
+import { expectWholeNames, looksRight, signIn, tabTo, test } from './pages';
 
 const PAPERS = '**/garage/v1/cars/*/papers**';
 /** A browser reports every refused answer, and these tests ask for them. */
@@ -68,10 +68,11 @@ test('somebody adds, renews, corrects and deletes a paper, with the keyboard alo
   await page.keyboard.type('04042026'); // the same in every order of day and month
   await expect(page.getByLabel('First day')).toHaveValue('2026-04-04');
   await expect(page.getByLabel('Last day')).toHaveValue('2027-04-03');
-  await tabTo(page, page.getByLabel('Price in euro'));
+  await expectWholeNames(page);
+  await tabTo(page, page.getByRole('textbox', { name: 'Price in euro (optional)', exact: true }));
   await page.keyboard.type('250,00');
   await page.keyboard.press('Tab');
-  await expect(page.getByLabel('Note')).toBeFocused();
+  await expect(page.getByRole('textbox', { name: 'Note (optional)', exact: true })).toBeFocused();
   await page.keyboard.type('Paid in');
   await page.keyboard.press('Enter'); // a new line, nothing is sent
   await page.keyboard.type('two parts');
@@ -286,6 +287,9 @@ test('a car with a hundred and fifty papers in Bulgarian', async ({ page }) => {
   await expect(page.getByText('40 документа')).toBeVisible();
   await looksRight(page);
   await page.getByRole('link', { name: 'Поднови прегледа' }).click();
+  await expect(page.getByRole('textbox', { name: 'Цена в евро (по желание)', exact: true })).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Бележка (по желание)', exact: true })).toBeVisible();
+  await expectWholeNames(page);
   await page.getByLabel('Последен ден').fill('2026-12-01');
   await page.getByLabel('Цена в евро').fill('?');
   await page.getByRole('button', { name: 'Добави документа' }).click();

@@ -8,6 +8,8 @@ Each rule has a check that is answered with yes or no by looking. Whoever refuse
 
 `npm run pictures` makes a picture of every page for desktop, phone and dark mode. **Look at them before you hand in a change of a page.** Tests see that a button exists, not that it hangs over a text.
 
+The same command lets the detector of [Impeccable](https://github.com/pbakaus/impeccable) measure these pages. Too little contrast (D2.3), too small text (D3.1), too long lines (D3.3) and cards inside cards refuse a pull request; what else it finds is a hint in `test-results/pictures/design.md`. A single place that may break one of these rules is an exception in `tools/design/rules.mjs`, with the rule of this page that allows it; `data-impeccable-ignore` in a template is refused. How it works: [quality target](../../docs/quality/0002-design-detector.md).
+
 ## D1. Who uses it, and for what
 
 Fill this in first; everything below follows from it.
@@ -82,6 +84,7 @@ Fill this in first; everything below follows from it.
 - **D7.3** The button can always be pressed; pressing it shows what is missing and moves there. A button that is grey for an unknown reason helps nobody. *Check:* press it on an empty form.
 - **D7.4** Nothing typed is ever lost, also after a refusal, and in a form for something new also after the sign-in ran out. *Check:* the browser test `cars`, "a new car is there again after the sign-in ran out".
 - **D7.5** Enter sends the form. *Check:* the test with the keyboard.
+- **D7.6** A field that may stay empty says so in its name: "Number plate (optional)", never in the text below it. *Check:* send the empty form; is every field without "(optional)" refused?
 
 ## D8. Messages
 

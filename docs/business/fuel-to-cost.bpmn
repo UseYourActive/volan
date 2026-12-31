@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="definitions_b" targetNamespace="https://useyouractive.github.io/volan/business">
+<bpmn:collaboration id="C_b"><bpmn:participant id="Pool_b" name="From the pump to the cost per kilometre" processRef="Process_b"/></bpmn:collaboration>
+<bpmn:process id="Process_b" isExecutable="false">
+<bpmn:laneSet id="Lanes_b">
+<bpmn:lane id="Lane_Driver" name="Driver"><bpmn:flowNodeRef>s_b</bpmn:flowNodeRef><bpmn:flowNodeRef>q_b</bpmn:flowNodeRef><bpmn:flowNodeRef>p_b</bpmn:flowNodeRef><bpmn:flowNodeRef>f_b</bpmn:flowNodeRef><bpmn:flowNodeRef>t_b</bpmn:flowNodeRef></bpmn:lane>
+<bpmn:lane id="Lane_Phone" name="Phone"><bpmn:flowNodeRef>o_b</bpmn:flowNodeRef></bpmn:lane>
+<bpmn:lane id="Lane_Volan" name="Volan"><bpmn:flowNodeRef>v_b</bpmn:flowNodeRef><bpmn:flowNodeRef>w_b</bpmn:flowNodeRef><bpmn:flowNodeRef>x_b</bpmn:flowNodeRef><bpmn:flowNodeRef>e_b</bpmn:flowNodeRef></bpmn:lane>
+</bpmn:laneSet>
+<bpmn:startEvent id="s_b" name="Fuel bought"><bpmn:outgoing>F_s_q_b</bpmn:outgoing></bpmn:startEvent>
+<bpmn:exclusiveGateway id="q_b" name="Receipt at hand?"><bpmn:incoming>F_s_q_b</bpmn:incoming><bpmn:outgoing>F_q_t_b</bpmn:outgoing><bpmn:outgoing>F_q_p_b</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:task id="p_b" name="Photographs the receipt"><bpmn:incoming>F_q_p_b</bpmn:incoming><bpmn:outgoing>F_p_o_b</bpmn:outgoing></bpmn:task>
+<bpmn:task id="o_b" name="Reads litres, price and date"><bpmn:incoming>F_p_o_b</bpmn:incoming><bpmn:outgoing>F_o_f_b</bpmn:outgoing></bpmn:task>
+<bpmn:task id="f_b" name="Checks and confirms"><bpmn:incoming>F_o_f_b</bpmn:incoming><bpmn:outgoing>F_f_v_b</bpmn:outgoing></bpmn:task>
+<bpmn:task id="t_b" name="Types it in"><bpmn:incoming>F_q_t_b</bpmn:incoming><bpmn:outgoing>F_t_v_b</bpmn:outgoing></bpmn:task>
+<bpmn:task id="v_b" name="Saves the fill"><bpmn:incoming>F_t_v_b</bpmn:incoming><bpmn:incoming>F_f_v_b</bpmn:incoming><bpmn:outgoing>F_v_w_b</bpmn:outgoing></bpmn:task>
+<bpmn:task id="w_b" name="Works out the consumption"><bpmn:incoming>F_v_w_b</bpmn:incoming><bpmn:outgoing>F_w_x_b</bpmn:outgoing></bpmn:task>
+<bpmn:task id="x_b" name="Adds it to the cost per km"><bpmn:incoming>F_w_x_b</bpmn:incoming><bpmn:outgoing>F_x_e_b</bpmn:outgoing></bpmn:task>
+<bpmn:endEvent id="e_b" name="Cost known"><bpmn:incoming>F_x_e_b</bpmn:incoming></bpmn:endEvent>
+<bpmn:sequenceFlow id="F_s_q_b" sourceRef="s_b" targetRef="q_b"/>
+<bpmn:sequenceFlow id="F_q_t_b" name="No" sourceRef="q_b" targetRef="t_b"/>
+<bpmn:sequenceFlow id="F_q_p_b" name="Yes" sourceRef="q_b" targetRef="p_b"/>
+<bpmn:sequenceFlow id="F_p_o_b" sourceRef="p_b" targetRef="o_b"/>
+<bpmn:sequenceFlow id="F_o_f_b" sourceRef="o_b" targetRef="f_b"/>
+<bpmn:sequenceFlow id="F_t_v_b" sourceRef="t_b" targetRef="v_b"/>
+<bpmn:sequenceFlow id="F_f_v_b" sourceRef="f_b" targetRef="v_b"/>
+<bpmn:sequenceFlow id="F_v_w_b" sourceRef="v_b" targetRef="w_b"/>
+<bpmn:sequenceFlow id="F_w_x_b" sourceRef="w_b" targetRef="x_b"/>
+<bpmn:sequenceFlow id="F_x_e_b" sourceRef="x_b" targetRef="e_b"/>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="D_b"><bpmndi:BPMNPlane id="Plane_b" bpmnElement="C_b">
+<bpmndi:BPMNShape id="Pool_b_di" bpmnElement="Pool_b" isHorizontal="true"><dc:Bounds x="100" y="90" width="1480" height="440"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Lane_Driver_di" bpmnElement="Lane_Driver" isHorizontal="true"><dc:Bounds x="130" y="90" width="1450" height="220"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Lane_Phone_di" bpmnElement="Lane_Phone" isHorizontal="true"><dc:Bounds x="130" y="310" width="1450" height="110"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Lane_Volan_di" bpmnElement="Lane_Volan" isHorizontal="true"><dc:Bounds x="130" y="420" width="1450" height="110"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="s_b_di" bpmnElement="s_b"><dc:Bounds x="277" y="127" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="245" y="168" width="100" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="q_b_di" bpmnElement="q_b" isMarkerVisible="true"><dc:Bounds x="420" y="120" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="395" y="100" width="100" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="p_b_di" bpmnElement="p_b" bioc:fill="#FFFFFF" bioc:stroke="#5C6168" color:background-color="#FFFFFF" color:border-color="#5C6168"><dc:Bounds x="543" y="221" width="104" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="o_b_di" bpmnElement="o_b" bioc:fill="#FFFFFF" bioc:stroke="#5C6168" color:background-color="#FFFFFF" color:border-color="#5C6168"><dc:Bounds x="693" y="331" width="104" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="f_b_di" bpmnElement="f_b" bioc:fill="#FFFFFF" bioc:stroke="#5C6168" color:background-color="#FFFFFF" color:border-color="#5C6168"><dc:Bounds x="843" y="221" width="104" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t_b_di" bpmnElement="t_b" bioc:fill="#F7D9D0" bioc:stroke="#8F2409" color:background-color="#F7D9D0" color:border-color="#8F2409"><dc:Bounds x="693" y="111" width="104" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="v_b_di" bpmnElement="v_b" bioc:fill="#F7D9D0" bioc:stroke="#8F2409" color:background-color="#F7D9D0" color:border-color="#8F2409"><dc:Bounds x="993" y="441" width="104" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="w_b_di" bpmnElement="w_b" bioc:fill="#F7D9D0" bioc:stroke="#8F2409" color:background-color="#F7D9D0" color:border-color="#8F2409"><dc:Bounds x="1143" y="441" width="104" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="x_b_di" bpmnElement="x_b" bioc:fill="#FFFFFF" bioc:stroke="#111315" color:background-color="#FFFFFF" color:border-color="#111315"><dc:Bounds x="1293" y="441" width="104" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="e_b_di" bpmnElement="e_b"><dc:Bounds x="1477" y="457" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1445" y="498" width="100" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="F_s_q_b_di" bpmnElement="F_s_q_b"><di:waypoint x="313" y="145"/><di:waypoint x="420" y="145"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_q_t_b_di" bpmnElement="F_q_t_b"><di:waypoint x="470" y="145"/><di:waypoint x="693" y="145"/><bpmndi:BPMNLabel><dc:Bounds x="475" y="127" width="16" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_q_p_b_di" bpmnElement="F_q_p_b"><di:waypoint x="445" y="170"/><di:waypoint x="445" y="255"/><di:waypoint x="543" y="255"/><bpmndi:BPMNLabel><dc:Bounds x="450" y="174" width="23" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_p_o_b_di" bpmnElement="F_p_o_b"><di:waypoint x="647" y="255"/><di:waypoint x="673" y="255"/><di:waypoint x="673" y="365"/><di:waypoint x="693" y="365"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_o_f_b_di" bpmnElement="F_o_f_b"><di:waypoint x="797" y="365"/><di:waypoint x="823" y="365"/><di:waypoint x="823" y="255"/><di:waypoint x="843" y="255"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_t_v_b_di" bpmnElement="F_t_v_b"><di:waypoint x="797" y="145"/><di:waypoint x="973" y="145"/><di:waypoint x="973" y="475"/><di:waypoint x="993" y="475"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_f_v_b_di" bpmnElement="F_f_v_b"><di:waypoint x="947" y="255"/><di:waypoint x="973" y="255"/><di:waypoint x="973" y="475"/><di:waypoint x="993" y="475"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_v_w_b_di" bpmnElement="F_v_w_b"><di:waypoint x="1097" y="475"/><di:waypoint x="1143" y="475"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_w_x_b_di" bpmnElement="F_w_x_b"><di:waypoint x="1247" y="475"/><di:waypoint x="1293" y="475"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_x_e_b_di" bpmnElement="F_x_e_b"><di:waypoint x="1397" y="475"/><di:waypoint x="1477" y="475"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>

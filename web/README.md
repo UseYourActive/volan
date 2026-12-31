@@ -13,11 +13,11 @@ npm run lint         # types, style of the code, and that colours and texts are 
 npm test             # components
 npm run browser      # once: gets the browser of the tests
 npm run e2e          # the real image in a real browser, desktop and phone
-npm run pictures     # a picture of every page, in test-results/pictures
+npm run pictures     # a picture of every page, in test-results/pictures, and what the design detector measured there
 npm run icons        # after a change of public/icon.svg: the pictures for the home screen
 ```
 
-The sign-in asks who you are, without a password: Anna has many cars, Ben and Sam have none; everybody is a member. The same sign-in also serves the app: it sends people back to `com.volan.app:/signed-in` and `com.volan.app.test:/signed-in`, and with `offline_access` it gives a refresh token that works once. A restart ends these sessions.
+The sign-in asks who you are, without a password: Anna has many cars, Ben and Sam have none; everybody is a member. The same sign-in also serves the app: it sends people back to `com.volan.app:/signed-in`, to `com.volan.app.test:/signed-in` (the test build) and to `com.volan.app.shrunk:/signed-in` (the build for the emulator), and with `offline_access` it gives a refresh token that works once. A restart ends these sessions.
 
 With the real services: `node tools/local/cluster.mjs up` in the devtools.
 

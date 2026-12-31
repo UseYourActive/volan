@@ -7,13 +7,15 @@
 //                     question may take 20 seconds longer
 //   check             prints that the image has no services of Google, and fails when it has
 //   test [--offline]  the tests in src/androidTest, with the shrunk build; with --offline Gradle downloads nothing and
-//                     names the library that is missing in its cache
+//                     names the library that is missing in its cache. Meanwhile a played Volan runs on this computer
+//                     (played-volan.mjs), and the phone reaches it under the addresses of the laptop
 //   crash             prints from the log of the phone why the app fell over
 import { spawn, spawnSync } from 'node:child_process';
 import { closeSync, existsSync, fstatSync, mkdirSync, openSync, readFileSync, readSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { collect } from '../../tools/ci/test-report.mjs';
+import { play, PORTS } from './played-volan.mjs';
 
 const ANDROID = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FOLDER = join(ANDROID, 'build', 'emulator');
@@ -160,15 +162,27 @@ export function gradleArguments(options = []) {
   return ['--console=plain', ...options, 'connectedShrunkAndroidTest'];
 }
 
-function test(...options) {
+/** The ports of the phone that lead to the computer, and those they lead to. */
+export const reversed = (ports) => ports.map((port, i) => ['reverse', `tcp:${PORTS[i]}`, `tcp:${port}`]);
+
+async function test(...options) {
   const args = gradleArguments(options);
   rmSync(RESULTS, { recursive: true, force: true });
   const windows = process.platform === 'win32';
-  const result = spawnSync(windows ? 'gradlew.bat' : './gradlew', args,
-    { cwd: ANDROID, stdio: 'inherit', shell: windows, env: { ...process.env, ANDROID_SERIAL: SERIAL } });
+  const volan = await play([0, 0]);
+  let status;
+  try {
+    for (const way of reversed(volan.ports)) must('Leading the phone to this computer', adb(...way));
+    // Not spawnSync: this program has to answer the phone meanwhile
+    const gradle = spawn(windows ? 'gradlew.bat' : './gradlew', args,
+      { cwd: ANDROID, stdio: 'inherit', shell: windows, env: { ...process.env, ANDROID_SERIAL: SERIAL } });
+    status = await new Promise((done, failed) => { gradle.on('error', failed).on('exit', (code, signal) => done(signal ?? code)); });
+  } finally {
+    await volan.stop();
+  }
   const results = collect([RESULTS]);
   const wrong = wrongWith(results);
-  if (result.status !== 0) throw new Error(`Gradle stopped with ${result.status}. ${wrong ?? ''}`);
+  if (status !== 0) throw new Error(`Gradle stopped with ${status}. ${wrong ?? ''}`);
   if (wrong) throw new Error(wrong);
   console.log(`${results.tests.length} passed on the emulator: ${results.tests.map((t) => t.name).join(', ')}`);
 }
@@ -187,7 +201,7 @@ async function run() {
   await start();
   try {
     check();
-    test();
+    await test();
   } catch (error) {
     crash();
     throw error;

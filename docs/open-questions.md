@@ -7,4 +7,4 @@ Search first and write down where you looked. An answered question leaves this l
 | Q1 | How long are positions kept? | Privacy, disk | 12 months, then deleted | Owner | Plan of 2026-12-31 |
 | Q2 | How early are papers announced? | Reminders | 30, 7 and 1 days before | Owner | Plan of 2026-12-31 |
 | Q3 | Does an alert reach the phone reliably without the services of Google? | Alerts are the point of steps 2 and 5 | Two ways side by side, measured on the real phone | Step 2 | Reports of users only |
-| Q4 | How is a whole car with all its data deleted for good? | Privacy: name and plate are personal | It is kept until the owner of the server deletes it | Owner | Ticket #29, epic #1 and its tickets: #31 only archives |
+| Q4 | How is a whole car with all its data deleted for good, and how do other services hear of it ([decision 0007](decisions/0007-readers-fetch-events-over-http.md))? | Privacy: name and plate are personal | It is kept until the owner of the server deletes it | Owner | Ticket #29, epic #1 and its tickets: #31 only archives |

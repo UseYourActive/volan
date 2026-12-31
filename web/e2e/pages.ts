@@ -1,6 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Locator, type Page, test as base } from '@playwright/test';
 
+/** Pages that the design detector measures right now. Its own script tries a style that our policy refuses. */
+export const measured = new WeakSet<Page>();
+const REFUSED_STYLE = /^Applying inline style violates/;
+
 /** Every test fails when the browser reports an error, also one that nobody sees on the page. */
 export const test = base.extend<{ allowed: RegExp[] }>({
   allowed: [
@@ -9,6 +13,7 @@ export const test = base.extend<{ allowed: RegExp[] }>({
       const errors: string[] = [];
       page.on('pageerror', (error) => errors.push(error.message));
       page.on('console', (message) => {
+        if (measured.has(page) && REFUSED_STYLE.test(message.text())) return;
         if (message.type() === 'error') errors.push(message.text());
       });
       await use(allowed);
@@ -23,6 +28,16 @@ export async function signIn(page: Page, person: string, to = 'cars'): Promise<v
   await page.getByRole('button', { name: 'Sign in' }).click();
   await page.getByRole('link', { name: person }).click();
   await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
+}
+
+/** No name of a field ends in dots because it is too long for the field. */
+export async function expectWholeNames(page: Page): Promise<void> {
+  const names = page.locator('mat-form-field label');
+  await expect(names.first()).toBeVisible();
+  const cut = await names.evaluateAll((all) =>
+    all.filter((name) => name.scrollWidth > name.clientWidth).map((name) => name.textContent),
+  );
+  expect(cut, 'names that are cut off').toEqual([]);
 }
 
 /** Until the wanted thing has the focus, as somebody without a mouse does it. */

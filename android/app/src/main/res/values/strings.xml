@@ -35,4 +35,37 @@
         <item quantity="one">ended %d day ago</item>
         <item quantity="other">ended %d days ago</item>
     </plurals>
+
+    <!-- Signing in (signin/) -->
+    <!-- What the app proposes as address. Only the test build has one (src/debug) -->
+    <string name="signin_server_proposed" translatable="false" />
+    <string name="signin_server_title">Your server</string>
+    <string name="signin_server_help">Enter the address at which you open Volan in the browser.</string>
+    <string name="signin_server_label">Address of the server</string>
+    <string name="signin_server_example">For example https://volan.example.com</string>
+    <string name="signin_server_connect">Connect</string>
+    <string name="signin_server_looking">Looking for your Volan</string>
+    <string name="signin_server_empty">Enter the address of your Volan.</string>
+    <string name="signin_server_no_address">Write the whole address, for example https://volan.example.com.</string>
+    <string name="signin_server_not_safe">The address must begin with https://, so that nobody can read along.</string>
+    <string name="signin_server_no_volan">No Volan answers at this address. Check how it is written.</string>
+    <string name="signin_title">Welcome</string>
+    <string name="signin_invited">Volan is for invited people.</string>
+    <string name="signin_ready">Sign in to see your cars.</string>
+    <string name="signin_button">Sign in</string>
+    <string name="signin_another">Choose another account</string>
+    <string name="signin_opening">Opening the sign-in</string>
+    <string name="signin_running">Signing you in</string>
+    <string name="signin_closed">You were not signed in. You can choose another account and try again.</string>
+    <string name="signin_refused">This account is not invited. Choose another account, or ask the person who runs Volan to invite you.</string>
+    <string name="signin_failed">Signing in did not work. Please try it again.</string>
+    <string name="signin_no_browser">This phone has no browser. Install one, then sign in.</string>
+    <string name="signin_ended">You were signed out because the time was over. Sign in to go on.</string>
+    <string name="signin_server">Server: %1$s</string>
+    <string name="signin_other_server">Use another server</string>
+    <string name="signedin_title">You are signed in</string>
+    <string name="signout_button">Sign out</string>
+    <string name="signout_running">Signing out</string>
+    <string name="signout_done">You are signed out.</string>
+    <string name="signout_only_here">You are signed out on this phone. The server did not answer, so it may still list this sign-in for a while.</string>
 </resources>
