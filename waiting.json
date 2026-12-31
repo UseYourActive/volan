@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T00:37:29.551Z",
+  "at": "2026-12-31T00:38:12.236Z",
   "limit": null,
   "tickets": [
     {
@@ -36,11 +36,11 @@
       "repo": "volan",
       "issue": 28,
       "title": "Keep what was typed when the sign-in runs out",
-      "kind": "next",
-      "reason": "next: idea-judge starts for the idea judge",
+      "kind": "running",
+      "reason": "running: idea-judge",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"idea-judge\",\"run\"]",
-      "since": "2026-12-31T00:37:29.551Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"idea-judge\",null]",
+      "since": "2026-12-31T00:38:12.236Z"
     },
     {
       "repo": "volan",
