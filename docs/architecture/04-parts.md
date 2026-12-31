@@ -12,7 +12,8 @@ flowchart LR
   web & garage --> login[Sign-in]
   garage -. events .-> queue[[Events]]
   garage & gateway & web --> observe[OpenObserve]
-  android[Android app]
+  android[Android app] -- where is the sign-in --> gateway
+  android --> login
 ```
 
 | Part | Decides | Never |
