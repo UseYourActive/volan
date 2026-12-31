@@ -1,0 +1,36 @@
+{
+  "role": "twelve-factor-auditor",
+  "repo": "volan",
+  "issue": null,
+  "pr": null,
+  "reason": "scheduled",
+  "mode": "ideas",
+  "runId": 52874599287,
+  "attempt": 1,
+  "key": "plan",
+  "startedAt": "2026-12-31T00:57:02.000Z",
+  "finishedAt": "2026-12-31T01:02:48.347Z",
+  "durationMs": 346347,
+  "turns": 26,
+  "modelMs": 329411,
+  "tokens": {
+    "input": 20,
+    "output": 18620,
+    "cacheRead": 868139,
+    "cacheWrite": 133025,
+    "total": 1019804
+  },
+  "costUsd": 1.6104706000000002,
+  "model": "claude-opus-5-6",
+  "phasesMs": {
+    "preparation": 5000,
+    "reading": 331490,
+    "changing": 37241,
+    "checking": 2145,
+    "handingIn": 21216
+  },
+  "failedCommands": 1,
+  "repeatedCommands": 0,
+  "timelineEstimated": false,
+  "result": "done"
+}
