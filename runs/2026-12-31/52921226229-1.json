@@ -1,0 +1,36 @@
+{
+  "role": "ticket-writer",
+  "repo": "volan",
+  "issue": 191,
+  "pr": null,
+  "reason": "idea",
+  "mode": "tickets",
+  "runId": 52921226229,
+  "attempt": 1,
+  "key": "plan",
+  "startedAt": "2026-12-31T07:10:14.000Z",
+  "finishedAt": "2026-12-31T07:16:52.576Z",
+  "durationMs": 398576,
+  "turns": 20,
+  "modelMs": 372847,
+  "tokens": {
+    "input": 20,
+    "output": 12098,
+    "cacheRead": 567575,
+    "cacheWrite": 88576,
+    "total": 668269
+  },
+  "costUsd": 1.0643226,
+  "model": "claude-opus-5-6",
+  "phasesMs": {
+    "preparation": 10000,
+    "reading": 367786,
+    "changing": 108029,
+    "checking": 0,
+    "handingIn": 6344
+  },
+  "failedCommands": 0,
+  "repeatedCommands": 0,
+  "timelineEstimated": false,
+  "result": "done"
+}
