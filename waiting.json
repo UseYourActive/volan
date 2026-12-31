@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:31:05.384Z",
+  "at": "2026-12-31T17:32:11.552Z",
   "limit": null,
   "tickets": [
     {
@@ -298,11 +298,11 @@
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #55: `services/garage/assembly-kubernetes/base/deployment.yaml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T17:31:05.384Z"
+      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/base/deployment.yaml\",null,55,null,null,null,null]",
+      "since": "2026-12-31T17:32:11.552Z"
     },
     {
       "repo": "volan",
@@ -328,33 +328,31 @@
       "repo": "volan",
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #244: `web/e2e/frame.spec.ts`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T17:31:05.384Z"
+      "state": "[\"same-file\",null,\"web/e2e/frame.spec.ts\",null,244,null,null,null,null]",
+      "since": "2026-12-31T17:32:11.552Z"
     },
     {
       "repo": "volan",
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #315",
-      "also": [
-        "PR #315 is being changed"
-      ],
-      "state": "[\"running\",null,null,315,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T17:29:06.171Z"
+      "kind": "pr",
+      "reason": "PR #315 is approved and waits to be merged; 2 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,315,null,null,null,null,null]",
+      "since": "2026-12-31T17:32:11.552Z"
     },
     {
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #55: `services/garage/app/pom.xml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T17:31:05.384Z"
+      "state": "[\"same-file\",null,\"services/garage/app/pom.xml\",null,55,null,null,null,null]",
+      "since": "2026-12-31T17:32:11.552Z"
     },
     {
       "repo": "volan",
@@ -692,11 +690,11 @@
       "repo": "volan",
       "issue": 334,
       "title": "One car for several people",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T17:31:05.384Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T17:32:11.552Z"
     },
     {
       "repo": "volan",
@@ -742,11 +740,11 @@
       "repo": "volan",
       "issue": 341,
       "title": "The web client reads CSV files, with their days, numbers and leva",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T17:31:05.384Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T17:32:11.552Z"
     },
     {
       "repo": "volan",
