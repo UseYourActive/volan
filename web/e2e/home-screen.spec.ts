@@ -94,10 +94,16 @@ test('nothing to press or to read lies below the notch or the bar at the bottom'
       const main = document.querySelector('main');
       return main ? Math.max(...[...main.querySelectorAll('*')].map((e) => e.getBoundingClientRect().bottom)) : NaN;
     });
-    const height = await page.evaluate(() => innerHeight);
-    expect(last, `${what}: the end can be scrolled free of the bar`).toBeLessThanOrEqual(height - BOTTOM);
+    // The menu of a phone stands on the bar of the phone, and the page ends above both
+    const free = await page.evaluate((bottom) => {
+      const menu = document.querySelector('header .bar');
+      return menu && getComputedStyle(menu).position === 'fixed'
+        ? menu.getBoundingClientRect().top
+        : innerHeight - bottom;
+    }, BOTTOM);
+    expect(last, `${what}: the end can be scrolled free of the bar`).toBeLessThanOrEqual(free);
     await page.evaluate(() => scrollTo(0, 0));
-    const first = await page.getByRole('link', { name: 'volan' }).boundingBox();
+    const first = await page.getByRole('banner').locator('a, select').first().boundingBox();
     expect(first?.y, `${what}: the header begins below the notch`).toBeGreaterThanOrEqual(TOP);
   };
 

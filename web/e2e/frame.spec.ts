@@ -4,7 +4,7 @@ import { chooseLanguage, looksRight, signIn, tabTo, test } from './pages';
 test('a visitor is asked to sign in, and an address inside is kept', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveURL(/\/app\/(cars)?$/);
-  await expect(page.getByText('Sign in to see your cars.')).toBeVisible();
+  await expect(page.getByText('Volan is for invited people.')).toBeVisible();
   await looksRight(page);
 
   await signIn(page, 'Anna', 'cars/new');
@@ -36,7 +36,7 @@ test('whoever signs in at the start page lands on their cars, with the keyboard 
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Add a car' })).toBeVisible();
 
-  await tabTo(page, page.getByRole('link', { name: 'volan' }));
+  await tabTo(page, page.getByRole('link', { name: 'Volan' }));
   await page.keyboard.press('Enter');
   await expect(page.getByText('20 cars')).toBeVisible();
   expect(new URL(page.url()).pathname).toBe('/app/cars');

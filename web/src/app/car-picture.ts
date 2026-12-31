@@ -7,7 +7,10 @@ import { CAR } from './shared/car-shape';
   template: `
     <svg viewBox="30 30 860 334" aria-hidden="true">
       <path class="ground" d="M30 361H890" />
-      <path class="dark" d="M150 250H860V300H150Z" />
+      <path
+        class="dark"
+        d="M151 300V292A89 89 0 0 1 329 292V300ZM681 300V288A89 89 0 0 1 859 288V300ZM320 286H690V302H320Z"
+      />
       <path class="body" [attr.d]="car.body" />
       <path class="low" d="M322 268L686 262L682 288L328 296Z" />
       <path
@@ -18,7 +21,7 @@ import { CAR } from './shared/car-shape';
       <path class="between" [attr.d]="car.pillars" />
       <path class="edge" [attr.d]="car.doors" />
       <path class="edge" d="M354 124C330 140 280 152 226 160" />
-      <path class="handle" d="M510 200H556M704 197H750" />
+      <path class="handle" d="M510 200H556M666 198H712" />
       <path class="mirror" d="M396 137C392 120 404 112 424 113C436 114 438 124 434 137Z" />
       <path class="lamp" d="M66 196C86 184 112 176 142 171C140 184 122 196 72 206Z" />
       <path class="dark" d="M50 236L104 232C108 246 104 256 96 262L52 264Z" />

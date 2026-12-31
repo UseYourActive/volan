@@ -26,7 +26,7 @@ describe('App', () => {
   };
 
   it.each<[SignInState, string]>([
-    ['signed-out', 'Sign in to see your cars.'],
+    ['signed-out', 'Volan is for invited people.'],
     ['failed', 'Signing in did not work.'],
     ['refused', 'This account is not invited.'],
     ['ended', 'You were not signed in. You can choose another account'],
@@ -35,8 +35,10 @@ describe('App', () => {
     expect(show(state).page.textContent).toContain(text);
   });
 
-  it('says to a visitor that Volan is for invited people', () => {
-    expect(show('signed-out').page.textContent).toContain('Volan is for invited people.');
+  it('has the language to choose with and without a sign-in', () => {
+    expect(show('signed-in').page.querySelectorAll('select')).toHaveLength(1);
+    TestBed.resetTestingModule();
+    expect(show('signed-out').page.querySelectorAll('select')).toHaveLength(1);
   });
 
   it('names the provider on the button only where there is one', () => {
@@ -102,7 +104,7 @@ describe('App', () => {
     fixture.detectChanges();
     const links = [...page.querySelectorAll('a')].map((a) => [a.textContent.trim(), a.getAttribute('href')]);
     expect(links).toEqual([
-      ['volan', '/cars'],
+      ['Volan', '/cars'],
       [title, '/cars'],
     ]);
   });

@@ -57,6 +57,11 @@ svg {
   overflow-wrap: anywhere;
 }
 
+/* Its words stand below the other ones, not its invisible edge */
+.leave {
+  margin-inline-start: calc(-1.5 * var(--space-1));
+}
+
 @media (width >= 840px) {
   :host {
     flex: none;
@@ -105,10 +110,6 @@ svg {
     padding: 0;
     border: 0;
     overflow: visible;
-  }
-
-  .leave {
-    margin-inline-start: calc(-1 * var(--space-1));
   }
 }
 

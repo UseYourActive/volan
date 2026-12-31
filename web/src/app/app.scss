@@ -28,6 +28,7 @@ main {
       flex: 1;
       min-width: 0;
       max-width: var(--widest);
+      padding-block-start: calc(var(--space-3) + var(--covered-top));
       /* The menu already keeps away from the notch on this side */
       padding-inline-start: var(--space-4);
     }
