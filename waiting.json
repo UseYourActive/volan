@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T15:06:29.578Z",
+  "at": "2026-12-31T15:08:24.439Z",
   "limit": null,
   "tickets": [
     {
@@ -96,11 +96,14 @@
       "repo": "volan",
       "issue": 70,
       "title": "Sign in from the app through the browser of the phone",
-      "kind": "pr",
-      "reason": "PR #284 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,284,null,null,null,null,null]",
-      "since": "2026-12-31T15:02:15.455Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"next\",null,null,284,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T15:08:24.439Z"
     },
     {
       "repo": "volan",
@@ -398,13 +401,11 @@
       "repo": "volan",
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #276",
-      "also": [
-        "PR #276 is being changed"
-      ],
-      "state": "[\"running\",null,null,276,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T15:06:29.578Z"
+      "kind": "pr",
+      "reason": "PR #276 is approved and waits to be merged; 5 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,276,null,null,null,null,null]",
+      "since": "2026-12-31T15:08:24.439Z"
     },
     {
       "repo": "volan",
