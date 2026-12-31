@@ -1,20 +1,20 @@
 {
-  "at": "2026-12-31T04:11:11.084Z",
+  "at": "2026-12-31T04:12:04.735Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 29,
       "title": "Add a car and see it in the list",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: examiner on PR #148",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,148,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T04:11:11.084Z"
+      "state": "[\"running\",null,null,148,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T04:12:04.735Z"
     },
     {
       "repo": "volan",
@@ -260,11 +260,11 @@
       "repo": "volan",
       "issue": 63,
       "title": "The app starts on an emulator in the checks",
-      "kind": "pr",
-      "reason": "PR #157 waits for its checks",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run to repair failed checks",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,157,null,null,null,null,null]",
-      "since": "2026-12-31T04:11:11.084Z"
+      "state": "[\"no-free-place\",null,null,157,null,null,null,null,null]",
+      "since": "2026-12-31T04:12:04.735Z"
     },
     {
       "repo": "volan",
@@ -615,7 +615,7 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T03:59:36.907Z"
@@ -645,7 +645,7 @@
       "issue": 145,
       "title": "Maven waits longer when Maven Central refuses a download",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T03:59:36.907Z"
