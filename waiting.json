@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T11:44:35.812Z",
+  "at": "2026-12-31T11:45:22.762Z",
   "limit": null,
   "tickets": [
     {
@@ -24,23 +24,13 @@
     },
     {
       "repo": "volan",
-      "issue": 43,
-      "title": "Papers of a car in the service",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T11:44:35.812Z"
-    },
-    {
-      "repo": "volan",
       "issue": 44,
       "title": "Pages for the papers of a car",
-      "kind": "waits-for",
-      "reason": "waits for ticket #43",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[43],null,null,null]",
-      "since": "2026-12-31T08:07:54.951Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T11:45:22.762Z"
     },
     {
       "repo": "volan",
@@ -107,10 +97,10 @@
       "issue": 52,
       "title": "What a car costs: totals and cost per kilometre in the service",
       "kind": "waits-for",
-      "reason": "waits for ticket #43, #50",
+      "reason": "waits for ticket #50",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[43,50],null,null,null]",
-      "since": "2026-12-31T11:00:35.090Z"
+      "state": "[\"waits-for\",null,null,null,null,[50],null,null,null]",
+      "since": "2026-12-31T11:45:22.762Z"
     },
     {
       "repo": "volan",
@@ -127,10 +117,10 @@
       "issue": 55,
       "title": "Attachments: keep a photo or PDF of a paper or bill",
       "kind": "waits-for",
-      "reason": "waits for ticket #43, #50",
+      "reason": "waits for ticket #50",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[43,50],null,null,null]",
-      "since": "2026-12-31T11:00:35.090Z"
+      "state": "[\"waits-for\",null,null,null,null,[50],null,null,null]",
+      "since": "2026-12-31T11:45:22.762Z"
     },
     {
       "repo": "volan",
@@ -199,10 +189,10 @@
       "issue": 73,
       "title": "Papers of a car in the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #72, #43",
+      "reason": "waits for ticket #72",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[72,43],null,null,null]",
-      "since": "2026-12-31T00:47:54.114Z"
+      "state": "[\"waits-for\",null,null,null,null,[72],null,null,null]",
+      "since": "2026-12-31T11:45:22.762Z"
     },
     {
       "repo": "volan",
