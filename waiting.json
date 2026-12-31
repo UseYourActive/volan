@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T02:56:47.266Z",
+  "at": "2026-12-31T02:57:44.402Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 29,
       "title": "Add a car and see it in the list",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T02:56:47.266Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T02:57:44.402Z"
     },
     {
       "repo": "volan",
@@ -527,10 +527,10 @@
       "issue": 94,
       "title": "[deps] Keep @types/node at 24 in web while Node 24.15 is supported",
       "kind": "same-file",
-      "reason": "same file as PR #140: `agents/held-updates.json`",
+      "reason": "same file as ticket #62: `.github/dependabot.yml`",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",140,null,null,null,null,null]",
-      "since": "2026-12-31T02:50:19.592Z"
+      "state": "[\"same-file\",null,\".github/dependabot.yml\",null,62,null,null,null,null]",
+      "since": "2026-12-31T02:57:44.402Z"
     },
     {
       "repo": "volan",
@@ -596,43 +596,23 @@
     },
     {
       "repo": "volan",
-      "issue": 119,
-      "title": "Use Quarkus 3.40.2.1, the security patch of the line we already use (io.quarkus.platform:quarkus-maven-plugin)",
+      "issue": 123,
+      "title": "Maven downloads in the pipelines survive a 429 of Maven Central",
       "kind": "running",
       "reason": "running: ticket-writer",
       "also": [],
       "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T02:56:47.266Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 120,
-      "title": "[deps] Update WireMock and the Maven plugins, keep jOOQ at 3.20.3 until quarkus-jooq follows",
-      "kind": "pr",
-      "reason": "PR #140 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,140,null,null,null,null,null]",
-      "since": "2026-12-31T02:56:47.266Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 123,
-      "title": "Maven downloads in the pipelines survive a 429 of Maven Central",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
-      "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T02:16:19.024Z"
+      "since": "2026-12-31T02:57:44.402Z"
     },
     {
       "repo": "volan",
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "same-file",
-      "reason": "same file as PR #140: `agents/held-updates.json`",
+      "reason": "same file as ticket #29: `tools/local/cluster.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",140,null,null,null,null,null]",
-      "since": "2026-12-31T02:50:19.592Z"
+      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",null,29,null,null,null,null]",
+      "since": "2026-12-31T02:57:44.402Z"
     },
     {
       "repo": "volan",
@@ -659,20 +639,20 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "same-file",
-      "reason": "same file as PR #140: `agents/held-updates.json`",
+      "reason": "same file as ticket #62: `tools/ci/changed-parts.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",140,null,null,null,null,null]",
-      "since": "2026-12-31T02:50:19.592Z"
+      "state": "[\"same-file\",null,\"tools/ci/changed-parts.mjs\",null,62,null,null,null,null]",
+      "since": "2026-12-31T02:57:44.402Z"
     },
     {
       "repo": "volan",
       "issue": 135,
       "title": "[deps] Keep jOOQ at 3.20.3 until quarkus-jooq moves (update to 3.20.21)",
       "kind": "same-file",
-      "reason": "same file as PR #140: `agents/held-updates.json`",
+      "reason": "same file as ticket #62: `.github/dependabot.yml`",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",140,null,null,null,null,null]",
-      "since": "2026-12-31T02:50:19.592Z"
+      "state": "[\"same-file\",null,\".github/dependabot.yml\",null,62,null,null,null,null]",
+      "since": "2026-12-31T02:57:44.402Z"
     },
     {
       "repo": "volan",
