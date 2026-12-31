@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 import {
-  ADMINISTRATOR, administratorJob, changed, chosenSignIn, endOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets, markOf, placeOf,
-  providerDuring, providerIn, rememberedOf, repositories, signInFiles, signInOf, standIns, tight, unready, unwell, without,
+  ADMINISTRATOR, administratorJob, changed, chosenSignIn, clientSecrets, clientValues, endOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets,
+  markOf, placeOf, providerDuring, providerIn, rememberedOf, repositories, signInFiles, signInOf, standIns, tight, unready, unwell, without,
 } from './plan.mjs';
 import { giveValues } from '../../gitops/tools/sign-in/values.mjs';
 
@@ -68,7 +69,7 @@ test('every image of the surroundings has a fixed version', () => {
 test('the tests, the compose files and the cluster use the same PostgreSQL', () => {
   // An update from outside changes only the compose file, and then the tests prove nothing about what runs.
   const root = new URL('../../', import.meta.url);
-  const files = execFileSync('git', ['ls-files', '-z', '--', '*.yaml', '*.yml', '*.properties'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
+  const files = execFileSync('git', ['ls-files', '-z', '-co', '--exclude-standard', '--', '*.yaml', '*.yml', '*.properties'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
   const places = files.flatMap((f) => [...readFileSync(new URL(f, root), 'utf8').matchAll(/(?:image: |image-name=)(postgres:\S+)/g)].map((m) => ({ f, image: m[1] })));
   assert.ok(places.some(({ f }) => f === 'tools/local/manifests/postgres.yaml'));
   assert.equal(new Set(places.map(({ image }) => image)).size, 1, places.map(({ f, image }) => `${f}: ${image}`).join('\n'));
@@ -138,7 +139,7 @@ test('the file decides who the provider is, and every other secret stays', () =>
   const chance = chances();
   const first = keycloakSecrets({}, null, chance);
   assert.deepEqual([first.played, first.first], [true, true]);
-  assert.equal(new Set([first.secrets['sign-in-db'].password, first.secrets['sign-in-invitations']['client-secret'], first.secrets['sign-in-google']['client-secret']]).size, 3);
+  assert.equal(new Set([first.secrets['sign-in-db'].password, first.secrets['sign-in-invitations']['client-secret'], first.secrets['sign-in-trips']['client-secret'], first.secrets['sign-in-google']['client-secret']]).size, 4);
   assert.deepEqual(keycloakSecrets(first.secrets, null, chance), { ...first, first: false });
 
   const added = keycloakSecrets(first.secrets, GOOGLE, chance);
@@ -167,7 +168,32 @@ test('the values are handed over only when Keycloak has others, or nobody knows 
   for (const other of [{ ...GOOGLE, id: 'other' }, { ...GOOGLE, secret: 'other' }, null]) assert.equal(handsOver(keycloakSecrets(added.secrets, other, chance), real), true, JSON.stringify(other));
   const invitations = { ...added.secrets, 'sign-in-invitations': { 'client-secret': 'other' } };
   assert.equal(handsOver(keycloakSecrets(invitations, GOOGLE, chance), real), true, 'another secret of invitations');
+  const trips = { ...added.secrets, 'sign-in-trips': { 'client-secret': 'other' } };
+  assert.equal(handsOver(keycloakSecrets(trips, GOOGLE, chance), real), true, 'another secret of trips');
   assert.match(real, /^[0-9a-f]{64}$/); // and so none of the values
+});
+
+test('a cluster from before the client trips gets its secret once, and hands it over once', () => {
+  const chance = chances();
+  const { 'sign-in-trips': trips, ...before } = keycloakSecrets({}, null, chance).secrets;
+  // The mark as it was made then: without the secret of trips
+  const mark = createHash('sha256').update(JSON.stringify([true, before['sign-in-google']['client-id'], before['sign-in-google']['client-secret'], before['sign-in-invitations']['client-secret']])).digest('hex');
+  const next = keycloakSecrets(before, null, chance);
+  assert.equal(next.first, false);
+  assert.ok(next.secrets['sign-in-trips']['client-secret']);
+  assert.notEqual(next.secrets['sign-in-trips']['client-secret'], trips['client-secret']);
+  assert.deepEqual({ ...next.secrets, 'sign-in-trips': undefined }, { ...before, 'sign-in-trips': undefined });
+  assert.equal(handsOver(next, mark), true);
+  const further = keycloakSecrets(next.secrets, null, chance);
+  assert.deepEqual(further.secrets, next.secrets);
+  assert.equal(handsOver(further, markOf(next)), false);
+});
+
+test('each client is handed its own secret, and none of them reaches the screen', () => {
+  const { secrets } = keycloakSecrets({}, GOOGLE, chances());
+  const [invite, trips] = ['sign-in-invitations', 'sign-in-trips'].map((name) => secrets[name]['client-secret']);
+  assert.deepEqual(clientValues(secrets), { google: GOOGLE, invite, readers: { trips } });
+  assert.deepEqual(new Set(clientSecrets(secrets)), new Set([GOOGLE.secret, invite, trips]));
 });
 
 /** What of the deployment `sign-in` the Job takes, as the cluster gives it. */
@@ -243,7 +269,7 @@ test('when a run broke off after the sessions ended, the next one says that ever
     if (pathname.endsWith('/instances')) provider = JSON.parse(body);
     return answer(204);
   };
-  const give = () => giveValues({ at: 'http://sign-in', admin: { id: 'temporary', secret: 'made-up' }, google: GOOGLE, invite: 'made-up', realm, ask });
+  const give = () => giveValues({ at: 'http://sign-in', admin: { id: 'temporary', secret: 'made-up' }, google: GOOGLE, invite: 'made-up', readers: {}, realm, ask });
   const first = keycloakSecrets({}, null, chances());
   let last = rememberedOf(first).provider;
   last = providerDuring(last, false);
