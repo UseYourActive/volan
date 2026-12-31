@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T00:38:12.236Z",
+  "at": "2026-12-31T00:39:13.457Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 8,
       "title": "Idea: the Android app",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T00:20:57.450Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T00:39:13.457Z"
     },
     {
       "repo": "volan",
@@ -36,11 +36,11 @@
       "repo": "volan",
       "issue": 28,
       "title": "Keep what was typed when the sign-in runs out",
-      "kind": "running",
-      "reason": "running: idea-judge",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"idea-judge\",null]",
-      "since": "2026-12-31T00:38:12.236Z"
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:39:13.457Z"
     },
     {
       "repo": "volan",
