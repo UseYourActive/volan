@@ -211,7 +211,7 @@ async function surroundings(all, { jwks }, signIn) {
   // YAML first: when a text begins with JSON, kubectl takes all of it for JSON
   await apply([readFileSync(join(here, 'manifests/postgres.yaml'), 'utf8'), readFileSync(join(here, 'manifests/outside.yaml'), 'utf8').replace(`${NAME}-local-git:1`, GIT), ...maps, ...played.map((p) => JSON.stringify(p))].join('\n---\n'));
   if (signIn.kind === 'played') {
-    await kubectl(['-n', `${NAME}-local`, 'delete', 'deployment,service', 'sign-in', '--ignore-not-found']); // Keycloak has the same door; its database stays
+    await kubectl(['-n', `${NAME}-local`, 'delete', 'deployment/sign-in', 'service/sign-in', 'service/sign-in-browser', '--ignore-not-found']); // Keycloak has the same door; its database stays
     if (web) await playedSignIn(web, { door: 'signIn', issuer: signIn.issuer });
   }
   if (before && before !== mark) await kubectl(['-n', `${NAME}-local`, 'rollout', 'restart', 'deployment/stand-ins']); // it reads its files only at the start
