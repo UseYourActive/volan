@@ -5,6 +5,7 @@
 // The first two run until you stop them. The whole project with the real services: tools/local/cluster.mjs in the devtools.
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { generateKeyPairSync } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { createServer, request as call } from 'node:http';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -43,6 +44,28 @@ function front(services, reports) {
   });
 }
 
+const TENTATIVE = 0x40;
+const DUPLICATE = 0x08; // stays tentative for ever, so nobody waits for it
+/** Whether Linux still checks a new address of the network, from the text of /proc/net/if_inet6. */
+export const networkIsChanging = (addresses) => addresses.split('\n').some((line) => {
+  const flags = parseInt(line.trim().split(/\s+/)[4], 16);
+  return (flags & TENTATIVE) !== 0 && (flags & DUPLICATE) === 0;
+});
+
+/**
+ * A new container gets its address about two seconds after it answers. In that moment Chromium drops every request that
+ * waits for a connection (ERR_NETWORK_CHANGED), and the page stays empty. Other systems than Linux have no such file.
+ */
+export async function untilNetworkIsCalm({ read = () => readFileSync('/proc/net/if_inet6', 'utf8'), pause = 100, tries = 100 } = {}) {
+  for (let i = 0; i < tries; i++) {
+    let addresses;
+    try { addresses = read(); } catch { return true; }
+    if (!networkIsChanging(addresses)) return true;
+    await new Promise((r) => setTimeout(r, pause));
+  }
+  return false;
+}
+
 const stop = () => spawnSync('docker', ['rm', '--force', NAME], { stdio: 'ignore' });
 
 async function up(command) {
@@ -51,9 +74,10 @@ async function up(command) {
   const reports = [];
   login({ key, address: `http://127.0.0.1:${PORTS.login}` }).listen(PORTS.login, '127.0.0.1');
   // The image reaches it over the network of Docker, so not only on 127.0.0.1
-  front({ '/garage/': garage() }, reports).listen(PORTS.front);
+  const open = () => front({ '/garage/': garage() }, reports).listen(PORTS.front);
 
   if (command === 'dev') {
+    open();
     const child = spawn(process.execPath, [join(root, 'node_modules/@angular/cli/bin/ng.js'), 'serve'], { cwd: root, stdio: 'inherit' });
     child.on('exit', (code) => process.exit(code ?? 1));
     return;
@@ -73,6 +97,8 @@ async function up(command) {
     }
     await new Promise((r) => setTimeout(r, 500));
   }
+  if (!(await untilNetworkIsCalm())) console.error('The network still changes after 10 seconds: a browser may drop requests');
+  open(); // last, because Playwright starts the browser as soon as this address answers
   console.log(`Ready: http://127.0.0.1:${PORTS.front}/app/`);
 }
 

@@ -18,7 +18,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PARTS } from '../orchestrator/settings.mjs';
 import {
-  ADMINISTRATOR, administratorJob, changed, chosenSignIn, clientSecrets, clientValues, endOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets,
+  ADMINISTRATOR, administratorJob, appIn, changed, chosenSignIn, clientSecrets, clientValues, endOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets,
   providerDuring, providerIn, rememberedOf, repositories, runsHere, signInFiles, signInOf, standIns, tight, unready, unwell, without,
 } from './plan.mjs';
 import { isHere, neighbours, oldCopies } from './repositories.mjs';
@@ -288,7 +288,7 @@ async function handOver(wanted, last, { namespace, address, realm }) {
       await new Promise((r) => setTimeout(r, 1000));
     }
     await remember({ provider: providerDuring(last, wanted.played) });
-    said = await giveValues({ at: address, admin, realm, ...clientValues(wanted.secrets) });
+    said = await giveValues({ at: address, admin, realm, ...clientValues(wanted) });
   } catch (error) {
     await clear().catch((also) => { throw new Error(`${error.message}\n${also.message}`); });
     throw error;
@@ -302,12 +302,12 @@ async function keycloak(all, signIn, google) {
   const [gitops, web] = ['gitops', 'web'].map((kind) => all.find((r) => r.kind === kind));
   const namespace = `${NAME}-local`;
   // From the folder, not from the copy: these programs read files of the parts next to them
-  const [{ played: withPlayed }, { signingKey }] = await Promise.all(['gitops/tools/sign-in/try.mjs', 'api-gateway/tools/gateway/build.mjs'].map((f) => import(pathToFileURL(join(root, f)))));
+  const [{ played: withPlayed, settingsOf }, { appOf }, { signingKey }] = await Promise.all(['gitops/tools/sign-in/try.mjs', 'gitops/tools/sign-in/values.mjs', 'api-gateway/tools/gateway/build.mjs'].map((f) => import(pathToFileURL(join(root, f)))));
   const there = JSON.parse(await kubectl(['-n', namespace, 'get', 'secrets', '-o', 'json'])).items;
   const known = Object.fromEntries(there.map(({ metadata, data = {} }) => [metadata.name, Object.fromEntries(Object.entries(data).map(([k, v]) => [k, Buffer.from(v, 'base64').toString('utf8')]))]));
   // Argo CD brings this one later. Another password until then would leave Keycloak and its database with two different ones
   const database = JSON.parse(readFileSync(join(gitops.folder, 'secrets/local.json'), 'utf8'))[`${namespace}/sign-in-db`];
-  const wanted = keycloakSecrets({ ...(database && { 'sign-in-db': database }), ...known }, google, () => randomBytes(24).toString('base64url'));
+  const wanted = { ...appIn((name) => readFileSync(join(gitops.copy, name), 'utf8'), { appOf, settingsOf }), ...keycloakSecrets({ ...(database && { 'sign-in-db': database }), ...known }, google, () => randomBytes(24).toString('base64url')) };
   const { secrets, played } = wanted;
   hidden.push(...clientSecrets(secrets));
   if (!database) hidden.push(secrets['sign-in-db'].password); // the one of gitops is public, and an ordinary word

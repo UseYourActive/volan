@@ -8,6 +8,19 @@ export function today(): string {
   return write(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
 }
 
+const inBulgaria = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Sofia',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
+/** The day it is in Bulgaria now: the latest one the service takes for an expense. */
+export function todayInBulgaria(): string {
+  const parts = inBulgaria.formatToParts(new Date());
+  return (['year', 'month', 'day'] as const).map((type) => parts.find((p) => p.type === type)?.value).join('-');
+}
+
 /** Only the years the service takes. A field for a day passes through others while somebody types the year. */
 export const hasPossibleYear = (day: string): boolean => /^(19|[2-9]\d)\d{2}-/.test(day);
 

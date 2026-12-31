@@ -19,7 +19,7 @@ Open this when the checks of your pull request failed. `ci-ok` only sums up the 
 | `sonarqube` | The quality gate: a finding, copied lines or untested code among what you changed ([the limits](../../docs/quality/0001-new-code-passes-the-quality-gate-of-sonarqube.md)) | open the link at the end of the step; repair the code or add the test |
 | `gate-guard` | Fewer tests, a skipped test, a lower limit, a removed job | put back what was removed |
 | Everything within a minute | The pull request no longer fits a newer `main` | `git fetch origin main && git merge FETCH_HEAD` |
-| "Could not transfer", HTTP 429, "Failed to download action" | An outage, not your change | nothing to repair; say so in the summary |
+| "Could not transfer", HTTP 429, "Failed to download action" | An outage, not your change | nothing to repair; run that build here, and say so in the summary. `gh run rerun` is refused to a builder: the next commit, or merging a newer `main`, starts the checks again |
 
 ## Commands
 

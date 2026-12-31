@@ -60,5 +60,20 @@ export const routes: Routes = [
     title: title((t) => t.editFill.title),
     loadComponent: () => import('./features/fuel/edit-fill-page'),
   },
+  {
+    path: 'cars/:carId/expenses',
+    title: title((t) => t.expenses.title),
+    loadComponent: () => import('./features/expenses/expenses-page'),
+  },
+  {
+    path: 'cars/:carId/expenses/new',
+    title: title((t) => t.newExpense.title),
+    loadComponent: () => import('./features/expenses/new-expense-page'),
+  },
+  {
+    path: 'cars/:carId/expenses/:expenseId',
+    title: title((t) => t.editExpense.title),
+    loadComponent: () => import('./features/expenses/edit-expense-page'),
+  },
   { path: '**', title: title((t) => t.app.notFound), loadComponent: () => import('./shared/not-found-page') },
 ];

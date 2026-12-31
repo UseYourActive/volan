@@ -7,6 +7,7 @@ import com.volan.garage.bm.car.entity.CarDetailsDO;
 import com.volan.garage.bm.car.entity.CarPageDO;
 import com.volan.garage.bm.car.entity.CarRequestDO;
 import jakarta.enterprise.context.ApplicationScoped;
+import java.util.List;
 import java.util.UUID;
 
 /** The only door to cars. */
@@ -58,5 +59,12 @@ public class CarBF {
   public CarPageDO list(
       final String ownerId, final boolean archived, final Long after, final int size) {
     return access.findPage(ownerId, archived, after, size);
+  }
+
+  /**
+   * For features that look at all cars of a person at once. Newest first, without archived ones.
+   */
+  public List<CarBE> listInUse(final String ownerId) {
+    return access.findInUse(ownerId);
   }
 }

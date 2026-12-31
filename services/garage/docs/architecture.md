@@ -6,9 +6,11 @@ A car belongs to the claim `sub` of the token, because a name or an address can 
 
 An archived car keeps everything but is read only until its owner brings it back. Whatever changes something of a car asks `CarBF.getForChange` in its own transaction: it refuses an archived car, and keeps the car from being archived until the transaction ends.
 
-A fill says what went into a car, when and at how many kilometres. Its consumption is never stored: every answer calculates it from the fills of the car (`FillConsumptionBA`), so changing one shows in the later ones at once. For that a page reads all fills up to it in one query; a car has some hundreds in its life. Changes of the fills of one car wait for each other through `CarBF.getForChange`, so the kilometres still fit when they are written. Fills are told to no other service. Whether a day is in the future is decided by the calendar of the setting `fills.time-zone`, Bulgaria.
+A fill says what went into a car, when and at how many kilometres. Its consumption is never stored: every answer calculates it from the fills of the car (`FillConsumptionBA`), so changing one shows in the later ones at once. For that a page reads all fills up to it in one query; a car has some hundreds in its life. Changes of the fills of one car wait for each other through `CarBF.getForChange`, so the kilometres still fit when they are written. Fills are told to no other service. Whether a day is in the future is decided by the calendar of the setting `fills.time-zone`. It is `GARAGE_TIME_ZONE`, Bulgaria in every environment, and all other settings for a calendar take its value.
 
 A paper says from which day to which a car is insured, inspected, has a vignette or has its tax paid; for tax the last day is the last one to pay. Of each kind the one that ends last is current (`PaperCurrentBA`), the others are history. That is never stored either: every answer finds it out from all papers of the car, which a page reads in one query, so changing or deleting one shows at once. Current says nothing about today: a current paper can have ended, or not have begun. What only one kind has, such as the insurer or the result of an inspection, is a small record of its own in `PaperDetailsDO` and a few columns of the same table that are empty for the others; `PaperKindBA` refuses what belongs to another kind. A failed inspection ends on the day it was done, so it never becomes current while a good one ends later. The kind of a paper never changes. Papers are told to no other service.
+
+What ends next over all cars of a person (`GET /garage/v1/deadlines`) takes two queries, however many cars there are: `CarBF.listInUse` gives the cars, and the database finds the current paper of each kind of each of them (`PaperAccessBA.findCurrent`, the same rule as `PaperCurrentBA`). `PaperDeadlinesBA` puts them in order, counts the days left by the calendar of `papers.time-zone`, and names the kinds of which a car has no paper. At most 100 papers are in the answer, but every car in use.
 
 Before a paper is saved, a client can ask for its days and, for a vignette, its price (`ProposalBF`). They follow from the kind, a chosen day and one or two choices, by rules that stand only here, one class for each; [paper-rules](paper-rules.md) has their sources and says which class to change. Nothing of it is stored, and saving a paper does not compare it with a proposal. Only the inspection looks at the car, at its year. `proposals.time-zone` says whose calendar decides whether the discount of the tax is over. The names of insurers (`InsurerBF`) only help with typing: a paper takes any other one.
 
@@ -66,7 +68,7 @@ sequenceDiagram
 | `assembly-kubernetes` | How it runs in a cluster |
 | `localdeployment` | How it runs on one computer |
 | `test-base` | What the tests from outside share |
-| `api-garage-v1-test` | The contract for cars, fills, papers, expenses, costs, proposals for papers, insurers, makes and models, and the smoke test, against a running service |
+| `api-garage-v1-test` | The contract for cars, fills, papers, what ends next, expenses, costs, proposals for papers, insurers, makes and models, and the smoke test, against a running service |
 | `system-integration-test` | Whole scenarios, and what happens when a part is away |
 | `load-test` | The speed target |
 
