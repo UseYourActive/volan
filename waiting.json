@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T19:30:25.251Z",
+  "at": "2026-12-31T19:32:48.141Z",
   "limit": null,
   "tickets": [
     {
@@ -340,13 +340,11 @@
       "repo": "volan",
       "issue": 244,
       "title": "Stay signed in when the access token ends, also after the page slept",
-      "kind": "running",
-      "reason": "running: ui-tester on PR #386",
-      "also": [
-        "PR #386 is being changed"
-      ],
-      "state": "[\"running\",null,null,386,null,null,null,\"ui-tester\",null]",
-      "since": "2026-12-31T19:16:51.004Z"
+      "kind": "next",
+      "reason": "next: frontend-developer starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,386,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T19:32:48.141Z"
     },
     {
       "repo": "volan",
@@ -382,11 +380,11 @@
       "repo": "volan",
       "issue": 293,
       "title": "The service proposes the days and the price of a paper from the rules in force",
-      "kind": "pr",
-      "reason": "PR #392 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,392,null,null,null,null,null]",
-      "since": "2026-12-31T19:22:45.812Z"
+      "state": "[\"next\",null,null,392,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T19:32:48.141Z"
     },
     {
       "repo": "volan",
