@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T23:41:00.177Z",
+  "at": "2026-12-31T23:42:01.416Z",
   "limit": null,
   "tickets": [
     {
@@ -791,12 +791,12 @@
       "issue": 412,
       "title": "Page: what ends next, over all cars",
       "kind": "running",
-      "reason": "running: designer on PR #427",
+      "reason": "running: ui-tester on PR #427",
       "also": [
         "PR #427 is being changed"
       ],
-      "state": "[\"running\",null,null,427,null,null,null,\"designer\",null]",
-      "since": "2026-12-31T23:39:30.074Z"
+      "state": "[\"running\",null,null,427,null,null,null,\"ui-tester\",null]",
+      "since": "2026-12-31T23:42:01.416Z"
     },
     {
       "repo": "volan",
@@ -812,11 +812,11 @@
       "repo": "volan",
       "issue": 440,
       "title": "The agents get the rules of our Angular version and can measure a slow page",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to start",
+      "kind": "running",
+      "reason": "running: platform-engineer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T23:41:00.177Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T23:42:01.416Z"
     },
     {
       "repo": "volan",
@@ -832,31 +832,31 @@
       "repo": "volan",
       "issue": 442,
       "title": "Trial: agents for the app look things up with the Android command line",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to start",
+      "kind": "running",
+      "reason": "running: platform-engineer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T23:41:00.177Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T23:42:01.416Z"
     },
     {
       "repo": "volan",
       "issue": 443,
       "title": "A database script that could block the running service is refused",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to start",
+      "kind": "running",
+      "reason": "running: platform-engineer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T23:41:00.177Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T23:42:01.416Z"
     },
     {
       "repo": "volan",
       "issue": 444,
       "title": "The speed of our pages is measured in every pull request of the client",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to start",
+      "kind": "running",
+      "reason": "running: platform-engineer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T23:41:00.177Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T23:42:01.416Z"
     }
   ]
 }
