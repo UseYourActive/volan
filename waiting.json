@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:01:17.109Z",
+  "at": "2026-12-31T10:02:03.407Z",
   "limit": null,
   "tickets": [
     {
@@ -41,7 +41,7 @@
       "kind": "running",
       "reason": "running: code-reviewer on PR #211",
       "also": [
-        "PR #211 is being changed"
+        "PR #211 is approved and waits to be merged; 2 tickets wait for its files"
       ],
       "state": "[\"running\",null,null,211,null,null,null,\"code-reviewer\",null]",
       "since": "2026-12-31T10:00:32.438Z"
@@ -443,10 +443,10 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T10:01:17.109Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T10:02:03.407Z"
     },
     {
       "repo": "volan",
