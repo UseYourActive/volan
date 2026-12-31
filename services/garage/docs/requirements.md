@@ -22,6 +22,6 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | What | Why it is kept | Until when |
 | --- | --- | --- |
 | Name and number plate of a car | Its owner recognises it by them in the list. The plate may be left out | Until the owner of the server deletes the car; a better way is [question Q4](../../../docs/open-questions.md) |
-| Whose car it is: the claim `sub` of the token, never a name or an address | Only this person may see it | As long as the car |
+| Whose car it is: the claim `sub` of the token, never a name or an address | Only this person may see it | As long as the car; the copy in the event `CarAdded` stays in the outbox until 7 days after it was sent, also when the car is deleted before |
 
 Before you add one, ask: can I imagine the test? If not, the sentence is not finished.

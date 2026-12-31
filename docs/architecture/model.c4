@@ -12,6 +12,9 @@ specification {
 }
 
 model {
+  member = person 'Member' {
+    description 'Adds cars and sees their own'
+  }
   customer = person 'Customer' {
     description 'Places, sees and cancels orders'
   }
@@ -32,7 +35,7 @@ model {
       description 'The one address: routes, first check of the token, limits'
       metadata { repository 'volan-api-gateway' }
     }
-    orders = service 'Orders' {
+    orders = service 'Orders and cars' {
       technology 'Java, Quarkus'
       description 'Keeps the cars of people; places, shows and cancels orders'
       metadata { repository 'volan-garage' }
@@ -66,6 +69,7 @@ model {
     description 'Sends parcels'
   }
 
+  member -> volan.web 'Adds and sees cars'
   customer -> volan.web 'Orders'
   support -> volan.web 'Looks up orders'
   volan.web -> login 'Leads people to it, gets a token'
@@ -89,11 +93,11 @@ model {
 views {
   view index {
     title 'Who uses it, and what is around it'
-    include customer, support, volan, login, catalog, shipping
+    include member, customer, support, volan, login, catalog, shipping
   }
   view services of volan {
     title 'The services'
-    include customer, support, volan.*, login, catalog, shipping
+    include member, customer, support, volan.*, login, catalog, shipping
     exclude volan.web -> volan.orders
   }
   dynamic view placing {

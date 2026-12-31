@@ -4,7 +4,8 @@ View `services` of the [model](model.c4).
 
 ```mermaid
 flowchart LR
-  person([Customer]) --> gateway[API gateway]
+  member([Member]) --> gateway[API gateway]
+  customer([Customer of the example]) --> gateway
   gateway -- /app --> web[Web client]
   gateway -- /garage and /orders --> orders[Orders and cars]
   orders --> db[(Orders database)]
