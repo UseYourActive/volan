@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T16:33:52.749Z",
+  "at": "2026-12-31T16:34:42.784Z",
   "limit": null,
   "tickets": [
     {
@@ -351,7 +351,7 @@
       "kind": "running",
       "reason": "running: security-reviewer on PR #315",
       "also": [
-        "PR #315 is being changed"
+        "PR #315 is approved and waits to be merged; 2 tickets wait for its files"
       ],
       "state": "[\"running\",null,null,315,null,null,null,\"security-reviewer\",null]",
       "since": "2026-12-31T16:33:07.869Z"
@@ -410,14 +410,14 @@
       "repo": "volan",
       "issue": 285,
       "title": "Lists of car makes and models in the service",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for a review",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"no-free-place\",null,null,309,null,null,null,null,null]",
-      "since": "2026-12-31T16:33:52.749Z"
+      "state": "[\"next\",null,null,309,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T16:34:42.784Z"
     },
     {
       "repo": "volan",
