@@ -26,4 +26,6 @@ flowchart LR
 
 A service owns its data. Another one gets it through the contract or an event, never from the database.
 
+The garage holds all business code so far, in parts that reach each other only through their boundaries. When most features are built it is split into several services; the plan stands in [epic #355](https://github.com/UseYourActive/volan/issues/355). Until then nothing may join the tables of two parts.
+
 `node tools/site/compare.mjs` compares the model with the repositories; the devtools do it once a day.
