@@ -1,26 +1,16 @@
 {
-  "at": "2026-12-31T08:50:39.776Z",
+  "at": "2026-12-31T08:52:13.674Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
-      "issue": 33,
-      "title": "Test the running service with cars",
-      "kind": "pr",
-      "reason": "PR #204 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,204,null,null,null,null,null]",
-      "since": "2026-12-31T08:45:08.534Z"
-    },
-    {
-      "repo": "volan",
       "issue": 35,
       "title": "Remove the example order",
-      "kind": "waits-for",
-      "reason": "waits for ticket #33",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[33],null,null,null]",
-      "since": "2026-12-31T08:07:54.951Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T08:52:13.674Z"
     },
     {
       "repo": "volan",
@@ -46,11 +36,11 @@
       "repo": "volan",
       "issue": 41,
       "title": "Start the whole project with Keycloak",
-      "kind": "running",
-      "reason": "running: platform-engineer",
+      "kind": "pr",
+      "reason": "PR #211 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T08:07:54.951Z"
+      "state": "[\"pr\",\"checks\",null,211,null,null,null,null,null]",
+      "since": "2026-12-31T08:52:13.674Z"
     },
     {
       "repo": "volan",
@@ -66,11 +56,11 @@
       "repo": "volan",
       "issue": 43,
       "title": "Papers of a car in the service",
-      "kind": "same-file",
-      "reason": "same file as PR #204: `services/garage/agents/playbooks/rest-endpoint.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/agents/playbooks/rest-endpoint.md\",204,null,null,null,null,null]",
-      "since": "2026-12-31T08:07:11.928Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T08:52:13.674Z"
     },
     {
       "repo": "volan",
@@ -116,11 +106,11 @@
       "repo": "volan",
       "issue": 48,
       "title": "Fuel and consumption in the service",
-      "kind": "same-file",
-      "reason": "same file as PR #204: `services/garage/docs/requirements.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",204,null,null,null,null,null]",
-      "since": "2026-12-31T08:07:11.928Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T08:52:13.674Z"
     },
     {
       "repo": "volan",
@@ -136,11 +126,11 @@
       "repo": "volan",
       "issue": 50,
       "title": "Expenses and service history in the service",
-      "kind": "same-file",
-      "reason": "same file as PR #204: `services/garage/docs/requirements.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",204,null,null,null,null,null]",
-      "since": "2026-12-31T08:07:11.928Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T08:52:13.674Z"
     },
     {
       "repo": "volan",
@@ -197,14 +187,13 @@
       "issue": 57,
       "title": "Install the client on the home screen",
       "kind": "running",
-      "reason": "running: examiner on PR #209",
+      "reason": "running: security-reviewer on PR #209",
       "also": [
-        "no free place for its next run for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,209,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T08:50:39.776Z"
+      "state": "[\"running\",null,null,209,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T08:52:13.674Z"
     },
     {
       "repo": "volan",
@@ -473,10 +462,10 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "same-file",
-      "reason": "same file as ticket #41: `tools/local/plan.test.mjs`",
+      "reason": "same file as PR #211: `tools/local/plan.test.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/local/plan.test.mjs\",null,41,null,null,null,null]",
-      "since": "2026-12-31T08:07:11.928Z"
+      "state": "[\"same-file\",null,\"tools/local/plan.test.mjs\",211,null,null,null,null,null]",
+      "since": "2026-12-31T08:52:13.674Z"
     },
     {
       "repo": "volan",
@@ -492,21 +481,21 @@
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "same-file",
-      "reason": "same file as PR #204: `services/garage/docs/quality/0001-answers-within-200-ms.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/docs/quality/0001-answers-within-200-ms.md\",204,null,null,null,null,null]",
-      "since": "2026-12-31T08:07:11.928Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T08:52:13.674Z"
     },
     {
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
-      "kind": "same-file",
-      "reason": "same file as PR #204: `services/garage/system-integration-test/src/test/java/com/volan/garage/test/OutageTest.java`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/system-integration-test/src/test/java/com/volan/garage/test/OutageTest.java\",204,null,null,null,null,null]",
-      "since": "2026-12-31T08:07:11.928Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T08:52:13.674Z"
     },
     {
       "repo": "volan",
@@ -543,20 +532,20 @@
       "issue": 196,
       "title": "No address of a blocked person in the log of Keycloak",
       "kind": "same-file",
-      "reason": "same file as ticket #41: `gitops/sign-in/base/settings.env`",
+      "reason": "same file as PR #211: `gitops/tools/sign-in/sign-in.test.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"gitops/sign-in/base/settings.env\",null,41,null,null,null,null]",
-      "since": "2026-12-31T07:56:37.712Z"
+      "state": "[\"same-file\",null,\"gitops/tools/sign-in/sign-in.test.mjs\",211,null,null,null,null,null]",
+      "since": "2026-12-31T08:52:13.674Z"
     },
     {
       "repo": "volan",
       "issue": 206,
       "title": "A valid token gets 503 quickly, not 401, while the keys of the sign-in are away",
-      "kind": "waits-for",
-      "reason": "waits for ticket #33",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[33],null,null,null]",
-      "since": "2026-12-31T08:15:36.359Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T08:52:13.674Z"
     },
     {
       "repo": "volan",
