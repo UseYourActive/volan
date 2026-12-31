@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T03:18:11.382Z",
+  "at": "2026-12-31T03:19:00.004Z",
   "limit": null,
   "tickets": [
     {
@@ -612,11 +612,11 @@
       "repo": "volan",
       "issue": 127,
       "title": "Somebody who is refused stays on the page of Keycloak: correct #40, or lead them back to the client",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T03:18:11.382Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T03:19:00.004Z"
     },
     {
       "repo": "volan",
