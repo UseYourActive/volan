@@ -1,11 +1,12 @@
 # The sign-in of this computer, for a browser: it asks who you are and wants no password. Its program comes from the repository web.
+# With Keycloak it plays Google, one port further.
 apiVersion: v1
 kind: Service
 metadata: { name: sign-in, namespace: outside }
 spec:
   type: LoadBalancer
   selector: { app: sign-in }
-  ports: [{ port: 8004 }]
+  ports: [{ name: browser, port: PORT_OF_THE_BROWSER, targetPort: 8004 }]
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -25,7 +26,7 @@ spec:
             - { name: PORT, value: "8004" }
             - { name: KEY, value: /key/private-key.pem }
             - { name: ADDRESS, value: ADDRESS_OF_THE_BROWSER }
-            - { name: ISSUER, value: "https://local-identity" }
+            - { name: ISSUER, value: ISSUER_OF_THE_TOKENS }
             - { name: AUDIENCE, value: volan }
           readinessProbe: { httpGet: { path: /keys, port: 8004 }, periodSeconds: 2 }
           resources: { requests: { cpu: 10m, memory: 48Mi }, limits: { memory: 128Mi } }

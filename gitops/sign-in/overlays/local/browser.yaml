@@ -1,0 +1,9 @@
+# The door to your computer. It is a service of its own: every port of a LoadBalancer is taken on the machine, and port 80 there
+# belongs to the gateway.
+apiVersion: v1
+kind: Service
+metadata: { name: sign-in-browser }
+spec:
+  type: LoadBalancer
+  selector: { app: sign-in }
+  ports: [{ name: browser, port: 8004, targetPort: http }]

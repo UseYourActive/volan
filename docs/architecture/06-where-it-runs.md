@@ -9,6 +9,19 @@
 
 Every environment runs the same images and differs only in the files of its overlay. What runs is what stands in `gitops`; Argo CD makes the cluster the same within minutes. So going back is: revert the pull request there.
 
+## Your computer
+
+Until step 3 of the [goals](01-goals.md) this is the only place where Volan runs ([why](../decisions/0006-one-free-server.md)). `cluster.mjs` makes copies of the folders, writes into them what only this computer has, and lets Argo CD read them. The repository itself does not change.
+
+| | Without an option | `up --sign-in keycloak` |
+| --- | --- | --- |
+| Who signs in | Whoever chooses a made-up person | Only invited people |
+| At http://127.0.0.1:8004 | `login.mjs` of the client | Keycloak from `gitops/sign-in`, with a database of its own in the same PostgreSQL |
+| Who confirms the person | Nobody | Google with the values in `.local/google.json`; without them `login.mjs`, at port 8005 |
+| Key the gateway knows | The one in `.local/cluster` | The one Keycloak made at its first start |
+
+The gateway knows one key and one issuer at a time, so a token of the other sign-in is refused. PostgreSQL has a disk that stays when its pod goes and when the cluster stops; `down` deletes it. There is no backup yet. The steps: [run Volan with the real sign-in](../how-to/run-with-the-real-sign-in.md).
+
 ## How the app reaches a phone
 
 The Android app runs in none of these places. It is a file in each release on GitHub, and the person [installs it](../how-to/install-the-app.md):

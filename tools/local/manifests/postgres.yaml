@@ -1,3 +1,12 @@
+# The disk stays when the pod goes and when the cluster stops; only `cluster.mjs down` deletes it. Another main version of
+# PostgreSQL cannot read it.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: postgres, namespace: data }
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: { requests: { storage: 5Gi } }
+---
 apiVersion: v1
 kind: Service
 metadata: { name: postgres, namespace: data }
@@ -34,6 +43,6 @@ spec:
       # One script per service: the init.sql of its folder localdeployment.
       volumes:
         - { name: init, configMap: { name: postgres-init } }
-        - { name: data, emptyDir: {} }
+        - { name: data, persistentVolumeClaim: { claimName: postgres } }
         - { name: run, emptyDir: {} }
         - { name: tmp, emptyDir: {} }

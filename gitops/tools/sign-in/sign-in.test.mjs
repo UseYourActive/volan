@@ -157,3 +157,9 @@ test('Kubernetes starts it without root, with files it cannot change and at most
   assert.equal(limits.length, 2);
   assert.ok(limits.every((mb) => mb <= 1024), limits.join());
 });
+
+test('on this computer the sign-in takes only its own port, not port 80 of the gateway', () => {
+  const yaml = execFileSync('kubectl', ['kustomize', `${root}sign-in/overlays/local`], { encoding: 'utf8' });
+  const outside = yaml.split(/^---$/m).filter((d) => /^kind: Service$/m.test(d) && /^ {2}type: LoadBalancer$/m.test(d));
+  assert.deepEqual(outside.flatMap((d) => [...d.matchAll(/^ +(?:- )?port: (\d+)$/gm)].map((m) => m[1])), ['8004']);
+});

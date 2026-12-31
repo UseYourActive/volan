@@ -1,6 +1,7 @@
 // The whole project on this computer: Kubernetes with Argo CD, all services with the state of your folders (also what is
 // not committed), the gateway, a database, an AWS, and OpenObserve.
 //   node tools/local/cluster.mjs up            starts everything, or brings a running cluster to the state of your folders
+//   node tools/local/cluster.mjs up --sign-in keycloak   the same with the real sign-in; "played" goes back. It is remembered
 //   node tools/local/cluster.mjs test          the tests of all services through the gateway, and whether measuring and alarms work
 //   node tools/local/cluster.mjs fill 200      that many made-up cars; the member with the most is called anna
 //   node tools/local/cluster.mjs status        what runs, and what does not
@@ -10,13 +11,13 @@
 // missing is left out.
 // Needs Docker with about 5 GB of free memory, kubectl, Java and Maven, and for the client Node 24.15 or newer. The first start loads about 3 GB.
 import { spawn, spawnSync } from 'node:child_process';
-import { createHash, createPrivateKey, createPublicKey, generateKeyPairSync, sign } from 'node:crypto';
+import { createHash, createPrivateKey, createPublicKey, generateKeyPairSync, randomBytes, sign } from 'node:crypto';
 import { chmodSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statfsSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PARTS } from '../orchestrator/settings.mjs';
-import { changed, repositories, runsHere, standIns, tight, unready, unwell } from './plan.mjs';
+import { changed, chosenSignIn, googleOf, keycloakDatabase, keycloakSecrets, repositories, runsHere, signInFiles, signInOf, standIns, tight, unready, unwell, without } from './plan.mjs';
 import { isHere, neighbours, oldCopies } from './repositories.mjs';
 
 const NAME = 'volan';
@@ -24,9 +25,22 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../..');
 const work = join(root, '.local', 'cluster');
 const KEY = join(work, 'private-key.pem');
+/** Which sign-in was chosen. It goes with the cluster. */
+const CHOICE = join(work, 'sign-in');
+const GOOGLE = join(root, '.local/google.json');
 const FIRST = Number(process.env.LOCAL_PORT ?? 8000);
-export const PORTS = { gateway: [FIRST, 80], argocd: [FIRST + 1, 8001], openobserve: [FIRST + 2, 8002], aws: [FIRST + 3, 4566], signIn: [FIRST + 4, 8004] };
-const SIGN_IN = `http://127.0.0.1:${FIRST + 4}`;
+export const PORTS = { gateway: [FIRST, 80], argocd: [FIRST + 1, 8001], openobserve: [FIRST + 2, 8002], aws: [FIRST + 3, 4566], signIn: [FIRST + 4, 8004], provider: [FIRST + 5, 8005] };
+const at = (door) => `http://127.0.0.1:${PORTS[door][0]}`;
+/** The text of a file, or undefined when it is not there. Asking first whether it is there would leave a moment in which that changes. */
+const textOf = (path) => {
+  try { return readFileSync(path, 'utf8'); } catch (error) {
+    if (error.code === 'ENOENT') return undefined;
+    throw error;
+  }
+};
+const remembered = () => textOf(CHOICE)?.trim();
+/** Values that never reach the screen, also not inside the message of another program. */
+const hidden = [];
 const K3S = 'rancher/k3s:v1.37.4-k3s1@sha256:df13d70f3ae9f8b4fc60516ef6c78d6f7da7367e41016611ed9a7f2e9b804f9a';
 const K3D = {
   version: 'v5.9.0',
@@ -82,7 +96,7 @@ async function k3d() {
 }
 
 /** The key with which tokens are signed on this computer. It never leaves .local. */
-function signIn() {
+function ownKey() {
   if (!existsSync(KEY)) {
     mkdirSync(work, { recursive: true });
     writeFileSync(KEY, generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey.export({ type: 'pkcs8', format: 'pem' }), { mode: 0o600 });
@@ -186,7 +200,7 @@ const list = (folder, pattern) => (existsSync(folder) ? readdirSync(folder).filt
 const configMap = (namespace, name, data) => JSON.stringify({ apiVersion: 'v1', kind: 'ConfigMap', metadata: { namespace, name }, data });
 
 /** The surroundings: what a cloud or somebody else would run. */
-async function surroundings(all, { jwks }) {
+async function surroundings(all, { jwks }, signIn) {
   const services = all.filter((r) => r.kind === 'business-service');
   const init = Object.fromEntries(services.map((s) => [`${s.short}.sql`, join(s.folder, 'localdeployment/init.sql')]).filter(([, f]) => existsSync(f)).map(([n, f]) => [n, readFileSync(f, 'utf8')]));
   const mappings = Object.fromEntries(services.flatMap((s) => list(join(s.folder, 'localdeployment/stand-ins/mappings'), /\.json$/)
@@ -203,21 +217,63 @@ async function surroundings(all, { jwks }) {
   const before = await kubectl(['get', 'namespace', 'outside', '-o', 'jsonpath={.metadata.annotations.settings}']);
   // YAML first: when a text begins with JSON, kubectl takes all of it for JSON
   await apply([readFileSync(join(here, 'manifests/postgres.yaml'), 'utf8'), readFileSync(join(here, 'manifests/outside.yaml'), 'utf8').replace(`${NAME}-local-git:1`, GIT), ...maps, ...played.map((p) => JSON.stringify(p))].join('\n---\n'));
-  if (web) await signInOfTheBrowser(web);
+  if (signIn.kind === 'played') {
+    await kubectl(['-n', `${NAME}-local`, 'delete', 'deployment/sign-in', 'service/sign-in', 'service/sign-in-browser', '--ignore-not-found']); // Keycloak has the same door; its database stays
+    if (web) await playedSignIn(web, { door: 'signIn', issuer: signIn.issuer });
+  }
   if (before && before !== mark) await kubectl(['-n', `${NAME}-local`, 'rollout', 'restart', 'deployment/stand-ins']); // it reads its files only at the start
   await kubectl(['annotate', 'namespace', 'outside', `settings=${mark}`, '--overwrite']);
   // Said here by name: without the database a service only says that it does not start
   await Promise.all([['data', 'postgres'], ['outside', 'aws'], [`${NAME}-local`, 'stand-ins']].map(([namespace, name]) => kubectl(['-n', namespace, 'rollout', 'status', `deployment/${name}`, '--timeout=300s'])));
 }
 
-/** Tokens for the client: it asks a page where a person chooses who to be. */
-async function signInOfTheBrowser(web) {
+/** A page where a person chooses who to be: the sign-in itself, or Google for Keycloak. */
+async function playedSignIn(web, { door, issuer }) {
   const program = readFileSync(join(web.folder, 'localdeployment/stand-ins/login.mjs'), 'utf8');
   const key = { apiVersion: 'v1', kind: 'Secret', metadata: { namespace: 'outside', name: 'sign-in-key' }, stringData: { 'private-key.pem': readFileSync(KEY, 'utf8') } };
   const settings = createHash('sha256').update(program + key.stringData['private-key.pem']).digest('hex').slice(0, 12); // a changed program starts anew
-  const manifest = readFileSync(join(here, 'manifests/sign-in.yaml'), 'utf8').replace('SETTINGS', `"${settings}"`).replace('ADDRESS_OF_THE_BROWSER', SIGN_IN);
+  const manifest = readFileSync(join(here, 'manifests/sign-in.yaml'), 'utf8').replace('SETTINGS', `"${settings}"`)
+    .replace('PORT_OF_THE_BROWSER', PORTS[door][1]).replace('ADDRESS_OF_THE_BROWSER', at(door)).replace('ISSUER_OF_THE_TOKENS', issuer);
   await apply([manifest, configMap('outside', 'sign-in', { 'login.mjs': program }), JSON.stringify(key)].join('\n---\n'));
   await kubectl(['-n', 'outside', 'rollout', 'status', 'deployment/sign-in', '--timeout=180s']);
+}
+
+/** The real sign-in, from the files of gitops. @returns the public key that signs its tokens */
+async function keycloak(all, signIn) {
+  const [gitops, web] = ['gitops', 'web'].map((kind) => all.find((r) => r.kind === kind));
+  const namespace = `${NAME}-local`;
+  // From the folder, not from the copy: these programs read files of the parts next to them
+  const [{ played: withPlayed }, { signingKey }] = await Promise.all(['gitops/tools/sign-in/try.mjs', 'api-gateway/tools/gateway/build.mjs'].map((f) => import(pathToFileURL(join(root, f)))));
+  const there = JSON.parse(await kubectl(['-n', namespace, 'get', 'secrets', '-o', 'json'])).items;
+  const known = Object.fromEntries(there.map(({ metadata, data = {} }) => [metadata.name, Object.fromEntries(Object.entries(data).map(([k, v]) => [k, Buffer.from(v, 'base64').toString('utf8')]))]));
+  const file = textOf(GOOGLE);
+  const google = file === undefined ? null : googleOf(file);
+  const { secrets, played, late } = keycloakSecrets(known, google, () => randomBytes(24).toString('base64url'));
+  if (!played) hidden.push(...Object.values(secrets['sign-in-google']));
+  if (late) say('.local/google.json is not what this Keycloak began with, and changes nothing. It needs a new database: docs/how-to/run-with-the-real-sign-in.md');
+
+  if (played) {
+    if (!web) throw new Error('Without the client nobody plays Google: .local/google.json is needed');
+    await playedSignIn(web, { door: 'provider', issuer: at('provider') });
+    const realm = join(gitops.copy, 'sign-in/base/realm-volan.json');
+    writeFileSync(realm, JSON.stringify(withPlayed(JSON.parse(readFileSync(realm, 'utf8')), at('provider'), `http://sign-in.outside:${PORTS.provider[1]}`), null, 2));
+  } else await kubectl(['-n', 'outside', 'delete', 'deployment,service', 'sign-in', '--ignore-not-found']); // nobody chooses who to be beside the real Google
+
+  await kubectl(['-n', 'data', 'exec', '-i', 'deployment/postgres', '--', 'psql', '-q', '-U', 'postgres', '-v', 'ON_ERROR_STOP=1'], { input: keycloakDatabase(secrets['sign-in-db']) });
+  await apply(JSON.stringify({ apiVersion: 'v1', kind: 'List', items: Object.entries(secrets).map(([name, stringData]) => ({ apiVersion: 'v1', kind: 'Secret', metadata: { namespace, name }, stringData })) }));
+  await apply(await run('kubectl', ['kustomize', 'sign-in/overlays/local'], { cwd: gitops.copy }));
+  say('Waiting for Keycloak');
+  await kubectl(['-n', namespace, 'rollout', 'status', 'deployment/sign-in', '--timeout=600s']);
+  for (const until = Date.now() + 120_000; ;) { // its door may still belong to the played sign-in for a moment
+    try {
+      const answer = await fetch(`${signIn.issuer}/protocol/openid-connect/certs`);
+      if (answer.ok) return signingKey(await answer.json());
+      throw new Error(`it answers ${answer.status}`);
+    } catch (error) {
+      if (Date.now() > until) throw new Error(`Keycloak cannot be asked for its key at ${signIn.issuer}: ${error.message}`);
+      await new Promise((r) => setTimeout(r, 1000));
+    }
+  }
 }
 
 /** The queues, with the same Terraform as in the cloud. */
@@ -295,7 +351,8 @@ async function settled(all) {
   }
 }
 
-async function up() {
+async function up(...args) {
+  const signIn = signInOf(chosenSignIn(args, remembered()), at('signIn'));
   if (spawnSync('docker', ['info'], { stdio: 'ignore' }).status !== 0) throw new Error('Docker does not answer. Is it running?');
   const all = repositories(PARTS, root, isHere);
   if (!all.some((r) => r.kind === 'gitops')) throw new Error(`${NAME}-gitops is missing: it says what runs`);
@@ -303,7 +360,7 @@ async function up() {
   if (left.length) say(`Not on this computer, so left out: ${left.join(', ')}`);
   const tool = await k3d();
   mkdirSync(join(work, 'git'), { recursive: true });
-  const keys = signIn();
+  const keys = ownKey();
 
   const clusters = JSON.parse(await run(tool, ['cluster', 'list', '-o', 'json']));
   const mine = clusters.find((c) => c.name === NAME);
@@ -322,29 +379,36 @@ async function up() {
       '--k3s-arg', '--kubelet-arg=eviction-hard=imagefs.available<1%,nodefs.available<1%@server:0', '--volume', `${join(work, 'git')}:/repositories@server:0`,
       ...Object.values(PORTS).flatMap(([port, inside]) => ['--port', `127.0.0.1:${port}:${inside}@loadbalancer`]), '--wait', '--timeout', '180s']);
   if (creating) say(mine ? 'Starting the cluster again' : 'Making the cluster');
+  if (mine) {
+    await creating;
+    const { out } = await kubectl(['-n', 'data', 'get', 'deployment', 'postgres', '-o', 'jsonpath={.spec.template.spec.volumes[?(@.name=="data")]}'], { allow: true });
+    if (out.includes('emptyDir')) throw new Error('This cluster is from before its database had a disk that stays. Its cars cannot be moved: remove it with "node tools/local/cluster.mjs down", then start again');
+  }
+  writeFileSync(CHOICE, signIn.kind);
+  say(`Sign-in: ${signIn.kind}`);
 
   // Meanwhile the copies: they need no cluster
-  const copies = Promise.all(all.map(async (r) => {
+  const copy = async (r, key) => {
     r.copy = await copyOf(r.name, r.folder);
-    if (r.kind === 'api-gateway') { // it must know the key of this computer
-      writeFileSync(join(r.copy, 'keys/local.pem'), keys.pem);
-      await run(process.execPath, ['tools/gateway/build.mjs'], { cwd: r.copy });
+    for (const [f, change] of Object.entries(signInFiles(r, signIn, { gateway: at('gateway'), key }))) {
+      const path = join(r.copy, f);
+      const text = textOf(path);
+      if (text !== undefined) writeFileSync(path, change(text));
     }
-    if (r.kind === 'web') { // and the client where its sign-in is
-      for (const f of ['config.json', 'environment.conf']) {
-        const path = join(r.copy, 'assembly-kubernetes/overlays/local', f);
-        writeFileSync(path, readFileSync(path, 'utf8').replace('http://127.0.0.1:8004', SIGN_IN));
-      }
-    }
+    if (r.kind === 'api-gateway') await run(process.execPath, ['tools/gateway/build.mjs'], { cwd: r.copy });
     if (r.kind === 'business-service' && libraries().length) writeFileSync(join(r.copy, '.libraries'), await markOfLibraries());
     if (changed(r)) r.sha = await commit(r.name, r.copy);
-  }));
-  await Promise.all([creating, copies]);
+  };
+  // Keycloak makes its key itself, so the gateway has to wait until it runs
+  const waits = (r) => signIn.kind === 'keycloak' && r.kind === 'api-gateway';
+  await Promise.all([creating, ...all.filter((r) => !waits(r)).map((r) => copy(r, keys.pem))]);
 
   const made = images(all, tool);
+  const around = surroundings(all, keys, signIn);
+  const last = signIn.kind === 'keycloak' ? around.then(() => keycloak(all, signIn)).then((key) => Promise.all(all.filter(waits).map((r) => copy(r, key)))) : null;
   await Promise.all([
-    surroundings(all, keys).then(() => cloud(all)),
-    made.then((m) => delivery(all, m)),
+    around.then(() => cloud(all)),
+    Promise.all([made, last]).then(([m]) => delivery(all, m)),
   ]);
   await settled(all);
   say('Everything runs');
@@ -353,9 +417,10 @@ async function up() {
 
 async function addresses() {
   const password = await kubectl(['-n', 'argocd', 'get', 'secret', 'argocd-initial-admin-secret', '-o', 'jsonpath={.data.password}']);
+  const real = remembered() === 'keycloak';
   console.log(`
-  Client       http://127.0.0.1:${PORTS.gateway[0]}/app/ sign in as Anna, Ben or Sam, without a password
-  Services     http://127.0.0.1:${PORTS.gateway[0]}      a token: node tools/local/cluster.mjs token anna
+  Client       http://127.0.0.1:${PORTS.gateway[0]}/app/ ${real ? 'only for invited people: node tools/sign-in/invite.mjs in gitops' : 'sign in as Anna, Ben or Sam, without a password'}
+  Services     http://127.0.0.1:${PORTS.gateway[0]}${real ? '' : '      a token: node tools/local/cluster.mjs token anna'}
   Argo CD      http://127.0.0.1:${PORTS.argocd[0]}      admin / ${Buffer.from(password, 'base64')}
   OpenObserve  http://127.0.0.1:${PORTS.openobserve[0]}      user and password: secrets/local.json of gitops
   AWS          http://127.0.0.1:${PORTS.aws[0]}`);
@@ -478,13 +543,18 @@ async function down() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [command, ...args] = process.argv.slice(2);
-  const commands = { up, test, status, down, fill: () => fill(...args), token: () => console.log(token(...args)) };
+  /** These sign tokens with the key of this computer, which the gateway does not know while Keycloak runs. */
+  const withPlayed = (work) => () => {
+    if (remembered() === 'keycloak') throw new Error(`"${command}" needs the played sign-in: node tools/local/cluster.mjs up --sign-in played`);
+    return work();
+  };
+  const commands = { up: () => up(...args), test: withPlayed(test), status, down, fill: withPlayed(() => fill(...args)), token: withPlayed(() => console.log(token(...args))) };
   if (!commands[command]) {
     console.error(`Use one of: ${Object.keys(commands).join(', ')}`);
     process.exit(2);
   }
   try { await commands[command](); } catch (error) {
-    console.error(error.message);
+    console.error(without(error.message, hidden));
     process.exitCode = 1;
   }
 }

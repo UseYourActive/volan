@@ -37,7 +37,7 @@ Everybody can add a secret; only the cluster can read it. An old version of a se
 
 ## The sign-in
 
-`sign-in/base` holds Keycloak and the realm, `sign-in/overlays/<environment>` its addresses. Only `local` exists so far, and no cluster starts it yet. It needs an empty database with a user of its own, and these secrets in its namespace:
+`sign-in/base` holds Keycloak and the realm, `sign-in/overlays/<environment>` its addresses. Only `local` exists so far; `node tools/local/cluster.mjs up --sign-in keycloak` starts it and makes its database and secrets ([how](../docs/how-to/run-with-the-real-sign-in.md)). It needs an empty database with a user of its own, and these secrets in its namespace:
 
 | Secret | Values | Without it |
 | --- | --- | --- |
