@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:53:15.620Z",
+  "at": "2026-12-31T10:54:01.306Z",
   "limit": null,
   "tickets": [
     {
@@ -77,10 +77,10 @@
       "issue": 48,
       "title": "Fuel and consumption in the service",
       "kind": "pr",
-      "reason": "PR #223 is approved and waits to be merged; 5 tickets wait for its files",
+      "reason": "PR #223 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,223,null,null,null,null,null]",
-      "since": "2026-12-31T10:53:15.620Z"
+      "state": "[\"pr\",\"checks\",null,223,null,null,null,null,null]",
+      "since": "2026-12-31T10:54:01.306Z"
     },
     {
       "repo": "volan",
@@ -480,11 +480,11 @@
       "repo": "volan",
       "issue": 224,
       "title": "The quick check also runs actionlint when a workflow changed",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T10:53:15.620Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T10:54:01.306Z"
     },
     {
       "repo": "volan",
