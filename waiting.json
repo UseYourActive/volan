@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T03:53:19.816Z",
+  "at": "2026-12-31T03:54:31.438Z",
   "limit": null,
   "tickets": [
     {
@@ -7,12 +7,12 @@
       "issue": 29,
       "title": "Add a car and see it in the list",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #148",
+      "reason": "running: code-reviewer on PR #148",
       "also": [
         "PR #148 is being changed"
       ],
-      "state": "[\"running\",null,null,148,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T03:51:30.606Z"
+      "state": "[\"running\",null,null,148,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T03:54:31.438Z"
     },
     {
       "repo": "volan",
@@ -279,10 +279,10 @@
       "issue": 65,
       "title": "CodeQL also reads the code of the app",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T03:51:30.606Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T03:54:31.438Z"
     },
     {
       "repo": "volan",
@@ -518,11 +518,11 @@
       "repo": "volan",
       "issue": 94,
       "title": "[deps] Keep @types/node at 24 in web while Node 24.15 is supported",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T03:51:30.606Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T03:54:31.438Z"
     },
     {
       "repo": "volan",
@@ -590,31 +590,31 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #94: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T03:51:30.606Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,94,null,null,null,null]",
+      "since": "2026-12-31T03:54:31.438Z"
     },
     {
       "repo": "volan",
       "issue": 135,
       "title": "[deps] Keep jOOQ at 3.20.3 until quarkus-jooq moves (update to 3.20.21)",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #94: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T03:51:30.606Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,94,null,null,null,null]",
+      "since": "2026-12-31T03:54:31.438Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T03:51:30.606Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T03:54:31.438Z"
     },
     {
       "repo": "volan",
@@ -641,10 +641,10 @@
       "issue": 145,
       "title": "Maven waits longer when Maven Central refuses a download",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T03:51:30.606Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T03:54:31.438Z"
     },
     {
       "repo": "volan",
@@ -660,11 +660,11 @@
       "repo": "volan",
       "issue": 147,
       "title": "[deps] Keep jOOQ at 3.20.3, the version quarkus-jooq 2.2.0 is paired with",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #94: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T03:51:30.606Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,94,null,null,null,null]",
+      "since": "2026-12-31T03:54:31.438Z"
     },
     {
       "repo": "volan",
