@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:23:00.454Z",
+  "at": "2026-12-31T04:23:51.626Z",
   "limit": null,
   "tickets": [
     {
@@ -278,11 +278,14 @@
       "repo": "volan",
       "issue": 65,
       "title": "CodeQL also reads the code of the app",
-      "kind": "pr",
-      "reason": "PR #161 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,161,null,null,null,null,null]",
-      "since": "2026-12-31T04:14:53.222Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"next\",null,null,161,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T04:23:51.626Z"
     },
     {
       "repo": "volan",
@@ -610,11 +613,11 @@
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "same-file",
-      "reason": "same file as ticket #125: `tools/checks/lib.mjs`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/checks/lib.mjs\",null,125,null,null,null,null]",
-      "since": "2026-12-31T04:23:00.454Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T04:23:51.626Z"
     },
     {
       "repo": "volan",
@@ -640,11 +643,11 @@
       "repo": "volan",
       "issue": 145,
       "title": "Maven waits longer when Maven Central refuses a download",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to start",
+      "kind": "running",
+      "reason": "running: platform-engineer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T04:23:00.454Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T04:23:51.626Z"
     },
     {
       "repo": "volan",
