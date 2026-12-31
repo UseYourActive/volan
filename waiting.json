@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T07:49:02.232Z",
+  "at": "2026-12-31T07:54:17.502Z",
   "limit": null,
   "tickets": [
     {
@@ -16,13 +16,11 @@
       "repo": "volan",
       "issue": 34,
       "title": "The client begins with the cars",
-      "kind": "running",
-      "reason": "running: ui-tester on PR #197",
-      "also": [
-        "no free place for its next run for a review"
-      ],
-      "state": "[\"running\",null,null,197,null,null,null,\"ui-tester\",null]",
-      "since": "2026-12-31T07:49:02.232Z"
+      "kind": "next",
+      "reason": "next: designer starts for a review",
+      "also": [],
+      "state": "[\"next\",null,null,197,null,null,null,\"designer\",\"run\"]",
+      "since": "2026-12-31T07:54:17.502Z"
     },
     {
       "repo": "volan",
@@ -540,13 +538,13 @@
       "repo": "volan",
       "issue": 159,
       "title": "[deps] jOOQ 3.20.3 to 3.20.21: take the patch releases and correct the pairing rule",
-      "kind": "blocked",
-      "reason": "blocked: waits for the ticket writer to correct it",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [
-        "no free place for its next run for the ticket writer"
+        "blocked: waits for the ticket writer to correct it"
       ],
-      "state": "[\"blocked\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T07:40:42.921Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T07:54:17.502Z"
     },
     {
       "repo": "volan",
