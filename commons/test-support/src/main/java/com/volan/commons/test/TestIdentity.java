@@ -2,6 +2,7 @@ package com.volan.commons.test;
 
 import io.quarkus.test.common.QuarkusTestResourceLifecycleManager;
 import io.smallrye.jwt.build.Jwt;
+import io.smallrye.jwt.build.JwtClaimsBuilder;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -28,7 +29,7 @@ public class TestIdentity implements QuarkusTestResourceLifecycleManager {
   /** The key is made for each run and lives only in memory and in this property. */
   private static final String PROPERTY = "volan.test.signing-key";
 
-  private static final String KEY_ID = "test";
+  public static final String KEY_ID = "test";
 
   @Override
   public Map<String, String> start() {
@@ -74,12 +75,13 @@ public class TestIdentity implements QuarkusTestResourceLifecycleManager {
     if (subject != null) {
       claims.subject(subject);
     }
-    return claims
-        .claim("realm_access", Map.of("roles", List.of(roles)))
-        .expiresIn(300)
-        .jws()
-        .keyId(KEY_ID)
-        .sign(privateKey());
+    return signed(
+        claims.claim("realm_access", Map.of("roles", List.of(roles))).expiresIn(300), KEY_ID);
+  }
+
+  /** A token with exactly these claims, signed correctly, that names this key as its own. */
+  public static String signed(final JwtClaimsBuilder claims, final String keyId) {
+    return claims.jws().keyId(keyId).sign(privateKey());
   }
 
   private static Path publicKeys(final KeyPair pair) throws IOException {

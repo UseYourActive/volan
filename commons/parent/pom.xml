@@ -65,6 +65,11 @@
         <version>${commons.version}</version>
       </dependency>
       <dependency>
+        <groupId>com.volan</groupId>
+        <artifactId>commons-sign-in</artifactId>
+        <version>${commons.version}</version>
+      </dependency>
+      <dependency>
         <groupId>dev.openfeature</groupId>
         <artifactId>sdk</artifactId>
         <version>${openfeature.version}</version>

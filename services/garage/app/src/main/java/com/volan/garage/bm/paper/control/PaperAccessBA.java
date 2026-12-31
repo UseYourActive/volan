@@ -2,6 +2,9 @@ package com.volan.garage.bm.paper.control;
 
 import static com.volan.garage.generated.db.tables.TPaper.T_PAPER;
 import static org.jooq.impl.DSL.any;
+import static org.jooq.impl.DSL.coalesce;
+import static org.jooq.impl.DSL.max;
+import static org.jooq.impl.DSL.min;
 import static org.jooq.impl.DSL.month;
 import static org.jooq.impl.DSL.sum;
 import static org.jooq.impl.DSL.year;
@@ -114,8 +117,9 @@ public class PaperAccessBA {
   }
 
   /**
-   * One row for each kind and month that has papers with a price, so the database adds up and not
-   * we.
+   * One row for each kind and month that has papers with a price or kilometres, so the database
+   * adds up and not we. The kilometres of an inspection that is still to come are left out: its
+   * first day is the one of the registration, and nobody knows on which day they were read.
    *
    * @param from the first day that counts
    * @param to the last day that counts
@@ -123,19 +127,24 @@ public class PaperAccessBA {
   public List<PaperCostDO> sumUp(final UUID carId, final LocalDate from, final LocalDate to) {
     final Field<Integer> year = year(T_PAPER.VALID_FROM);
     final Field<Integer> month = month(T_PAPER.VALID_FROM);
-    final Field<BigDecimal> cents = sum(T_PAPER.PRICE_CENTS);
-    return db.select(T_PAPER.KIND, year, month, cents)
+    final Field<BigDecimal> cents = coalesce(sum(T_PAPER.PRICE_CENTS), BigDecimal.ZERO);
+    final Condition done = T_PAPER.INSPECTION_RESULT.ne(InspectionResult.NOT_YET_INSPECTED.name());
+    final Field<Integer> lowestKm = min(T_PAPER.ODOMETER_KM).filterWhere(done);
+    final Field<Integer> highestKm = max(T_PAPER.ODOMETER_KM).filterWhere(done);
+    return db.select(T_PAPER.KIND, year, month, cents, lowestKm, highestKm)
         .from(T_PAPER)
         .where(T_PAPER.CAR_ID.eq(carId))
         .and(T_PAPER.VALID_FROM.between(from, to))
-        .and(T_PAPER.PRICE_CENTS.isNotNull())
+        .and(T_PAPER.PRICE_CENTS.isNotNull().or(T_PAPER.ODOMETER_KM.isNotNull()))
         .groupBy(T_PAPER.KIND, year, month)
         .fetch(
             row ->
                 new PaperCostDO(
                     PaperKind.valueOf(row.get(T_PAPER.KIND)),
                     YearMonth.of(row.get(year), row.get(month)),
-                    row.get(cents).longValueExact()));
+                    row.get(cents).longValueExact(),
+                    row.get(lowestKm),
+                    row.get(highestKm)));
   }
 
   private static Condition isOf(final UUID paperId, final UUID carId) {

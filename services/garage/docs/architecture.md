@@ -16,7 +16,7 @@ Before a paper is saved, a client can ask for its days and, for a vignette, its 
 
 An expense is what was spent on a car besides fuel and papers, which have their price themselves. Its service history is not kept anywhere else: it is the same list with only the kinds that say what was done to the car (`ExpenseKind.ofServiceHistory`). Its kilometres are not compared with those of the fills, because a bill is often entered later. `expenses.time-zone` says whose calendar decides whether a day is in the future; it takes the value of the fills. Expenses are told to no other service.
 
-What a car cost in a time is never stored: `CostBF` asks papers, fills and expenses through their boundaries, and the database adds up each of them by kind and month in one query, with the smallest and largest kilometres of the fills and expenses. So the work does not grow with the number of fills in memory, and the sums by kind and by month come from the same rows (`CostCalculationBA`). A paper counts with its full price on the day it begins, also when that is in the future. The kilometres are only those between two readings in the time: what was driven before the first one or after the last one nobody knows, and a wrong reading of an expense makes them wrong, because it is not compared with others. `costs.time-zone` says whose calendar decides which day is today, and `costs.most-years` how long a time can be.
+What a car cost in a time is never stored: `CostBF` asks papers, fills and expenses through their boundaries, and the database adds up each of them by kind and month in one query, with the smallest and largest kilometres of the fills, expenses and inspections that were done. So the work does not grow with the number of fills in memory, and the sums by kind and by month come from the same rows (`CostCalculationBA`). A paper counts with its full price on the day it begins, also when that is in the future. The kilometres are only those between two readings in the time: what was driven before the first one or after the last one nobody knows, and a wrong reading of an expense or inspection makes them wrong, because it is not compared with others. `costs.time-zone` says whose calendar decides which day is today, and `costs.most-years` how long a time can be.
 
 An app can also tell which phones a person uses, and the address at which Google reaches each. No app does so yet (#82), and nothing is sent to the phones (#81). Changes of phones are told to no other service. An address belongs to one phone, so registering one can delete the phone of another person: whoever signs in on a phone gets its messages, not the person before. That is why registrations wait for each other (`PhoneAccessBA.letOthersWait`). The app has to make a new id for the phone when another person signs in; with the old one it gets 404.
 
@@ -32,6 +32,14 @@ flowchart LR
 ```
 
 The service reads no queue, and it has no switches: the file of `feature-flags` is mounted for the first one that needs it.
+
+## What happens while the sign-in is away
+
+The service checks each token with the keys of the sign-in. It fetches them with the first call that has a token, again when they ran out, after an hour or when the sign-in says so, and when a token names a key it does not know. While it has no keys and cannot fetch them, a call with a token gets 503 `SYSTEM_UNAVAILABLE` with `Retry-After`, never 401: a client signs its person out after 401. Nobody can tell a forged token from a valid one then, so both get 503. A call without a token still gets 401.
+
+One call fetches and the others wait for it. It waits at most 1 second for the connection and at most 2 seconds each time no data comes, and does not repeat. There is no limit for the whole answer: a sign-in that sends its keys in small pieces can take longer. A failure counts for 5 seconds for everybody, then the next call tries again; so valid tokens work soon after the sign-in is back, without a restart. This is in `commons/sign-in`. "Ready" does not ask the sign-in, so the service starts without it.
+
+A token that names an unknown key makes the service fetch the keys once more, so after a change of the key the first new token brings the new one. It does so at most once in 30 minutes, also when that fetch fails. The token gets 401 when its key is still unknown then: it looks like a forged one. So after a second change within 30 minutes, or when the sign-in changed its key and went away right after, new tokens get 401 until the keys are fetched again.
 
 ## What happens when a car is added
 

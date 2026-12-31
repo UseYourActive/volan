@@ -87,6 +87,26 @@ class CostResourceTest {
         .statusCode(201);
   }
 
+  /**
+   * @param km null when nobody knows them
+   * @param cents null when nobody knows the price
+   */
+  private void addedInspection(
+      final String result, final String day, final Integer km, final Integer cents) {
+    // A failed one ends on the day it was done
+    final String until = "FAILED".equals(result) ? day : "2027-12-31";
+    final Map<String, Object> inspection = but(Map.of("result", result), "odometerKm", km);
+    addPaper(
+            member("anna"),
+            car,
+            newKey(),
+            but(
+                but(paper("INSPECTION", day, until), "priceCents", cents),
+                "inspection",
+                inspection))
+        .statusCode(201);
+  }
+
   private void addedFill(final String day, final int km, final int cents) {
     note(member("anna"), car, newKey(), but(full(day, km, 40_000), "totalCents", cents))
         .statusCode(201);
@@ -263,6 +283,105 @@ class CostResourceTest {
     // One more reading outside of the time does not help
     addedFill("2025-05-03", 40_000, 7_000);
     withoutKilometres(28_000);
+  }
+
+  @Test
+  void theKilometresOfAnInspectionCountWithThoseOfAFill() {
+    addedFill("2026-02-10", 10_000, 25_000);
+    addedInspection("PASSED", "2026-06-10", 12_000, 5_000);
+
+    costs(YEAR)
+        .body("totalCents", is(30_000))
+        .body("kilometres", is(2_000))
+        .body("centsPer100Km", is(1_500));
+  }
+
+  @Test
+  void twoInspectionsInOneMonthAreEnoughForTheKilometres() {
+    addedInspection("FAILED", "2026-06-10", 12_000, 5_000);
+    addedInspection("PASSED", "2026-06-20", 12_050, 5_000);
+
+    costs(YEAR)
+        .body("totalCents", is(10_000))
+        .body("kilometres", is(50))
+        .body("centsPer100Km", is(20_000));
+  }
+
+  @Test
+  void anInspectionCountsOnTheFirstAndTheLastDayAndOnNoDayAround() {
+    addedInspection("PASSED", "2026-03-09", 1, null);
+    addedInspection("PASSED", "2026-05-21", 900_000, null);
+    addedFill("2026-04-01", 11_000, 30_000);
+    costs("?from=2026-03-10&to=2026-05-20").body("$", not(hasKey("kilometres")));
+
+    addedInspection("PASSED", "2026-03-10", 10_000, null);
+    costs("?from=2026-03-10&to=2026-05-20").body("kilometres", is(1_000));
+
+    addedInspection("PASSED", "2026-05-20", 12_000, null);
+    costs("?from=2026-03-10&to=2026-05-20")
+        .body("totalCents", is(30_000))
+        .body("kilometres", is(2_000))
+        .body("centsPer100Km", is(1_500));
+  }
+
+  @Test
+  void anInspectionWithoutKilometresOrWithTheSameChangesNothing() {
+    addedInspection("PASSED", "2026-05-02", null, 5_000);
+    withoutKilometres(5_000);
+    addedInspection("PASSED", "2026-05-03", 10_000, null);
+    withoutKilometres(5_000);
+    addedFill("2026-05-04", 10_000, 20_000);
+    withoutKilometres(25_000);
+    addedFill("2026-05-05", 12_000, 5_000);
+    costs(YEAR).body("kilometres", is(2_000)).body("centsPer100Km", is(1_500));
+
+    addedInspection("PASSED", "2026-05-06", null, null);
+
+    costs(YEAR).body("kilometres", is(2_000)).body("centsPer100Km", is(1_500));
+  }
+
+  @Test
+  void aFailedInspectionCountsBecauseItsReadingIsAsTrue() {
+    addedFill("2026-02-10", 10_000, 30_000);
+    addedInspection("FAILED", "2026-06-10", 12_000, null);
+
+    costs(YEAR).body("kilometres", is(2_000)).body("centsPer100Km", is(1_500));
+  }
+
+  @Test
+  void aCarNotYetInspectedGivesNoKilometresButItsPriceCounts() {
+    // Its first day is the one of the registration, not the one on which the kilometres were read
+    addedInspection("NOT_YET_INSPECTED", "2026-01-10", 12_000, 5_000);
+    addedFill("2026-01-20", 500, 25_000);
+    withoutKilometres(30_000);
+
+    // In the same month and of the same kind, so in the same row of the database
+    addedInspection("PASSED", "2026-01-30", 2_500, null);
+
+    costs(YEAR)
+        .body("totalCents", is(30_000))
+        .body("kilometres", is(2_000))
+        .body("centsPer100Km", is(1_500));
+  }
+
+  @Test
+  void theKilometresOfAnInspectionChangeNoSumOfMoney() {
+    addedPaper("INSURANCE", "2026-04-01", 30_000);
+    addedInspection("PASSED", "2026-04-02", null, 5_000);
+    addedFill("2026-04-10", 10_000, 20_000);
+    final Map<String, Object> before = costs(YEAR).extract().path("$");
+
+    // Without a price, in a month and of a kind with one, and in a month without any
+    addedInspection("PASSED", "2026-04-03", 11_000, null);
+    addedInspection("PASSED", "2026-07-03", 12_000, null);
+    final Map<String, Object> after = costs(YEAR).extract().path("$");
+
+    assertThat(before).containsEntry("totalCents", 55_000).doesNotContainKey("kilometres");
+    assertThat(after)
+        .containsEntry("kilometres", 2_000)
+        .containsEntry("totalCents", 55_000)
+        .containsEntry("byKind", before.get("byKind"))
+        .containsEntry("byMonth", before.get("byMonth"));
   }
 
   /** Absent and not null, as the contract says. */
