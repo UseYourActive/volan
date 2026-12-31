@@ -23,7 +23,7 @@ describe('CarForm', () => {
     document.body.append(page); // only what is in the page can have the focus
     const fuel = await TestbedHarnessEnvironment.loader(fixture).getHarness(MatSelectHarness);
     const field = (label: (typeof LABELS)[number]): HTMLInputElement => {
-      const its = [...page.querySelectorAll('label')].find((l) => l.textContent?.replace('*', '').trim() === label);
+      const its = [...page.querySelectorAll('label')].find((l) => l.textContent?.replaceAll('*', '').trim() === label);
       return page.querySelector(`#${its?.htmlFor}`) as HTMLInputElement;
     };
     const type = (label: (typeof LABELS)[number], text: string) => {
