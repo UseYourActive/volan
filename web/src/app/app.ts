@@ -12,7 +12,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { filter, skip } from 'rxjs';
+import { distinctUntilChanged, filter, map, skip } from 'rxjs';
 import { SETTINGS } from './core/settings';
 import { SignIn } from './core/sign-in/sign-in';
 import { Language } from './core/texts/language';
@@ -58,6 +58,9 @@ export class App {
     inject(Router)
       .events.pipe(
         filter((e) => e instanceof NavigationEnd),
+        // A choice within a page changes only what stands after the "?", and keeps the focus
+        map(({ urlAfterRedirects }) => urlAfterRedirects.split(/[?#]/)[0]),
+        distinctUntilChanged(),
         skip(1),
         takeUntilDestroyed(inject(DestroyRef)),
       )

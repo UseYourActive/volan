@@ -1,0 +1,28 @@
+<p>
+  <a [routerLink]="['/cars', carId(), 'expenses']" [queryParams]="shown()">{{ t().expenses.back }}</a>
+</p>
+<h1>{{ t().editExpense.title }}</h1>
+@if (known.isLoading()) {
+  <app-loading [text]="t().editExpense.loading" />
+} @else if (known.error()) {
+  <app-problem [error]="known.error()" [canRepeat]="!missing()" (again)="known.reload()" />
+} @else if (known.hasValue()) {
+  <p class="car">{{ known.value().car.name }}</p>
+  <app-expense-form
+    [expense]="known.value().expense"
+    [button]="working() === 'saving' ? t().editExpense.saving : t().editExpense.save"
+    [working]="!!working()"
+    [problem]="problem()"
+    (send)="save($event)"
+  />
+  <button
+    class="delete"
+    matButton="outlined"
+    type="button"
+    [disabled]="!!working()"
+    disabledInteractive
+    (click)="delete(known.value().expense)"
+  >
+    {{ t().editExpense.delete }}
+  </button>
+}

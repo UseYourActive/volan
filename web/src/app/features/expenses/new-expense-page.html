@@ -1,0 +1,20 @@
+<p>
+  <a [routerLink]="['/cars', carId(), 'expenses']" [queryParams]="shown()">{{ t().expenses.back }}</a>
+</p>
+<h1>{{ t().newExpense.title }}</h1>
+@if (car.isLoading()) {
+  <app-loading [text]="t().car.loading" />
+} @else if (car.error()) {
+  <app-problem [error]="car.error()" [canRepeat]="!missing()" (again)="car.reload()" />
+} @else if (car.hasValue()) {
+  <p class="car">{{ car.value().name }}</p>
+  <app-expense-form
+    [expense]="proposed"
+    [draft]="draft"
+    [button]="working() ? t().newExpense.adding : t().newExpense.add"
+    [working]="working()"
+    [problem]="problem()"
+    (send)="add($event)"
+    (discarded)="problem.set(undefined)"
+  />
+}
