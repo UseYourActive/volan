@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T05:59:37.515Z",
+  "at": "2026-12-31T06:00:27.519Z",
   "limit": null,
   "tickets": [
     {
@@ -7,15 +7,14 @@
       "issue": 31,
       "title": "Archive a car and bring it back",
       "kind": "running",
-      "reason": "running: code-reviewer on PR #182",
+      "reason": "running: examiner on PR #182",
       "also": [
-        "next: examiner starts for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,182,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T05:59:37.515Z"
+      "state": "[\"running\",null,null,182,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T06:00:27.519Z"
     },
     {
       "repo": "volan",
