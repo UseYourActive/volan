@@ -56,6 +56,13 @@ class TestIdentityTest {
         .contains("\"aud\":\"other\"");
   }
 
+  @Test
+  void aNameCanDifferFromTheNumberOfThePerson() {
+    assertThat(claims(TestIdentity.tokenNamed("anna@example.com", "4711", "member").split("\\.")))
+        .contains("\"sub\":\"4711\"", "\"preferred_username\":\"anna@example.com\"")
+        .contains("\"roles\":[\"member\"]", "\"aud\":\"volan\"");
+  }
+
   private static String claims(final String... parts) {
     return new String(Base64.getUrlDecoder().decode(parts[1]), StandardCharsets.UTF_8);
   }

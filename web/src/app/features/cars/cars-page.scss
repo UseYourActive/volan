@@ -1,0 +1,22 @@
+/* A name can be one word of 60 letters */
+.name,
+.added {
+  overflow-wrap: anywhere;
+}
+
+/* It is there before it says something, or a screen reader stays silent; until then it takes no room */
+.added {
+  margin: 0;
+
+  &:not(:empty) {
+    margin-bottom: var(--space-2);
+  }
+}
+
+.plate {
+  white-space: nowrap;
+}
+
+.none {
+  color: var(--mat-sys-on-surface-variant);
+}

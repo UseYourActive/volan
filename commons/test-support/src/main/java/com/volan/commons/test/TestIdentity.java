@@ -56,10 +56,25 @@ public class TestIdentity implements QuarkusTestResourceLifecycleManager {
 
   /** A token that is signed correctly but meant for another system. */
   public static String tokenFor(final String audience, final String user, final String... roles) {
-    return Jwt.issuer(ISSUER)
-        .audience(audience)
-        .subject(user)
-        .preferredUserName(user)
+    return signed(audience, user, user, roles);
+  }
+
+  /**
+   * A token of a person whose name is not their number: the name can change, the number cannot.
+   *
+   * @param subject the number, or null for a token that has none
+   */
+  public static String tokenNamed(final String name, final String subject, final String... roles) {
+    return signed("volan", subject, name, roles);
+  }
+
+  private static String signed(
+      final String audience, final String subject, final String name, final String... roles) {
+    final var claims = Jwt.issuer(ISSUER).audience(audience).preferredUserName(name);
+    if (subject != null) {
+      claims.subject(subject);
+    }
+    return claims
         .claim("realm_access", Map.of("roles", List.of(roles)))
         .expiresIn(300)
         .jws()

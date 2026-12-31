@@ -14,5 +14,7 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | WEB-008 | An error in a browser MUST reach the logs of the project without personal data | `error-reports` |
 | WEB-009 | A page with 1,000 orders SHOULD answer a click within a second on a slow computer | `speed` |
 | WEB-010 | Somebody whose account is not invited MUST read so in their language and be able to choose another account | `sign-in` |
+| WEB-011 | A member MUST be able to add a car and find it in their list, with a phone and with a desktop | `cars` |
+| WEB-012 | A second try after a lost answer MUST NOT add a second car | `new-car-page` |
 
 Before you add one, ask: can I imagine the test? If not, the sentence is not finished.

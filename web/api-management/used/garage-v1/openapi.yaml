@@ -1,0 +1,125 @@
+openapi: 3.0.3
+info:
+  title: Garage
+  version: 1.0.0
+  description: The cars of a person. Every operation needs the role member and shows only what belongs to the caller.
+tags:
+  - name: Cars
+security:
+  - token: []
+paths:
+  /garage/v1/cars:
+    get:
+      tags: [Cars]
+      operationId: listCars
+      summary: The cars of the caller, newest first
+      parameters:
+        - name: after
+          in: query
+          description: The nextAfter of the page before
+          schema: { type: integer, format: int64, minimum: 1 }
+        - name: size
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          description: One page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CarPage' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      tags: [Cars]
+      operationId: addCar
+      summary: Add a car
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: Made by the client for each click. A repeat with the same key returns the first car; with other content it is refused with IDEMPOTENCY_KEY_REUSED.
+          schema: { type: string, minLength: 8, maxLength: 64 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AddCar' }
+      responses:
+        '201':
+          description: The car was added, or had been added with this key before
+          headers:
+            Location:
+              description: The address of the car
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Car' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+components:
+  securitySchemes:
+    token: { type: http, scheme: bearer, bearerFormat: JWT }
+  responses:
+    Problem:
+      description: Why it did not work
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+  schemas:
+    AddCar:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          description: What the owner calls it. Not only spaces, and no control characters
+          minLength: 1
+          maxLength: 60
+          pattern: '^(?=.*\S)[^\x00-\x1F\x7F]*$'
+          example: Family car
+        plate:
+          type: string
+          description: The number plate, of any country. Spaces at the ends are removed and letters become capitals; without anything left there is no plate
+          maxLength: 12
+          pattern: '^[^\x00-\x1F\x7F]*$'
+          example: TEST 001
+    Car:
+      type: object
+      required: [carId, name, createdAt]
+      properties:
+        carId: { type: string, format: uuid }
+        name: { type: string }
+        plate: { type: string, description: Absent when the car has none }
+        createdAt: { type: string, format: date-time }
+    CarPage:
+      type: object
+      required: [cars]
+      properties:
+        cars:
+          type: array
+          items: { $ref: '#/components/schemas/Car' }
+        nextAfter:
+          description: Absent on the last page
+          type: integer
+          format: int64
+    Problem:
+      type: object
+      required: [title, status, code]
+      properties:
+        title: { type: string }
+        status: { type: integer, format: int32 }
+        code: { type: string, description: Stable; clients may rely on it, example: IDEMPOTENCY_KEY_REUSED }
+        detail: { type: string }
+        requestId: { type: string }
+        errors:
+          type: array
+          items: { $ref: '#/components/schemas/FieldProblem' }
+    FieldProblem:
+      type: object
+      required: [field, message]
+      properties:
+        field: { type: string }
+        message: { type: string }

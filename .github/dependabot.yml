@@ -20,6 +20,9 @@ updates: # an update we refuse goes into "ignore" here and, with its reason, int
       # vitepress-plugin-mermaid 2.0.17, which draws the diagrams of the site, supports only mermaid 10 and 11.
       - dependency-name: 'mermaid'
         versions: ['>=12']
+      # The types must match the oldest Node we support, which is 24.15 in web/package.json, and the daily whole-project run uses Node 24.
+      - dependency-name: '@types/node'
+        versions: ['>=25']
   - package-ecosystem: maven
     directories: [/commons, /test-data-generator, /services/garage, /services/garage/load-test]
     schedule: { interval: weekly, day: monday }

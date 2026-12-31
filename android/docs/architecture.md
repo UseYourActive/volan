@@ -15,5 +15,6 @@ One Gradle project of its own with one module, `app`. It talks to nobody yet.
 | Which build the emulator starts | `shrunk`: the release, with the key for trying out. One difference: it keeps the whole library of Kotlin and one class for tracing, because the tests run inside the app and need them (`emulator-app-rules.pro`). A class missing there is not noticed, every other one is |
 | Which phone | An image of Android without the services of Google, named in `tools/emulator.json`. `emulator.mjs check` fails when they are in it. The cache keeps the emulator until that file changes |
 | Who says that the emulator was green | `tools/emulator.mjs` reads the report itself, because Gradle can be green after a crash ([lesson](../../docs/lessons/ci/gradle-was-green-after-a-crash.md)) |
+| Who looks for security faults | CodeQL, in the job `codeql (android)` of [`codeql.yml`](../../.github/workflows/codeql.yml). It builds the release with an older Kotlin, for [this reason](../../docs/debt/0001-codeql-reads-the-app-with-an-older-kotlin.md), and fails when a Kotlin file was not read |
 
 Rules live in the services, never in the app ([decision](../../docs/decisions/0002-android-app-and-web-app.md)).

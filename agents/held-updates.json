@@ -32,5 +32,15 @@
     "until": {
       "date": "2027-05-31"
     }
+  },
+  {
+    "name": "@types/node 25 and later",
+    "dependency": "@types/node",
+    "versions": ">=25",
+    "reason": "The types must match the oldest Node we support, which is 24.15 in web/package.json, and the daily whole-project run uses Node 24.",
+    "ticket": 94,
+    "until": {
+      "date": "2027-06-30"
+    }
   }
 ]

@@ -8,6 +8,7 @@ import { readFileSync, realpathSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
 
+/** Whoever is here is invited, so everybody is a member; the other role is for the example. */
 export const PEOPLE = {
   anna: { name: 'Anna Schmidt', role: 'customer', email: 'anna@example.com', confirmed: true },
   ben: { name: "Ben O'Neill", role: 'customer', email: 'ben@example.com', confirmed: true },
@@ -73,7 +74,7 @@ export function login({ key, address, issuer = address, audience = 'volan', now 
     const who = { sub: known.person, preferred_username: known.person, name };
     return json(answer, 200, {
       token_type: 'Bearer', expires_in: HOUR, scope: known.scope,
-      access_token: token({ ...who, aud: audience, realm_access: { roles: [role] } }),
+      access_token: token({ ...who, aud: audience, realm_access: { roles: [role, 'member'] } }),
       id_token: token({ sub: known.person, name, given_name: name.split(' ')[0], family_name: name.split(' ')[1], email, email_verified: confirmed, aud: known.client_id, ...(known.nonce ? { nonce: known.nonce } : {}) }),
     });
   }

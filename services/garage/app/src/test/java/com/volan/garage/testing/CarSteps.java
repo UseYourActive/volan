@@ -1,0 +1,49 @@
+package com.volan.garage.testing;
+
+import static io.restassured.RestAssured.given;
+
+import com.volan.commons.test.TestIdentity;
+import io.restassured.http.ContentType;
+import io.restassured.response.ValidatableResponse;
+import io.restassured.specification.RequestSpecification;
+import java.util.HashMap;
+import java.util.Map;
+
+/** What people do with their cars in the tests, in their words. */
+public final class CarSteps {
+
+  public static final String CARS = "/garage/v1/cars";
+
+  private CarSteps() {}
+
+  public static RequestSpecification member(final String subject) {
+    return given().auth().oauth2(TestIdentity.token(subject, "member"));
+  }
+
+  /**
+   * @param plate null leaves the field out
+   */
+  public static ValidatableResponse add(
+      final RequestSpecification who, final String key, final String name, final String plate) {
+    final Map<String, String> car = new HashMap<>(Map.of("name", name));
+    if (plate != null) {
+      car.put("plate", plate);
+    }
+    return who.contentType(ContentType.JSON)
+        .header("Idempotency-Key", key)
+        .body(car)
+        .post(CARS)
+        .then();
+  }
+
+  public static String addedCar(final String subject, final String key) {
+    return add(member(subject), key, "Family car", "TEST 001")
+        .statusCode(201)
+        .extract()
+        .path("carId");
+  }
+
+  public static ValidatableResponse list(final RequestSpecification who) {
+    return who.get(CARS).then().statusCode(200);
+  }
+}
