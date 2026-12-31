@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:21:37.899Z",
+  "at": "2026-12-31T17:23:12.275Z",
   "limit": null,
   "tickets": [
     {
@@ -622,11 +622,11 @@
       "repo": "volan",
       "issue": 324,
       "title": "A service gets a token from Keycloak that opens only the events",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run to repair failed checks",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to repair failed checks",
       "also": [],
-      "state": "[\"no-free-place\",null,null,349,null,null,null,null,null]",
-      "since": "2026-12-31T17:19:50.527Z"
+      "state": "[\"next\",null,null,349,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T17:23:12.275Z"
     },
     {
       "repo": "volan",
