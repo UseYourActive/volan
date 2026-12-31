@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T00:41:29.180Z",
+  "at": "2026-12-31T00:45:02.876Z",
   "limit": null,
   "tickets": [
     {
@@ -156,11 +156,11 @@
       "repo": "volan",
       "issue": 40,
       "title": "The client leads to Google and says who may come in",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as PR #60: `web/docs/architecture.md`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T00:35:48.733Z"
+      "state": "[\"same-file\",null,\"web/docs/architecture.md\",60,null,null,null,null,null]",
+      "since": "2026-12-31T00:45:02.876Z"
     },
     {
       "repo": "volan",
@@ -331,6 +331,16 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[34],null,null,null]",
       "since": "2026-12-31T00:34:13.452Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 61,
+      "title": "Build the images for ARM as well as x64",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:45:02.876Z"
     }
   ]
 }
