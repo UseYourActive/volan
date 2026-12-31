@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T22:40:38.089Z",
+  "at": "2026-12-31T22:41:22.120Z",
   "limit": null,
   "tickets": [
     {
@@ -512,11 +512,11 @@
       "repo": "volan",
       "issue": 330,
       "title": "Fix SonarQube rule jssecurity:S5131: Reflected XSS via unsanitized user input",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #429 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T22:33:34.720Z"
+      "state": "[\"pr\",\"checks\",null,429,null,null,null,null,null]",
+      "since": "2026-12-31T22:41:22.120Z"
     },
     {
       "repo": "volan",
@@ -815,10 +815,10 @@
       "issue": 389,
       "title": "Stay signed in when the connection comes back only some seconds after the page woke up",
       "kind": "same-file",
-      "reason": "same file as PR #427: `web/src/app/core/api/api.ts`",
+      "reason": "same file as PR #429: `web/localdeployment/stand-ins/login.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",427,null,null,null,null,null]",
-      "since": "2026-12-31T22:32:51.129Z"
+      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/login.mjs\",429,null,null,null,null,null]",
+      "since": "2026-12-31T22:41:22.120Z"
     },
     {
       "repo": "volan",
@@ -835,10 +835,10 @@
       "issue": 403,
       "title": "Signing out of the app ends its lasting session at Keycloak, also for a copied token",
       "kind": "same-file",
-      "reason": "same file as PR #428: `android/app/src/main/kotlin/com/volan/app/signin/SignIn.kt`",
+      "reason": "same file as PR #429: `web/localdeployment/stand-ins/login.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"android/app/src/main/kotlin/com/volan/app/signin/SignIn.kt\",428,null,null,null,null,null]",
-      "since": "2026-12-31T22:20:26.852Z"
+      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/login.mjs\",429,null,null,null,null,null]",
+      "since": "2026-12-31T22:41:22.120Z"
     },
     {
       "repo": "volan",
