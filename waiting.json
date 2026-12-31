@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T14:15:20.902Z",
+  "at": "2026-12-31T14:16:10.891Z",
   "limit": null,
   "tickets": [
     {
@@ -46,13 +46,11 @@
       "repo": "volan",
       "issue": 49,
       "title": "Pages for fuel",
-      "kind": "running",
-      "reason": "running: designer on PR #275",
-      "also": [
-        "PR #275 is approved and waits to be merged; 4 tickets wait for its files"
-      ],
-      "state": "[\"running\",null,null,275,null,null,null,\"designer\",null]",
-      "since": "2026-12-31T14:11:58.694Z"
+      "kind": "pr",
+      "reason": "PR #275 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,275,null,null,null,null,null]",
+      "since": "2026-12-31T14:16:10.891Z"
     },
     {
       "repo": "volan",
@@ -108,11 +106,13 @@
       "repo": "volan",
       "issue": 70,
       "title": "Sign in from the app through the browser of the phone",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,284,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T14:15:20.902Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #284",
+      "also": [
+        "PR #284 is being changed"
+      ],
+      "state": "[\"running\",null,null,284,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T14:16:10.891Z"
     },
     {
       "repo": "volan",
@@ -462,11 +462,11 @@
       "repo": "volan",
       "issue": 282,
       "title": "Choose make and model from lists",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for the ticket writer",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T13:23:11.437Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T14:16:10.891Z"
     },
     {
       "repo": "volan",
