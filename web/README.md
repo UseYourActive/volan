@@ -1,6 +1,6 @@
 # web
 
-The web client of volan: members add, see, change and archive their cars and keep their papers; whoever signs in lands on their cars. Angular, one application for all services.
+The web client of volan: members add, see, change and archive their cars, keep their papers and note their fills; whoever signs in lands on their cars. Angular, one application for all services.
 
 ## Run it on your computer
 
@@ -8,12 +8,12 @@ You need Node 24.15 or newer, and Docker for the real image.
 
 ```shell
 npm ci --ignore-scripts
-npm start            # http://127.0.0.1:4200/app/ with every change at once; sign-in, cars and papers are played, no service is needed
+npm start            # http://127.0.0.1:4200/app/ with every change at once; sign-in, cars, papers and fills are played, no service is needed
 npm run lint         # types, style of the code, and that colours and texts are where they belong
 npm test             # components
 npm run browser      # once: gets the browser of the tests
 npm run e2e          # the real image in a real browser, desktop and phone
-npm run pictures     # a picture of every page, in test-results/pictures
+npm run pictures     # a picture of every page, in test-results/pictures, and what the design detector measured there
 npm run icons        # after a change of public/icon.svg: the pictures for the home screen
 ```
 
@@ -25,7 +25,7 @@ With the real services: `node tools/local/cluster.mjs up` in the devtools.
 
 | Folder | |
 | --- | --- |
-| `src/app/features/<name>` | The pages of one feature. They never use another feature, with one exception: the page of a car shows the section of `papers` |
+| `src/app/features/<name>` | The pages of one feature. They never use another feature, with one exception: the page of a car shows the section of `papers` and the last consumption of `fuel` |
 | `src/app/shared` | Parts that several features use: loading, a problem, a question before something final |
 | `src/app/core` | Once per application: settings, sign-in, calls to the services, texts, reports of errors |
 | `src/styles.scss` | The theme. Every colour and size comes from here |

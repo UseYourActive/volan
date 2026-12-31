@@ -21,6 +21,10 @@ test('settings are read as Kubernetes reads them', () => {
   assert.deepEqual(settingsOf('# a note\nA=1\r\n\nB=-X:Y=50\n'), { A: '1', B: '-X:Y=50' });
 });
 
+test('only the logger that would write the address of a blocked person has another level', () => {
+  assert.deepEqual(settingsOf(file('base/settings.env')).KC_LOG_LEVEL?.split(',').sort(), ['info', 'org.keycloak.services:error']);
+});
+
 test('PKCE is calculated as the standard says', () => {
   // The example of RFC 7636, appendix B
   assert.equal(challengeOf('dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk'), 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM');

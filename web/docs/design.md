@@ -2,9 +2,13 @@
 
 How every page looks and behaves, so that pages from different tickets are one application. The values are in the theme, [`src/styles.scss`](../src/styles.scss); this page says what a theme cannot say. The Android app uses the same colours: after a change of the theme, `node tools/web/theme.mjs` writes the list its test reads.
 
+How it should look, with a drawing of every page: [the look of Volan](../../docs/design/README.md). A new or changed page keeps to its drawing.
+
 Each rule has a check that is answered with yes or no by looking. Whoever refuses a page names the rule, for example "D5.2"; everything else is a remark. A page that breaks a rule on purpose says so next to the code: `design D5.2 exception:` and the reason.
 
 `npm run pictures` makes a picture of every page for desktop, phone and dark mode. **Look at them before you hand in a change of a page.** Tests see that a button exists, not that it hangs over a text.
+
+The same command lets the detector of [Impeccable](https://github.com/pbakaus/impeccable) measure these pages. Too little contrast (D2.3), too small text (D3.1), too long lines (D3.3) and cards inside cards refuse a pull request; what else it finds is a hint in `test-results/pictures/design.md`. A single place that may break one of these rules is an exception in `tools/design/rules.mjs`, with the rule of this page that allows it; `data-impeccable-ignore` in a template is refused. How it works: [quality target](../../docs/quality/0002-design-detector.md).
 
 ## D1. Who uses it, and for what
 

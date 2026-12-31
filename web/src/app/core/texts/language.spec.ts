@@ -50,6 +50,33 @@ describe('Language', () => {
     expect(language.moneyToType(125050)).toBe('1250,50');
   });
 
+  it('writes kilometres, amounts and consumptions as people of the language do', () => {
+    const language = TestBed.inject(Language);
+    const all = () => [
+      language.kilometres(84650),
+      ...[45500, 45125, 20000].map((milli) => language.amount(milli)),
+      ...[6240, 6250, 9000].map((milli) => language.consumption(milli)),
+      language.unitPrice(1.37142),
+      ...[45500, 45125, 1_000_000].map((milli) => language.amountToType(milli)),
+    ];
+    language.choose('en');
+    expect(all()).toEqual([
+      '84,650 km',
+      ...['45.50', '45.125', '20.00'],
+      ...['6.2', '6.3', '9.0'],
+      '€1.371',
+      ...['45.50', '45.125', '1000.00'],
+    ]);
+    language.choose('bg');
+    expect(all().map((text) => text.replace(/\s/g, ' '))).toEqual([
+      '84 650 км',
+      ...['45,50', '45,125', '20,00'],
+      ...['6,2', '6,3', '9,0'],
+      '1,371 €',
+      ...['45,50', '45,125', '1000,00'],
+    ]);
+  });
+
   it('writes a day without a time, also on the days when the clock changes', () => {
     const language = TestBed.inject(Language);
     language.choose('en');

@@ -1,0 +1,28 @@
+<p>
+  <a [routerLink]="['/cars', carId(), 'fuel']">{{ t().fuel.back }}</a>
+</p>
+<h1>{{ t().editFill.title }}</h1>
+@if (known.isLoading()) {
+  <app-loading [text]="t().editFill.loading" />
+} @else if (known.error()) {
+  <app-problem [error]="known.error()" [canRepeat]="!missing()" (again)="known.reload()" />
+} @else if (known.hasValue()) {
+  <p class="car">{{ known.value().car.name }}</p>
+  <app-fill-form
+    [fill]="known.value().fill"
+    [button]="working() === 'saving' ? t().editFill.saving : t().editFill.save"
+    [working]="!!working()"
+    [problem]="problem()"
+    (send)="save($event)"
+  />
+  <button
+    class="delete"
+    matButton="outlined"
+    type="button"
+    [disabled]="!!working()"
+    disabledInteractive
+    (click)="delete(known.value().fill)"
+  >
+    {{ t().editFill.delete }}
+  </button>
+}

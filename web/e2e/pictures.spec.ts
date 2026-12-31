@@ -1,12 +1,22 @@
-import { expect } from '@playwright/test';
-import { signIn, test } from './pages';
+import { expect, type Page, type TestInfo } from '@playwright/test';
+import { measure, test } from './design';
+import { signIn } from './pages';
 
 /** The pictures a person or the designer looks at: npm run pictures, then test-results/pictures */
 test.skip(!process.env['PICTURES'], 'only when asked for');
+test.slow(); // the detector takes about a second for each picture in light and in dark
 
-test('pictures of every page', async ({ page }, info) => {
-  const take = (name: string) =>
-    page.screenshot({ path: `test-results/pictures/${name}-${info.project.name}.png`, animations: 'disabled' });
+/** Takes the picture, and lets the design detector measure what is on it, in light and in dark. */
+const camera =
+  (page: Page, devtools: number, info: TestInfo) =>
+  async (name: string, fullPage = false): Promise<void> => {
+    const path = `test-results/pictures/${name}-${info.project.name}.png`;
+    await page.screenshot({ path, animations: 'disabled', fullPage });
+    await measure(page, devtools, info, name);
+  };
+
+test('pictures of every page', async ({ page, devtools }, info) => {
+  const take = camera(page, devtools, info);
   await page.goto('/app/');
   await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
   await take('welcome');
@@ -37,9 +47,8 @@ test('pictures of every page', async ({ page }, info) => {
   await take('not-found-bg');
 });
 
-test('pictures of the cars', async ({ page }, info) => {
-  const take = (name: string) =>
-    page.screenshot({ path: `test-results/pictures/${name}-${info.project.name}.png`, animations: 'disabled' });
+test('pictures of the cars', async ({ page, devtools }, info) => {
+  const take = camera(page, devtools, info);
   await signIn(page, 'Anna', 'cars');
   await expect(page.getByText('20 cars')).toBeVisible();
   await take('cars');
@@ -47,9 +56,8 @@ test('pictures of the cars', async ({ page }, info) => {
   await take('cars-dark');
 });
 
-test('pictures of a new car', async ({ page }, info) => {
-  const take = (name: string) =>
-    page.screenshot({ path: `test-results/pictures/${name}-${info.project.name}.png`, animations: 'disabled' });
+test('pictures of a new car', async ({ page, devtools }, info) => {
+  const take = camera(page, devtools, info);
   // Not as Anna: other tests count her cars
   await signIn(page, 'Ben', 'cars/new');
   await expect(page.getByLabel('Name')).toBeVisible();
@@ -79,9 +87,8 @@ test('pictures of a new car', async ({ page }, info) => {
   await take('car-added');
 });
 
-test('pictures of one car and its form', async ({ page }, info) => {
-  const take = (name: string) =>
-    page.screenshot({ path: `test-results/pictures/${name}-${info.project.name}.png`, animations: 'disabled' });
+test('pictures of one car and its form', async ({ page, devtools }, info) => {
+  const take = camera(page, devtools, info);
   await signIn(page, 'Anna', 'cars');
   const open = (name: string) => page.getByRole('link', { name, exact: true }).first().click();
   await open('Trailer');
@@ -112,13 +119,8 @@ test('pictures of one car and its form', async ({ page }, info) => {
   await take('edit-car-wrong-bg');
 });
 
-test('pictures of the papers of a car', async ({ page }, info) => {
-  const take = (name: string, fullPage = false) =>
-    page.screenshot({
-      path: `test-results/pictures/${name}-${info.project.name}.png`,
-      animations: 'disabled',
-      fullPage,
-    });
+test('pictures of the papers of a car', async ({ page, devtools }, info) => {
+  const take = camera(page, devtools, info);
   await signIn(page, 'Anna', 'cars');
   await page
     .getByRole('link', { name: /^Old van/ })
@@ -151,9 +153,51 @@ test('pictures of the papers of a car', async ({ page }, info) => {
   await take('delete-paper');
 });
 
-test('pictures of an archived car', async ({ page }, info) => {
-  const take = (name: string) =>
-    page.screenshot({ path: `test-results/pictures/${name}-${info.project.name}.png`, animations: 'disabled' });
+test('pictures of the fills of a car', async ({ page, devtools, allowed }, info) => {
+  allowed.push(/Failed to load resource/); // the refused kilometres
+  const take = camera(page, devtools, info);
+  await signIn(page, 'Anna', 'cars');
+  await page
+    .getByRole('link', { name: /^Old van/ })
+    .first()
+    .click();
+  await page.getByRole('link', { name: 'Fuel and consumption' }).click();
+  await expect(page.getByText('20 fills')).toBeVisible();
+  await take('fuel', true);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('fuel-dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.getByLabel('Language').selectOption('Български');
+  await take('fuel-bg');
+  await page.getByRole('link', { name: 'Запиши зареждане' }).click();
+  await expect(page.getByLabel('Километри')).toBeVisible();
+  await take('new-fill-bg');
+  await page.getByRole('button', { name: 'Запиши зареждането' }).click();
+  await expect(page.getByText(/Напишете цели километри/)).toBeVisible();
+  await take('new-fill-wrong-bg', true);
+  await page.getByLabel('Език').selectOption('English');
+  await page.getByLabel('Kilometres').fill('8465');
+  await page.getByLabel('Kilograms').fill('12,3');
+  await page.getByLabel('Price in euro').fill('16,85');
+  await expect(page.getByText(/^Check:/)).toBeVisible();
+  await take('new-fill');
+  await page.getByRole('button', { name: 'Note the fill' }).click();
+  await expect(page.getByText(/does not fit your other fills/)).toBeVisible();
+  await take('new-fill-refused', true);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('new-fill-refused-dark', true);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.getByRole('link', { name: 'Back to the fills' }).click();
+  await page.getByRole('table').getByRole('link').first().click();
+  await expect(page.getByRole('button', { name: 'Delete the fill' })).toBeVisible();
+  await take('edit-fill', true);
+  await page.getByRole('button', { name: 'Delete the fill' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await take('delete-fill');
+});
+
+test('pictures of an archived car', async ({ page, devtools }, info) => {
+  const take = camera(page, devtools, info);
   await signIn(page, 'Ben', 'cars/new');
   await page.getByLabel('Name').fill('Sold car');
   await page.getByLabel('Number plate').fill('TEST 003');
@@ -176,16 +220,16 @@ test('pictures of an archived car', async ({ page }, info) => {
   await take('cars-archived');
 });
 
-test('a picture of a car that does not exist', async ({ page }, info) => {
+test('a picture of a car that does not exist', async ({ page, devtools }, info) => {
   await signIn(page, 'Anna', 'cars/unknown');
   await expect(page.getByRole('alert')).toBeVisible();
-  await page.screenshot({ path: `test-results/pictures/car-unknown-${info.project.name}.png`, animations: 'disabled' });
+  await camera(page, devtools, info)('car-unknown');
 });
 
-test('a picture of the sign-in while it is being opened', async ({ page }, info) => {
+test('a picture of the sign-in while it is being opened', async ({ page, devtools }, info) => {
   await page.route('**/.well-known/openid-configuration', () => undefined); // never answered
   await page.goto('/app/');
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page.getByText('Opening the sign-in')).toBeVisible();
-  await page.screenshot({ path: `test-results/pictures/opening-${info.project.name}.png`, animations: 'disabled' });
+  await camera(page, devtools, info)('opening');
 });

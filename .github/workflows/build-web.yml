@@ -2,8 +2,6 @@
 name: Build web
 on:
   workflow_call:
-    secrets:
-      SONAR_TOKEN: { required: false }
 permissions:
   contents: read
 defaults:
@@ -16,7 +14,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # SonarQube compares with main
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -27,7 +24,7 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
-      - run: node --test "tools/web/*.test.mjs"
+      - run: node --test "tools/**/*.test.mjs"
       - name: Results of the tests
         if: always()
         run: node ../tools/ci/test-report.mjs --job web-test test-results/unit.xml
@@ -38,27 +35,13 @@ jobs:
           path: web/test-results.json
           retention-days: 7
           if-no-files-found: ignore
-      - name: Is SonarQube set up?
-        id: sonar
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}
-        run: |
-          # Without an account, and in a pull request of Dependabot, there is no key
-          if [ -z "$SONAR_TOKEN" ] || [ -z "$SONAR_ORGANIZATION" ]; then echo "SonarQube is not set up for this run"; exit 0; fi
-          echo "project=${GITHUB_REPOSITORY/\//_}_web" >> "$GITHUB_OUTPUT"
-      - name: SonarQube
-        if: steps.sonar.outputs.project
-        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: https://sonarcloud.io
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          projectBaseDir: web
-          args: >
-            -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
-            -Dsonar.projectKey=${{ steps.sonar.outputs.project }}
-            -Dsonar.qualitygate.wait=true
+          name: sonar-web # for the job sonarqube in checks.yml, so that nothing is built or tested twice
+          path: web/coverage/web/lcov.info
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: true # by a second attempt of this run
   outside:
     # The image as it will run, in a real browser, as desktop and as phone.
     runs-on: ubuntu-latest
@@ -98,10 +81,14 @@ jobs:
           arm --entrypoint uname web-app:arm -m | tee /dev/stderr | grep -qx aarch64
           arm --entrypoint nginx web-app:arm -v
       - name: In a browser, with pictures of every page
+        id: browser
         env:
           IMAGE_IS_BUILT: '1'
           PICTURES: '1'
         run: npm run e2e
+      - name: What the design detector measured on these pages
+        if: always() && steps.browser.outcome != 'skipped'
+        run: node tools/design/report.mjs
       - name: Results of the tests
         if: always()
         run: node ../tools/ci/test-report.mjs --job web-outside test-results/browser.xml
@@ -115,7 +102,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: pictures-web-${{ github.run_attempt }} # for the reviewer and the designer; with traces of failed tests
+          name: pictures-web-${{ github.run_attempt }} # for the reviewer and the designer; with design.md of the detector and traces of failed tests
           path: |
             web/test-results/pictures
             web/playwright-report

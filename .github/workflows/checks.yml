@@ -98,20 +98,14 @@ jobs:
     needs: changes
     if: contains(fromJSON(needs.changes.outputs.parts), 'commons')
     uses: ./.github/workflows/build-commons.yml
-    secrets:
-      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }} # only with an account at SonarQube
   build-test-data-generator:
     needs: changes
     if: contains(fromJSON(needs.changes.outputs.parts), 'test-data-generator')
     uses: ./.github/workflows/build-test-data-generator.yml
-    secrets:
-      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }} # only with an account at SonarQube
   build-garage:
     needs: changes
     if: contains(fromJSON(needs.changes.outputs.parts), 'garage')
     uses: ./.github/workflows/build-garage.yml
-    secrets:
-      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }} # only with an account at SonarQube
     permissions: # the most a job in there may ask for; each asks for less
       contents: write
       packages: write
@@ -121,8 +115,6 @@ jobs:
     needs: changes
     if: contains(fromJSON(needs.changes.outputs.parts), 'web')
     uses: ./.github/workflows/build-web.yml
-    secrets:
-      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }} # only with an account at SonarQube
     permissions: # the most a job in there may ask for; each asks for less
       contents: write
       packages: write
@@ -148,10 +140,60 @@ jobs:
     needs: changes
     if: contains(fromJSON(needs.changes.outputs.parts), 'feature-flags')
     uses: ./.github/workflows/build-feature-flags.yml
+  sonarqube:
+    # One analysis of the whole repository, with what the builds compiled and measured. A red quality gate fails this job.
+    # When a build failed there is nothing to add: ci-ok is red already.
+    if: ${{ !cancelled() && !failure() }}
+    needs: [changes, build-devtools, build-commons, build-test-data-generator, build-garage, build-web, build-android]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Is SonarQube set up?
+        id: sonar
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}
+        run: |
+          # Without an account, and in a pull request of Dependabot or of a fork, there is no key
+          if [ -z "$SONAR_TOKEN" ] || [ -z "$SONAR_ORGANIZATION" ]; then echo "::notice::SonarQube is not set up for this run"; exit 0; fi
+          echo "project=${GITHUB_REPOSITORY/\//_}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.sonar.outputs.project
+        with:
+          fetch-depth: 0 # SonarQube compares with main, and asks Git how old a line is
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.sonar.outputs.project
+        with:
+          node-version: 24
+      - name: Classes and coverage of the builds
+        if: steps.sonar.outputs.project
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: sonar-* # none at all when no such part was built
+          path: .run/sonar
+      - name: Which parts have no coverage in this run
+        if: steps.sonar.outputs.project
+        id: parts
+        env:
+          PARTS: ${{ needs.changes.outputs.parts }}
+        run: node tools/ci/sonar.mjs
+      - name: SonarQube
+        if: steps.sonar.outputs.project
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: https://sonarcloud.io
+        with:
+          args: >
+            -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
+            -Dsonar.projectKey=${{ steps.sonar.outputs.project }}
+            -Dsonar.coverage.exclusions=${{ steps.parts.outputs.uncovered }}
+            -Dsonar.qualitygate.wait=true
   ci-ok:
     # The only result the ruleset of the repository asks for. A new job is added to "needs".
     if: always()
-    needs: [rules, scan, dependencies, changes, build-documentation, build-devtools, build-commons, build-test-data-generator, build-garage, build-web, build-android, build-iac, build-gitops, build-api-gateway, build-feature-flags]
+    needs: [rules, scan, dependencies, changes, build-documentation, build-devtools, build-commons, build-test-data-generator, build-garage, build-web, build-android, build-iac, build-gitops, build-api-gateway, build-feature-flags, sonarqube]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
