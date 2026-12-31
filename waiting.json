@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T20:40:01.184Z",
+  "at": "2026-12-31T20:40:47.247Z",
   "limit": null,
   "tickets": [
     {
@@ -37,12 +37,12 @@
       "issue": 51,
       "title": "Pages for expenses and the service history",
       "kind": "running",
-      "reason": "running: ui-tester on PR #398",
+      "reason": "running: examiner on PR #398",
       "also": [
         "PR #398 is being changed"
       ],
-      "state": "[\"running\",null,null,398,null,null,null,\"ui-tester\",null]",
-      "since": "2026-12-31T20:36:51.698Z"
+      "state": "[\"running\",null,null,398,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T20:40:47.247Z"
     },
     {
       "repo": "volan",
@@ -322,11 +322,13 @@
       "repo": "volan",
       "issue": 244,
       "title": "Stay signed in when the access token ends, also after the page slept",
-      "kind": "next",
-      "reason": "next: frontend-developer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,386,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T20:40:01.184Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #386",
+      "also": [
+        "PR #386 is being changed"
+      ],
+      "state": "[\"running\",null,null,386,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T20:40:47.247Z"
     },
     {
       "repo": "volan",
