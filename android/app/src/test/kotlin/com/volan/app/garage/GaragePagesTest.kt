@@ -364,8 +364,7 @@ class GaragePagesTest {
                     .map { it.text }
             val name = (texts + node.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty()).joinToString()
             assertTrue("A control has no name", name.isNotBlank())
-            val height = with(compose.density) { node.touchBoundsInRoot.height.toDp() }
-            assertTrue("$name is $height high", height >= Sizes.Touch)
+            page.assertHighEnough(name, node)
             name
         }
     }

@@ -87,7 +87,7 @@ class PicturesTest(
             }
         }
 
-    /** The names of a paper, a price, and the one large number that no page has yet. */
+    /** The names of a paper, a price, and the one large number of a page. */
     @Test
     fun letters() =
         picture.ofPart("part-letters") {

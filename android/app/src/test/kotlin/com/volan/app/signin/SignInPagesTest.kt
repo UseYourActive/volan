@@ -22,7 +22,6 @@ import androidx.compose.ui.test.performTextReplacement
 import com.volan.app.PartRule
 import com.volan.app.api.ApiProblem
 import com.volan.app.api.OwnCode
-import com.volan.app.theme.Sizes
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -185,8 +184,7 @@ class SignInPagesTest {
                         .map { it.text } +
                         node.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty()
                 assertTrue("A control of $step has no name", name.any(String::isNotBlank))
-                val height = with(page.compose.density) { node.touchBoundsInRoot.height.toDp() }
-                assertTrue("$name of $step is $height high", height >= Sizes.Touch)
+                page.assertHighEnough("$name of $step", node)
                 controls[i].assertIsDisplayed()
             }
         }

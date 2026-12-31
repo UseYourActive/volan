@@ -36,7 +36,7 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | AND-030 | A car that is gone at the service MUST be gone from the phone after the next reading | `GarageTest.aCarThatIsGoneDisappearsFromThePhoneAfterTheNextReading` |
 | AND-031 | After signing out or a change of the server the phone MUST NOT hold a car or paper of the person, also when an answer comes late | `GarageTest.afterSigningOutNothingIsLeftAndALateAnswerIsNotKept`, `SignInTest.aSecondPersonFindsNothingOfTheFirst` |
 | AND-032 | An answer for a car that is no longer open MUST NOT replace the shown one | `GarageTest.aLateAnswerForTheCarBeforeDoesNotReplaceTheShownOne` |
-| AND-033 | A list of 200 cars MUST draw only the visible ones and read 20 at a time | `GaragePagesTest.of200CarsOnlyTheVisibleOnesAreDrawnAndTheRestIsReadOnScrolling` |
+| AND-033 | A list of 200 cars MUST draw only the visible ones and read 20 at a time on scrolling | `GaragePagesTest.of200CarsOnlyTheVisibleOnesAreDrawnAndTheRestIsReadOnScrolling` |
 | AND-034 | A database of another form MUST NOT stop the app: it is thrown away and read again | `GarageTest.aFileOfAnotherFormIsThrownAwayAndReadAgain` |
 | AND-035 | Every control of the pages with the cars MUST have a name for a screen reader and be at least 48 dp high | `GaragePagesTest.everyControlHasANameAndIsHighEnough` |
 

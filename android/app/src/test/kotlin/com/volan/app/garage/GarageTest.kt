@@ -10,6 +10,7 @@ import com.volan.app.garage.PlayedGarage.Companion.waitForCar
 import com.volan.app.garage.PlayedGarage.Companion.waitForHome
 import com.volan.app.garage.PlayedGarage.PlayedCar
 import com.volan.app.garage.PlayedGarage.PlayedPaper
+import com.volan.app.signin.PlayedVolan.Companion.letAnswersArrive
 import com.volan.app.signin.PlayedVolan.Companion.waitUntil
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -209,16 +210,13 @@ class GarageTest {
         garage.open(idOf(1))
         assertEquals("Family car", garage.waitForCar().car?.name)
         late.countDown()
-        repeat(20) {
-            Thread.sleep(10)
-            waitUntil("the phone is idle") { true }
-            assertEquals(
-                "Family car",
-                garage.car.value
-                    ?.car
-                    ?.name,
-            )
-        }
+        letAnswersArrive()
+        assertEquals(
+            "Family car",
+            garage.car.value
+                ?.car
+                ?.name,
+        )
     }
 
     @Test
@@ -301,8 +299,7 @@ class GarageTest {
         waitUntil("asked") { service.asked.size == 2 }
         kept.forget()
         late.countDown()
-        Thread.sleep(200)
-        waitUntil("the phone is idle") { true }
+        letAnswersArrive()
         assertNull(garage.home.value)
         assertEquals(emptyList<String>(), context.databaseList().toList())
 
