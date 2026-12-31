@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:49:46.774Z",
+  "at": "2026-12-31T17:50:54.450Z",
   "limit": null,
   "tickets": [
     {
@@ -915,6 +915,68 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[360,302,350],null,null,null]",
       "since": "2026-12-31T17:37:09.534Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 369,
+      "title": "A car knows its ecological group, in the service",
+      "kind": "same-file",
+      "reason": "same file as PR #309: `services/garage/docs/requirements.md`",
+      "also": [],
+      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",309,null,null,null,null,null]",
+      "since": "2026-12-31T17:50:54.450Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 370,
+      "title": "The service answers whether a car may enter the low-emission zones of Sofia",
+      "kind": "waits-for",
+      "reason": "waits for ticket #369",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[369],null,null,null]",
+      "since": "2026-12-31T17:50:54.450Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 371,
+      "title": "The ecological group in the form of a car, with where to find it",
+      "kind": "waits-for",
+      "reason": "waits for ticket #369, #287",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[369,287],null,null,null]",
+      "since": "2026-12-31T17:50:54.450Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 372,
+      "title": "May I drive in? The zones of Sofia on the page of a car",
+      "kind": "waits-for",
+      "reason": "waits for ticket #370, #371, #300",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[370,371,300],null,null,null]",
+      "since": "2026-12-31T17:50:54.450Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 373,
+      "title": "May I drive in? The ecological group and the zones in the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #370, #372, #72",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[370,372,72],null,null,null]",
+      "since": "2026-12-31T17:50:54.450Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 374,
+      "title": "Read the rules of the low-emission zones of Sofia again",
+      "kind": "waits-for",
+      "reason": "waits for ticket #370",
+      "also": [
+        "waits until 2027-06-01 00:00 UTC (line `Not before:`)"
+      ],
+      "state": "[\"waits-for\",null,null,null,null,[370],null,null,null]",
+      "since": "2026-12-31T17:50:54.450Z"
     }
   ]
 }
