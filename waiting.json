@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T21:24:55.489Z",
+  "at": "2026-12-31T21:25:49.932Z",
   "limit": null,
   "tickets": [
     {
@@ -300,11 +300,11 @@
       "repo": "volan",
       "issue": 244,
       "title": "Stay signed in when the access token ends, also after the page slept",
-      "kind": "pr",
-      "reason": "PR #386 is approved and waits to be merged; 2 tickets wait for its files",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to solve a merge conflict",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,386,null,null,null,null,null]",
-      "since": "2026-12-31T21:11:59.835Z"
+      "state": "[\"next\",null,null,386,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T21:25:49.932Z"
     },
     {
       "repo": "volan",
@@ -370,11 +370,11 @@
       "repo": "volan",
       "issue": 299,
       "title": "A menu at the side or at the bottom, and a page for signing in, in the new look",
-      "kind": "pr",
-      "reason": "PR #404 is approved and waits to be merged; 3 tickets wait for its files",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to solve a merge conflict",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,404,null,null,null,null,null]",
-      "since": "2026-12-31T21:05:43.310Z"
+      "state": "[\"next\",null,null,404,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T21:25:49.932Z"
     },
     {
       "repo": "volan",
