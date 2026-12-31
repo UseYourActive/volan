@@ -26,7 +26,7 @@ model {
     android = client 'Android app' {
       style { shape mobile }
       technology 'Kotlin, Jetpack Compose'
-      description 'The app for the phone. So far people sign in with it; its calls to the garage are ready, but no page uses them'
+      description 'The app for the phone. So far it shows what ends next and the cars, and keeps a copy of them on the phone'
       metadata { repository 'volan-android' }
     }
     gateway = service 'API gateway' {
@@ -65,7 +65,7 @@ model {
   volan.web -> volan.gateway 'Calls the services'
   volan.web -> volan.garage 'Uses the contract garage-v1, through the gateway'
   volan.android -> login 'Leads people to it in the browser, gets a token'
-  volan.android -> volan.gateway 'Asks where the sign-in is; no page calls the services yet'
+  volan.android -> volan.gateway 'Asks where the sign-in is, and calls the services'
   volan.android -> volan.garage 'Uses the contract garage-v1, through the gateway'
   volan.web -> volan.observe 'Reports errors of browsers'
   volan.gateway -> volan.garage 'Passes calls on'

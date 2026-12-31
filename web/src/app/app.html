@@ -1,63 +1,13 @@
 <button type="button" class="skip" (click)="toContent()">{{ t().app.skip }}</button>
-<header>
-  <a class="name" routerLink="/">{{ t().app.name }}</a>
-  @if (signIn.state() === 'signed-in') {
-    <nav [attr.aria-label]="t().app.menu">
-      <a
-        matButton
-        routerLink="/"
-        routerLinkActive="here"
-        [routerLinkActiveOptions]="{ exact: true }"
-        ariaCurrentWhenActive="page"
-        >{{ t().deadlines.title }}</a
-      >
-      <a matButton routerLink="/cars" routerLinkActive="here" ariaCurrentWhenActive="page">{{ t().cars.title }}</a>
-    </nav>
-  }
-  <span class="space"></span>
-  <select [attr.aria-label]="t().app.language" [value]="language.code()" (change)="choose($event)">
-    @for (one of language.all; track one.code) {
-      <option [value]="one.code" [selected]="one.code === language.code()">{{ one.name }}</option>
-    }
-  </select>
-  @if (signIn.state() === 'signed-in') {
-    <span class="person">{{ signIn.name() }}</span>
-    <button matButton type="button" (click)="signIn.signOut()">{{ t().app.signOut }}</button>
-  }
-</header>
+@if (signedIn()) {
+  <app-menu />
+} @else {
+  <header><app-language-choice /></header>
+}
 <main #main tabindex="-1">
-  @if (signIn.state() === 'signed-in') {
+  @if (signedIn()) {
     <router-outlet />
   } @else {
-    <h1>{{ t().app.welcome }}</h1>
-    @if (signIn.state() === 'signed-out') {
-      <p>{{ t().app.onlyInvited }}</p>
-    }
-    <p role="status">{{ why() }}</p>
-    @if (otherAccount()) {
-      <button
-        matButton="filled"
-        type="button"
-        [disabled]="signIn.leaving()"
-        disabledInteractive
-        (click)="signIn.chooseAnother()"
-      >
-        {{ t().app.chooseAnother }}
-      </button>
-    } @else {
-      <button
-        matButton="filled"
-        type="button"
-        [disabled]="signIn.leaving()"
-        disabledInteractive
-        (click)="signIn.signIn()"
-      >
-        {{ signInText() }}
-      </button>
-    }
-    @if (signIn.leaving()) {
-      <app-loading class="opening" [text]="t().app.openingSignIn" />
-    }
-    <app-home-screen-help class="home-screen" />
+    <app-sign-in-page />
   }
 </main>

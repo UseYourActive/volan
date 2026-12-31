@@ -22,6 +22,23 @@ Fill this in first; everything below follows from it.
 - **D1.1** A page has one purpose, and its title says it. *Check:* does the `h1` name what the person came for?
 - **D1.2** The main button is visible without scrolling. *Check:* look at the picture of the phone.
 
+### The frame
+
+Every page stands in the same frame, [`menu.ts`](../src/app/menu.ts):
+
+| Window | Where the menu is | Language, person, signing out |
+| --- | --- | --- |
+| 840 px and wider | At the left, `--menu` wide, with the name above | At its bottom, always visible |
+| Narrower | A bar at the bottom, `--bar` high, above the bar of the phone; the name stands above the page and scrolls away | Behind the button "Account" |
+
+When the window becomes wide while "Account" is open, for example because the phone is turned, `menu.ts` closes it: the browser would keep it above the menu.
+
+- **D1.3** The menu shows only pages that exist. A new page adds one line to `PAGES` in `menu.ts`: address, name and icon. Each name, and "Account" beside them, stands on one line inside its entry at 320 px, in every language; a name that does not fit gets a shorter one. *Check:* does every entry lead somewhere? The browser test `menu` measures the names.
+- **D1.4** The chosen entry has a line beside or above it and `aria-current`, never only another colour. *Check:* the browser test `menu`.
+- **D1.5** Whatever is fixed to the bottom of the window, or scrolls there, adds `--bar` to `--covered-bottom`. `--bar` is zero where there is no bar. *Check:* the browser tests `menu` and `home-screen`.
+
+Without a sign-in there is no menu. The page shows the language, the name, one sentence, one button, the help [`app-home-screen-help`](../src/app/home-screen-help.ts) for putting Volan on the home screen, and the [drawn car](../src/app/car-picture.ts), which belongs to nobody. The help is absent when Volan was opened from the home screen. The sentence also says why somebody was refused or signed out. In place of a car that is not there stands its outline, [`app-car-outline`](../src/app/shared/car-outline.ts), only after the service has answered (D9.1).
+
 ## D2. Colours
 
 - **D2.1** Every colour is a role of the theme: `var(--mat-sys-…)`. *Check:* `npm run lint` finds others.
@@ -34,7 +51,7 @@ Fill this in first; everything below follows from it.
 | Role | For |
 | --- | --- |
 | `primary` / `on-primary` | The accent: only what D2.4 names |
-| `surface` / `on-surface` | The page with its header, and its text; also links and the focus |
+| `surface` / `on-surface` | The page with its menu, and its text; also links and the focus |
 | `surface-container` | What is a little apart from the page: the list of a choice |
 | `on-surface-variant` | Text that helps |
 | `outline` / `outline-variant` | The border of a control / a line that only separates |
@@ -52,6 +69,7 @@ Fill this in first; everything below follows from it.
 | Name | Size | For |
 | --- | --- | --- |
 | `display-large` | 64 to 88 px | The one large number, in Sofia Sans Semi Condensed |
+| `display-medium` | 45 px | The name on the page for signing in |
 | `headline-medium` | 28 px | The title of a page, one per page |
 | `title-large` | 22 px | The name of the application, the heading of a section of a page |
 | `body-large` | 16 px | Everything else |

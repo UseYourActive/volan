@@ -4,29 +4,77 @@ import android.content.Context
 import android.content.res.Configuration
 import android.icu.number.NumberFormatter
 import android.icu.util.Currency
+import androidx.annotation.PluralsRes
 import com.volan.app.R
 import java.math.BigDecimal
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
-import kotlin.math.abs
 
 private const val CURRENCY = "EUR"
 private const val DIGITS_OF_CENTS = 2
+private const val SHORT_MONTH = "LLL"
 
-/** How far away an [end] is, as people say it: "ends today", "ends in 12 days", "ended 3 days ago". */
+/** When something ends, as people say it: "Ends today, on …", "Ends in 12 days, on …", "Ended yesterday, on …". */
 fun Context.untilTheEnd(
     end: LocalDate,
     today: LocalDate,
 ): String {
-    val days = ChronoUnit.DAYS.between(today, end).toInt()
+    val days = daysBetween(today, end)
     val words = inTheLanguageOfTheTexts().resources
+    val date = date(end)
     return when {
-        days == 0 -> words.getString(R.string.ends_today)
-        days > 0 -> words.getQuantityString(R.plurals.ends_in_days, days, days)
-        else -> words.getQuantityString(R.plurals.ended_days_ago, abs(days), abs(days))
+        days == 0 -> words.getString(R.string.ends_today, date)
+        days == 1 -> words.getString(R.string.ends_tomorrow, date)
+        days == -1 -> words.getString(R.string.ended_yesterday, date)
+        days > 0 -> words.getQuantityString(R.plurals.ends_in_days, days, days, date)
+        else -> words.getQuantityString(R.plurals.ended_days_ago, -days, -days, date)
     }
 }
+
+/** The same as one large number: "12 days", "Today", "3 days ago". "Yesterday" would not fit at twice the size. */
+fun Context.daysLarge(
+    end: LocalDate,
+    today: LocalDate,
+): String {
+    val days = daysBetween(today, end)
+    val words = inTheLanguageOfTheTexts().resources
+    return when {
+        days == 0 -> words.getString(R.string.today)
+        days > 0 -> words.getQuantityString(R.plurals.days, days, days)
+        else -> words.getQuantityString(R.plurals.days_ago, -days, -days)
+    }
+}
+
+/** A [number] of things in the language of the texts; [of] is the second number of a `plurals` that has one. */
+fun Context.count(
+    @PluralsRes things: Int,
+    number: Int,
+    of: Int? = null,
+): String =
+    inTheLanguageOfTheTexts().resources.run {
+        if (of == null) getQuantityString(things, number, number) else getQuantityString(things, of, number, of)
+    }
+
+/** "28 December 2026" */
+fun Context.date(day: LocalDate): String = day.format(DateTimeFormatter.ofPattern(getString(R.string.date_pattern), languageOfTheTexts()))
+
+/** "28 December 2026 at 18:40", by the clock of the phone. */
+fun Context.dateAndTime(
+    moment: Instant,
+    zone: ZoneId = ZoneId.systemDefault(),
+): String = moment.atZone(zone).format(DateTimeFormatter.ofPattern(getString(R.string.date_and_time_pattern), languageOfTheTexts()))
+
+/** "Feb", for a line of months. */
+fun Context.shortMonth(day: LocalDate): String = day.format(DateTimeFormatter.ofPattern(SHORT_MONTH, languageOfTheTexts())).trimEnd('.')
+
+private fun daysBetween(
+    today: LocalDate,
+    end: LocalDate,
+) = ChronoUnit.DAYS.between(today, end).toInt()
 
 /** An amount in euro, as the web client writes it: "€1,234.50" or "1234,50 €". The services count in cents. */
 fun Context.money(cents: Long): String =

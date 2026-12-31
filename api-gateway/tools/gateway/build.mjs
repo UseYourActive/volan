@@ -1,8 +1,8 @@
-// Makes the settings of Kong for every environment from routes.json, environments.json and keys/.
+// Makes the settings of Kong for every environment from routes.json, routes/, environments.json and keys/.
 // Usage: node tools/gateway/build.mjs [--check]        --check writes nothing and fails when a file is not up to date
 //        node tools/gateway/build.mjs key <environment>    reads the public key of the sign-in and keeps it in keys/
 import { createPublicKey } from 'node:crypto';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -105,10 +105,22 @@ export function build({ routes, limits }, { issuer, key }) {
 const read = (path) => readFileSync(path, 'utf8').replaceAll('\r\n', '\n');
 const target = (environment) => `assembly-kubernetes/overlays/${environment}/kong.json`;
 
+/** The limits and common routes of routes.json, then those of routes/<feature>.json. A file for each feature, so that two people who add a path do not change the same one. */
+export function routesIn(root) {
+  const { routes = [], ...common } = JSON.parse(read(join(root, 'routes.json')));
+  const folder = join(root, 'routes');
+  const files = existsSync(folder) ? readdirSync(folder).filter((f) => f.endsWith('.json')).sort() : [];
+  return { ...common, routes: [...routes, ...files.flatMap((f) => {
+    const own = JSON.parse(read(join(folder, f)));
+    if (!Array.isArray(own)) throw new Error(`routes/${f} is a list of routes`);
+    return own;
+  })] };
+}
+
 export function run(root, { check = false } = {}) {
-  const source = JSON.parse(read(join(root, 'routes.json')));
+  const source = routesIn(root);
   const environments = JSON.parse(read(join(root, 'environments.json')));
-  const wrong = problems(source).map((p) => `routes.json: ${p}`);
+  const wrong = problems(source).map((p) => `routes: ${p}`);
   if (wrong.length) return wrong;
   for (const [name, { issuer }] of Object.entries(environments)) {
     const text = `${JSON.stringify(build(source, { issuer, key: read(join(root, 'keys', `${name}.pem`)) }), null, 2)}\n`;

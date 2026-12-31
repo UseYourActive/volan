@@ -6,7 +6,7 @@
 
 ## Steps
 
-1. The member signs in and is at "What ends next"; from every other page the menu and the name "volan" lead there.
+1. The member signs in and is at "What ends next"; from every other page the menu and the name "Volan" lead there.
 2. A large number says how many days are left until the next paper ends, or since when it has ended, with its car and the day.
 3. Below stand the papers of all cars, what ended first on top, then what ends soonest. "Ended" or "Soon" stands beside each that has ended or ends within 30 days.
 4. Under "Your cars" each car stands with the kinds of paper that were not added yet.
@@ -27,7 +27,7 @@ Both lists show 20 at first, and "Show more" shows the next ones. Archived cars 
 
 ## Rules behind it
 
-PAP-015 and PAP-016 of `services/garage`; WEB-002, WEB-003, WEB-027, WEB-028 and WEB-029 of `web`
+PAP-015 and PAP-016 of `services/garage`; WEB-002, WEB-003, WEB-028, WEB-029 and WEB-030 of `web`
 
 ## Not part of it
 

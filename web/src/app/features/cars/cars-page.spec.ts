@@ -26,10 +26,14 @@ describe('CarsPage', () => {
     const { fixture, page } = show();
     expect(page.textContent).toContain('Loading your cars');
     expect(page.textContent).not.toContain('no car in your list');
+    expect(page.querySelector('app-car-outline')).toBeNull();
     reply(json({ cars: [] }));
     await settled(fixture);
     expect(page.textContent).toContain('There is no car in your list. Add one.');
     expect(page.textContent).not.toContain('Loading');
+    expect(page.querySelector('app-car-outline')).not.toBeNull();
+    const toForm = [...page.querySelectorAll('a')].filter((a) => a.textContent?.trim() === 'Add a car');
+    expect(toForm.map((a) => a.getAttribute('href'))).toEqual(['/cars/new']);
   });
 
   it('a failure never looks like an empty list', async () => {
@@ -38,6 +42,7 @@ describe('CarsPage', () => {
     await settled(fixture);
     expect(page.textContent).toContain('not available right now');
     expect(page.textContent).not.toMatch(/no car in your list|java/);
+    expect(page.querySelector('app-car-outline')).toBeNull();
     click('Try again');
     await settled(fixture);
     expect(rows(page)).toEqual([['Family car', 'TEST 001']]);

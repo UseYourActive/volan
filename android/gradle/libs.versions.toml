@@ -10,10 +10,12 @@ guava = "33.8.0-jre"
 junit = "4.13.2"
 kotlin = "2.5.0"
 kover = "0.9.11"
+ksp = "2.3.16"
 ktlint = "1.8.0"
 okhttp = "5.5.1"
 openapiGenerator = "7.29.0"
 robolectric = "4.18.1"
+room = "3.0.3"
 roborazzi = "1.85.0"
 serialization = "1.13.0"
 spotless = "8.12.0"
@@ -22,7 +24,7 @@ spotless = "8.12.0"
 activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity" }
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTestRunner" }
 appauth = { module = "net.openid:appauth", version.ref = "appauth" }
-# These four only replace what Android lint brings for itself, with known holes (app/build.gradle.kts)
+# These four only replace what Android lint, and for Guava also the compiler of Room, bring with known holes (app/build.gradle.kts)
 bouncycastle-pkix = { module = "org.bouncycastle:bcpkix-jdk18on", version.ref = "bouncycastle" }
 bouncycastle-prov = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
 bouncycastle-util = { module = "org.bouncycastle:bcutil-jdk18on", version.ref = "bouncycastle" }
@@ -39,6 +41,8 @@ ktlint = { module = "com.pinterest.ktlint:ktlint-cli", version.ref = "ktlint" }
 mockwebserver = { module = "com.squareup.okhttp3:mockwebserver3", version.ref = "okhttp" }
 okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+room-compiler = { module = "androidx.room3:room3-compiler", version.ref = "room" }
+room-runtime = { module = "androidx.room3:room3-runtime", version.ref = "room" }
 roborazzi = { module = "io.github.takahirom.roborazzi:roborazzi", version.ref = "roborazzi" }
 roborazzi-compose = { module = "io.github.takahirom.roborazzi:roborazzi-compose", version.ref = "roborazzi" }
 serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
@@ -48,5 +52,6 @@ android-application = { id = "com.android.application", version.ref = "agp" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 openapi-generator = { id = "org.openapi.generator", version.ref = "openapiGenerator" }
 spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }

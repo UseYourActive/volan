@@ -1,7 +1,7 @@
 import { expect, type Page, type TestInfo } from '@playwright/test';
 import { measure, test } from './design';
 import { answerWith, DEADLINES, PAPERS } from './deadlines';
-import { expectTheLook, signIn } from './pages';
+import { chooseLanguage, expectTheLook, openAccount, signIn } from './pages';
 
 /** The pictures a person or the designer looks at: npm run pictures, then test-results/pictures */
 test.skip(!process.env['PICTURES'], 'only when asked for');
@@ -27,21 +27,21 @@ test('pictures of every page', async ({ page, devtools }, info) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await take('home-screen-help-dark');
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await take('home-screen-help-bg');
-  await page.getByLabel('Език').selectOption('English');
+  await chooseLanguage(page, 'English');
   await page.goto('/app/signed-in?error=access_denied');
   await expect(page.getByRole('button', { name: 'Choose another account' })).toBeVisible();
   await take('refused');
   await page.goto('/app/signed-in?error=sign_in_ended');
   await expect(page.getByText('You were not signed in.')).toBeVisible();
   await take('sign-in-ended');
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await expect(page.getByText('Не влязохте във Volan.')).toBeVisible();
   await take('sign-in-ended-bg');
-  await page.getByLabel('Език').selectOption('English');
+  await chooseLanguage(page, 'English');
   await signIn(page, 'Anna');
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await expect(page.getByText('20 коли')).toBeVisible();
   await take('cars-bg');
   await page.goto('/app/nothing-here');
@@ -76,9 +76,9 @@ test('pictures of what ends next', async ({ page, devtools, allowed }, info) => 
   await page.emulateMedia({ colorScheme: 'dark' });
   await take('next-ended-dark', true);
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await take('next-ended-bg', true);
-  await page.getByLabel('Език').selectOption('English');
+  await chooseLanguage(page, 'English');
   await answerWith(page, [], []);
   await page.reload();
   await expect(page.getByRole('link', { name: 'Add a car' })).toBeVisible();
@@ -90,6 +90,20 @@ test('pictures of what ends next', async ({ page, devtools, allowed }, info) => 
   await page.reload();
   await expect(page.getByRole('alert')).toBeVisible();
   await take('next-failed');
+});
+
+test('pictures of the menu and of a list without cars', async ({ page, devtools }, info) => {
+  const take = camera(page, devtools, info);
+  await signIn(page, 'Sam', 'cars');
+  await expect(page.getByText('There is no car in your list.')).toBeVisible();
+  await take('no-car');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('no-car-dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await chooseLanguage(page, 'Български');
+  await take('no-car-bg');
+  await openAccount(page);
+  await take('account-bg');
 });
 
 test('pictures of a new car', async ({ page, devtools }, info) => {
@@ -109,9 +123,9 @@ test('pictures of a new car', async ({ page, devtools }, info) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await take('new-car-kept-dark');
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await take('new-car-kept-bg');
-  await page.getByLabel('Език').selectOption('English');
+  await chooseLanguage(page, 'English');
   await page.getByRole('button', { name: 'Discard what you typed' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await take('new-car-discard');
@@ -149,7 +163,7 @@ test('pictures of one car and its form', async ({ page, devtools }, info) => {
   await expect(page.getByRole('option', { name: 'CNG' })).toBeVisible();
   await take('edit-car-fuel');
   await page.getByRole('option', { name: 'CNG' }).click();
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await page.getByRole('button', { name: 'Запази промените' }).click();
   await expect(page.getByText(/Напишете година/)).toBeVisible();
   await take('edit-car-wrong-bg');
@@ -170,9 +184,9 @@ test('pictures of the papers of a car', async ({ page, devtools }, info) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await take('papers-earlier-dark', true);
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await take('papers-earlier-bg', true);
-  await page.getByLabel('Език').selectOption('English');
+  await chooseLanguage(page, 'English');
   await page.getByRole('link', { name: 'Renew the insurance' }).click();
   await expect(page.getByLabel('Last day')).toBeVisible();
   await take('renew-paper');
@@ -203,7 +217,7 @@ test('pictures of the fills of a car', async ({ page, devtools, allowed }, info)
   await page.emulateMedia({ colorScheme: 'dark' });
   await take('fuel-dark');
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await take('fuel-bg');
   await page.getByRole('link', { name: 'Запиши зареждане' }).click();
   await expect(page.getByLabel('Километри')).toBeVisible();
@@ -211,7 +225,7 @@ test('pictures of the fills of a car', async ({ page, devtools, allowed }, info)
   await page.getByRole('button', { name: 'Запиши зареждането' }).click();
   await expect(page.getByText(/Напишете цели километри/)).toBeVisible();
   await take('new-fill-wrong-bg', true);
-  await page.getByLabel('Език').selectOption('English');
+  await chooseLanguage(page, 'English');
   await page.getByLabel('Kilometres').fill('8465');
   await page.getByLabel('Kilograms').fill('12,3');
   await page.getByLabel('Price in euro').fill('16,85');
@@ -248,7 +262,7 @@ test('pictures of the expenses of a car', async ({ page, devtools, allowed }, in
   await page.emulateMedia({ colorScheme: 'light' });
   await page.getByRole('link', { name: 'Service history', exact: true }).click();
   await expect(page.getByRole('table')).toBeVisible();
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await take('history-bg');
   await page.getByRole('link', { name: 'Запиши разход' }).click();
   await expect(page.getByLabel('За какво е')).toBeVisible();
@@ -256,7 +270,7 @@ test('pictures of the expenses of a car', async ({ page, devtools, allowed }, in
   await page.getByRole('button', { name: 'Запиши разхода' }).click();
   await expect(page.getByText('Изберете вида на разхода.')).toBeVisible();
   await take('new-expense-wrong-bg', true);
-  await page.getByLabel('Език').selectOption('English');
+  await chooseLanguage(page, 'English');
   await page.getByRole('combobox', { name: 'Kind' }).click();
   await page.getByRole('option', { name: 'Repair' }).click();
   await take('new-expense-repair', true);

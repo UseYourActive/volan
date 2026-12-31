@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { looksRight, signIn, tabTo, test } from './pages';
+import { chooseLanguage, looksRight, signIn, tabTo, test } from './pages';
 
 const FILLS = '**/garage/v1/cars/*/fills**';
 /** A browser reports every refused answer, and these tests ask for them. */
@@ -54,7 +54,7 @@ test('somebody notes, corrects and deletes a fill, with the keyboard alone', asy
   test.slow(); // looks at every state, light and dark
   await page.clock.setFixedTime(new Date(NOW));
   await openFuelOf(page, 'Petrol', FIRST);
-  await expect(page).toHaveTitle('Fuel and consumption – volan');
+  await expect(page).toHaveTitle('Fuel and consumption – Volan');
   await expect(row(page, '1 December 2026')).toContainText('First full tank');
   await expect(page.getByRole('link', { name: 'Note a fill' })).toBeInViewport({ ratio: 1 });
   await looksRight(page);
@@ -62,7 +62,7 @@ test('somebody notes, corrects and deletes a fill, with the keyboard alone', asy
   await tabTo(page, page.getByRole('link', { name: 'Note a fill' }));
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Note a fill' })).toBeVisible();
-  await expect(page).toHaveTitle('Note a fill – volan');
+  await expect(page).toHaveTitle('Note a fill – Volan');
   await expect(page.getByText('Last noted: 84,000 km')).toBeVisible();
   await expect(page.getByLabel('Day')).toHaveValue('2026-12-31');
   await expect(page.getByLabel('Filled up completely')).toBeChecked();
@@ -122,6 +122,8 @@ test('somebody notes, corrects and deletes a fill, with the keyboard alone', asy
   await expect(question).toBeHidden();
   await expect(remove).toBeFocused();
   await page.keyboard.press('Enter');
+  // The question takes the focus a moment after it is there, and would take it back from a faster Tab key
+  await expect(question.getByRole('button', { name: 'Keep it' })).toBeFocused();
   await tabTo(page, question.getByRole('button', { name: 'Delete the fill' }));
   await page.keyboard.press('Enter');
   await expect(page.getByText('The fill was deleted.')).toBeVisible();
@@ -307,7 +309,7 @@ test('newest first, twenty at a time, in Bulgarian and with the largest numbers'
     return route.fulfill({ json: { fills: fills.slice(from, to), ...(to < 150 && { nextAfter: String(to) }) } });
   });
   await page.reload();
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await expect(page.getByText('20 зареждания', { exact: true })).toBeVisible();
   await expect(page.getByRole('row')).toHaveCount(21);
   await expect(page.getByRole('row').nth(1)).toContainText('30 декември 2026');

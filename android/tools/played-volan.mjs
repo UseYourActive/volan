@@ -1,4 +1,4 @@
-// Plays a Volan for the app on an emulator: what the server says about its sign-in, and the sign-in without passwords
+// Plays a Volan for the app on an emulator: what the server says about its sign-in, a person without cars, and the sign-in without passwords
 // (web/localdeployment/stand-ins/login.mjs). It uses the ports of the project on the laptop, so do not run both.
 // Usage, in android/: node tools/played-volan.mjs     then `adb reverse` for both ports (docs/how-to/try-the-app-with-the-laptop.md)
 import { generateKeyPairSync } from 'node:crypto';
@@ -17,10 +17,14 @@ const [volan, signIn] = PORTS.map((port) => `http://127.0.0.1:${port}`);
 export async function play(ports = PORTS) {
   const key = generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey.export({ type: 'pkcs8', format: 'pem' });
   const settings = JSON.stringify({ signIn: { authority: signIn, clientId: 'web' } });
+  // A person without a car: enough for the app to read, to keep, and to say so
+  const answers = { '/app/config.json': settings, '/garage/v1/cars': '{"cars":[]}', '/garage/v1/deadlines': '{"papers":[],"cars":[]}' };
   const servers = [
-    createServer((request, answer) => (request.url === '/app/config.json'
-      ? answer.writeHead(200, { 'content-type': 'application/json' }).end(settings)
-      : answer.writeHead(404).end())),
+    createServer((request, answer) => {
+      const path = request.url.split('?')[0];
+      if (!Object.hasOwn(answers, path)) return void answer.writeHead(404).end();
+      answer.writeHead(200, { 'content-type': 'application/json' }).end(answers[path]);
+    }),
     login({ key, address: signIn }),
   ];
   const stop = async () => {

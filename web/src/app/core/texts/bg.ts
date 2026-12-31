@@ -6,17 +6,16 @@ export const bg: Texts = {
   starting: 'Страницата се зарежда',
   optional: (field) => `${field} (по желание)`,
   app: {
-    name: 'volan',
+    name: 'Volan',
     skip: 'Към съдържанието',
     menu: 'Главно меню',
     language: 'Език',
+    account: 'Профил',
     signIn: 'Вход',
     signInWith: { google: 'Вход с Google' },
     chooseAnother: 'Избери друг профил',
     openingSignIn: 'Отваря се страницата за вход',
     signOut: 'Изход',
-    welcome: 'Добре дошли',
-    pleaseSignIn: 'Влезте, за да видите колите си.',
     onlyInvited: 'Volan е за поканени хора.',
     signInRefused:
       'Този профил не е поканен. Изберете друг профил или помолете човека, който поддържа Volan, да ви покани.',
@@ -137,6 +136,7 @@ export const bg: Texts = {
   },
   deadlines: {
     title: 'Какво изтича първо',
+    menu: 'Срокове',
     loading: 'Сроковете се зареждат',
     noCars: 'Няма коли в списъка ви. Добавете кола и документите ѝ и тук ще виждате какво изтича първо.',
     noPapers: 'Още няма документи. Отворете кола и добавете този, който е у вас.',

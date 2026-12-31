@@ -41,9 +41,13 @@ class SourcesTest {
 
     @Test
     fun theAccentAndTheButtonsOfMaterialAreOnlyInTheirOwnFile() {
-        val files = File("src/main/kotlin").walk().filter { it.extension == "kt" && it.name != "Buttons.kt" && it.name != "Colours.kt" }
+        val files = File("src/main/kotlin").walk().filter { it.extension == "kt" && it.name !in MAY_USE_THE_ACCENT }
         val found = files.flatMap { file -> ACCENT.findAll(file.readText()).map { "${file.name}: ${it.value}" } }.toList()
-        assertEquals("Take a button of shared/Buttons.kt; the accent is only for what docs/design.md, D2 names", emptyList<String>(), found)
+        assertEquals(
+            "Take a part of shared/Buttons.kt or shared/Urgent.kt; the accent is only for what docs/design.md, D2 names",
+            emptyList<String>(),
+            found,
+        )
         for (wrong in listOf("MaterialTheme.colorScheme.primary,", "import androidx.compose.material3.TextButton")) {
             assertTrue(wrong, ACCENT.containsMatchIn(wrong))
         }
@@ -158,6 +162,8 @@ class SourcesTest {
     }
 
     private companion object {
+        /** The main button; what has ended or ends soon; the list of the colours itself. */
+        val MAY_USE_THE_ACCENT = setOf("Buttons.kt", "Urgent.kt", "Colours.kt")
         const val DRAWS = "import androidx.compose."
         const val ALLOWED = "// not shown: "
         const val TEXT =

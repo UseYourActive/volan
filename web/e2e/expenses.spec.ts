@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { expectWholeNames, looksRight, signIn, tabTo, test } from './pages';
+import { chooseLanguage, expectWholeNames, looksRight, signIn, tabTo, test } from './pages';
 
 const EXPENSES = '**/garage/v1/cars/*/expenses**';
 /** A browser reports every refused answer, and these tests ask for them. */
@@ -64,7 +64,7 @@ test('a repair is noted, seen in both lists, corrected and deleted, with the key
   test.slow(); // looks at every state, light and dark
   await page.clock.setFixedTime(new Date(NOW));
   await openExpensesOf(page, PARKING);
-  await expect(page).toHaveTitle('Expenses and service history – volan');
+  await expect(page).toHaveTitle('Expenses and service history – Volan');
   await expect(link(page, 'Note an expense')).toBeInViewport({ ratio: 1 });
   await tabTo(page, link(page, 'Service history'));
   await page.keyboard.press('Enter');
@@ -74,7 +74,7 @@ test('a repair is noted, seen in both lists, corrected and deleted, with the key
 
   await tabTo(page, link(page, 'Note an expense'), PAST_THE_PAGE);
   await page.keyboard.press('Enter');
-  await expect(page).toHaveTitle('Note an expense – volan');
+  await expect(page).toHaveTitle('Note an expense – Volan');
   const kind = page.getByRole('combobox', { name: 'Kind' });
   await expect(kind).toBeVisible();
   await expectWholeNames(page);
@@ -334,7 +334,7 @@ test('twenty at a time, in Bulgarian and with the longest words and largest numb
     return route.fulfill({ json: { expenses: expenses.slice(from, to), ...(to < 150 && { nextAfter: String(to) }) } });
   });
   await page.reload();
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await expect(page.getByText('20 разхода', { exact: true })).toBeVisible();
   await expect(row(page, 'декември 2026 г.').first()).toContainText('Още не се вижда целият');
   // The price is seen without moving anything

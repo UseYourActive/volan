@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { answerWith, DEADLINES, PAPERS } from './deadlines';
-import { looksRight, signIn, tabTo, test } from './pages';
+import { chooseLanguage, looksRight, signIn, tabTo, test } from './pages';
 
 const LONGEST = 'Donaudampfschifffahrtselektrizitaetenhauptbetriebswerkwagens';
 const FAR = 'Nothing ends within 30 days.';
@@ -16,7 +16,7 @@ test('something ended: two cars with four papers, the soonest first, with the ke
   test.slow(); // looks at two languages, light and dark
   await answerWith(page, PAPERS.ended);
   await signIn(page, 'Sam', '');
-  await expect(page).toHaveTitle('What ends next – volan');
+  await expect(page).toHaveTitle('What ends next – Volan');
   await expect(rows(page, 'Paper')).toHaveText([
     /Inspection, Family car\s*Ended 3 days ago\s*28 December 2026/,
     /Vignette, Family car\s*Soon, in 12 days\s*12 January 2027/,
@@ -37,7 +37,7 @@ test('something ended: two cars with four papers, the soonest first, with the ke
     await page.keyboard.press('Tab');
     await expect(link).toBeFocused();
   }
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await expect(page.getByRole('heading', { name: 'Какво изтича първо' })).toBeVisible();
   await expect(page.getByText('3 дни откакто изтече техническият преглед')).toBeVisible();
   // The longest day stays in one line, and a long name begins on the line of the words beside it

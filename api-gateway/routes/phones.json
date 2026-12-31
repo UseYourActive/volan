@@ -1,0 +1,4 @@
+[
+  { "name": "phone", "service": "garage", "methods": ["PUT", "DELETE"], "path": "/garage/v1/phones/{phoneId}" },
+  { "name": "alert-settings", "service": "garage", "methods": ["GET"], "path": "/garage/v1/alert-settings" }
+]

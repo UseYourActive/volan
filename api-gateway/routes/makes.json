@@ -1,0 +1,4 @@
+[
+  { "name": "makes", "service": "garage", "methods": ["GET"], "path": "/garage/v1/makes" },
+  { "name": "make-models", "service": "garage", "methods": ["GET"], "path": "/garage/v1/makes/{makeKey}/models" }
+]
