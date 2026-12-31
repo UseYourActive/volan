@@ -35,6 +35,7 @@ export function isHere(address) {
 export function login({ key, address, issuer = address, audience = 'volan', now = () => Math.floor(Date.now() / 1000) }) {
   const secret = createPrivateKey(key);
   const open = createPublicKey(secret);
+  const asks = new Map(); // what an app asked for, while somebody chooses a person
   const codes = new Map();
   const sessions = new Map(); // every refresh token ever given, also the used ones, leads to its session
   const jwks = { keys: [{ ...open.export({ format: 'jwk' }), kid: 'local', use: 'sig', alg: 'RS256' }] };
@@ -62,16 +63,21 @@ export function login({ key, address, issuer = address, audience = 'volan', now 
   const personOf = (request) => /(?:^|; )person=(\w+)/.exec(request.headers.cookie ?? '')?.[1];
 
   function authorize(request, answer, url) {
-    const ask = Object.fromEntries(url.searchParams);
+    const asked = url.searchParams.get('asked');
+    const ask = asked ? asks.get(asked) : Object.fromEntries(url.searchParams);
+    if (!ask) return page(answer, 400, 'Please start again', '<p>This sign-in is not known any more. Go back to Volan and sign in again.</p>');
     if (!isHere(ask.redirect_uri)) return page(answer, 400, 'Not from here', '<p>This sign-in is only for pages on this computer and the app.</p>');
     if (ask.response_type !== 'code' || ask.code_challenge_method !== 'S256' || !ask.code_challenge) return page(answer, 400, 'Not safe', '<p>A code with PKCE (S256) is needed.</p>');
-    const person = ask.person ?? personOf(request);
+    const person = url.searchParams.get('person') ?? personOf(request);
     if (!Object.hasOwn(PEOPLE, person ?? '')) {
-      const links = Object.entries(PEOPLE).map(([id, { name }]) => `<li><a href="${escape(`${url.pathname}?${new URLSearchParams({ ...ask, person: id })}`)}">${escape(name)}</a></li>`);
+      // The page has only a number for the request, never its text: so nothing from an address gets into the HTML
+      const number = randomUUID();
+      asks.set(number, ask);
+      const links = Object.entries(PEOPLE).map(([id, { name }]) => `<li><a href="${escape(`/authorize?${new URLSearchParams({ asked: number, person: id })}`)}">${escape(name)}</a></li>`);
       return page(answer, 200, 'Who are you?', `<p>The sign-in of this computer has no passwords.</p><ul>${links.join('')}</ul>`);
     }
     const code = randomUUID();
-    codes.set(code, { person, ...ask, until: now() + 60 });
+    codes.set(code, { ...ask, person, until: now() + 60 });
     const back = new URL(ask.redirect_uri);
     back.searchParams.set('code', code);
     if (ask.state) back.searchParams.set('state', ask.state);
