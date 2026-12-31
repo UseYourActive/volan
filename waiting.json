@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T00:46:45.505Z",
+  "at": "2026-12-31T00:47:54.114Z",
   "limit": null,
   "tickets": [
     {
@@ -344,6 +344,166 @@
       "also": [],
       "state": "[\"idea\",null,null,null,null,null,null,null,null]",
       "since": "2026-12-31T00:45:02.876Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 62,
+      "title": "The empty Android app with its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
+      "also": [],
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:47:54.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 63,
+      "title": "The app starts on an emulator in the checks",
+      "kind": "waits-for",
+      "reason": "waits for ticket #62",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[62],null,null,null]",
+      "since": "2026-12-31T00:47:54.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 64,
+      "title": "Owner: the gate guard also watches tests in Kotlin",
+      "kind": "needs-owner",
+      "reason": "needs the owner",
+      "also": [],
+      "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:47:54.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 65,
+      "title": "CodeQL also reads the code of the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #62",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[62],null,null,null]",
+      "since": "2026-12-31T00:47:54.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 66,
+      "title": "Theme, texts and pictures of the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #62",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[62],null,null,null]",
+      "since": "2026-12-31T00:47:54.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 67,
+      "title": "Calls of the app are generated from the contract",
+      "kind": "waits-for",
+      "reason": "waits for ticket #66, #29",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[66,29],null,null,null]",
+      "since": "2026-12-31T00:47:54.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 68,
+      "title": "Keycloak knows the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #41",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[41],null,null,null]",
+      "since": "2026-12-31T00:47:54.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 69,
+      "title": "The played sign-in also serves the app",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
+      "also": [],
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:47:54.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 70,
+      "title": "Sign in from the app through the browser of the phone",
+      "kind": "waits-for",
+      "reason": "waits for ticket #67, #69",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[67,69],null,null,null]",
+      "since": "2026-12-31T00:47:54.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 71,
+      "title": "The app shows what ends next and the cars, also without a connection",
+      "kind": "waits-for",
+      "reason": "waits for ticket #70, #30, #45",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[70,30,45],null,null,null]",
+      "since": "2026-12-31T00:47:54.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 72,
+      "title": "Add, change and archive a car in the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #71, #31",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[71,31],null,null,null]",
+      "since": "2026-12-31T00:47:54.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 73,
+      "title": "Papers of a car in the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #72, #43",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[72,43],null,null,null]",
+      "since": "2026-12-31T00:47:54.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 74,
+      "title": "Fuel in the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #72, #48",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[72,48],null,null,null]",
+      "since": "2026-12-31T00:47:54.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 75,
+      "title": "Expenses and service history in the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #72, #50",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[72,50],null,null,null]",
+      "since": "2026-12-31T00:47:54.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 76,
+      "title": "What a car costs, in the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #71, #52",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[71,52],null,null,null]",
+      "since": "2026-12-31T00:47:54.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 77,
+      "title": "Photos and PDFs in the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #73, #54, #55",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[73,54,55],null,null,null]",
+      "since": "2026-12-31T00:47:54.114Z"
     }
   ]
 }
