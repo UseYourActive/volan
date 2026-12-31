@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T22:41:22.120Z",
+  "at": "2026-12-31T22:42:14.086Z",
   "limit": null,
   "tickets": [
     {
@@ -350,13 +350,11 @@
       "repo": "volan",
       "issue": 299,
       "title": "A menu at the side or at the bottom, and a page for signing in, in the new look",
-      "kind": "running",
-      "reason": "running: examiner on PR #404",
-      "also": [
-        "PR #404 is being changed"
-      ],
-      "state": "[\"running\",null,null,404,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T22:38:21.154Z"
+      "kind": "next",
+      "reason": "next: frontend-developer starts to solve a merge conflict",
+      "also": [],
+      "state": "[\"next\",null,null,404,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T22:42:14.086Z"
     },
     {
       "repo": "volan",
