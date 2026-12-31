@@ -107,7 +107,8 @@ const againstTheLook = (page: Page): Promise<string[]> =>
         const lines = (['Top', 'Right', 'Bottom', 'Left'] as const).filter(
           (side) => parseFloat(part[`border${side}Width`]) > 0 && part[`border${side}Color`] === accent,
         );
-        if (lines.length && !element.matches('.ended')) say('a line in the accent');
+        // D2.4: what has ended, and on the page of what ends next also what ends soon
+        if (lines.length && !element.matches('.ended, .urgent')) say('a line in the accent');
         if (part.outlineStyle !== 'none' && part.outlineColor === accent) say('the focus in the accent');
       }
     }

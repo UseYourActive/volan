@@ -1,8 +1,16 @@
 <button type="button" class="skip" (click)="toContent()">{{ t().app.skip }}</button>
 <header>
-  <a class="name" routerLink="/cars">{{ t().app.name }}</a>
+  <a class="name" routerLink="/">{{ t().app.name }}</a>
   @if (signIn.state() === 'signed-in') {
     <nav [attr.aria-label]="t().app.menu">
+      <a
+        matButton
+        routerLink="/"
+        routerLinkActive="here"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+        >{{ t().deadlines.title }}</a
+      >
       <a matButton routerLink="/cars" routerLinkActive="here" ariaCurrentWhenActive="page">{{ t().cars.title }}</a>
     </nav>
   }

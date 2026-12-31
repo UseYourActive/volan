@@ -11,7 +11,7 @@ test('a visitor is asked to sign in, and an address inside is kept', async ({ pa
   await expect(page.getByRole('heading', { name: 'Add a car' })).toBeVisible();
 });
 
-test('whoever signs in at the start page lands on their cars, with the keyboard alone', async ({ page }) => {
+test('whoever signs in at the start page lands on what ends next, with the keyboard alone', async ({ page }) => {
   await page.goto('/app/');
   const button = page.getByRole('button', { name: 'Sign in' });
   await expect(button).toBeVisible();
@@ -21,10 +21,19 @@ test('whoever signs in at the start page lands on their cars, with the keyboard 
   await expect(person).toBeVisible();
   await tabTo(page, person);
   await page.keyboard.press('Enter');
-  await expect(page.getByText('20 cars')).toBeVisible();
-  expect(new URL(page.url()).pathname).toBe('/app/cars');
-  await expect(page.getByRole('navigation').getByRole('link')).toHaveText(['Your cars']);
+  await expect(page.getByRole('heading', { name: 'What ends next' })).toBeVisible();
+  await expect(page.getByText('20 papers')).toBeVisible();
+  expect(new URL(page.url()).pathname).toBe('/app/');
+  const menu = page.getByRole('navigation').getByRole('link');
+  await expect(menu).toHaveText(['What ends next', 'Your cars']);
+  await expect(menu.first()).toHaveAttribute('aria-current', 'page');
   await looksRight(page);
+
+  await tabTo(page, menu.last());
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('20 cars')).toBeVisible();
+  await expect(menu.last()).toHaveAttribute('aria-current', 'page');
+  await expect(menu.first()).not.toHaveAttribute('aria-current');
 
   // Over the menu, straight to what the page is for
   const skip = page.getByRole('button', { name: 'To the content' });
@@ -38,8 +47,8 @@ test('whoever signs in at the start page lands on their cars, with the keyboard 
 
   await tabTo(page, page.getByRole('link', { name: 'volan' }));
   await page.keyboard.press('Enter');
-  await expect(page.getByText('20 cars')).toBeVisible();
-  expect(new URL(page.url()).pathname).toBe('/app/cars');
+  await expect(page.getByRole('heading', { name: 'What ends next' })).toBeVisible();
+  expect(new URL(page.url()).pathname).toBe('/app/');
 });
 
 for (const language of ['English', 'Български'])

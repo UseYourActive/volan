@@ -10,7 +10,12 @@ const title = (of: (texts: Texts, route: ActivatedRouteSnapshot) => string) => (
 };
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'cars' },
+  {
+    path: '',
+    pathMatch: 'full',
+    title: title((t) => t.deadlines.title),
+    loadComponent: () => import('./features/deadlines/deadlines-page'),
+  },
   { path: 'cars', title: title((t) => t.cars.title), loadComponent: () => import('./features/cars/cars-page') },
   {
     path: 'cars/new',

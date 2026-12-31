@@ -1,4 +1,4 @@
-// Plays the cars, fills, papers and expenses of the service garage for the client: enough to work on pages without starting it. It follows the contract
+// Plays the cars, fills, papers, what ends next and expenses of the service garage for the client: enough to work on pages without starting it. It follows the contract
 // api-management/used/garage-v1; whether the two really fit is tested with the real service (devtools, tools/local/cluster.mjs test).
 import { randomUUID } from 'node:crypto';
 
@@ -22,8 +22,10 @@ function read(body) {
 }
 
 const KINDS = ['INSURANCE', 'INSPECTION', 'VIGNETTE', 'TAX'];
+/** The day in Bulgaria now, where the service reads its calendar. */
+const todayThere = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Sofia' }).format(new Date());
 /** A day that many days from now, as the contract writes it. */
-const day = (days) => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
+const day = (days) => new Date(Date.parse(todayThere()) + days * 86_400_000).toISOString().slice(0, 10);
 const isDay = (text) => /^(19|[2-9]\d)\d\d-\d\d-\d\d$/.test(text) && !Number.isNaN(Date.parse(text)) && new Date(text).toISOString().startsWith(text);
 
 /** Of the old vans: one paper has ended, one ends later, two kinds have none, and there are earlier ones. */
@@ -44,8 +46,6 @@ function readPaper(body) {
   return { kind, validFrom, validUntil, ...(priceCents !== undefined && { priceCents }), ...(note.trim() && { note: note.trim() }) };
 }
 
-/** The day in Bulgaria now, where the service reads its calendar. */
-const todayThere = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Sofia' }).format(new Date());
 const between = (value, least, most) => Number.isInteger(value) && value >= least && value <= most;
 
 /** Of the old vans: more than fit on a page, with every reason why a consumption is missing, and a second fuel. */
@@ -118,6 +118,20 @@ export function garage() {
   }
   const problem = (status, code) => ({ status, type: 'application/problem+json', body: { title: 'Refused', status, code, detail: 'A text nobody should see', requestId: randomUUID() } });
   const ok = (body, status = 200) => ({ status, type: 'application/json', body });
+
+  /** The current papers of all cars in use, what ends first on top, and for each car the kinds without any paper. */
+  function deadlinesOf(mine) {
+    const papers = mine.flatMap(({ car, papers: his }) => KINDS.flatMap((kind) => {
+      const ofKind = his.filter((p) => p.kind === kind);
+      if (!ofKind.length) return [];
+      const { paperId, validUntil } = ofKind.reduce((last, p) => (p.validUntil >= last.validUntil ? p : last));
+      return [{ carId: car.carId, carName: car.name, paperId, kind, validUntil, daysLeft: Math.round((Date.parse(validUntil) - Date.parse(todayThere())) / 86_400_000) }];
+    }));
+    return {
+      papers: papers.sort((a, b) => a.validUntil.localeCompare(b.validUntil)).slice(0, 100),
+      cars: mine.map(({ car, papers: his }) => ({ carId: car.carId, name: car.name, missing: KINDS.filter((kind) => !his.some((p) => p.kind === kind)) })).reverse(),
+    };
+  }
 
   /** The papers of one car. In `papers` they stand in the order they were added. */
   function papersOf({ car, papers }, paperId, { method, url, headers, body }) {
@@ -255,6 +269,10 @@ export function garage() {
       if (said && mine.car.archivedAt) return problem(409, 'CAR_ARCHIVED');
       if (said) mine.car = { carId: mine.car.carId, ...said, createdAt: mine.car.createdAt };
       return ok(mine.car);
+    }
+    if (url.pathname === '/garage/v1/deadlines') {
+      if (method !== 'GET') return problem(405, 'HTTP_405');
+      return ok(deadlinesOf(all.filter((c) => c.owner === who.sub && !c.car.archivedAt)));
     }
     if (url.pathname !== '/garage/v1/cars') return problem(404, 'HTTP_404');
     if (method === 'GET') {
