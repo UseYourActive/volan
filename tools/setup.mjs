@@ -21,6 +21,7 @@ export const LABELS = {
   'agent:waiting': ['d4c5f9', 'Out of tokens or stopped; tried again by itself'],
   'agent:blocked': ['f9d0c4', 'Cannot be finished as written; the ticket writer decides'],
   'design:mockup': ['f9d0c4', 'A new page: the designer draws it before it is built'],
+  'design:system': ['c2e0c6', 'A larger ticket for a service: the architect plans it before it is built'],
   security: ['b60205', 'A finding about security'],
   sonarqube: ['4e9bcd', 'A finding of SonarQube; after all other work'],
   'slow-job': ['fbca04', 'A job of the checks takes longer than its budget'],

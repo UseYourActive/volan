@@ -15,7 +15,7 @@ const clock = (ms) => `${new Date(ms).toISOString().slice(11, 16)} UTC`;
 /** #7 for a ticket of the same repository, shop-orders#7 for one of another. */
 const ref = (n) => (typeof n === 'number' ? `#${n}` : n);
 const WORK = {
-  start: 'to start', resume: 'to continue', mockup: 'for its mockup', 'merge-conflict': 'to solve a merge conflict',
+  start: 'to start', resume: 'to continue', mockup: 'for its mockup', plan: 'for its plan', 'merge-conflict': 'to solve a merge conflict',
   'checks-failed': 'to repair failed checks', 'changes-requested': 'for requested changes', 'review-needed': 'for a review',
   blocked: 'for the ticket writer', judge: 'for the idea judge', idea: 'for the ticket writer',
 };

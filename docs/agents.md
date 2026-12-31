@@ -10,6 +10,7 @@ flowchart TD
   Idea[Your issue labelled idea] --> Writer[Ticket writer]
   Writer --> Ready[Tickets in the repositories they change]
   Ready -- new page --> Mockup[Designer: mockup] --> Build
+  Ready -- larger change of a service --> Plan[Architect: plan] --> Build
   Ready --> Build[Builder on its own branch]
   Build --> PR[Pull request]
   PR --> CI{Checks}
@@ -45,6 +46,7 @@ flowchart TD
 | `agent:blocked` | Cannot be finished as written; the ticket writer decides |
 | `role:*` | Who builds it; without one the kind of the repository decides |
 | `design:mockup` | A new page: the designer draws it before it is built |
+| `design:system` | A larger ticket for a service: the architect plans tables, contract and faults before it is built |
 | `type:*`, `P0` to `P3` | Kind of ticket, and its priority; lower goes first |
 | `improvement` | Came from the idea agent; at ten open ones it pauses |
 | `needs-owner` | Only the owner can do this |

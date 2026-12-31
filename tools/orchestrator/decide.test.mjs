@@ -149,6 +149,18 @@ test('a ticket for a new page gets its mockup first, then it is built and review
   assert.equal(decide(state({ issues: [issue(8, ['agent:ready', 'role:frontend-developer'])] })).role, 'frontend-developer');
 });
 
+test('a larger ticket for a service gets its plan first, then its mockup if it has a page, then it is built', () => {
+  const labels = ['role:backend-developer', 'design:system'];
+  const plan = { type: 'run', role: 'architect', issue: 7, pr: null, reason: 'plan' };
+  assert.deepEqual(decide(state({ issues: [issue(7, ['agent:ready', ...labels])] })), plan);
+  // An interrupted plan is made again, not built
+  assert.deepEqual(decide(state({ issues: [issue(7, ['agent:waiting', ...labels])], now: NOW + 3_600_000 })), plan);
+  assert.equal(decide(state({ issues: [issue(7, ['agent:ready', ...labels, 'design:mockup'])] })).reason, 'plan');
+  assert.equal(decide(state({ issues: [issue(7, ['agent:ready', 'role:backend-developer', 'design:mockup'])] })).reason, 'mockup');
+  // With the plan on the ticket (the label is gone) the builder starts
+  assert.equal(decide(state({ issues: [issue(7, ['agent:ready', 'role:backend-developer'])] })).role, 'backend-developer');
+});
+
 test('parses branches and dependencies', () => {
   assert.equal(issueOfBranch('feature/12-x'), 12);
   assert.equal(issueOfBranch('main'), null);
