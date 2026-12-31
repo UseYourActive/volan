@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T23:44:14.468Z",
+  "at": "2026-12-31T23:46:30.760Z",
   "limit": null,
   "tickets": [
     {
@@ -791,12 +791,12 @@
       "issue": 412,
       "title": "Page: what ends next, over all cars",
       "kind": "running",
-      "reason": "running: ui-tester on PR #427",
+      "reason": "running: examiner on PR #427",
       "also": [
         "PR #427 is being changed"
       ],
-      "state": "[\"running\",null,null,427,null,null,null,\"ui-tester\",null]",
-      "since": "2026-12-31T23:42:01.416Z"
+      "state": "[\"running\",null,null,427,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T23:46:30.760Z"
     },
     {
       "repo": "volan",
@@ -812,11 +812,11 @@
       "repo": "volan",
       "issue": 440,
       "title": "The agents get the rules of our Angular version and can measure a slow page",
-      "kind": "pr",
-      "reason": "PR #445 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,445,null,null,null,null,null]",
-      "since": "2026-12-31T23:44:14.468Z"
+      "state": "[\"next\",null,null,445,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T23:46:30.760Z"
     },
     {
       "repo": "volan",
