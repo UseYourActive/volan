@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:04:44.285Z",
+  "at": "2026-12-31T17:06:36.605Z",
   "limit": null,
   "tickets": [
     {
@@ -338,13 +338,11 @@
       "repo": "volan",
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
-      "kind": "running",
-      "reason": "running: platform-engineer on PR #315",
-      "also": [
-        "PR #315 is being changed"
-      ],
-      "state": "[\"running\",null,null,315,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T17:04:02.453Z"
+      "kind": "pr",
+      "reason": "PR #315 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,315,null,null,null,null,null]",
+      "since": "2026-12-31T17:06:36.605Z"
     },
     {
       "repo": "volan",
@@ -632,13 +630,11 @@
       "repo": "volan",
       "issue": 324,
       "title": "A service gets a token from Keycloak that opens only the events",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [
-        "blocked: waits for the ticket writer to correct it"
-      ],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T17:03:03.573Z"
+      "kind": "next",
+      "reason": "next: platform-engineer starts to continue",
+      "also": [],
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T17:06:36.605Z"
     },
     {
       "repo": "volan",
@@ -704,11 +700,11 @@
       "repo": "volan",
       "issue": 332,
       "title": "Take over data from CarDiary, Drivvo or a spreadsheet",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T17:02:12.724Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T17:06:36.605Z"
     },
     {
       "repo": "volan",
