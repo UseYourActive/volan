@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:22:23.389Z",
+  "at": "2026-12-31T18:25:04.887Z",
   "limit": null,
   "tickets": [
     {
@@ -288,11 +288,11 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "same-file",
-      "reason": "same file as ticket #270: `tools/ci/changed-parts.mjs`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/ci/changed-parts.mjs\",null,270,null,null,null,null]",
-      "since": "2026-12-31T18:21:18.062Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T18:25:04.887Z"
     },
     {
       "repo": "volan",
@@ -348,11 +348,11 @@
       "repo": "volan",
       "issue": 270,
       "title": "Improvements of the blueprint to look at (0.12.1)",
-      "kind": "running",
-      "reason": "running: backend-developer",
+      "kind": "pr",
+      "reason": "PR #382 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T18:22:23.389Z"
+      "state": "[\"pr\",\"checks\",null,382,null,null,null,null,null]",
+      "since": "2026-12-31T18:25:04.887Z"
     },
     {
       "repo": "volan",
@@ -440,11 +440,15 @@
       "repo": "volan",
       "issue": 298,
       "title": "The colours, the type and the distances of the new look, for the web client and the app",
-      "kind": "pr",
-      "reason": "PR #378 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,378,null,null,null,null,null]",
-      "since": "2026-12-31T18:15:26.505Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"next\",null,null,378,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T18:25:04.887Z"
     },
     {
       "repo": "volan",
