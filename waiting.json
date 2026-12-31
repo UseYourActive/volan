@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:50:51.427Z",
+  "at": "2026-12-31T04:51:56.517Z",
   "limit": null,
   "tickets": [
     {
@@ -299,11 +299,13 @@
       "repo": "volan",
       "issue": 69,
       "title": "The played sign-in also serves the app",
-      "kind": "pr",
-      "reason": "PR #169 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,169,null,null,null,null,null]",
-      "since": "2026-12-31T04:50:00.125Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
+      "also": [
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"no-free-place\",null,null,169,null,null,null,null,null]",
+      "since": "2026-12-31T04:51:56.517Z"
     },
     {
       "repo": "volan",
@@ -552,20 +554,20 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "same-file",
-      "reason": "same file as PR #157: `agents/settings.json`",
+      "reason": "same file as PR #170: `.github/dependabot.yml`",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/settings.json\",157,null,null,null,null,null]",
-      "since": "2026-12-31T04:11:11.084Z"
+      "state": "[\"same-file\",null,\".github/dependabot.yml\",170,null,null,null,null,null]",
+      "since": "2026-12-31T04:51:56.517Z"
     },
     {
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "same-file",
-      "reason": "same file as PR #162: `tools/ci/changed-parts.mjs`",
+      "reason": "same file as PR #170: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/ci/changed-parts.mjs\",162,null,null,null,null,null]",
-      "since": "2026-12-31T04:28:51.727Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",170,null,null,null,null,null]",
+      "since": "2026-12-31T04:51:56.517Z"
     },
     {
       "repo": "volan",
@@ -573,7 +575,9 @@
       "title": "[deps] Keep jOOQ at 3.20.3 until quarkus-jooq moves (update to 3.20.21)",
       "kind": "running",
       "reason": "running: backend-developer",
-      "also": [],
+      "also": [
+        "PR #170 is being changed"
+      ],
       "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
       "since": "2026-12-31T04:50:51.427Z"
     },
@@ -582,7 +586,7 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T04:50:51.427Z"
@@ -632,10 +636,10 @@
       "issue": 147,
       "title": "[deps] Keep jOOQ at 3.20.3, the version quarkus-jooq 2.2.0 is paired with",
       "kind": "same-file",
-      "reason": "same file as ticket #135: `agents/held-updates.json`",
+      "reason": "same file as PR #170: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,135,null,null,null,null]",
-      "since": "2026-12-31T04:50:00.125Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",170,null,null,null,null,null]",
+      "since": "2026-12-31T04:51:56.517Z"
     },
     {
       "repo": "volan",
@@ -682,10 +686,10 @@
       "issue": 167,
       "title": "[deps] Hold jOOQ at 3.20.3 until quarkus-jooq moves with it",
       "kind": "same-file",
-      "reason": "same file as ticket #135: `agents/held-updates.json`",
+      "reason": "same file as PR #170: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,135,null,null,null,null]",
-      "since": "2026-12-31T04:50:00.125Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",170,null,null,null,null,null]",
+      "since": "2026-12-31T04:51:56.517Z"
     },
     {
       "repo": "volan",
