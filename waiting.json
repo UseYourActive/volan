@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T15:02:59.146Z",
+  "at": "2026-12-31T15:05:49.657Z",
   "limit": null,
   "tickets": [
     {
@@ -298,21 +298,21 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #125: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T15:02:15.455Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,125,null,null,null,null]",
+      "since": "2026-12-31T15:05:49.657Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #55: `services/garage/assembly-kubernetes/base/deployment.yaml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T15:02:15.455Z"
+      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/base/deployment.yaml\",null,55,null,null,null,null]",
+      "since": "2026-12-31T15:05:49.657Z"
     },
     {
       "repo": "volan",
@@ -338,11 +338,11 @@
       "repo": "volan",
       "issue": 196,
       "title": "No address of a blocked person in the log of Keycloak",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T15:02:15.455Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T15:05:49.657Z"
     },
     {
       "repo": "volan",
@@ -369,10 +369,10 @@
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T15:02:15.455Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T15:05:49.657Z"
     },
     {
       "repo": "volan",
@@ -398,13 +398,11 @@
       "repo": "volan",
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
-      "kind": "running",
-      "reason": "running: examiner on PR #276",
-      "also": [
-        "no free place for its next run for a review"
-      ],
-      "state": "[\"running\",null,null,276,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T15:02:59.146Z"
+      "kind": "next",
+      "reason": "next: security-reviewer starts for a review",
+      "also": [],
+      "state": "[\"next\",null,null,276,null,null,null,\"security-reviewer\",\"run\"]",
+      "since": "2026-12-31T15:05:49.657Z"
     },
     {
       "repo": "volan",
@@ -421,10 +419,10 @@
       "issue": 270,
       "title": "Improvements of the blueprint to look at (0.12.1)",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T15:02:15.455Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T15:05:49.657Z"
     },
     {
       "repo": "volan",
