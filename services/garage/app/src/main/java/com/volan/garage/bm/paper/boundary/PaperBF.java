@@ -1,9 +1,12 @@
 package com.volan.garage.bm.paper.boundary;
 
 import com.volan.garage.bm.car.boundary.CarBF;
+import com.volan.garage.bm.car.entity.CarBE;
 import com.volan.garage.bm.paper.control.PaperAccessBA;
 import com.volan.garage.bm.paper.control.PaperChangesBA;
+import com.volan.garage.bm.paper.control.PaperDeadlinesBA;
 import com.volan.garage.bm.paper.control.PaperReadingBA;
+import com.volan.garage.bm.paper.entity.DeadlinesDO;
 import com.volan.garage.bm.paper.entity.MarkedPaperDO;
 import com.volan.garage.bm.paper.entity.PaperCostDO;
 import com.volan.garage.bm.paper.entity.PaperDetailsDO;
@@ -23,16 +26,19 @@ public class PaperBF {
   private final PaperChangesBA changes;
   private final PaperReadingBA reading;
   private final PaperAccessBA access;
+  private final PaperDeadlinesBA deadlines;
 
   public PaperBF(
       final CarBF cars,
       final PaperChangesBA changes,
       final PaperReadingBA reading,
-      final PaperAccessBA access) {
+      final PaperAccessBA access,
+      final PaperDeadlinesBA deadlines) {
     this.cars = cars;
     this.changes = changes;
     this.reading = reading;
     this.access = access;
+    this.deadlines = deadlines;
   }
 
   public PaperPageDO list(
@@ -47,6 +53,12 @@ public class PaperBF {
   public List<PaperCostDO> costs(
       final UUID carId, final String ownerId, final LocalDate from, final LocalDate to) {
     return access.sumUp(cars.get(carId, ownerId).id(), from, to);
+  }
+
+  /** What ends next over all cars in use of a person, and what these have no paper of. */
+  public DeadlinesDO deadlines(final String ownerId) {
+    final List<CarBE> inUse = cars.listInUse(ownerId);
+    return deadlines.of(inUse, access.findCurrent(inUse.stream().map(CarBE::id).toList()));
   }
 
   public MarkedPaperDO add(final PaperRequestDO request) {

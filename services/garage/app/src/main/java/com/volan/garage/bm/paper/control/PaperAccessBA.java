@@ -1,10 +1,12 @@
 package com.volan.garage.bm.paper.control;
 
 import static com.volan.garage.generated.db.tables.TPaper.T_PAPER;
+import static org.jooq.impl.DSL.any;
 import static org.jooq.impl.DSL.month;
 import static org.jooq.impl.DSL.sum;
 import static org.jooq.impl.DSL.year;
 
+import com.volan.garage.bm.paper.entity.CurrentPaperDO;
 import com.volan.garage.bm.paper.entity.InspectionDO;
 import com.volan.garage.bm.paper.entity.InspectionResult;
 import com.volan.garage.bm.paper.entity.InsuranceDO;
@@ -12,6 +14,7 @@ import com.volan.garage.bm.paper.entity.PaperBE;
 import com.volan.garage.bm.paper.entity.PaperCostDO;
 import com.volan.garage.bm.paper.entity.PaperDetailsDO;
 import com.volan.garage.bm.paper.entity.PaperKind;
+import com.volan.garage.bm.paper.entity.PaperPlaceDO;
 import com.volan.garage.bm.paper.entity.TaxDO;
 import com.volan.garage.bm.paper.entity.VignetteDO;
 import com.volan.garage.bm.paper.entity.VignetteSort;
@@ -30,7 +33,7 @@ import org.jooq.DSLContext;
 import org.jooq.Field;
 import org.jooq.Record;
 
-/** The queries on t_paper. Each one asks for the car; whose that is, was checked before. */
+/** The queries on t_paper. Each one asks for the car or cars; whose that is, was checked before. */
 @ApplicationScoped
 public class PaperAccessBA {
 
@@ -77,6 +80,26 @@ public class PaperAccessBA {
         .where(T_PAPER.CAR_ID.eq(carId))
         .orderBy(T_PAPER.VALID_UNTIL.desc(), T_PAPER.POSITION.desc())
         .fetch(PaperAccessBA::toPaper);
+  }
+
+  /**
+   * Of each kind of each car the one that {@link PaperCurrentBA} calls current, found by the
+   * database, because over all cars and years the history is long.
+   */
+  public List<CurrentPaperDO> findCurrent(final List<UUID> carIds) {
+    return db.select(
+            T_PAPER.CAR_ID, T_PAPER.PAPER_ID, T_PAPER.KIND, T_PAPER.VALID_UNTIL, T_PAPER.POSITION)
+        .distinctOn(T_PAPER.CAR_ID, T_PAPER.KIND)
+        .from(T_PAPER)
+        .where(T_PAPER.CAR_ID.eq(any(carIds.toArray(UUID[]::new))))
+        .orderBy(T_PAPER.CAR_ID, T_PAPER.KIND, T_PAPER.VALID_UNTIL.desc(), T_PAPER.POSITION.desc())
+        .fetch(
+            row ->
+                new CurrentPaperDO(
+                    row.get(T_PAPER.CAR_ID),
+                    row.get(T_PAPER.PAPER_ID),
+                    PaperKind.valueOf(row.get(T_PAPER.KIND)),
+                    new PaperPlaceDO(row.get(T_PAPER.VALID_UNTIL), row.get(T_PAPER.POSITION))));
   }
 
   public void update(final UUID paperId, final UUID carId, final PaperDetailsDO details) {
