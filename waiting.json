@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T23:53:52.842Z",
+  "at": "2026-12-31T23:54:53.417Z",
   "limit": null,
   "tickets": [
     {
@@ -468,11 +468,13 @@
       "repo": "volan",
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
-      "kind": "next",
-      "reason": "next: backend-developer starts to solve a merge conflict",
-      "also": [],
-      "state": "[\"next\",null,null,449,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2026-12-31T23:53:52.842Z"
+      "kind": "running",
+      "reason": "running: backend-developer on PR #449",
+      "also": [
+        "PR #449 is being changed"
+      ],
+      "state": "[\"running\",null,null,449,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T23:54:53.417Z"
     },
     {
       "repo": "volan",
@@ -834,11 +836,11 @@
       "repo": "volan",
       "issue": 442,
       "title": "Trial: agents for the app look things up with the Android command line",
-      "kind": "running",
-      "reason": "running: platform-engineer",
+      "kind": "pr",
+      "reason": "PR #450 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T23:42:01.416Z"
+      "state": "[\"pr\",\"checks\",null,450,null,null,null,null,null]",
+      "since": "2026-12-31T23:54:53.417Z"
     },
     {
       "repo": "volan",
