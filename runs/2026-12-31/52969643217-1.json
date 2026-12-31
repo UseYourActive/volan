@@ -1,0 +1,36 @@
+{
+  "role": "domain-specialist",
+  "repo": "volan",
+  "issue": 52,
+  "pr": null,
+  "reason": "start",
+  "mode": "build",
+  "runId": 52969643217,
+  "attempt": 1,
+  "key": "plan",
+  "startedAt": "2026-12-31T13:04:37.000Z",
+  "finishedAt": "2026-12-31T13:18:46.530Z",
+  "durationMs": 849530,
+  "turns": 37,
+  "modelMs": 816701,
+  "tokens": {
+    "input": 38,
+    "output": 45192,
+    "cacheRead": 2588098,
+    "cacheWrite": 176972,
+    "total": 2810300
+  },
+  "costUsd": 2.8376165,
+  "model": "claude-opus-5-6",
+  "phasesMs": {
+    "preparation": 13000,
+    "reading": 90040,
+    "changing": 0,
+    "checking": 663380,
+    "handingIn": 18456
+  },
+  "failedCommands": 3,
+  "repeatedCommands": 0,
+  "timelineEstimated": false,
+  "result": "done"
+}
