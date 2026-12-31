@@ -14,6 +14,8 @@ The choice is remembered: from now on `node tools/local/cluster.mjs up` is enoug
 
 **It worked when:** the client shows your name and lets you add a car.
 
+With the page that plays Google a browser can check it too. Invite Anna and Ben, then in `web`: `BASE_URL=http://127.0.0.1:8000 npx playwright test --grep @people --workers=1`, and the same with `@project` a minute later, because the gateway allows 300 requests a minute.
+
 ## What stays, and what does not
 
 | What you do | People and cars |
@@ -26,6 +28,7 @@ Values in `.local/google.json` that come or change after the first start change 
 **If it did not:**
 
 - "This cluster is from before its database had a disk that stays": it was made by an older version. `down` removes it with its cars, then start again
+- "Your account is already linked": the same person signed in for the first time in two browsers at the same moment. Try again
 - `token`, `fill` and `test` need the played sign-in, because they sign tokens with a key that only it knows
 - "You cannot get into Volan with this account": the person is [not invited](invite-somebody.md), or with another address
 - With another `LOCAL_PORT`, `invite.mjs` needs `SIGN_IN_ADDRESS` (`http://127.0.0.1:` and the port plus 4) and `INVITE_CLIENT_SECRET` from the secret `sign-in-invitations`. The entry at Google must allow the same address
