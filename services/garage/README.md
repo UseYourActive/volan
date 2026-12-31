@@ -24,7 +24,7 @@ The build uses two libraries of this repository. After a change of them, and onc
 ```shell
 mvn install -DskipTests
 mvn -P outside verify -pl '!app' -Dgroups='smoke|inside|contract|system'   # like a client, and like another service that hears the events
-mvn -P outside verify -pl '!app' -Dgroups=outage                    # takes the queues and the service away
+mvn -P outside verify -pl '!app' -Dgroups=outage                    # takes the queues, the sign-in and the service away
 ```
 
 `api-garage-v1-test` holds the contract for cars, fills, papers, expenses, costs, proposals for papers, insurers, makes and models and the smoke test, `system-integration-test` the whole scenarios and the outages.
