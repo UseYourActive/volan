@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:15:49.917Z",
+  "at": "2026-12-31T04:16:38.971Z",
   "limit": null,
   "tickets": [
     {
@@ -7,13 +7,12 @@
       "issue": 29,
       "title": "Add a car and see it in the list",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #148",
+      "reason": "running: ui-tester on PR #148",
       "also": [
-        "next: ui-tester starts for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,148,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T04:15:49.917Z"
+      "state": "[\"running\",null,null,148,null,null,null,\"ui-tester\",null]",
+      "since": "2026-12-31T04:16:38.971Z"
     },
     {
       "repo": "volan",
