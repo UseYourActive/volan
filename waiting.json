@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:42:33.559Z",
+  "at": "2026-12-31T06:43:17.534Z",
   "limit": null,
   "tickets": [
     {
@@ -429,11 +429,13 @@
       "repo": "volan",
       "issue": 86,
       "title": "Each release brings the signed app",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,189,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T06:42:33.559Z"
+      "kind": "running",
+      "reason": "running: platform-engineer on PR #189",
+      "also": [
+        "PR #189 is being changed"
+      ],
+      "state": "[\"running\",null,null,189,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T06:43:17.534Z"
     },
     {
       "repo": "volan",
