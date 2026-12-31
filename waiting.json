@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:24:45.957Z",
+  "at": "2026-12-31T10:25:32.697Z",
   "limit": null,
   "tickets": [
     {
@@ -76,11 +76,13 @@
       "repo": "volan",
       "issue": 48,
       "title": "Fuel and consumption in the service",
-      "kind": "next",
-      "reason": "next: domain-specialist starts to solve a merge conflict",
-      "also": [],
-      "state": "[\"next\",null,null,223,null,null,null,\"domain-specialist\",\"run\"]",
-      "since": "2026-12-31T10:24:45.957Z"
+      "kind": "running",
+      "reason": "running: domain-specialist on PR #223",
+      "also": [
+        "PR #223 is being changed"
+      ],
+      "state": "[\"running\",null,null,223,null,null,null,\"domain-specialist\",null]",
+      "since": "2026-12-31T10:25:32.697Z"
     },
     {
       "repo": "volan",
@@ -389,40 +391,40 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:24:45.957Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T10:25:32.697Z"
     },
     {
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:24:45.957Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T10:25:32.697Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:24:45.957Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T10:25:32.697Z"
     },
     {
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:24:45.957Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T10:25:32.697Z"
     },
     {
       "repo": "volan",
@@ -439,10 +441,10 @@
       "issue": 153,
       "title": "Values of Google that come later reach the Keycloak on the laptop",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:24:45.957Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T10:25:32.697Z"
     },
     {
       "repo": "volan",
@@ -461,10 +463,10 @@
       "issue": 196,
       "title": "No address of a blocked person in the log of Keycloak",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:24:45.957Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T10:25:32.697Z"
     },
     {
       "repo": "volan",
