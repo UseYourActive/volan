@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:15:26.505Z",
+  "at": "2026-12-31T18:16:14.397Z",
   "limit": null,
   "tickets": [
     {
@@ -671,12 +671,12 @@
       "issue": 341,
       "title": "The web client reads CSV files, with their days, numbers and leva",
       "kind": "running",
-      "reason": "running: ui-tester on PR #368",
+      "reason": "running: designer on PR #368",
       "also": [
-        "next: designer starts for a review"
+        "PR #368 is being changed"
       ],
-      "state": "[\"running\",null,null,368,null,null,null,\"ui-tester\",null]",
-      "since": "2026-12-31T18:15:26.505Z"
+      "state": "[\"running\",null,null,368,null,null,null,\"designer\",null]",
+      "since": "2026-12-31T18:16:14.397Z"
     },
     {
       "repo": "volan",
