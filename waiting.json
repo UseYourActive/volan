@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T01:03:19.221Z",
+  "at": "2026-12-31T01:19:24.893Z",
   "limit": null,
   "tickets": [
     {
@@ -7,10 +7,10 @@
       "issue": 24,
       "title": "[deps] PostgreSQL 17 to 19 in all four places, not only in the compose file",
       "kind": "pr",
-      "reason": "PR #59 waits for its checks",
+      "reason": "PR #59 is approved and waits to be merged; 1 ticket waits for its files",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,59,null,null,null,null,null]",
-      "since": "2026-12-31T01:02:23.249Z"
+      "state": "[\"pr\",\"approved\",null,59,null,null,null,null,null]",
+      "since": "2026-12-31T01:19:24.893Z"
     },
     {
       "repo": "volan",
@@ -126,13 +126,11 @@
       "repo": "volan",
       "issue": 38,
       "title": "Keycloak gives the tokens that volan accepts",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #89",
-      "also": [
-        "next: examiner starts for a review"
-      ],
-      "state": "[\"running\",null,null,89,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T01:03:19.221Z"
+      "kind": "next",
+      "reason": "next: platform-engineer starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,89,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T01:19:24.893Z"
     },
     {
       "repo": "volan",
@@ -608,11 +606,11 @@
       "repo": "volan",
       "issue": 91,
       "title": "Take the Quarkus security repair 3.40.2.1 now and hold Quarkus 4 until it has a long-term version",
-      "kind": "no-free-place",
-      "reason": "no free place for its next run for the idea judge",
+      "kind": "next",
+      "reason": "next: idea-judge starts for the idea judge",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T00:54:02.598Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"idea-judge\",\"run\"]",
+      "since": "2026-12-31T01:19:24.893Z"
     },
     {
       "repo": "volan",
