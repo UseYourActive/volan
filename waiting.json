@@ -1,18 +1,18 @@
 {
-  "at": "2026-12-31T08:29:54.947Z",
+  "at": "2026-12-31T08:30:42.797Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 33,
       "title": "Test the running service with cars",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #204",
       "also": [
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,204,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T08:29:54.947Z"
+      "state": "[\"running\",null,null,204,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T08:30:42.797Z"
     },
     {
       "repo": "volan",
