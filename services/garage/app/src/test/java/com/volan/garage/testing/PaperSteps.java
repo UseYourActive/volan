@@ -22,6 +22,22 @@ public final class PaperSteps {
     return Map.of("kind", kind, "validFrom", from, "validUntil", until);
   }
 
+  /** Everything that only this kind has, by the name of its object in the contract. */
+  public static Map.Entry<String, Map<String, Object>> allOf(final String kind) {
+    return switch (kind) {
+      case "INSURANCE" ->
+          Map.entry(
+              "insurance", Map.of("insurer", "Example Insurance", "policyNumber", "EXAMPLE-0001"));
+      case "INSPECTION" ->
+          Map.entry(
+              "inspection",
+              Map.of("result", "PASSED", "odometerKm", 123_456, "station", "Example Station"));
+      case "VIGNETTE" -> Map.entry("vignette", Map.of("sort", "DAY", "startsAt", "09:30"));
+      case "TAX" -> Map.entry("tax", Map.of("year", 2026));
+      default -> throw new IllegalArgumentException(kind);
+    };
+  }
+
   public static ValidatableResponse addPaper(
       final RequestSpecification who,
       final Object carId,

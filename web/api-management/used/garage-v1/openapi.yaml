@@ -333,7 +333,7 @@ paths:
       tags: [Papers]
       operationId: changePaper
       summary: Replace everything a paper says
-      description: A field that is left out becomes empty. It is safe to repeat. Another paper can become the current one with it.
+      description: A field that is left out becomes empty, also the object of its kind. The kind stays as it is, another one is refused. It is safe to repeat. Another paper can become the current one with it.
       requestBody:
         required: true
         content:
@@ -642,7 +642,10 @@ components:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
     PaperRefused:
-      description: PAPER_ENDS_BEFORE_IT_BEGINS. validUntil is before validFrom; the same day is accepted
+      description: >-
+        PAPER_ENDS_BEFORE_IT_BEGINS when validUntil is before validFrom; the same day is accepted.
+        FAILED_INSPECTION_ENDS_THE_SAME_DAY when an inspection with the result FAILED has another validUntil than
+        validFrom. PAPER_KIND_IS_FIXED when a change names another kind than the paper has; a wrong paper is deleted
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
@@ -827,16 +830,83 @@ components:
       type: string
       description: INSURANCE is the one the law asks for, INSPECTION the technical one
       enum: [INSURANCE, INSPECTION, VIGNETTE, TAX]
+    InsuranceDetails:
+      type: object
+      description: Only for the kind INSURANCE. Without anything in it, it is absent in the answer
+      properties:
+        insurer:
+          type: string
+          description: Who insures. Spaces at the ends are removed; without anything left it is absent
+          maxLength: 80
+          pattern: '^[^\x00-\x1F\x7F]*$'
+          example: Example Insurance
+        policyNumber:
+          type: string
+          description: Spaces at the ends are removed; without anything left it is absent
+          maxLength: 40
+          pattern: '^[^\x00-\x1F\x7F]*$'
+          example: EXAMPLE-0001
+    InspectionResult:
+      type: string
+      description: >-
+        FAILED ends on the day it was done, so it never replaces one that is still good. NOT_YET_INSPECTED is for a new
+        car whose first inspection is still to come
+      enum: [PASSED, FAILED, NOT_YET_INSPECTED]
+    InspectionDetails:
+      type: object
+      description: Only for the kind INSPECTION
+      required: [result]
+      properties:
+        result: { $ref: '#/components/schemas/InspectionResult' }
+        odometerKm:
+          type: integer
+          format: int32
+          description: What the car showed. It is not compared with the fills or expenses
+          minimum: 0
+          maximum: 2000000
+          example: 123456
+        station:
+          type: string
+          description: Where it was done. Spaces at the ends are removed; without anything left it is absent
+          maxLength: 80
+          pattern: '^[^\x00-\x1F\x7F]*$'
+          example: Example Station
+    VignetteSort:
+      type: string
+      description: For how long it was bought. The days themselves are validFrom and validUntil
+      enum: [DAY, WEEKEND, WEEK, MONTH, QUARTER, YEAR]
+    VignetteDetails:
+      type: object
+      description: Only for the kind VIGNETTE
+      required: [sort]
+      properties:
+        sort: { $ref: '#/components/schemas/VignetteSort' }
+        startsAt:
+          type: string
+          description: The time of validFrom at which it begins, in Bulgaria. Only for the sort DAY, with another one it is refused with 400
+          pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+          example: '09:30'
+    TaxDetails:
+      type: object
+      description: Only for the kind TAX
+      required: [year]
+      properties:
+        year: { type: integer, format: int32, description: The year it is for, minimum: 1900, maximum: 9999, example: 2026 }
     PaperDetails:
       type: object
-      description: What the owner says about a paper, when it is added and when it is changed
+      description: >-
+        What the owner says about a paper, when it is added and when it is changed. Of insurance, inspection, vignette
+        and tax only the one that fits the kind may be there, another one is refused with 400; all may be left out
       required: [kind, validFrom, validUntil]
       properties:
         kind: { $ref: '#/components/schemas/PaperKind' }
         validFrom:
           type: string
           format: date
-          description: The first day it is good. From the year 1900 to 9999; others are refused with 400
+          description: >-
+            The first day it is good. For INSPECTION the day it was done; with the result NOT_YET_INSPECTED
+            the day of the first registration, for a new car whose first inspection is still to come. From
+            the year 1900 to 9999; others are refused with 400
           example: '2026-04-01'
         validUntil:
           type: string
@@ -850,6 +920,10 @@ components:
           maxLength: 200
           pattern: '^[^\x00-\x08\x0B\x0C\x0E-\x1F\x7F]*$'
           example: Paid in two parts
+        insurance: { $ref: '#/components/schemas/InsuranceDetails' }
+        inspection: { $ref: '#/components/schemas/InspectionDetails' }
+        vignette: { $ref: '#/components/schemas/VignetteDetails' }
+        tax: { $ref: '#/components/schemas/TaxDetails' }
     Paper:
       type: object
       required: [paperId, kind, validFrom, validUntil, current]
@@ -859,6 +933,9 @@ components:
         validFrom:
           type: string
           format: date
+          description: >-
+            The first day it is good. For INSPECTION the day it was done; with the result NOT_YET_INSPECTED
+            the day of the first registration, for a new car whose first inspection is still to come
           example: '2026-04-01'
         validUntil:
           type: string
@@ -867,6 +944,10 @@ components:
           example: '2027-03-31'
         priceCents: { type: integer, format: int32, description: Absent when it is not known, example: 25000 }
         note: { type: string, description: Absent when there is none }
+        insurance: { $ref: '#/components/schemas/InsuranceDetails' }
+        inspection: { $ref: '#/components/schemas/InspectionDetails' }
+        vignette: { $ref: '#/components/schemas/VignetteDetails' }
+        tax: { $ref: '#/components/schemas/TaxDetails' }
         current:
           type: boolean
           description: >-

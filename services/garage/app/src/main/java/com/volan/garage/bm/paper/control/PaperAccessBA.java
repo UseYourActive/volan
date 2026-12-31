@@ -5,10 +5,16 @@ import static org.jooq.impl.DSL.month;
 import static org.jooq.impl.DSL.sum;
 import static org.jooq.impl.DSL.year;
 
+import com.volan.garage.bm.paper.entity.InspectionDO;
+import com.volan.garage.bm.paper.entity.InspectionResult;
+import com.volan.garage.bm.paper.entity.InsuranceDO;
 import com.volan.garage.bm.paper.entity.PaperBE;
 import com.volan.garage.bm.paper.entity.PaperCostDO;
 import com.volan.garage.bm.paper.entity.PaperDetailsDO;
 import com.volan.garage.bm.paper.entity.PaperKind;
+import com.volan.garage.bm.paper.entity.TaxDO;
+import com.volan.garage.bm.paper.entity.VignetteDO;
+import com.volan.garage.bm.paper.entity.VignetteSort;
 import jakarta.enterprise.context.ApplicationScoped;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -18,6 +24,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.function.Function;
 import org.jooq.Condition;
 import org.jooq.DSLContext;
 import org.jooq.Field;
@@ -55,6 +62,13 @@ public class PaperAccessBA {
   }
 
   /**
+   * @return empty when this car has no such paper
+   */
+  public Optional<PaperBE> find(final UUID paperId, final UUID carId) {
+    return db.selectFrom(T_PAPER).where(isOf(paperId, carId)).fetchOptional(PaperAccessBA::toPaper);
+  }
+
+  /**
    * The one that ends last first. All of them in one query, because which one is current depends on
    * the others; a car gets a few in a year.
    */
@@ -65,11 +79,8 @@ public class PaperAccessBA {
         .fetch(PaperAccessBA::toPaper);
   }
 
-  /**
-   * @return false when this car has no such paper
-   */
-  public boolean update(final UUID paperId, final UUID carId, final PaperDetailsDO details) {
-    return db.update(T_PAPER).set(columns(details)).where(isOf(paperId, carId)).execute() == 1;
+  public void update(final UUID paperId, final UUID carId, final PaperDetailsDO details) {
+    db.update(T_PAPER).set(columns(details)).where(isOf(paperId, carId)).execute();
   }
 
   /**
@@ -117,18 +128,50 @@ public class PaperAccessBA {
     columns.put(T_PAPER.VALID_UNTIL, details.validUntil());
     columns.put(T_PAPER.PRICE_CENTS, details.priceCents());
     columns.put(T_PAPER.NOTE, details.note());
+    final InsuranceDO insurance = details.insurance();
+    columns.put(T_PAPER.INSURER, from(insurance, InsuranceDO::insurer));
+    columns.put(T_PAPER.POLICY_NUMBER, from(insurance, InsuranceDO::policyNumber));
+    final InspectionDO inspection = details.inspection();
+    columns.put(T_PAPER.INSPECTION_RESULT, from(inspection, said -> said.result().name()));
+    columns.put(T_PAPER.ODOMETER_KM, from(inspection, InspectionDO::odometerKm));
+    columns.put(T_PAPER.STATION, from(inspection, InspectionDO::station));
+    final VignetteDO vignette = details.vignette();
+    columns.put(T_PAPER.VIGNETTE_SORT, from(vignette, said -> said.sort().name()));
+    columns.put(T_PAPER.STARTS_AT, from(vignette, VignetteDO::startsAt));
+    columns.put(T_PAPER.TAX_YEAR, from(details.tax(), TaxDO::year));
     return columns;
   }
 
+  /** Null when there is nothing to take it from. */
+  private static <T, R> R from(final T said, final Function<T, R> part) {
+    return said == null ? null : part.apply(said);
+  }
+
   private static PaperBE toPaper(final Record row) {
+    final PaperKind kind = PaperKind.valueOf(row.get(T_PAPER.KIND));
     return new PaperBE(
         row.get(T_PAPER.PAPER_ID),
         row.get(T_PAPER.POSITION),
         new PaperDetailsDO(
-            PaperKind.valueOf(row.get(T_PAPER.KIND)),
+            kind,
             row.get(T_PAPER.VALID_FROM),
             row.get(T_PAPER.VALID_UNTIL),
             row.get(T_PAPER.PRICE_CENTS),
-            row.get(T_PAPER.NOTE)));
+            row.get(T_PAPER.NOTE),
+            // Without anything in it the details make it null.
+            kind == PaperKind.INSURANCE
+                ? new InsuranceDO(row.get(T_PAPER.INSURER), row.get(T_PAPER.POLICY_NUMBER))
+                : null,
+            from(
+                row.get(T_PAPER.INSPECTION_RESULT),
+                result ->
+                    new InspectionDO(
+                        InspectionResult.valueOf(result),
+                        row.get(T_PAPER.ODOMETER_KM),
+                        row.get(T_PAPER.STATION))),
+            from(
+                row.get(T_PAPER.VIGNETTE_SORT),
+                sort -> new VignetteDO(VignetteSort.valueOf(sort), row.get(T_PAPER.STARTS_AT))),
+            from(row.get(T_PAPER.TAX_YEAR), TaxDO::new)));
   }
 }

@@ -272,6 +272,9 @@ export const en = {
       CAR_NOT_FOUND: 'This car does not exist.',
       PAPER_NOT_FOUND: 'This paper does not exist.',
       PAPER_ENDS_BEFORE_IT_BEGINS: 'The last day is before the first day. Choose a later last day.',
+      FAILED_INSPECTION_ENDS_THE_SAME_DAY:
+        'A failed inspection ends on the day it was done. Choose the same day as the last day.',
+      PAPER_KIND_IS_FIXED: 'The kind of a paper cannot be changed. Delete the paper and add a new one.',
       FILL_NOT_FOUND: 'This fill does not exist.',
       FUEL_MISSING: 'Choose the fuel.',
       ODOMETER_DOES_NOT_FIT:

@@ -3,11 +3,17 @@ package com.volan.garage.test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.endsWith;
 
+import com.volan.garage.generated.contract.garage.v1.model.InspectionDetails;
+import com.volan.garage.generated.contract.garage.v1.model.InspectionResult;
+import com.volan.garage.generated.contract.garage.v1.model.InsuranceDetails;
 import com.volan.garage.generated.contract.garage.v1.model.Paper;
 import com.volan.garage.generated.contract.garage.v1.model.PaperDetails;
 import com.volan.garage.generated.contract.garage.v1.model.PaperKind;
 import com.volan.garage.generated.contract.garage.v1.model.PaperPage;
 import com.volan.garage.generated.contract.garage.v1.model.Problem;
+import com.volan.garage.generated.contract.garage.v1.model.TaxDetails;
+import com.volan.garage.generated.contract.garage.v1.model.VignetteDetails;
+import com.volan.garage.generated.contract.garage.v1.model.VignetteSort;
 import io.restassured.response.Response;
 import java.time.LocalDate;
 import java.util.UUID;
@@ -41,6 +47,32 @@ class PapersContractTest {
                 .current(true));
     assertThat(Papers.add(anna, car, key, wanted).as(Paper.class)).isEqualTo(paper);
     assertThat(Papers.page(anna, car, "").getPapers()).containsExactly(paper);
+  }
+
+  @Test
+  void eachKindKeepsWhatOnlyItHas() {
+    final InsuranceDetails insurance =
+        new InsuranceDetails().insurer("Example Insurance").policyNumber("EXAMPLE-0001");
+    final InspectionDetails inspection =
+        new InspectionDetails()
+            .result(InspectionResult.PASSED)
+            .odometerKm(123_456)
+            .station("Example Station");
+    final VignetteDetails vignette = new VignetteDetails().sort(VignetteSort.DAY).startsAt("09:30");
+    final TaxDetails tax = new TaxDetails().year(2026);
+
+    final Paper insured = added(insuranceUntil(2030).insurance(insurance));
+    final Paper inspected =
+        added(insuranceUntil(2029).kind(PaperKind.INSPECTION).inspection(inspection));
+    final Paper onTheRoad = added(insuranceUntil(2028).kind(PaperKind.VIGNETTE).vignette(vignette));
+    final Paper taxed = added(insuranceUntil(2027).kind(PaperKind.TAX).tax(tax));
+
+    assertThat(insured.getInsurance()).isEqualTo(insurance);
+    assertThat(inspected.getInspection()).isEqualTo(inspection);
+    assertThat(onTheRoad.getVignette()).isEqualTo(vignette);
+    assertThat(taxed.getTax()).isEqualTo(tax);
+    assertThat(Papers.page(anna, car, "").getPapers())
+        .containsExactly(insured, inspected, onTheRoad, taxed);
   }
 
   @Test
@@ -87,6 +119,19 @@ class PapersContractTest {
     assertProblem(Papers.delete(anna, car, UUID.randomUUID()), 404, "PAPER_NOT_FOUND");
     assertProblem(refused(insuranceUntil(2026)), 422, "PAPER_ENDS_BEFORE_IT_BEGINS");
     assertProblem(refused(insuranceUntil(2027).priceCents(-1)), 400, "INVALID_REQUEST");
+    assertProblem(
+        refused(insuranceUntil(2027).tax(new TaxDetails().year(2026))), 400, "INVALID_REQUEST");
+    assertProblem(
+        refused(
+            insuranceUntil(2027)
+                .kind(PaperKind.INSPECTION)
+                .inspection(new InspectionDetails().result(InspectionResult.FAILED))),
+        422,
+        "FAILED_INSPECTION_ENDS_THE_SAME_DAY");
+    assertProblem(
+        Papers.change(anna, car, paper, insuranceUntil(2027).kind(PaperKind.TAX)),
+        422,
+        "PAPER_KIND_IS_FIXED");
     Cars.archive(anna, car).then().statusCode(200);
     assertProblem(refused(wanted), 409, "CAR_ARCHIVED");
   }

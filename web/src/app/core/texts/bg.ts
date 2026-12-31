@@ -274,6 +274,9 @@ export const bg: Texts = {
       CAR_NOT_FOUND: 'Няма такава кола.',
       PAPER_NOT_FOUND: 'Няма такъв документ.',
       PAPER_ENDS_BEFORE_IT_BEGINS: 'Последният ден е преди първия. Изберете по-късен последен ден.',
+      FAILED_INSPECTION_ENDS_THE_SAME_DAY:
+        'Неуспешният преглед важи само за деня, в който е направен. Изберете същия последен ден.',
+      PAPER_KIND_IS_FIXED: 'Видът на документа не може да се промени. Изтрийте го и добавете нов.',
       FILL_NOT_FOUND: 'Няма такова зареждане.',
       FUEL_MISSING: 'Изберете горивото.',
       ODOMETER_DOES_NOT_FIT:

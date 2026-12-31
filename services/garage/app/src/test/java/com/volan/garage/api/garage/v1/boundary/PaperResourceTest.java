@@ -5,6 +5,7 @@ import static com.volan.garage.testing.CarSteps.archive;
 import static com.volan.garage.testing.CarSteps.member;
 import static com.volan.garage.testing.FillSteps.but;
 import static com.volan.garage.testing.PaperSteps.addPaper;
+import static com.volan.garage.testing.PaperSteps.allOf;
 import static com.volan.garage.testing.PaperSteps.changePaper;
 import static com.volan.garage.testing.PaperSteps.deletePaper;
 import static com.volan.garage.testing.PaperSteps.listPapers;
@@ -107,6 +108,262 @@ class PaperResourceTest {
     assertThat(shown()).containsExactly(expected);
   }
 
+  private static Map<String, Object> withAllOf(final String kind) {
+    final var its = allOf(kind);
+    return but(but(INSURANCE, "kind", kind), its.getKey(), its.getValue());
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"INSURANCE", "INSPECTION", "VIGNETTE", "TAX"})
+  void whatOnlyThisKindHasComesBackAsItWasSentAndGoesWhenItIsLeftOut(final String kind) {
+    final String object = allOf(kind).getKey();
+    final Map<String, Object> full = withAllOf(kind);
+    final Map<String, Object> without = but(full, object, null);
+
+    final Map<String, Object> added =
+        addPaper(member("anna"), car, "click-0001", full).statusCode(201).extract().path("$");
+    final Object id = added.get("paperId");
+    final Map<String, Object> expected = but(but(full, "paperId", id), "current", true);
+    assertThat(added).isEqualTo(expected);
+    assertThat(shown()).containsExactly(expected);
+
+    changePaper(member("anna"), car, id, without).statusCode(200).body("$", not(hasKey(object)));
+    assertThat(shown()).containsExactly(but(expected, object, null));
+    assertThat(database.papers().getFirst())
+        .extractingByKeys(
+            "insurer",
+            "policy_number",
+            "inspection_result",
+            "odometer_km",
+            "station",
+            "vignette_sort",
+            "starts_at",
+            "tax_year")
+        .containsOnlyNulls();
+
+    final Map<String, Object> changed =
+        changePaper(member("anna"), car, id, full).statusCode(200).extract().path("$");
+    assertThat(changed).isEqualTo(expected);
+    assertThat(shown()).containsExactly(expected);
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"INSURANCE", "INSPECTION", "VIGNETTE", "TAX"})
+  void aPaperFromBeforeIsListedWithoutThem(final String kind) {
+    final UUID before = UUID.randomUUID();
+    database.insertPaperFromBefore(before, UUID.fromString(car), kind);
+
+    assertThat(shown())
+        .containsExactly(
+            but(but(but(INSURANCE, "kind", kind), "paperId", before.toString()), "current", true));
+  }
+
+  @ParameterizedTest
+  @CsvSource({
+    "VIGNETTE, TAX, tax",
+    "TAX, VIGNETTE, vignette",
+    "INSURANCE, INSPECTION, inspection",
+    "INSPECTION, INSURANCE, insurance"
+  })
+  void whatBelongsToAnotherKindIsRefused(
+      final String kind, final String other, final String field) {
+    isRefused(but(withAllOf(other), "kind", kind), field);
+    isRefused(but(withAllOf(kind), field, allOf(other).getValue()), field);
+  }
+
+  @Test
+  void anInsuranceWithNothingInItIsNoneButStillAMistakeForAnotherKind() {
+    final Map<String, Object> nothing =
+        but(INSURANCE, "insurance", Map.of("insurer", "  ", "policyNumber", ""));
+
+    addPaper(member("anna"), car, "click-0001", nothing).statusCode(201);
+    addPaper(member("anna"), car, "click-0001", INSURANCE).statusCode(201);
+
+    assertThat(shown()).hasSize(1).first().isEqualTo(but(shown().getFirst(), "insurance", null));
+    isRefused(but(nothing, "kind", "TAX"), "insurance");
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"WEEKEND", "WEEK", "MONTH", "QUARTER", "YEAR"})
+  void onlyAVignetteForOneDaySaysWhenItStarts(final String sort) {
+    final Map<String, Object> vignette = but(INSURANCE, "kind", "VIGNETTE");
+    added(but(vignette, "vignette", Map.of("sort", sort)));
+
+    isRefused(but(vignette, "vignette", Map.of("sort", sort, "startsAt", "09:30")), "startsAt");
+  }
+
+  @ParameterizedTest
+  @CsvSource({
+    "INSURANCE, insurer, 80",
+    "INSURANCE, policyNumber, 40",
+    "INSPECTION, station, 80",
+  })
+  void aTextOfAKindHasALimitAndNoControlCharactersNorSpacesAround(
+      final String kind, final String field, final int longest) {
+    final String object = allOf(kind).getKey();
+    final Map<String, Object> its = allOf(kind).getValue();
+    final Map<String, Object> paper = withAllOf(kind);
+    for (final String allowed : List.of("ж".repeat(longest), " Ж ")) {
+      final String id = added(but(paper, object, but(its, field, allowed)));
+      assertThat(shown().getFirst()).containsEntry(object, but(its, field, allowed.strip()));
+      deletePaper(member("anna"), car, id).statusCode(204);
+    }
+    final String empty = added(but(paper, object, but(its, field, "  ")));
+    assertThat(shown().getFirst()).containsEntry(object, but(its, field, null));
+    deletePaper(member("anna"), car, empty).statusCode(204);
+
+    for (final String wrong : List.of("ж".repeat(longest + 1), "a\u0000b", "a\nb")) {
+      isRefused(but(paper, object, but(its, field, wrong)), field);
+    }
+  }
+
+  @ParameterizedTest
+  @CsvSource({
+    "INSPECTION, odometerKm, 0, 2000000, -1, 2000001",
+    "TAX, year, 1900, 9999, 1899, 10000",
+  })
+  void aNumberOfAKindIsAcceptedUpToItsLimitsAndNotBeyond(
+      final String kind,
+      final String field,
+      final int least,
+      final int most,
+      final int tooSmall,
+      final int tooLarge) {
+    final String object = allOf(kind).getKey();
+    final Map<String, Object> its = allOf(kind).getValue();
+    for (final int allowed : List.of(least, most)) {
+      final String id = added(but(withAllOf(kind), object, but(its, field, allowed)));
+      assertThat(shown().getFirst()).containsEntry(object, but(its, field, allowed));
+      deletePaper(member("anna"), car, id).statusCode(204);
+    }
+    for (final int wrong : List.of(tooSmall, tooLarge)) {
+      isRefused(but(withAllOf(kind), object, but(its, field, wrong)), field);
+    }
+  }
+
+  @ParameterizedTest
+  @CsvSource({
+    "INSPECTION, result,",
+    "INSPECTION, result, GOOD",
+    "VIGNETTE, sort,",
+    "VIGNETTE, sort, DECADE",
+    "VIGNETTE, startsAt, 24:00",
+    "VIGNETTE, startsAt, 9:30",
+    "VIGNETTE, startsAt, 09:30:15",
+    "TAX, year,",
+  })
+  void whatDoesNotFitTheObjectOfAKindIsRefused(
+      final String kind, final String field, final String value) {
+    final var its = allOf(kind);
+    isRefused(but(withAllOf(kind), its.getKey(), but(its.getValue(), field, value)), field);
+  }
+
+  private static Map<String, Object> inspected(
+      final String result, final String from, final String until) {
+    return but(paper("INSPECTION", from, until), "inspection", Map.of("result", result));
+  }
+
+  @Test
+  void aFailedInspectionEndsTheSameDayAndNeverReplacesAGoodOne() {
+    final String passed = added(inspected("PASSED", "2026-01-10", "2027-01-09"));
+    final String failed = added(inspected("FAILED", "2026-12-01", "2026-12-01"));
+    assertThat(shownIds()).containsExactly(passed, failed);
+    assertThat(currentIds()).containsExactly(passed);
+    final var before = database.papers();
+
+    for (final String until : List.of("2026-11-30", "2026-12-02", "2027-11-30")) {
+      final Map<String, Object> wrong = inspected("FAILED", "2026-12-01", until);
+      for (final var answer :
+          List.of(
+              addPaper(member("anna"), car, "click-0002", wrong),
+              changePaper(member("anna"), car, failed, wrong))) {
+        answer.statusCode(422).body("code", is("FAILED_INSPECTION_ENDS_THE_SAME_DAY"));
+      }
+    }
+    assertThat(database.papers()).isEqualTo(before);
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"INSPECTION", "VIGNETTE", "TAX"})
+  void theKindOfAPaperIsFixed(final String other) {
+    final String paper = added(withAllOf("INSURANCE"));
+    final var before = database.papers();
+
+    changePaper(member("anna"), car, paper, but(RENEWED, "kind", other))
+        .statusCode(422)
+        .body("code", is("PAPER_KIND_IS_FIXED"));
+
+    assertThat(database.papers()).isEqualTo(before);
+  }
+
+  @Test
+  void aKeyUsedForAnotherPolicyIsAConflict() {
+    final Map<String, Object> insured = withAllOf("INSURANCE");
+    final Object first =
+        addPaper(member("anna"), car, "click-0001", insured).statusCode(201).extract().path("$");
+
+    addPaper(
+            member("anna"),
+            car,
+            "click-0001",
+            but(
+                insured,
+                "insurance",
+                but(allOf("INSURANCE").getValue(), "policyNumber", "EXAMPLE-0002")))
+        .statusCode(409)
+        .body("code", is("IDEMPOTENCY_KEY_REUSED"));
+
+    final Object again =
+        addPaper(member("anna"), car, "click-0001", insured).statusCode(201).extract().path("$");
+    assertThat(again).isEqualTo(first);
+    assertThat(database.papers()).hasSize(1);
+  }
+
+  @ParameterizedTest
+  @CsvSource({
+    "INSURANCE, insurer",
+    "INSURANCE, policyNumber",
+    "INSPECTION, station",
+  })
+  void theTextsOfAKindAreNeverInTheLogAlsoNotAfterAFault(final String kind, final String field) {
+    final String secret = "made-up-secret-of-the-folder";
+    final var its = allOf(kind);
+    final Map<String, Object> told =
+        but(withAllOf(kind), its.getKey(), but(its.getValue(), field, secret));
+    final Map<String, Object> tooLong =
+        but(told, its.getKey(), but(its.getValue(), field, secret.repeat(10)));
+    try (LogLines log = new LogLines()) {
+      final String paper = added(told);
+      changePaper(member("anna"), car, paper, but(told, "priceCents", 1)).statusCode(200);
+      shown();
+      addPaper(member("anna"), car, "click-0001", told).statusCode(201);
+      addPaper(member("anna"), car, "click-0001", but(told, "priceCents", 1)).statusCode(409);
+      addPaper(member("anna"), car, "click-0002", but(told, "validUntil", "2026-01-01"))
+          .statusCode(422);
+      addPaper(member("anna"), car, "click-0002", but(told, "kind", "TAX")).statusCode(400);
+      addPaper(member("anna"), car, "click-0002", tooLong).statusCode(400);
+      changePaper(member("anna"), car, paper, paper("TAX", "2026-01-01", "2026-06-30"))
+          .statusCode(422);
+      member("anna")
+          .contentType(ContentType.JSON)
+          .header("Idempotency-Key", "click-0002")
+          .body("{\"%s\":{\"%s\":{\"%s\":1}}}".formatted(its.getKey(), field, secret))
+          .post(papersOf(car))
+          .then()
+          .statusCode(400);
+      database.whileNoPaperCanBeSaved(
+          () -> {
+            addPaper(member("anna"), car, "click-0002", told).statusCode(500);
+            changePaper(member("anna"), car, paper, told).statusCode(500);
+          });
+      deletePaper(member("anna"), car, paper).statusCode(204);
+
+      assertThat(log.text())
+          .contains("Paper " + paper, "Unexpected fault", "no_paper_can_be_saved")
+          .doesNotContain(secret);
+    }
+  }
+
   @Test
   void priceAndNoteAreAbsentWhenNobodySaysThem() {
     added(INSURANCE);
@@ -129,10 +386,12 @@ class PaperResourceTest {
   void aChangeReplacesEverythingAndNoOtherPaper() {
     final String kept = added(but(INSURANCE, "note", "Stays"));
     final String changed = added(but(but(RENEWED, "priceCents", 1), "note", "Goes"));
-    final Map<String, Object> wanted = paper("TAX", "2028-01-01", "2028-06-30");
+    final Map<String, Object> wanted = paper("INSURANCE", "2028-01-01", "2028-06-30");
     final Map<String, Object> expected = new HashMap<>(wanted);
     expected.put("paperId", changed);
     expected.put("current", true);
+    final Map<String, Object> noLongerCurrent = new HashMap<>(but(INSURANCE, "note", "Stays"));
+    noLongerCurrent.put("current", false);
 
     for (int again = 0; again < 2; again++) {
       final Map<String, Object> answer =
@@ -142,7 +401,7 @@ class PaperResourceTest {
     }
 
     assertThat(shown().getLast())
-        .containsAllEntriesOf(but(INSURANCE, "note", "Stays"))
+        .containsAllEntriesOf(noLongerCurrent)
         .containsEntry("paperId", kept);
   }
 
