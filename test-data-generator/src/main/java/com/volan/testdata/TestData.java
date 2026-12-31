@@ -1,10 +1,5 @@
 package com.volan.testdata;
 
-import java.time.Duration;
-import java.time.Instant;
-import java.time.ZoneOffset;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Locale;
@@ -18,11 +13,8 @@ import java.util.stream.Stream;
  */
 public final class TestData {
 
-  /** All data lies in the 90 days before this moment, never "now": then it would not repeat. */
-  public static final Instant END = Instant.parse("2026-06-30T00:00:00Z");
-
-  private static final Duration SPAN = Duration.ofDays(90);
-  private static final int LATEST_YEAR = END.atZone(ZoneOffset.UTC).getYear();
+  /** Written down and never "now": then the data would not repeat. */
+  private static final int LATEST_YEAR = 2026;
 
   /** The letters of Bulgarian plates: those that look the same in both alphabets. */
   private static final String PLATE_LETTERS = "ABCEHKMOPTXY";
@@ -53,67 +45,6 @@ public final class TestData {
 
   public long seed() {
     return seed;
-  }
-
-  public Customer customer() {
-    final String id = "customer-" + HexFormat.of().toHexDigits(random.nextInt());
-    return new Customer(id, oneOf(Names.ALL), id + "@example.com");
-  }
-
-  public List<Customer> customers(final int count) {
-    return Stream.generate(this::customer).limit(count).toList();
-  }
-
-  public Product product() {
-    return oneOf(Product.ALL);
-  }
-
-  /** One order of one new customer. */
-  public NewOrder order() {
-    return order(customer());
-  }
-
-  public NewOrder order(final Customer customer) {
-    final List<Product> chosen = new ArrayList<>(Product.ALL);
-    Collections.shuffle(chosen, random);
-    // Most people buy one or two things, once or twice; a few buy a lot
-    final int lines = often() ? between(1, 2) : between(3, 6);
-    final List<NewOrder.Item> items =
-        chosen.stream()
-            .limit(lines)
-            .map(p -> new NewOrder.Item(p.sku(), often() ? between(1, 2) : between(3, 10)))
-            .toList();
-    return new NewOrder(new UUID(random.nextLong(), random.nextLong()), customer, moment(), items);
-  }
-
-  /**
-   * Many orders, oldest first. As in real life one customer in five places four of five orders, so
-   * somebody has a long list and somebody has none.
-   */
-  public List<NewOrder> orders(final int count, final int customers) {
-    final List<Customer> all = customers(customers);
-    final List<Customer> regulars = all.subList(0, Math.max(1, customers / 5));
-    return Stream.generate(() -> order(oneOf(often() ? regulars : all)))
-        .limit(count)
-        .sorted((a, b) -> a.placedAt().compareTo(b.placedAt()))
-        .toList();
-  }
-
-  /** Orders that every service must refuse, each with one single mistake. */
-  public List<BrokenOrder> brokenOrders() {
-    final NewOrder good = order();
-    final String sku = product().sku();
-    return List.of(
-        new BrokenOrder("nothing in it", good.with(List.of())),
-        new BrokenOrder("nothing of a product", good.with(new NewOrder.Item(sku, 0))),
-        new BrokenOrder("less than nothing", good.with(new NewOrder.Item(sku, -1))),
-        new BrokenOrder("more than the limit", good.with(new NewOrder.Item(sku, 100))),
-        new BrokenOrder("no product", good.with(new NewOrder.Item("", 1))),
-        new BrokenOrder(
-            "a product in small letters", good.with(new NewOrder.Item(sku.toLowerCase(), 1))),
-        new BrokenOrder("a database command", good.with(new NewOrder.Item("' OR 1=1 --", 1))),
-        new BrokenOrder(
-            "too many lines", good.with(Collections.nCopies(51, new NewOrder.Item(sku, 1)))));
   }
 
   /** The number of one new member, as the sign-in would give it. */
@@ -192,9 +123,5 @@ public final class TestData {
   /** True in four of five cases. */
   public boolean often() {
     return random.nextInt(5) > 0;
-  }
-
-  private Instant moment() {
-    return END.minusSeconds(random.nextLong(1, SPAN.toSeconds()));
   }
 }

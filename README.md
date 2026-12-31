@@ -2,7 +2,7 @@
 
 Volan is one place for your cars: papers and costs, map and trips, navigation, alerts, and later the phone as a key. It is for its owner and the people they invite, on an Android phone, in the browser and on an iPhone.
 
-**State:** the start. The code still holds the example of the blueprint, orders of a shop, until the first tickets replace it with cars. What is planned, in which order: [goals](docs/architecture/01-goals.md).
+**State:** the start. Members sign in, add their cars, change and archive them. What is planned, in which order: [goals](docs/architecture/01-goals.md).
 
 Everything of the project is in this repository: services, client, deployment, documents, and the agents that work on it. [Why](docs/decisions/0001-everything-in-one-repository.md)
 
@@ -28,10 +28,12 @@ node tools/local/cluster.mjs up         # everything, in a small Kubernetes; aga
 node tools/local/cluster.mjs fill 200   # made-up cars; the member with the most is called anna
 node tools/local/cluster.mjs test       # the tests of all services through the gateway, and of the client in a browser
 node tools/local/cluster.mjs status     # what runs, and why something does not
-node tools/local/cluster.mjs down       # removes it with its data
+node tools/local/cluster.mjs down       # removes it with its data: every car and every person
 ```
 
-Then open http://127.0.0.1:8000 and sign in as Anna; there is no password. Another program uses port 8000 to 8004? `LOCAL_PORT=9000`. To work on one part only, see its README.
+Then open http://127.0.0.1:8000 and sign in as Anna; there is no password. With `up --sign-in keycloak` only invited people get in, with Google or a page that plays it, and `up` remembers that: [how to run Volan with the real sign-in](docs/how-to/run-with-the-real-sign-in.md).
+
+Another program uses port 8000 to 8005? `LOCAL_PORT=9000`. To work on one part only, see its README.
 
 ## Change it
 

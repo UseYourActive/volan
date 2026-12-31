@@ -12,7 +12,7 @@ describe('SignIn', () => {
       access_token: 'secret',
       expired: false,
       profile: { sub: 'anna', name: 'Anna' },
-      state: '/orders/new',
+      state: '/cars/new',
       ...changes,
     }) as never;
   const at = (path: string) => history.replaceState(null, '', path);
@@ -37,7 +37,7 @@ describe('SignIn', () => {
     expect(signIn.state()).toBe('signed-in');
     expect(signIn.name()).toBe('Anna');
     expect(signIn.token()).toBe('secret');
-    expect(location.pathname + location.search).toBe('/orders/new');
+    expect(location.pathname + location.search).toBe('/cars/new');
   });
 
   it('a refused sign-in is said, and not tried again in circles', async () => {
@@ -81,9 +81,9 @@ describe('SignIn', () => {
 
     it('straight to the provider when there is one', async () => {
       const asked = leaves('google');
-      await TestBed.inject(SignIn).signIn('/orders');
+      await TestBed.inject(SignIn).signIn('/cars');
       expect(asked).toHaveBeenCalledExactlyOnceWith({
-        state: '/orders',
+        state: '/cars',
         ui_locales: 'en',
         extraQueryParams: { kc_idp_hint: 'google' },
       });
@@ -91,8 +91,8 @@ describe('SignIn', () => {
 
     it('to the sign-in itself without a provider', async () => {
       const asked = leaves();
-      await TestBed.inject(SignIn).signIn('/orders');
-      expect(asked).toHaveBeenCalledExactlyOnceWith({ state: '/orders', ui_locales: 'en' });
+      await TestBed.inject(SignIn).signIn('/cars');
+      expect(asked).toHaveBeenCalledExactlyOnceWith({ state: '/cars', ui_locales: 'en' });
     });
 
     it('to the choice of an account when another one is wanted', async () => {
@@ -138,11 +138,11 @@ describe('SignIn', () => {
   it('a reload while the sign-in does not answer goes on to the page, and says it', async () => {
     vi.spyOn(UserManager.prototype, 'signinRedirect').mockRejectedValue(new Error('away'));
     sessionStorage.setItem('was-signed-in', 'yes');
-    at('/orders/new');
+    at('/cars/new');
     const signIn = TestBed.inject(SignIn);
     await signIn.start();
     expect(signIn.state()).toBe('failed');
-    expect(location.pathname).toBe('/orders/new');
+    expect(location.pathname).toBe('/cars/new');
   });
 
   it('a reload that leaves shows no page, until the browser brings it back', async () => {

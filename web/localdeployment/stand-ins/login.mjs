@@ -9,12 +9,12 @@ import { readFileSync, realpathSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
 
-/** Whoever is here is invited, so everybody is a member; the other role is for the example. */
+/** Whoever is here is invited, so everybody is a member. */
 export const PEOPLE = {
-  anna: { name: 'Anna Schmidt', role: 'customer', email: 'anna@example.com', confirmed: true },
-  ben: { name: "Ben O'Neill", role: 'customer', email: 'ben@example.com', confirmed: true },
-  sam: { name: 'Sam Support', role: 'support', email: 'sam@example.com', confirmed: true },
-  eva: { name: 'Eva Unconfirmed', role: 'customer', email: 'eva@example.com', confirmed: false },
+  anna: { name: 'Anna Schmidt', email: 'anna@example.com', confirmed: true },
+  ben: { name: "Ben O'Neill", email: 'ben@example.com', confirmed: true },
+  sam: { name: 'Sam Support', email: 'sam@example.com', confirmed: true },
+  eva: { name: 'Eva Unconfirmed', email: 'eva@example.com', confirmed: false },
 };
 const HOUR = 3600;
 const escape = (text) => String(text).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -66,7 +66,7 @@ export function login({ key, address, issuer = address, audience = 'volan', now 
     if (ask.response_type !== 'code' || ask.code_challenge_method !== 'S256' || !ask.code_challenge) return page(answer, 400, 'Not safe', '<p>A code with PKCE (S256) is needed.</p>');
     const person = ask.person ?? personOf(request);
     if (!Object.hasOwn(PEOPLE, person ?? '')) {
-      const links = Object.entries(PEOPLE).map(([id, { name, role }]) => `<li><a href="${escape(`${url.pathname}?${new URLSearchParams({ ...ask, person: id })}`)}">${escape(name)}</a> (${role})</li>`);
+      const links = Object.entries(PEOPLE).map(([id, { name }]) => `<li><a href="${escape(`${url.pathname}?${new URLSearchParams({ ...ask, person: id })}`)}">${escape(name)}</a></li>`);
       return page(answer, 200, 'Who are you?', `<p>The sign-in of this computer has no passwords.</p><ul>${links.join('')}</ul>`);
     }
     const code = randomUUID();
@@ -103,14 +103,14 @@ export function login({ key, address, issuer = address, audience = 'volan', now 
   /** The tokens of a session. Only a lasting one has an id and gets a refresh token, which takes the place of the one before. */
   function give(answer, session, nonce) {
     const { person, client, scope, id } = session;
-    const { name, role, email, confirmed } = PEOPLE[person];
+    const { name, email, confirmed } = PEOPLE[person];
     if (id) {
       session.newest = randomUUID();
       sessions.set(session.newest, session);
     }
     return json(answer, 200, {
       token_type: 'Bearer', expires_in: HOUR, scope,
-      access_token: token({ sub: person, preferred_username: person, name, aud: audience, realm_access: { roles: [role, 'member'] } }),
+      access_token: token({ sub: person, preferred_username: person, name, aud: audience, realm_access: { roles: ['member'] } }),
       id_token: token({ sub: person, name, given_name: name.split(' ')[0], family_name: name.split(' ')[1], email, email_verified: confirmed, aud: client, ...(nonce ? { nonce } : {}), ...(id ? { sid: id } : {}) }),
       ...(id ? { refresh_token: session.newest } : {}),
     });

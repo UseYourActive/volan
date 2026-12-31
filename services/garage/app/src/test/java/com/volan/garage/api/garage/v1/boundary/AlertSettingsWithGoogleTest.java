@@ -4,7 +4,6 @@ import static com.volan.garage.testing.CarSteps.member;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.volan.commons.test.TestIdentity;
-import com.volan.garage.testing.CatalogStandIn;
 import io.quarkus.test.common.WithTestResource;
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.junit.QuarkusTestProfile;
@@ -16,7 +15,6 @@ import org.junit.jupiter.api.Test;
 @QuarkusTest
 @TestProfile(AlertSettingsWithGoogleTest.WithGoogle.class)
 @WithTestResource(TestIdentity.class)
-@WithTestResource(CatalogStandIn.class)
 class AlertSettingsWithGoogleTest {
 
   public static class WithGoogle implements QuarkusTestProfile {

@@ -1,7 +1,7 @@
 # A queue with everything a queue needs: a second one for messages that failed too often, and the right for its topics to
 # send into it. There is no other way to make a queue in this repository.
 variable "name" {
-  description = "Without .fifo, for example orders-shipments."
+  description = "Without .fifo, for example garage-trips."
   type        = string
 }
 

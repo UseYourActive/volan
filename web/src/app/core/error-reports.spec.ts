@@ -13,7 +13,7 @@ describe('ErrorReports', () => {
       bodies.push(body);
       return Promise.reject(new Error('no connection'));
     });
-    const url = '/orders/7b0d6c1e-1111-4222-8333-444455556666?name=Anna';
+    const url = '/cars/7b0d6c1e-1111-4222-8333-444455556666?name=Anna';
     TestBed.configureTestingModule({ providers: [ErrorReports, { provide: Router, useValue: { url } }] });
   });
   afterEach(() => {
@@ -24,7 +24,7 @@ describe('ErrorReports', () => {
   it('sends the error without what belongs to the person', () => {
     TestBed.inject(ErrorReports).handleError(new TypeError('x is undefined'));
     expect(bodies[0]).toContain('TypeError: x is undefined');
-    expect(bodies[0]).toContain('/orders/{id}');
+    expect(bodies[0]).toContain('/cars/{id}');
     expect(bodies[0]).not.toMatch(/Anna|7b0d6c1e/);
   });
 
@@ -35,7 +35,7 @@ describe('ErrorReports', () => {
   });
 
   it('what the server refused is known there already', () => {
-    TestBed.inject(ErrorReports).handleError(new ApiProblem('ORDER_NOT_FOUND'));
+    TestBed.inject(ErrorReports).handleError(new ApiProblem('CAR_NOT_FOUND'));
     expect(bodies).toEqual([]);
   });
 });

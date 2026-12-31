@@ -1,6 +1,6 @@
 # Around it
 
-Who uses Volan, and what it needs from others. Changeable picture: view `index` of the [model](model.c4), which shows the example of the blueprint until the first tickets change it.
+Who uses Volan, and what it needs from others. Changeable picture: view `index` of the [model](model.c4), which shows what is built so far: members, their cars and the sign-in.
 
 ```mermaid
 flowchart LR

@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test';
 import { signIn, test } from './pages';
 
-/** The only test that also runs against the real services, through the gateway. */
+/** With @project, because `cluster.mjs test` runs it against the real services, through the gateway. */
 test('from signing in to an archived car @project', async ({ page }, info) => {
   // Its own name, because the services keep the cars of earlier runs
   const name = `Family car ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;
@@ -35,4 +35,33 @@ test('from signing in to an archived car @project', async ({ page }, info) => {
 
   await page.getByRole('button', { name: 'Sign out' }).click();
   await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
+});
+
+/** With @people, because it can run against the real services too. Not with @project: both together reach the limit of the gateway. */
+test('a second person does not see the car, also not with its address @people', async ({
+  page,
+  browser,
+  baseURL,
+}, info) => {
+  const name = `Private car ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;
+  await signIn(page, 'Ben');
+  await page.getByRole('link', { name: 'Add a car' }).click();
+  await page.getByLabel('Name').fill(name);
+  await page.getByRole('button', { name: 'Add the car' }).click();
+  await page.getByRole('link', { name }).click();
+  await expect(page.getByRole('heading', { name })).toBeVisible();
+
+  const other = await browser.newContext({ baseURL });
+  try {
+    const stranger = await other.newPage();
+    await signIn(stranger, 'Anna');
+    // This link comes together with the list, which is newest first: the car would be on the first page
+    await expect(stranger.getByRole('link', { name: 'Archived cars' })).toBeVisible();
+    await expect(stranger.getByText(name)).toBeHidden();
+    await stranger.goto(page.url());
+    await expect(stranger.getByText('This car does not exist.')).toBeVisible();
+    await expect(stranger.getByText(name)).toBeHidden();
+  } finally {
+    await other.close();
+  }
 });

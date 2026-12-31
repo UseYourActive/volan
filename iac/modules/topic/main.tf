@@ -1,4 +1,4 @@
-# The topic on which one service tells the others what happened. FIFO: the events of one order stay in order.
+# The topic on which one service tells the others what happened. FIFO: the events of one car stay in order.
 variable "service" {
   description = "The service that owns the topic. Only it may send."
   type        = string

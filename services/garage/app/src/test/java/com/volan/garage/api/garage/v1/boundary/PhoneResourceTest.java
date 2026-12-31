@@ -10,7 +10,6 @@ import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.is;
 
 import com.volan.commons.test.TestIdentity;
-import com.volan.garage.testing.CatalogStandIn;
 import com.volan.garage.testing.Database;
 import com.volan.garage.testing.Database.Phone;
 import com.volan.garage.testing.LogLines;
@@ -41,7 +40,6 @@ import org.junit.jupiter.params.provider.ValueSource;
 /** The whole service, with a real PostgreSQL, the real scripts and signed tokens. */
 @QuarkusTest
 @WithTestResource(TestIdentity.class)
-@WithTestResource(CatalogStandIn.class)
 class PhoneResourceTest {
 
   private static final Instant MORNING = Instant.parse("2026-12-31T06:00:00Z");

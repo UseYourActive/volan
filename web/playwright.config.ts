@@ -1,7 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Without BASE_URL the image runs here with a played sign-in and played cars. With it, the tests marked @project run
-// through a real gateway: BASE_URL=http://127.0.0.1:8000 npx playwright test --grep @project
+// Without BASE_URL the image runs here with a played sign-in and played cars. With it, the tests marked @project or
+// @people run through a real gateway, one mark at a time because of its limit of requests:
+// BASE_URL=http://127.0.0.1:8000 npx playwright test --grep @project
 const outside = process.env['BASE_URL'];
 
 export default defineConfig({
