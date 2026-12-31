@@ -29,6 +29,9 @@
     <string name="problem_fuel_missing">Изберете горивото.</string>
     <string name="problem_odometer_does_not_fit">Това не съвпада с другите зареждания: по-късен ден не може да има по-малко километри. Проверете километрите и деня.</string>
     <string name="problem_expense_not_found">Няма такъв разход.</string>
+    <string name="problem_attachment_not_found">Няма такъв файл.</string>
+    <string name="problem_file_kind_not_allowed">Могат да се запазват само снимки (JPEG или PNG) и PDF файлове.</string>
+    <string name="problem_too_many_attachments">Тук вече има 5 файла. Изтрийте един, за да добавите друг.</string>
     <string name="problem_make_not_found">Тази марка я няма в списъка.</string>
 
     <string name="ends_today">изтича днес</string>
