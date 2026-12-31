@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T16:38:59.094Z",
+  "at": "2026-12-31T16:39:53.001Z",
   "limit": null,
   "tickets": [
     {
@@ -288,11 +288,11 @@
       "repo": "volan",
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T16:32:19.333Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T16:39:53.001Z"
     },
     {
       "repo": "volan",
@@ -308,11 +308,11 @@
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #125: `tools/checks/lib.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T16:32:19.333Z"
+      "state": "[\"same-file\",null,\"tools/checks/lib.mjs\",null,125,null,null,null,null]",
+      "since": "2026-12-31T16:39:53.001Z"
     },
     {
       "repo": "volan",
@@ -358,11 +358,11 @@
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #125: `.github/dependabot.yml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T16:32:19.333Z"
+      "state": "[\"same-file\",null,\".github/dependabot.yml\",null,125,null,null,null,null]",
+      "since": "2026-12-31T16:39:53.001Z"
     },
     {
       "repo": "volan",
@@ -409,12 +409,12 @@
       "issue": 285,
       "title": "Lists of car makes and models in the service",
       "kind": "running",
-      "reason": "running: examiner on PR #309",
+      "reason": "running: security-reviewer on PR #309",
       "also": [
-        "next: security-reviewer starts for a review"
+        "PR #309 is being changed"
       ],
-      "state": "[\"running\",null,null,309,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T16:36:36.499Z"
+      "state": "[\"running\",null,null,309,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T16:39:53.001Z"
     },
     {
       "repo": "volan",
@@ -578,16 +578,6 @@
     },
     {
       "repo": "volan",
-      "issue": 314,
-      "title": "Every environment uses the feed of events, without AWS",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T16:33:52.749Z"
-    },
-    {
-      "repo": "volan",
       "issue": 316,
       "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
       "kind": "same-file",
@@ -650,11 +640,11 @@
       "repo": "volan",
       "issue": 324,
       "title": "A service gets a token from Keycloak that opens only the events",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #125: `gitops/tools/sign-in/try.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T16:38:59.094Z"
+      "state": "[\"same-file\",null,\"gitops/tools/sign-in/try.mjs\",null,125,null,null,null,null]",
+      "since": "2026-12-31T16:39:53.001Z"
     },
     {
       "repo": "volan",
