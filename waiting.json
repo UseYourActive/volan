@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T20:48:11.108Z",
+  "at": "2026-12-31T20:49:02.577Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 45,
       "title": "What ends next, over all cars",
-      "kind": "same-file",
-      "reason": "same file as PR #398: `web/src/app/app.routes.ts`",
+      "kind": "next",
+      "reason": "next: backend-developer starts to start",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/app.routes.ts\",398,null,null,null,null,null]",
-      "since": "2026-12-31T19:52:25.145Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T20:49:02.577Z"
     },
     {
       "repo": "volan",
@@ -641,10 +641,10 @@
       "issue": 350,
       "title": "The service knows the parking zones of Sofia and Varna and the text of the message",
       "kind": "same-file",
-      "reason": "same file as ticket #45: `services/garage/app/src/main/java/com/volan/garage/api/garage/v1/boundary/AlertSettingsResource.java`",
+      "reason": "same file as ticket #45: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/api/garage/v1/boundary/AlertSettingsResource.java\",null,45,null,null,null,null]",
-      "since": "2026-12-31T19:58:39.232Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,45,null,null,null,null]",
+      "since": "2026-12-31T20:49:02.577Z"
     },
     {
       "repo": "volan",
@@ -791,10 +791,10 @@
       "issue": 369,
       "title": "A car knows its ecological group, in the service",
       "kind": "same-file",
-      "reason": "same file as ticket #45: `services/garage/app/src/main/java/com/volan/garage/api/garage/v1/boundary/CarResource.java`",
+      "reason": "same file as ticket #45: `services/garage/docs/requirements.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/api/garage/v1/boundary/CarResource.java\",null,45,null,null,null,null]",
-      "since": "2026-12-31T19:58:39.232Z"
+      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",null,45,null,null,null,null]",
+      "since": "2026-12-31T20:49:02.577Z"
     },
     {
       "repo": "volan",
@@ -882,11 +882,21 @@
       "repo": "volan",
       "issue": 411,
       "title": "The keyboard focus of the buttons is clearly visible",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T20:48:11.108Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T20:49:02.577Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 412,
+      "title": "Page: what ends next, over all cars",
+      "kind": "waits-for",
+      "reason": "waits for ticket #45",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[45],null,null,null]",
+      "since": "2026-12-31T20:49:02.577Z"
     }
   ]
 }
