@@ -70,3 +70,16 @@ export function mockupComment(result) {
   if (result.rules?.length) parts.push(`## Rules that matter most here\n${result.rules.map((r) => `- ${r}`).join('\n')}`);
   return parts.join('\n\n');
 }
+
+/** Marks the comment with the plan of the architect on a ticket. */
+export const PLAN_MARK = '<!-- design-plan -->';
+
+/** The comment with the plan that the architect returned (schema `plan`), for the builder and the reviewers. */
+export function planComment(result) {
+  const parts = [PLAN_MARK, '**Plan by `architect`** for the builder: build it like this. Where the code proves a point wrong, do it better and say so in the pull request.'];
+  parts.push(`## In short\n${result.summary.trim()}`, `## Data\n${result.data.trim()}`, `## Contract\n${result.contract.trim()}`,
+    `## Who owns what\n${result.owners.trim()}`, `## When something fails\n${result.faults.trim()}`);
+  if (result.diagram?.trim()) parts.push(`## Picture\n\`\`\`mermaid\n${result.diagram.trim()}\n\`\`\``);
+  parts.push(`## Other ways\n${result.rejected.trim()}`);
+  return parts.join('\n\n');
+}

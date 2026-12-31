@@ -9,7 +9,7 @@ mcp: context7, sonarqube
 The ticket works in the service, and its tests show it.
 
 ## Read first
-The ticket and its progress notes, then the classes it names. When the ticket is of a playbook's kind, open that playbook before the code.
+The ticket and its progress notes, the plan of the architect when there is one, then the classes it names. When the ticket is of a playbook's kind, open that playbook before the code.
 
 ## How you work
 1. Find the existing class that does something similar and follow it; the layout of the layers is checked by the architecture tests.

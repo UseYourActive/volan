@@ -18,6 +18,8 @@ export const LABEL = {
   security: 'security',
   /** A ticket for a new page: the designer draws its mockup before the builder starts (agents/roles/designer.md). */
   mockup: 'design:mockup',
+  /** A larger ticket for a service: the architect plans tables, contract and faults before the builder starts (agents/roles/architect.md). */
+  plan: 'design:system',
 };
 
 const RETRY_WAITING_MINUTES = 30;
@@ -70,8 +72,9 @@ export function gateState(runs, statuses) {
   return guard === 'success' && ci?.conclusion === 'success' && !analysing ? 'success' : 'pending';
 }
 
-/** The run that starts or resumes a ticket: a ticket for a new page first goes to the designer for its mockup. */
+/** The run that starts or resumes a ticket: first the architect's plan, then the designer's mockup, when a label asks for them. */
 function firstRun(issue, reason) {
+  if (issue.labels.includes(LABEL.plan)) return { type: 'run', role: 'architect', issue: issue.number, pr: null, reason: 'plan' };
   if (issue.labels.includes(LABEL.mockup)) return { type: 'run', role: 'designer', issue: issue.number, pr: null, reason: 'mockup' };
   return { type: 'run', role: roleOf(issue), issue: issue.number, pr: null, reason };
 }
