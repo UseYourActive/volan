@@ -5,7 +5,7 @@ const PAPERS = '**/garage/v1/cars/*/papers**';
 /** A browser reports every refused answer, and these tests ask for them. */
 const REFUSED = /Failed to load resource/;
 const NOT_SIGNED_IN = { status: 401, contentType: 'application/problem+json', body: '{"code":"NOT_SIGNED_IN"}' };
-/** A renewal page is reached through every link before it. */
+/** Steps that also reach what stands behind all the papers. */
 const PAST_THE_PAGE = 30;
 
 interface Said {
@@ -65,9 +65,9 @@ test('somebody adds, renews, corrects and deletes a paper, with the keyboard alo
   await expect(page.getByRole('combobox', { name: 'Kind' })).toHaveText('Insurance');
   await page.keyboard.press('Tab');
   await expect(page.getByLabel('First day')).toBeFocused();
-  await page.keyboard.type('01042026'); // day, month, year, as in Europe
-  await expect(page.getByLabel('First day')).toHaveValue('2026-04-01');
-  await expect(page.getByLabel('Last day')).toHaveValue('2027-03-31');
+  await page.keyboard.type('04042026'); // the same in every order of day and month
+  await expect(page.getByLabel('First day')).toHaveValue('2026-04-04');
+  await expect(page.getByLabel('Last day')).toHaveValue('2027-04-03');
   await tabTo(page, page.getByLabel('Price in euro'));
   await page.keyboard.type('250,00');
   await page.keyboard.press('Tab');
@@ -78,7 +78,7 @@ test('somebody adds, renews, corrects and deletes a paper, with the keyboard alo
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Enter');
   await expect(page.getByText('The paper was added.')).toBeVisible();
-  await expect(row(page, 'Insurance')).toContainText('Ends in 90 days, on 31 March 2027');
+  await expect(row(page, 'Insurance')).toContainText('Ends in 93 days, on 3 April 2027');
   await expect(row(page, 'Insurance')).toContainText('€250.00 · Paid in');
   await looksRight(page);
 
@@ -87,15 +87,15 @@ test('somebody adds, renews, corrects and deletes a paper, with the keyboard alo
   await expect(page.getByRole('heading', { name: 'Renew a paper' })).toBeVisible();
   await expect(page).toHaveTitle('Renew a paper – volan');
   await expect(page.getByRole('combobox', { name: 'Kind' })).toHaveText('Insurance');
-  await expect(page.getByLabel('First day')).toHaveValue('2027-04-01');
-  await expect(page.getByLabel('Last day')).toHaveValue('2028-03-31');
+  await expect(page.getByLabel('First day')).toHaveValue('2027-04-04');
+  await expect(page.getByLabel('Last day')).toHaveValue('2028-04-03');
   await tabTo(page, page.getByRole('button', { name: 'Add the paper' }));
   await page.keyboard.press('Enter');
-  await expect(row(page, 'Insurance')).toContainText('Begins on 1 April 2027');
+  await expect(row(page, 'Insurance')).toContainText('Begins on 4 April 2027');
   const earlier = page.getByText('Earlier papers (1)');
   await tabTo(page, earlier, PAST_THE_PAGE);
   await page.keyboard.press('Enter');
-  const old = page.getByRole('link', { name: 'Insurance, 1 April 2026 to 31 March 2027' });
+  const old = page.getByRole('link', { name: 'Insurance, 4 April 2026 to 3 April 2027' });
   await expect(old).toBeVisible();
   await looksRight(page);
 
@@ -119,7 +119,7 @@ test('somebody adds, renews, corrects and deletes a paper, with the keyboard alo
   await tabTo(page, remove);
   await page.keyboard.press('Enter');
   const question = page.getByRole('dialog', { name: 'Delete this paper?' });
-  await expect(question).toContainText('Insurance, 1 April 2026 to 31 March 2027. It is deleted for good');
+  await expect(question).toContainText('Insurance, 4 April 2026 to 3 April 2027. It is deleted for good');
   await looksRight(page);
   await page.keyboard.press('Escape');
   await expect(question).toBeHidden();
@@ -128,7 +128,7 @@ test('somebody adds, renews, corrects and deletes a paper, with the keyboard alo
   await tabTo(page, question.getByRole('button', { name: 'Delete the paper' }));
   await page.keyboard.press('Enter');
   await expect(page.getByText('The paper was deleted.')).toBeVisible();
-  await expect(row(page, 'Insurance')).toContainText('31 March 2028');
+  await expect(row(page, 'Insurance')).toContainText('3 April 2028');
   await expect(page.getByText('Earlier papers')).toBeHidden();
 });
 
