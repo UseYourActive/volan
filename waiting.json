@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T20:23:22.887Z",
+  "at": "2026-12-31T20:25:37.707Z",
   "limit": null,
   "tickets": [
     {
@@ -76,11 +76,13 @@
       "repo": "volan",
       "issue": 68,
       "title": "Keycloak knows the app",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,390,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T20:23:22.887Z"
+      "kind": "running",
+      "reason": "running: platform-engineer on PR #390",
+      "also": [
+        "PR #390 is being changed"
+      ],
+      "state": "[\"running\",null,null,390,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T20:25:37.707Z"
     },
     {
       "repo": "volan",
@@ -391,12 +393,12 @@
       "issue": 299,
       "title": "A menu at the side or at the bottom, and a page for signing in, in the new look",
       "kind": "running",
-      "reason": "running: designer on PR #404",
+      "reason": "running: ui-tester on PR #404",
       "also": [
         "PR #404 is being changed"
       ],
-      "state": "[\"running\",null,null,404,null,null,null,\"designer\",null]",
-      "since": "2026-12-31T20:22:34.375Z"
+      "state": "[\"running\",null,null,404,null,null,null,\"ui-tester\",null]",
+      "since": "2026-12-31T20:25:37.707Z"
     },
     {
       "repo": "volan",
