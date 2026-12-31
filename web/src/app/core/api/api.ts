@@ -5,7 +5,8 @@ import type { components, paths } from './generated/orders-v1';
 import { SignIn } from '../sign-in/sign-in';
 
 export type Car = GarageParts['schemas']['Car'];
-export type AddCar = GarageParts['schemas']['AddCar'];
+export type CarDetails = GarageParts['schemas']['CarDetails'];
+export type Fuel = GarageParts['schemas']['Fuel'];
 export type Order = components['schemas']['Order'];
 export type OrderPage = components['schemas']['OrderPage'];
 export type PlaceOrder = components['schemas']['PlaceOrder'];

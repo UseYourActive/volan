@@ -1,0 +1,123 @@
+import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { car, json, server, settled, surroundings } from '../../../testing/server';
+import { Language } from '../../core/texts/language';
+import CarPage from './car-page';
+
+const OTHER = '4f0d6c1e-1111-4222-8333-444455556666';
+
+describe('CarPage', () => {
+  const show = async ({ carId = car().carId, answered = true } = {}) => {
+    TestBed.configureTestingModule({ providers: [surroundings] });
+    TestBed.inject(Language).choose('en');
+    const fixture = TestBed.createComponent(CarPage);
+    fixture.componentRef.setInput('carId', carId);
+    fixture.autoDetectChanges();
+    if (answered) await settled(fixture);
+    const page = fixture.nativeElement as HTMLElement;
+    const title = () => page.querySelector('h1')?.textContent?.trim();
+    const facts = () =>
+      [...page.querySelectorAll('dl > div')].map((d) => [...d.children].map((part) => part.textContent?.trim()));
+    const link = (text: string) =>
+      [...page.querySelectorAll('a')].find((a) => a.textContent?.trim() === text)?.getAttribute('href');
+    return { fixture, page, title, facts, link };
+  };
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('shows everything known, and leads to the form and to the list', async () => {
+    const asked = server(json(car({ make: 'Toyota', model: 'Corolla', year: 2015, fuel: 'PETROL' })));
+    const { title, facts, link } = await show();
+    expect(new URL(asked[0]?.url ?? '').pathname).toBe(`/garage/v1/cars/${car().carId}`);
+    expect(title()).toBe('Family car');
+    expect(facts()).toEqual([
+      ['Number plate', 'TEST 001'],
+      ['Make', 'Toyota'],
+      ['Model', 'Corolla'],
+      ['Year', '2015'],
+      ['Fuel', 'Petrol'],
+    ]);
+    expect(link('Change the car')).toBe(`/cars/${car().carId}/edit`);
+    expect(link('All cars')).toBe('/cars');
+  });
+
+  it.each([undefined, null])('leaves out the labels of what is not known: %s', async (none) => {
+    server(json({ ...car(), make: none, model: none, year: none, fuel: none }));
+    const { facts } = await show();
+    expect(facts()).toEqual([['Number plate', 'TEST 001']]);
+  });
+
+  it('says so when only the name is known', async () => {
+    server(json(car({ plate: undefined })));
+    const { page, facts } = await show();
+    expect(facts()).toEqual([]);
+    expect(page.textContent).toContain('Only the name is known so far.');
+  });
+
+  it('says that the car is coming until the server answered', async () => {
+    let reply = (_answer: Response): void => undefined;
+    server(new Promise<Response>((done) => (reply = done)));
+    const { fixture, page, title, link } = await show({ answered: false });
+    expect(title()).toBe('Car');
+    expect(page.textContent).toContain('Loading the car');
+    expect(page.textContent).not.toContain('Only the name');
+    expect(link('Change the car')).toBeUndefined();
+    reply(json(car()));
+    await settled(fixture);
+    expect(title()).toBe('Family car');
+  });
+
+  it('a foreign or unknown car does not exist, and trying again is not offered', async () => {
+    server(json({ code: 'CAR_NOT_FOUND', requestId: 'complaint-4711' }, 404));
+    const { page, title, link } = await show();
+    expect(title()).toBe('Car');
+    expect(page.textContent).toContain('This car does not exist.');
+    expect(page.textContent).toContain('complaint-4711');
+    expect(page.querySelector('button')).toBeNull();
+    expect(link('Change the car')).toBeUndefined();
+  });
+
+  it('an address that is no number of a car says the same, without a question', async () => {
+    const asked = server();
+    const { page } = await show({ carId: 'my-car' });
+    expect(asked).toHaveLength(0);
+    expect(page.textContent).toContain('This car does not exist.');
+  });
+
+  it('any other failure can be repeated', async () => {
+    server(json({ code: 'SYSTEM_UNAVAILABLE' }, 503), json(car()));
+    const { fixture, page, title } = await show();
+    expect(page.textContent).toContain('not available right now');
+    page.querySelector('button')?.click();
+    await settled(fixture);
+    expect(title()).toBe('Family car');
+  });
+
+  it('shows the car of the address, also when the answer about the one before comes late', async () => {
+    let late = (_answer: Response): void => undefined;
+    server(new Promise<Response>((done) => (late = done)), json(car({ carId: OTHER, name: 'Old van' })));
+    const { fixture, title } = await show({ answered: false });
+    fixture.componentRef.setInput('carId', OTHER);
+    fixture.detectChanges();
+    late(json(car()));
+    await settled(fixture);
+    expect(title()).toBe('Old van');
+  });
+
+  it('says once that the changes are saved, and not about another car', async () => {
+    server(json(car()), json(car({ carId: OTHER })), json(car()));
+    TestBed.configureTestingModule({ providers: [surroundings] });
+    TestBed.inject(Language).choose('en');
+    const router = TestBed.inject(Router);
+    router.resetConfig([{ path: 'cars/:carId', component: CarPage }]);
+    const harness = await RouterTestingHarness.create();
+    const visit = async (carId: string, info?: object) => {
+      await router.navigate(['/cars', carId], { info });
+      await settled(harness.fixture);
+      return (harness.routeNativeElement as HTMLElement).textContent;
+    };
+    expect(await visit(car().carId, { saved: true })).toContain('The changes are saved.');
+    expect(await visit(OTHER)).not.toContain('are saved');
+    expect(await visit(car().carId)).not.toContain('are saved');
+  });
+});
