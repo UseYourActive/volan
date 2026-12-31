@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:12:44.803Z",
+  "at": "2026-12-31T17:13:26.829Z",
   "limit": null,
   "tickets": [
     {
@@ -695,16 +695,6 @@
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
       "since": "2026-12-31T16:58:44.521Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 332,
-      "title": "Take over data from CarDiary, Drivvo or a spreadsheet",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T17:07:30.814Z"
     },
     {
       "repo": "volan",
