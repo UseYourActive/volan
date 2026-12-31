@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T08:07:54.951Z",
+  "at": "2026-12-31T08:12:08.481Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 33,
       "title": "Test the running service with cars",
-      "kind": "pr",
-      "reason": "PR #204 waits for its checks",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run to repair failed checks",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,204,null,null,null,null,null]",
-      "since": "2026-12-31T08:07:11.928Z"
+      "state": "[\"no-free-place\",null,null,204,null,null,null,null,null]",
+      "since": "2026-12-31T08:12:08.481Z"
     },
     {
       "repo": "volan",
@@ -479,10 +479,10 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T08:07:11.928Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T08:12:08.481Z"
     },
     {
       "repo": "volan",
@@ -509,10 +509,10 @@
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T08:07:54.951Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T08:12:08.481Z"
     },
     {
       "repo": "volan",
