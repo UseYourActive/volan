@@ -1,4 +1,5 @@
 // The decisions of cluster.mjs, apart from everything that runs, so that they can be tested.
+import { createHash } from 'node:crypto';
 import { join, resolve } from 'node:path';
 
 /** Where a part stands on this computer: in its folder here, or in its repository next to this one. */
@@ -126,21 +127,75 @@ export function googleOf(text) {
 /** The name of the played provider where Google has its client id. */
 const PLAYED = 'played';
 /**
- * Who plays the provider behind Keycloak, and the secrets it needs. The realm takes them only when it is made, so those that
- * the cluster has stay, and other values in the file are only reported.
+ * Who stands behind Keycloak, and the secrets it needs. The file decides about the provider; every other secret stays as the
+ * cluster has it.
  * @param {Record<string, Record<string, string>>} known secrets of the cluster by name
- * @param {{ id: string, secret: string } | null} google from the file
+ * @param {{ id: string, secret: string } | null} google from the file; without it the provider is played
  * @param {() => string} chance makes a new secret
  */
 export function keycloakSecrets(known, google, chance) {
+  const played = !google;
+  const before = known['sign-in-google'];
   const secrets = {
     'sign-in-db': known['sign-in-db'] ?? { user: 'keycloak', password: chance() },
     'sign-in-invitations': known['sign-in-invitations'] ?? { 'client-secret': chance() },
-    'sign-in-google': known['sign-in-google'] ?? (google ? { 'client-id': google.id, 'client-secret': google.secret } : { 'client-id': PLAYED, 'client-secret': chance() }),
+    'sign-in-google': google ? { 'client-id': google.id, 'client-secret': google.secret } : before?.['client-id'] === PLAYED ? before : { 'client-id': PLAYED, 'client-secret': chance() },
   };
-  const used = secrets['sign-in-google'];
-  const played = used['client-id'] === PLAYED;
-  return { secrets, played, late: google ? used['client-id'] !== google.id || used['client-secret'] !== google.secret : !played };
+  // Without any secret Keycloak has never run here, so it makes its realm with exactly these values
+  return { secrets, played, first: !Object.keys(secrets).some((name) => known[name]) };
+}
+
+/** Stands for the values that Keycloak got, without saying them. */
+export function markOf({ secrets, played }) {
+  const { 'sign-in-google': google, 'sign-in-invitations': invitations } = secrets;
+  return createHash('sha256').update(JSON.stringify([played, google['client-id'], google['client-secret'], invitations['client-secret']])).digest('hex');
+}
+
+/** Whether a Keycloak that is there has to get the values. Without a mark nobody knows what it has: a run before broke off. */
+export const handsOver = (wanted, mark) => !wanted.first && markOf(wanted) !== mark;
+
+/** The Job that makes a temporary administrator, and the secret with its values. Both have this name. */
+export const ADMINISTRATOR = 'sign-in-administrator';
+/**
+ * `kc.sh bootstrap-admin` beside the running Keycloak: the same image, settings and limits of security.
+ * @param {object} deployment `sign-in`, as the cluster has it
+ */
+export function administratorJob({ metadata: { namespace }, spec: { template: { spec } } }) {
+  const [server] = spec.containers;
+  const needed = ['program', 'data', 'tmp']; // not the realm and its start
+  const from = (key) => ({ secretKeyRef: { name: ADMINISTRATOR, key } });
+  return {
+    apiVersion: 'batch/v1', kind: 'Job', metadata: { namespace, name: ADMINISTRATOR },
+    spec: {
+      backoffLimit: 0, activeDeadlineSeconds: 300,
+      ttlSecondsAfterFinished: 300, // for a run that is stopped in the middle; the secret belongs to the Job and goes with it
+      template: {
+        metadata: { labels: { app: ADMINISTRATOR } }, // not "sign-in": the service would send people here
+        spec: {
+          automountServiceAccountToken: false, restartPolicy: 'Never', securityContext: spec.securityContext, initContainers: spec.initContainers,
+          containers: [{
+            name: 'administrator', image: server.image,
+            command: ['/opt/keycloak/bin/kc.sh', 'bootstrap-admin', 'service', '--no-prompt', '--client-id:env=ADMIN_CLIENT_ID', '--client-secret:env=ADMIN_CLIENT_SECRET'],
+            envFrom: server.envFrom,
+            env: [...server.env.filter(({ name }) => name.startsWith('KC_DB_')), { name: 'ADMIN_CLIENT_ID', valueFrom: from('id') }, { name: 'ADMIN_CLIENT_SECRET', valueFrom: from('secret') }],
+            resources: { requests: { cpu: '100m', memory: '512Mi' }, limits: { memory: '512Mi' } },
+            securityContext: server.securityContext,
+            volumeMounts: server.volumeMounts.filter(({ name }) => needed.includes(name)),
+          }],
+          volumes: spec.volumes.filter(({ name }) => needed.includes(name)),
+        },
+      },
+    },
+  };
+}
+
+/** How a Job ended: 'Complete', 'Failed', or undefined while it runs. */
+export const endOf = ({ status }) => (status?.conditions ?? []).find((c) => ['Complete', 'Failed'].includes(c.type) && c.status === 'True')?.type;
+
+/** What `up` says after the values were handed over. @param {string[]} said by values.mjs */
+export function handedOver(said, played) {
+  const who = played ? 'the page that plays Google' : 'Google with the values of .local/google.json';
+  return said.some((line) => line.includes('sign in again')) ? `The provider of the sign-in changed to ${who}, and everybody has to sign in again` : `The sign-in has the values of its provider: ${who}`;
 }
 
 /** Makes the database of Keycloak when it is not there. It can run again and again, also in a cluster that began without Keycloak. */
