@@ -1,16 +1,18 @@
 {
-  "at": "2026-12-31T08:15:36.359Z",
+  "at": "2026-12-31T08:16:16.441Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 33,
       "title": "Test the running service with cars",
-      "kind": "next",
-      "reason": "next: test-writer starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,204,null,null,null,\"test-writer\",\"run\"]",
-      "since": "2026-12-31T08:15:36.359Z"
+      "kind": "running",
+      "reason": "running: test-writer on PR #204",
+      "also": [
+        "PR #204 is being changed"
+      ],
+      "state": "[\"running\",null,null,204,null,null,null,\"test-writer\",null]",
+      "since": "2026-12-31T08:16:16.441Z"
     },
     {
       "repo": "volan",
