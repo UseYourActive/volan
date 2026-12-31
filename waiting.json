@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T07:54:17.502Z",
+  "at": "2026-12-31T07:55:01.142Z",
   "limit": null,
   "tickets": [
     {
@@ -16,11 +16,13 @@
       "repo": "volan",
       "issue": 34,
       "title": "The client begins with the cars",
-      "kind": "next",
-      "reason": "next: designer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,197,null,null,null,\"designer\",\"run\"]",
-      "since": "2026-12-31T07:54:17.502Z"
+      "kind": "running",
+      "reason": "running: designer on PR #197",
+      "also": [
+        "PR #197 is being changed"
+      ],
+      "state": "[\"running\",null,null,197,null,null,null,\"designer\",null]",
+      "since": "2026-12-31T07:55:01.142Z"
     },
     {
       "repo": "volan",
@@ -538,13 +540,13 @@
       "repo": "volan",
       "issue": 159,
       "title": "[deps] jOOQ 3.20.3 to 3.20.21: take the patch releases and correct the pairing rule",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [
         "blocked: waits for the ticket writer to correct it"
       ],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T07:54:17.502Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T07:55:01.142Z"
     },
     {
       "repo": "volan",
