@@ -1,0 +1,9 @@
+package com.volan.garage.bm.paper.entity;
+
+import com.volan.commons.error.ErrorCode;
+
+public enum PaperErrorCode implements ErrorCode {
+  IDEMPOTENCY_KEY_REUSED,
+  PAPER_ENDS_BEFORE_IT_BEGINS,
+  PAPER_NOT_FOUND
+}
