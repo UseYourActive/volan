@@ -1,0 +1,36 @@
+{
+  "role": "ticket-writer",
+  "repo": "volan",
+  "issue": 68,
+  "pr": null,
+  "reason": "blocked",
+  "mode": "tickets",
+  "runId": 53019600985,
+  "attempt": 1,
+  "key": "plan",
+  "startedAt": "2026-12-31T18:46:32.000Z",
+  "finishedAt": "2026-12-31T18:47:45.000Z",
+  "durationMs": 73000,
+  "turns": 8,
+  "modelMs": 54575,
+  "tokens": {
+    "input": 14,
+    "output": 5112,
+    "cacheRead": 256456,
+    "cacheWrite": 38458,
+    "total": 300040
+  },
+  "costUsd": 0.4614169,
+  "model": "claude-opus-5-6",
+  "phasesMs": {
+    "preparation": 6000,
+    "reading": 32287,
+    "changing": 0,
+    "checking": 0,
+    "handingIn": 5133
+  },
+  "failedCommands": 0,
+  "repeatedCommands": 0,
+  "timelineEstimated": false,
+  "result": "done"
+}
