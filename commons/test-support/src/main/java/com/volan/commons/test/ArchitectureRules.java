@@ -18,6 +18,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 import java.time.ZonedDateTime;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -28,8 +29,8 @@ import java.util.function.Predicate;
  *
  * <pre>
  * api.name.vN         ways in: REST and queues
- * bm.feature          the rules: boundary, control, entity
- * integration.system  ways out: boundary, control, entity, exceptions
+ * bm.feature          the rules: boundary (BF), control (BA), entity (BE, DO)
+ * integration.system  ways out: boundary (ESI), control, entity (DO), exceptions
  * web                 technical things around every request
  * generated           made from the contracts and the tables, never by hand
  * </pre>
@@ -118,9 +119,15 @@ public final class ArchitectureRules {
             .as("a Resource repeats @Path, or its own annotations like @Audited are not seen"),
         lives("Resource", "..api..boundary.."),
         lives("Subscriber", "..api..boundary.."),
-        lives("Facade", "..bm..boundary.."),
-        lives("Repository", "..bm..control.."),
-        lives("Gateway", "..integration..boundary.."),
+        lives("BF", "..bm..boundary.."),
+        lives("BA", "..control.."),
+        lives("BE", "..bm..entity.."),
+        lives("DO", "..entity.."),
+        lives("ESI", "..integration..boundary.."),
+        isCalled("..bm..boundary..", "BF"),
+        isCalled("..bm..control..", "BA", "Config", "Mapper"),
+        isCalled("..bm..entity..", "BE", "DO", "Mapper"),
+        isCalled("..integration..boundary..", "ESI"),
         noFields()
             .should()
             .beAnnotatedWith("jakarta.inject.Inject")
@@ -161,6 +168,27 @@ public final class ArchitectureRules {
         .should()
         .resideInAPackage(place)
         .as("a " + suffix + " lives in " + place);
+  }
+
+  /** The name tells the role, so nobody has to open a class to know it. Enums name themselves. */
+  private ArchRule isCalled(final String place, final String... endings) {
+    return classes()
+        .that()
+        .resideInAPackage(place)
+        .and()
+        .areTopLevelClasses()
+        .and()
+        .areNotEnums()
+        .should(
+            new ArchCondition<JavaClass>("end with " + String.join(" or ", endings)) {
+              @Override
+              public void check(final JavaClass c, final ConditionEvents events) {
+                if (isOurs(c) && Arrays.stream(endings).noneMatch(c.getSimpleName()::endsWith)) {
+                  events.add(SimpleConditionEvent.violated(c, c.getName() + " has no role"));
+                }
+              }
+            })
+        .as("a class in " + place + " ends with " + String.join(" or ", endings));
   }
 
   private static ArchRule forbid(final String description, final Predicate<Dependency> bad) {

@@ -33,7 +33,7 @@ aws sqs start-message-move-task --source-arn <address of the dead letter queue>
 sequenceDiagram
   participant C as Customer
   participant R as OrderResource
-  participant F as OrderFacade
+  participant F as OrderBF
   participant P as catalog
   participant D as PostgreSQL
   participant T as events topic

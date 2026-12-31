@@ -7,9 +7,9 @@ import static org.jooq.impl.DSL.multiset;
 import static org.jooq.impl.DSL.noCondition;
 import static org.jooq.impl.DSL.select;
 
-import com.volan.garage.bm.order.entity.Order;
-import com.volan.garage.bm.order.entity.OrderItem;
-import com.volan.garage.bm.order.entity.OrderPage;
+import com.volan.garage.bm.order.entity.OrderBE;
+import com.volan.garage.bm.order.entity.OrderItemBE;
+import com.volan.garage.bm.order.entity.OrderPageDO;
 import com.volan.garage.bm.order.entity.OrderStatus;
 import jakarta.enterprise.context.ApplicationScoped;
 import java.time.ZoneOffset;
@@ -24,21 +24,21 @@ import org.jooq.Record;
 
 /** The queries on t_order and t_order_item. */
 @ApplicationScoped
-public class OrderRepository {
+public class OrderAccessBA {
 
   /** The items come with their order in one question to the database. */
-  private static final Field<List<OrderItem>> ITEMS =
+  private static final Field<List<OrderItemBE>> ITEMS =
       multiset(
               select(T_ORDER_ITEM.SKU, T_ORDER_ITEM.QUANTITY, T_ORDER_ITEM.UNIT_PRICE_CENTS)
                   .from(T_ORDER_ITEM)
                   .where(T_ORDER_ITEM.ORDER_ID.eq(T_ORDER.ORDER_ID))
                   .orderBy(T_ORDER_ITEM.LINE_NO))
           .as("items")
-          .convertFrom(rows -> rows.map(mapping(OrderItem::new)));
+          .convertFrom(rows -> rows.map(mapping(OrderItemBE::new)));
 
   private final DSLContext db;
 
-  public OrderRepository(final DSLContext db) {
+  public OrderAccessBA(final DSLContext db) {
     this.db = db;
   }
 
@@ -47,7 +47,7 @@ public class OrderRepository {
    *
    * @return false when this customer used the key before; then nothing was written
    */
-  public boolean insert(final Order order, final String idempotencyKey) {
+  public boolean insert(final OrderBE order, final String idempotencyKey) {
     final int written =
         db.insertInto(T_ORDER)
             .set(T_ORDER.ORDER_ID, order.id())
@@ -65,7 +65,7 @@ public class OrderRepository {
             IntStream.range(0, order.items().size())
                 .mapToObj(
                     line -> {
-                      final OrderItem item = order.items().get(line);
+                      final OrderItemBE item = order.items().get(line);
                       return db.insertInto(T_ORDER_ITEM)
                           .set(T_ORDER_ITEM.ORDER_ID, order.id())
                           .set(T_ORDER_ITEM.LINE_NO, line)
@@ -78,17 +78,17 @@ public class OrderRepository {
     return true;
   }
 
-  public Optional<Order> find(final UUID orderId) {
+  public Optional<OrderBE> find(final UUID orderId) {
     return findOne(T_ORDER.ORDER_ID.eq(orderId));
   }
 
-  public Optional<Order> findByKey(final String customerId, final String idempotencyKey) {
+  public Optional<OrderBE> findByKey(final String customerId, final String idempotencyKey) {
     return findOne(
         T_ORDER.CUSTOMER_ID.eq(customerId).and(T_ORDER.IDEMPOTENCY_KEY.eq(idempotencyKey)));
   }
 
   /** Nobody else can change the order until the transaction ends. */
-  public Optional<Order> findForChange(final UUID orderId) {
+  public Optional<OrderBE> findForChange(final UUID orderId) {
     db.selectOne().from(T_ORDER).where(T_ORDER.ORDER_ID.eq(orderId)).forUpdate().execute();
     return find(orderId);
   }
@@ -101,7 +101,7 @@ public class OrderRepository {
   }
 
   /** Newest first. One row more than asked for tells whether there is a next page. */
-  public OrderPage findPage(final String customerId, final Long after, final int size) {
+  public OrderPageDO findPage(final String customerId, final Long after, final int size) {
     final var rows =
         db.select(T_ORDER.fields())
             .select(ITEMS)
@@ -112,21 +112,21 @@ public class OrderRepository {
             .limit(size + 1)
             .fetch();
     final var page = rows.subList(0, Math.min(size, rows.size()));
-    return new OrderPage(
-        page.stream().map(OrderRepository::toOrder).toList(),
+    return new OrderPageDO(
+        page.stream().map(OrderAccessBA::toOrder).toList(),
         rows.size() > size ? page.getLast().get(T_ORDER.POSITION) : null);
   }
 
-  private Optional<Order> findOne(final Condition condition) {
+  private Optional<OrderBE> findOne(final Condition condition) {
     return db.select(T_ORDER.fields())
         .select(ITEMS)
         .from(T_ORDER)
         .where(condition)
-        .fetchOptional(OrderRepository::toOrder);
+        .fetchOptional(OrderAccessBA::toOrder);
   }
 
-  private static Order toOrder(final Record row) {
-    return new Order(
+  private static OrderBE toOrder(final Record row) {
+    return new OrderBE(
         row.get(T_ORDER.ORDER_ID),
         row.get(T_ORDER.CUSTOMER_ID),
         OrderStatus.valueOf(row.get(T_ORDER.STATUS)),

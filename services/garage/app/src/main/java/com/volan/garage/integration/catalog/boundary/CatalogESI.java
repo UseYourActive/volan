@@ -26,14 +26,14 @@ import org.eclipse.microprofile.rest.client.inject.RestClient;
  * </pre>
  */
 @ApplicationScoped
-public class CatalogGateway {
+public class CatalogESI {
 
   private static final String SYSTEM = "catalog";
   private static final int NOT_FOUND = 404;
 
   private final CatalogClient client;
 
-  public CatalogGateway(@RestClient final CatalogClient client) {
+  public CatalogESI(@RestClient final CatalogClient client) {
     this.client = client;
   }
 

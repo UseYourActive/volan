@@ -5,7 +5,7 @@ Open this when a ticket adds or changes a rule, a calculation or a state: a pric
 ## Steps
 
 1. Find the rule in `docs/requirements.md` and note its number. A rule that is not there yet is added in the same pull request.
-2. Find its place. A rule about one order is a method of `Order`; a calculation without outside systems is a class like `OrderPricing`; a rule that needs the database is in `control`.
+2. Find its place. A rule about one order is a method of `OrderBE`; a calculation without outside systems is a class like `OrderPricingBA`; a rule that needs the database is a `BA` in `control` too. What the endings mean: [structure](../../../../docs/blueprint/rules/structure.md).
 3. A new state is a value of `OrderStatus` with the changes it allows. Look at every `switch` and every query that names states.
 4. A number that somebody may want to change belongs into the settings (`OrdersConfig`), for every environment.
 5. Tests without a server: the rule is broken, the rule is kept, and exactly at the edge. For a calculation also one with random values that must always hold.

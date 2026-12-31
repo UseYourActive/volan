@@ -8,7 +8,7 @@ Open this when a ticket adds or changes a table, a column or stored data. Follow
 2. Never change a script that is on `main`. Every database that ran it would refuse to start; a repair is a further script.
 3. The old version of the service still runs while the new script is applied. So renaming takes three releases: add the new column and write both, move the data, remove the old one.
 4. A change of a large table must not lock it: a new column without a computed value, an index `CONCURRENTLY` in a script of its own.
-5. The classes for queries are generated from the scripts in the build, so the compiler shows every place that no longer fits. Queries belong into the `control` part, such as `OrderRepository`.
+5. The classes for queries are generated from the scripts in the build, so the compiler shows every place that no longer fits. Queries belong into the `control` part, such as `OrderAccessBA`.
 6. Test with the real database: write and read back, and for a rule of the table also the case it refuses.
 7. New personal data: say in `docs/requirements.md` why it is kept and when it is deleted.
 
