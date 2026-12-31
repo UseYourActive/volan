@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T21:36:50.942Z",
+  "at": "2026-12-31T21:37:59.376Z",
   "limit": null,
   "tickets": [
     {
@@ -7,10 +7,10 @@
       "issue": 45,
       "title": "What ends next, over all cars",
       "kind": "pr",
-      "reason": "PR #415 is approved and waits to be merged; 8 tickets wait for its files",
+      "reason": "PR #415 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,415,null,null,null,null,null]",
-      "since": "2026-12-31T21:36:50.942Z"
+      "state": "[\"pr\",\"checks\",null,415,null,null,null,null,null]",
+      "since": "2026-12-31T21:37:59.376Z"
     },
     {
       "repo": "volan",
@@ -886,11 +886,11 @@
       "repo": "volan",
       "issue": 419,
       "title": "Reading a CSV file skips separators it does not have, so the test with 5 MB of quotes is reliable",
-      "kind": "pr",
-      "reason": "PR #420 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,420,null,null,null,null,null]",
-      "since": "2026-12-31T21:26:44.857Z"
+      "state": "[\"next\",null,null,420,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T21:37:59.376Z"
     }
   ]
 }
