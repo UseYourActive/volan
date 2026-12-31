@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:01:15.857Z",
+  "at": "2026-12-31T04:03:20.622Z",
   "limit": null,
   "tickets": [
     {
@@ -278,11 +278,11 @@
       "repo": "volan",
       "issue": 65,
       "title": "CodeQL also reads the code of the app",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T03:59:36.907Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T04:03:20.622Z"
     },
     {
       "repo": "volan",
@@ -518,11 +518,11 @@
       "repo": "volan",
       "issue": 94,
       "title": "[deps] Keep @types/node at 24 in web while Node 24.15 is supported",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #156 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T04:01:15.857Z"
+      "state": "[\"pr\",\"checks\",null,156,null,null,null,null,null]",
+      "since": "2026-12-31T04:03:20.622Z"
     },
     {
       "repo": "volan",
@@ -581,30 +581,30 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "same-file",
-      "reason": "same file as PR #148: `tools/local/cluster.mjs`",
+      "reason": "same file as PR #156: `.github/dependabot.yml`",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",148,null,null,null,null,null]",
-      "since": "2026-12-31T03:10:33.292Z"
+      "state": "[\"same-file\",null,\".github/dependabot.yml\",156,null,null,null,null,null]",
+      "since": "2026-12-31T04:03:20.622Z"
     },
     {
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "same-file",
-      "reason": "same file as ticket #94: `agents/held-updates.json`",
+      "reason": "same file as PR #156: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,94,null,null,null,null]",
-      "since": "2026-12-31T03:54:31.438Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",156,null,null,null,null,null]",
+      "since": "2026-12-31T04:03:20.622Z"
     },
     {
       "repo": "volan",
       "issue": 135,
       "title": "[deps] Keep jOOQ at 3.20.3 until quarkus-jooq moves (update to 3.20.21)",
       "kind": "same-file",
-      "reason": "same file as ticket #94: `agents/held-updates.json`",
+      "reason": "same file as PR #156: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,94,null,null,null,null]",
-      "since": "2026-12-31T03:54:31.438Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",156,null,null,null,null,null]",
+      "since": "2026-12-31T04:03:20.622Z"
     },
     {
       "repo": "volan",
@@ -661,10 +661,10 @@
       "issue": 147,
       "title": "[deps] Keep jOOQ at 3.20.3, the version quarkus-jooq 2.2.0 is paired with",
       "kind": "same-file",
-      "reason": "same file as ticket #94: `agents/held-updates.json`",
+      "reason": "same file as PR #156: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,94,null,null,null,null]",
-      "since": "2026-12-31T03:54:31.438Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",156,null,null,null,null,null]",
+      "since": "2026-12-31T04:03:20.622Z"
     },
     {
       "repo": "volan",
