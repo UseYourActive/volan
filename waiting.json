@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T05:35:01.558Z",
+  "at": "2026-12-31T05:35:57.473Z",
   "limit": null,
   "tickets": [
     {
@@ -249,7 +249,6 @@
       "kind": "next",
       "reason": "next: code-reviewer starts for a review",
       "also": [
-        "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
       "state": "[\"next\",null,null,157,null,null,null,\"code-reviewer\",\"run\"]",
@@ -591,13 +590,11 @@
       "repo": "volan",
       "issue": 146,
       "title": "Only the job that needs everything saves the Maven cache",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #176",
-      "also": [
-        "PR #176 is being changed"
-      ],
-      "state": "[\"running\",null,null,176,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T05:31:47.717Z"
+      "kind": "pr",
+      "reason": "PR #176 is approved and waits to be merged; 3 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,176,null,null,null,null,null]",
+      "since": "2026-12-31T05:35:57.473Z"
     },
     {
       "repo": "volan",
