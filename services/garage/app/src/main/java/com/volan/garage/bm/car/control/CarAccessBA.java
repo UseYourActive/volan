@@ -8,6 +8,8 @@ import com.volan.garage.bm.car.entity.CarDetailsDO;
 import com.volan.garage.bm.car.entity.CarPageDO;
 import com.volan.garage.bm.car.entity.Fuel;
 import jakarta.enterprise.context.ApplicationScoped;
+import java.time.Instant;
+import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.HashMap;
 import java.util.Map;
@@ -66,14 +68,21 @@ public class CarAccessBA {
   }
 
   public void update(final CarBE car) {
-    db.update(T_CAR).set(columns(car.details())).where(isOf(car.id(), car.ownerId())).execute();
+    final Instant archivedAt = car.archivedAt();
+    db.update(T_CAR)
+        .set(columns(car.details()))
+        .set(T_CAR.ARCHIVED_AT, archivedAt == null ? null : archivedAt.atOffset(ZoneOffset.UTC))
+        .where(isOf(car.id(), car.ownerId()))
+        .execute();
   }
 
   /** Newest first. One row more than asked for tells whether there is a next page. */
-  public CarPageDO findPage(final String ownerId, final Long after, final int size) {
+  public CarPageDO findPage(
+      final String ownerId, final boolean archived, final Long after, final int size) {
     final var rows =
         db.selectFrom(T_CAR)
             .where(T_CAR.OWNER_ID.eq(ownerId))
+            .and(archived ? T_CAR.ARCHIVED_AT.isNotNull() : T_CAR.ARCHIVED_AT.isNull())
             .and(after == null ? noCondition() : T_CAR.POSITION.lt(after))
             .orderBy(T_CAR.POSITION.desc())
             .limit(size + 1)
@@ -103,6 +112,7 @@ public class CarAccessBA {
 
   private static CarBE toCar(final Record row) {
     final String fuel = row.get(T_CAR.FUEL);
+    final OffsetDateTime archivedAt = row.get(T_CAR.ARCHIVED_AT);
     return new CarBE(
         row.get(T_CAR.CAR_ID),
         row.get(T_CAR.OWNER_ID),
@@ -113,6 +123,7 @@ public class CarAccessBA {
             row.get(T_CAR.MODEL),
             row.get(T_CAR.MODEL_YEAR),
             fuel == null ? null : Fuel.valueOf(fuel)),
-        row.get(T_CAR.CREATED_AT).toInstant());
+        row.get(T_CAR.CREATED_AT).toInstant(),
+        archivedAt == null ? null : archivedAt.toInstant());
   }
 }

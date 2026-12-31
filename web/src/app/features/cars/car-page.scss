@@ -15,7 +15,7 @@ h1 {
 }
 
 /* It is there before it says something, or a screen reader stays silent; until then it takes no room */
-.saved {
+.done {
   margin: 0;
 
   &:not(:empty) {

@@ -41,6 +41,17 @@ export function played(realm, address, inside) {
 /** What somebody reads on a page: without what is different each time. */
 export const wordsOf = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
+/** The parts of an error page of Keycloak that somebody reads, its language, and where its link leads. */
+export function errorPageOf(html) {
+  const part = (pattern) => pattern.exec(html)?.[1];
+  const words = (pattern) => { const found = part(pattern); return found && wordsOf(found); };
+  return {
+    lang: part(/<html[^>]*\slang="([^"]*)"/), title: words(/<h1[^>]*id="kc-page-title"[^>]*>([\s\S]*?)<\/h1>/),
+    text: words(/id="kc-error-message">\s*<p[^>]*>([\s\S]*?)<\/p>/), link: words(/<a id="backToApplication"[^>]*>([\s\S]*?)<\/a>/),
+    to: part(/<a id="backToApplication" href="([^"]*)"/)?.replaceAll('&amp;', '&'),
+  };
+}
+
 /** What a token says. Whether its signature is right is another question. */
 export const claimsOf = (token) => JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString('utf8'));
 
@@ -171,12 +182,18 @@ async function main() {
     return `${realm}/protocol/openid-connect/auth?${new URLSearchParams(Object.entries(all).filter(([, v]) => v !== null))}`;
   };
 
+  /** Where the client shows that the sign-in ended without an answer. */
+  const ended = `${back}?error=sign_in_ended`;
+  /** What the realm file says in a language; the title in English is Keycloak's own. */
+  const textsIn = (lang) => ({ errorTitle: 'We are sorry...', ...JSON.parse(readFileSync(`${base}realm-volan.json`, 'utf8')).localizationTexts[lang] });
+
   /** Goes through the pages as a browser: ends at the address of the client, or at a page that leads nowhere. */
-  async function browse(url, cookies = jar(), person = 'anna') {
+  async function browse(url, cookies = jar(), person = 'anna', atGoogle = (to) => `${to}&person=${person}`) {
     for (let step = 0; step < 15; step++) {
       const { pathname, origin } = new URL(url);
       assert.ok([address, google].includes(origin), `leads to ${origin}`);
-      if (origin === google) url += `&person=${person}`; // chosen on the page of the played Google
+      if (origin === google) url = atGoogle(url); // what somebody does on the page of the played Google
+      if (new URL(url).origin !== origin) continue; // went back without an answer of Google
       const answer = await call(url, { headers: origin === address ? { cookie: cookies.header(pathname) } : {} });
       if (origin === address) cookies.take(answer.headers);
       const to = answer.headers.get('location');
@@ -413,6 +430,44 @@ async function main() {
       assert.equal((await turnedAway('sam')).words, refusal.words);
       assert.ok(!(await people()).some((p) => p.email === 'sam@example.com'), 'nothing is kept of somebody who never came');
       assert.equal(invite('remove', 'nobody@example.com').status, 1);
+    });
+    await check('every refusal says the same in the language that was asked for, and has a link back to the client', async () => {
+      const own = jar();
+      invited('add', 'ben@example.com');
+      await signIn(own, 'ben');
+      invited('remove', 'ben@example.com');
+      for (const lang of ['bg', 'en']) { // one after the other in the same browser: the second is not the one from before
+        const texts = textsIn(lang);
+        const expected = { lang, title: texts.errorTitle, text: texts.accountDisabledMessage, link: texts.backToApplication, to: ended };
+        const pages = [];
+        for (const [person, status] of [['sam', 401], ['ben', 400], ['eva', 502]]) { // not invited, blocked, address not confirmed
+          const { page } = await browse(question(secret() + secret(), { ui_locales: lang }), person === 'ben' ? own : jar(), person);
+          assert.equal(page?.status, status, person);
+          assert.deepEqual(errorPageOf(page.text), expected, `${person}, ${lang}`);
+          pages.push(wordsOf(page.text));
+        }
+        assert.equal(new Set(pages).size, 1, `${lang}: ${pages.join(' | ')}`);
+      }
+    });
+    await check('the wish to choose an account reaches the provider, and whoever cancels there finds the same link and no talk of invitations', async () => {
+      const own = jar();
+      for (const lang of ['bg', 'en']) {
+        const asked = [];
+        const cancel = (url) => {
+          const { searchParams } = new URL(url);
+          asked.push(searchParams.get('prompt'));
+          assert.equal(searchParams.get('redirect_uri'), `${realm}/broker/google/endpoint`);
+          return `${searchParams.get('redirect_uri')}?${new URLSearchParams({ error: 'access_denied', state: searchParams.get('state') })}`;
+        };
+        const { page } = await browse(question(secret() + secret(), { ui_locales: lang, prompt: 'select_account' }), own, undefined, cancel);
+        assert.deepEqual(asked, ['select_account']);
+        assert.equal(page?.status, 400);
+        const texts = textsIn(lang);
+        assert.deepEqual(errorPageOf(page.text), {
+          lang, title: texts.errorTitle, text: texts['access-denied-when-idp-auth'].replace('{0}', 'Google'), link: texts.backToApplication, to: ended,
+        });
+        assert.doesNotMatch(wordsOf(page.text), /invite|покан/i);
+      }
     });
     await check('no address of anybody is in the log of Keycloak', () => assert.doesNotMatch(log(), /@example\.com/i));
     await check('the command for invitations can do nothing but look after people', async () => {

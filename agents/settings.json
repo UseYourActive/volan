@@ -9,7 +9,7 @@
     "test-data": { "ci-ok": 10 },
     "business-service": { "ci-ok": 15, "build / test": 8, "build / outside": 12 },
     "web": { "ci-ok": 12 },
-    "project": { "ci-ok": 18, "build-android / app": 10 }
+    "project": { "ci-ok": 18, "build-android / app": 10, "build-android / emulator": 12 }
   },
   "scorecardAccepted": {
     "CodeReviewID": "Agents review and merge; an approval by a person is not required.",
@@ -18,7 +18,7 @@
     "ContributorsID": "Counts the organisations of the contributors.",
     "CIIBestPracticesID": "A self-assessment on another site that only the owner can fill in.",
     "FuzzingID": "Property and mutation tests are used instead.",
-    "SignedReleasesID": "Images carry a proof of origin that GitHub checks, not a signature file."
+    "SignedReleasesID": "Images and the app carry a proof of origin that GitHub checks, not a signature file."
   },
   "longTerm": [
     { "name": "Java", "product": "eclipse-temurin", "where": [{ "file": "parent/pom.xml", "pattern": "<maven.compiler.release>(\\d+)<" }] },

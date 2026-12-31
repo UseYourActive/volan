@@ -72,7 +72,19 @@ public final class CarSteps {
     return who.contentType(ContentType.JSON).body(car).put(CARS + "/" + carId).then();
   }
 
+  public static ValidatableResponse archive(final RequestSpecification who, final Object carId) {
+    return who.put(CARS + "/" + carId + "/archive").then();
+  }
+
+  public static ValidatableResponse restore(final RequestSpecification who, final Object carId) {
+    return who.delete(CARS + "/" + carId + "/archive").then();
+  }
+
   public static ValidatableResponse list(final RequestSpecification who) {
     return who.get(CARS).then().statusCode(200);
+  }
+
+  public static ValidatableResponse listArchived(final RequestSpecification who) {
+    return who.get(CARS + "?archived=true").then().statusCode(200);
   }
 }

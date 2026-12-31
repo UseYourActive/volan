@@ -18,5 +18,5 @@ Run the commands in the folder `gitops`. Large and small letters make no differe
 
 - "The secret sign-in-invitations is not in the local cluster": Volan does not run, or runs with the played sign-in
 - "The sign-in does not let this command in": Keycloak was started for the first time without this secret or with another one. It reads the secret only [when it makes its realm](../../gitops/docs/decisions/0003-the-realm-is-made-at-the-first-start.md)
-- The person reads "You cannot get into Volan with this account": the page never says why. Compare the address with `list`, letter by letter; for Google `anna.b@gmail.com` and `annab@gmail.com` are one account, for Volan they are two addresses
+- The person reads "You cannot get into Volan with this account": the page never says why. Compare the address with `list`, letter by letter; for Google `anna.b@gmail.com` and `annab@gmail.com` are one account, for Volan they are two addresses. When it was only the wrong account, "Back to Volan" on that page and then "Choose another account" let the person take the right one
 - For another Keycloak than the one of the laptop, set `SIGN_IN_ADDRESS` and `INVITE_CLIENT_SECRET`

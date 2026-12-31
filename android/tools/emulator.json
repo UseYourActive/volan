@@ -1,0 +1,5 @@
+{
+  "image": "system-images;android-37.2;default;x86_64",
+  "device": "medium_phone",
+  "startMinutes": 4
+}

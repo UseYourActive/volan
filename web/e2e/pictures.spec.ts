@@ -13,6 +13,13 @@ test('pictures of every page', async ({ page }, info) => {
   await page.goto('/app/signed-in?error=access_denied');
   await expect(page.getByRole('button', { name: 'Choose another account' })).toBeVisible();
   await take('refused');
+  await page.goto('/app/signed-in?error=sign_in_ended');
+  await expect(page.getByText('You were not signed in.')).toBeVisible();
+  await take('sign-in-ended');
+  await page.getByLabel('Language').selectOption('Български');
+  await expect(page.getByText('Не влязохте във Volan.')).toBeVisible();
+  await take('sign-in-ended-bg');
+  await page.getByLabel('Език').selectOption('English');
   await signIn(page, 'Anna');
   await expect(page.getByText('20 orders')).toBeVisible();
   await take('orders');
@@ -88,6 +95,31 @@ test('pictures of one car and its form', async ({ page }, info) => {
   await page.getByRole('button', { name: 'Запази промените' }).click();
   await expect(page.getByText(/Напишете година/)).toBeVisible();
   await take('edit-car-wrong-bg');
+});
+
+test('pictures of an archived car', async ({ page }, info) => {
+  const take = (name: string) =>
+    page.screenshot({ path: `test-results/pictures/${name}-${info.project.name}.png`, animations: 'disabled' });
+  await signIn(page, 'Ben', 'cars/new');
+  await page.getByLabel('Name').fill('Sold car');
+  await page.getByLabel('Number plate').fill('TEST 003');
+  await page.getByRole('button', { name: 'Add the car' }).click();
+  await page.getByRole('link', { name: 'Sold car' }).first().click();
+  await page.getByRole('button', { name: 'Archive the car' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await take('archive-question');
+  await page.getByRole('dialog').getByRole('button', { name: 'Archive the car' }).click();
+  await expect(page.getByRole('button', { name: 'Bring back' })).toBeVisible();
+  await take('car-archived');
+  await page.goto(`${page.url()}/edit`);
+  await expect(page.getByRole('button', { name: 'Bring back' })).toBeVisible();
+  await take('edit-car-archived');
+  await page.getByRole('button', { name: 'Bring back' }).click();
+  await expect(page.getByLabel('Name')).toBeVisible();
+  await take('edit-car-back');
+  await page.goto('/app/cars/archived');
+  await expect(page.getByRole('heading', { name: 'Archived cars' })).toBeVisible();
+  await take('cars-archived');
 });
 
 test('a picture of a car that does not exist', async ({ page }, info) => {

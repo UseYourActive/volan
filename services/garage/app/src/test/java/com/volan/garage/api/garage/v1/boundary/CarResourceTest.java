@@ -3,12 +3,16 @@ package com.volan.garage.api.garage.v1.boundary;
 import static com.volan.garage.testing.CarSteps.CARS;
 import static com.volan.garage.testing.CarSteps.add;
 import static com.volan.garage.testing.CarSteps.addedCar;
+import static com.volan.garage.testing.CarSteps.archive;
 import static com.volan.garage.testing.CarSteps.change;
 import static com.volan.garage.testing.CarSteps.list;
+import static com.volan.garage.testing.CarSteps.listArchived;
 import static com.volan.garage.testing.CarSteps.member;
 import static com.volan.garage.testing.CarSteps.open;
+import static com.volan.garage.testing.CarSteps.restore;
 import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.endsWith;
@@ -19,7 +23,10 @@ import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.DynamicTest.dynamicTest;
 
+import com.volan.commons.error.ConflictException;
+import com.volan.commons.error.NotFoundException;
 import com.volan.commons.test.TestIdentity;
+import com.volan.garage.bm.car.boundary.CarBF;
 import com.volan.garage.testing.CatalogStandIn;
 import com.volan.garage.testing.Database;
 import com.volan.testdata.NewCar;
@@ -68,6 +75,7 @@ class CarResourceTest {
           "fuel", "DIESEL");
 
   @Inject Database database;
+  @Inject CarBF cars;
 
   @BeforeEach
   void startFresh() {
@@ -357,10 +365,151 @@ class CarResourceTest {
     for (final Object car : List.of(hers, UUID.randomUUID())) {
       open(member("boris"), car).statusCode(404).body("code", is("CAR_NOT_FOUND"));
       change(member("boris"), car, FULL).statusCode(404).body("code", is("CAR_NOT_FOUND"));
+      archive(member("boris"), car).statusCode(404).body("code", is("CAR_NOT_FOUND"));
+      restore(member("boris"), car).statusCode(404).body("code", is("CAR_NOT_FOUND"));
     }
 
     assertThat(database.cars()).isEqualTo(before);
     assertThat(database.events(hers)).containsExactly("CarAdded");
+  }
+
+  @Test
+  void aForeignArchivedCarLooksLikeNoCarAndStaysArchived() {
+    final String hers = addedCar("anna", "click-0001");
+    archive(member("anna"), hers).statusCode(200);
+    final List<Map<String, Object>> before = database.cars();
+
+    archive(member("boris"), hers).statusCode(404).body("code", is("CAR_NOT_FOUND"));
+    restore(member("boris"), hers).statusCode(404).body("code", is("CAR_NOT_FOUND"));
+    change(member("boris"), hers, FULL).statusCode(404).body("code", is("CAR_NOT_FOUND"));
+    listArchived(member("boris")).body("cars", empty());
+
+    assertThat(database.cars()).isEqualTo(before);
+    assertThat(database.events(hers)).containsExactly("CarAdded", "CarArchived");
+  }
+
+  @Test
+  void anArchivedCarLeavesTheListUntilItIsBroughtBack() {
+    final String sold = addedCar("anna", "click-0001");
+    final String used = addedCar("anna", "click-0002");
+    final Map<String, Object> before = open(member("anna"), sold).extract().path("$");
+
+    final Map<String, Object> archived =
+        archive(member("anna"), sold).statusCode(200).extract().path("$");
+
+    final Map<String, Object> expected = new HashMap<>(before);
+    expected.put("archivedAt", NEW_YEARS_EVE.toString());
+    assertThat(archived).isEqualTo(expected);
+    assertThat(open(member("anna"), sold).extract().<Map<String, Object>>path("$"))
+        .isEqualTo(expected);
+    list(member("anna")).body("cars.carId", contains(used));
+    listArchived(member("anna")).body("cars.carId", contains(sold));
+
+    restore(member("anna"), sold).statusCode(204);
+
+    list(member("anna")).body("cars.carId", contains(used, sold));
+    listArchived(member("anna")).body("cars", empty());
+    assertThat(open(member("anna"), sold).extract().<Map<String, Object>>path("$"))
+        .isEqualTo(before);
+    change(member("anna"), sold, FULL).statusCode(200);
+  }
+
+  @Test
+  void archivingAndBringingBackTwiceIsLikeOnce() {
+    final String car = addedCar("anna", "click-0001");
+    restore(member("anna"), car).statusCode(204);
+    assertThat(database.events(car)).containsExactly("CarAdded");
+
+    final String first = archive(member("anna"), car).statusCode(200).extract().asString();
+    stopTheClockAt(NEW_YEARS_EVE.plusSeconds(60));
+    final String second = archive(member("anna"), car).statusCode(200).extract().asString();
+
+    assertThat(second).isEqualTo(first);
+    assertThat(database.events(car)).containsExactly("CarAdded", "CarArchived");
+
+    restore(member("anna"), car).statusCode(204);
+    restore(member("anna"), car).statusCode(204);
+
+    assertThat(database.events(car)).containsExactly("CarAdded", "CarArchived", "CarRestored");
+    assertThat(database.payloads(car).stream().map(p -> JsonPath.from(p).getMap("$")).distinct())
+        .containsExactly(Map.of("carId", car, "ownerId", "anna"));
+  }
+
+  @Test
+  void archivingTenTimesAtTheSameMomentIsOneEvent() throws InterruptedException {
+    final String car = addedCar("anna", "click-0001");
+    final CountDownLatch start = new CountDownLatch(1);
+    try (ExecutorService people = Executors.newFixedThreadPool(10)) {
+      final List<CompletableFuture<Void>> clicks =
+          IntStream.range(0, 10)
+              .mapToObj(
+                  _ ->
+                      CompletableFuture.runAsync(
+                          () -> {
+                            await(start);
+                            archive(member("anna"), car).statusCode(200);
+                          },
+                          people))
+              .toList();
+      start.countDown();
+      clicks.forEach(CompletableFuture::join);
+    }
+    assertThat(database.events(car)).containsExactly("CarAdded", "CarArchived");
+  }
+
+  @Test
+  void anArchivedCarIsNotChanged() {
+    final String car = addedCar("anna", "click-0001");
+    archive(member("anna"), car).statusCode(200);
+    final List<Map<String, Object>> before = database.cars();
+
+    // The second one is what the car already says
+    for (final Map<String, Object> details :
+        List.of(FULL, Map.<String, Object>of("name", "Family car", "plate", "TEST 001"))) {
+      change(member("anna"), car, details).statusCode(409).body("code", is("CAR_ARCHIVED"));
+    }
+
+    assertThat(database.cars()).isEqualTo(before);
+    assertThat(database.events(car)).containsExactly("CarAdded", "CarArchived");
+  }
+
+  @Test
+  void otherFeaturesLearnWhetherACarMayBeChanged() {
+    final UUID car = UUID.fromString(addedCar("anna", "click-0001"));
+    assertThat(cars.getForChange(car, "anna").id()).isEqualTo(car);
+    assertThatThrownBy(() -> cars.getForChange(car, "boris")).isInstanceOf(NotFoundException.class);
+
+    archive(member("anna"), car).statusCode(200);
+
+    assertThatThrownBy(() -> cars.getForChange(car, "anna")).isInstanceOf(ConflictException.class);
+    assertThatThrownBy(() -> cars.getForChange(car, "boris")).isInstanceOf(NotFoundException.class);
+  }
+
+  @Test
+  void archivedCarsComeInPagesOfTheirOwn() {
+    final String first = addedCar("anna", "click-0001");
+    final String used = addedCar("anna", "click-0002");
+    final String third = addedCar("anna", "click-0003");
+    archive(member("anna"), first).statusCode(200);
+    archive(member("anna"), third).statusCode(200);
+
+    final Number next =
+        member("anna")
+            .get(CARS + "?archived=true&size=1")
+            .then()
+            .body("cars.carId", contains(third))
+            .extract()
+            .path("nextAfter");
+    member("anna")
+        .get(CARS + "?archived=true&size=1&after=" + next)
+        .then()
+        .body("cars.carId", contains(first))
+        .body("$", not(hasKey("nextAfter")));
+    member("anna")
+        .get(CARS + "?archived=false&size=1")
+        .then()
+        .body("cars.carId", contains(used))
+        .body("$", not(hasKey("nextAfter")));
   }
 
   @Test
@@ -516,6 +665,8 @@ class CarResourceTest {
     final String car = addedCar("anna", "click-0001");
     open(given(), car).statusCode(401);
     change(given(), car, FULL).statusCode(401);
+    archive(given(), car).statusCode(401);
+    restore(given(), car).statusCode(401);
   }
 
   @ParameterizedTest
@@ -528,6 +679,8 @@ class CarResourceTest {
     add(given().auth().oauth2(token), "click-0001", "Family car", null).statusCode(403);
     open(given().auth().oauth2(token), car).statusCode(403);
     change(given().auth().oauth2(token), car, FULL).statusCode(403);
+    archive(given().auth().oauth2(token), car).statusCode(403);
+    restore(given().auth().oauth2(token), car).statusCode(403);
     assertThat(database.count("t_car")).isZero();
   }
 }

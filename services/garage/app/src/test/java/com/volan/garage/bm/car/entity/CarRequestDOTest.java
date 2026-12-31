@@ -49,6 +49,6 @@ class CarRequestDOTest {
       final String fuel) {
     final var details = new CarDetailsDO(name, plate, make, model, year, Fuel.valueOf(fuel));
     return new CarRequestDO("anna", "click-0001", details)
-        .asksFor(new CarBE(UUID.randomUUID(), "anna", FULL, Instant.EPOCH));
+        .asksFor(new CarBE(UUID.randomUUID(), "anna", FULL, Instant.EPOCH, null));
   }
 }

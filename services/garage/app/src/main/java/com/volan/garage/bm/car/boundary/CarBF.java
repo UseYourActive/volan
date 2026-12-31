@@ -33,7 +33,30 @@ public class CarBF {
     return access.find(carId, ownerId).orElseThrow(() -> CarChangesBA.notFound(carId));
   }
 
-  public CarPageDO list(final String ownerId, final Long after, final int size) {
-    return access.findPage(ownerId, after, size);
+  public CarBE archive(final UUID carId, final String ownerId) {
+    return changes.archive(carId, ownerId);
+  }
+
+  public void restore(final UUID carId, final String ownerId) {
+    changes.restore(carId, ownerId);
+  }
+
+  /**
+   * For features that change something of a car, such as its papers. Called in their transaction,
+   * it keeps the car from being archived until that ends.
+   *
+   * @throws com.volan.commons.error.NotFoundException when this person has no such car
+   * @throws com.volan.commons.error.ConflictException when it is archived
+   */
+  public CarBE getForChange(final UUID carId, final String ownerId) {
+    return changes.getForChange(carId, ownerId);
+  }
+
+  /**
+   * @param archived only the archived ones, or only those in use
+   */
+  public CarPageDO list(
+      final String ownerId, final boolean archived, final Long after, final int size) {
+    return access.findPage(ownerId, archived, after, size);
   }
 }

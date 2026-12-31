@@ -8,12 +8,12 @@ spec:
   project: services
   source:
     repoURL: https://github.com/UseYourActive/volan
-    targetRevision: eea2d48afbe7329f0513eb22593c6dae13a8a259
+    targetRevision: 6b057588157bc7d8ea04eb7ce6a6de25cfa5ed52
     path: services/garage/assembly-kubernetes/overlays/test
     kustomize:
       images:
-        - app=ghcr.io/useyouractive/volan-garage:eea2d48afbe7329f0513eb22593c6dae13a8a259@sha256:6947e4706ca98f1789a25bf06c166aee6dab65745c7be3b0f32fb799f99bdc2c
-        - db-migration=ghcr.io/useyouractive/volan-garage-db-migration:eea2d48afbe7329f0513eb22593c6dae13a8a259@sha256:1f5461c70d0232bd2adf2236b316ce25c8ed8fc2c226ae9538b5b09fe83ae0ca
+        - app=ghcr.io/useyouractive/volan-garage:6b057588157bc7d8ea04eb7ce6a6de25cfa5ed52@sha256:0b193b52d67ccaf584cf29ec194ea191e7aae73592c7a565e8dcd5f06a0cef79
+        - db-migration=ghcr.io/useyouractive/volan-garage-db-migration:6b057588157bc7d8ea04eb7ce6a6de25cfa5ed52@sha256:1006d8a25243eb72908826b100e740b0bb800fd9bde056445852a4a0cb2d97dd
   destination: { server: "https://kubernetes.default.svc", namespace: volan-test }
   syncPolicy:
     automated: { prune: true, selfHeal: true }
