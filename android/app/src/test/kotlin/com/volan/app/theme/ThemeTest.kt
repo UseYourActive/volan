@@ -40,9 +40,11 @@ class ThemeTest {
     @Test
     fun textCanBeReadOnItsBackground() {
         for ((mode, roles) in mapOf("light" to light, "dark" to dark)) {
-            for ((text, background) in PAIRS) {
-                val contrast = contrast(roles.getValue(text), roles.getValue(background))
-                assertTrue("$mode: $text on $background has only $contrast:1", contrast >= LEAST_CONTRAST)
+            for ((pairs, least) in listOf(PAIRS to LEAST_CONTRAST, LARGE_PAIRS to LEAST_CONTRAST_OF_LARGE_TEXT)) {
+                for ((text, background) in pairs) {
+                    val contrast = contrast(roles.getValue(text), roles.getValue(background))
+                    assertTrue("$mode: $text on $background has only $contrast:1", contrast >= least)
+                }
             }
         }
     }
@@ -85,14 +87,17 @@ class ThemeTest {
 
     private companion object {
         const val LEAST_CONTRAST = 4.5
+        const val LEAST_CONTRAST_OF_LARGE_TEXT = 3.0
         val NAMED = Regex("""\bcolorScheme\s*\.\s*(\w+)""")
 
         /** Every text and the background it stands on, also those that a part of Material chooses by itself. */
         val PAIRS =
             listOf(
-                // The page, and a link or a small button on it. The accent is no text of this size
+                // The page, and a link or a small button on it. The accent is too weak for text of this size
                 "on-surface" to "surface",
                 "on-surface-variant" to "surface",
+                // Reading again: the circle that turns
+                "on-surface" to "surface-container",
                 // The main button
                 "on-primary" to "primary",
                 // A question: its title, its text, "no"
@@ -103,6 +108,9 @@ class ThemeTest {
                 // A problem, with "Try again"
                 "on-error-container" to "error-container",
             )
+
+        /** Text from 24 px on (D2.3 of the web client): only the one large number of what ended or ends soon. */
+        val LARGE_PAIRS = listOf("primary" to "surface")
 
         /** Roles that only draw a line. */
         val NO_TEXT = setOf("outline", "outline-variant")

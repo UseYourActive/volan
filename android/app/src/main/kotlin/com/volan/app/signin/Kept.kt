@@ -8,6 +8,7 @@ import android.security.keystore.KeyProperties.KEY_ALGORITHM_AES
 import android.security.keystore.KeyProperties.PURPOSE_DECRYPT
 import android.security.keystore.KeyProperties.PURPOSE_ENCRYPT
 import androidx.core.content.edit
+import com.volan.app.garage.KeptGarage
 import java.security.GeneralSecurityException
 import java.security.KeyStore
 import java.util.Base64
@@ -31,12 +32,13 @@ data class Awaited(
 
 /**
  * What stays when the process ends. The file `server` says nothing about the person. Everything about the person is in the file
- * `person`: whoever keeps more about them puts it there, or removes it in [forgetPerson].
+ * `person` and in the database of [garage]: whoever keeps more about them puts it there, or removes it in [forgetPerson].
  *
  * @param key encrypts the refresh token; it never leaves the Android Keystore
  */
 class Kept(
     private val context: Context,
+    private val garage: KeptGarage = KeptGarage(context),
     private val key: () -> SecretKey = ::keyOfThePhone,
 ) {
     private val server get() = context.getSharedPreferences("server", Context.MODE_PRIVATE)
@@ -67,8 +69,17 @@ class Kept(
             }
         set(value) = person.edit(commit = true) { putString("token", value?.let(::lock)) }
 
-    /** Removes the file, not only what is in it. */
+    /** Shown at a start without a connection, when the sign-in cannot say it. */
+    var name: String?
+        get() = person.getString("name", null)
+        set(value) = person.edit(commit = true) { putString("name", value) }
+
+    /**
+     * Removes the files, not only what is in them. The token goes last: when Android ends the app in between, the person is still
+     * signed in and only reads again.
+     */
     fun forgetPerson() {
+        garage.forget()
         context.deleteSharedPreferences("person")
     }
 

@@ -44,7 +44,7 @@ sealed interface Step {
         val problem: ApiProblem? = null,
     ) : Step
 
-    /** @param name null as long as the sign-in was not reached since the start */
+    /** @param name null when the sign-in does not say one */
     data class SignedIn(
         val name: String? = null,
         val doing: Doing? = null,
@@ -83,13 +83,19 @@ class SignIn(
     /** Shows at once what is known without a call, and then asks the sign-in. */
     fun start() {
         val server = kept.address ?: return
-        if (kept.refreshToken == null) shown.value = Step.SignedOut(server) else renew()
+        if (kept.refreshToken == null) {
+            // Also when the token can no longer be read: whoever signs in next may be somebody else
+            forget()
+            shown.value = Step.SignedOut(server)
+        } else {
+            renew()
+        }
     }
 
     /** Asks the sign-in once more after it could not be reached. */
     fun renew() {
         if ((shown.value as? Step.SignedIn)?.doing == Doing.SIGNING_OUT) return
-        shown.value = Step.SignedIn(doing = Doing.SIGNING_IN)
+        shown.value = Step.SignedIn(kept.name, Doing.SIGNING_IN)
         scope.launch {
             try {
                 valid()
@@ -112,6 +118,7 @@ class SignIn(
                     val address = servers.addressFrom(typed)
                     shown.value = step.copy(looking = true)
                     place = servers.find(address)
+                    forget() // what was read belongs to the server before
                     kept.address = address
                     Step.SignedOut(address)
                 } catch (e: WrongAddress) {
@@ -231,6 +238,7 @@ class SignIn(
             shown.value =
                 try {
                     val tokens = provider.redeem(answer)
+                    forget() // nothing of whoever was here before
                     accept(tokens)
                     Step.SignedIn(tokens.name)
                 } catch (e: ApiProblem) {
@@ -292,6 +300,7 @@ class SignIn(
 
     private fun accept(tokens: Tokens) {
         tokens.refresh?.let { kept.refreshToken = it }
+        tokens.name?.let { kept.name = it }
         fresh = Fresh(tokens, now() + tokens.lasts - SPARE)
     }
 
