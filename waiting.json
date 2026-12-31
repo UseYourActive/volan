@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T20:15:11.746Z",
+  "at": "2026-12-31T20:17:33.372Z",
   "limit": null,
   "tickets": [
     {
@@ -79,12 +79,12 @@
       "issue": 68,
       "title": "Keycloak knows the app",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #390",
+      "reason": "running: examiner on PR #390",
       "also": [
         "PR #390 is being changed"
       ],
-      "state": "[\"running\",null,null,390,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T20:14:25.122Z"
+      "state": "[\"running\",null,null,390,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T20:17:33.372Z"
     },
     {
       "repo": "volan",
