@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T01:59:35.120Z",
+  "at": "2026-12-31T02:00:26.770Z",
   "limit": null,
   "tickets": [
     {
@@ -106,15 +106,15 @@
       "repo": "volan",
       "issue": 40,
       "title": "The client leads to Google and says who may come in",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #104",
       "also": [
-        "no free place for its next run for a review",
+        "next: examiner starts for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,104,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T01:59:35.120Z"
+      "state": "[\"running\",null,null,104,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T02:00:26.770Z"
     },
     {
       "repo": "volan",
@@ -560,11 +560,11 @@
       "repo": "volan",
       "issue": 92,
       "title": "Let Dependabot also watch the images that run in the cluster",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for the ticket writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T01:23:27.130Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T02:00:26.770Z"
     },
     {
       "repo": "volan",
