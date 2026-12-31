@@ -141,8 +141,9 @@ jobs:
     if: contains(fromJSON(needs.changes.outputs.parts), 'feature-flags')
     uses: ./.github/workflows/build-feature-flags.yml
   sonarqube:
-    # One analysis of the whole repository, with what the builds compiled and measured. A red quality gate fails this job.
+    # One analysis of the whole repository, with what the builds compiled and measured. A red quality gate fails this job in a pull request.
     # When a build failed there is nothing to add: ci-ok is red already.
+    # On main it only reports: a red main would stop every other merge, and findings.yml makes tickets of what it finds.
     if: ${{ !cancelled() && !failure() }}
     needs: [changes, build-devtools, build-commons, build-test-data-generator, build-garage, build-web, build-android]
     runs-on: ubuntu-latest
@@ -189,7 +190,7 @@ jobs:
             -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
             -Dsonar.projectKey=${{ steps.sonar.outputs.project }}
             -Dsonar.coverage.exclusions=${{ steps.parts.outputs.uncovered }}
-            -Dsonar.qualitygate.wait=true
+            -Dsonar.qualitygate.wait=${{ github.event_name == 'pull_request' }}
   ci-ok:
     # The only result the ruleset of the repository asks for. A new job is added to "needs".
     if: always()

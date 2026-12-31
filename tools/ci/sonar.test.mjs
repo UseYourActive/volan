@@ -63,7 +63,7 @@ test('the build of every measured part hands its results over, where the setting
 test('the job builds and tests nothing, waits for the quality gate, and ci-ok waits for the job', () => {
   const sonar = job('sonarqube');
   assert.doesNotMatch(sonar, /mvn |gradlew|npm |node --test/);
-  assert.match(sonar, /-Dsonar\.qualitygate\.wait=true/);
+  assert.match(sonar, /-Dsonar\.qualitygate\.wait=\$\{\{ github\.event_name == 'pull_request' \}\}/); // on main it only reports
   assert.doesNotMatch(sonar, /continue-on-error/);
   assert.match(/needs: \[([^\]]+)\]/.exec(job('ci-ok'))[1], /\bsonarqube\b/);
 });
