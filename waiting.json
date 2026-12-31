@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:34:46.587Z",
+  "at": "2026-12-31T10:35:32.534Z",
   "limit": null,
   "tickets": [
     {
@@ -451,13 +451,12 @@
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
       "kind": "running",
-      "reason": "running: code-reviewer on PR #221",
+      "reason": "running: examiner on PR #221",
       "also": [
-        "next: examiner starts for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,221,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T10:34:46.587Z"
+      "state": "[\"running\",null,null,221,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T10:35:32.534Z"
     },
     {
       "repo": "volan",
