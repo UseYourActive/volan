@@ -233,12 +233,8 @@ class MakeBFTest {
   @Test
   void everyKeyOfTheFirstListIsStillThere() throws IOException {
     final String script = Files.readString(FIRST_LIST);
-    final var ofMakes = Pattern.compile("(?m)^\\('([a-z0-9-]+)', '[^']+', '\\{").matcher(script);
-    final var ofModels =
-        Pattern.compile("(?m)^\\('([a-z0-9-]+)', '([a-z0-9-]+)', '[^']+', '\\{").matcher(script);
-    final var makesThen = ofMakes.results().map(found -> found.group(1)).toList();
-    final var modelsThen =
-        ofModels.results().map(found -> found.group(1) + "/" + found.group(2)).toList();
+    final var makesThen = keys(script, "(?m)^([a-z0-9-]+)\\|");
+    final var modelsThen = keys(script, "(?m)^([a-z0-9-]+/[a-z0-9-]+)\\|");
 
     final var makesNow = makes.list().stream().map(MakeDO::key).toList();
     final var modelsNow =
@@ -269,6 +265,10 @@ class MakeBFTest {
     assertThat(makes.listModels("audi"))
         .extracting(ModelDO::name)
         .containsSubsequence("A3", "A4", "Q7", "TT");
+  }
+
+  private static List<String> keys(final String script, final String line) {
+    return Pattern.compile(line).matcher(script).results().map(found -> found.group(1)).toList();
   }
 
   private MakeDO named(final String name) {

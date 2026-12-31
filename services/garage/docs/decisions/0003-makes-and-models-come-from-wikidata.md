@@ -18,6 +18,8 @@ Make and model of a car are chosen, not typed, so the service needs a list of th
 
 The list was read from [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) (licence CC0) on 2026-12-31. It is in the script `V011.00__first_makes_and_models.sql`: 178 makes and 2,801 models. 169 makes and 2,253 models have the number of their entry in Wikidata.
 
+The script holds the list as text, one line for each entry, and one statement for each table reads it. As 2,979 rows of `VALUES` it repeated the same SQL on every line, and SonarQube counted that as copied lines. A later script with a few entries uses plain `VALUES`.
+
 Wikidata only proposed. This query, for the kinds `Q3231690` (car model) and `Q59773381` (car model series), gave 8,704 entries; names, brand (`P1716`), manufacturer (`P176`) and year were asked for in groups of 400, because one query for everything ends after 60 seconds:
 
 ```sparql
