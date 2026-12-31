@@ -1,18 +1,16 @@
 {
-  "at": "2026-12-31T04:21:47.752Z",
+  "at": "2026-12-31T04:23:00.454Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 29,
       "title": "Add a car and see it in the list",
-      "kind": "running",
-      "reason": "running: ui-tester on PR #148",
-      "also": [
-        "PR #148 is approved and waits to be merged; 6 tickets wait for its files"
-      ],
-      "state": "[\"running\",null,null,148,null,null,null,\"ui-tester\",null]",
-      "since": "2026-12-31T04:21:47.752Z"
+      "kind": "pr",
+      "reason": "PR #148 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,148,null,null,null,null,null]",
+      "since": "2026-12-31T04:23:00.454Z"
     },
     {
       "repo": "volan",
@@ -258,11 +256,13 @@
       "repo": "volan",
       "issue": 63,
       "title": "The app starts on an emulator in the checks",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to solve a merge conflict",
-      "also": [],
-      "state": "[\"next\",null,null,157,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T04:21:47.752Z"
+      "kind": "running",
+      "reason": "running: platform-engineer on PR #157",
+      "also": [
+        "PR #157 is being changed"
+      ],
+      "state": "[\"running\",null,null,157,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T04:23:00.454Z"
     },
     {
       "repo": "volan",
@@ -518,13 +518,11 @@
       "repo": "volan",
       "issue": 94,
       "title": "[deps] Keep @types/node at 24 in web while Node 24.15 is supported",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #156",
-      "also": [
-        "PR #156 is being changed"
-      ],
-      "state": "[\"running\",null,null,156,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T04:21:47.752Z"
+      "kind": "pr",
+      "reason": "PR #156 is approved and waits to be merged; 4 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,156,null,null,null,null,null]",
+      "since": "2026-12-31T04:23:00.454Z"
     },
     {
       "repo": "volan",
@@ -612,11 +610,11 @@
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #125: `tools/checks/lib.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T04:21:47.752Z"
+      "state": "[\"same-file\",null,\"tools/checks/lib.mjs\",null,125,null,null,null,null]",
+      "since": "2026-12-31T04:23:00.454Z"
     },
     {
       "repo": "volan",
@@ -642,11 +640,11 @@
       "repo": "volan",
       "issue": 145,
       "title": "Maven waits longer when Maven Central refuses a download",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T04:21:47.752Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T04:23:00.454Z"
     },
     {
       "repo": "volan",
