@@ -7,7 +7,7 @@ test.use({ channel: 'chromium', launchOptions: { ignoreDefaultArgs: ['--disable-
 
 test('"back" from the sign-in after a reload shows the welcome page', async ({ page, context }) => {
   await signIn(page, 'Anna');
-  await expect(page.getByText('20 orders')).toBeVisible();
+  await expect(page.getByText('20 cars')).toBeVisible();
   await context.clearCookies(); // the sign-in has forgotten the person, so it asks
   await page.addInitScript(() =>
     addEventListener('pageshow', ({ persisted }) => {

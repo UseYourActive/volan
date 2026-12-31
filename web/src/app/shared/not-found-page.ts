@@ -7,7 +7,7 @@ import { Language } from '../core/texts/language';
   imports: [RouterLink],
   template: `
     <h1>{{ t().app.notFound }}</h1>
-    <a routerLink="/orders">{{ t().app.toOrders }}</a>
+    <a routerLink="/cars">{{ t().app.toCars }}</a>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

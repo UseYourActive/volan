@@ -6,7 +6,7 @@
 
 ## Steps
 
-1. The member chooses "Your cars" and there "Add a car".
+1. The member signs in and is at their cars; from every other page "Your cars" leads there. They choose "Add a car".
 2. They write what they call the car and, if they like, its number plate, make, model, year and fuel.
 3. They choose "Add the car".
 4. The list says that the car was added, and shows it first.
@@ -21,7 +21,7 @@
 
 ## Rules behind it
 
-CAR-001, CAR-002 and CAR-003 of `services/garage`; WEB-002, WEB-003, WEB-004, WEB-011 and WEB-012 of `web`
+CAR-001, CAR-002 and CAR-003 of `services/garage`; WEB-001, WEB-002, WEB-003, WEB-004, WEB-005, WEB-011 and WEB-012 of `web`
 
 ## Not part of it
 

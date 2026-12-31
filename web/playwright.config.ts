@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Without BASE_URL the image runs here with a played sign-in and played orders. With it, the tests marked @project run
+// Without BASE_URL the image runs here with a played sign-in and played cars. With it, the tests marked @project run
 // through a real gateway: BASE_URL=http://127.0.0.1:8000 npx playwright test --grep @project
 const outside = process.env['BASE_URL'];
 
