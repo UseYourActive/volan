@@ -10,11 +10,11 @@
     }
   },
   {
-    "name": "jOOQ 3.21 and later",
+    "name": "jOOQ newer than 3.20.3",
     "dependency": "org.jooq:*",
-    "versions": ">=3.21",
+    "versions": ">=3.20.4",
     "reason": "jOOQ must be the version quarkus-jooq was built with, and quarkus-jooq 2.2.0 is paired with jOOQ 3.20.3.",
-    "ticket": 120,
+    "ticket": 147,
     "until": {
       "date": "2027-03-31",
       "release": {
