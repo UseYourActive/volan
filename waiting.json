@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:49:23.311Z",
+  "at": "2026-12-31T18:50:07.160Z",
   "limit": null,
   "tickets": [
     {
@@ -378,13 +378,11 @@
       "repo": "volan",
       "issue": 291,
       "title": "Each kind of paper keeps details of its own, in the service",
-      "kind": "running",
-      "reason": "running: ui-tester on PR #377",
-      "also": [
-        "PR #377 is being changed"
-      ],
-      "state": "[\"running\",null,null,377,null,null,null,\"ui-tester\",null]",
-      "since": "2026-12-31T18:38:01.660Z"
+      "kind": "pr",
+      "reason": "PR #377 is approved and waits to be merged; 8 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,377,null,null,null,null,null]",
+      "since": "2026-12-31T18:50:07.160Z"
     },
     {
       "repo": "volan",
@@ -441,12 +439,12 @@
       "issue": 298,
       "title": "The colours, the type and the distances of the new look, for the web client and the app",
       "kind": "running",
-      "reason": "running: designer on PR #378",
+      "reason": "running: ui-tester on PR #378",
       "also": [
         "PR #378 is being changed"
       ],
-      "state": "[\"running\",null,null,378,null,null,null,\"designer\",null]",
-      "since": "2026-12-31T18:40:15.569Z"
+      "state": "[\"running\",null,null,378,null,null,null,\"ui-tester\",null]",
+      "since": "2026-12-31T18:50:07.160Z"
     },
     {
       "repo": "volan",
