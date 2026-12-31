@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:38:28.340Z",
+  "at": "2026-12-31T06:40:07.562Z",
   "limit": null,
   "tickets": [
     {
@@ -27,10 +27,10 @@
       "issue": 34,
       "title": "The client begins with the cars",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 PRs wait for their checks",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T06:38:28.340Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"waiting-prs\",null,null]",
+      "since": "2026-12-31T06:40:07.562Z"
     },
     {
       "repo": "volan",
@@ -237,10 +237,10 @@
       "issue": 66,
       "title": "Theme, texts and pictures of the app",
       "kind": "same-file",
-      "reason": "same file as ticket #86: `.github/workflows/build-web.yml`",
+      "reason": "same file as PR #189: `android/AGENTS.md`",
       "also": [],
-      "state": "[\"same-file\",null,\".github/workflows/build-web.yml\",null,86,null,null,null,null]",
-      "since": "2026-12-31T06:37:39.576Z"
+      "state": "[\"same-file\",null,\"android/AGENTS.md\",189,null,null,null,null,null]",
+      "since": "2026-12-31T06:40:07.562Z"
     },
     {
       "repo": "volan",
@@ -426,11 +426,11 @@
       "repo": "volan",
       "issue": 86,
       "title": "Each release brings the signed app",
-      "kind": "running",
-      "reason": "running: platform-engineer",
+      "kind": "pr",
+      "reason": "PR #189 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T06:30:27.960Z"
+      "state": "[\"pr\",\"checks\",null,189,null,null,null,null,null]",
+      "since": "2026-12-31T06:40:07.562Z"
     },
     {
       "repo": "volan",
@@ -489,60 +489,60 @@
       "issue": 110,
       "title": "Keep a new car that was typed when the sign-in runs out",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 PRs wait for their checks",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T06:38:28.340Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"waiting-prs\",null,null]",
+      "since": "2026-12-31T06:40:07.562Z"
     },
     {
       "repo": "volan",
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
       "kind": "same-file",
-      "reason": "same file as ticket #86: `.github/workflows/build-web.yml`",
+      "reason": "same file as PR #189: `tools/ci/release.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\".github/workflows/build-web.yml\",null,86,null,null,null,null]",
-      "since": "2026-12-31T06:28:34.374Z"
+      "state": "[\"same-file\",null,\"tools/ci/release.mjs\",189,null,null,null,null,null]",
+      "since": "2026-12-31T06:40:07.562Z"
     },
     {
       "repo": "volan",
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "same-file",
-      "reason": "same file as PR #186: `tools/local/cluster.mjs`",
+      "reason": "same file as PR #189: `agents/settings.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",186,null,null,null,null,null]",
-      "since": "2026-12-31T05:58:45.750Z"
+      "state": "[\"same-file\",null,\"agents/settings.json\",189,null,null,null,null,null]",
+      "since": "2026-12-31T06:40:07.562Z"
     },
     {
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 PRs wait for their checks",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T06:37:39.576Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"waiting-prs\",null,null]",
+      "since": "2026-12-31T06:40:07.562Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 PRs wait for their checks",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T06:37:39.576Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"waiting-prs\",null,null]",
+      "since": "2026-12-31T06:40:07.562Z"
     },
     {
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 PRs wait for their checks",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T06:37:39.576Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"waiting-prs\",null,null]",
+      "since": "2026-12-31T06:40:07.562Z"
     },
     {
       "repo": "volan",
@@ -588,11 +588,11 @@
       "repo": "volan",
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as PR #189: `android/app/build.gradle.kts`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T06:38:28.340Z"
+      "state": "[\"same-file\",null,\"android/app/build.gradle.kts\",189,null,null,null,null,null]",
+      "since": "2026-12-31T06:40:07.562Z"
     },
     {
       "repo": "volan",
