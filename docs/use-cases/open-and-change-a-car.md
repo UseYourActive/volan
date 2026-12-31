@@ -25,7 +25,7 @@
 
 ## Rules behind it
 
-CAR-001, CAR-003, CAR-004, CAR-005 and CAR-007 of `services/garage`; WEB-002, WEB-004 and WEB-013 of `web`
+CAR-001, CAR-003, CAR-004, CAR-005 and CAR-007 of `services/garage`; WEB-001, WEB-002, WEB-004 and WEB-013 of `web`
 
 ## Not part of it
 

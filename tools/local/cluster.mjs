@@ -426,7 +426,7 @@ async function test() {
   say('Everything works together');
 }
 
-/** The client in a real browser, with the real services: sign in, order, cancel. */
+/** The client in a real browser, with the real services: sign in, add a car, change it, archive it. */
 async function client({ name, folder }, errorArrived) {
   say(`Testing ${name}`);
   if (!existsSync(join(folder, 'node_modules'))) await run('npm', ['ci', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: folder });
