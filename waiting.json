@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T08:21:18.264Z",
+  "at": "2026-12-31T08:22:01.695Z",
   "limit": null,
   "tickets": [
     {
@@ -198,11 +198,11 @@
       "repo": "volan",
       "issue": 57,
       "title": "Install the client on the home screen",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to start",
+      "kind": "running",
+      "reason": "running: frontend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T08:21:18.264Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T08:22:01.695Z"
     },
     {
       "repo": "volan",
@@ -510,11 +510,11 @@
       "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
-      "kind": "same-file",
-      "reason": "same file as ticket #43: `api-gateway/routes.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,43,null,null,null,null]",
-      "since": "2026-12-31T08:21:18.264Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T08:22:01.695Z"
     },
     {
       "repo": "volan",
