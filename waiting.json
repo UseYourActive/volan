@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T03:59:36.907Z",
+  "at": "2026-12-31T04:00:27.335Z",
   "limit": null,
   "tickets": [
     {
@@ -518,11 +518,11 @@
       "repo": "volan",
       "issue": 94,
       "title": "[deps] Keep @types/node at 24 in web while Node 24.15 is supported",
-      "kind": "running",
-      "reason": "running: ticket-writer",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to continue",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T03:58:11.076Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T04:00:27.335Z"
     },
     {
       "repo": "volan",
