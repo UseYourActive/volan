@@ -9,7 +9,7 @@ const title = (of: (texts: Texts) => string) => () => {
 };
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'orders' },
+  { path: '', pathMatch: 'full', redirectTo: 'cars' },
   { path: 'cars', title: title((t) => t.cars.title), loadComponent: () => import('./features/cars/cars-page') },
   {
     path: 'cars/new',

@@ -21,20 +21,12 @@ test('pictures of every page', async ({ page }, info) => {
   await take('sign-in-ended-bg');
   await page.getByLabel('Език').selectOption('English');
   await signIn(page, 'Anna');
-  await expect(page.getByText('20 orders')).toBeVisible();
-  await take('orders');
-  await page.emulateMedia({ colorScheme: 'dark' });
-  await take('orders-dark');
-  await page.emulateMedia({ colorScheme: 'light' });
-  await page.getByRole('link', { name: 'New order' }).click();
-  await page.getByLabel('Product number').fill('tea');
-  await page.getByRole('button', { name: 'Place the order' }).click();
-  await take('new-order');
-  await page.getByLabel('Product number').fill('POT-0001');
-  await page.getByRole('button', { name: 'Place the order' }).click();
-  await page.getByRole('button', { name: 'Cancel the order' }).click();
-  await expect(page.getByRole('dialog')).toBeVisible();
-  await take('cancel');
+  await page.getByLabel('Language').selectOption('Български');
+  await expect(page.getByText('20 коли')).toBeVisible();
+  await take('cars-bg');
+  await page.goto('/app/nothing-here');
+  await expect(page.getByRole('link', { name: 'Към колите ви' })).toBeVisible();
+  await take('not-found-bg');
 });
 
 test('pictures of the cars', async ({ page }, info) => {

@@ -6,7 +6,7 @@
 
 ## Steps
 
-1. The customer chooses "New order", writes the product and how many.
+1. The customer opens `/app/orders` (no menu leads there any more), chooses "New order", writes the product and how many.
 2. For another product they choose "Add a product".
 3. They choose "Place the order".
 4. The page shows the order with its total and "Placed".
@@ -22,7 +22,7 @@
 
 ## Rules behind it
 
-ORD-001, ORD-002 and ORD-003 of `services/garage`; WEB-001, WEB-004 and WEB-005 of `web`
+ORD-001, ORD-002 and ORD-003 of `services/garage`; WEB-004 of `web`
 
 ## Not part of it
 

@@ -2,26 +2,35 @@ import { expect } from '@playwright/test';
 import { signIn, test } from './pages';
 
 /** The only test that also runs against the real services, through the gateway. */
-test('from signing in to a cancelled order @project', async ({ page }) => {
+test('from signing in to an archived car @project', async ({ page }, info) => {
+  // Its own name, because the services keep the cars of earlier runs
+  const name = `Family car ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;
   await signIn(page, 'Ben');
 
-  await page.getByRole('link', { name: 'New order' }).click();
-  await page.getByLabel('Product number').fill('TEA-0001');
-  await page.getByLabel('Quantity').fill('2');
-  await page.getByRole('button', { name: 'Place the order' }).click();
+  await page.getByRole('link', { name: 'Add a car' }).click();
+  await page.getByLabel('Name').fill(name);
+  await page.getByLabel('Number plate').fill('test 001');
+  await page.getByRole('button', { name: 'Add the car' }).click();
+  await expect(page.getByText(`The car "${name}" was added.`)).toBeVisible();
 
-  await expect(page.getByRole('heading', { name: 'Order', exact: true })).toBeVisible();
-  await expect(page.getByText('€9.98')).toBeVisible();
-  await expect(page.getByText('Placed', { exact: true })).toBeVisible();
+  await page.getByRole('link', { name }).click();
+  await page.getByRole('link', { name: 'Change the car' }).click();
+  await expect(page.getByLabel('Name')).toHaveValue(name);
+  await page.getByLabel('Make').fill('Toyota');
+  await page.getByRole('button', { name: 'Save the changes' }).click();
+  await expect(page.getByText('The changes are saved.')).toBeVisible();
+  await expect(page.getByRole('definition')).toHaveText(['TEST 001', 'Toyota']);
   const address = page.url();
 
-  await page.getByRole('button', { name: 'Cancel the order' }).click();
-  await page.getByRole('dialog').getByRole('button', { name: 'Cancel the order' }).click();
-  await expect(page.getByText('The order is cancelled.')).toBeVisible();
+  await page.getByRole('button', { name: 'Archive the car' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Archive the car' }).click();
+  await expect(page.getByText('The car is archived.')).toBeVisible();
 
   // A reload loses the token on purpose; the sign-in still knows the person and brings them back to the same page
   await page.reload();
-  await expect(page.getByText('Cancelled', { exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Bring back' })).toBeVisible();
+  await expect(page.getByRole('definition')).toHaveText(['TEST 001', 'Toyota']);
   expect(page.url()).toBe(address);
 
   await page.getByRole('button', { name: 'Sign out' }).click();

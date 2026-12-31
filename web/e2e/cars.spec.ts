@@ -1,5 +1,5 @@
-import { expect, type Locator, type Page } from '@playwright/test';
-import { looksRight, signIn, test } from './pages';
+import { expect, type Page } from '@playwright/test';
+import { looksRight, signIn, tabTo, test } from './pages';
 
 const CALLS = '**/garage/v1/cars**';
 /** A browser reports every refused answer, and these tests ask for them. */
@@ -10,9 +10,7 @@ test('somebody adds a car and reads its name in the list, with the keyboard alon
   await signIn(page, 'Ben', 'cars');
   await expect(page.getByRole('heading', { name: 'Your cars' })).toBeVisible();
   const toForm = page.getByRole('link', { name: 'Add a car' });
-  for (let i = 0; i < 12 && !(await toForm.evaluate((a) => a === document.activeElement)); i++)
-    await page.keyboard.press('Tab');
-  await expect(toForm).toBeFocused();
+  await tabTo(page, toForm, 12);
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Add a car' })).toBeVisible();
   await expect(page.getByRole('main')).toBeFocused();
@@ -64,6 +62,29 @@ test('a long list comes in pages, also with the longest names', async ({ page })
   await expect(page.getByRole('button', { name: 'Show more' })).toBeHidden();
 });
 
+test('a car from the second part of a long list opens', async ({ page }) => {
+  await signIn(page, 'Anna');
+  await page.getByRole('button', { name: 'Show more' }).click();
+  await expect(page.getByText('40 cars')).toBeVisible();
+  const link = page.getByRole('row').nth(30).getByRole('link');
+  const name = (await link.textContent()) ?? '';
+  const address = (await link.getAttribute('href')) ?? '';
+  await link.click();
+  await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
+  expect(new URL(page.url()).pathname).toBe(address);
+  await looksRight(page);
+});
+
+test('somebody without cars reads what to do', async ({ page }) => {
+  await signIn(page, 'Sam');
+  await expect(page.getByText('There is no car in your list. Add one.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Add a car' })).toBeVisible();
+  await looksRight(page);
+  await page.getByRole('link', { name: 'Archived cars' }).click();
+  await expect(page.getByText('You have no archived cars.')).toBeVisible();
+  await looksRight(page);
+});
+
 test('the menu leads to the cars and marks them, also in Bulgarian', async ({ page }) => {
   await signIn(page, 'Sam');
   await page.getByRole('link', { name: 'Your cars' }).click();
@@ -107,6 +128,7 @@ test('a failure is not an empty list, and can be repeated', async ({ page, allow
   const problem = page.getByRole('alert');
   await expect(problem).toContainText('The service is not available right now.');
   await expect(problem).toContainText('complaint-4711');
+  await expect(problem).not.toContainText('java');
   await expect(page.getByText('There is no car')).toBeHidden();
   await looksRight(page);
 
@@ -122,10 +144,11 @@ test('an answer that got lost does not make a second car, and the form keeps wha
   allowed.push(/ERR_FAILED/);
   const name = `Trailer ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;
   await signIn(page, 'Ben', 'cars/new');
-  let tries = 0;
+  const keys: (string | undefined)[] = [];
   await page.route(CALLS, async (route) => {
-    tries += 1;
-    if (tries > 1) return route.continue();
+    if (route.request().method() !== 'POST') return route.continue();
+    keys.push(route.request().headers()['idempotency-key']);
+    if (keys.length > 1) return route.continue();
     await route.fetch(); // it arrives there, but its answer does not come back
     return route.abort();
   });
@@ -136,6 +159,75 @@ test('an answer that got lost does not make a second car, and the form keeps wha
   await looksRight(page);
   await page.getByRole('button', { name: 'Add the car' }).click();
   await expect(page.getByRole('cell', { name })).toHaveCount(1);
+  expect(keys).toHaveLength(2);
+  expect(keys[0]).toBeTruthy();
+  expect(keys[1]).toBe(keys[0]);
+});
+
+test('a form changed after a lost answer is another car', async ({ page, allowed }, info) => {
+  allowed.push(/ERR_FAILED/);
+  const name = `Trailer ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;
+  await signIn(page, 'Ben', 'cars/new');
+  await page.route(
+    CALLS,
+    async (route) => {
+      await route.fetch(); // it arrives there, but its answer does not come back
+      await route.abort();
+    },
+    { times: 1 },
+  );
+  await page.getByLabel('Name').fill(`${name} one`);
+  await page.getByRole('button', { name: 'Add the car' }).click();
+  await expect(page.getByRole('alert')).toContainText('The server does not answer.');
+  await page.getByLabel('Name').fill(`${name} two`);
+  await page.getByRole('button', { name: 'Add the car' }).click();
+  await expect(page.getByRole('cell', { name: `${name} two` })).toHaveCount(1);
+  await expect(page.getByRole('cell', { name: `${name} one` })).toHaveCount(1);
+});
+
+test('a wrong form is explained at every field, before anything is sent', async ({ page }) => {
+  await signIn(page, 'Ben', 'cars/new');
+  const sent: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('/garage/')) sent.push(request.url());
+  });
+  await page.getByLabel('Name').fill('n'.repeat(61));
+  await page.getByLabel('Number plate').fill('p'.repeat(13));
+  await page.getByLabel('Make').fill('m'.repeat(41));
+  await page.getByLabel('Year').fill('1899');
+  await page.getByRole('button', { name: 'Add the car' }).click();
+  await expect(page.getByText('Write a shorter name, at most 60 characters.')).toBeVisible();
+  await expect(page.getByText('Write at most 12 characters.')).toBeVisible();
+  await expect(page.getByText('Write at most 40 characters.')).toBeVisible();
+  await expect(page.getByText(/Write a year from 1900 to \d{4}\./)).toBeVisible();
+  await expect(page.getByLabel('Name')).toBeFocused();
+  expect(sent, 'nothing was sent').toEqual([]);
+  await looksRight(page);
+});
+
+test('a car that the service refuses is told in our words, and the form keeps what was typed', async ({
+  page,
+  allowed,
+}) => {
+  allowed.push(REFUSED);
+  await signIn(page, 'Ben', 'cars/new');
+  await page.route(CALLS, (route) =>
+    route.fulfill({
+      status: 400,
+      contentType: 'application/problem+json',
+      body: '{"title":"Refused","status":400,"code":"INVALID_REQUEST","detail":"java.lang.IllegalArgumentException","requestId":"complaint-4711"}',
+    }),
+  );
+  await page.getByLabel('Name').fill('Family car');
+  await page.getByLabel('Number plate').fill('TEST 001');
+  await page.getByRole('button', { name: 'Add the car' }).click();
+  const problem = page.getByRole('alert');
+  await expect(problem).toContainText('Something in the form is not right. Please check it.');
+  await expect(problem).toContainText('complaint-4711');
+  await expect(problem).not.toContainText('java');
+  await expect(page.getByLabel('Name')).toHaveValue('Family car');
+  await expect(page.getByLabel('Number plate')).toHaveValue('TEST 001');
+  await looksRight(page);
 });
 
 const ONE_CAR = '**/garage/v1/cars/*';
@@ -143,19 +235,51 @@ const ONE_CAR = '**/garage/v1/cars/*';
 /** Steps enough for the links of a full page of cars: other tests add cars to the same list. */
 const PAST_A_LIST = 80;
 
-/** Until the wanted thing has the focus, as somebody without a mouse does it. */
-async function tabTo(page: Page, wanted: Locator, steps = 15): Promise<void> {
-  for (let i = 0; i < steps && !(await wanted.evaluate((e) => e === document.activeElement)); i++)
-    await page.keyboard.press('Tab');
-  await expect(wanted).toBeFocused();
-}
-
 async function addCar(page: Page, name: string): Promise<void> {
   await signIn(page, 'Ben', 'cars/new');
   await page.getByLabel('Name').fill(name);
   await page.getByRole('button', { name: 'Add the car' }).click();
   await expect(page.getByRole('cell', { name })).toBeVisible();
 }
+
+test('while one car is coming the page says so, and never that it does not exist', async ({ page }) => {
+  let answer = (): void => undefined;
+  const asked = new Promise<void>((done) => (answer = done));
+  await page.route(ONE_CAR, async (route) => {
+    await asked;
+    await route.continue();
+  });
+  await signIn(page, 'Anna');
+  await page.getByRole('link', { name: 'Family car', exact: true }).first().click();
+  await expect(page.getByRole('progressbar', { name: 'Loading the car' })).toBeVisible();
+  await expect(page.getByRole('alert')).toBeHidden();
+  await looksRight(page);
+  answer();
+  await expect(page.getByRole('heading', { name: 'Family car' })).toBeVisible();
+  await expect(page.getByRole('definition')).toHaveCount(5);
+});
+
+test('a car that cannot be read is told in our words, and can be asked for again', async ({ page, allowed }) => {
+  allowed.push(REFUSED);
+  await signIn(page, 'Anna');
+  await page.route(ONE_CAR, (route) =>
+    route.fulfill({
+      status: 503,
+      contentType: 'application/problem+json',
+      body: '{"title":"Down","status":503,"code":"SYSTEM_UNAVAILABLE","detail":"java.net.ConnectException","requestId":"complaint-4711"}',
+    }),
+  );
+  await page.getByRole('link', { name: 'Family car', exact: true }).first().click();
+  const problem = page.getByRole('alert');
+  await expect(problem).toContainText('The service is not available right now.');
+  await expect(problem).toContainText('complaint-4711');
+  await expect(problem).not.toContainText('java');
+  await looksRight(page);
+
+  await page.unroute(ONE_CAR);
+  await problem.getByRole('button', { name: 'Try again' }).click();
+  await expect(page.getByRole('heading', { name: 'Family car' })).toBeVisible();
+});
 
 test('somebody opens a car, changes it and finds it changed after a reload, with the keyboard alone', async ({
   page,

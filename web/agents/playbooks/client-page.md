@@ -19,12 +19,12 @@ Open this when a ticket adds or changes a page or a component. How it must look 
 ```bash
 npm start                          # the page with every change at once, nothing else needed
 npm run lint && npm test           # code, colours, texts, components
-npm run e2e -- orders              # browser tests of one file, against the real image
+npm run e2e -- cars                # browser tests of one file, against the real image
 ```
 
 ## Example
 
-`features/orders/order-page.ts` with its test: reads one order, cancels it after a question, and keeps the page when the service refuses.
+`features/cars/car-page.ts` with its test: reads one car, archives it after a question, and keeps the page when the service refuses.
 
 ## Known mistakes
 
