@@ -1,0 +1,36 @@
+{
+  "role": "code-reviewer",
+  "repo": "volan",
+  "issue": 31,
+  "pr": 182,
+  "reason": "review-needed",
+  "mode": "review",
+  "runId": 52912317345,
+  "attempt": 1,
+  "key": "plan",
+  "startedAt": "2026-12-31T05:58:53.000Z",
+  "finishedAt": "2026-12-31T06:04:27.811Z",
+  "durationMs": 334811,
+  "turns": 19,
+  "modelMs": 311995,
+  "tokens": {
+    "input": 16,
+    "output": 6282,
+    "cacheRead": 468412,
+    "cacheWrite": 78357,
+    "total": 553067
+  },
+  "costUsd": 0.8464356000000001,
+  "model": "claude-opus-5-6",
+  "phasesMs": {
+    "preparation": 6000,
+    "reading": 12829,
+    "changing": 0,
+    "checking": 266802,
+    "handingIn": 16613
+  },
+  "failedCommands": 1,
+  "repeatedCommands": 0,
+  "timelineEstimated": false,
+  "result": "approved"
+}
