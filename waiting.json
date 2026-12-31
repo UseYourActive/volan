@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T07:21:19.571Z",
+  "at": "2026-12-31T07:23:00.670Z",
   "limit": null,
   "tickets": [
     {
@@ -16,11 +16,15 @@
       "repo": "volan",
       "issue": 34,
       "title": "The client begins with the cars",
-      "kind": "pr",
-      "reason": "PR #197 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,197,null,null,null,null,null]",
-      "since": "2026-12-31T07:19:48.096Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"next\",null,null,197,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T07:23:00.670Z"
     },
     {
       "repo": "volan",
@@ -480,11 +484,11 @@
       "repo": "volan",
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
-      "kind": "same-file",
-      "reason": "same file as ticket #66: `.github/workflows/build-web.yml`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\".github/workflows/build-web.yml\",null,66,null,null,null,null]",
-      "since": "2026-12-31T07:21:19.571Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T07:23:00.670Z"
     },
     {
       "repo": "volan",
@@ -500,21 +504,21 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "same-file",
-      "reason": "same file as ticket #125: `agents/held-updates.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,125,null,null,null,null]",
-      "since": "2026-12-31T07:21:19.571Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T07:23:00.670Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "same-file",
-      "reason": "same file as ticket #33: `services/garage/load-test/src/test/java/com/volan/garage/load/OrderLoadTest.java`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/load-test/src/test/java/com/volan/garage/load/OrderLoadTest.java\",null,33,null,null,null,null]",
-      "since": "2026-12-31T07:21:19.571Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T07:23:00.670Z"
     },
     {
       "repo": "volan",
@@ -560,21 +564,21 @@
       "repo": "volan",
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
-      "kind": "same-file",
-      "reason": "same file as ticket #66: `android/AGENTS.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"android/AGENTS.md\",null,66,null,null,null,null]",
-      "since": "2026-12-31T07:21:19.571Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T07:23:00.670Z"
     },
     {
       "repo": "volan",
       "issue": 196,
       "title": "No address of a blocked person in the log of Keycloak",
-      "kind": "same-file",
-      "reason": "same file as ticket #41: `gitops/sign-in/base/settings.env`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"gitops/sign-in/base/settings.env\",null,41,null,null,null,null]",
-      "since": "2026-12-31T07:21:19.571Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T07:23:00.670Z"
     }
   ]
 }
