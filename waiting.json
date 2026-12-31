@@ -1,28 +1,26 @@
 {
-  "at": "2026-12-31T07:35:17.245Z",
+  "at": "2026-12-31T07:39:06.436Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 33,
       "title": "Test the running service with cars",
-      "kind": "same-file",
-      "reason": "same file as PR #192: `services/garage/docs/requirements.md`",
+      "kind": "next",
+      "reason": "next: test-writer starts to start",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",192,null,null,null,null,null]",
-      "since": "2026-12-31T07:13:08.658Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"test-writer\",\"run\"]",
+      "since": "2026-12-31T07:39:06.436Z"
     },
     {
       "repo": "volan",
       "issue": 34,
       "title": "The client begins with the cars",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #197",
-      "also": [
-        "PR #197 is being changed"
-      ],
-      "state": "[\"running\",null,null,197,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T07:35:17.245Z"
+      "kind": "pr",
+      "reason": "PR #197 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,197,null,null,null,null,null]",
+      "since": "2026-12-31T07:39:06.436Z"
     },
     {
       "repo": "volan",
@@ -79,10 +77,10 @@
       "issue": 43,
       "title": "Papers of a car in the service",
       "kind": "same-file",
-      "reason": "same file as PR #192: `services/garage/db-migration/common`",
+      "reason": "same file as ticket #33: `services/garage/docs/requirements.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",192,null,null,null,null,null]",
-      "since": "2026-12-31T06:49:13.477Z"
+      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",null,33,null,null,null,null]",
+      "since": "2026-12-31T07:39:06.436Z"
     },
     {
       "repo": "volan",
@@ -129,10 +127,10 @@
       "issue": 48,
       "title": "Fuel and consumption in the service",
       "kind": "same-file",
-      "reason": "same file as PR #192: `services/garage/db-migration/common`",
+      "reason": "same file as ticket #33: `services/garage/docs/requirements.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",192,null,null,null,null,null]",
-      "since": "2026-12-31T06:49:13.477Z"
+      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",null,33,null,null,null,null]",
+      "since": "2026-12-31T07:39:06.436Z"
     },
     {
       "repo": "volan",
@@ -149,10 +147,10 @@
       "issue": 50,
       "title": "Expenses and service history in the service",
       "kind": "same-file",
-      "reason": "same file as PR #192: `services/garage/db-migration/common`",
+      "reason": "same file as ticket #33: `services/garage/docs/requirements.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",192,null,null,null,null,null]",
-      "since": "2026-12-31T06:49:13.477Z"
+      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",null,33,null,null,null,null]",
+      "since": "2026-12-31T07:39:06.436Z"
     },
     {
       "repo": "volan",
@@ -358,11 +356,11 @@
       "repo": "volan",
       "issue": 80,
       "title": "The service knows the phones of a person",
-      "kind": "pr",
-      "reason": "PR #192 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,192,null,null,null,null,null]",
-      "since": "2026-12-31T07:32:12.034Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T07:39:06.436Z"
     },
     {
       "repo": "volan",
@@ -521,20 +519,20 @@
       "issue": 139,
       "title": "Decide how events travel on the free server",
       "kind": "same-file",
-      "reason": "same file as PR #192: `services/garage/assembly-kubernetes/overlays/prod/settings.env`",
+      "reason": "same file as ticket #33: `services/garage/system-integration-test/src/test/java/com/volan/garage/test/OutageTest.java`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/overlays/prod/settings.env\",192,null,null,null,null,null]",
-      "since": "2026-12-31T06:49:13.477Z"
+      "state": "[\"same-file\",null,\"services/garage/system-integration-test/src/test/java/com/volan/garage/test/OutageTest.java\",null,33,null,null,null,null]",
+      "since": "2026-12-31T07:39:06.436Z"
     },
     {
       "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
       "kind": "same-file",
-      "reason": "same file as PR #192: `api-gateway/routes.json`",
+      "reason": "same file as ticket #43: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",192,null,null,null,null,null]",
-      "since": "2026-12-31T06:49:13.477Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,43,null,null,null,null]",
+      "since": "2026-12-31T07:39:06.436Z"
     },
     {
       "repo": "volan",
@@ -550,11 +548,11 @@
       "repo": "volan",
       "issue": 159,
       "title": "[deps] jOOQ 3.20.3 to 3.20.21: take the patch releases and correct the pairing rule",
-      "kind": "same-kind",
-      "reason": "no files named, and a backend-developer is already at work",
+      "kind": "next",
+      "reason": "next: backend-developer starts to start",
       "also": [],
-      "state": "[\"same-kind\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T05:40:19.600Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T07:39:06.436Z"
     },
     {
       "repo": "volan",
