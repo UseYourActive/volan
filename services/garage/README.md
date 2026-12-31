@@ -32,4 +32,4 @@ The speed target: put a token into the variable `TEST_TOKEN`, then `mvn -f load-
 
 - [How it is built](docs/architecture.md)
 - [What it must do](docs/requirements.md)
-- [Why it is built this way](../../docs/decisions/README.md)
+- Why it is built this way: [events](docs/decisions/0001-events-are-saved-with-the-data.md), [tables](docs/decisions/0002-tables-change-in-a-job-before-the-deploy.md), and [what holds for the whole project](../../docs/decisions/README.md)

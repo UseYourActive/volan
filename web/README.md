@@ -37,4 +37,4 @@ With the real services: `node tools/local/cluster.mjs up` in the devtools.
 - [How a page looks and behaves](docs/design.md)
 - [How it is built](docs/architecture.md)
 - [What it must do](docs/requirements.md)
-- [Why it is built this way](../docs/decisions/README.md)
+- Why it is built this way: [one image](docs/decisions/0001-one-image-for-all-environments.md), [tokens](docs/decisions/0002-tokens-only-in-memory.md), [texts](docs/decisions/0003-texts-in-typed-files.md), and [what holds for the whole project](../docs/decisions/README.md)

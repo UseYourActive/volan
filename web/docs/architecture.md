@@ -17,7 +17,7 @@ flowchart LR
 | Who decides what a person may do | The services. The client hides what is not allowed, but that is comfort and no protection |
 | Which texts | `core/texts`: one file per language, checked by the compiler for missing ones. The services send codes, and the client says them in words |
 | What differs between environments | Two files in `/etc/web`, from `assembly-kubernetes/overlays`: `config.json` for the browser, `environment.conf` for the web server ([0001](decisions/0001-one-image-for-all-environments.md)) |
-| What happens with an error in a browser | It goes to `/app/error-report` and from there to the logs of the project, at most five per visit and without personal data; the alarm for errors in the logs then makes a ticket |
+| What happens with an error in a browser | It goes to `/app/error-report` and from there to the logs of the project, at most five per visit and without personal data; the alarm for errors in the logs makes a ticket when ten or more arrive within ten minutes |
 
 ## What a browser may do
 

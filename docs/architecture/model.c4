@@ -39,7 +39,7 @@ model {
     }
     ordersDb = store 'Orders database' { technology 'PostgreSQL' }
     flags = service 'Feature flags' {
-      technology 'flagd'
+      technology 'Files in the form of flagd, read with OpenFeature'
       description 'Which feature is on, per service and environment'
       metadata { repository 'volan-feature-flags' }
     }
@@ -74,11 +74,12 @@ model {
   volan.web -> volan.observe 'Reports errors of browsers'
   volan.gateway -> volan.orders 'Passes calls on'
   volan.gateway -> volan.web 'Passes the pages on'
+  volan.gateway -> volan.observe 'Sends traces'
   volan.orders -> volan.ordersDb 'Keeps orders, and events until they are sent'
   volan.orders -> catalog 'Asks for prices'
   volan.orders -> login 'Reads its keys to check tokens'
-  volan.orders -> volan.flags 'Asks whether cancelling is on'
-  volan.orders -[event]-> volan.events 'Order placed, order cancelled'
+  volan.orders -> volan.flags 'Reads whether cancelling is on, from a mounted file'
+  volan.orders -[event]-> volan.events 'Order placed, cancelled, shipped'
   volan.events -[event]-> shipping 'What to send'
   shipping -[event]-> volan.events 'Parcel sent'
   volan.events -[event]-> volan.orders 'Parcel sent'
