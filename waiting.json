@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:07:30.814Z",
+  "at": "2026-12-31T17:10:04.505Z",
   "limit": null,
   "tickets": [
     {
@@ -348,11 +348,11 @@
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
-      "kind": "same-file",
-      "reason": "same file as PR #337: `.github/dependency-review.yml`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\".github/dependency-review.yml\",337,null,null,null,null,null]",
-      "since": "2026-12-31T17:07:30.814Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T17:10:04.505Z"
     },
     {
       "repo": "volan",
