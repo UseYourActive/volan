@@ -11,7 +11,14 @@ const NOTED = () => json(fill(), 201);
 
 describe('NewFillPage', () => {
   /** The page asks for the car and for its last fill; the other answers are for what is sent. */
-  const show = async (answers: Answers = [], { of = car({ fuel: 'DIESEL' }), last = fill(), language = 'en' } = {}) => {
+  const show = async (
+    answers: Answers = [],
+    {
+      of = car({ fuel: 'DIESEL' }),
+      last = fill(),
+      language = 'en',
+    }: { of?: Car; last?: Fill | null; language?: string } = {},
+  ) => {
     TestBed.resetTestingModule();
     const asked = server(json(of), json({ fills: last ? [last] : [] }), ...answers);
     TestBed.configureTestingModule({ providers: [surroundings] });
