@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T22:37:28.505Z",
+  "at": "2026-12-31T22:38:21.154Z",
   "limit": null,
   "tickets": [
     {
@@ -56,11 +56,13 @@
       "repo": "volan",
       "issue": 71,
       "title": "The app shows what ends next and the cars, also without a connection",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,428,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T22:37:28.505Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #428",
+      "also": [
+        "PR #428 is being changed"
+      ],
+      "state": "[\"running\",null,null,428,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T22:38:21.154Z"
     },
     {
       "repo": "volan",
@@ -351,12 +353,12 @@
       "issue": 299,
       "title": "A menu at the side or at the bottom, and a page for signing in, in the new look",
       "kind": "running",
-      "reason": "running: ui-tester on PR #404",
+      "reason": "running: examiner on PR #404",
       "also": [
         "PR #404 is being changed"
       ],
-      "state": "[\"running\",null,null,404,null,null,null,\"ui-tester\",null]",
-      "since": "2026-12-31T22:32:51.129Z"
+      "state": "[\"running\",null,null,404,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T22:38:21.154Z"
     },
     {
       "repo": "volan",
@@ -844,13 +846,11 @@
       "repo": "volan",
       "issue": 412,
       "title": "Page: what ends next, over all cars",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #427",
-      "also": [
-        "PR #427 is being changed"
-      ],
-      "state": "[\"running\",null,null,427,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T22:37:28.505Z"
+      "kind": "pr",
+      "reason": "PR #427 is approved and waits to be merged; 7 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,427,null,null,null,null,null]",
+      "since": "2026-12-31T22:38:21.154Z"
     },
     {
       "repo": "volan",
