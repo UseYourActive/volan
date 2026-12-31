@@ -5,7 +5,7 @@ checked: 2026-12-31
 
 **When:** real people should sign in to the Volan on your computer · **You need:** what [the README](../../README.md#run-it-on-your-computer) names, and for Google the client id and secret of its entry there
 
-1. Only for Google: write `.local/google.json` in the root folder **before the first start**: `{"clientId": "…", "clientSecret": "…"}`. Git ignores it. Without this file a page plays Google, where you choose a made-up person and need no password
+1. Only for Google: write `.local/google.json` in the root folder, before the first start or [at any time later](#google-later-or-other-values): `{"clientId": "…", "clientSecret": "…"}`. Git ignores it. Without this file a page plays Google, where you choose a made-up person and need no password
 2. Start: `node tools/local/cluster.mjs up --sign-in keycloak`. It ends with "Everything runs"
 3. Invite yourself, in the folder `gitops`: `node tools/sign-in/invite.mjs add name@example.com`. [More about inviting](invite-somebody.md). The made-up people have the addresses `anna@example.com`, `ben@example.com` and `sam@example.com`
 4. Open http://127.0.0.1:8000/app/ and sign in
@@ -23,10 +23,20 @@ With the page that plays Google a browser can check it too. Invite Anna and Ben,
 | `up` again, a restart of the computer, or `docker stop k3d-volan-serverlb k3d-volan-server-0`, and then `up` | Stay |
 | `node tools/local/cluster.mjs down` | **Gone, all of them**, with the key of Keycloak and the choice of the sign-in. There is no backup yet |
 
-Values in `.local/google.json` that come or change after the first start change nothing, and `up` says so. Until a script brings them to a Keycloak that is there, they need a new database: `down`, then step 2. This deletes the cars too.
+## Google later, or other values
+
+1. Write, change or remove `.local/google.json`
+2. `node tools/local/cluster.mjs up --sign-in keycloak`. It takes about a minute longer than usual, because it gives Keycloak the values with [an administrator who is there only for this](../../gitops/docs/decisions/0003-the-realm-is-made-at-the-first-start.md)
+
+- **Everybody has to sign in again** when the page that plays Google gives way to Google, or the other way round; `up` says so. The invitations stay, and whoever has the same address as before finds their cars again. `anna@example.com` is a made-up address, so with Google invite the real ones
+- Without a change of the values `up` leaves Keycloak alone
+- When `up` breaks off, run it again: it repeats this step until it has worked
+- Google shows its own page for wrong values. `up` cannot know whether they are right, because it does not ask Google
 
 **If it did not:**
 
+- "`.local/google.json` is not JSON", or has no `clientId` or `clientSecret`: nothing was changed, and the sign-in runs as before. Correct the file, or remove it for the page that plays Google
+- "The sign-in got no temporary administrator": the lines below it are from Keycloak. Run `up` again
 - "This cluster is from before its database had a disk that stays": it was made by an older version. `down` removes it with its cars, then start again
 - "Your account is already linked": the same person signed in for the first time in two browsers at the same moment. Try again
 - `token`, `fill` and `test` need the played sign-in, because they sign tokens with a key that only it knows
