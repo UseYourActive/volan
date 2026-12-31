@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T03:37:23.871Z",
+  "at": "2026-12-31T03:38:12.536Z",
   "limit": null,
   "tickets": [
     {
@@ -257,12 +257,12 @@
       "issue": 62,
       "title": "The empty Android app with its checks",
       "kind": "running",
-      "reason": "running: code-reviewer on PR #142",
+      "reason": "running: security-reviewer on PR #142",
       "also": [
-        "next: examiner starts for a review"
+        "PR #142 is being changed"
       ],
-      "state": "[\"running\",null,null,142,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T03:35:13.105Z"
+      "state": "[\"running\",null,null,142,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T03:38:12.536Z"
     },
     {
       "repo": "volan",
