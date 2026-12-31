@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T01:30:29.402Z",
+  "at": "2026-12-31T01:31:26.956Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 27,
       "title": "Put the deadlines of a car into the calendar of the phone",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T01:30:29.402Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T01:31:26.956Z"
     },
     {
       "repo": "volan",
