@@ -21,6 +21,9 @@ Promise.resolve()
   .then((settings) => bootstrapApplication(App, appConfig(settings)))
   .catch((error: unknown) => {
     // Nothing of the application runs yet, so this text is written by hand
-    document.body.textContent = LANGUAGES[firstLanguage()].doesNotStart;
+    const text = document.createElement('p');
+    text.className = 'does-not-start';
+    text.textContent = LANGUAGES[firstLanguage()].doesNotStart;
+    document.body.replaceChildren(text);
     console.error(error);
   });

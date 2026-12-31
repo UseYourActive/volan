@@ -16,12 +16,13 @@ import { filter, skip } from 'rxjs';
 import { SETTINGS } from './core/settings';
 import { SignIn } from './core/sign-in/sign-in';
 import { Language } from './core/texts/language';
+import { HomeScreenHelp } from './home-screen-help';
 import { Loading } from './shared/loading';
 
 /** The frame around every page: name, menu, language and sign-in. */
 @Component({
   selector: 'app-root',
-  imports: [Loading, MatButtonModule, RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [HomeScreenHelp, Loading, MatButtonModule, RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
