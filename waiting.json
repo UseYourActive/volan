@@ -1,18 +1,16 @@
 {
-  "at": "2026-12-31T19:25:08.346Z",
+  "at": "2026-12-31T19:27:02.546Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 37,
       "title": "Drop the tables of the example",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #391",
-      "also": [
-        "PR #391 is being changed"
-      ],
-      "state": "[\"running\",null,null,391,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T19:22:45.812Z"
+      "kind": "pr",
+      "reason": "PR #391 is approved and waits to be merged; 2 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,391,null,null,null,null,null]",
+      "since": "2026-12-31T19:27:02.546Z"
     },
     {
       "repo": "volan",
