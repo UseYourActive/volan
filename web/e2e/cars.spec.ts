@@ -10,7 +10,7 @@ test('somebody adds a car and reads its name in the list, with the keyboard alon
   await signIn(page, 'Ben', 'cars');
   await expect(page.getByRole('heading', { name: 'Your cars' })).toBeVisible();
   const toForm = page.getByRole('link', { name: 'Add a car' });
-  await tabTo(page, toForm);
+  await tabTo(page, toForm, 12);
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Add a car' })).toBeVisible();
   await expect(page.getByRole('main')).toBeFocused();
