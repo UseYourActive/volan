@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:58:06.160Z",
+  "at": "2026-12-31T04:58:53.442Z",
   "limit": null,
   "tickets": [
     {
@@ -570,16 +570,6 @@
     },
     {
       "repo": "volan",
-      "issue": 135,
-      "title": "[deps] Keep jOOQ at 3.20.3 until quarkus-jooq moves (update to 3.20.21)",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T04:58:06.160Z"
-    },
-    {
-      "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
@@ -612,11 +602,11 @@
       "repo": "volan",
       "issue": 146,
       "title": "Only the job that needs everything saves the Maven cache",
-      "kind": "same-file",
-      "reason": "same file as PR #154: `commons/parent/pom.xml`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"commons/parent/pom.xml\",154,null,null,null,null,null]",
-      "since": "2026-12-31T04:54:31.189Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T04:58:53.442Z"
     },
     {
       "repo": "volan",
