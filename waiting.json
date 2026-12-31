@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:02:03.407Z",
+  "at": "2026-12-31T10:02:52.237Z",
   "limit": null,
   "tickets": [
     {
@@ -38,13 +38,11 @@
       "repo": "volan",
       "issue": 41,
       "title": "Start the whole project with Keycloak",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #211",
-      "also": [
-        "PR #211 is approved and waits to be merged; 2 tickets wait for its files"
-      ],
-      "state": "[\"running\",null,null,211,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T10:00:32.438Z"
+      "kind": "pr",
+      "reason": "PR #211 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,211,null,null,null,null,null]",
+      "since": "2026-12-31T10:02:52.237Z"
     },
     {
       "repo": "volan",
@@ -442,11 +440,11 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #125: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:02:03.407Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,125,null,null,null,null]",
+      "since": "2026-12-31T10:02:52.237Z"
     },
     {
       "repo": "volan",
