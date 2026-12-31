@@ -1,0 +1,90 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sign-in
+spec:
+  selector: { app: sign-in }
+  ports: [{ name: http, port: 80, targetPort: http }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sign-in
+spec:
+  # One copy, and never two versions at the same database: a new version changes its tables.
+  replicas: 1
+  strategy: { type: Recreate }
+  selector: { matchLabels: { app: sign-in } }
+  template:
+    metadata:
+      labels: { app: sign-in }
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile: { type: RuntimeDefault }
+      initContainers:
+        # Keycloak writes its settings into this folder of its own program at the start. The image stays read-only, so it gets a copy.
+        - name: program
+          image: keycloak
+          command: [cp, -r, /opt/keycloak/lib/quarkus/., /copy/]
+          resources:
+            requests: { cpu: 50m, memory: 32Mi }
+            limits: { memory: 64Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          volumeMounts:
+            - { name: program, mountPath: /copy }
+      containers:
+        - name: keycloak
+          image: keycloak
+          # Makes the realm when the database has none, and leaves one that is there alone.
+          args: [start, --import-realm]
+          ports: [{ name: http, containerPort: 8080 }, { name: health, containerPort: 9000 }]
+          envFrom:
+            - configMapRef: { name: sign-in-settings }
+            - configMapRef: { name: sign-in-addresses }
+          env:
+            - name: KC_DB_USERNAME
+              valueFrom: { secretKeyRef: { name: sign-in-db, key: user } }
+            - name: KC_DB_PASSWORD
+              valueFrom: { secretKeyRef: { name: sign-in-db, key: password } }
+          startupProbe:
+            httpGet: { path: /health/started, port: health }
+            periodSeconds: 3
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: { path: /health/ready, port: health }
+            periodSeconds: 5
+          # Looks only at the process itself: a restart does not repair a database.
+          livenessProbe:
+            httpGet: { path: /health/live, port: health }
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 100m, memory: 768Mi }
+            limits: { memory: 1Gi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          volumeMounts:
+            - { name: program, mountPath: /opt/keycloak/lib/quarkus }
+            # Its log of transactions. Without a place to write, every start takes half a minute longer.
+            - { name: data, mountPath: /opt/keycloak/data }
+            - { name: realm, mountPath: /opt/keycloak/data/import, readOnly: true }
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: program
+          emptyDir: {}
+        - name: data
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
+        - name: realm
+          configMap: { name: sign-in-realm }

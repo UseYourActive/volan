@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: [sign-in.yaml]
+# tools/sign-in/try.mjs starts the same image.
+images:
+  - name: keycloak
+    newName: quay.io/keycloak/keycloak
+    newTag: 26.8.4
+    digest: sha256:d6fa62cdbf02f731d58ecc23d26dc90d3696a7bd839d6452189ad19b454bb165
+configMapGenerator:
+  - name: sign-in-settings
+    envs: [settings.env]
+  - name: sign-in-realm
+    files: [realm-volan.json]
