@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T15:12:36.893Z",
+  "at": "2026-12-31T15:13:18.280Z",
   "limit": null,
   "tickets": [
     {
@@ -97,13 +97,12 @@
       "issue": 70,
       "title": "Sign in from the app through the browser of the phone",
       "kind": "running",
-      "reason": "running: code-reviewer on PR #284",
+      "reason": "running: examiner on PR #284",
       "also": [
-        "next: examiner starts for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,284,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T15:09:13.038Z"
+      "state": "[\"running\",null,null,284,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T15:13:18.280Z"
     },
     {
       "repo": "volan",
