@@ -9,7 +9,9 @@ import { pathToFileURL } from 'node:url';
 const NAME = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 const PATH = /^\/$|^(\/([A-Za-z0-9._-]+|\{[a-z][A-Za-z0-9]*\}))+$/;
 const METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
-const FIELDS = ['name', 'service', 'methods', 'path', 'answerWithin', 'open', 'below'];
+const FIELDS = ['name', 'service', 'methods', 'path', 'answerWithin', 'open', 'below', 'kilobytes'];
+/** The largest body a route may allow. try.mjs proves that the gateway has the memory for five of them at once. */
+const MOST_KILOBYTES = 10_240;
 /** Doors that only the inside uses. A path with one of these words never becomes a route. */
 const INSIDE = ['health', 'metrics', 'internal', 'admin', 'q', 'openapi', 'swagger-ui', 'test'];
 
@@ -39,6 +41,7 @@ export function problems({ routes, limits }) {
     if (route.answerWithin !== undefined && !(route.answerWithin >= 1 && route.answerWithin <= 60)) say('"answerWithin" is between 1 and 60 seconds');
     if (route.open !== undefined && !(typeof route.open === 'string' && route.open.trim().length > 10)) say('"open" is the reason why no token is needed, not a switch');
     if (route.below !== undefined && (route.below !== true || !route.open || route.path === '/' || route.methods?.join() !== 'GET')) say('"below" opens every path under this one, so it is only for reading files that everybody may see (GET, with "open")');
+    if (route.kilobytes !== undefined && !(Number.isInteger(route.kilobytes) && route.kilobytes > limits?.kilobytes && route.kilobytes <= MOST_KILOBYTES)) say(`"kilobytes" is a whole number above the common limit of ${limits?.kilobytes} and at most ${MOST_KILOBYTES}`);
     for (const field of Object.keys(route)) if (!FIELDS.includes(field)) say(`"${field}" is not known`);
   }
   if (!(limits?.requestsPerMinute > 0) || !(limits?.kilobytes > 0)) found.push('limits: requestsPerMinute and kilobytes are needed');
@@ -65,13 +68,21 @@ end`],
 end`],
 };
 
+const sizeLimit = (kilobytes) => ({ name: 'request-size-limiting', config: { allowed_payload_size: kilobytes, size_unit: 'kilobytes', require_content_length: false } });
+
+/** What only this route has. Kong takes a plugin of the route instead of the common one with the same name. */
+const pluginsOf = (route) => [
+  ...(route.open ? [] : [{ name: 'jwt', config: { key_claim_name: 'iss', claims_to_verify: ['exp'], uri_param_names: [] } }]),
+  ...(route.kilobytes ? [sizeLimit(route.kilobytes)] : []),
+];
+
 export function build({ routes, limits }, { issuer, key }) {
   return {
     _format_version: '3.0',
     plugins: [
       { name: 'correlation-id', config: { header_name: 'X-Request-Id', generator: 'uuid', echo_downstream: true } },
       { name: 'rate-limiting', config: { minute: limits.requestsPerMinute, policy: 'local', limit_by: 'ip' } },
-      { name: 'request-size-limiting', config: { allowed_payload_size: limits.kilobytes, size_unit: 'kilobytes', require_content_length: false } },
+      sizeLimit(limits.kilobytes),
       { name: 'opentelemetry', config: { traces_endpoint: 'http://telemetry.monitoring:4318/v1/traces', resource_attributes: { 'service.name': 'api-gateway' } } },
       { name: 'post-function', config: SAME_FORM },
     ],
@@ -82,7 +93,7 @@ export function build({ routes, limits }, { issuer, key }) {
       retries: r.methods.every((m) => m === 'GET') ? 1 : 0,
       routes: [{
         name: r.name, methods: r.methods, paths: [pattern(r.path, r.below)], strip_path: false, preserve_host: false,
-        ...(r.open ? {} : { plugins: [{ name: 'jwt', config: { key_claim_name: 'iss', claims_to_verify: ['exp'], uri_param_names: [] } }] }),
+        ...(pluginsOf(r).length ? { plugins: pluginsOf(r) } : {}),
       }],
     })),
   };

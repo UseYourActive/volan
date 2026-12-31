@@ -4,14 +4,21 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { generateKeyPairSync, sign } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { request } from 'node:http';
 import { createServer } from 'node:net';
 import { join, resolve } from 'node:path';
 import { build } from './build.mjs';
 
 const name = `gateway-try-${process.pid}`;
 const docker = (...args) => execFileSync('docker', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
-const image = /image: (kong\S+)/.exec(readFileSync('assembly-kubernetes/base/deployment.yaml', 'utf8'))[1];
+const deployment = readFileSync('assembly-kubernetes/base/deployment.yaml', 'utf8');
+const image = /image: (kong\S+)/.exec(deployment)[1];
+// The same settings and the same memory as in the cluster
+const environment = [...deployment.matchAll(/\{ name: (KONG_\w+), value: (?:"([^"]*)"|(\S+)) \}/g)].flatMap(([, key, quoted, plain]) => ['--env', `${key}=${quoted ?? plain}`]);
+const memory = `${/limits: \{ memory: (\d+)Mi \}/.exec(deployment)[1]}m`;
 const source = JSON.parse(readFileSync('routes.json', 'utf8'));
+// Until a real route allows a larger body, one made only for this try
+if (!source.routes.some((r) => r.kilobytes)) source.routes.push({ name: 'try-uploads', service: 'try-uploads', methods: ['POST'], path: '/try/uploads', kilobytes: 10_240 });
 const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
 const stranger = generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey;
 const issuer = 'https://try-identity';
@@ -34,24 +41,27 @@ const started = Date.now();
 try {
   const port = await freePort();
   docker('network', 'create', name);
-  // Says what arrived, for any path
+  // Says what arrived, for any path, and how many bytes of a body
   docker('run', '--detach', '--name', `${name}-behind`, '--network', name, ...[...new Set(source.routes.map((r) => r.service))].flatMap((s) => ['--network-alias', s]),
     '--entrypoint', 'sh', image, '-c', `cat > /tmp/n.conf <<'X'
-pid /tmp/n.pid; error_log /dev/stderr; events {} http { access_log off; ${['client_body', 'proxy', 'fastcgi', 'uwsgi', 'scgi'].map((t) => `${t}_temp_path /tmp/${t};`).join(' ')} server { listen 8080; location / { default_type text/plain; return 200 "$request_method $uri $http_x_request_id"; } } }
+pid /tmp/n.pid; error_log /dev/stderr; events {} http { access_log off; ${['client_body', 'proxy', 'fastcgi', 'uwsgi', 'scgi'].map((t) => `${t}_temp_path /tmp/${t};`).join(' ')} server { listen 8080; client_max_body_size 0; client_body_buffer_size 11m; location / { default_type text/plain; content_by_lua_block {
+  ngx.req.read_body()
+  ngx.header["X-Body-Bytes"] = #(ngx.req.get_body_data() or "")
+  ngx.print(ngx.req.get_method(), " ", ngx.var.uri, " ", ngx.var.http_x_request_id)
+} } } }
 X
 exec /usr/local/openresty/nginx/sbin/nginx -e /dev/stderr -c /tmp/n.conf -g 'daemon off;'`);
   settings.services.forEach((s) => { s.url = s.url.replace(':80', ':8080'); });
   writeFileSync(join(folder, 'kong.json'), JSON.stringify(settings));
   docker('run', '--detach', '--name', name, '--network', name, '--publish', `127.0.0.1:${port}:8000`, '--volume', `${folder}:/etc/gateway:ro`,
-    '--env', 'KONG_DATABASE=off', '--env', 'KONG_DECLARATIVE_CONFIG=/etc/gateway/kong.json', '--env', 'KONG_ADMIN_LISTEN=off',
-    '--env', 'KONG_HEADERS=off', '--env', 'KONG_NGINX_WORKER_PROCESSES=1', image);
+    '--memory', memory, '--memory-swap', memory, ...environment, image);
 
-  async function call(path, { method = 'GET', key = token(), headers = {}, body } = {}) {
+  async function call(path, { method = 'GET', key = token(), headers = {}, body, duplex } = {}) {
     // Not AbortSignal.timeout: its timer lets Node end in the middle when the port drops the first call.
     const patience = new AbortController();
     const timer = setTimeout(() => patience.abort(new Error(`${method} ${path}: no answer within 10 s`)), 10_000);
     try {
-      return await fetch(`http://127.0.0.1:${port}${path}`, { method, body, headers: { ...(key ? { authorization: `Bearer ${key}` } : {}), ...headers }, signal: patience.signal });
+      return await fetch(`http://127.0.0.1:${port}${path}`, { method, body, duplex, headers: { ...(key ? { authorization: `Bearer ${key}` } : {}), ...headers }, signal: patience.signal });
     } finally {
       clearTimeout(timer);
     }
@@ -101,11 +111,40 @@ exec /usr/local/openresty/nginx/sbin/nginx -e /dev/stderr -c /tmp/n.conf -g 'dae
     check('a token in the address is refused, because addresses are logged', async () => assert.equal((await call(`${path}?jwt=${token()}`, { method, key: null })).status, 401));
     check('the number a caller sends is kept', async () => assert.equal((await call(path, { method, headers: { 'x-request-id': 'complaint-4711' } })).headers.get('x-request-id'), 'complaint-4711'));
   }
-  const writing = source.routes.find((r) => r.methods.includes('POST'));
-  if (writing) {
-    check('a body that is too large is refused', async () => refusal(
-      await call(writing.path.replace(/\{[^}]*\}/g, '4711'), { method: 'POST', body: 'x'.repeat((source.limits.kilobytes + 1) * 1024) }), 413, 'TOO_LARGE'));
+  const arrived = (answer, bytes) => assert.deepEqual([answer.status, answer.headers.get('x-body-bytes')], [200, String(bytes)]);
+  for (const r of source.routes) {
+    const path = r.path.replace(/\{[^}]*\}/g, '4711');
+    const most = r.kilobytes ?? source.limits.kilobytes;
+    for (const method of r.methods.filter((m) => ['POST', 'PUT', 'PATCH'].includes(m))) {
+      for (const [how, send] of [
+        ['', (kilobytes) => call(path, { method, body: Buffer.alloc(kilobytes * 1024, 'x') })],
+        [' without Content-Length', (kilobytes) => call(path, { method, body: new Blob([Buffer.alloc(kilobytes * 1024, 'x')]).stream(), duplex: 'half' })],
+      ]) {
+        check(`${method} ${path} takes ${most} KB${how}`, async () => arrived(await send(most), most * 1024));
+        check(`${method} ${path} refuses ${most + 1} KB${how}`, async () => refusal(await send(most + 1), 413, 'TOO_LARGE'));
+      }
+    }
   }
+  const large = source.routes.filter((r) => r.kilobytes).sort((a, b) => b.kilobytes - a.kilobytes)[0];
+  check(`five bodies of ${large.kilobytes} KB at the same time fit into ${memory} of memory`, async () => {
+    const path = large.path.replace(/\{[^}]*\}/g, '4711');
+    const body = Buffer.alloc(large.kilobytes * 1024, 'x');
+    // Each holds back its last byte until all others are there too.
+    const uploads = Array.from({ length: 5 }, () => {
+      const upload = request({ host: '127.0.0.1', port, path, method: large.methods[0], headers: { authorization: `Bearer ${token()}`, 'content-length': body.length }, timeout: 10_000 });
+      upload.on('timeout', () => upload.destroy(new Error('no answer within 10 s')));
+      const status = new Promise((done, failed) => { upload.on('error', failed); upload.on('response', (answer) => { answer.resume(); done([answer.statusCode, answer.headers['x-body-bytes']]); }); });
+      const sent = new Promise((done) => { upload.write(body.subarray(1), done); });
+      return { upload, status, sent };
+    });
+    const answers = Promise.all(uploads.map((u) => u.status));
+    await Promise.race([Promise.all(uploads.map((u) => u.sent)), answers]);
+    for (const { upload } of uploads) upload.end('x');
+    assert.deepEqual(await answers, uploads.map(() => [200, String(body.length)]));
+    // A worker that ran out of memory is replaced at once, so only the kernel tells.
+    assert.match(docker('exec', name, 'cat', '/sys/fs/cgroup/memory.events'), /^oom_kill 0$/m);
+    console.log(`      at most ${Math.round(docker('exec', name, 'cat', '/sys/fs/cgroup/memory.peak') / 1024 ** 2)} MB were used, files in memory included`);
+  });
   for (const path of ['/health/ready', '/q/openapi', '/metrics', '/nothing', '/app-other', '/orders/../health/ready', '//health/ready', '/%68ealth/ready']) {
     check(`${path} leads nowhere`, async () => refusal(await call(path), 404, 'HTTP_404'));
   }
