@@ -31,4 +31,34 @@
         <item quantity="one">изтече преди %d ден</item>
         <item quantity="other">изтече преди %d дни</item>
     </plurals>
+
+    <string name="signin_server_title">Вашият сървър</string>
+    <string name="signin_server_help">Въведете адреса, на който отваряте Volan в браузъра.</string>
+    <string name="signin_server_label">Адрес на сървъра</string>
+    <string name="signin_server_example">Например https://volan.example.com</string>
+    <string name="signin_server_connect">Свързване</string>
+    <string name="signin_server_looking">Търси се вашият Volan</string>
+    <string name="signin_server_empty">Въведете адреса на вашия Volan.</string>
+    <string name="signin_server_no_address">Напишете целия адрес, например https://volan.example.com.</string>
+    <string name="signin_server_not_safe">Адресът трябва да започва с https://, за да не може никой да чете данните ви.</string>
+    <string name="signin_server_no_volan">На този адрес не отговаря Volan. Проверете как е написан.</string>
+    <string name="signin_title">Добре дошли</string>
+    <string name="signin_invited">Volan е за поканени хора.</string>
+    <string name="signin_ready">Влезте, за да видите колите си.</string>
+    <string name="signin_button">Вход</string>
+    <string name="signin_another">Избери друг профил</string>
+    <string name="signin_opening">Отваря се страницата за вход</string>
+    <string name="signin_running">Влизате във Volan</string>
+    <string name="signin_closed">Не влязохте във Volan. Можете да изберете друг профил и да опитате отново.</string>
+    <string name="signin_refused">Този профил не е поканен. Изберете друг профил или помолете човека, който поддържа Volan, да ви покани.</string>
+    <string name="signin_failed">Входът не беше успешен. Моля, опитайте отново.</string>
+    <string name="signin_no_browser">На този телефон няма браузър. Инсталирайте браузър и след това влезте.</string>
+    <string name="signin_ended">Времето изтече и излязохте от профила си. Влезте, за да продължите.</string>
+    <string name="signin_server">Сървър: %1$s</string>
+    <string name="signin_other_server">Използвай друг сървър</string>
+    <string name="signedin_title">Влезли сте</string>
+    <string name="signout_button">Изход</string>
+    <string name="signout_running">Излизане от профила</string>
+    <string name="signout_done">Излязохте от профила си.</string>
+    <string name="signout_only_here">Излязохте от профила си на този телефон. Сървърът не отговори, затова там входът може да остане още известно време.</string>
 </resources>

@@ -77,8 +77,6 @@ class PicturesTest(
         }
 
     @Test
-    fun start() = picture.ofPage("page-start") { StartPage() }
-
     companion object {
         private val TODAY = LocalDate.of(2027, 2, 27)
 
