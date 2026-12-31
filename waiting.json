@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:18:21.130Z",
+  "at": "2026-12-31T04:19:06.756Z",
   "limit": null,
   "tickets": [
     {
@@ -518,13 +518,13 @@
       "repo": "volan",
       "issue": 94,
       "title": "[deps] Keep @types/node at 24 in web while Node 24.15 is supported",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #156",
       "also": [
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,156,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T04:18:21.130Z"
+      "state": "[\"running\",null,null,156,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T04:19:06.756Z"
     },
     {
       "repo": "volan",
