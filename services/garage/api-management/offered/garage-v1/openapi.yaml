@@ -690,7 +690,7 @@ components:
           example: Škoda
         searchNames:
           type: array
-          description: What people also type for it, such as the Bulgarian name. Often empty
+          description: What people also type for it, such as the Bulgarian name
           items: { type: string, maxLength: 40 }
           example: [Шкода]
     Model:

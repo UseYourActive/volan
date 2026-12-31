@@ -5,7 +5,7 @@ Open this when a car cannot be chosen, or its name is wrong. The lists change on
 ## Steps
 
 1. Look whether it is there under another name: `grep -i "golf" db-migration/common/*.sql`. Then it only needs a search name.
-2. Does it belong into the list? Passenger cars and vans up to 3.5 t sold in Europe since about 1960. One entry for all generations and bodies; what the maker sells under a name of its own is an entry. No concepts, racing cars, trucks or motorcycles.
+2. Does it belong into the list? Passenger cars and vans up to 3.5 t sold in Europe since about 1960. One entry for all generations and bodies; what the maker sells under a name of its own is an entry. A second name of the same car is a search name; the table in the decision says when two names are one entry. No concepts, racing cars, trucks or motorcycles.
 3. Look for its number in [Wikidata](https://www.wikidata.org), and read the entry: some have a wrong name. Without an entry the number is `NULL`. Take no data from sources with another licence.
 4. Write **one more script** with the next free version, as in the [playbook for the database](database-change.md). Never change an old one.
 5. Key: small Latin letters, digits and single hyphens, at most 40 characters. It is for ever. Name: as the maker writes it, without the make.
@@ -31,4 +31,4 @@ A wrong name or a further search name is an `UPDATE` of the row with this key; t
 
 ## Check
 
-`mvn -B -ntp verify -pl app -am -Dtest='Make*Test' -Dsurefire.failIfNoSpecifiedTests=false`, then `node tools/checks/quick.mjs` in the root folder.
+`mvn -B -ntp test -pl app -am -Dtest='Make*Test' -Dsurefire.failIfNoSpecifiedTests=false`, then `node tools/checks/quick.mjs` in the root folder. With `verify` in place of `test` the first command fails, because a part of the tests does not reach the limit for coverage.

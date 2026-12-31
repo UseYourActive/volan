@@ -90,6 +90,42 @@ class MakeBFTest {
     assertThat(makes.listModels(named(make).key())).extracting(ModelDO::name).contains(model);
   }
 
+  /** Two owners of the same car must not end up with two keys. */
+  @ParameterizedTest
+  @CsvSource({
+    "Opel, Crossland, Crossland X",
+    "Opel, Grandland, Grandland X",
+    "Opel, Mokka, Mokka X",
+    "Subaru, XV, Crosstrek",
+    "Nissan, Navara, Frontier",
+    "Mitsubishi, ASX, Outlander Sport",
+    "Mitsubishi, Space Runner, RVR",
+    "Mitsubishi, Space Wagon, Chariot",
+    "Kia, Quoris, K9",
+    "Kia, Optima, K5",
+    "Renault, Symbol, Thalia",
+    "Isuzu, Piazza, Impulse",
+    "Suzuki, S-Cross, SX4 S-Cross",
+    "Ford, C-Max, Focus C-Max",
+    "Infiniti, QX70, FX",
+    "Lada, 2107, Riva",
+    "Toyota, Carina, Carina II",
+    "Toyota, Carina, Carina E",
+    "Volkswagen, Transporter, T1",
+    "Volkswagen, Transporter, T2",
+    "Volkswagen, Transporter, T3"
+  })
+  void anotherNameOfACarOrOfItsGenerationIsASearchName(
+      final String make, final String model, final String otherName) {
+    final List<ModelDO> models = makes.listModels(named(make).key());
+
+    assertThat(models)
+        .filteredOn(one -> one.name().equals(model))
+        .singleElement()
+        .satisfies(one -> assertThat(one.searchNames()).contains(otherName));
+    assertThat(models).extracting(ModelDO::name).doesNotContain(otherName);
+  }
+
   @Test
   void everyMakeHasModelsButNeverMoreThanTheContractSays() {
     assertThat(makes.list())
@@ -139,7 +175,7 @@ class MakeBFTest {
             .toList();
 
     assertThat(makesThen).hasSize(178);
-    assertThat(modelsThen).hasSize(2973);
+    assertThat(modelsThen).hasSize(2828);
     assertThat(makesNow).containsAll(makesThen);
     assertThat(modelsNow).containsAll(modelsThen);
   }
