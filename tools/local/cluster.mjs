@@ -17,7 +17,10 @@ import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PARTS } from '../orchestrator/settings.mjs';
-import { changed, chosenSignIn, googleOf, keycloakDatabase, keycloakSecrets, repositories, runsHere, signInFiles, signInOf, standIns, tight, unready, unwell, without } from './plan.mjs';
+import {
+  ADMINISTRATOR, administratorJob, changed, chosenSignIn, endOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets, providerDuring,
+  providerIn, rememberedOf, repositories, runsHere, signInFiles, signInOf, standIns, tight, unready, unwell, without,
+} from './plan.mjs';
 import { isHere, neighbours, oldCopies } from './repositories.mjs';
 
 const NAME = 'volan';
@@ -227,7 +230,7 @@ async function surroundings(all, { jwks }, signIn) {
   // YAML first: when a text begins with JSON, kubectl takes all of it for JSON
   await apply([readFileSync(join(here, 'manifests/postgres.yaml'), 'utf8'), readFileSync(join(here, 'manifests/outside.yaml'), 'utf8').replace(`${NAME}-local-git:1`, GIT), ...maps, ...played.map((p) => JSON.stringify(p))].join('\n---\n'));
   if (signIn.kind === 'played') {
-    await kubectl(['-n', `${NAME}-local`, 'delete', 'deployment/sign-in', 'service/sign-in', 'service/sign-in-browser', '--ignore-not-found']); // Keycloak has the same door; its database stays
+    await kubectl(['-n', `${NAME}-local`, 'delete', 'deployment/sign-in', 'service/sign-in', 'service/sign-in-browser', `job/${ADMINISTRATOR}`, `secret/${ADMINISTRATOR}`, '--ignore-not-found']); // Keycloak has the same door; its database stays
     if (web) await playedSignIn(web, { door: 'signIn', issuer: signIn.issuer });
   }
   if (before && before !== mark) await kubectl(['-n', `${NAME}-local`, 'rollout', 'restart', 'deployment/stand-ins']); // it reads its files only at the start
@@ -247,42 +250,103 @@ async function playedSignIn(web, { door, issuer }) {
   await kubectl(['-n', 'outside', 'rollout', 'status', 'deployment/sign-in', '--timeout=180s']);
 }
 
+/** The two values of Google, or null when the provider is played. */
+function googleHere() {
+  const text = textOf(GOOGLE);
+  const google = text === undefined ? null : googleOf(text);
+  if (google) hidden.push(google.secret, google.id);
+  return google;
+}
+
+/** The mark of the values that Keycloak got last, and its provider. They stand where its database is, because all go together. */
+const MEMORY = { mark: 'sign-in-values', provider: 'sign-in-provider' };
+const remember = (what) => kubectl(['annotate', 'namespace', 'data', ...Object.entries(what).map(([name, value]) => (value ? `${MEMORY[name]}=${value}` : `${MEMORY[name]}-`)), '--overwrite']);
+
+/** Gives a Keycloak that has its realm already the values, with an administrator who is there only for this. */
+async function handOver(wanted, last, { namespace, address, realm }) {
+  const { giveValues } = await import(pathToFileURL(join(root, 'gitops/tools/sign-in/values.mjs')));
+  const inside = (args, options) => kubectl(['-n', namespace, ...args], options);
+  const clear = () => inside(['delete', `job/${ADMINISTRATOR}`, `secret/${ADMINISTRATOR}`, '--ignore-not-found', '--cascade=foreground', '--timeout=120s']);
+  const admin = { id: `temporary-${randomBytes(6).toString('hex')}`, secret: randomBytes(24).toString('base64url') };
+  hidden.push(admin.secret);
+  say('Giving the sign-in its values');
+  await remember({ mark: null }); // from here on nobody knows what it has, also when the file is changed back after an error
+  await clear(); // of a run that was stopped
+  let said;
+  try {
+    const job = JSON.parse(await inside(['create', '-o', 'json', '-f', '-'], { input: JSON.stringify(administratorJob(JSON.parse(await inside(['get', 'deployment', 'sign-in', '-o', 'json'])))) }));
+    // The pod waits for its secret. It belongs to the Job, so that it goes with it also when nobody is left to remove it
+    const ownerReferences = [{ apiVersion: 'batch/v1', kind: 'Job', name: ADMINISTRATOR, uid: job.metadata.uid }];
+    await inside(['create', '-f', '-'], { input: JSON.stringify({ apiVersion: 'v1', kind: 'Secret', metadata: { name: ADMINISTRATOR, ownerReferences }, stringData: admin }) });
+    for (const until = Date.now() + 330_000; ;) {
+      const end = endOf(JSON.parse(await inside(['get', 'job', ADMINISTRATOR, '-o', 'json'])));
+      if (end === 'Complete') break;
+      if (end || Date.now() > until) {
+        const { out } = await inside(['logs', `job/${ADMINISTRATOR}`, '--tail=10'], { allow: true });
+        throw new Error(`The sign-in got no temporary administrator, so its values stay as they were. The next "up" tries again\n${out}`);
+      }
+      await new Promise((r) => setTimeout(r, 1000));
+    }
+    await remember({ provider: providerDuring(last, wanted.played) });
+    said = await giveValues({
+      at: address, admin, realm, invite: wanted.secrets['sign-in-invitations']['client-secret'],
+      google: { id: wanted.secrets['sign-in-google']['client-id'], secret: wanted.secrets['sign-in-google']['client-secret'] },
+    });
+  } catch (error) {
+    await clear().catch((also) => { throw new Error(`${error.message}\n${also.message}`); });
+    throw error;
+  }
+  await clear();
+  say(handedOver(said, wanted.played, last));
+}
+
 /** The real sign-in, from the files of gitops. @returns the public key that signs its tokens */
-async function keycloak(all, signIn) {
+async function keycloak(all, signIn, google) {
   const [gitops, web] = ['gitops', 'web'].map((kind) => all.find((r) => r.kind === kind));
   const namespace = `${NAME}-local`;
   // From the folder, not from the copy: these programs read files of the parts next to them
   const [{ played: withPlayed }, { signingKey }] = await Promise.all(['gitops/tools/sign-in/try.mjs', 'api-gateway/tools/gateway/build.mjs'].map((f) => import(pathToFileURL(join(root, f)))));
   const there = JSON.parse(await kubectl(['-n', namespace, 'get', 'secrets', '-o', 'json'])).items;
   const known = Object.fromEntries(there.map(({ metadata, data = {} }) => [metadata.name, Object.fromEntries(Object.entries(data).map(([k, v]) => [k, Buffer.from(v, 'base64').toString('utf8')]))]));
-  const file = textOf(GOOGLE);
-  const google = file === undefined ? null : googleOf(file);
-  const { secrets, played, late } = keycloakSecrets(known, google, () => randomBytes(24).toString('base64url'));
-  if (!played) hidden.push(...Object.values(secrets['sign-in-google']));
-  if (late) say('.local/google.json is not what this Keycloak began with, and changes nothing. It needs a new database: docs/how-to/run-with-the-real-sign-in.md');
+  // Argo CD brings this one later. Another password until then would leave Keycloak and its database with two different ones
+  const database = JSON.parse(readFileSync(join(gitops.folder, 'secrets/local.json'), 'utf8'))[`${namespace}/sign-in-db`];
+  const wanted = keycloakSecrets({ ...(database && { 'sign-in-db': database }), ...known }, google, () => randomBytes(24).toString('base64url'));
+  const { secrets, played } = wanted;
+  hidden.push(...['sign-in-google', 'sign-in-invitations'].map((name) => secrets[name]['client-secret']));
+  if (!database) hidden.push(secrets['sign-in-db'].password); // the one of gitops is public, and an ordinary word
+  const realmFile = join(gitops.copy, 'sign-in/base/realm-volan.json');
 
   if (played) {
     if (!web) throw new Error('Without the client nobody plays Google: .local/google.json is needed');
     await playedSignIn(web, { door: 'provider', issuer: at('provider') });
-    const realm = join(gitops.copy, 'sign-in/base/realm-volan.json');
-    writeFileSync(realm, JSON.stringify(withPlayed(JSON.parse(readFileSync(realm, 'utf8')), at('provider'), `http://sign-in.outside:${PORTS.provider[1]}`), null, 2));
+    writeFileSync(realmFile, JSON.stringify(withPlayed(JSON.parse(readFileSync(realmFile, 'utf8')), at('provider'), `http://sign-in.outside:${PORTS.provider[1]}`), null, 2));
   } else await kubectl(['-n', 'outside', 'delete', 'deployment,service', 'sign-in', '--ignore-not-found']); // nobody chooses who to be beside the real Google
 
+  const { annotations = {} } = JSON.parse(await kubectl(['get', 'namespace', 'data', '-o', 'json'])).metadata;
+  const last = annotations[MEMORY.provider] ?? providerIn(known);
+  if (last) await remember({ provider: last }); // before the secrets change, which say it in an older cluster
   await kubectl(['-n', 'data', 'exec', '-i', 'deployment/postgres', '--', 'psql', '-q', '-U', 'postgres', '-v', 'ON_ERROR_STOP=1'], { input: keycloakDatabase(secrets['sign-in-db']) });
   await apply(JSON.stringify({ apiVersion: 'v1', kind: 'List', items: Object.entries(secrets).map(([name, stringData]) => ({ apiVersion: 'v1', kind: 'Secret', metadata: { namespace, name }, stringData })) }));
   await apply(await run('kubectl', ['kustomize', 'sign-in/overlays/local'], { cwd: gitops.copy }));
   say('Waiting for Keycloak');
   await kubectl(['-n', namespace, 'rollout', 'status', 'deployment/sign-in', '--timeout=600s']);
+  let key;
   for (const until = Date.now() + 120_000; ;) { // its door may still belong to the played sign-in for a moment
     try {
       const answer = await fetch(`${signIn.issuer}/protocol/openid-connect/certs`);
-      if (answer.ok) return signingKey(await answer.json());
+      if (answer.ok) {
+        key = signingKey(await answer.json());
+        break;
+      }
       throw new Error(`it answers ${answer.status}`);
     } catch (error) {
       if (Date.now() > until) throw new Error(`Keycloak cannot be asked for its key at ${signIn.issuer}: ${error.message}`);
       await new Promise((r) => setTimeout(r, 1000));
     }
   }
+  if (handsOver(wanted, annotations[MEMORY.mark])) await handOver(wanted, last, { namespace, address: signIn.address, realm: JSON.parse(readFileSync(realmFile, 'utf8')) });
+  await remember(rememberedOf(wanted)); // only now, so that a run that broke off is repeated
+  return key;
 }
 
 /** The queues, with the same Terraform as in the cloud. */
@@ -357,6 +421,7 @@ async function settled(all) {
 
 async function up(...args) {
   const signIn = signInOf(chosenSignIn(args, remembered()), at('signIn'));
+  const google = signIn.kind === 'keycloak' ? googleHere() : null; // before anything changes: with a wrong file everything stays as it runs
   if (spawnSync('docker', ['info'], { stdio: 'ignore' }).status !== 0) throw new Error('Docker does not answer. Is it running?');
   const all = repositories(PARTS, root, isHere);
   if (!all.some((r) => r.kind === 'gitops')) throw new Error(`${NAME}-gitops is missing: it says what runs`);
@@ -409,7 +474,7 @@ async function up(...args) {
 
   const made = images(all, tool);
   const around = surroundings(all, keys, signIn);
-  const last = signIn.kind === 'keycloak' ? around.then(() => keycloak(all, signIn)).then((key) => Promise.all(all.filter(waits).map((r) => copy(r, key)))) : null;
+  const last = signIn.kind === 'keycloak' ? around.then(() => keycloak(all, signIn, google)).then((key) => Promise.all(all.filter(waits).map((r) => copy(r, key)))) : null;
   await Promise.all([
     around.then(() => cloud(all)),
     Promise.all([made, last]).then(([m]) => delivery(all, m)),

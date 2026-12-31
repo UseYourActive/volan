@@ -10,6 +10,10 @@ A fill says what went into a car, when and at how many kilometres. Its consumpti
 
 A paper says from which day to which a car is insured, inspected, has a vignette or has its tax paid; for tax the last day is the last one to pay. Of each kind the one that ends last is current (`PaperCurrentBA`), the others are history. That is never stored either: every answer finds it out from all papers of the car, which a page reads in one query, so changing or deleting one shows at once. Current says nothing about today: a current paper can have ended, or not have begun. Papers are told to no other service.
 
+An expense is what was spent on a car besides fuel and papers, which have their price themselves. Its service history is not kept anywhere else: it is the same list with only the kinds that say what was done to the car (`ExpenseKind.ofServiceHistory`). Its kilometres are not compared with those of the fills, because a bill is often entered later. `expenses.time-zone` says whose calendar decides whether a day is in the future; it takes the value of the fills. Expenses are told to no other service.
+
+What a car cost in a time is never stored: `CostBF` asks papers, fills and expenses through their boundaries, and the database adds up each of them by kind and month in one query, with the smallest and largest kilometres of the fills and expenses. So the work does not grow with the number of fills in memory, and the sums by kind and by month come from the same rows (`CostCalculationBA`). A paper counts with its full price on the day it begins, also when that is in the future. The kilometres are only those between two readings in the time: what was driven before the first one or after the last one nobody knows, and a wrong reading of an expense makes them wrong, because it is not compared with others. `costs.time-zone` says whose calendar decides which day is today, and `costs.most-years` how long a time can be.
+
 An app can also tell which phones a person uses, and the address at which Google reaches each. No app does so yet (#82), and nothing is sent to the phones (#81). Changes of phones are told to no other service. An address belongs to one phone, so registering one can delete the phone of another person: whoever signs in on a phone gets its messages, not the person before. That is why registrations wait for each other (`PhoneAccessBA.letOthersWait`). The app has to make a new id for the phone when another person signs in; with the old one it gets 404.
 
 `alert-settings` answers the public values with which an app can start Firebase. They are the settings `FIREBASE_PROJECT_ID`, `FIREBASE_APPLICATION_ID`, `FIREBASE_API_KEY` and `FIREBASE_SENDER_ID`: all four or none. They are empty in every environment, and the answer then says that Google is not set up.
@@ -50,7 +54,7 @@ sequenceDiagram
 | `assembly-kubernetes` | How it runs in a cluster |
 | `localdeployment` | How it runs on one computer |
 | `test-base` | What the tests from outside share |
-| `api-garage-v1-test` | The contract for cars, fills and papers, and the smoke test, against a running service |
+| `api-garage-v1-test` | The contract for cars, fills, papers, expenses and costs, and the smoke test, against a running service |
 | `system-integration-test` | Whole scenarios, and what happens when a part is away |
 | `load-test` | The speed target |
 

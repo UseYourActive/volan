@@ -1,14 +1,23 @@
 package com.volan.garage.bm.fill.control;
 
 import static com.volan.garage.generated.db.tables.TFill.T_FILL;
+import static org.jooq.impl.DSL.max;
+import static org.jooq.impl.DSL.min;
+import static org.jooq.impl.DSL.month;
 import static org.jooq.impl.DSL.noCondition;
 import static org.jooq.impl.DSL.row;
+import static org.jooq.impl.DSL.sum;
+import static org.jooq.impl.DSL.year;
 
 import com.volan.garage.bm.car.entity.Fuel;
 import com.volan.garage.bm.fill.entity.FillBE;
+import com.volan.garage.bm.fill.entity.FillCostDO;
 import com.volan.garage.bm.fill.entity.FillDetailsDO;
 import com.volan.garage.bm.fill.entity.FillPlaceDO;
 import jakarta.enterprise.context.ApplicationScoped;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -99,6 +108,32 @@ public class FillAccessBA {
    */
   public boolean delete(final UUID fillId, final UUID carId) {
     return db.deleteFrom(T_FILL).where(isOf(fillId, carId)).execute() == 1;
+  }
+
+  /**
+   * One row for each month that has fills, so the database adds up and not we.
+   *
+   * @param from the first day that counts
+   * @param to the last day that counts
+   */
+  public List<FillCostDO> sumUp(final UUID carId, final LocalDate from, final LocalDate to) {
+    final Field<Integer> year = year(T_FILL.FILLED_ON);
+    final Field<Integer> month = month(T_FILL.FILLED_ON);
+    final Field<BigDecimal> cents = sum(T_FILL.TOTAL_CENTS);
+    final Field<Integer> lowestKm = min(T_FILL.ODOMETER_KM);
+    final Field<Integer> highestKm = max(T_FILL.ODOMETER_KM);
+    return db.select(year, month, cents, lowestKm, highestKm)
+        .from(T_FILL)
+        .where(T_FILL.CAR_ID.eq(carId))
+        .and(T_FILL.FILLED_ON.between(from, to))
+        .groupBy(year, month)
+        .fetch(
+            row ->
+                new FillCostDO(
+                    YearMonth.of(row.get(year), row.get(month)),
+                    row.get(cents).longValueExact(),
+                    row.get(lowestKm),
+                    row.get(highestKm)));
   }
 
   private static Condition isOf(final UUID fillId, final UUID carId) {
