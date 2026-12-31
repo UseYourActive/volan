@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T12:13:14.298Z",
+  "at": "2026-12-31T12:17:46.361Z",
   "limit": null,
   "tickets": [
     {
@@ -26,11 +26,11 @@
       "repo": "volan",
       "issue": 44,
       "title": "Pages for the papers of a car",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #256 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T12:04:18.129Z"
+      "state": "[\"pr\",\"checks\",null,256,null,null,null,null,null]",
+      "since": "2026-12-31T12:17:46.361Z"
     },
     {
       "repo": "volan",
@@ -67,10 +67,10 @@
       "issue": 49,
       "title": "Pages for fuel",
       "kind": "same-file",
-      "reason": "same file as ticket #44: `web/src/app/core/texts/language.ts`",
+      "reason": "same file as PR #256: `web/src/app/core/texts/language.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/texts/language.ts\",null,44,null,null,null,null]",
-      "since": "2026-12-31T12:03:36.213Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/texts/language.ts\",256,null,null,null,null,null]",
+      "since": "2026-12-31T12:17:46.361Z"
     },
     {
       "repo": "volan",
@@ -358,18 +358,18 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as PR #255: `tools/site/site.test.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T12:13:14.298Z"
+      "state": "[\"same-file\",null,\"tools/site/site.test.mjs\",255,null,null,null,null,null]",
+      "since": "2026-12-31T12:17:46.361Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: all 2 places for agents are taken",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
       "since": "2026-12-31T12:13:14.298Z"
@@ -379,7 +379,7 @@
       "issue": 139,
       "title": "Decide how events travel on the free server",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: all 2 places for agents are taken",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
       "since": "2026-12-31T12:13:14.298Z"
@@ -389,10 +389,10 @@
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
       "kind": "same-file",
-      "reason": "same file as PR #250: `api-gateway/routes.json`",
+      "reason": "same file as PR #255: `api-gateway/tools/gateway/build.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",250,null,null,null,null,null]",
-      "since": "2026-12-31T12:13:14.298Z"
+      "state": "[\"same-file\",null,\"api-gateway/tools/gateway/build.mjs\",255,null,null,null,null,null]",
+      "since": "2026-12-31T12:17:46.361Z"
     },
     {
       "repo": "volan",
@@ -430,28 +430,28 @@
       "repo": "volan",
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as PR #256: `web/e2e/frame.spec.ts`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T12:13:14.298Z"
+      "state": "[\"same-file\",null,\"web/e2e/frame.spec.ts\",256,null,null,null,null,null]",
+      "since": "2026-12-31T12:17:46.361Z"
     },
     {
       "repo": "volan",
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as PR #255: `tools/checks/quick.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T12:13:14.298Z"
+      "state": "[\"same-file\",null,\"tools/checks/quick.mjs\",255,null,null,null,null,null]",
+      "since": "2026-12-31T12:17:46.361Z"
     },
     {
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: all 2 places for agents are taken",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
       "since": "2026-12-31T12:13:14.298Z"
@@ -461,30 +461,30 @@
       "issue": 244,
       "title": "Stay signed in when the access token ends, also after the page slept",
       "kind": "same-file",
-      "reason": "same file as ticket #44: `web/docs/requirements.md`",
+      "reason": "same file as PR #256: `web/e2e/frame.spec.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/docs/requirements.md\",null,44,null,null,null,null]",
-      "since": "2026-12-31T12:03:36.213Z"
+      "state": "[\"same-file\",null,\"web/e2e/frame.spec.ts\",256,null,null,null,null,null]",
+      "since": "2026-12-31T12:17:46.361Z"
     },
     {
       "repo": "volan",
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as PR #256: `web/docs/design.md`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T12:13:14.298Z"
+      "state": "[\"same-file\",null,\"web/docs/design.md\",256,null,null,null,null,null]",
+      "since": "2026-12-31T12:17:46.361Z"
     },
     {
       "repo": "volan",
       "issue": 248,
       "title": "One analysis by SonarQube for the whole repository, with coverage",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as PR #255: `tools/orchestrator/sonar-tickets.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T12:13:14.298Z"
+      "state": "[\"same-file\",null,\"tools/orchestrator/sonar-tickets.mjs\",255,null,null,null,null,null]",
+      "since": "2026-12-31T12:17:46.361Z"
     },
     {
       "repo": "volan",
@@ -495,6 +495,16 @@
       "also": [],
       "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
       "since": "2026-12-31T12:09:14.290Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 254,
+      "title": "Improvements of the blueprint to look at (0.11.0)",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T12:17:46.361Z"
     }
   ]
 }
