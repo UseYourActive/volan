@@ -1,6 +1,6 @@
 # Design guide
 
-How every page looks and behaves, so that pages from different tickets are one application. The values are in the theme, [`src/styles.scss`](../src/styles.scss); this page says what a theme cannot say.
+How every page looks and behaves, so that pages from different tickets are one application. The values are in the theme, [`src/styles.scss`](../src/styles.scss); this page says what a theme cannot say. The Android app uses the same colours: after a change of the theme, `node tools/web/theme.mjs` writes the list its test reads.
 
 Each rule has a check that is answered with yes or no by looking. Whoever refuses a page names the rule, for example "D5.2"; everything else is a remark. A page that breaks a rule on purpose says so next to the code: `design D5.2 exception:` and the reason.
 

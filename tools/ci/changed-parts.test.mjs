@@ -34,6 +34,12 @@ test('the played sign-in is also tried where gitops uses it', () => {
   assert.deepEqual(partsFor([file], [...parts, part('gitops', 'gitops')]), ['web', 'gitops']);
 });
 
+test('other colours of the web client are compared with those of the app', () => {
+  const file = 'web/src/theme-colours.json';
+  assert.ok(readFileSync(file, 'utf8'));
+  assert.deepEqual(ask(file), ['web', 'android']);
+});
+
 test('the top is the site or the tools, a pipeline belongs to its part, and what all pipelines use builds all', () => {
   assert.deepEqual(ask('docs/index.md'), ['documentation']);
   assert.deepEqual(ask('tools/orchestrator/run.mjs'), ['devtools']);

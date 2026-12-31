@@ -13,6 +13,9 @@ const MAVEN = /^(\.mvn\/|pom\.xml$)/;
 /** Plays Google when gitops tries the sign-in (gitops/tools/sign-in/try.mjs). */
 const PLAYED_SIGN_IN = 'web/localdeployment/stand-ins/login.mjs';
 
+/** The colours of the web client: a test of the app compares its own with them. */
+const COLOURS = 'web/src/theme-colours.json';
+
 /**
  * @param {string[]} files changed paths
  * @param {{ name: string, kind: string, folder: string }[]} parts
@@ -28,6 +31,7 @@ export function partsFor(files, parts) {
     if (part) {
       add((p) => p === part);
       if (file === PLAYED_SIGN_IN) add((p) => p.kind === 'gitops');
+      if (file === COLOURS) add((p) => p.kind === 'android');
       // Built from what stands here, so whoever uses it is built again
       const from = JAVA.indexOf(part.kind);
       if (part.kind !== 'business-service' && from >= 0) add((p) => JAVA.indexOf(p.kind) > from);

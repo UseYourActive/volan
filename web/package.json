@@ -9,7 +9,7 @@
     "gen": "openapi-typescript api-management/used/orders-v1/openapi.yaml -o src/app/core/api/generated/orders-v1.ts --alphabetize && openapi-typescript api-management/used/garage-v1/openapi.yaml -o src/app/core/api/generated/garage-v1.ts --alphabetize",
     "start": "npm run -s gen && node localdeployment/local.mjs dev",
     "format": "prettier --write \"src/**/*.{ts,html,scss}\" \"e2e/**/*.ts\"",
-    "lint": "npm run -s gen && node tools/web/check.mjs && prettier --check \"src/**/*.{ts,html,scss}\" \"e2e/**/*.ts\" && tsc -p tsconfig.e2e.json && eslint --max-warnings 0 src e2e playwright.config.ts",
+    "lint": "npm run -s gen && node tools/web/check.mjs && node tools/web/theme.mjs --check && prettier --check \"src/**/*.{ts,html,scss}\" \"e2e/**/*.ts\" && tsc -p tsconfig.e2e.json && eslint --max-warnings 0 src e2e playwright.config.ts",
     "test": "npm run -s gen && ng test --no-watch",
     "build": "npm run -s gen && ng build",
     "browser": "playwright install chromium",
