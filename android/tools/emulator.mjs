@@ -1,0 +1,174 @@
+// One emulator for the few tests that Robolectric cannot replace, the same here and in the pipeline (build-android.yml).
+// Its files are in build/emulator, so the emulators of Android Studio are left alone. What it is stands in emulator.json.
+// Usage, in android/: node tools/emulator.mjs [run | install | start | check | test | crash | stop]
+//   run (or nothing)  everything: install, start, check, the tests, and stop, also after a failure
+//   install           the emulator and its image, when they are missing
+//   start             ends when the phone is ready, or after "startMinutes" with a sentence about it; the last
+//                     question may take 20 seconds longer
+//   check             prints that the image has no services of Google, and fails when it has
+//   test              the tests in src/androidTest, with the shrunk build
+//   crash             prints from the log of the phone why the app fell over
+import { spawn, spawnSync } from 'node:child_process';
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync, rmSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const ANDROID = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const FOLDER = join(ANDROID, 'build', 'emulator');
+/** The log of the phone, and what the emulator itself says. */
+export const PHONE_LOG = join(FOLDER, 'logcat.txt');
+const OWN_LOG = join(FOLDER, 'emulator.txt');
+const NAME = 'volan';
+/** Far from 5554, where the emulators of Android Studio begin. */
+const PORT = 5580;
+const SERIAL = `emulator-${PORT}`;
+const GOOGLE = 'com.google.android.gms';
+/** One question to the phone may take this long; a phone that is starting sometimes never answers. */
+const ONE_QUESTION_MS = 10_000;
+const sleep = (ms) => new Promise((done) => { setTimeout(done, ms); });
+
+/**
+ * Asks until the phone is ready. Throws a sentence when the emulator ended or the time is over.
+ * @param {{ ready: () => boolean, ended: () => string|null, limitMs: number, now?: () => number, pause?: () => Promise<void> }} phone
+ * @returns {Promise<number>} the seconds it took
+ */
+export async function waitUntilReady({ ready, ended, limitMs, now = () => performance.now(), pause = () => sleep(1000) }) {
+  const from = now();
+  while (now() - from < limitMs) {
+    const end = ended();
+    if (end) throw new Error(`The emulator ended before the phone was ready (${end}).`);
+    if (ready()) return Math.round((now() - from) / 1000);
+    await pause();
+  }
+  throw new Error(`The emulator did not start within ${limitMs / 60_000} minutes.`);
+}
+
+/** The packages of the services of Google in the answer of `pm list packages`. */
+export function googleServices(answer) {
+  const packages = answer.split(/\r?\n/).filter((l) => l.startsWith('package:')).map((l) => l.slice('package:'.length).trim());
+  if (!packages.length) throw new Error('The phone named no packages, so nobody knows what is in the image.');
+  return { count: packages.length, found: packages.filter((p) => p === GOOGLE || p.startsWith(`${GOOGLE}.`)) };
+}
+
+/** The lines in which Android says why a program fell over. */
+export const crashesIn = (log) => log.split(/\r?\n/).filter((l) => /\sE AndroidRuntime\s*:/.test(l));
+
+function sdk(...path) {
+  const home = process.env.ANDROID_HOME;
+  if (!home) throw new Error('ANDROID_HOME does not say where the Android tools are.');
+  return join(home, ...path);
+}
+/** The tools written in Java are scripts, which on Windows only a shell can start. */
+const script = (name) => sdk('cmdline-tools', 'latest', 'bin', process.platform === 'win32' ? `${name}.bat` : name);
+function call(command, args, options = {}) {
+  const shell = /\.bat$/.test(command);
+  const quoted = (text) => (shell ? `"${text}"` : text);
+  const result = spawnSync(quoted(command), args.map(quoted), { encoding: 'utf8', shell, ...options });
+  if (result.error && result.error.code !== 'ETIMEDOUT') throw result.error;
+  return result;
+}
+function must(what, result) {
+  if (result.status !== 0) throw new Error(`${what} failed:\n${result.stdout ?? ''}${result.stderr ?? ''}`);
+  return result;
+}
+const adb = (...args) => call(sdk('platform-tools', 'adb'), ['-s', SERIAL, ...args], { timeout: ONE_QUESTION_MS });
+const settings = () => JSON.parse(readFileSync(join(ANDROID, 'tools', 'emulator.json'), 'utf8'));
+const environment = () => ({ ...process.env, ANDROID_AVD_HOME: FOLDER });
+
+async function install() {
+  const { image } = settings();
+  if (existsSync(sdk('emulator', 'package.xml')) && existsSync(sdk(...image.split(';'), 'package.xml'))) {
+    console.log(`Already here: ${image}`);
+    return;
+  }
+  // A server that refuses once is no fault of the change
+  for (const pause of [10_000, 30_000, 0]) {
+    const result = call(script('sdkmanager'), ['--install', 'emulator', image], { input: 'y\n'.repeat(5), timeout: 240_000 });
+    if (result.status === 0) return void console.log(`Installed: ${image}`);
+    console.log(`The download failed:\n${`${result.stdout}${result.stderr}`.split(/[\r\n]/).filter((l) => l.trim() && !l.startsWith('[')).slice(-5).join('\n')}`);
+    if (pause) await sleep(pause);
+  }
+  throw new Error(`${image} could not be downloaded in three tries.`);
+}
+
+/** The emulator starts further programs, which would stay behind alone. */
+function endAll(emulator) {
+  if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(emulator.pid), '/t', '/f']);
+  else process.kill(-emulator.pid, 'SIGKILL');
+}
+
+async function start() {
+  const { image, device, startMinutes } = settings();
+  if (adb('get-state').status === 0) throw new Error(`${SERIAL} is already running. End it with: node tools/emulator.mjs stop`);
+  rmSync(FOLDER, { recursive: true, force: true });
+  mkdirSync(FOLDER, { recursive: true });
+  must('Making the phone', call(script('avdmanager'), ['create', 'avd', '--name', NAME, '--package', image, '--device', device], { env: environment() }));
+  const out = openSync(OWN_LOG, 'a');
+  const emulator = spawn(sdk('emulator', 'emulator'), ['-avd', NAME, '-port', String(PORT), '-no-window', '-no-audio', '-no-boot-anim', '-no-snapshot',
+    '-no-metrics', '-gpu', 'swiftshader', '-logcat', '*:V', '-logcat-output', PHONE_LOG], { env: environment(), detached: true, stdio: ['ignore', out, out] });
+  closeSync(out);
+  let end = null;
+  emulator.on('error', (error) => { end = error.message; });
+  emulator.on('exit', (code, signal) => { end ??= signal ?? `exit ${code}`; });
+  try {
+    const seconds = await waitUntilReady({
+      ended: () => end,
+      ready: () => adb('shell', 'getprop', 'sys.boot_completed').stdout?.trim() === '1' && adb('shell', 'pm', 'path', 'android').status === 0,
+      limitMs: startMinutes * 60_000,
+    });
+    console.log(`The phone is ready after ${seconds} s.`);
+  } catch (error) {
+    if (end === null) endAll(emulator);
+    const last = readFileSync(OWN_LOG, 'utf8').trimEnd().split('\n').slice(-15).join('\n');
+    throw new Error(`${error.message} It said last:\n${last || '(nothing)'}`);
+  } finally {
+    emulator.unref();
+  }
+}
+
+function check() {
+  const { count, found } = googleServices(must('Asking for the packages', adb('shell', 'pm', 'list', 'packages')).stdout);
+  if (found.length) throw new Error(`The image has services of Google: ${found.join(', ')}. Nothing may depend on them; choose an image without them in tools/emulator.json.`);
+  console.log(`The image has ${count} packages, and ${GOOGLE} is not one of them.`);
+}
+
+function test() {
+  const windows = process.platform === 'win32';
+  const result = spawnSync(windows ? 'gradlew.bat' : './gradlew', ['--console=plain', 'connectedShrunkAndroidTest'],
+    { cwd: ANDROID, stdio: 'inherit', shell: windows, env: { ...process.env, ANDROID_SERIAL: SERIAL } });
+  if (result.status !== 0) throw new Error('The tests on the emulator failed.');
+}
+
+function crash() {
+  const lines = existsSync(PHONE_LOG) ? crashesIn(readFileSync(PHONE_LOG, 'utf8')) : [];
+  console.log(lines.length ? lines.slice(0, 60).join('\n') : 'The log of the phone names no crash.');
+}
+
+function stop() {
+  console.log(adb('emu', 'kill').status === 0 ? 'The emulator is stopped.' : 'No emulator to stop.');
+}
+
+async function run() {
+  await install();
+  await start();
+  try {
+    check();
+    test();
+  } catch (error) {
+    crash();
+    throw error;
+  } finally {
+    stop();
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const command = { run, install, start, check, test, crash, stop }[process.argv[2] ?? 'run'];
+  try {
+    if (!command) throw new Error(`Unknown: ${process.argv[2]}. The head of this file says what there is.`);
+    await command();
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}

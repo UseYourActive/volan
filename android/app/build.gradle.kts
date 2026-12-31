@@ -1,4 +1,5 @@
 import com.android.build.api.artifact.SingleArtifact
+import com.android.build.api.variant.HostTestBuilder
 
 plugins {
     alias(libs.plugins.android.application)
@@ -18,6 +19,7 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "0.1.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -25,7 +27,20 @@ android {
             // Both fit on one phone
             applicationIdSuffix = ".test"
         }
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+        }
+        // The release as the emulator starts it: shrunk in the same way, but signed with the key for trying out
+        create("shrunk") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".shrunk"
+            signingConfig = signingConfigs.getByName("debug")
+            testProguardFile("emulator-test-rules.pro")
+        }
     }
+    testBuildType = "shrunk"
 
     buildFeatures {
         compose = true
@@ -67,6 +82,9 @@ dependencies {
     testImplementation(libs.compose.ui.test.junit4)
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
+
+    androidTestImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.test.runner)
 }
 
 kover {
@@ -84,6 +102,11 @@ kover {
 // By itself "check" looks only at rules for all variants together, and the tests run only the debug one
 tasks.named("check") { dependsOn("koverVerifyDebug") }
 
+// EmulatorTestsTest counts them. Without this line Gradle would not run it again after a new one
+tasks.withType<Test>().configureEach {
+    inputs.dir("src/androidTest").withPropertyName("emulatorTests").withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
 /** Hands the manifest of the release, as it is after merging, to the tests. */
 class ReleaseManifest(
     @get:InputFile
@@ -94,6 +117,10 @@ class ReleaseManifest(
 }
 
 androidComponents {
+    // By itself the Android plugin tests on the computer only the build that the emulator starts
+    beforeVariants { variant ->
+        variant.hostTests[HostTestBuilder.UNIT_TEST_TYPE]?.enable = variant.buildType == "debug"
+    }
     onVariants(selector().withBuildType("release")) { release ->
         val manifest = release.artifacts.get(SingleArtifact.MERGED_MANIFEST)
         tasks.withType<Test>().configureEach { jvmArgumentProviders.add(ReleaseManifest(manifest)) }
