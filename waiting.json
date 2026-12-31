@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T16:36:36.499Z",
+  "at": "2026-12-31T16:38:59.094Z",
   "limit": null,
   "tickets": [
     {
@@ -411,7 +411,7 @@
       "kind": "running",
       "reason": "running: examiner on PR #309",
       "also": [
-        "no free place for its next run for a review"
+        "next: security-reviewer starts for a review"
       ],
       "state": "[\"running\",null,null,309,null,null,null,\"examiner\",null]",
       "since": "2026-12-31T16:36:36.499Z"
@@ -645,6 +645,46 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[320],null,null,null]",
       "since": "2026-12-31T16:14:48.545Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 324,
+      "title": "A service gets a token from Keycloak that opens only the events",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
+      "also": [],
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T16:38:59.094Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 325,
+      "title": "A service that reads events gets and renews its token by itself",
+      "kind": "waits-for",
+      "reason": "waits for ticket #320, #324",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[320,324],null,null,null]",
+      "since": "2026-12-31T16:38:59.094Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 326,
+      "title": "Garage runs everywhere without AWS, and its tests read the feed",
+      "kind": "waits-for",
+      "reason": "waits for ticket #318, #322",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[318,322],null,null,null]",
+      "since": "2026-12-31T16:38:59.094Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 327,
+      "title": "The local cluster runs without a stand-in for AWS, and the architecture shows the feed",
+      "kind": "waits-for",
+      "reason": "waits for ticket #326",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[326],null,null,null]",
+      "since": "2026-12-31T16:38:59.094Z"
     }
   ]
 }
