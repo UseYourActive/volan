@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:32:53.780Z",
+  "at": "2026-12-31T02:33:39.449Z",
   "limit": null,
   "tickets": [
     {
@@ -547,10 +547,10 @@
       "issue": 94,
       "title": "[deps] Keep @types/node at 24 in web while Node 24.15 is supported",
       "kind": "same-file",
-      "reason": "same file as ticket #118: `agents/held-updates.json`",
+      "reason": "same file as PR #130: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,118,null,null,null,null]",
-      "since": "2026-12-31T02:32:03.033Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",130,null,null,null,null,null]",
+      "since": "2026-12-31T02:33:39.449Z"
     },
     {
       "repo": "volan",
@@ -658,11 +658,11 @@
       "repo": "volan",
       "issue": 118,
       "title": "[deps] Hold back Quarkus 4.0 and take the security patch 3.40.2.1 instead",
-      "kind": "running",
-      "reason": "running: backend-developer",
+      "kind": "pr",
+      "reason": "PR #130 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T02:32:53.780Z"
+      "state": "[\"pr\",\"checks\",null,130,null,null,null,null,null]",
+      "since": "2026-12-31T02:33:39.449Z"
     },
     {
       "repo": "volan",
@@ -699,10 +699,10 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "same-file",
-      "reason": "same file as PR #126: `gitops/tools/sign-in/try.mjs`",
+      "reason": "same file as PR #130: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"gitops/tools/sign-in/try.mjs\",126,null,null,null,null,null]",
-      "since": "2026-12-31T02:19:53.653Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",130,null,null,null,null,null]",
+      "since": "2026-12-31T02:33:39.449Z"
     },
     {
       "repo": "volan",
