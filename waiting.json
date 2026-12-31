@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T05:21:20.804Z",
+  "at": "2026-12-31T05:22:07.480Z",
   "limit": null,
   "tickets": [
     {
@@ -7,13 +7,12 @@
       "issue": 30,
       "title": "Open a car and change it",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #172",
+      "reason": "running: ui-tester on PR #172",
       "also": [
-        "next: ui-tester starts for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,172,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T05:21:20.804Z"
+      "state": "[\"running\",null,null,172,null,null,null,\"ui-tester\",null]",
+      "since": "2026-12-31T05:22:07.480Z"
     },
     {
       "repo": "volan",
