@@ -1,0 +1,36 @@
+{
+  "role": "docs-keeper",
+  "repo": "volan",
+  "issue": 25,
+  "pr": null,
+  "reason": "start",
+  "mode": "build",
+  "runId": 52870709740,
+  "attempt": 1,
+  "key": "plan",
+  "startedAt": "2026-12-31T00:29:30.000Z",
+  "finishedAt": "2026-12-31T00:30:19.482Z",
+  "durationMs": 49482,
+  "turns": 5,
+  "modelMs": 26964,
+  "tokens": {
+    "input": 8,
+    "output": 1788,
+    "cacheRead": 121592,
+    "cacheWrite": 24787,
+    "total": 148175
+  },
+  "costUsd": 0.2586368,
+  "model": "claude-opus-5-6",
+  "phasesMs": {
+    "preparation": 3000,
+    "reading": 2389,
+    "changing": 0,
+    "checking": 16050,
+    "handingIn": 7277
+  },
+  "failedCommands": 0,
+  "repeatedCommands": 0,
+  "timelineEstimated": false,
+  "result": "done"
+}
