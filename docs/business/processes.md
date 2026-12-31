@@ -11,22 +11,30 @@ Four processes in the standard notation [BPMN 2.0](https://www.omg.org/spec/BPMN
 
 ![A paper is entered, Volan shows the days left, waits until 30, 7 and 1 days before the end and sends a reminder. The owner renews it now or is reminded again.](renew-a-paper.svg)
 
-Entering, looking and [renewing](../use-cases/renew-a-paper.md) work today. **Waiting and reminding are in work;** they turn Volan from a list into a helper. File: `renew-a-paper.bpmn`.
+Entering, looking and [renewing](../use-cases/renew-a-paper.md) work today. **Waiting and reminding are in work;** they turn Volan from a list into a helper.
+
+[Open it large](https://github.com/UseYourActive/volan/blob/main/docs/business/renew-a-paper.svg) · [the BPMN file](https://github.com/UseYourActive/volan/blob/main/docs/business/renew-a-paper.bpmn)
 
 ## From the pump to the cost per kilometre
 
 ![With a receipt the driver takes a photo, the phone reads it and the driver confirms. Without one the driver types. Volan saves the fill, works out the consumption and the cost.](fuel-to-cost.svg)
 
-[Typing a fill](../use-cases/note-a-fill.md) and the consumption work today. The cost for each kilometre is in work. The way through the camera comes later, and the driver always confirms what the phone has read. File: `fuel-to-cost.bpmn`.
+[Typing a fill](../use-cases/note-a-fill.md) and the consumption work today. The cost for each kilometre is in work. The way through the camera comes later, and the driver always confirms what the phone has read.
+
+[Open it large](https://github.com/UseYourActive/volan/blob/main/docs/business/fuel-to-cost.svg) · [the BPMN file](https://github.com/UseYourActive/volan/blob/main/docs/business/fuel-to-cost.bpmn)
 
 ## Picking up a friend on the way
 
 ![The driver chooses the destination and a friend, Volan works out the route over the friend with time and cost, leads there, waits, and leads on to the destination.](pick-up-a-friend.svg)
 
-All of it comes later, after the map and the navigation ([#200](https://github.com/UseYourActive/volan/issues/200)). File: `pick-up-a-friend.bpmn`.
+All of it comes later, after the map and the navigation ([#200](https://github.com/UseYourActive/volan/issues/200)).
+
+[Open it large](https://github.com/UseYourActive/volan/blob/main/docs/business/pick-up-a-friend.svg) · [the BPMN file](https://github.com/UseYourActive/volan/blob/main/docs/business/pick-up-a-friend.bpmn)
 
 ## How an idea becomes a feature
 
 ![An idea on GitHub becomes tickets, agents build it with tests, the checks run, another agent reviews, and it is merged. Red checks or a refusal lead back to building.](idea-to-feature.svg)
 
-This is how Volan is made today; the details stand with [the agents](../agents.md). File: `idea-to-feature.bpmn`.
+This is how Volan is made today; the details stand with [the agents](../agents.md).
+
+[Open it large](https://github.com/UseYourActive/volan/blob/main/docs/business/idea-to-feature.svg) · [the BPMN file](https://github.com/UseYourActive/volan/blob/main/docs/business/idea-to-feature.bpmn)
