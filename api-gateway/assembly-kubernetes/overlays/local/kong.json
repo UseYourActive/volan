@@ -225,6 +225,140 @@
       ]
     },
     {
+      "name": "car-costs",
+      "url": "http://garage:80",
+      "connect_timeout": 1000,
+      "write_timeout": 10000,
+      "read_timeout": 10000,
+      "retries": 1,
+      "routes": [
+        {
+          "name": "car-costs",
+          "methods": [
+            "GET"
+          ],
+          "paths": [
+            "~/garage/v1/cars/[^/]+/costs$"
+          ],
+          "strip_path": false,
+          "preserve_host": false,
+          "plugins": [
+            {
+              "name": "jwt",
+              "config": {
+                "key_claim_name": "iss",
+                "claims_to_verify": [
+                  "exp"
+                ],
+                "uri_param_names": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "deadlines",
+      "url": "http://garage:80",
+      "connect_timeout": 1000,
+      "write_timeout": 10000,
+      "read_timeout": 10000,
+      "retries": 1,
+      "routes": [
+        {
+          "name": "deadlines",
+          "methods": [
+            "GET"
+          ],
+          "paths": [
+            "~/garage/v1/deadlines$"
+          ],
+          "strip_path": false,
+          "preserve_host": false,
+          "plugins": [
+            {
+              "name": "jwt",
+              "config": {
+                "key_claim_name": "iss",
+                "claims_to_verify": [
+                  "exp"
+                ],
+                "uri_param_names": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "car-expenses",
+      "url": "http://garage:80",
+      "connect_timeout": 1000,
+      "write_timeout": 10000,
+      "read_timeout": 10000,
+      "retries": 0,
+      "routes": [
+        {
+          "name": "car-expenses",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "paths": [
+            "~/garage/v1/cars/[^/]+/expenses$"
+          ],
+          "strip_path": false,
+          "preserve_host": false,
+          "plugins": [
+            {
+              "name": "jwt",
+              "config": {
+                "key_claim_name": "iss",
+                "claims_to_verify": [
+                  "exp"
+                ],
+                "uri_param_names": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "car-expense",
+      "url": "http://garage:80",
+      "connect_timeout": 1000,
+      "write_timeout": 10000,
+      "read_timeout": 10000,
+      "retries": 0,
+      "routes": [
+        {
+          "name": "car-expense",
+          "methods": [
+            "PUT",
+            "DELETE"
+          ],
+          "paths": [
+            "~/garage/v1/cars/[^/]+/expenses/[^/]+$"
+          ],
+          "strip_path": false,
+          "preserve_host": false,
+          "plugins": [
+            {
+              "name": "jwt",
+              "config": {
+                "key_claim_name": "iss",
+                "claims_to_verify": [
+                  "exp"
+                ],
+                "uri_param_names": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "car-fills",
       "url": "http://garage:80",
       "connect_timeout": 1000,
@@ -274,6 +408,72 @@
           ],
           "paths": [
             "~/garage/v1/cars/[^/]+/fills/[^/]+$"
+          ],
+          "strip_path": false,
+          "preserve_host": false,
+          "plugins": [
+            {
+              "name": "jwt",
+              "config": {
+                "key_claim_name": "iss",
+                "claims_to_verify": [
+                  "exp"
+                ],
+                "uri_param_names": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "makes",
+      "url": "http://garage:80",
+      "connect_timeout": 1000,
+      "write_timeout": 10000,
+      "read_timeout": 10000,
+      "retries": 1,
+      "routes": [
+        {
+          "name": "makes",
+          "methods": [
+            "GET"
+          ],
+          "paths": [
+            "~/garage/v1/makes$"
+          ],
+          "strip_path": false,
+          "preserve_host": false,
+          "plugins": [
+            {
+              "name": "jwt",
+              "config": {
+                "key_claim_name": "iss",
+                "claims_to_verify": [
+                  "exp"
+                ],
+                "uri_param_names": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "make-models",
+      "url": "http://garage:80",
+      "connect_timeout": 1000,
+      "write_timeout": 10000,
+      "read_timeout": 10000,
+      "retries": 1,
+      "routes": [
+        {
+          "name": "make-models",
+          "methods": [
+            "GET"
+          ],
+          "paths": [
+            "~/garage/v1/makes/[^/]+/models$"
           ],
           "strip_path": false,
           "preserve_host": false,
@@ -394,75 +594,7 @@
       ]
     },
     {
-      "name": "car-expenses",
-      "url": "http://garage:80",
-      "connect_timeout": 1000,
-      "write_timeout": 10000,
-      "read_timeout": 10000,
-      "retries": 0,
-      "routes": [
-        {
-          "name": "car-expenses",
-          "methods": [
-            "GET",
-            "POST"
-          ],
-          "paths": [
-            "~/garage/v1/cars/[^/]+/expenses$"
-          ],
-          "strip_path": false,
-          "preserve_host": false,
-          "plugins": [
-            {
-              "name": "jwt",
-              "config": {
-                "key_claim_name": "iss",
-                "claims_to_verify": [
-                  "exp"
-                ],
-                "uri_param_names": []
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "car-expense",
-      "url": "http://garage:80",
-      "connect_timeout": 1000,
-      "write_timeout": 10000,
-      "read_timeout": 10000,
-      "retries": 0,
-      "routes": [
-        {
-          "name": "car-expense",
-          "methods": [
-            "PUT",
-            "DELETE"
-          ],
-          "paths": [
-            "~/garage/v1/cars/[^/]+/expenses/[^/]+$"
-          ],
-          "strip_path": false,
-          "preserve_host": false,
-          "plugins": [
-            {
-              "name": "jwt",
-              "config": {
-                "key_claim_name": "iss",
-                "claims_to_verify": [
-                  "exp"
-                ],
-                "uri_param_names": []
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "car-costs",
+      "name": "insurers",
       "url": "http://garage:80",
       "connect_timeout": 1000,
       "write_timeout": 10000,
@@ -470,12 +602,12 @@
       "retries": 1,
       "routes": [
         {
-          "name": "car-costs",
+          "name": "insurers",
           "methods": [
             "GET"
           ],
           "paths": [
-            "~/garage/v1/cars/[^/]+/costs$"
+            "~/garage/v1/insurers$"
           ],
           "strip_path": false,
           "preserve_host": false,
@@ -543,138 +675,6 @@
           ],
           "paths": [
             "~/garage/v1/alert-settings$"
-          ],
-          "strip_path": false,
-          "preserve_host": false,
-          "plugins": [
-            {
-              "name": "jwt",
-              "config": {
-                "key_claim_name": "iss",
-                "claims_to_verify": [
-                  "exp"
-                ],
-                "uri_param_names": []
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "makes",
-      "url": "http://garage:80",
-      "connect_timeout": 1000,
-      "write_timeout": 10000,
-      "read_timeout": 10000,
-      "retries": 1,
-      "routes": [
-        {
-          "name": "makes",
-          "methods": [
-            "GET"
-          ],
-          "paths": [
-            "~/garage/v1/makes$"
-          ],
-          "strip_path": false,
-          "preserve_host": false,
-          "plugins": [
-            {
-              "name": "jwt",
-              "config": {
-                "key_claim_name": "iss",
-                "claims_to_verify": [
-                  "exp"
-                ],
-                "uri_param_names": []
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "make-models",
-      "url": "http://garage:80",
-      "connect_timeout": 1000,
-      "write_timeout": 10000,
-      "read_timeout": 10000,
-      "retries": 1,
-      "routes": [
-        {
-          "name": "make-models",
-          "methods": [
-            "GET"
-          ],
-          "paths": [
-            "~/garage/v1/makes/[^/]+/models$"
-          ],
-          "strip_path": false,
-          "preserve_host": false,
-          "plugins": [
-            {
-              "name": "jwt",
-              "config": {
-                "key_claim_name": "iss",
-                "claims_to_verify": [
-                  "exp"
-                ],
-                "uri_param_names": []
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "deadlines",
-      "url": "http://garage:80",
-      "connect_timeout": 1000,
-      "write_timeout": 10000,
-      "read_timeout": 10000,
-      "retries": 1,
-      "routes": [
-        {
-          "name": "deadlines",
-          "methods": [
-            "GET"
-          ],
-          "paths": [
-            "~/garage/v1/deadlines$"
-          ],
-          "strip_path": false,
-          "preserve_host": false,
-          "plugins": [
-            {
-              "name": "jwt",
-              "config": {
-                "key_claim_name": "iss",
-                "claims_to_verify": [
-                  "exp"
-                ],
-                "uri_param_names": []
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "insurers",
-      "url": "http://garage:80",
-      "connect_timeout": 1000,
-      "write_timeout": 10000,
-      "read_timeout": 10000,
-      "retries": 1,
-      "routes": [
-        {
-          "name": "insurers",
-          "methods": [
-            "GET"
-          ],
-          "paths": [
-            "~/garage/v1/insurers$"
           ],
           "strip_path": false,
           "preserve_host": false,

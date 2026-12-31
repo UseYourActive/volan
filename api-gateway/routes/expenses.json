@@ -1,0 +1,4 @@
+[
+  { "name": "car-expenses", "service": "garage", "methods": ["GET", "POST"], "path": "/garage/v1/cars/{carId}/expenses" },
+  { "name": "car-expense", "service": "garage", "methods": ["PUT", "DELETE"], "path": "/garage/v1/cars/{carId}/expenses/{expenseId}" }
+]
