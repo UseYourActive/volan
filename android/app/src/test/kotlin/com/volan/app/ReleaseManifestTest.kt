@@ -62,6 +62,7 @@ class ReleaseManifestTest {
         /** Every permission of the release with its reason. */
         val PERMISSIONS =
             mapOf(
+                "android.permission.INTERNET" to "The app gets its data from the services of Volan. Android allows it without asking.",
                 "com.volan.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" to
                     "androidx.core declares it for the app itself, so that no other app can send to its receivers. Nobody is asked.",
             )

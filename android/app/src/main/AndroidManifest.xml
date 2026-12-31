@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Calls to the services of Volan -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <!-- Nothing leaves the phone by accident: no copy of the data to a cloud or another phone, and no http -->
     <application
         android:allowBackup="false"

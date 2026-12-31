@@ -113,7 +113,7 @@ jobs:
         run: node tools/emulator.mjs start
       - name: The image has no services of Google
         run: node tools/emulator.mjs check
-      - name: The shrunk app starts
+      - name: The shrunk app starts and reads an answer
         # With the cache of the job app nothing is downloaded, and Gradle names a library that is missing in it
         env:
           OFFLINE: ${{ steps.java.outputs.cache-hit == 'true' && '--offline' || '' }}

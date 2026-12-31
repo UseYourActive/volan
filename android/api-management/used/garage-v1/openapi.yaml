@@ -1,0 +1,321 @@
+openapi: 3.0.3
+info:
+  title: Garage
+  version: 1.0.0
+  description: The cars of a person, and the phones that hear about them. Every operation needs the role member and shows only what belongs to the caller.
+tags:
+  - name: Cars
+  - name: Phones
+  - name: AlertSettings
+security:
+  - token: []
+paths:
+  /garage/v1/cars:
+    get:
+      tags: [Cars]
+      operationId: listCars
+      summary: The cars of the caller, newest first
+      description: Either those in use or the archived ones, never both
+      parameters:
+        - name: archived
+          in: query
+          description: true shows only archived cars, false only those in use
+          schema: { type: boolean, default: false }
+        - name: after
+          in: query
+          description: The nextAfter of the page before
+          schema: { type: integer, format: int64, minimum: 1 }
+        - name: size
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          description: One page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CarPage' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      tags: [Cars]
+      operationId: addCar
+      summary: Add a car
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: Made by the client for each click. A repeat with the same key returns the first car; with other content, or after the car was changed, it is refused with IDEMPOTENCY_KEY_REUSED.
+          schema: { type: string, minLength: 8, maxLength: 64 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CarDetails' }
+      responses:
+        '201':
+          description: The car was added, or had been added with this key before
+          headers:
+            Location:
+              description: The address of the car
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Car' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /garage/v1/cars/{carId}:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Cars]
+      operationId: getCar
+      summary: One car of the caller
+      responses:
+        '200':
+          description: The car
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Car' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+    put:
+      tags: [Cars]
+      operationId: changeCar
+      summary: Replace everything the owner says about a car
+      description: A field that is left out becomes empty. It is safe to repeat. An archived car is read only; bring it back first.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CarDetails' }
+      responses:
+        '200':
+          description: The car as it is now, also when nothing differed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Car' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+        '409':
+          description: CAR_ARCHIVED. The car is archived and stays as it is
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+  /garage/v1/cars/{carId}/archive:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    put:
+      tags: [Cars]
+      operationId: archiveCar
+      summary: Archive a car
+      description: It leaves the list of the cars in use and can only be read. It is safe to repeat; the first moment stays.
+      responses:
+        '200':
+          description: The archived car, also when it was archived before
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Car' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+    delete:
+      tags: [Cars]
+      operationId: restoreCar
+      summary: Bring an archived car back
+      description: It is in the list of the cars in use again, at its old place, and can be changed. It is safe to repeat.
+      responses:
+        '204':
+          description: The car is in use, also when it was not archived
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+  /garage/v1/phones/{phoneId}:
+    parameters:
+      - name: phoneId
+        in: path
+        required: true
+        description: Made by the app, and a new one when another person signs in on the same phone
+        schema: { type: string, format: uuid }
+    put:
+      tags: [Phones]
+      operationId: registerPhone
+      summary: Say that the caller uses this phone, and where it is reached
+      description: >-
+        It is safe to repeat, and the app does so now and then, because it says when the phone was last seen. A new
+        address replaces the old one. An address belongs to one phone: another phone that had it, also one of another
+        person, is forgotten. A person has at most 10 phones; one more pushes out the one not seen longest.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PhoneRegistration' }
+      responses:
+        '204':
+          description: The phone is known, also when it was before
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoPhone' }
+    delete:
+      tags: [Phones]
+      operationId: forgetPhone
+      summary: Forget a phone, for example before signing out on it
+      responses:
+        '204':
+          description: The phone and its address are deleted
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoPhone' }
+  /garage/v1/alert-settings:
+    get:
+      tags: [AlertSettings]
+      operationId: getAlertSettings
+      summary: What an app needs to receive alerts through Google
+      responses:
+        '200':
+          description: The values, or that Google is not set up here
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AlertSettings' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+components:
+  securitySchemes:
+    token: { type: http, scheme: bearer, bearerFormat: JWT }
+  responses:
+    Problem:
+      description: Why it did not work
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    NoCar:
+      description: CAR_NOT_FOUND. There is no such car, or it belongs to somebody else; the answer does not tell which
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    NoPhone:
+      description: PHONE_NOT_FOUND. The phone belongs to somebody else, or, when it should be forgotten, there is none; the answer does not tell which
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+  schemas:
+    CarDetails:
+      type: object
+      description: What the owner says about a car, when it is added and when it is changed
+      required: [name]
+      properties:
+        name:
+          type: string
+          description: What the owner calls it. Not only spaces, and no control characters
+          minLength: 1
+          maxLength: 60
+          pattern: '^(?=.*\S)[^\x00-\x1F\x7F]*$'
+          example: Family car
+        plate:
+          type: string
+          description: The number plate, of any country. Spaces at the ends are removed and letters become capitals; without anything left there is no plate
+          maxLength: 12
+          pattern: '^[^\x00-\x1F\x7F]*$'
+          example: TEST 001
+        make:
+          type: string
+          description: Who built it. Spaces at the ends are removed; without anything left it is empty
+          maxLength: 40
+          pattern: '^[^\x00-\x1F\x7F]*$'
+          example: Toyota
+        model:
+          type: string
+          description: Treated like make
+          maxLength: 40
+          pattern: '^[^\x00-\x1F\x7F]*$'
+          example: Corolla
+        year:
+          type: integer
+          format: int32
+          description: At most next year, by the clock of the service in UTC; later is refused with 400
+          minimum: 1900
+          example: 2015
+        fuel: { $ref: '#/components/schemas/Fuel' }
+    Fuel:
+      type: string
+      enum: [PETROL, DIESEL, LPG, CNG, ELECTRIC]
+    Car:
+      type: object
+      required: [carId, name, createdAt]
+      properties:
+        carId: { type: string, format: uuid }
+        name: { type: string }
+        plate: { type: string, description: Absent when the car has none }
+        make: { type: string, description: Absent when it is not known }
+        model: { type: string, description: Absent when it is not known }
+        year: { type: integer, format: int32, description: Absent when it is not known }
+        fuel: { $ref: '#/components/schemas/Fuel' }
+        createdAt: { type: string, format: date-time }
+        archivedAt: { type: string, format: date-time, description: Absent while the car is in use }
+    CarPage:
+      type: object
+      required: [cars]
+      properties:
+        cars:
+          type: array
+          items: { $ref: '#/components/schemas/Car' }
+        nextAfter:
+          description: Absent on the last page
+          type: integer
+          format: int64
+    PhoneRegistration:
+      type: object
+      required: [address]
+      properties:
+        address:
+          type: string
+          description: The registration token that Google gave the app on this phone. Letters, digits and signs, without spaces
+          minLength: 1
+          maxLength: 4096
+          pattern: '^[\x21-\x7E]*$'
+          example: made-up-address-of-a-phone
+    AlertSettings:
+      type: object
+      required: [googleSetUp]
+      properties:
+        googleSetUp: { type: boolean, description: false when messages through Google are not set up here }
+        firebase: { $ref: '#/components/schemas/FirebaseSettings' }
+    FirebaseSettings:
+      type: object
+      description: The public values with which an app starts Firebase. Absent when Google is not set up
+      required: [projectId, applicationId, apiKey, senderId]
+      properties:
+        projectId: { type: string }
+        applicationId: { type: string }
+        apiKey: { type: string }
+        senderId: { type: string }
+    Problem:
+      type: object
+      required: [title, status, code]
+      properties:
+        title: { type: string }
+        status: { type: integer, format: int32 }
+        code: { type: string, description: Stable; clients may rely on it, example: IDEMPOTENCY_KEY_REUSED }
+        detail: { type: string }
+        requestId: { type: string }
+        errors:
+          type: array
+          items: { $ref: '#/components/schemas/FieldProblem' }
+    FieldProblem:
+      type: object
+      required: [field, message]
+      properties:
+        field: { type: string }
+        message: { type: string }

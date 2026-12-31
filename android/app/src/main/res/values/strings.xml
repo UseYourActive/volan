@@ -9,6 +9,23 @@
     <string name="problem_again">Try again</string>
     <string name="problem_number">Number of the request: %1$s</string>
 
+    <!-- Why a call did not work, by its code (api/Sentences.kt). The same words as in the web client, where it has them -->
+    <string name="problem_unknown">That did not work. Please try it again later.</string>
+    <string name="problem_no_connection">The server does not answer. Check your connection and try again.</string>
+    <string name="problem_no_answer_in_time">The server takes too long to answer. Please try again.</string>
+    <string name="problem_unreadable_answer">The answer could not be read. If this network asks for a sign-in of its own, do that first, then try again.</string>
+    <string name="problem_unexpected">Something went wrong on our side. Please try it again later.</string>
+    <string name="problem_system_unavailable">The service is not available right now. Please try again in a few minutes.</string>
+    <string name="problem_too_many_requests">That was too fast. Wait a minute and try again.</string>
+    <string name="problem_not_signed_in">You are no longer signed in. Sign in and try again.</string>
+    <string name="problem_not_allowed">You may not do this.</string>
+    <string name="problem_invalid_request">Something in the form is not right. Please check it.</string>
+    <string name="problem_too_large">This is too large to be sent.</string>
+    <string name="problem_idempotency_key_reused">This car was already sent with other details. Look at your cars before you add it again.</string>
+    <string name="problem_car_archived">This car is archived. Bring it back to change it.</string>
+    <string name="problem_car_not_found">This car does not exist.</string>
+    <string name="problem_phone_not_found">This phone is not registered for alerts.</string>
+
     <string name="ends_today">ends today</string>
     <plurals name="ends_in_days">
         <item quantity="one">ends in %d day</item>
