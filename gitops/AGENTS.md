@@ -8,7 +8,8 @@ Which version runs where, monitoring and alarms. The [start file of the project]
 | --- | --- |
 | What runs where | `node tools/gitops/app.mjs list` |
 | Check it | `node tools/gitops/check.mjs && node --test "tools/gitops/*.test.mjs" "tools/sign-in/*.test.mjs" "monitoring/base/show/*.test.mjs"` |
-| Try the sign-in with the real Keycloak (Docker, one to two minutes) | `node tools/sign-in/try.mjs` |
+| Try the sign-in with the real Keycloak (Docker, about two minutes) | `node tools/sign-in/try.mjs` |
+| Give a realm that is there other values for Google and for `invitations` | `node tools/sign-in/values.mjs`; [what it needs](README.md#other-values-for-a-realm-that-is-there) |
 | Who may come in | `node tools/sign-in/invite.mjs list` |
 
 ## Read

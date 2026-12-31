@@ -2,6 +2,7 @@
 // Usage: node tools/sign-in/try.mjs       Needs Docker. It removes what it started.
 // Volan has no passwords, so people come from another provider. Here login.mjs of the client plays Google; Google itself is
 // never asked. Everything else is as in a cluster: the realm, start.sh, the limits, and invite.mjs, which invites the people.
+// At the end values.mjs changes the values of the realm several times, each time with a temporary administrator of its own.
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash, generateKeyPairSync, randomBytes, verify } from 'node:crypto';
@@ -11,6 +12,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { signingKey } from '../../../api-gateway/tools/gateway/build.mjs';
+import { giveValues } from './values.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const base = `${root}sign-in/base/`;
@@ -129,15 +131,18 @@ async function main() {
     } finally { clearTimeout(timer); }
   }
 
-  /** The same limits as in sign-in.yaml: no root, nothing to write except three folders, 1 GB. */
+  /** As in sign-in.yaml: no root, and nothing to write except three folders. Docker puts a copy of the folder of the image into the last one. */
+  const LIMITS = ['--user', '1000:1000', '--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
+    '--tmpfs', '/tmp', '--tmpfs', '/opt/keycloak/data:mode=1777', '--volume', '/opt/keycloak/lib/quarkus'];
+  const environment = (values) => Object.entries(values).flatMap(([k, v]) => ['--env', `${k}=${v}`]);
+
+  /** The same limits as in sign-in.yaml, with 1 GB. */
   async function start({ realmFile = `${base}realm-volan.json`, box = name, at = address, also = [], ...changes } = {}) {
     const since = Date.now();
     docker('run', '--detach', '--name', box, '--network', name, '--publish', `127.0.0.1:${new URL(at).port}:8080`,
-      '--user', '1000:1000', '--read-only', '--memory', '1g', '--memory-swap', '1g', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
-      '--tmpfs', '/tmp', '--tmpfs', '/opt/keycloak/data:mode=1777', '--volume', `${realmFile}:/opt/keycloak/data/import/realm-volan.json:ro`,
+      ...LIMITS, '--memory', '1g', '--memory-swap', '1g', '--volume', `${realmFile}:/opt/keycloak/data/import/realm-volan.json:ro`,
       '--volume', `${base}start.sh:/start/start.sh:ro`, ...also,
-      '--volume', '/opt/keycloak/lib/quarkus', // Docker puts a copy of the folder of the image into it
-      ...Object.entries({ ...settings, KC_HOSTNAME: at, ...changes }).flatMap(([k, v]) => ['--env', `${k}=${v}`]), '--entrypoint', 'sh', image, '/start/start.sh');
+      ...environment({ ...settings, KC_HOSTNAME: at, ...changes }), '--entrypoint', 'sh', image, '/start/start.sh');
     const until = Date.now() + 120_000;
     for (;;) {
       try { if ((await call(`${at}/realms/volan/protocol/openid-connect/certs`)).status === 200) return Math.round((Date.now() - since) / 1000); } catch { /* not yet */ }
@@ -154,6 +159,23 @@ async function main() {
     return { status, text: (stdout + stderr).trim() };
   };
   const invited = (...args) => { const { status, text } = invite(...args); assert.equal(status, 0, text); return text; };
+
+  /** Temporary administrators, one for each run of values.mjs: made beside the running Keycloak, in a container with the same database. The first command prepares the program for the others. */
+  const temporary = Array.from({ length: 4 }, (_, i) => ({ id: `temporary-${i + 1}`, secret: secret() }));
+  function bootstrap() {
+    const { KC_BOOTSTRAP_ADMIN_USERNAME, KC_BOOTSTRAP_ADMIN_PASSWORD, ...own } = settings;
+    docker('run', '--detach', '--name', `${name}-admin`, '--network', name, ...LIMITS, '--memory', '512m', '--memory-swap', '512m',
+      ...environment({ ...own, ...Object.fromEntries(temporary.map((t, i) => [`SECRET_${i + 1}`, t.secret])) }), '--entrypoint', 'sh', image,
+      '-c', temporary.map((t, i) => `/opt/keycloak/bin/kc.sh bootstrap-admin service ${i ? '--optimized ' : ''}--no-prompt --client-id ${t.id} --client-secret:env=SECRET_${i + 1}`).join(' && '));
+  }
+  async function bootstrapped() {
+    const until = Date.now() + 180_000;
+    while (docker('inspect', '--format', '{{.State.Running}}', `${name}-admin`) === 'true') {
+      if (Date.now() > until) throw new Error('bootstrap-admin does not end');
+      await pause(250);
+    }
+    if (docker('inspect', '--format', '{{.State.ExitCode}}', `${name}-admin`) !== '0') throw new Error(`bootstrap-admin: ${docker('logs', '--tail', '10', `${name}-admin`)}`);
+  }
 
   async function manage(path, { method = 'GET', body } = {}) {
     if (!admin) {
@@ -289,6 +311,7 @@ async function main() {
     };
     const others = Promise.allSettled([without()]);
     const first = await start(values);
+    bootstrap(); // takes a while, so it runs beside the checks
     await check('with the two values the way leads to Google, with and without the hint of the client', async () => {
       const there = (path) => path.replace('/realms/volan', '/realms/offered');
       for (const kc_idp_hint of [null, 'google']) { // Google is not asked: only where the way leads is looked at
@@ -497,6 +520,98 @@ async function main() {
       const answer = await out(`${settings.WEB_ADDRESS}/`);
       assert.equal(answer.headers.get('location'), `${settings.WEB_ADDRESS}/`, `${answer.status}`);
     });
+
+    // Other values for the realm that is there, with values.mjs: first the played provider, then the real Google, twice, and back.
+    await bootstrapped();
+    const toBeUsed = [...temporary];
+    const googleSecret = secret();
+    const newInvite = secret();
+    const spoken = [];
+    /** One run with a temporary administrator of its own, who has to be gone after it. */
+    const changeValues = async (work) => {
+      const own = toBeUsed.shift();
+      const asOwn = () => call(`${address}/realms/master/protocol/openid-connect/token`, { method: 'POST', body: new URLSearchParams({ grant_type: 'client_credentials', client_id: own.id, client_secret: own.secret }) });
+      const old = JSON.parse((await asOwn()).text).access_token;
+      const may = async () => (await call(`${address}/admin/realms/master/clients`, { headers: { authorization: `Bearer ${old}` } })).status;
+      assert.equal(await may(), 200, 'the temporary administrator has to work before');
+      spoken.push(await work(own));
+      assert.equal(await may(), 401, 'its old token');
+      assert.equal((await asOwn()).status, 401, 'a new token');
+      assert.ok(!(await manage('/master/clients')).some((c) => c.clientId === own.id), 'it is still in master');
+    };
+    const asCommand = (own) => {
+      const { status, stdout, stderr } = spawnSync(process.execPath, [fileURLToPath(new URL('values.mjs', import.meta.url))], {
+        encoding: 'utf8', env: { ...process.env, SIGN_IN_ADDRESS: address, ADMIN_CLIENT_ID: own.id, ADMIN_CLIENT_SECRET: own.secret, GOOGLE_CLIENT_ID: 'made-up-later', GOOGLE_CLIENT_SECRET: googleSecret, INVITE_CLIENT_SECRET: newInvite },
+      });
+      assert.equal(status, 0, stdout + stderr);
+      return stdout + stderr;
+    };
+    const toPlayed = (id, invitation) => async (own) => (await giveValues({
+      at: address, admin: own, google: { id, secret: googleSecret }, invite: invitation, realm: played(asItIs, google, `http://${name}-google:8004`),
+    })).join('\n');
+    const provider = () => manage('/volan/identity-provider/instances/google');
+    const mapperNames = async () => (await manage('/volan/identity-provider/instances/google/mappers')).map((m) => m.name).sort();
+    const linksOf = async () => Object.fromEntries(await Promise.all((await people()).map(async (p) => [p.id, await manage(`/volan/users/${p.id}/federated-identity`)])));
+    /** Everybody with number, state and roles, and the published keys. */
+    const kept = async () => ({
+      keys: await published(),
+      people: (await Promise.all((await people()).map(async (p) => ({ id: p.id, name: p.username, enabled: p.enabled, roles: (await manage(`/volan/users/${p.id}/role-mappings/realm`)).map((r) => r.name).sort() })))).sort((a, b) => (a.id < b.id ? -1 : 1)),
+    });
+    const everybody = await kept();
+
+    await check('another client id for the same kind of provider keeps the links of people', async () => {
+      assert.deepEqual(everybody.people.map((p) => [p.name, p.enabled, p.roles.includes('member')]).sort(), [['anna@example.com', true, true], ['ben@example.com', false, true], ['eva@example.com', true, true]]);
+      const links = await linksOf();
+      assert.equal(links[anna].length, 1);
+      await changeValues(toPlayed('made-up-second', passwords.invite));
+      assert.equal((await provider()).config.clientId, 'made-up-second');
+      assert.deepEqual(await linksOf(), links);
+      assert.equal(claimsOf((await signIn(jar())).access_token).sub, access.sub);
+    });
+    const session = await signIn(jar());
+    await check('from the played provider to the values of Google: the way leads to Google with the new client id', async () => {
+      const lives = await token({ grant_type: 'refresh_token', refresh_token: session.refresh_token });
+      assert.equal(lives.status, 200, 'the session has to live before');
+      session.refresh_token = JSON.parse(lives.text).refresh_token;
+      await changeValues(asCommand);
+      const own = jar();
+      const answer = await call(question(secret() + secret()));
+      own.take(answer.headers);
+      const next = new URL(answer.headers.get('location'));
+      const to = new URL((await call(next.href, { headers: { cookie: own.header(next.pathname) } })).headers.get('location'));
+      assert.deepEqual([to.origin, to.searchParams.get('client_id')], ['https://accounts.google.com', 'made-up-later']);
+    });
+    await check('everybody who was invited is still there with the same number, role and state, and the keys are the same', async () => assert.deepEqual(await kept(), everybody));
+    await check('a refresh token that came from the old provider is refused', () => refused({ grant_type: 'refresh_token', refresh_token: session.refresh_token }, 'invalid_grant'));
+    await check('invitations works with its new secret, not with the old one, and may do no more than before', async () => {
+      await refused({ grant_type: 'client_credentials', client_id: 'invitations', client_secret: passwords.invite }, 'unauthorized_client');
+      const answer = await token({ grant_type: 'client_credentials', client_id: 'invitations', client_secret: newInvite });
+      assert.equal(answer.status, 200, 'the new secret');
+      const may = async (path) => (await call(`${address}/admin/realms${path}`, { headers: { authorization: `Bearer ${JSON.parse(answer.text).access_token}` } })).status;
+      assert.deepEqual(await Promise.all(['/volan/users', '/volan/clients', '/volan/identity-provider/instances'].map(may)), [200, 403, 403]);
+    });
+    await check('the script a second time with the same values leaves the same state', async () => {
+      const once = await state();
+      await changeValues(asCommand);
+      assert.deepEqual(await state(), once);
+    });
+    await check('back to the played provider: Anna has the same number, whoever may not come in is refused, and the four mappers are there', async () => {
+      await changeValues(toPlayed('made-up', newInvite));
+      assert.deepEqual(await mapperNames(), asItIs.identityProviderMappers.map((m) => m.name).sort());
+      assert.equal((await mapperNames()).length, 4);
+      assert.equal(claimsOf((await signIn(jar())).access_token).sub, access.sub);
+      for (const person of ['ben', 'sam', 'eva']) assert.equal((await turnedAway(person)).words, refusal.words, person); // blocked, never invited, address not confirmed
+      assert.deepEqual(await kept(), everybody);
+    });
+    await check('every temporary administrator is gone, and no secret or address is in the output of the script or the log of Keycloak', async () => {
+      assert.equal(toBeUsed.length, 0);
+      const left = (await manage('/master/clients')).map((c) => c.clientId);
+      assert.ok(!temporary.some((t) => left.includes(t.id)), left.join());
+      // Known: when somebody is blocked and has no link any more, Keycloak names them in an error of its own
+      const text = [...spoken, log()].join('\n').replace(/^.*User with ID .*ben@example\.com.* disabled\.$/gm, '');
+      for (const value of [googleSecret, newInvite, passwords.invite, passwords.google, ...temporary.map((t) => t.secret)]) assert.ok(!text.includes(value), 'a secret');
+      assert.ok(!/@example\.com/i.test(text), 'an address');
+    });
     for (const { reason } of await others) if (reason) throw reason;
     console.log(`${passed} of ${passed + failed} passed after ${Math.round((Date.now() - started) / 1000)} s. Keycloak started in ${first} s and ${second} s. Its memory: ${used}`);
   } catch (error) {
@@ -507,7 +622,7 @@ async function main() {
       try { console.log(docker('logs', '--tail', '30', name)); } catch { /* it was never started */ }
       process.exitCode = 1;
     }
-    for (const args of [...[name, `${name}-without`, `${name}-google`, `${name}-db`].map((one) => ['rm', '--force', '--volumes', one]), ['network', 'rm', name]]) {
+    for (const args of [...[name, `${name}-without`, `${name}-admin`, `${name}-google`, `${name}-db`].map((one) => ['rm', '--force', '--volumes', one]), ['network', 'rm', name]]) {
       try { docker(...args); } catch { /* it was never started */ }
     }
     rmSync(folder, { recursive: true, force: true });
