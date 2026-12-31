@@ -105,6 +105,16 @@ class CallsTest {
     }
 
     @Test
+    fun aRefusedCallIsNotSentAgainByItself() {
+        val refusals = listOf(page(408), page(503), page(503).newBuilder().addHeader("Retry-After", "0").build())
+        for ((before, refusal) in refusals.withIndex()) {
+            server.enqueue(refusal)
+            problem { cars() }
+            assertEquals("${refusal.status} ${refusal.headers}", before + 1, server.requestCount)
+        }
+    }
+
+    @Test
     fun anAnswerThatDoesNotFitIsAProblemOfItsOwn() {
         val unfit =
             listOf(

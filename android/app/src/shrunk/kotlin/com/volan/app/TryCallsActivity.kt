@@ -16,7 +16,7 @@ import com.volan.app.generated.garage.v1.apis.CarsApi
 import java.util.UUID
 
 /**
- * Makes one call and shows what came back, for CallsTest of the emulator. The tests cannot call the shrunk code themselves,
+ * Makes one call and shows what came back, for ShrunkCallsTest on the emulator. The tests cannot call the shrunk code themselves,
  * because it has no names left. It is not in the release and needs no rule for shrinking, so what works here works there.
  */
 class TryCallsActivity : ComponentActivity() {

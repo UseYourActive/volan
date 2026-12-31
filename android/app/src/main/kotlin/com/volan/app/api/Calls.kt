@@ -13,8 +13,10 @@ import okhttp3.Call
 import okhttp3.OkHttpClient
 import java.io.IOException
 import java.io.InterruptedIOException
+import java.net.HttpURLConnection.HTTP_CLIENT_TIMEOUT
 import java.net.HttpURLConnection.HTTP_FORBIDDEN
 import java.net.HttpURLConnection.HTTP_UNAUTHORIZED
+import java.net.HttpURLConnection.HTTP_UNAVAILABLE
 import java.time.Duration
 
 private val PATIENCE = Duration.ofSeconds(15)
@@ -54,7 +56,12 @@ class Calls(
             .readTimeout(Duration.ZERO)
             .writeTimeout(Duration.ZERO)
             .followRedirects(false) // no contract has one; it would be the page of a network that asks for its own sign-in
-            .build()
+            .addNetworkInterceptor {
+                // The library sends a call again after these two, unless the server asks it to wait
+                val answer = it.proceed(it.request())
+                val repeated = answer.code == HTTP_CLIENT_TIMEOUT || answer.code == HTTP_UNAVAILABLE
+                if (repeated) answer.newBuilder().header("Retry-After", "1").build() else answer
+            }.build()
 
     /** The answer, or an [ApiProblem]. */
     suspend fun <A : ApiClient, T> ask(
