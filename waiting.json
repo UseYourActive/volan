@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:54:01.306Z",
+  "at": "2026-12-31T10:56:14.460Z",
   "limit": null,
   "tickets": [
     {
@@ -156,13 +156,11 @@
       "repo": "volan",
       "issue": 67,
       "title": "Calls of the app are generated from the contract",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #225",
-      "also": [
-        "PR #225 is being changed"
-      ],
-      "state": "[\"running\",null,null,225,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T10:52:25.960Z"
+      "kind": "next",
+      "reason": "next: frontend-developer starts to solve a merge conflict",
+      "also": [],
+      "state": "[\"next\",null,null,225,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T10:56:14.460Z"
     },
     {
       "repo": "volan",
@@ -390,11 +388,11 @@
       "repo": "volan",
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #153: `tools/local/plan.test.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:47:54.047Z"
+      "state": "[\"same-file\",null,\"tools/local/plan.test.mjs\",null,153,null,null,null,null]",
+      "since": "2026-12-31T10:56:14.460Z"
     },
     {
       "repo": "volan",
@@ -420,11 +418,11 @@
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #43: `services/garage/db-migration/common/V002.00__outbox_and_inbox.sql`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:47:54.047Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common/V002.00__outbox_and_inbox.sql\",null,43,null,null,null,null]",
+      "since": "2026-12-31T10:56:14.460Z"
     },
     {
       "repo": "volan",
@@ -440,21 +438,21 @@
       "repo": "volan",
       "issue": 153,
       "title": "Values of Google that come later reach the Keycloak on the laptop",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:47:54.047Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T10:56:14.460Z"
     },
     {
       "repo": "volan",
       "issue": 196,
       "title": "No address of a blocked person in the log of Keycloak",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #153: `gitops/tools/sign-in/values.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T10:47:54.047Z"
+      "state": "[\"same-file\",null,\"gitops/tools/sign-in/values.mjs\",null,153,null,null,null,null]",
+      "since": "2026-12-31T10:56:14.460Z"
     },
     {
       "repo": "volan",
@@ -478,16 +476,6 @@
     },
     {
       "repo": "volan",
-      "issue": 224,
-      "title": "The quick check also runs actionlint when a workflow changed",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T10:54:01.306Z"
-    },
-    {
-      "repo": "volan",
       "issue": 230,
       "title": "Decide whether jqwik gets an exception in the dependency review",
       "kind": "idea",
@@ -495,6 +483,16 @@
       "also": [],
       "state": "[\"idea\",null,null,null,null,null,null,null,null]",
       "since": "2026-12-31T10:45:39.692Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 231,
+      "title": "The quick check also runs actionlint when a workflow changed",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
+      "also": [],
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T10:56:14.460Z"
     }
   ]
 }
