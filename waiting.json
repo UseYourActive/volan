@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T23:50:21.004Z",
+  "at": "2026-12-31T23:52:19.041Z",
   "limit": null,
   "tickets": [
     {
@@ -869,6 +869,16 @@
       "also": [],
       "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
       "since": "2026-12-31T23:50:21.004Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 448,
+      "title": "A commit with a wrong name is refused before it is made",
+      "kind": "same-file",
+      "reason": "same file as PR #445: `.github/workflows/agent.yml`",
+      "also": [],
+      "state": "[\"same-file\",null,\".github/workflows/agent.yml\",445,null,null,null,null,null]",
+      "since": "2026-12-31T23:52:19.041Z"
     }
   ]
 }
