@@ -1,21 +1,21 @@
 {
-  "at": "2026-12-31T06:16:34.948Z",
+  "at": "2026-12-31T06:17:22.645Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 31,
       "title": "Archive a car and bring it back",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #182",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,182,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T06:16:34.948Z"
+      "state": "[\"running\",null,null,182,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T06:17:22.645Z"
     },
     {
       "repo": "volan",
@@ -619,10 +619,10 @@
       "issue": 167,
       "title": "[deps] Hold jOOQ at 3.20.3 until quarkus-jooq moves with it",
       "kind": "pr",
-      "reason": "PR #185 is approved and waits to be merged; 2 tickets wait for its files",
+      "reason": "PR #185 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,185,null,null,null,null,null]",
-      "since": "2026-12-31T06:16:34.948Z"
+      "state": "[\"pr\",\"checks\",null,185,null,null,null,null,null]",
+      "since": "2026-12-31T06:17:22.645Z"
     },
     {
       "repo": "volan",
