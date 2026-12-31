@@ -7,7 +7,8 @@ import java.time.YearMonth;
  * kilometres.
  *
  * @param totalCents 0 when none of them has a price
- * @param lowestKm null when none of them says its kilometres, like highestKm; only inspections do
+ * @param lowestKm null when none of them says its kilometres, like highestKm; only inspections that
+ *     were done do
  */
 public record PaperCostDO(
     PaperKind kind, YearMonth month, long totalCents, Integer lowestKm, Integer highestKm) {}

@@ -118,7 +118,8 @@ public class PaperAccessBA {
 
   /**
    * One row for each kind and month that has papers with a price or kilometres, so the database
-   * adds up and not we.
+   * adds up and not we. The kilometres of an inspection that is still to come are left out: its
+   * first day is the one of the registration, and nobody knows on which day they were read.
    *
    * @param from the first day that counts
    * @param to the last day that counts
@@ -127,8 +128,9 @@ public class PaperAccessBA {
     final Field<Integer> year = year(T_PAPER.VALID_FROM);
     final Field<Integer> month = month(T_PAPER.VALID_FROM);
     final Field<BigDecimal> cents = coalesce(sum(T_PAPER.PRICE_CENTS), BigDecimal.ZERO);
-    final Field<Integer> lowestKm = min(T_PAPER.ODOMETER_KM);
-    final Field<Integer> highestKm = max(T_PAPER.ODOMETER_KM);
+    final Condition done = T_PAPER.INSPECTION_RESULT.ne(InspectionResult.NOT_YET_INSPECTED.name());
+    final Field<Integer> lowestKm = min(T_PAPER.ODOMETER_KM).filterWhere(done);
+    final Field<Integer> highestKm = max(T_PAPER.ODOMETER_KM).filterWhere(done);
     return db.select(T_PAPER.KIND, year, month, cents, lowestKm, highestKm)
         .from(T_PAPER)
         .where(T_PAPER.CAR_ID.eq(carId))

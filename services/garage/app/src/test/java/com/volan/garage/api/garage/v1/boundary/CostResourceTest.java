@@ -349,6 +349,22 @@ class CostResourceTest {
   }
 
   @Test
+  void aCarNotYetInspectedGivesNoKilometresButItsPriceCounts() {
+    // Its first day is the one of the registration, not the one on which the kilometres were read
+    addedInspection("NOT_YET_INSPECTED", "2026-01-10", 12_000, 5_000);
+    addedFill("2026-01-20", 500, 25_000);
+    withoutKilometres(30_000);
+
+    // In the same month and of the same kind, so in the same row of the database
+    addedInspection("PASSED", "2026-01-30", 2_500, null);
+
+    costs(YEAR)
+        .body("totalCents", is(30_000))
+        .body("kilometres", is(2_000))
+        .body("centsPer100Km", is(1_500));
+  }
+
+  @Test
   void theKilometresOfAnInspectionChangeNoSumOfMoney() {
     addedPaper("INSURANCE", "2026-04-01", 30_000);
     addedInspection("PASSED", "2026-04-02", null, 5_000);

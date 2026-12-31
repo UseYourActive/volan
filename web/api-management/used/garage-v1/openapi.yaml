@@ -1210,7 +1210,8 @@ components:
           format: int32
           description: >-
             The largest less the smallest reading of the fills, expenses and inspections in the time. An inspection
-            counts on the day it was done, its validFrom, also a failed one. Absent with fewer than two different
+            counts on the day it was done, its validFrom, also a failed one. One with the result NOT_YET_INSPECTED does
+            not count, because nobody knows on which day its kilometres were read. Absent with fewer than two different
             readings
           example: 8000
         centsPer100Km:
