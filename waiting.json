@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T11:35:40.186Z",
+  "at": "2026-12-31T11:36:32.359Z",
   "limit": null,
   "tickets": [
     {
@@ -27,10 +27,10 @@
       "issue": 43,
       "title": "Papers of a car in the service",
       "kind": "pr",
-      "reason": "PR #239 is approved and waits to be merged; 4 tickets wait for its files",
+      "reason": "PR #239 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,239,null,null,null,null,null]",
-      "since": "2026-12-31T11:35:40.186Z"
+      "state": "[\"pr\",\"checks\",null,239,null,null,null,null,null]",
+      "since": "2026-12-31T11:36:32.359Z"
     },
     {
       "repo": "volan",
@@ -419,12 +419,12 @@
       "issue": 153,
       "title": "Values of Google that come later reach the Keycloak on the laptop",
       "kind": "running",
-      "reason": "running: examiner on PR #240",
+      "reason": "running: security-reviewer on PR #240",
       "also": [
-        "next: security-reviewer starts for a review"
+        "PR #240 is being changed"
       ],
-      "state": "[\"running\",null,null,240,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T11:34:48.674Z"
+      "state": "[\"running\",null,null,240,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T11:36:32.359Z"
     },
     {
       "repo": "volan",
