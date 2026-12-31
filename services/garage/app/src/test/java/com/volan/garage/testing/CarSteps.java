@@ -25,10 +25,15 @@ public final class CarSteps {
    */
   public static ValidatableResponse add(
       final RequestSpecification who, final String key, final String name, final String plate) {
-    final Map<String, String> car = new HashMap<>(Map.of("name", name));
+    final Map<String, Object> car = new HashMap<>(Map.of("name", name));
     if (plate != null) {
       car.put("plate", plate);
     }
+    return add(who, key, car);
+  }
+
+  public static ValidatableResponse add(
+      final RequestSpecification who, final String key, final Map<String, ?> car) {
     return who.contentType(ContentType.JSON)
         .header("Idempotency-Key", key)
         .body(car)
@@ -41,6 +46,15 @@ public final class CarSteps {
         .statusCode(201)
         .extract()
         .path("carId");
+  }
+
+  public static ValidatableResponse open(final RequestSpecification who, final Object carId) {
+    return who.get(CARS + "/" + carId).then();
+  }
+
+  public static ValidatableResponse change(
+      final RequestSpecification who, final Object carId, final Map<String, ?> car) {
+    return who.contentType(ContentType.JSON).body(car).put(CARS + "/" + carId).then();
   }
 
   public static ValidatableResponse list(final RequestSpecification who) {

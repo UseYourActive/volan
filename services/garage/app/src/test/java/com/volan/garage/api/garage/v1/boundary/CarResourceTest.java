@@ -3,8 +3,10 @@ package com.volan.garage.api.garage.v1.boundary;
 import static com.volan.garage.testing.CarSteps.CARS;
 import static com.volan.garage.testing.CarSteps.add;
 import static com.volan.garage.testing.CarSteps.addedCar;
+import static com.volan.garage.testing.CarSteps.change;
 import static com.volan.garage.testing.CarSteps.list;
 import static com.volan.garage.testing.CarSteps.member;
+import static com.volan.garage.testing.CarSteps.open;
 import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.contains;
@@ -20,13 +22,19 @@ import com.volan.commons.test.TestIdentity;
 import com.volan.garage.testing.CatalogStandIn;
 import com.volan.garage.testing.Database;
 import io.quarkus.test.common.WithTestResource;
+import io.quarkus.test.junit.QuarkusMock;
 import io.quarkus.test.junit.QuarkusTest;
 import io.restassured.http.ContentType;
 import io.restassured.path.json.JsonPath;
 import io.restassured.specification.RequestSpecification;
 import jakarta.inject.Inject;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
@@ -43,11 +51,26 @@ import org.junit.jupiter.params.provider.ValueSource;
 @WithTestResource(CatalogStandIn.class)
 class CarResourceTest {
 
+  private static final Instant NEW_YEARS_EVE = Instant.parse("2026-12-31T23:59:59Z");
+  private static final Map<String, Object> FULL =
+      Map.of(
+          "name", "Old van",
+          "plate", "TEST 002",
+          "make", "Toyota",
+          "model", "Corolla",
+          "year", 2015,
+          "fuel", "DIESEL");
+
   @Inject Database database;
 
   @BeforeEach
   void startFresh() {
     database.clean();
+    stopTheClockAt(NEW_YEARS_EVE);
+  }
+
+  private static void stopTheClockAt(final Instant moment) {
+    QuarkusMock.installMockForType(Clock.fixed(moment, ZoneOffset.UTC), Clock.class);
   }
 
   @Test
@@ -262,18 +285,220 @@ class CarResourceTest {
   }
 
   @Test
-  void bothPathsAreClosedWithoutAToken() {
+  void aNewCarCanHaveEverythingAtOnce() {
+    final String car =
+        add(member("anna"), "click-0001", FULL).statusCode(201).extract().path("carId");
+
+    final Map<String, Object> shown = open(member("anna"), car).extract().path("$");
+    assertThat(shown).containsAllEntriesOf(FULL);
+  }
+
+  @Test
+  void aChangedCarIsShownChangedEverywhere() {
+    final String car = addedCar("anna", "click-0001");
+    final Map<String, Object> before = open(member("anna"), car).extract().path("$");
+
+    final Map<String, Object> answer =
+        change(member("anna"), car, FULL).statusCode(200).extract().path("$");
+
+    final Map<String, Object> expected = new HashMap<>(FULL);
+    expected.put("carId", car);
+    expected.put("createdAt", before.get("createdAt"));
+    assertThat(answer).isEqualTo(expected);
+    assertThat(open(member("anna"), car).statusCode(200).extract().<Map<String, Object>>path("$"))
+        .isEqualTo(expected);
+    assertThat(list(member("anna")).extract().<Map<String, Object>>path("cars[0]"))
+        .isEqualTo(expected);
+  }
+
+  @Test
+  void aChangeTouchesNoOtherCar() {
+    final String car = addedCar("anna", "click-0001");
+    final String other = addedCar("anna", "click-0002");
+
+    change(member("anna"), car, FULL).statusCode(200);
+
+    open(member("anna"), other).body("name", is("Family car")).body("$", not(hasKey("make")));
+  }
+
+  @Test
+  void aFieldThatIsLeftOutBecomesEmpty() {
+    final String car = addedCar("anna", "click-0001");
+    change(member("anna"), car, FULL).statusCode(200);
+
+    change(member("anna"), car, Map.of("name", "Old van", "make", "  ")).statusCode(200);
+
+    assertThat(open(member("anna"), car).extract().<Map<String, Object>>path("$"))
+        .containsOnlyKeys("carId", "name", "createdAt");
+  }
+
+  @Test
+  void aCarFromBeforeTheNewFieldsIsShownWithoutThem() {
+    final UUID car = UUID.randomUUID();
+    database.insertCarFromBefore(car, "anna", "Trailer");
+
+    assertThat(open(member("anna"), car).statusCode(200).extract().<Map<String, Object>>path("$"))
+        .containsOnlyKeys("carId", "name", "createdAt");
+    assertThat(list(member("anna")).extract().<Map<String, Object>>path("cars[0]"))
+        .containsOnlyKeys("carId", "name", "createdAt");
+  }
+
+  @Test
+  void aForeignCarLooksLikeNoCarAndStaysAsItIs() {
+    final String hers = addedCar("anna", "click-0001");
+    final List<Map<String, Object>> before = database.cars();
+
+    for (final Object car : List.of(hers, UUID.randomUUID())) {
+      open(member("boris"), car).statusCode(404).body("code", is("CAR_NOT_FOUND"));
+      change(member("boris"), car, FULL).statusCode(404).body("code", is("CAR_NOT_FOUND"));
+    }
+
+    assertThat(database.cars()).isEqualTo(before);
+    assertThat(database.events(hers)).containsExactly("CarAdded");
+  }
+
+  @Test
+  void theOthersHearOnlyAboutARealChange() {
+    final String car = addedCar("anna", "click-0001");
+
+    change(member("anna"), car, Map.of("name", "Family car", "plate", " test 001 "))
+        .statusCode(200);
+    assertThat(database.events(car)).containsExactly("CarAdded");
+
+    change(member("anna"), car, FULL).statusCode(200);
+    change(member("anna"), car, FULL).statusCode(200);
+    assertThat(database.events(car)).containsExactly("CarAdded", "CarChanged");
+    assertThat(JsonPath.from(database.payloads(car).getLast()).getMap("$"))
+        .isEqualTo(Map.of("carId", car, "ownerId", "anna"));
+  }
+
+  @Test
+  void tenEqualChangesAtTheSameMomentAreOneEvent() throws InterruptedException {
+    final String car = addedCar("anna", "click-0001");
+    final CountDownLatch start = new CountDownLatch(1);
+    try (ExecutorService people = Executors.newFixedThreadPool(10)) {
+      final List<CompletableFuture<Void>> clicks =
+          IntStream.range(0, 10)
+              .mapToObj(
+                  _ ->
+                      CompletableFuture.runAsync(
+                          () -> {
+                            await(start);
+                            change(member("anna"), car, FULL).statusCode(200);
+                          },
+                          people))
+              .toList();
+      start.countDown();
+      clicks.forEach(CompletableFuture::join);
+    }
+    assertThat(database.events(car)).containsExactly("CarAdded", "CarChanged");
+  }
+
+  @Test
+  void theKeyOfACarThatWasChangedSinceMakesNoSecondCar() {
+    final String car = addedCar("anna", "click-0001");
+    change(member("anna"), car, FULL).statusCode(200);
+
+    add(member("anna"), "click-0001", "Family car", "TEST 001")
+        .statusCode(409)
+        .body("code", is("IDEMPOTENCY_KEY_REUSED"));
+    assertThat(database.count("t_car")).isEqualTo(1);
+  }
+
+  @ParameterizedTest
+  @ValueSource(ints = {1900, 2027})
+  void theFirstAndTheNextYearAreAccepted(final int year) {
+    final Map<String, Object> car = Map.of("name", "Old van", "year", year);
+
+    final String id =
+        add(member("anna"), "click-0001", car)
+            .statusCode(201)
+            .body("year", is(year))
+            .extract()
+            .path("carId");
+    change(member("anna"), id, Map.of("name", "Family car", "year", year))
+        .statusCode(200)
+        .body("year", is(year));
+  }
+
+  @ParameterizedTest
+  @ValueSource(ints = {1899, 2028})
+  void aYearBeforeOrAfterThemIsRefused(final int year) {
+    aWrongFieldIsRefused("year", year);
+  }
+
+  @Test
+  void theLatestYearMovesWithTheClock() {
+    stopTheClockAt(NEW_YEARS_EVE.plusSeconds(1));
+
+    add(member("anna"), "click-0001", Map.of("name", "Old van", "year", 2028)).statusCode(201);
+    add(member("anna"), "click-0002", Map.of("name", "Old van", "year", 2029)).statusCode(400);
+  }
+
+  @Test
+  void aFuelNobodyKnowsIsRefused() {
+    aWrongFieldIsRefused("fuel", "WATER");
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"make", "model"})
+  void makeAndModelHaveAtMostFortyCharactersInOneLine(final String field) {
+    add(member("anna"), "click-0001", Map.of("name", "Old van", field, "m".repeat(40)))
+        .statusCode(201)
+        .body(field, is("m".repeat(40)));
+    database.clean();
+
+    aWrongFieldIsRefused(field, "m".repeat(41));
+    database.clean();
+    aWrongFieldIsRefused(field, "To\nyota");
+  }
+
+  /** By adding and by changing. */
+  private void aWrongFieldIsRefused(final String field, final Object value) {
+    final String car = addedCar("anna", "click-0001");
+    final List<Map<String, Object>> before = database.cars();
+    final Map<String, Object> wrong = Map.of("name", "Old van", field, value);
+
+    for (final var answer :
+        List.of(add(member("anna"), "click-0002", wrong), change(member("anna"), car, wrong))) {
+      answer
+          .statusCode(400)
+          .body("code", is("INVALID_REQUEST"))
+          .body("errors.field", contains(field));
+    }
+    assertThat(database.cars()).isEqualTo(before);
+    assertThat(database.events(car)).containsExactly("CarAdded");
+  }
+
+  @Test
+  void aChangeWithoutANameIsRefused() {
+    final String car = addedCar("anna", "click-0001");
+
+    change(member("anna"), car, Map.of("make", "Toyota"))
+        .statusCode(400)
+        .body("errors.field", contains("name"));
+    open(member("anna"), car).body("name", is("Family car"));
+  }
+
+  @Test
+  void everyPathIsClosedWithoutAToken() {
     given().get(CARS).then().statusCode(401);
     add(given(), "click-0001", "Family car", null).statusCode(401);
+    final String car = addedCar("anna", "click-0001");
+    open(given(), car).statusCode(401);
+    change(given(), car, FULL).statusCode(401);
   }
 
   @ParameterizedTest
   @ValueSource(strings = {"customer", "support"})
   void onlyAMemberHasCars(final String role) {
     final String token = TestIdentity.token("eve", role);
+    final UUID car = UUID.randomUUID();
 
     given().auth().oauth2(token).get(CARS).then().statusCode(403);
     add(given().auth().oauth2(token), "click-0001", "Family car", null).statusCode(403);
+    open(given().auth().oauth2(token), car).statusCode(403);
+    change(given().auth().oauth2(token), car, FULL).statusCode(403);
     assertThat(database.count("t_car")).isZero();
   }
 }

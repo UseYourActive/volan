@@ -54,7 +54,7 @@ describe('NewCarPage', () => {
     expect(TestBed.inject(Router).url).toBe('/cars');
   });
 
-  it('leaves the plate out when there is none', async () => {
+  it('leaves out everything that was not filled in', async () => {
     const asked = server(json(car({ plate: undefined }), 201));
     const { name, type, send } = show();
     type(name, 'Trailer');

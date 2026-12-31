@@ -4,11 +4,18 @@ import static com.volan.garage.generated.db.tables.TCar.T_CAR;
 import static org.jooq.impl.DSL.noCondition;
 
 import com.volan.garage.bm.car.entity.CarBE;
+import com.volan.garage.bm.car.entity.CarDetailsDO;
 import com.volan.garage.bm.car.entity.CarPageDO;
+import com.volan.garage.bm.car.entity.Fuel;
 import jakarta.enterprise.context.ApplicationScoped;
 import java.time.ZoneOffset;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
+import org.jooq.Condition;
 import org.jooq.DSLContext;
+import org.jooq.Field;
 import org.jooq.Record;
 
 /** The queries on t_car. Each one asks for the owner, so nobody gets the car of another person. */
@@ -31,8 +38,7 @@ public class CarAccessBA {
             .set(T_CAR.CAR_ID, car.id())
             .set(T_CAR.OWNER_ID, car.ownerId())
             .set(T_CAR.IDEMPOTENCY_KEY, idempotencyKey)
-            .set(T_CAR.NAME, car.name())
-            .set(T_CAR.PLATE, car.plate())
+            .set(columns(car.details()))
             .set(T_CAR.CREATED_AT, car.createdAt().atOffset(ZoneOffset.UTC))
             .onConflict(T_CAR.OWNER_ID, T_CAR.IDEMPOTENCY_KEY)
             .doNothing()
@@ -45,6 +51,22 @@ public class CarAccessBA {
         .where(T_CAR.OWNER_ID.eq(ownerId))
         .and(T_CAR.IDEMPOTENCY_KEY.eq(idempotencyKey))
         .fetchOptional(CarAccessBA::toCar);
+  }
+
+  public Optional<CarBE> find(final UUID carId, final String ownerId) {
+    return db.selectFrom(T_CAR).where(isOf(carId, ownerId)).fetchOptional(CarAccessBA::toCar);
+  }
+
+  /** Nobody else can change the car until the transaction ends. */
+  public Optional<CarBE> findForChange(final UUID carId, final String ownerId) {
+    return db.selectFrom(T_CAR)
+        .where(isOf(carId, ownerId))
+        .forUpdate()
+        .fetchOptional(CarAccessBA::toCar);
+  }
+
+  public void update(final CarBE car) {
+    db.update(T_CAR).set(columns(car.details())).where(isOf(car.id(), car.ownerId())).execute();
   }
 
   /** Newest first. One row more than asked for tells whether there is a next page. */
@@ -62,12 +84,35 @@ public class CarAccessBA {
         rows.size() > size ? page.getLast().get(T_CAR.POSITION) : null);
   }
 
+  private static Condition isOf(final UUID carId, final String ownerId) {
+    return T_CAR.CAR_ID.eq(carId).and(T_CAR.OWNER_ID.eq(ownerId));
+  }
+
+  /** Written by adding and by changing, so no field is forgotten in one of them. */
+  private static Map<Field<?>, Object> columns(final CarDetailsDO details) {
+    // Not Map.of: what was left out is null, and has to become empty.
+    final Map<Field<?>, Object> columns = new HashMap<>();
+    columns.put(T_CAR.NAME, details.name());
+    columns.put(T_CAR.PLATE, details.plate());
+    columns.put(T_CAR.MAKE, details.make());
+    columns.put(T_CAR.MODEL, details.model());
+    columns.put(T_CAR.MODEL_YEAR, details.year());
+    columns.put(T_CAR.FUEL, details.fuel() == null ? null : details.fuel().name());
+    return columns;
+  }
+
   private static CarBE toCar(final Record row) {
+    final String fuel = row.get(T_CAR.FUEL);
     return new CarBE(
         row.get(T_CAR.CAR_ID),
         row.get(T_CAR.OWNER_ID),
-        row.get(T_CAR.NAME),
-        row.get(T_CAR.PLATE),
+        new CarDetailsDO(
+            row.get(T_CAR.NAME),
+            row.get(T_CAR.PLATE),
+            row.get(T_CAR.MAKE),
+            row.get(T_CAR.MODEL),
+            row.get(T_CAR.MODEL_YEAR),
+            fuel == null ? null : Fuel.valueOf(fuel)),
         row.get(T_CAR.CREATED_AT).toInstant());
   }
 }

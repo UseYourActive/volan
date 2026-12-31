@@ -7,46 +7,48 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import org.junit.jupiter.params.provider.NullSource;
-import org.junit.jupiter.params.provider.ValueSource;
 
 class CarRequestDOTest {
 
-  @ParameterizedTest
-  @CsvSource({
-    "TEST 001, TEST 001",
-    "'  test 001 ', TEST 001",
-    "тест 001, ТЕСТ 001",
-    // Not longer than it was typed: the column has room for twelve
-    "ßßßßßßßßßßßß, ßßßßßßßßßßßß"
-  })
-  void aPlateHasNoSpacesAtItsEndsAndCapitals(final String typed, final String kept) {
-    assertThat(request("Family car", typed).plate()).isEqualTo(kept);
-  }
-
-  @ParameterizedTest
-  @NullSource
-  @ValueSource(strings = {"", "   "})
-  void nothingTypedIsNoPlate(final String typed) {
-    assertThat(request("Family car", typed).plate()).isNull();
-  }
+  private static final CarDetailsDO FULL =
+      new CarDetailsDO("Family car", "TEST 001", "Toyota", "Corolla", 2015, Fuel.PETROL);
 
   @Test
   void theSameContentIsTheSameCar() {
-    final CarBE car = car("TEST 001");
-
-    assertThat(request("Family car", " test 001").asksFor(car)).isTrue();
-    assertThat(request("Old van", "TEST 001").asksFor(car)).isFalse();
-    assertThat(request("Family car", "TEST 002").asksFor(car)).isFalse();
-    assertThat(request("Family car", null).asksFor(car)).isFalse();
-    assertThat(request("Family car", "").asksFor(car(null))).isTrue();
+    assertThat(asksForTheFullCar("Family car", " test 001", "Toyota ", "Corolla", 2015, "PETROL"))
+        .isTrue();
   }
 
-  private static CarRequestDO request(final String name, final String plate) {
-    return new CarRequestDO("anna", "click-0001", name, plate);
+  @ParameterizedTest
+  @CsvSource({
+    "Old van, TEST 001, Toyota, Corolla, 2015, PETROL",
+    "Family car, TEST 002, Toyota, Corolla, 2015, PETROL",
+    "Family car, , Toyota, Corolla, 2015, PETROL",
+    "Family car, TEST 001, Honda, Corolla, 2015, PETROL",
+    "Family car, TEST 001, Toyota, Yaris, 2015, PETROL",
+    "Family car, TEST 001, Toyota, Corolla, 2016, PETROL",
+    "Family car, TEST 001, Toyota, Corolla, , PETROL",
+    "Family car, TEST 001, Toyota, Corolla, 2015, LPG"
+  })
+  void oneOtherFieldIsAnotherCar(
+      final String name,
+      final String plate,
+      final String make,
+      final String model,
+      final Integer year,
+      final String fuel) {
+    assertThat(asksForTheFullCar(name, plate, make, model, year, fuel)).isFalse();
   }
 
-  private static CarBE car(final String plate) {
-    return new CarBE(UUID.randomUUID(), "anna", "Family car", plate, Instant.EPOCH);
+  private static boolean asksForTheFullCar(
+      final String name,
+      final String plate,
+      final String make,
+      final String model,
+      final Integer year,
+      final String fuel) {
+    final var details = new CarDetailsDO(name, plate, make, model, year, Fuel.valueOf(fuel));
+    return new CarRequestDO("anna", "click-0001", details)
+        .asksFor(new CarBE(UUID.randomUUID(), "anna", FULL, Instant.EPOCH));
   }
 }

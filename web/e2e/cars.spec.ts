@@ -1,4 +1,4 @@
-import { expect } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { looksRight, signIn, test } from './pages';
 
 const CALLS = '**/garage/v1/cars**';
@@ -24,7 +24,10 @@ test('somebody adds a car and reads its name in the list, with the keyboard alon
   });
   await page.keyboard.press('Tab');
   await expect(page.getByLabel('Name')).toBeFocused();
-  await page.keyboard.press('Tab');
+  for (const label of ['Number plate', 'Make', 'Model', 'Year', 'Fuel']) {
+    await page.keyboard.press('Tab');
+    await expect(page.getByLabel(label, { exact: true })).toBeFocused();
+  }
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Add the car' })).toBeFocused();
   await page.keyboard.press('Enter');
@@ -133,4 +136,152 @@ test('an answer that got lost does not make a second car, and the form keeps wha
   await looksRight(page);
   await page.getByRole('button', { name: 'Add the car' }).click();
   await expect(page.getByRole('cell', { name })).toHaveCount(1);
+});
+
+const ONE_CAR = '**/garage/v1/cars/*';
+
+/** Until the wanted thing has the focus, as somebody without a mouse does it. */
+async function tabTo(page: Page, wanted: Locator): Promise<void> {
+  for (let i = 0; i < 15 && !(await wanted.evaluate((e) => e === document.activeElement)); i++)
+    await page.keyboard.press('Tab');
+  await expect(wanted).toBeFocused();
+}
+
+async function addCar(page: Page, name: string): Promise<void> {
+  await signIn(page, 'Ben', 'cars/new');
+  await page.getByLabel('Name').fill(name);
+  await page.getByRole('button', { name: 'Add the car' }).click();
+  await expect(page.getByRole('cell', { name })).toBeVisible();
+}
+
+test('somebody opens a car, changes it and finds it changed after a reload, with the keyboard alone', async ({
+  page,
+}, info) => {
+  const name = `Family car ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;
+  await addCar(page, name);
+  await tabTo(page, page.getByRole('link', { name }));
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name })).toBeVisible();
+  await expect(page).toHaveTitle('Car – volan');
+  await expect(page.getByText('Only the name is known so far.')).toBeVisible();
+  await expect(page.getByRole('term')).toHaveCount(0);
+  await looksRight(page);
+
+  await tabTo(page, page.getByRole('link', { name: 'Change the car' }));
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Change the car' })).toBeVisible();
+  await expect(page).toHaveTitle('Change the car – volan');
+  await expect(page.getByLabel('Name')).toHaveValue(name);
+  await looksRight(page);
+
+  // The order of the mockup, and the button is seen without scrolling
+  await tabTo(page, page.getByRole('link', { name: 'Back to the car' }));
+  await expect(page.getByRole('button', { name: 'Save the changes' })).toBeInViewport({ ratio: 1 });
+  for (const label of ['Name', 'Number plate', 'Make', 'Model', 'Year']) {
+    await page.keyboard.press('Tab');
+    await expect(page.getByLabel(label, { exact: label !== 'Name' })).toBeFocused();
+    if (label === 'Number plate') await page.keyboard.type('test 002');
+    if (label === 'Make') await page.keyboard.type('Toyota');
+    if (label === 'Model') await page.keyboard.type('Corolla');
+    if (label === 'Year') await page.keyboard.type('1899');
+  }
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('combobox', { name: 'Fuel' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('option', { name: 'Diesel' })).toBeVisible();
+  await looksRight(page);
+  await page.keyboard.type('Die');
+  await expect(page.getByRole('option', { name: 'Diesel' })).toHaveClass(/active/);
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('combobox', { name: 'Fuel' })).toHaveText('Diesel');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Save the changes' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText(/Write a year from 1900 to \d{4}\./)).toBeVisible();
+  await expect(page.getByLabel('Year')).toBeFocused();
+  await looksRight(page);
+
+  await page.getByLabel('Year').press('ControlOrMeta+a');
+  await page.keyboard.type('2015');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name })).toBeVisible();
+  await expect(page.getByText('The changes are saved.')).toBeVisible();
+  const facts = ['TEST 002', 'Toyota', 'Corolla', '2015', 'Diesel'];
+  await expect(page.getByRole('definition')).toHaveText(facts);
+  await looksRight(page);
+
+  await page.reload();
+  await expect(page.getByRole('definition')).toHaveText(facts);
+  await expect(page.getByText('The changes are saved.')).toBeHidden();
+  await page.getByRole('link', { name: 'All cars' }).click();
+  await expect(page.getByRole('row', { name: new RegExp(`${name}\\s*TEST 002`) })).toBeVisible();
+});
+
+test('the longest name moves nothing sideways, also in Bulgarian', async ({ page }, info) => {
+  const name = `${info.project.name}${crypto.randomUUID().replaceAll('-', '')}`.padEnd(60, 'x');
+  await addCar(page, name);
+  await looksRight(page);
+  await page.getByRole('link', { name }).click();
+  await page.getByRole('link', { name: 'Change the car' }).click();
+  await page.getByLabel('Make').fill('m'.repeat(40));
+  await page.getByLabel('Model').fill('m'.repeat(40));
+  await page.getByLabel('Year').fill('1');
+  await page.getByRole('combobox', { name: 'Fuel' }).click();
+  await page.getByRole('option', { name: 'CNG' }).click();
+  await page.getByLabel('Language').selectOption('Български');
+  await page.getByRole('button', { name: 'Запази промените' }).click();
+  await expect(page.getByText(/Напишете година от 1900 до \d{4}\./)).toBeVisible();
+  await expect(page.getByRole('combobox', { name: 'Гориво' })).toHaveText('Метан (CNG)');
+  await looksRight(page);
+  await page.getByLabel('Година').fill('2015');
+  await page.getByRole('button', { name: 'Запази промените' }).click();
+  await expect(page.getByText('Промените са запазени.')).toBeVisible();
+  await expect(page.getByRole('heading', { name })).toBeVisible();
+  await looksRight(page);
+});
+
+test('a refused change keeps everything typed, and can be sent again', async ({ page, allowed }, info) => {
+  allowed.push(REFUSED);
+  const name = `Trailer ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;
+  await addCar(page, name);
+  await page.getByRole('link', { name }).click();
+  await page.getByRole('link', { name: 'Change the car' }).click();
+  await page.getByLabel('Make').fill('Toyota');
+  await page.getByRole('combobox', { name: 'Fuel' }).click();
+  await page.getByRole('option', { name: 'Electric' }).click();
+  await page.route(ONE_CAR, (route) =>
+    route.fulfill({
+      status: 503,
+      contentType: 'application/problem+json',
+      body: '{"title":"Down","status":503,"code":"SYSTEM_UNAVAILABLE","requestId":"complaint-4711"}',
+    }),
+  );
+  await page.getByRole('button', { name: 'Save the changes' }).click();
+  await expect(page.getByRole('alert')).toContainText('The service is not available right now.');
+  await expect(page.getByLabel('Name')).toHaveValue(name);
+  await expect(page.getByLabel('Make')).toHaveValue('Toyota');
+  await expect(page.getByRole('combobox', { name: 'Fuel' })).toHaveText('Electric');
+  await looksRight(page);
+  await page.unroute(ONE_CAR);
+  await page.getByRole('button', { name: 'Save the changes' }).click();
+  await expect(page.getByRole('definition')).toHaveText(['Toyota', 'Electric']);
+});
+
+test('the car of somebody else and an unknown one do not exist', async ({ page, allowed }) => {
+  allowed.push(REFUSED);
+  await signIn(page, 'Anna', 'cars');
+  const hers = await page.getByRole('cell').getByRole('link').first().getAttribute('href');
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
+  await signIn(page, 'Ben', 'cars');
+  for (const address of [hers ?? '', `/app/cars/${crypto.randomUUID()}`, '/app/cars/my-car']) {
+    for (const path of [address, `${address}/edit`]) {
+      await page.goto(path);
+      await expect(page.getByRole('alert')).toContainText('This car does not exist.');
+      await expect(page.getByRole('link', { name: 'All cars' })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Try again' })).toBeHidden();
+      await expect(page.getByRole('link', { name: 'Change the car' })).toBeHidden();
+    }
+  }
+  await looksRight(page);
 });

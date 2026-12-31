@@ -1,0 +1,49 @@
+<form [formGroup]="form" (ngSubmit)="check()" novalidate>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>{{ t().carForm.name }}</mat-label>
+    <input #field matInput required formControlName="name" autocomplete="off" />
+    <mat-hint>{{ t().carForm.nameHint }}</mat-hint>
+    <mat-error>{{ form.controls.name.hasError('long') ? t().carForm.nameTooLong : t().carForm.nameMissing }}</mat-error>
+  </mat-form-field>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>{{ t().carForm.plate }}</mat-label>
+    <input #field matInput formControlName="plate" autocomplete="off" autocapitalize="characters" />
+    <mat-hint>{{ t().carForm.plateHint }}</mat-hint>
+    <mat-error>{{ t().carForm.plateTooLong }}</mat-error>
+  </mat-form-field>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>{{ t().carForm.make }}</mat-label>
+    <input #field matInput formControlName="make" autocomplete="off" />
+    <mat-hint>{{ t().carForm.makeHint }}</mat-hint>
+    <mat-error>{{ t().carForm.wordTooLong }}</mat-error>
+  </mat-form-field>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>{{ t().carForm.model }}</mat-label>
+    <input #field matInput formControlName="model" autocomplete="off" />
+    <mat-hint>{{ t().carForm.modelHint }}</mat-hint>
+    <mat-error>{{ t().carForm.wordTooLong }}</mat-error>
+  </mat-form-field>
+  <div class="pair">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ t().carForm.year }}</mat-label>
+      <input #field matInput formControlName="year" autocomplete="off" inputmode="numeric" />
+      <mat-hint>{{ t().carForm.yearHint }}</mat-hint>
+      <mat-error>{{ t().carForm.yearWrong(years.first, years.last()) }}</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ t().carForm.fuel }}</mat-label>
+      <mat-select formControlName="fuel">
+        <mat-option [value]="null">{{ t().carForm.noFuel }}</mat-option>
+        @for (fuel of fuels; track fuel) {
+          <mat-option [value]="fuel">{{ t().fuels[fuel] }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+  @if (problem()) {
+    <app-problem [error]="problem()" />
+  }
+  <div class="actions">
+    <button matButton="filled" type="submit" [disabled]="working()" disabledInteractive>{{ button() }}</button>
+  </div>
+</form>

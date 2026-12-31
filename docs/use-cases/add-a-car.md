@@ -7,7 +7,7 @@
 ## Steps
 
 1. The member chooses "Your cars" and there "Add a car".
-2. They write what they call the car and, if they like, its number plate.
+2. They write what they call the car and, if they like, its number plate, make, model, year and fuel.
 3. They choose "Add the car".
 4. The list says that the car was added, and shows it first.
 
@@ -16,7 +16,7 @@
 | At step | What happens | What the person sees |
 | --- | --- | --- |
 | 1 | The list cannot be loaded | What did not work, and "Try again"; never that there are no cars |
-| 3 | The name is missing or too long, or the plate is too long | At the field, what to write |
+| 3 | The name is missing or too long, another text is too long, or the year is not possible | At the field, what to write |
 | 3 | The connection is lost | "The server does not answer." Everything typed is still there, and pressing again does not make a second car |
 
 ## Rules behind it
@@ -25,4 +25,5 @@ CAR-001, CAR-002 and CAR-003 of `services/garage`; WEB-002, WEB-003, WEB-004, WE
 
 ## Not part of it
 
-- Opening, changing or archiving a car: later tickets
+- [Opening and changing a car](open-and-change-a-car.md)
+- Archiving a car: a later ticket
