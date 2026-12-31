@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:47:27.629Z",
+  "at": "2026-12-31T18:48:23.311Z",
   "limit": null,
   "tickets": [
     {
@@ -86,23 +86,21 @@
       "repo": "volan",
       "issue": 68,
       "title": "Keycloak knows the app",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [
-        "blocked: waits for the ticket writer to correct it"
-      ],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T18:47:27.629Z"
+      "kind": "next",
+      "reason": "next: platform-engineer starts to continue",
+      "also": [],
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T18:48:23.311Z"
     },
     {
       "repo": "volan",
       "issue": 71,
       "title": "The app shows what ends next and the cars, also without a connection",
       "kind": "waits-for",
-      "reason": "waits for ticket #298, #45",
+      "reason": "waits for ticket #298, #68, #45",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[298,45],null,null,null]",
-      "since": "2026-12-31T16:43:58.933Z"
+      "state": "[\"waits-for\",null,null,null,null,[298,68,45],null,null,null]",
+      "since": "2026-12-31T18:48:23.311Z"
     },
     {
       "repo": "volan",
@@ -350,13 +348,11 @@
       "repo": "volan",
       "issue": 270,
       "title": "Improvements of the blueprint to look at (0.12.1)",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #382",
-      "also": [
-        "PR #382 is being changed"
-      ],
-      "state": "[\"running\",null,null,382,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T18:47:27.629Z"
+      "kind": "pr",
+      "reason": "PR #382 is approved and waits to be merged; no ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,382,null,null,null,null,null]",
+      "since": "2026-12-31T18:48:23.311Z"
     },
     {
       "repo": "volan",
