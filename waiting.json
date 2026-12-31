@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T09:58:20.849Z",
+  "at": "2026-12-31T10:00:32.438Z",
   "limit": null,
   "tickets": [
     {
@@ -39,12 +39,12 @@
       "issue": 41,
       "title": "Start the whole project with Keycloak",
       "kind": "running",
-      "reason": "running: examiner on PR #211",
+      "reason": "running: code-reviewer on PR #211",
       "also": [
         "PR #211 is being changed"
       ],
-      "state": "[\"running\",null,null,211,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T09:47:04.725Z"
+      "state": "[\"running\",null,null,211,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T10:00:32.438Z"
     },
     {
       "repo": "volan",
@@ -442,11 +442,11 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #125: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T09:45:29.084Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,125,null,null,null,null]",
+      "since": "2026-12-31T10:00:32.438Z"
     },
     {
       "repo": "volan",
@@ -492,11 +492,11 @@
       "repo": "volan",
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T09:45:29.084Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T10:00:32.438Z"
     },
     {
       "repo": "volan",
