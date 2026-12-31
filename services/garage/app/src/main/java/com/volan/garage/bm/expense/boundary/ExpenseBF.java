@@ -4,11 +4,14 @@ import com.volan.garage.bm.car.boundary.CarBF;
 import com.volan.garage.bm.expense.control.ExpenseAccessBA;
 import com.volan.garage.bm.expense.control.ExpenseChangesBA;
 import com.volan.garage.bm.expense.entity.ExpenseBE;
+import com.volan.garage.bm.expense.entity.ExpenseCostDO;
 import com.volan.garage.bm.expense.entity.ExpenseDetailsDO;
 import com.volan.garage.bm.expense.entity.ExpensePageDO;
 import com.volan.garage.bm.expense.entity.ExpensePlaceDO;
 import com.volan.garage.bm.expense.entity.ExpenseRequestDO;
 import jakarta.enterprise.context.ApplicationScoped;
+import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
 
 /** The only door to expenses. The door to cars says whose they are. */
@@ -35,6 +38,15 @@ public class ExpenseBF {
       final ExpensePlaceDO after,
       final int size) {
     return access.findPage(cars.get(carId, ownerId).id(), history, after, size);
+  }
+
+  /**
+   * What the expenses of a car cost from one day to another, both included, added up by the
+   * database.
+   */
+  public List<ExpenseCostDO> costs(
+      final UUID carId, final String ownerId, final LocalDate from, final LocalDate to) {
+    return access.sumUp(cars.get(carId, ownerId).id(), from, to);
   }
 
   public ExpenseBE add(final ExpenseRequestDO request) {

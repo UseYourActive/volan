@@ -1,11 +1,18 @@
 package com.volan.garage.bm.paper.control;
 
 import static com.volan.garage.generated.db.tables.TPaper.T_PAPER;
+import static org.jooq.impl.DSL.month;
+import static org.jooq.impl.DSL.sum;
+import static org.jooq.impl.DSL.year;
 
 import com.volan.garage.bm.paper.entity.PaperBE;
+import com.volan.garage.bm.paper.entity.PaperCostDO;
 import com.volan.garage.bm.paper.entity.PaperDetailsDO;
 import com.volan.garage.bm.paper.entity.PaperKind;
 import jakarta.enterprise.context.ApplicationScoped;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -70,6 +77,31 @@ public class PaperAccessBA {
    */
   public boolean delete(final UUID paperId, final UUID carId) {
     return db.deleteFrom(T_PAPER).where(isOf(paperId, carId)).execute() == 1;
+  }
+
+  /**
+   * One row for each kind and month that has papers with a price, so the database adds up and not
+   * we.
+   *
+   * @param from the first day that counts
+   * @param to the last day that counts
+   */
+  public List<PaperCostDO> sumUp(final UUID carId, final LocalDate from, final LocalDate to) {
+    final Field<Integer> year = year(T_PAPER.VALID_FROM);
+    final Field<Integer> month = month(T_PAPER.VALID_FROM);
+    final Field<BigDecimal> cents = sum(T_PAPER.PRICE_CENTS);
+    return db.select(T_PAPER.KIND, year, month, cents)
+        .from(T_PAPER)
+        .where(T_PAPER.CAR_ID.eq(carId))
+        .and(T_PAPER.VALID_FROM.between(from, to))
+        .and(T_PAPER.PRICE_CENTS.isNotNull())
+        .groupBy(T_PAPER.KIND, year, month)
+        .fetch(
+            row ->
+                new PaperCostDO(
+                    PaperKind.valueOf(row.get(T_PAPER.KIND)),
+                    YearMonth.of(row.get(year), row.get(month)),
+                    row.get(cents).longValueExact()));
   }
 
   private static Condition isOf(final UUID paperId, final UUID carId) {

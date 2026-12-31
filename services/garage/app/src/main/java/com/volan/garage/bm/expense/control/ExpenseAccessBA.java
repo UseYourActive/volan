@@ -1,15 +1,24 @@
 package com.volan.garage.bm.expense.control;
 
 import static com.volan.garage.generated.db.tables.TExpense.T_EXPENSE;
+import static org.jooq.impl.DSL.max;
+import static org.jooq.impl.DSL.min;
+import static org.jooq.impl.DSL.month;
 import static org.jooq.impl.DSL.noCondition;
 import static org.jooq.impl.DSL.row;
+import static org.jooq.impl.DSL.sum;
+import static org.jooq.impl.DSL.year;
 
 import com.volan.garage.bm.expense.entity.ExpenseBE;
+import com.volan.garage.bm.expense.entity.ExpenseCostDO;
 import com.volan.garage.bm.expense.entity.ExpenseDetailsDO;
 import com.volan.garage.bm.expense.entity.ExpenseKind;
 import com.volan.garage.bm.expense.entity.ExpensePageDO;
 import com.volan.garage.bm.expense.entity.ExpensePlaceDO;
 import jakarta.enterprise.context.ApplicationScoped;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -93,6 +102,33 @@ public class ExpenseAccessBA {
    */
   public boolean delete(final UUID expenseId, final UUID carId) {
     return db.deleteFrom(T_EXPENSE).where(isOf(expenseId, carId)).execute() == 1;
+  }
+
+  /**
+   * One row for each kind and month that has expenses, so the database adds up and not we.
+   *
+   * @param from the first day that counts
+   * @param to the last day that counts
+   */
+  public List<ExpenseCostDO> sumUp(final UUID carId, final LocalDate from, final LocalDate to) {
+    final Field<Integer> year = year(T_EXPENSE.SPENT_ON);
+    final Field<Integer> month = month(T_EXPENSE.SPENT_ON);
+    final Field<BigDecimal> cents = sum(T_EXPENSE.TOTAL_CENTS);
+    final Field<Integer> lowestKm = min(T_EXPENSE.ODOMETER_KM);
+    final Field<Integer> highestKm = max(T_EXPENSE.ODOMETER_KM);
+    return db.select(T_EXPENSE.KIND, year, month, cents, lowestKm, highestKm)
+        .from(T_EXPENSE)
+        .where(T_EXPENSE.CAR_ID.eq(carId))
+        .and(T_EXPENSE.SPENT_ON.between(from, to))
+        .groupBy(T_EXPENSE.KIND, year, month)
+        .fetch(
+            row ->
+                new ExpenseCostDO(
+                    ExpenseKind.valueOf(row.get(T_EXPENSE.KIND)),
+                    YearMonth.of(row.get(year), row.get(month)),
+                    row.get(cents).longValueExact(),
+                    row.get(lowestKm),
+                    row.get(highestKm)));
   }
 
   private static Condition isOf(final UUID expenseId, final UUID carId) {
