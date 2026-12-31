@@ -33,7 +33,8 @@ jobs:
           node-version: 24
       - run: node --test "tools/*.test.mjs"
       - name: Format, lint, tests, tested lines, and the app
-        run: ./gradlew --console=plain check assembleDebug
+        # koverXmlReportDebug writes for SonarQube which lines these tests ran; it starts no test again
+        run: ./gradlew --console=plain check assembleDebug koverXmlReportDebug
       - name: The libraries that only the job emulator needs, for the cache
         run: ./gradlew --console=plain :app:fetchEmulatorLibraries
       - name: Results of the tests
