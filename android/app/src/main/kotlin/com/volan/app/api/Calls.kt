@@ -57,7 +57,7 @@ class Calls(
             .writeTimeout(Duration.ZERO)
             .followRedirects(false) // no contract has one; it would be the page of a network that asks for its own sign-in
             .addNetworkInterceptor {
-                // The library sends a call again after these two, unless the server asks it to wait
+                // The library sends a call again after a 503 with `Retry-After: 0`, and after a 408 that asks for no wait
                 val answer = it.proceed(it.request())
                 val repeated = answer.code == HTTP_CLIENT_TIMEOUT || answer.code == HTTP_UNAVAILABLE
                 if (repeated) answer.newBuilder().header("Retry-After", "1").build() else answer
