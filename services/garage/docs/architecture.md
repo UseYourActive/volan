@@ -6,6 +6,10 @@ A car belongs to the claim `sub` of the token, because a name or an address can 
 
 An archived car keeps everything but is read only until its owner brings it back. Whatever changes something of a car asks `CarBF.getForChange` in its own transaction: it refuses an archived car, and keeps the car from being archived until the transaction ends.
 
+The app also tells which phones a person uses, and the address at which Google reaches each. Nothing is sent to them yet. An address belongs to one phone, so registering one can delete the phone of another person: whoever signs in on a phone gets its messages, not the person before. That is why registrations wait for each other (`PhoneAccessBA.letOthersWait`). The app makes a new id for the phone when another person signs in; with the old one it gets 404.
+
+`alert-settings` answers the public values with which the app starts Firebase. They are the settings `FIREBASE_PROJECT_ID`, `FIREBASE_APPLICATION_ID`, `FIREBASE_API_KEY` and `FIREBASE_SENDER_ID`: all four or none. They are empty in every environment, and the answer then says that Google is not set up.
+
 ```mermaid
 flowchart LR
   customer([Customer]) -->|REST orders-v1| app

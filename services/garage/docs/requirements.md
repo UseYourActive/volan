@@ -20,6 +20,13 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | CAR-005 | The year of a car MUST be from 1900 to next year | `CarResourceTest.aYearBeforeOrAfterThemIsRefused` |
 | CAR-006 | A member MUST be able to archive their car and bring it back; an archived car MUST be only in the list of archived cars, and doing either again MUST change nothing and tell nobody | `CarResourceTest.archivingAndBringingBackTwiceIsLikeOnce` |
 | CAR-007 | An archived car MUST NOT be changed until it is brought back | `CarResourceTest.anArchivedCarIsNotChanged` |
+| PHN-001 | A phone told again MUST stay one phone, with the newest address | `PhoneResourceTest.aNewAddressReplacesTheOldOne` |
+| PHN-002 | A person MUST have at most 10 phones; one more pushes out the one not seen longest | `PhoneResourceTest.theEleventhPhonePushesOutTheOneNotSeenLongest` |
+| PHN-003 | A member MUST NOT learn anything about the phone of another person, nor change it by its id | `PhoneResourceTest.aForeignPhoneLooksLikeNoPhoneAndStaysAsItIs` |
+| PHN-004 | An address MUST belong to one phone only, the one that registered it last, also when two do so at the same moment | `PhoneResourceTest.oneAddressAtTheSameMomentIsOneRowAndNoFault` |
+| PHN-005 | The address of a phone MUST NOT be in the log, also not after a fault | `PhoneResourceTest.theAddressIsNeverInTheLogAlsoNotAfterAFault` |
+| ALR-001 | Without the settings of Google the service MUST start and say that Google is not set up | `AlertSettingsResourceTest.withoutTheSettingsTheServiceRunsAndSaysThatGoogleIsNotSetUp` |
+| ALR-002 | With only some of the settings of Google the service MUST NOT start | `FirebaseSettingsBATest.withOnlySomeValuesTheServiceDoesNotStart` |
 
 ## Personal data
 
@@ -29,5 +36,8 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | Make, model, year and fuel of a car | A workshop asks for them, and the fuel decides the unit of a fill. All may be left out | As long as the car |
 | When a car was archived | Its owner sees since when it is out of use | Until it is brought back, or as long as the car; the event `CarArchived` with its moment stays in the outbox until 7 days after it was sent, also when the car is brought back or deleted before |
 | Whose car it is: the claim `sub` of the token, never a name or an address | Only this person may see it | As long as the car; the copies in the events about cars stay in the outbox until 7 days after they were sent, also when the car is deleted before |
+| Address of a phone: the registration token that Google gave the app on it | A message is sent to it to wake the phone up. Never a name or a model: they are not needed | Until the app forgets the phone, the address is new, another phone registers it, or 10 other phones of the person were seen later |
+| The id of a phone, which the app makes up, and whose phone it is: the claim `sub` | The app changes and forgets its phone by the id; only messages for this person may go there | As long as the address |
+| When a phone was last seen | The one not seen longest goes when there are too many | As long as the address |
 
 Before you add one, ask: can I imagine the test? If not, the sentence is not finished.

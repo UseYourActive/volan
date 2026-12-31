@@ -20,7 +20,7 @@ flowchart LR
 | Web client | How something is shown | What somebody is allowed to do |
 | Android app | How something is shown on the phone. So far it only shows its name and calls nobody | What somebody is allowed to do |
 | API gateway | Which path is open, whether a token is real | Whose order or car it is |
-| Orders and cars (`garage`) | Everything about a car, and about an order of the example | Prices, parcels |
+| Orders and cars (`garage`) | Everything about a car, which phones a person uses, and about an order of the example | Prices, parcels |
 | Feature flags | Whether a feature is on | What the feature does |
 
 A service owns its data. Another one gets it through the contract or an event, never from the database.

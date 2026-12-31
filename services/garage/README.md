@@ -1,6 +1,6 @@
 # garage
 
-Part of volan. It keeps the cars of people, and still the example: it places, shows and cancels orders.
+Part of volan. It keeps the cars of people and which phones they use, and still the example: it places, shows and cancels orders.
 
 ## Run it on your computer
 
