@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:17:01.087Z",
+  "at": "2026-12-31T02:17:46.827Z",
   "limit": null,
   "tickets": [
     {
@@ -277,10 +277,10 @@
       "issue": 62,
       "title": "The empty Android app with its checks",
       "kind": "same-file",
-      "reason": "same file as ticket #102: `.github/dependabot.yml`",
+      "reason": "same file as PR #124: `.github/dependabot.yml`",
       "also": [],
-      "state": "[\"same-file\",null,\".github/dependabot.yml\",null,102,null,null,null,null]",
-      "since": "2026-12-31T02:16:19.024Z"
+      "state": "[\"same-file\",null,\".github/dependabot.yml\",124,null,null,null,null,null]",
+      "since": "2026-12-31T02:17:46.827Z"
     },
     {
       "repo": "volan",
@@ -567,10 +567,10 @@
       "issue": 94,
       "title": "[deps] Keep @types/node at 24 in web while Node 24.15 is supported",
       "kind": "same-file",
-      "reason": "same file as ticket #102: `agents/held-updates.json`",
+      "reason": "same file as PR #124: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,102,null,null,null,null]",
-      "since": "2026-12-31T02:16:19.024Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",124,null,null,null,null,null]",
+      "since": "2026-12-31T02:17:46.827Z"
     },
     {
       "repo": "volan",
@@ -596,11 +596,11 @@
       "repo": "volan",
       "issue": 102,
       "title": "[deps] Hold Quarkus 4 until it is a long-term version; take security patch 3.40.2.1 now",
-      "kind": "running",
-      "reason": "running: backend-developer",
+      "kind": "pr",
+      "reason": "PR #124 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T02:17:01.087Z"
+      "state": "[\"pr\",\"checks\",null,124,null,null,null,null,null]",
+      "since": "2026-12-31T02:17:46.827Z"
     },
     {
       "repo": "volan",
@@ -658,11 +658,11 @@
       "repo": "volan",
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #112: `.github/workflows/build-garage.yml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T02:12:45.913Z"
+      "state": "[\"same-file\",null,\".github/workflows/build-garage.yml\",null,112,null,null,null,null]",
+      "since": "2026-12-31T02:17:46.827Z"
     },
     {
       "repo": "volan",
@@ -689,10 +689,10 @@
       "issue": 118,
       "title": "[deps] Hold back Quarkus 4.0 and take the security patch 3.40.2.1 instead",
       "kind": "same-file",
-      "reason": "same file as ticket #102: `agents/held-updates.json`",
+      "reason": "same file as PR #124: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,102,null,null,null,null]",
-      "since": "2026-12-31T02:16:19.024Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",124,null,null,null,null,null]",
+      "since": "2026-12-31T02:17:46.827Z"
     },
     {
       "repo": "volan",
