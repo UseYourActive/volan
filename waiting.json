@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:14:17.599Z",
+  "at": "2026-12-31T18:15:26.505Z",
   "limit": null,
   "tickets": [
     {
@@ -87,7 +87,7 @@
       "issue": 68,
       "title": "Keycloak knows the app",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T18:12:37.734Z"
@@ -289,7 +289,7 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T17:54:11.027Z"
@@ -303,16 +303,6 @@
       "also": [],
       "state": "[\"same-file\",null,\"tools/checks/service.test.mjs\",375,null,null,null,null,null]",
       "since": "2026-12-31T17:56:18.834Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 141,
-      "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
-      "kind": "pr",
-      "reason": "PR #376 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,376,null,null,null,null,null]",
-      "since": "2026-12-31T18:13:30.388Z"
     },
     {
       "repo": "volan",
@@ -339,7 +329,7 @@
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T17:57:03.247Z"
@@ -358,11 +348,11 @@
       "repo": "volan",
       "issue": 270,
       "title": "Improvements of the blueprint to look at (0.12.1)",
-      "kind": "same-file",
-      "reason": "same file as PR #376: `api-gateway/README.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/README.md\",376,null,null,null,null,null]",
-      "since": "2026-12-31T18:00:36.477Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T18:15:26.505Z"
     },
     {
       "repo": "volan",
@@ -450,13 +440,11 @@
       "repo": "volan",
       "issue": 298,
       "title": "The colours, the type and the distances of the new look, for the web client and the app",
-      "kind": "running",
-      "reason": "running: frontend-developer",
-      "also": [
-        "PR #378 is being changed"
-      ],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T17:45:58.102Z"
+      "kind": "pr",
+      "reason": "PR #378 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,378,null,null,null,null,null]",
+      "since": "2026-12-31T18:15:26.505Z"
     },
     {
       "repo": "volan",
@@ -633,7 +621,7 @@
       "issue": 329,
       "title": "Fix SonarQube rule javascript:S2189: 'toMerge' is not modified in this loop.",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T17:53:29.713Z"
@@ -643,7 +631,7 @@
       "issue": 330,
       "title": "Fix SonarQube rule jssecurity:S5131: Reflected XSS via unsanitized user input",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T17:53:29.713Z"
@@ -683,13 +671,12 @@
       "issue": 341,
       "title": "The web client reads CSV files, with their days, numbers and leva",
       "kind": "running",
-      "reason": "running: code-reviewer on PR #368",
+      "reason": "running: ui-tester on PR #368",
       "also": [
-        "no free place for its next run for a review",
-        "no free place for its next run for a review"
+        "next: designer starts for a review"
       ],
-      "state": "[\"running\",null,null,368,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T18:12:37.734Z"
+      "state": "[\"running\",null,null,368,null,null,null,\"ui-tester\",null]",
+      "since": "2026-12-31T18:15:26.505Z"
     },
     {
       "repo": "volan",
@@ -796,7 +783,7 @@
       "issue": 358,
       "title": "Decide who may see and change a shared car, and how somebody gets in",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T18:12:37.734Z"
