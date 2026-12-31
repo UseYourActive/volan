@@ -1,17 +1,7 @@
 {
-  "at": "2026-12-31T00:48:40.115Z",
+  "at": "2026-12-31T00:49:42.464Z",
   "limit": null,
   "tickets": [
-    {
-      "repo": "volan",
-      "issue": 8,
-      "title": "Idea: the Android app",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T00:40:12.474Z"
-    },
     {
       "repo": "volan",
       "issue": 24,
@@ -29,11 +19,11 @@
       "repo": "volan",
       "issue": 27,
       "title": "Put the deadlines of a car into the calendar of the phone",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for the ticket writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T00:37:29.551Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:49:42.464Z"
     },
     {
       "repo": "volan",
