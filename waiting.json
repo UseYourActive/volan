@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T16:52:53.006Z",
+  "at": "2026-12-31T16:55:27.819Z",
   "limit": null,
   "tickets": [
     {
@@ -697,6 +697,46 @@
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T16:46:32.775Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 332,
+      "title": "Take over data from CarDiary, Drivvo or a spreadsheet",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for the ticket writer",
+      "also": [],
+      "state": "[\"no-free-place\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T16:55:27.819Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 333,
+      "title": "SMS parking with city, zone and plate filled in",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T16:55:27.819Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 334,
+      "title": "One car for several people",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T16:55:27.819Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 335,
+      "title": "May I drive in? Low-emission zones, first Sofia",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T16:55:27.819Z"
     }
   ]
 }
