@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T08:44:18.986Z",
+  "at": "2026-12-31T08:45:08.534Z",
   "limit": null,
   "tickets": [
     {
@@ -7,10 +7,10 @@
       "issue": 33,
       "title": "Test the running service with cars",
       "kind": "pr",
-      "reason": "PR #204 is approved and waits to be merged; 5 tickets wait for its files",
+      "reason": "PR #204 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,204,null,null,null,null,null]",
-      "since": "2026-12-31T08:44:18.986Z"
+      "state": "[\"pr\",\"checks\",null,204,null,null,null,null,null]",
+      "since": "2026-12-31T08:45:08.534Z"
     },
     {
       "repo": "volan",
@@ -217,12 +217,12 @@
       "issue": 66,
       "title": "Theme, texts and pictures of the app",
       "kind": "running",
-      "reason": "running: code-reviewer on PR #207",
+      "reason": "running: security-reviewer on PR #207",
       "also": [
-        "next: security-reviewer starts for a review"
+        "PR #207 is being changed"
       ],
-      "state": "[\"running\",null,null,207,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T08:43:22.378Z"
+      "state": "[\"running\",null,null,207,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T08:45:08.534Z"
     },
     {
       "repo": "volan",
