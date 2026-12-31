@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T23:10:40.470Z",
+  "at": "2026-12-31T23:11:50.745Z",
   "limit": null,
   "tickets": [
     {
@@ -493,10 +493,10 @@
       "issue": 330,
       "title": "Fix SonarQube rule jssecurity:S5131: Reflected XSS via unsanitized user input",
       "kind": "pr",
-      "reason": "PR #429 is approved and waits to be merged; 2 tickets wait for its files",
+      "reason": "PR #429 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,429,null,null,null,null,null]",
-      "since": "2026-12-31T22:55:13.934Z"
+      "state": "[\"pr\",\"checks\",null,429,null,null,null,null,null]",
+      "since": "2026-12-31T23:11:50.745Z"
     },
     {
       "repo": "volan",
