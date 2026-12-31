@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T16:00:07.883Z",
+  "at": "2026-12-31T16:03:00.373Z",
   "limit": null,
   "tickets": [
     {
@@ -97,12 +97,12 @@
       "issue": 70,
       "title": "Sign in from the app through the browser of the phone",
       "kind": "running",
-      "reason": "running: code-reviewer on PR #284",
+      "reason": "running: frontend-developer on PR #284",
       "also": [
         "PR #284 is being changed"
       ],
-      "state": "[\"running\",null,null,284,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T15:59:26.571Z"
+      "state": "[\"running\",null,null,284,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T16:03:00.373Z"
     },
     {
       "repo": "volan",
@@ -360,14 +360,13 @@
       "repo": "volan",
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #315",
+      "kind": "next",
+      "reason": "next: examiner starts for a review",
       "also": [
-        "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,315,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T16:00:07.883Z"
+      "state": "[\"next\",null,null,315,null,null,null,\"examiner\",\"run\"]",
+      "since": "2026-12-31T16:03:00.373Z"
     },
     {
       "repo": "volan",
