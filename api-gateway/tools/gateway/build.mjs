@@ -10,8 +10,9 @@ const NAME = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 const PATH = /^\/$|^(\/([A-Za-z0-9._-]+|\{[a-z][A-Za-z0-9]*\}))+$/;
 const METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
 const FIELDS = ['name', 'service', 'methods', 'path', 'answerWithin', 'open', 'below', 'kilobytes'];
-/** The largest body a route may allow. try.mjs proves that the gateway has the memory for five of them at once. */
-const MOST_KILOBYTES = 10_240;
+/** The largest body a route may allow. try.mjs proves that the gateway has the memory for five of them at once.
+ *  The limit of nginx in deployment.yaml stays above it. */
+export const MOST_KILOBYTES = 10_240;
 /** Doors that only the inside uses. A path with one of these words never becomes a route. */
 const INSIDE = ['health', 'metrics', 'internal', 'admin', 'q', 'openapi', 'swagger-ui', 'test'];
 
@@ -84,7 +85,9 @@ export function build({ routes, limits }, { issuer, key }) {
       { name: 'rate-limiting', config: { minute: limits.requestsPerMinute, policy: 'local', limit_by: 'ip' } },
       sizeLimit(limits.kilobytes),
       { name: 'opentelemetry', config: { traces_endpoint: 'http://telemetry.monitoring:4318/v1/traces', resource_attributes: { 'service.name': 'api-gateway' } } },
-      { name: 'post-function', config: SAME_FORM },
+      // Not post-function: when nginx stops a body at its own limit, Kong is still collecting the plugins for the answer,
+      // one by one by priority. pre-function is the first and is there already; post-function is the last and would never run.
+      { name: 'pre-function', config: SAME_FORM },
     ],
     // Kong finds the key by the issuer in the token.
     consumers: [{ username: 'sign-in', jwt_secrets: [{ key: issuer, algorithm: 'RS256', rsa_public_key: key }] }],

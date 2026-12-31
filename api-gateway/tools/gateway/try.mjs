@@ -1,12 +1,13 @@
 // Starts the real Kong with the routes of this repository and a stand-in behind it, and knocks at every door.
 // Usage: node tools/gateway/try.mjs       Needs Docker. It removes what it started.
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { generateKeyPairSync, sign } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
 import { createServer } from 'node:net';
 import { join, resolve } from 'node:path';
+import { promisify } from 'node:util';
 import { build } from './build.mjs';
 
 const name = `gateway-try-${process.pid}`;
@@ -125,6 +126,57 @@ exec /usr/local/openresty/nginx/sbin/nginx -e /dev/stderr -c /tmp/n.conf -g 'dae
       }
     }
   }
+  const MB = 1024 ** 2;
+  const pause = () => new Promise((done) => setTimeout(done, 100));
+  /** What the gateway holds on its disk right now. Not execFileSync: it would stop the sending. */
+  const onDisk = async () => Number.parseInt((await promisify(execFile)('docker', ['exec', name, 'du', '-sk', '/tmp/kong/client_body_temp'])).stdout, 10);
+  /** Sends a body in pieces, because fetch loses an answer that comes while it still writes. "answer" is empty until it is there. */
+  function sending(path, { method, headers }) {
+    const upload = request({ host: '127.0.0.1', port, path, method, headers });
+    const state = { answer: undefined, error: undefined, end: () => upload.end(), stop: () => upload.destroy() };
+    upload.on('response', async (answer) => {
+      try {
+        const parts = [];
+        for await (const part of answer) parts.push(part);
+        state.answer = new Response(Buffer.concat(parts), { status: answer.statusCode, headers: answer.headers });
+      } catch (error) { state.error ??= error; }
+    });
+    // The gateway closes while the caller still writes. That is a failure only when no answer came.
+    upload.on('error', (error) => { state.error ??= error; });
+    const piece = Buffer.alloc(MB, 'x');
+    state.write = async (megabytes) => {
+      for (let i = 0; i < megabytes && !upload.destroyed && !state.answer; i++) await new Promise((done) => { upload.write(piece, () => done()); });
+    };
+    state.answered = async () => {
+      for (const until = Date.now() + 10_000; !state.answer && Date.now() < until; await pause()) if (state.error) throw state.error;
+      assert.ok(state.answer, 'no answer within 10 s');
+      return state.answer;
+    };
+    return state;
+  }
+  check('POST /app/error-report without Content-Length is refused at 11 MB, before the body ends', async () => {
+    // Without "end" the last chunk never comes: the gateway deletes the file with the call, so a look afterwards proves nothing.
+    const upload = sending('/app/error-report', { method: 'POST', headers: { 'transfer-encoding': 'chunked' } });
+    const looks = [];
+    const look = async () => looks.push(await onDisk());
+    try {
+      // Below the limit first, to see that the looks find the file at all.
+      await upload.write(8);
+      for (let i = 0; i < 20 && !(looks.at(-1) >= 7 * 1024); i++) { await look(); await pause(); }
+      assert.ok(looks.at(-1) >= 7 * 1024, `the body is not where this check looks: ${looks.at(-1)} KB`);
+      const rest = upload.write(56);
+      for (const until = Date.now() + 10_000; !upload.answer && Date.now() < until; await pause()) await look();
+      await look();
+      const seen = `at most ${Math.max(...looks)} KB on disk in ${looks.length} looks`;
+      assert.ok(upload.answer, `no answer within 10 s, ${seen}`);
+      await rest;
+      await refusal(upload.answer, 413, 'TOO_LARGE');
+      assert.ok(Math.max(...looks) <= 12 * 1024, seen);
+      console.log(`      ${seen}`);
+    } finally {
+      upload.stop();
+    }
+  });
   const large = source.routes.filter((r) => r.kilobytes).sort((a, b) => b.kilobytes - a.kilobytes)[0];
   check(`five bodies of ${large.kilobytes} KB at the same time fit into ${memory} of memory`, async () => {
     const path = large.path.replace(/\{[^}]*\}/g, '4711');
@@ -145,6 +197,19 @@ exec /usr/local/openresty/nginx/sbin/nginx -e /dev/stderr -c /tmp/n.conf -g 'dae
     assert.match(docker('exec', name, 'cat', '/sys/fs/cgroup/memory.events'), /^oom_kill 0$/m);
     console.log(`      at most ${Math.round(docker('exec', name, 'cat', '/sys/fs/cgroup/memory.peak') / 1024 ** 2)} MB were used, files in memory included`);
   });
+  for (const [how, size] of [['', { 'content-length': 12 * MB }], [' without Content-Length', { 'transfer-encoding': 'chunked' }]]) {
+    const path = large.path.replace(/\{[^}]*\}/g, '4711');
+    check(`${large.methods[0]} ${path} refuses 12 MB${how}, more than the whole gateway takes`, async () => {
+      const upload = sending(path, { method: large.methods[0], headers: { authorization: `Bearer ${token()}`, ...size } });
+      try {
+        await upload.write(12);
+        upload.end();
+        await refusal(await upload.answered(), 413, 'TOO_LARGE');
+      } finally {
+        upload.stop();
+      }
+    });
+  }
   for (const path of ['/health/ready', '/q/openapi', '/metrics', '/nothing', '/app-other', '/orders/../health/ready', '//health/ready', '/%68ealth/ready']) {
     check(`${path} leads nowhere`, async () => refusal(await call(path), 404, 'HTTP_404'));
   }

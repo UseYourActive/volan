@@ -35,7 +35,7 @@
       }
     },
     {
-      "name": "post-function",
+      "name": "pre-function",
       "config": {
         "header_filter": [
           "if kong.response.get_source() ~= \"service\" then\n  kong.response.set_header(\"Content-Type\", \"application/problem+json\")\n  kong.response.clear_header(\"Content-Length\")\nend"

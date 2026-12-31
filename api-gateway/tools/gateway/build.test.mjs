@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { build, pattern, problems, run, signingKey } from './build.mjs';
+import { build, MOST_KILOBYTES, pattern, problems, run, signingKey } from './build.mjs';
 
 const limits = { requestsPerMinute: 300, kilobytes: 64 };
 const good = { name: 'order', service: 'orders', methods: ['GET'], path: '/orders/v1/orders/{id}' };
@@ -64,6 +65,26 @@ test('a route may allow a larger body, and only this one', () => {
   assert.deepEqual(services.map((s) => size(s.routes[0].plugins)), [[], [config(10_240)], [config(10_240)]]);
   assert.deepEqual(services.map((s) => s.routes[0].plugins.some((p) => p.name === 'jwt')), [true, true, false]);
 });
+
+test('refusals get our form from the first plugin, because the last one does not run when nginx stops a body', () => {
+  const { plugins, services } = build({ limits, routes: [good] }, { issuer: 'x', key: 'y' });
+  const all = [...plugins, ...services.flatMap((s) => s.routes[0].plugins)];
+  const [form] = all.filter((p) => p.name === 'pre-function');
+  assert.deepEqual(Object.keys(form.config), ['header_filter', 'body_filter']);
+  assert.match(form.config.body_filter[0], /\[413\] = "TOO_LARGE"/);
+  assert.ok(!all.some((p) => p.name === 'post-function'));
+});
+
+const deployment = readFileSync(new URL('../../assembly-kubernetes/base/deployment.yaml', import.meta.url), 'utf8');
+
+test('nginx has a limit for every body, above the largest a route may allow', () => {
+  const [, number, unit] = /^ *- \{ name: KONG_NGINX_HTTP_CLIENT_MAX_BODY_SIZE, value: "?(\d+)([kmg]?)"? \}/im.exec(deployment) ?? assert.fail('the limit is missing, and without it nginx takes every size');
+  const kilobytes = number * { '': 1 / 1024, k: 1, m: 1024, g: 1024 ** 2 }[unit.toLowerCase()];
+  assert.ok(kilobytes > 0, 'for nginx 0 means no limit');
+  assert.ok(kilobytes > MOST_KILOBYTES, `${kilobytes} KB is not above ${MOST_KILOBYTES} KB`);
+});
+
+test('the bodies on the disk of the gateway cannot fill the machine', () => assert.match(deployment, /^ *- name: tmp\n(?: *#.*\n)* *emptyDir: \{ sizeLimit: 1Gi \}$/m));
 
 test('a call that changes something is never repeated', () => {
   const { services } = build({ limits, routes: [good, { ...good, name: 'orders', methods: ['GET', 'POST'] }] }, { issuer: 'x', key: 'y' });
