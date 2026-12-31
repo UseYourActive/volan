@@ -89,9 +89,18 @@ a {
   outline-offset: 2px;
 }
 
+/* The texts that are there without the application, so without its header and its spaces */
+.starting,
+.does-not-start,
+noscript {
+  display: block;
+  margin: 0;
+  padding: calc(var(--space-3) + var(--covered-top)) calc(var(--space-3) + var(--covered-right))
+    calc(var(--space-3) + var(--covered-bottom)) calc(var(--space-3) + var(--covered-left));
+}
+
 /* Written by main.ts before the application runs. A quick start does not show it, so nothing flickers */
 .starting {
-  margin: var(--space-3);
   animation: starting 0s 0.4s backwards;
 }
 

@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { looksRight, signIn, standsStill, tabTo, test } from './pages';
 
 const HELP = 'Put Volan on the home screen';
@@ -145,4 +145,58 @@ test('nothing to press or to read lies below the notch or the bar at the bottom'
     await page.keyboard.press('Escape');
     await expect(page.getByRole('listbox')).toHaveCount(0);
   }
+});
+
+test.describe('before the application runs, its texts are free of the notch and the bar too', () => {
+  const SIDE = 47;
+
+  /** The strips are drawn above the page, so a text below them counts as visible: only its place tells. */
+  const isFree = async (page: Page, text: Locator) => {
+    await expect(text).toBeVisible();
+    const place = await text.evaluate((e) => {
+      const range = document.createRange();
+      range.selectNodeContents(e);
+      const { top, right, bottom, left } = range.getBoundingClientRect();
+      return { top, left, right: innerWidth - right, bottom: innerHeight - bottom };
+    });
+    expect(place.top, 'above').toBeGreaterThanOrEqual(TOP);
+    expect(place.bottom, 'below').toBeGreaterThanOrEqual(BOTTOM);
+    expect(place.left, 'left').toBeGreaterThanOrEqual(SIDE);
+    expect(place.right, 'right').toBeGreaterThanOrEqual(SIDE);
+    const { wider, higher } = await page.evaluate(() => ({
+      wider: document.documentElement.scrollWidth - innerWidth,
+      higher: document.documentElement.scrollHeight - innerHeight,
+    }));
+    expect(wider, 'the page can be moved sideways').toBeLessThanOrEqual(0);
+    expect(higher, 'one sentence needs no scrolling').toBeLessThanOrEqual(0);
+  };
+
+  test.beforeEach(async ({ page }) => {
+    const browser = await page.context().newCDPSession(page);
+    const insets = { top: TOP, bottom: BOTTOM, left: SIDE, right: SIDE };
+    await browser.send('Emulation.setSafeAreaInsetsOverride', { insets });
+  });
+
+  test('a slow start', async ({ page }) => {
+    await page.route('**/app/config.json', () => undefined); // never answered
+    await page.goto('/app/');
+    await isFree(page, page.getByText('The page is loading'));
+  });
+
+  test('a start that fails', async ({ page, allowed }) => {
+    allowed.push(/config\.json: 500/, /Failed to load resource/);
+    await page.route('**/app/config.json', (route) => route.fulfill({ status: 500 }));
+    await page.goto('/app/');
+    await isFree(page, page.getByText('The page cannot start.'));
+  });
+
+  test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false });
+
+    test('the sentence that it is needed', async ({ page }) => {
+      await page.goto('/app/');
+      const text = page.locator('noscript'); // getByText and toHaveText pass over it
+      await isFree(page, text);
+    });
+  });
 });
