@@ -213,6 +213,12 @@ class WebTest {
       anna().get("/example/customers").then().statusCode(200);
       anna().post("/example-contract").then().statusCode(201);
       anna().get("/example/admins").then().statusCode(403);
+      // A line break must not start an audit line of its own
+      anna()
+          .urlEncodingEnabled(false)
+          .get("/example/customers/x%0Auser=ben")
+          .then()
+          .statusCode(200);
     } finally {
       Logger.getLogger(AuditFilter.LOG_NAME).removeHandler(handler);
     }
@@ -221,7 +227,8 @@ class WebTest {
     assertThat(lines)
         .containsExactly(
             "user=anna action=GET path=/example/customers status=200",
-            "user=anna action=POST path=/example-contract status=201");
+            "user=anna action=POST path=/example-contract status=201",
+            "user=anna action=GET path=/example/customers/x_user=ben status=200");
   }
 
   private static RequestSpecification anna() {

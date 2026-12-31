@@ -46,9 +46,11 @@ When it fails, it prints why the app fell over. The whole log of the phone is `b
 
 | Place | |
 | --- | --- |
+| `api-management/used` | Copies of the contracts of the services this app calls; the calls are made from them in every build |
 | `app/src/main` | The app: code, texts, manifest |
 | `app/build/pictures` | A picture of every part and page, after `./gradlew testDebugUnitTest` |
 | `app/src/test` | Tests that need no phone; Robolectric plays Android |
+| `app/src/shrunk` | A page only for the tests on the emulator; the release does not have it |
 | `app/src/androidTest` | The few tests that need an emulator |
 | `tools/emulator.mjs`, `tools/emulator.json` | Starts the emulator; which image, and how long it may take |
 | `tools/update.mjs` | Tries on the emulator that a release installs over the one before |
@@ -63,7 +65,7 @@ The names stand only here:
 | Name | Where |
 | --- | --- |
 | Project | `settings.gradle.kts`, `app/src/main/res/values/strings.xml` (what the person sees, also in `MainActivityTest` and `StartTest`) |
-| `applicationId` and package | `app/build.gradle.kts`, the folders `com/volan/app` with the `package` line of their files, `ReleaseManifestTest` and `StartTest` |
+| `applicationId` and package | `app/build.gradle.kts`, the folders `com/volan/app` with the `package` line of their files, `ReleaseManifestTest` and `ShrunkCallsTest` |
 | `applicationId` once more, for trying an update | `tools/update.mjs` |
 | File in the release | `../tools/ci/sign-app.mjs` |
 

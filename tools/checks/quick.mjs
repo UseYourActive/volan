@@ -53,7 +53,7 @@ export function plan(files, { ref, pom = null, scripts = null, gradle = false, t
       if (touched.length) parts.push({ name: `compile (${touched.join(', ')})`, cmd: 'mvn', args: ['-B', '-ntp', 'test-compile', '-P', profile, '-pl', touched.join(','), '-am'] });
     }
   }
-  if (scripts && files.some((f) => !/^(docs|agents|\.github|tools)\/|\.md$/.test(f))) {
+  if (scripts && files.some((f) => !/^(?:(?:docs|agents|\.github|tools)\/.*|.*\.md)$/.test(f))) {
     for (const name of ['lint', 'test', 'build'].filter((s) => scripts[s])) parts.push({ name: `npm run ${name}`, cmd: 'npm', args: ['run', '-s', name] });
   }
   // The same command as in build-android.yml

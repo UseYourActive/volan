@@ -11,7 +11,7 @@ export function check(root, { base } = {}) {
     const [first] = message.split('\n', 1);
     const say = (text) => problems.push({ file: `commit ${id}`, text });
     if (!FORM.test(first)) say(`"${first}" is not in the form "feat(orders): what it does"`);
-    if (/^co-authored-by:|generated (with|by)\b/im.test(message)) say('has a "co-authored-by" or "generated with" line');
+    if (/^co-authored-by:/im.test(message) || /generated (with|by)\b/i.test(message)) say('has a "co-authored-by" or "generated with" line');
   }
   return { problems, looked: all.length };
 }
