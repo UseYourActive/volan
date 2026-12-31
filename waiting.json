@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T07:11:30.952Z",
+  "at": "2026-12-31T07:12:23.553Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 32,
       "title": "Made-up cars in the test data generator",
-      "kind": "pr",
-      "reason": "PR #186 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,186,null,null,null,null,null]",
-      "since": "2026-12-31T07:06:46.684Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T07:12:23.553Z"
     },
     {
       "repo": "volan",
