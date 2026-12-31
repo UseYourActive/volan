@@ -42,6 +42,9 @@ export class Language {
   private readonly days = computed(
     () => new Intl.DateTimeFormat(this.written(), { dateStyle: 'long', timeZone: 'UTC' }),
   );
+  private readonly months = computed(
+    () => new Intl.DateTimeFormat(this.written(), { month: 'long', year: 'numeric', timeZone: 'UTC' }),
+  );
   private readonly inEuro = computed(
     () => new Intl.NumberFormat(this.written(), { style: 'currency', currency: CURRENCY }),
   );
@@ -86,6 +89,11 @@ export class Language {
   /** A day without a time, such as 2027-03-31. It is the same day in every time zone. */
   day(day: string): string {
     return this.days().format(new Date(day));
+  }
+
+  /** The month of a day, such as March 2027. */
+  month(day: string): string {
+    return this.months().format(new Date(day));
   }
 
   money(cents: number): string {

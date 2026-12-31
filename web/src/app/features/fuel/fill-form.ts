@@ -13,7 +13,7 @@ import {
   viewChildren,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { type AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, type ValidatorFn } from '@angular/forms';
+import { type AbstractControl, NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -21,33 +21,19 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { ApiProblem, type Fill, type FillDetails, type Fuel } from '../../core/api/api';
 import { Language } from '../../core/texts/language';
-import { hasPossibleYear, today } from '../../shared/day';
+import { kilometresOf, needed, possibleDay, readable, within } from '../../shared/checks';
+import { today } from '../../shared/day';
 import { partsOf } from '../../shared/decimal';
 import { type Draft, DraftNote } from '../../shared/draft';
 import { Problem } from '../../shared/problem';
 import { FUELS, UNITS } from './fills-of-car';
 
-const MOST_KILOMETRES = 2_000_000;
 const LARGEST_AMOUNT = 1_000_000;
 const HIGHEST_PRICE = 10_000_000;
 
-const kilometresOf = (text: string) => within(partsOf(text, 0), 0, MOST_KILOMETRES);
 /** In thousandths of the unit. */
 const amountOf = (text: string) => within(partsOf(text, 3), 1, LARGEST_AMOUNT);
 const centsOf = (text: string) => within(partsOf(text, 2), 0, HIGHEST_PRICE);
-const within = (value: number | undefined, least: number, most: number) =>
-  value !== undefined && value >= least && value <= most ? value : undefined;
-
-const readable =
-  (read: (text: string) => number | undefined): ValidatorFn =>
-  ({ value }: AbstractControl<string>) =>
-    read(value) === undefined ? { wrong: true } : null;
-const needed: ValidatorFn = ({ value }) => (value ? null : { missing: true });
-const possibleDay: ValidatorFn = ({ value }: AbstractControl<string>) => {
-  if (!value) return { missing: true };
-  if (!hasPossibleYear(value)) return { year: true };
-  return value > today() ? { late: true } : null;
-};
 
 /** What a person says about a fill, new or known. The page around it sends it and says what became of it. */
 @Component({
@@ -91,7 +77,7 @@ export class FillForm implements OnInit {
     fuel: this.build.control<Fuel | ''>('', [needed]),
     amount: ['', [readable(amountOf)]],
     price: ['', [readable(centsOf)]],
-    day: ['', [possibleDay]],
+    day: ['', [possibleDay(today)]],
     full: [true],
     missedBefore: [false],
   });
