@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T15:10:51.903Z",
+  "at": "2026-12-31T15:12:36.893Z",
   "limit": null,
   "tickets": [
     {
@@ -99,7 +99,7 @@
       "kind": "running",
       "reason": "running: code-reviewer on PR #284",
       "also": [
-        "no free place for its next run for a review",
+        "next: examiner starts for a review",
         "no free place for its next run for a review"
       ],
       "state": "[\"running\",null,null,284,null,null,null,\"code-reviewer\",null]",
@@ -292,40 +292,40 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "same-file",
-      "reason": "same file as PR #276: `agents/settings.json`",
+      "reason": "same file as PR #310: `gitops/tools/sign-in/try.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/settings.json\",276,null,null,null,null,null]",
-      "since": "2026-12-31T13:06:42.246Z"
+      "state": "[\"same-file\",null,\"gitops/tools/sign-in/try.mjs\",310,null,null,null,null,null]",
+      "since": "2026-12-31T15:12:36.893Z"
     },
     {
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T15:06:29.578Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T15:12:36.893Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T15:06:29.578Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T15:12:36.893Z"
     },
     {
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T15:10:06.697Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T15:12:36.893Z"
     },
     {
       "repo": "volan",
@@ -341,11 +341,11 @@
       "repo": "volan",
       "issue": 196,
       "title": "No address of a blocked person in the log of Keycloak",
-      "kind": "running",
-      "reason": "running: platform-engineer",
+      "kind": "pr",
+      "reason": "PR #310 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T15:06:29.578Z"
+      "state": "[\"pr\",\"checks\",null,310,null,null,null,null,null]",
+      "since": "2026-12-31T15:12:36.893Z"
     },
     {
       "repo": "volan",
@@ -372,10 +372,10 @@
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T15:05:49.657Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T15:12:36.893Z"
     },
     {
       "repo": "volan",
@@ -392,10 +392,10 @@
       "issue": 244,
       "title": "Stay signed in when the access token ends, also after the page slept",
       "kind": "same-file",
-      "reason": "same file as PR #284: `web/localdeployment/stand-ins/login.mjs`",
+      "reason": "same file as PR #310: `gitops/tools/sign-in/try.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/login.mjs\",284,null,null,null,null,null]",
-      "since": "2026-12-31T13:33:59.899Z"
+      "state": "[\"same-file\",null,\"gitops/tools/sign-in/try.mjs\",310,null,null,null,null,null]",
+      "since": "2026-12-31T15:12:36.893Z"
     },
     {
       "repo": "volan",
@@ -424,10 +424,10 @@
       "issue": 270,
       "title": "Improvements of the blueprint to look at (0.12.1)",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T15:05:49.657Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T15:12:36.893Z"
     },
     {
       "repo": "volan",
