@@ -119,7 +119,8 @@ async function commit(name, folder) {
   if (await git('status', '--porcelain')) await git('commit', '-q', '-m', 'As the folder is now');
   const store = join(work, 'git', `${name}.git`);
   if (!existsSync(store)) await run('git', ['init', '-q', '--bare', '-b', 'main', store]);
-  await run('git', ['config', 'core.longpaths', 'true'], { cwd: store }); // Windows allows 260 characters otherwise
+  // Windows allows 260 characters otherwise. The folder is named: git may refuse a bare repository it only finds (safe.bareRepository).
+  await run('git', ['--git-dir', store, 'config', 'core.longpaths', 'true']);
   await git('push', '-q', '--force', store, 'HEAD:main');
   return git('rev-parse', 'HEAD');
 }
