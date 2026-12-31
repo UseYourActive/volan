@@ -4,8 +4,10 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 import {
-  changed, chosenSignIn, googleOf, keycloakDatabase, keycloakSecrets, placeOf, repositories, signInFiles, signInOf, standIns, tight, unready, unwell, without,
+  ADMINISTRATOR, administratorJob, changed, chosenSignIn, endOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets, markOf, placeOf,
+  providerDuring, providerIn, rememberedOf, repositories, signInFiles, signInOf, standIns, tight, unready, unwell, without,
 } from './plan.mjs';
+import { giveValues } from '../../gitops/tools/sign-in/values.mjs';
 
 const project = [
   { name: 'my-shop-devtools', kind: 'devtools' }, { name: 'my-shop-documentation', kind: 'documentation' }, { name: 'my-shop-gitops', kind: 'gitops' },
@@ -129,21 +131,135 @@ test('the values of Google are read, and a wrong file is reported without its te
   }
 });
 
-test('Keycloak keeps the secrets it began with; without Google the provider is played', () => {
-  let n = 0;
-  const chance = () => `chance-${++n}`;
-  const google = { id: 'made-up', secret: 'hush' };
-  const first = keycloakSecrets({}, null, chance);
-  assert.deepEqual([first.played, first.late], [true, false]);
-  assert.equal(new Set([first.secrets['sign-in-db'].password, first.secrets['sign-in-invitations']['client-secret'], first.secrets['sign-in-google']['client-secret']]).size, 3);
-  assert.deepEqual(keycloakSecrets(first.secrets, null, chance), first);
-  assert.deepEqual(keycloakSecrets(first.secrets, google, chance), { ...first, late: true });
+const chances = () => { let n = 0; return () => `chance-${++n}`; };
+const GOOGLE = { id: 'made-up', secret: 'hush' };
 
-  const real = keycloakSecrets({}, google, chance);
-  assert.deepEqual([real.played, real.late, real.secrets['sign-in-google']], [false, false, { 'client-id': 'made-up', 'client-secret': 'hush' }]);
-  assert.equal(keycloakSecrets(real.secrets, google, chance).late, false);
-  assert.deepEqual(keycloakSecrets(real.secrets, { ...google, secret: 'other' }, chance), { ...real, late: true });
-  assert.deepEqual(keycloakSecrets(real.secrets, null, chance), { ...real, late: true });
+test('the file decides who the provider is, and every other secret stays', () => {
+  const chance = chances();
+  const first = keycloakSecrets({}, null, chance);
+  assert.deepEqual([first.played, first.first], [true, true]);
+  assert.equal(new Set([first.secrets['sign-in-db'].password, first.secrets['sign-in-invitations']['client-secret'], first.secrets['sign-in-google']['client-secret']]).size, 3);
+  assert.deepEqual(keycloakSecrets(first.secrets, null, chance), { ...first, first: false });
+
+  const added = keycloakSecrets(first.secrets, GOOGLE, chance);
+  assert.deepEqual(added, { played: false, first: false, secrets: { ...first.secrets, 'sign-in-google': { 'client-id': 'made-up', 'client-secret': 'hush' } } });
+  const removed = keycloakSecrets(added.secrets, null, chance);
+  assert.equal(removed.played, true);
+  assert.doesNotMatch(JSON.stringify(removed.secrets['sign-in-google']), /made-up|hush/);
+  assert.deepEqual(removed.secrets['sign-in-db'], first.secrets['sign-in-db']);
+});
+
+test('the values are handed over only when Keycloak has others, or nobody knows which', () => {
+  const chance = chances();
+  const first = keycloakSecrets({}, null, chance);
+  const mark = markOf(first);
+  assert.equal(handsOver(first, ''), false, 'the first start: the realm is made with them');
+  assert.equal(handsOver(keycloakSecrets({ 'sign-in-db': first.secrets['sign-in-db'] }, null, chance), ''), false, 'gitops brings the secret of the database before the first start');
+  assert.equal(handsOver(keycloakSecrets(first.secrets, null, chance), mark), false, 'the same values');
+  assert.equal(handsOver(keycloakSecrets(first.secrets, null, chance), ''), true, 'a run before broke off');
+
+  const added = keycloakSecrets(first.secrets, GOOGLE, chance);
+  assert.equal(handsOver(added, mark), true, 'the file was added');
+  // The secrets are in the cluster before Keycloak has the values, so a run that broke off is known only by its mark
+  assert.equal(handsOver(keycloakSecrets(added.secrets, GOOGLE, chance), mark), true, 'broken off after the secrets');
+  const real = markOf(added);
+  assert.equal(handsOver(keycloakSecrets(added.secrets, GOOGLE, chance), real), false);
+  for (const other of [{ ...GOOGLE, id: 'other' }, { ...GOOGLE, secret: 'other' }, null]) assert.equal(handsOver(keycloakSecrets(added.secrets, other, chance), real), true, JSON.stringify(other));
+  const invitations = { ...added.secrets, 'sign-in-invitations': { 'client-secret': 'other' } };
+  assert.equal(handsOver(keycloakSecrets(invitations, GOOGLE, chance), real), true, 'another secret of invitations');
+  assert.match(real, /^[0-9a-f]{64}$/); // and so none of the values
+});
+
+/** What of the deployment `sign-in` the Job takes, as the cluster gives it. */
+const signIn = () => {
+  const mounts = ['program', 'data', 'realm', 'start', 'tmp'];
+  const variable = (name) => ({ name, valueFrom: { secretKeyRef: { name: 'some', key: 'some' } } });
+  return {
+    metadata: { namespace: 'volan-local', name: 'sign-in' },
+    spec: { template: { metadata: { labels: { app: 'sign-in' } }, spec: {
+      securityContext: { runAsNonRoot: true, runAsUser: 1000 }, initContainers: [{ name: 'program', image: 'keycloak:1' }],
+      containers: [{
+        name: 'keycloak', image: 'keycloak:1', command: ['sh', '/start/start.sh'], ports: [{ containerPort: 8080 }], readinessProbe: {}, envFrom: [{ configMapRef: { name: 'sign-in-settings' } }],
+        env: ['KC_DB_USERNAME', 'KC_DB_PASSWORD', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'INVITE_CLIENT_SECRET'].map(variable), resources: { limits: { memory: '1Gi' } },
+        securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: ['ALL'] } }, volumeMounts: mounts.map((name) => ({ name, mountPath: `/${name}` })),
+      }],
+      volumes: mounts.map((name) => ({ name, emptyDir: {} })),
+    } } },
+  };
+};
+
+test('the Job for the temporary administrator is as careful as the sign-in, and nobody is sent to it', () => {
+  const deployment = signIn();
+  const job = administratorJob(deployment);
+  const { spec, metadata } = job.spec.template;
+  const [{ image, command, env, envFrom, resources, securityContext, volumeMounts, ...rest }] = spec.containers;
+  const from = deployment.spec.template.spec;
+  assert.equal(spec.securityContext.runAsNonRoot, true);
+  assert.deepEqual([spec.securityContext, spec.initContainers, securityContext, image, envFrom], [from.securityContext, from.initContainers, from.containers[0].securityContext, 'keycloak:1', from.containers[0].envFrom]);
+  assert.equal(resources.limits.memory, '512Mi');
+  assert.equal(spec.automountServiceAccountToken, false);
+  assert.notEqual(metadata.labels.app, 'sign-in');
+  assert.deepEqual(Object.keys(rest), ['name']); // no port and no probe
+  assert.deepEqual(env.map((e) => e.name), ['KC_DB_USERNAME', 'KC_DB_PASSWORD', 'ADMIN_CLIENT_ID', 'ADMIN_CLIENT_SECRET']);
+  assert.ok(env.every((e) => e.valueFrom && !e.value) && env.slice(2).every((e) => e.valueFrom.secretKeyRef.name === ADMINISTRATOR)); // no value in the Job
+  assert.deepEqual([volumeMounts, spec.volumes].map((all) => all.map((v) => v.name)), [['program', 'data', 'tmp'], ['program', 'data', 'tmp']]);
+  assert.deepEqual([job.spec.backoffLimit, spec.restartPolicy], [0, 'Never']); // a second try would find the name taken
+  assert.ok(job.spec.activeDeadlineSeconds && job.spec.ttlSecondsAfterFinished);
+  assert.ok(command.includes('--client-secret:env=ADMIN_CLIENT_SECRET'));
+});
+
+test('a Job ends in one of two ways', () => {
+  const job = (...conditions) => ({ status: { conditions } });
+  assert.equal(endOf({}), undefined);
+  assert.equal(endOf(job({ type: 'SuccessCriteriaMet', status: 'True' }, { type: 'Complete', status: 'False' })), undefined);
+  assert.equal(endOf(job({ type: 'Complete', status: 'True' })), 'Complete');
+  assert.equal(endOf(job({ type: 'FailureTarget', status: 'True' }, { type: 'Failed', status: 'True' })), 'Failed');
+});
+
+test('who has to sign in again is told so, with the words of values.mjs', () => {
+  const said = [...file('gitops/tools/sign-in/values.mjs').matchAll(/'(Google has [^']+)'/g)].map((m) => m[1]);
+  assert.equal(said.length, 2);
+  assert.match(handedOver([said[0]], false, 'played'), /changed to Google .*everybody has to sign in again$/);
+  assert.match(handedOver([said[0]], true, 'google'), /changed to the page that plays Google, and everybody has to sign in again$/);
+  assert.match(handedOver([said[0]], false, 'google'), /sign in again/, 'the provider was gone');
+  assert.doesNotMatch(handedOver([said[1]], false, 'google'), /sign in again/);
+});
+
+test('when a run broke off after the sessions ended, the next one says that everybody has to sign in again', async () => {
+  const mapper = { name: 'first name', identityProviderAlias: 'google' };
+  const realm = { realm: 'volan', identityProviders: [{ alias: 'google', providerId: 'google', config: {} }], identityProviderMappers: [mapper] };
+  let provider = { alias: 'google', providerId: 'oidc' };
+  let works = false;
+  let ended = 0;
+  const ask = async (address, { method, body }) => {
+    const { pathname } = new URL(address);
+    const answer = (status, value) => new Response(value === undefined ? null : JSON.stringify(value), { status });
+    if (pathname.endsWith('/token')) return answer(200, { access_token: 'made-up', expires_in: 60 });
+    if (pathname.endsWith('/clients')) return answer(200, ['invitations', 'temporary'].map((clientId) => ({ id: clientId, clientId })));
+    if (pathname.endsWith('/mappers')) return method === 'GET' ? answer(200, []) : answer(works ? 201 : 500);
+    if (pathname.endsWith('/logout-all')) ended++;
+    if (pathname.includes('/identity-provider/') && method === 'GET') return answer(provider ? 200 : 404, provider);
+    if (pathname.endsWith('/google') && method === 'DELETE') provider = null;
+    if (pathname.endsWith('/instances')) provider = JSON.parse(body);
+    return answer(204);
+  };
+  const give = () => giveValues({ at: 'http://sign-in', admin: { id: 'temporary', secret: 'made-up' }, google: GOOGLE, invite: 'made-up', realm, ask });
+  const first = keycloakSecrets({}, null, chances());
+  let last = rememberedOf(first).provider;
+  last = providerDuring(last, false);
+  await assert.rejects(give, /first name/);
+  assert.equal(ended, 1);
+  works = true;
+  const said = await give();
+  assert.doesNotMatch(said.join(), /sign in again/); // it knows only its own run
+  assert.match(handedOver(said, false, last), /changed to Google .*everybody has to sign in again$/);
+  assert.match(handedOver(said, true, last), /sign in again/, 'also when the file was changed back meanwhile');
+
+  // Stopped before that, nothing has changed yet, and the kind from before is still remembered
+  assert.match(handedOver(said, false, 'played'), /sign in again/);
+  assert.doesNotMatch(handedOver(said, true, 'played'), /sign in again/);
+  assert.equal(providerDuring('google', false), 'google', 'other values of Google end no session');
+  assert.deepEqual([providerIn({}), providerIn(first.secrets), providerIn(keycloakSecrets(first.secrets, GOOGLE, chances()).secrets)], [undefined, 'played', 'google']);
 });
 
 test('the database of Keycloak is made only once, and nothing foreign gets into the SQL', () => {

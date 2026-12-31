@@ -8,6 +8,7 @@
 | Every job has a time limit | A hanging step costs hours | `workflows` |
 | No `\|\| true`, no `continue-on-error` | Failures would be hidden | `workflows` |
 | Only what the change needs runs, and nothing twice | Waiting is the most expensive part | review |
+| One job saves the Maven cache, the others only read it, all with the same key | The first to save wins, and half a cache makes every job download | `workflows` |
 | What `main` checks, the pull request checks too | `main` stays green | review |
 | Downloads have patience, waits have a budget and say what they wait for | Outages are not faults of the change | review |
 | An image is built once and moves through all environments | What was tested is what runs | release |

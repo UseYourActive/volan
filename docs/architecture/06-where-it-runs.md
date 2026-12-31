@@ -20,7 +20,7 @@ Until step 3 of the [goals](01-goals.md) this is the only place where Volan runs
 | Who confirms the person | Nobody | Google with the values in `.local/google.json`; without them `login.mjs`, at port 8005 |
 | Key the gateway knows | The one in `.local/cluster` | The one Keycloak made at its first start |
 
-The gateway knows one key and one issuer at a time, so a token of the other sign-in is refused. PostgreSQL has a disk that stays when its pod goes and when the cluster stops; `down` deletes it. There is no backup yet. The steps: [run Volan with the real sign-in](../how-to/run-with-the-real-sign-in.md).
+The gateway knows one key and one issuer at a time, so a token of the other sign-in is refused. PostgreSQL has a disk that stays when its pod goes and when the cluster stops; `down` deletes it. There is no backup yet. Other values in `.local/google.json` reach Keycloak with the next `up`, and people and cars stay. The steps: [run Volan with the real sign-in](../how-to/run-with-the-real-sign-in.md).
 
 ## How the app reaches a phone
 
