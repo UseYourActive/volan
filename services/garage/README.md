@@ -27,7 +27,9 @@ mvn -P outside verify -pl '!app' -Dgroups='smoke|inside|contract|system'   # lik
 mvn -P outside verify -pl '!app' -Dgroups=outage                    # takes the queues, the catalog and the service away
 ```
 
-The speed target: put a token into the variable `TEST_TOKEN`, then `mvn -f load-test/pom.xml gatling:test`.
+`api-garage-v1-test` holds the contract and the smoke test for cars, `system-integration-test` the whole scenarios and the outages.
+
+The speed target: put a token into the variable `TEST_TOKEN`, then `mvn -f load-test/pom.xml gatling:test`. It adds cars, and after that orders; `-Dgatling.simulationClass=com.volan.garage.load.CarLoadTest` runs only the cars.
 
 ## More
 

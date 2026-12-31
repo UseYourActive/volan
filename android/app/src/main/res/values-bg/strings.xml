@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">bg</string>
+
+    <string name="back">Назад</string>
+    <string name="problem_again">Опитай отново</string>
+    <string name="problem_number">Номер на заявката: %1$s</string>
+
+    <string name="ends_today">изтича днес</string>
+    <plurals name="ends_in_days">
+        <item quantity="one">изтича след %d ден</item>
+        <item quantity="other">изтича след %d дни</item>
+    </plurals>
+    <plurals name="ended_days_ago">
+        <item quantity="one">изтече преди %d ден</item>
+        <item quantity="other">изтече преди %d дни</item>
+    </plurals>
+</resources>

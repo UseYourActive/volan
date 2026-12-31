@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.volan</groupId>
+    <artifactId>garage</artifactId>
+    <version>1-SNAPSHOT</version>
+  </parent>
+  <artifactId>garage-api-garage-v1-test</artifactId>
+  <description>The contract garage-v1, checked against a running service. One module for each version.</description>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.volan</groupId>
+      <artifactId>garage-test-base</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

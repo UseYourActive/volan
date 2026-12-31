@@ -1,4 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Volan</string>
+
+    <!-- The language of this file: numbers and money are written as in it -->
+    <string name="language">en</string>
+
+    <string name="back">Back</string>
+    <string name="problem_again">Try again</string>
+    <string name="problem_number">Number of the request: %1$s</string>
+
+    <string name="ends_today">ends today</string>
+    <plurals name="ends_in_days">
+        <item quantity="one">ends in %d day</item>
+        <item quantity="other">ends in %d days</item>
+    </plurals>
+    <plurals name="ended_days_ago">
+        <item quantity="one">ended %d day ago</item>
+        <item quantity="other">ended %d days ago</item>
+    </plurals>
 </resources>
