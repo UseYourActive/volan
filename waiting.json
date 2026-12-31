@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T23:57:08.460Z",
+  "at": "2026-12-31T23:59:43.400Z",
   "limit": null,
   "tickets": [
     {
@@ -551,10 +551,12 @@
       "issue": 350,
       "title": "The service knows the parking zones of Sofia and Varna and the text of the message",
       "kind": "running",
-      "reason": "running: backend-developer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T23:50:21.004Z"
+      "reason": "running: backend-developer on PR #453",
+      "also": [
+        "PR #453 is being changed"
+      ],
+      "state": "[\"running\",null,null,453,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T23:59:43.400Z"
     },
     {
       "repo": "volan",
@@ -812,23 +814,13 @@
     },
     {
       "repo": "volan",
-      "issue": 440,
-      "title": "The agents get the rules of our Angular version and can measure a slow page",
-      "kind": "pr",
-      "reason": "PR #445 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,445,null,null,null,null,null]",
-      "since": "2026-12-31T23:57:08.460Z"
-    },
-    {
-      "repo": "volan",
       "issue": 441,
       "title": "Trial: the backend developer works with the Quarkus agent server",
-      "kind": "waits-for",
-      "reason": "waits for ticket #440",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[440],null,null,null]",
-      "since": "2026-12-31T23:41:00.177Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T23:59:43.400Z"
     },
     {
       "repo": "volan",
