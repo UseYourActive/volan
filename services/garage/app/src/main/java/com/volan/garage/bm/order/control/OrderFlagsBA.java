@@ -5,16 +5,16 @@ import jakarta.enterprise.context.ApplicationScoped;
 
 /**
  * The switches of this feature, each with one method, so that removing a flag means removing a
- * method and following the compiler. Names and purpose are in the repository feature-flags.
+ * method and following the compiler. Names and purpose are in the access feature-flags.
  */
 @ApplicationScoped
-public class OrderFlags {
+public class OrderFlagsBA {
 
   static final String CANCELLATION = "order-cancellation";
 
   private final Flags flags;
 
-  public OrderFlags(final Flags flags) {
+  public OrderFlagsBA(final Flags flags) {
     this.flags = flags;
   }
 

@@ -41,11 +41,11 @@ com.example.orders
 ├── api                   ways in: order.v1.boundary, messaging.payment, error
 ├── bm                    business modules, one folder per feature
 │   └── order
-│       ├── boundary      the only door into the feature
-│       ├── control       one class per step or rule, database access
-│       └── entity        the data of this feature
+│       ├── boundary      OrderBF: the only door into the feature
+│       ├── control       OrderPricingBA, OrderAccessBA: one class per step or rule, database access
+│       └── entity        OrderBE, OrderRequestDO: the data of this feature
 ├── integration           ways out, one folder per outside system
-│   └── payment           boundary, control, entity, exceptions
+│   └── payment           boundary (PaymentESI), control, entity, exceptions
 ├── web                   for every request: security, logging, metrics, health, errors
 └── utils                 only what two features use
 ```
@@ -59,6 +59,24 @@ com.example.orders
 | Is it only data? | `bm.<feature>.entity` |
 | Is it technical and for every request? | `web.<topic>` |
 
+## The name says the role
+
+Whoever reads a name in a list, a test or an error knows what the class does and where it stands. A class for which no ending fits usually does two things.
+
+| Ending | Stands for | Where | What it does |
+| --- | --- | --- | --- |
+| `Resource` | A way in over REST | `api…boundary` | Translates between HTTP and the feature, decides nothing |
+| `Subscriber` | A way in from a queue | `api…boundary` | Turns a message into a call of a `BF` |
+| `BF` | Business facade | `bm…boundary` | The door of a feature: puts the steps of a use case in order |
+| `BA` | Business activity | `…control` | One step or one rule |
+| `AccessBA` | Business activity for the database | `bm…control` | The queries on the tables of the feature |
+| `BE` | Business entity | `bm…entity` | What is kept in a table, with the rules about itself |
+| `DO` | Data object | `…entity` | Data that has no table: a request, a page, a result |
+| `ESI` | External system interface | `integration…boundary` | The only door to one outside system |
+| `Client`, `Config`, `Mapper` | The call itself, settings, a translation | `…control`; a mapper also in `entity` | Without decisions |
+
+Enums, such as `OrderStatus` and `OrderErrorCode`, and exceptions carry no ending. Generated classes keep the names of their contract or table.
+
 ## Rules
 
 | Rule | Why | Checked by |
@@ -69,5 +87,6 @@ com.example.orders
 | Generated contract classes stop in `api` | A new contract version does not touch the rules | architecture test |
 | The version of a contract stands in the package | Two versions live side by side | architecture test |
 | Test endpoints live in a module of their own | One wrong setting must not open them in production | architecture test |
+| Every class in `bm` and every door to an outside system carries the ending of its role | A name that hides the role hides the mistake too | architecture test |
 | A class above 500 lines has a written reason | It usually does two things | review |
 | A package that needs its own boundary, control and entity below a feature is split off | It is a feature, or a service | review |

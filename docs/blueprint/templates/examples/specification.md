@@ -22,7 +22,7 @@ Customers call to cancel; that is a third of all calls.
 | --- | --- | --- |
 | Contract | new | `POST /orders/{id}/cancellation`: 202, 404, 409 |
 | Tables | changed | `t_order.cancellation_wished_at` |
-| Classes | new | `CancellationFacade`, `CancellationRules` in `bm.order` |
+| Classes | new | `CancellationBF`, `CancellationRulesBA` in `bm.order` |
 | Messages | new | `OrderCancelled` |
 | Pages | changed | button and question on the order page |
 

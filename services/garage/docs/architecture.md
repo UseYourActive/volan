@@ -9,8 +9,10 @@ flowchart LR
   app --> db[(PostgreSQL)]
   app -->|OrderPlaced, OrderCancelled, OrderShipped| topic{{events topic}}
   queue{{shipments queue}} -->|ShipmentDispatched| app
-  queue -.->|after 3 tries| dead{{dead letter queue}}
+  queue -.->|after 5 tries| dead{{dead letter queue}}
 ```
+
+The 5 tries are the default of `iac/modules/queue`; `localdeployment/local.mjs` makes its queues with 3.
 
 ## The life of an order
 
@@ -33,7 +35,7 @@ aws sqs start-message-move-task --source-arn <address of the dead letter queue>
 sequenceDiagram
   participant C as Customer
   participant R as OrderResource
-  participant F as OrderFacade
+  participant F as OrderBF
   participant P as catalog
   participant D as PostgreSQL
   participant T as events topic

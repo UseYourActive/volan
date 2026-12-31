@@ -1,6 +1,6 @@
 package com.volan.good.integration.catalog.boundary;
 
-public class CatalogGateway {
+public class CatalogESI {
 
   public long price() {
     return 1;

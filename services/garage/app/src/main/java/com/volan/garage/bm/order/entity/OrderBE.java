@@ -6,23 +6,23 @@ import java.util.List;
 import java.util.UUID;
 
 /** An order. It never changes; a step gives a new one, and a wrong step is refused here. */
-public record Order(
-    UUID id, String customerId, OrderStatus status, Instant placedAt, List<OrderItem> items) {
+public record OrderBE(
+    UUID id, String customerId, OrderStatus status, Instant placedAt, List<OrderItemBE> items) {
 
-  public Order {
+  public OrderBE {
     items = List.copyOf(items);
   }
 
   public long totalCents() {
-    return items.stream().mapToLong(OrderItem::totalCents).sum();
+    return items.stream().mapToLong(OrderItemBE::totalCents).sum();
   }
 
-  public Order become(final OrderStatus next) {
+  public OrderBE become(final OrderStatus next) {
     if (!status.canBecome(next)) {
       throw new ConflictException(
           OrderErrorCode.ORDER_STATE_CONFLICT,
           "Order " + id + " is " + status + " and cannot become " + next);
     }
-    return new Order(id, customerId, next, placedAt, items);
+    return new OrderBE(id, customerId, next, placedAt, items);
   }
 }
