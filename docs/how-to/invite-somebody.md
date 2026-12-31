@@ -3,7 +3,7 @@ checked: 2026-12-31
 ---
 # How to invite somebody
 
-**When:** somebody should get into Volan, or not any more · **You need:** the laptop on which Volan runs with the real sign-in, and the address of the person's Google account
+**When:** somebody should get into Volan, or not any more · **You need:** the laptop on which Volan runs [with the real sign-in](run-with-the-real-sign-in.md), and the address of the person's Google account
 
 Run the commands in the folder `gitops`. Large and small letters make no difference.
 
