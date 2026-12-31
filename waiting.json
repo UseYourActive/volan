@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T01:26:23.598Z",
+  "at": "2026-12-31T01:27:12.733Z",
   "limit": null,
   "tickets": [
     {
@@ -618,11 +618,11 @@
       "repo": "volan",
       "issue": 93,
       "title": "Draw the diagrams of the site without the abandoned mermaid plugin",
-      "kind": "running",
-      "reason": "running: idea-judge",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"idea-judge\",null]",
-      "since": "2026-12-31T01:24:15.681Z"
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T01:27:12.733Z"
     },
     {
       "repo": "volan",
@@ -648,11 +648,11 @@
       "repo": "volan",
       "issue": 96,
       "title": "Keep all copies of garage within the connections PostgreSQL has",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "next",
+      "reason": "next: idea-judge starts for the idea judge",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T01:03:19.221Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"idea-judge\",\"run\"]",
+      "since": "2026-12-31T01:27:12.733Z"
     },
     {
       "repo": "volan",
