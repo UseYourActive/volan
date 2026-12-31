@@ -132,6 +132,20 @@ describe('SignIn', () => {
     expect(signIn.state()).toBe('signed-out');
   });
 
+  it('a reload that leaves shows the page when the browser brings it back, also when that ends the leaving', async () => {
+    // As the real one: it ends with the same event that says that the page is shown again
+    const leaves = vi
+      .spyOn(UserManager.prototype, 'signinRedirect')
+      .mockImplementation(() => new Promise((done) => addEventListener('pageshow', () => done(), { once: true })));
+    sessionStorage.setItem('was-signed-in', 'yes');
+    const signIn = TestBed.inject(SignIn);
+    const start = signIn.start();
+    await vi.waitFor(() => expect(leaves).toHaveBeenCalledOnce());
+    dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+    await start;
+    expect([signIn.leaving(), signIn.state()]).toEqual([false, 'signed-out']);
+  });
+
   it('is leaving until it failed, and a second press asks nothing more', async () => {
     let fail: (reason: Error) => void = () => undefined;
     const asked = vi

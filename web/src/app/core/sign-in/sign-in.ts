@@ -38,9 +38,10 @@ export class SignIn {
         history.replaceState(null, '', typeof user.state === 'string' ? user.state : this.base);
         this.accept(user);
       } else if (sessionStorage.getItem(WAS_SIGNED_IN)) {
+        const shownAgain = this.shownAgain(); // before leaving: signinRedirect itself ends only when the page is shown again
         await this.signIn(here);
         // The browser is leaving; showing a page now would only flicker. After a fault nobody leaves, and the page says it
-        if (this.state() !== 'failed') await this.shownAgain();
+        if (this.state() !== 'failed') await shownAgain;
       }
     } catch {
       sessionStorage.removeItem(WAS_SIGNED_IN); // a reload shows the page again and does not leave by itself
