@@ -522,3 +522,216 @@ test('an archived car in Bulgarian, with the longest name', async ({ page }, inf
   await expect(page.getByRole('link', { name })).toBeVisible();
   await looksRight(page);
 });
+
+const KEPT = 'We kept what you typed. Check it and save.';
+const TIME_OVER = 'You were signed out because the time was over.';
+const NOT_SIGNED_IN = { status: 401, contentType: 'application/problem+json', body: '{"code":"NOT_SIGNED_IN"}' };
+
+/** What this tab keeps of forms that are not saved. */
+const drafts = (page: Page) =>
+  page.evaluate(() => Object.entries({ ...sessionStorage }).filter(([key]) => key.startsWith('draft:')));
+
+async function fillCar(page: Page, name: string, year = '2015'): Promise<void> {
+  await page.getByLabel('Name').fill(name);
+  await page.getByLabel('Number plate').fill('TEST 001');
+  await page.getByLabel('Make').fill('Toyota');
+  await page.getByLabel('Model').fill('Corolla');
+  await page.getByLabel('Year').fill(year);
+  await page.getByRole('combobox', { name: 'Fuel' }).click();
+  await page.getByRole('option', { name: 'LPG' }).click();
+}
+
+async function carIsThere(page: Page, name: string, year = '2015'): Promise<void> {
+  await expect(page.getByRole('status').filter({ hasText: KEPT })).toBeVisible();
+  await expect(page.getByLabel('Name')).toHaveValue(name);
+  await expect(page.getByLabel('Number plate')).toHaveValue('TEST 001');
+  await expect(page.getByLabel('Make')).toHaveValue('Toyota');
+  await expect(page.getByLabel('Model')).toHaveValue('Corolla');
+  await expect(page.getByLabel('Year')).toHaveValue(year);
+  await expect(page.getByRole('combobox', { name: 'Fuel' })).toHaveText('LPG');
+  expect(new URL(page.url()).pathname).toBe('/app/cars/new');
+}
+
+/** Saving is answered with 401, once. */
+async function saveSignedOut(page: Page): Promise<void> {
+  await page.route(CALLS, (route) => route.fulfill(NOT_SIGNED_IN), { times: 1 });
+  await page.getByRole('button', { name: 'Add the car' }).click();
+  await expect(page.getByText(TIME_OVER)).toBeVisible();
+}
+
+test('a new car is there again after the sign-in ran out while saving, and nothing is sent by itself', async ({
+  page,
+  allowed,
+}, info) => {
+  allowed.push(REFUSED);
+  const name = `Kept car ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;
+  await signIn(page, 'Ben', 'cars/new');
+  await fillCar(page, name);
+  await saveSignedOut(page);
+  const sent: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('/garage/')) sent.push(request.url());
+  });
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await carIsThere(page, name);
+  await looksRight(page);
+  expect(sent, 'nothing was sent').toEqual([]);
+  expect(JSON.stringify(await drafts(page))).toContain(name);
+  expect(JSON.stringify(await drafts(page))).not.toMatch(/eyJ|token/);
+
+  await page.getByRole('button', { name: 'Add the car' }).click();
+  await expect(page.getByText(`The car "${name}" was added.`)).toBeVisible();
+  expect(await drafts(page)).toEqual([]);
+  await page.getByRole('link', { name: 'Add a car' }).click();
+  await expect(page.getByLabel('Name')).toHaveValue('');
+  await expect(page.getByText(KEPT)).toBeHidden();
+});
+
+test('a new car is there again, to the last letter, when the time is over while somebody types', async ({
+  page,
+  allowed,
+}, info) => {
+  // The library tries to renew the token in a frame at the last moment, which the policy of the page refuses
+  allowed.push(/frame/i);
+  await page.clock.install();
+  const name = `Kept car ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;
+  await signIn(page, 'Ben', 'cars/new');
+  // A year that is not finished is no reason to lose it
+  await fillCar(page, '', '18');
+  await page.getByLabel('Name').pressSequentially(name);
+  await page.clock.fastForward('02:00:00');
+  await expect(page.getByText(TIME_OVER)).toBeVisible();
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await carIsThere(page, name, '18');
+
+  await page.getByRole('button', { name: 'Add the car' }).click();
+  await expect(page.getByText(/Write a year from 1900 to \d{4}\./)).toBeVisible();
+  await expect(page.getByLabel('Year')).toBeFocused();
+  await looksRight(page);
+});
+
+test('a car that was saved while the sign-in ran out is not added twice', async ({ page, allowed }, info) => {
+  allowed.push(REFUSED);
+  const name = `Kept car ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;
+  await signIn(page, 'Ben', 'cars/new');
+  await fillCar(page, name);
+  const keys: (string | undefined)[] = [];
+  await page.route(CALLS, async (route) => {
+    if (route.request().method() !== 'POST') return route.continue();
+    keys.push(route.request().headers()['idempotency-key']);
+    if (keys.length > 1) return route.continue();
+    await route.fetch(); // it arrives there, but the browser hears something else
+    return route.fulfill(NOT_SIGNED_IN);
+  });
+  await page.getByRole('button', { name: 'Add the car' }).click();
+  await expect(page.getByText(TIME_OVER)).toBeVisible();
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await carIsThere(page, name);
+  await page.getByRole('button', { name: 'Add the car' }).click();
+  await expect(page.getByText(`The car "${name}" was added.`)).toBeVisible();
+  await expect(page.getByRole('cell', { name })).toHaveCount(1);
+  expect(keys).toHaveLength(2);
+  expect(keys[0]).toBeTruthy();
+  expect(keys[1]).toBe(keys[0]);
+});
+
+test('a second person on the same tab finds an empty form', async ({ page, context, allowed }) => {
+  allowed.push(REFUSED);
+  await signIn(page, 'Anna', 'cars/new');
+  await fillCar(page, 'Private car');
+  await saveSignedOut(page);
+  expect(await drafts(page)).toHaveLength(1);
+  await context.clearCookies();
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.getByRole('link', { name: 'Ben' }).click();
+  await expect(page.getByRole('heading', { name: 'Add a car' })).toBeVisible();
+  for (const label of ['Name', 'Number plate', 'Make', 'Model', 'Year'])
+    await expect(page.getByLabel(label, { exact: label !== 'Name' })).toHaveValue('');
+  await expect(page.getByText(KEPT)).toBeHidden();
+  expect(await drafts(page)).toEqual([]);
+});
+
+test('signing out leaves nothing of a form, also when the sign-in does not answer', async ({ page, allowed }) => {
+  allowed.push(REFUSED);
+  await signIn(page, 'Ben', 'cars/new');
+  await page.getByLabel('Name').fill('Private car');
+  expect(await drafts(page)).toHaveLength(1);
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
+  expect(await drafts(page)).toEqual([]);
+
+  await signIn(page, 'Ben', 'cars/new');
+  await page.getByLabel('Name').fill('Private car');
+  expect(await drafts(page)).toHaveLength(1);
+  await page.route('**/sign-out?*', (route) => route.abort());
+  const asked = page.waitForRequest('**/sign-out?*');
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await asked;
+  await page.goto('/app/');
+  await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
+  expect(await drafts(page)).toEqual([]);
+});
+
+test('what was kept is discarded only after a question, with the keyboard alone', async ({ page }) => {
+  await signIn(page, 'Ben', 'cars/new');
+  // Whoever only looks at the form keeps nothing
+  await page.getByLabel('Name').press('Tab');
+  await page.reload();
+  await expect(page.getByLabel('Name')).toHaveValue('');
+  await expect(page.getByText(KEPT)).toBeHidden();
+  expect(await drafts(page)).toEqual([]);
+
+  await fillCar(page, 'Family car');
+  await page.reload();
+  await carIsThere(page, 'Family car');
+  const discard = page.getByRole('main').getByRole('button', { name: 'Discard what you typed' });
+  await tabTo(page, discard);
+  await page.keyboard.press('Enter');
+  const question = page.getByRole('dialog', { name: 'Discard what you typed?' });
+  await expect(question).toBeVisible();
+  await looksRight(page);
+  await page.keyboard.press('Escape');
+  await expect(question).toBeHidden();
+  await expect(discard).toBeFocused();
+  await carIsThere(page, 'Family car');
+  expect(await drafts(page)).toHaveLength(1);
+
+  await page.keyboard.press('Enter');
+  // A question takes the focus a moment after it is there; a key pressed before that is lost
+  await expect(question.getByRole('button', { name: 'Keep it' })).toBeFocused();
+  await tabTo(page, question.getByRole('button', { name: 'Discard what you typed' }));
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('What you typed was discarded.')).toBeVisible();
+  await expect(page.getByLabel('Name')).toBeFocused();
+  await expect(page.getByLabel('Name')).toHaveValue('');
+  await expect(page.getByRole('combobox', { name: 'Fuel' })).not.toHaveText('LPG');
+  await expect(discard).toBeHidden();
+  await looksRight(page);
+  expect(await drafts(page)).toEqual([]);
+  await page.reload();
+  await expect(page.getByLabel('Name')).toHaveValue('');
+  await expect(page.getByText(KEPT)).toBeHidden();
+});
+
+test('a kept car in Bulgarian', async ({ page }) => {
+  await signIn(page, 'Ben', 'cars/new');
+  await page.getByLabel('Language').selectOption('Български');
+  await page.getByLabel('Име').fill('Семейна кола');
+  await page.reload();
+  await expect(page.getByText('Запазихме въведеното.')).toBeVisible();
+  await expect(page.getByLabel('Име')).toHaveValue('Семейна кола');
+  await looksRight(page);
+  await page.getByRole('button', { name: 'Изтрий въведеното' }).click();
+  await expect(page.getByRole('dialog', { name: 'Да бъде ли изтрито въведеното?' })).toBeVisible();
+  await looksRight(page);
+});
+
+test('a browser that keeps nothing for a form still adds the car', async ({ page }, info) => {
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = function (key: string, value: string) {
+      if (key.startsWith('draft:')) throw new DOMException('full', 'QuotaExceededError');
+      this[key] = value;
+    };
+  });
+  await addCar(page, `Family car ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`);
+});
