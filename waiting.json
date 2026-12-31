@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:45:39.692Z",
+  "at": "2026-12-31T10:46:35.910Z",
   "limit": null,
   "tickets": [
     {
@@ -76,14 +76,14 @@
       "repo": "volan",
       "issue": 48,
       "title": "Fuel and consumption in the service",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #223",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,223,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T10:45:39.692Z"
+      "state": "[\"running\",null,null,223,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T10:46:35.910Z"
     },
     {
       "repo": "volan",
