@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:03:20.622Z",
+  "at": "2026-12-31T04:04:04.667Z",
   "limit": null,
   "tickets": [
     {
@@ -278,11 +278,11 @@
       "repo": "volan",
       "issue": 65,
       "title": "CodeQL also reads the code of the app",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to start",
+      "kind": "running",
+      "reason": "running: platform-engineer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T04:03:20.622Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T04:04:04.667Z"
     },
     {
       "repo": "volan",
