@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T00:47:54.114Z",
+  "at": "2026-12-31T00:48:40.115Z",
   "limit": null,
   "tickets": [
     {
@@ -349,11 +349,11 @@
       "repo": "volan",
       "issue": 62,
       "title": "The empty Android app with its checks",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T00:47:54.114Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T00:48:40.115Z"
     },
     {
       "repo": "volan",
@@ -410,20 +410,20 @@
       "issue": 68,
       "title": "Keycloak knows the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #41",
+      "reason": "waits for ticket #41, #70",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[41],null,null,null]",
-      "since": "2026-12-31T00:47:54.114Z"
+      "state": "[\"waits-for\",null,null,null,null,[41,70],null,null,null]",
+      "since": "2026-12-31T00:48:40.115Z"
     },
     {
       "repo": "volan",
       "issue": 69,
       "title": "The played sign-in also serves the app",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
+      "kind": "same-file",
+      "reason": "same file as ticket #38: `web/localdeployment/stand-ins/login.mjs`",
       "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T00:47:54.114Z"
+      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/login.mjs\",null,38,null,null,null,null]",
+      "since": "2026-12-31T00:48:40.115Z"
     },
     {
       "repo": "volan",
@@ -504,6 +504,116 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[73,54,55],null,null,null]",
       "since": "2026-12-31T00:47:54.114Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 78,
+      "title": "Reminders reach the phone without the services of Google",
+      "kind": "waits-for",
+      "reason": "waits for ticket #73, #46",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[73,46],null,null,null]",
+      "since": "2026-12-31T00:48:40.115Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 79,
+      "title": "A page that shows whether the phone lets alerts through",
+      "kind": "waits-for",
+      "reason": "waits for ticket #78",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[78],null,null,null]",
+      "since": "2026-12-31T00:48:40.115Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 80,
+      "title": "The service knows the phones of a person",
+      "kind": "waits-for",
+      "reason": "waits for ticket #29",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[29],null,null,null]",
+      "since": "2026-12-31T00:48:40.115Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 81,
+      "title": "The service wakes phones through Google",
+      "kind": "waits-for",
+      "reason": "waits for ticket #80, #46",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[80,46],null,null,null]",
+      "since": "2026-12-31T00:48:40.115Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 82,
+      "title": "The app looks when Google wakes it",
+      "kind": "waits-for",
+      "reason": "waits for ticket #79, #81",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[79,81],null,null,null]",
+      "since": "2026-12-31T00:48:40.115Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 83,
+      "title": "Owner: the entry at Google for messages",
+      "kind": "needs-owner",
+      "reason": "needs the owner",
+      "also": [],
+      "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:48:40.115Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 84,
+      "title": "Measure how reliably alerts arrive on a real phone",
+      "kind": "waits-for",
+      "reason": "waits for ticket #82",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[82],null,null,null]",
+      "since": "2026-12-31T00:48:40.115Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 85,
+      "title": "Owner: one night of measuring on your phone",
+      "kind": "needs-owner",
+      "reason": "needs the owner",
+      "also": [],
+      "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:48:40.115Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 86,
+      "title": "Each release brings the signed app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #63",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[63],null,null,null]",
+      "since": "2026-12-31T00:48:40.115Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 87,
+      "title": "Owner: the key that signs the app",
+      "kind": "needs-owner",
+      "reason": "needs the owner",
+      "also": [],
+      "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:48:40.115Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 88,
+      "title": "What another project can take from the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #79, #86",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[79,86],null,null,null]",
+      "since": "2026-12-31T00:48:40.115Z"
     }
   ]
 }
