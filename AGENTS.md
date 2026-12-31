@@ -31,6 +31,7 @@ This page is read at the start of every session. Everything else is opened when 
 | `docs/architecture/` | How the parts fit together; with the other documents it is the site |
 | `docs/requirements.md` | What the system must do, with numbers |
 | `docs/decisions/` | Why it is built this way |
+| `docs/business/` | Other apps feature by feature, SWOT, processes in BPMN, what to build first and why |
 | `docs/quality/`, `docs/debt/` | Measurable targets, and what we know is not right |
 | `docs/open-questions.md` | Questions without an answer and the value used meanwhile |
 | `docs/lessons/` | What went wrong in this project |
