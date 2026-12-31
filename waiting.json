@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T23:55:33.144Z",
+  "at": "2026-12-31T23:56:23.978Z",
   "limit": null,
   "tickets": [
     {
@@ -239,10 +239,10 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "same-file",
-      "reason": "same file as ticket #55: `services/garage/assembly-kubernetes/base/deployment.yaml`",
+      "reason": "same file as PR #451: `tools/checks/lib.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/base/deployment.yaml\",null,55,null,null,null,null]",
-      "since": "2026-12-31T21:01:03.400Z"
+      "state": "[\"same-file\",null,\"tools/checks/lib.mjs\",451,null,null,null,null,null]",
+      "since": "2026-12-31T23:56:23.978Z"
     },
     {
       "repo": "volan",
@@ -817,7 +817,7 @@
       "kind": "running",
       "reason": "running: examiner on PR #445",
       "also": [
-        "PR #445 is being changed"
+        "PR #445 is approved and waits to be merged; 1 ticket waits for its files"
       ],
       "state": "[\"running\",null,null,445,null,null,null,\"examiner\",null]",
       "since": "2026-12-31T23:55:33.144Z"
@@ -848,7 +848,9 @@
       "title": "A database script that could block the running service is refused",
       "kind": "running",
       "reason": "running: platform-engineer",
-      "also": [],
+      "also": [
+        "PR #451 is being changed"
+      ],
       "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
       "since": "2026-12-31T23:42:01.416Z"
     },
@@ -867,10 +869,20 @@
       "issue": 448,
       "title": "A commit with a wrong name is refused before it is made",
       "kind": "same-file",
-      "reason": "same file as PR #445: `.github/workflows/agent.yml`",
+      "reason": "same file as PR #451: `tools/checks/lib.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\".github/workflows/agent.yml\",445,null,null,null,null,null]",
-      "since": "2026-12-31T23:52:19.041Z"
+      "state": "[\"same-file\",null,\"tools/checks/lib.mjs\",451,null,null,null,null,null]",
+      "since": "2026-12-31T23:56:23.978Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 452,
+      "title": "An index that gave up while it was built can be repaired without access to the database by hand",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
+      "also": [],
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T23:56:23.978Z"
     }
   ]
 }
