@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T14:44:42.888Z",
+  "at": "2026-12-31T14:50:16.202Z",
   "limit": null,
   "tickets": [
     {
@@ -96,13 +96,11 @@
       "repo": "volan",
       "issue": 70,
       "title": "Sign in from the app through the browser of the phone",
-      "kind": "running",
-      "reason": "running: examiner on PR #284",
-      "also": [
-        "PR #284 is being changed"
-      ],
-      "state": "[\"running\",null,null,284,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T14:39:42.020Z"
+      "kind": "next",
+      "reason": "next: frontend-developer starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,284,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T14:50:16.202Z"
     },
     {
       "repo": "volan",
@@ -300,11 +298,11 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "same-file",
-      "reason": "same file as PR #274: `.github/workflows/build-devtools.yml`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\".github/workflows/build-devtools.yml\",274,null,null,null,null,null]",
-      "since": "2026-12-31T13:04:12.156Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T14:50:16.202Z"
     },
     {
       "repo": "volan",
@@ -370,11 +368,11 @@
       "repo": "volan",
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
-      "kind": "same-file",
-      "reason": "same file as PR #274: `.github/workflows/build-devtools.yml`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\".github/workflows/build-devtools.yml\",274,null,null,null,null,null]",
-      "since": "2026-12-31T13:04:12.156Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T14:50:16.202Z"
     },
     {
       "repo": "volan",
@@ -412,11 +410,11 @@
       "repo": "volan",
       "issue": 248,
       "title": "One analysis by SonarQube for the whole repository, with coverage",
-      "kind": "pr",
-      "reason": "PR #274 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,274,null,null,null,null,null]",
-      "since": "2026-12-31T14:43:59.545Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T14:50:16.202Z"
     },
     {
       "repo": "volan",
@@ -432,11 +430,11 @@
       "repo": "volan",
       "issue": 270,
       "title": "Improvements of the blueprint to look at (0.12.1)",
-      "kind": "same-file",
-      "reason": "same file as PR #274: `.github/workflows/build-garage.yml`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\".github/workflows/build-garage.yml\",274,null,null,null,null,null]",
-      "since": "2026-12-31T13:04:12.156Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T14:50:16.202Z"
     },
     {
       "repo": "volan",
@@ -577,6 +575,56 @@
       "also": [],
       "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
       "since": "2026-12-31T14:44:42.888Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 302,
+      "title": "One picture of each car in the service, for its owner only",
+      "kind": "waits-for",
+      "reason": "waits for ticket #55",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[55],null,null,null]",
+      "since": "2026-12-31T14:50:16.202Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 303,
+      "title": "The photo of the car in the web client, cut by hand",
+      "kind": "waits-for",
+      "reason": "waits for ticket #302, #300",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[302,300],null,null,null]",
+      "since": "2026-12-31T14:50:16.202Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 304,
+      "title": "The web client takes away the background of the photo of the car",
+      "kind": "waits-for",
+      "reason": "waits for ticket #303",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[303],null,null,null]",
+      "since": "2026-12-31T14:50:16.202Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 305,
+      "title": "The photo of the car in the app, cut by hand",
+      "kind": "waits-for",
+      "reason": "waits for ticket #302, #72",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[302,72],null,null,null]",
+      "since": "2026-12-31T14:50:16.202Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 306,
+      "title": "The app takes away the background of the photo of the car",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
+      "also": [],
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T14:50:16.202Z"
     }
   ]
 }
