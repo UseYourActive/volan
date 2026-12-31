@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T12:28:24.601Z",
+  "at": "2026-12-31T12:32:54.943Z",
   "limit": null,
   "tickets": [
     {
@@ -26,14 +26,11 @@
       "repo": "volan",
       "issue": 44,
       "title": "Pages for the papers of a car",
-      "kind": "running",
-      "reason": "running: examiner on PR #256",
-      "also": [
-        "no free place for its next run for a review",
-        "no free place for its next run for a review"
-      ],
-      "state": "[\"running\",null,null,256,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T12:28:24.601Z"
+      "kind": "next",
+      "reason": "next: ui-tester starts for a review",
+      "also": [],
+      "state": "[\"next\",null,null,256,null,null,null,\"ui-tester\",\"run\"]",
+      "since": "2026-12-31T12:32:54.943Z"
     },
     {
       "repo": "volan",
@@ -394,13 +391,11 @@
       "repo": "volan",
       "issue": 153,
       "title": "Values of Google that come later reach the Keycloak on the laptop",
-      "kind": "running",
-      "reason": "running: examiner on PR #240",
-      "also": [
-        "no free place for its next run for a review"
-      ],
-      "state": "[\"running\",null,null,240,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T12:25:05.063Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
+      "also": [],
+      "state": "[\"no-free-place\",null,null,240,null,null,null,null,null]",
+      "since": "2026-12-31T12:32:54.943Z"
     },
     {
       "repo": "volan",
