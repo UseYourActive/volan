@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:02:52.237Z",
+  "at": "2026-12-31T10:07:08.870Z",
   "limit": null,
   "tickets": [
     {
@@ -33,16 +33,6 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[35],null,null,null]",
       "since": "2026-12-31T00:33:23.114Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 41,
-      "title": "Start the whole project with Keycloak",
-      "kind": "pr",
-      "reason": "PR #211 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,211,null,null,null,null,null]",
-      "since": "2026-12-31T10:02:52.237Z"
     },
     {
       "repo": "volan",
@@ -209,10 +199,10 @@
       "issue": 68,
       "title": "Keycloak knows the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #41, #70, #153",
+      "reason": "waits for ticket #70, #153",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[41,70,153],null,null,null]",
-      "since": "2026-12-31T03:48:08.610Z"
+      "state": "[\"waits-for\",null,null,null,null,[70,153],null,null,null]",
+      "since": "2026-12-31T10:07:08.870Z"
     },
     {
       "repo": "volan",
@@ -480,11 +470,11 @@
       "repo": "volan",
       "issue": 153,
       "title": "Values of Google that come later reach the Keycloak on the laptop",
-      "kind": "waits-for",
-      "reason": "waits for ticket #41",
+      "kind": "same-file",
+      "reason": "same file as PR #217: `tools/local/cluster.mjs`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[41],null,null,null]",
-      "since": "2026-12-31T07:17:24.523Z"
+      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",217,null,null,null,null,null]",
+      "since": "2026-12-31T10:07:08.870Z"
     },
     {
       "repo": "volan",
@@ -501,10 +491,10 @@
       "issue": 196,
       "title": "No address of a blocked person in the log of Keycloak",
       "kind": "same-file",
-      "reason": "same file as PR #211: `gitops/tools/sign-in/sign-in.test.mjs`",
+      "reason": "same file as ticket #153: `gitops/tools/sign-in/values.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"gitops/tools/sign-in/sign-in.test.mjs\",211,null,null,null,null,null]",
-      "since": "2026-12-31T08:52:13.674Z"
+      "state": "[\"same-file\",null,\"gitops/tools/sign-in/values.mjs\",null,153,null,null,null,null]",
+      "since": "2026-12-31T10:07:08.870Z"
     },
     {
       "repo": "volan",
