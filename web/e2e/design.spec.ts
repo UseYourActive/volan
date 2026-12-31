@@ -91,7 +91,8 @@ for (const [name, value] of [
     const report = judged(folder, info);
     expect(report.status).toBe(1);
     expect(report.stderr).not.toContain('tiny-text blocks'); // so only the search for the mark can refuse it
-    expect(report.stderr).toContain(`<p ${name}="${value}"`);
-    expect(report.stderr).toContain(`hides itself from the detector on hidden (${info.project.name}, light)`);
+    const refused = report.stderr.split('\n').find((line) => line.includes('hides itself from the detector')) ?? '';
+    expect(refused).toContain(`<p ${name}="${value}"`);
+    for (const scheme of ['light', 'dark']) expect(refused).toContain(`hidden (${info.project.name}, ${scheme})`);
   });
 }
