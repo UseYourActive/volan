@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:08:14.987Z",
+  "at": "2026-12-31T18:08:59.708Z",
   "limit": null,
   "tickets": [
     {
@@ -591,10 +591,10 @@
       "issue": 324,
       "title": "A service gets a token from Keycloak that opens only the events",
       "kind": "pr",
-      "reason": "PR #349 is approved and waits to be merged; 4 tickets wait for its files",
+      "reason": "PR #349 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,349,null,null,null,null,null]",
-      "since": "2026-12-31T17:53:29.713Z"
+      "state": "[\"pr\",\"checks\",null,349,null,null,null,null,null]",
+      "since": "2026-12-31T18:08:59.708Z"
     },
     {
       "repo": "volan",
