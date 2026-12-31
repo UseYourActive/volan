@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T22:36:04.350Z",
+  "at": "2026-12-31T22:37:28.505Z",
   "limit": null,
   "tickets": [
     {
@@ -56,11 +56,11 @@
       "repo": "volan",
       "issue": 71,
       "title": "The app shows what ends next and the cars, also without a connection",
-      "kind": "pr",
-      "reason": "PR #428 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,428,null,null,null,null,null]",
-      "since": "2026-12-31T22:30:03.742Z"
+      "state": "[\"next\",null,null,428,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T22:37:28.505Z"
     },
     {
       "repo": "volan",
@@ -340,13 +340,11 @@
       "repo": "volan",
       "issue": 296,
       "title": "The kilometres of an inspection count for the cost per 100 km",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #423",
-      "also": [
-        "PR #423 is being changed"
-      ],
-      "state": "[\"running\",null,null,423,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T22:24:23.271Z"
+      "kind": "pr",
+      "reason": "PR #423 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,423,null,null,null,null,null]",
+      "since": "2026-12-31T22:37:28.505Z"
     },
     {
       "repo": "volan",
@@ -847,12 +845,12 @@
       "issue": 412,
       "title": "Page: what ends next, over all cars",
       "kind": "running",
-      "reason": "running: examiner on PR #427",
+      "reason": "running: code-reviewer on PR #427",
       "also": [
         "PR #427 is being changed"
       ],
-      "state": "[\"running\",null,null,427,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T22:36:04.350Z"
+      "state": "[\"running\",null,null,427,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T22:37:28.505Z"
     },
     {
       "repo": "volan",
