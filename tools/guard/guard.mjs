@@ -5,15 +5,15 @@
 const PROTECTED = [/(^|\/)\.github\/workflows\/gate-guard\.yml$/, /(^|\/)tools\/guard\//];
 /** Every workflow is watched, because each may hold a job that ci-ok waits for. */
 const WORKFLOW = /(?:^|\/)\.github\/workflows\/[^/]+\.ya?ml$/;
-const TEST_FILE = /(^|\/)src\/test\/|\.(test|spec)\.(m?js|tsx?)$/;
+const TEST_FILE = /(^|\/)src\/(?:test|androidTest)\/.*$|\.(test|spec)\.(m?js|tsx?)$/;
 /** Limits that may only rise: in a pom.xml `<name>90</name>` whose name ends in minimum or threshold. */
 const THRESHOLD = /<([\w.-]*(?:minimum|threshold))>\s*([\d.]+)\s*</gi;
 /** Which files run.mjs has to fetch. */
-export const RELEVANT = /(^|\/)pom\.xml$|(^|\/)\.github\/workflows\/|(^|\/)tools\/guard\/|(^|\/)src\/test\/.*\.java$|\.(test|spec)\.(m?js|tsx?)$/;
+export const RELEVANT = /(^|\/)pom\.xml$|(^|\/)\.github\/workflows\/|(^|\/)tools\/guard\/|(^|\/)src\/(?:test|androidTest)\/.*\.(?:java|kt)$|\.(test|spec)\.(m?js|tsx?)$/;
 
 const count = (text, re) => (text.match(re) ?? []).length;
 const tests = (text) => count(text, /@(?:Test|ParameterizedTest|Property|RepeatedTest|ArchTest)\b|^\s*(?:it|test)(?:\.each\([^)]*\))?\(/gm);
-const skips = (text) => count(text, /@Disabled\b|\b(?:it|test|describe)\.(?:skip|only|todo|fixme)\b|\b(?:fit|fdescribe|xit|xdescribe)\(/g);
+const skips = (text) => count(text, /@(?:Disabled|Ignore)\b|\b(?:it|test|describe)\.(?:skip|only|todo|fixme)\b|\b(?:fit|fdescribe|xit|xdescribe)\(/g);
 
 /** Job ids of a workflow (two-space indent under "jobs:"). */
 export function jobs(yaml) {

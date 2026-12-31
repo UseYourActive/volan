@@ -27,6 +27,17 @@ test('rejects removed and skipped tests, accepts moved ones', () => {
   assert.deepEqual(guard([...change('a/src/test/java/T.java', two, null), ...change('b/src/test/java/T.java', null, two)]), []);
 });
 
+test('watches the tests of the Android app, in Kotlin', () => {
+  const two = '@Test fun a() {}\n@Test fun b() {}';
+  for (const path of ['android/app/src/test/kotlin/com/volan/app/ATest.kt', 'android/app/src/androidTest/kotlin/com/volan/app/ATest.kt']) {
+    assert.match(path, RELEVANT);
+    assert.equal(guard(change(path, two, null)).length, 1);
+    assert.equal(guard(change(path, two, '@Test fun a() {}')).length, 1);
+    assert.equal(guard(change(path, two, '@Ignore ' + two)).length, 1);
+    assert.deepEqual(guard(change(path, two, two + '\n@Test fun c() {}')), []);
+  }
+});
+
 test('rejects weaker pipelines, in any workflow', () => {
   assert.match(guard(change(PIPELINE, CI, CI.replace('  build:', '  other:')))[0], /job "build" is removed/);
   assert.match(guard(change(PIPELINE, CI, CI.replace('[build]', '[]')))[0], /ci-ok no longer waits for "build"/);
