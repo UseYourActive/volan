@@ -16,6 +16,12 @@ test('a change builds its part, and whoever is built from it', () => {
   assert.deepEqual(ask(), []);
 });
 
+test('what every build with Maven uses builds all Java parts and the tools', () => {
+  const java = ['devtools', 'commons', 'test-data-generator', 'orders', 'prices'];
+  assert.deepEqual(ask('.mvn/maven.config'), java);
+  assert.deepEqual(ask('pom.xml'), java);
+});
+
 test('the app is built only for its own files and its pipeline', () => {
   assert.deepEqual(ask('android/app/src/main/AndroidManifest.xml'), ['android']);
   assert.deepEqual(ask('web/src/a.ts'), ['web']);

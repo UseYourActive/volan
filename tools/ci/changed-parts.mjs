@@ -8,6 +8,8 @@ import { pathToFileURL } from 'node:url';
 const JAVA = ['library', 'test-data', 'business-service'];
 /** At the top: whatever is no document belongs to the agents and their tools. */
 const SITE = /^(docs\/|\.vitepress\/|tools\/site\/|package(-lock)?\.json$|project\.json$)/;
+/** At the top, but every build with Maven uses it. */
+const MAVEN = /^(\.mvn\/|pom\.xml$)/;
 /** Plays Google when gitops tries the sign-in (gitops/tools/sign-in/try.mjs). */
 const PLAYED_SIGN_IN = 'web/localdeployment/stand-ins/login.mjs';
 
@@ -31,6 +33,7 @@ export function partsFor(files, parts) {
       if (part.kind !== 'business-service' && from >= 0) add((p) => JAVA.indexOf(p.kind) > from);
     } else if (file.startsWith('tools/ci/')) add(() => true);
     else {
+      if (MAVEN.test(file)) add((p) => JAVA.includes(p.kind));
       if (pipeline) add((p) => p.name === project + pipeline);
       add((p) => p.kind === (SITE.test(file) ? 'documentation' : 'devtools'));
     }
