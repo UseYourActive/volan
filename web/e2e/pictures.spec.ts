@@ -30,6 +30,33 @@ test('pictures of every page', async ({ page }, info) => {
   await take('cancel');
 });
 
+test('pictures of the cars', async ({ page }, info) => {
+  const take = (name: string) =>
+    page.screenshot({ path: `test-results/pictures/${name}-${info.project.name}.png`, animations: 'disabled' });
+  await signIn(page, 'Anna', 'cars');
+  await expect(page.getByText('20 cars')).toBeVisible();
+  await take('cars');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('cars-dark');
+});
+
+test('pictures of a new car', async ({ page }, info) => {
+  const take = (name: string) =>
+    page.screenshot({ path: `test-results/pictures/${name}-${info.project.name}.png`, animations: 'disabled' });
+  // Not as Anna: other tests count her cars
+  await signIn(page, 'Ben', 'cars/new');
+  await expect(page.getByLabel('Name')).toBeVisible();
+  await take('new-car');
+  await page.getByRole('button', { name: 'Add the car' }).click();
+  await expect(page.getByText('Write a name for the car.')).toBeVisible();
+  await take('new-car-wrong');
+  await page.getByLabel('Name').fill('Family car');
+  await page.getByRole('button', { name: 'Add the car' }).click();
+  await expect(page.getByText('was added')).toBeVisible();
+  await expect(page.getByRole('table')).toBeVisible();
+  await take('car-added');
+});
+
 test('a picture of the sign-in while it is being opened', async ({ page }, info) => {
   await page.route('**/.well-known/openid-configuration', () => undefined); // never answered
   await page.goto('/app/');

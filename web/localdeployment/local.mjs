@@ -1,4 +1,4 @@
-// The client on this computer, without any service: the sign-in and the orders are played.
+// The client on this computer, without any service: the sign-in, the cars and the orders are played.
 //   node localdeployment/local.mjs dev      the pages with every change at once: http://127.0.0.1:4200/app/   (npm start)
 //   node localdeployment/local.mjs image    the real image, as it will run:      http://127.0.0.1:4201/app/   (needs Docker)
 //   node localdeployment/local.mjs stop     removes a container that stayed, which happens on Windows after the browser tests
@@ -8,6 +8,7 @@ import { generateKeyPairSync } from 'node:crypto';
 import { createServer, request as call } from 'node:http';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { garage } from './stand-ins/garage.mjs';
 import { login } from './stand-ins/login.mjs';
 import { orders } from './stand-ins/orders.mjs';
 
@@ -18,7 +19,7 @@ const NAME = 'volan-web-local';
 const IMAGE = 'web-app:local';
 
 /** What the gateway does in the cluster: one address for the pages and the services. */
-function front(answerOrders, reports) {
+function front(services, reports) {
   return createServer(async (request, answer) => {
     const url = new URL(request.url, `http://127.0.0.1:${PORTS.front}`);
     let body = '';
@@ -28,8 +29,9 @@ function front(answerOrders, reports) {
       return answer.writeHead(200, { 'content-type': 'application/json' }).end('{}');
     }
     if (url.pathname === '/reports') return answer.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(reports));
-    if (url.pathname.startsWith('/orders/')) {
-      const { status, type, body: text } = answerOrders({ method: request.method, url, headers: request.headers, body });
+    const service = Object.entries(services).find(([path]) => url.pathname.startsWith(path))?.[1];
+    if (service) {
+      const { status, type, body: text } = service({ method: request.method, url, headers: request.headers, body });
       return answer.writeHead(status, { 'content-type': type }).end(JSON.stringify(text));
     }
     const behind = call({ port: PORTS.image, host: '127.0.0.1', path: request.url, method: request.method, headers: request.headers }, (a) => {
@@ -49,7 +51,7 @@ async function up(command) {
   const reports = [];
   login({ key, address: `http://127.0.0.1:${PORTS.login}` }).listen(PORTS.login, '127.0.0.1');
   // The image reaches it over the network of Docker, so not only on 127.0.0.1
-  front(orders(join(here, 'stand-ins', 'orders.jsonl')), reports).listen(PORTS.front);
+  front({ '/orders/': orders(join(here, 'stand-ins', 'orders.jsonl')), '/garage/': garage() }, reports).listen(PORTS.front);
 
   if (command === 'dev') {
     const child = spawn(process.execPath, [join(root, 'node_modules/@angular/cli/bin/ng.js'), 'serve'], { cwd: root, stdio: 'inherit' });
