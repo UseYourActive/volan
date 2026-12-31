@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T08:16:16.441Z",
+  "at": "2026-12-31T08:21:18.264Z",
   "limit": null,
   "tickets": [
     {
@@ -198,11 +198,11 @@
       "repo": "volan",
       "issue": 57,
       "title": "Install the client on the home screen",
-      "kind": "same-file",
-      "reason": "same file as ticket #66: `web/src/styles.scss`",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/styles.scss\",null,66,null,null,null,null]",
-      "since": "2026-12-31T08:07:54.951Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T08:21:18.264Z"
     },
     {
       "repo": "volan",
@@ -218,11 +218,11 @@
       "repo": "volan",
       "issue": 66,
       "title": "Theme, texts and pictures of the app",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #207 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T08:07:54.951Z"
+      "state": "[\"pr\",\"checks\",null,207,null,null,null,null,null]",
+      "since": "2026-12-31T08:21:18.264Z"
     },
     {
       "repo": "volan",
@@ -451,20 +451,20 @@
       "issue": 110,
       "title": "Keep a new car that was typed when the sign-in runs out",
       "kind": "same-file",
-      "reason": "same file as ticket #66: `web/src/app/core/texts/en.ts`",
+      "reason": "same file as PR #207: `web/docs/design.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/texts/en.ts\",null,66,null,null,null,null]",
-      "since": "2026-12-31T08:07:11.928Z"
+      "state": "[\"same-file\",null,\"web/docs/design.md\",207,null,null,null,null,null]",
+      "since": "2026-12-31T08:21:18.264Z"
     },
     {
       "repo": "volan",
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
-      "kind": "same-file",
-      "reason": "same file as ticket #66: `.github/workflows/build-web.yml`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\".github/workflows/build-web.yml\",null,66,null,null,null,null]",
-      "since": "2026-12-31T07:56:37.712Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T08:21:18.264Z"
     },
     {
       "repo": "volan",
@@ -480,11 +480,11 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as PR #207: `tools/ci/changed-parts.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T08:12:08.481Z"
+      "state": "[\"same-file\",null,\"tools/ci/changed-parts.mjs\",207,null,null,null,null,null]",
+      "since": "2026-12-31T08:21:18.264Z"
     },
     {
       "repo": "volan",
@@ -510,11 +510,11 @@
       "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "kind": "same-file",
+      "reason": "same file as ticket #43: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T08:12:08.481Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,43,null,null,null,null]",
+      "since": "2026-12-31T08:21:18.264Z"
     },
     {
       "repo": "volan",
@@ -531,10 +531,10 @@
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
       "kind": "same-file",
-      "reason": "same file as ticket #66: `android/AGENTS.md`",
+      "reason": "same file as PR #207: `.github/workflows/build-android.yml`",
       "also": [],
-      "state": "[\"same-file\",null,\"android/AGENTS.md\",null,66,null,null,null,null]",
-      "since": "2026-12-31T07:56:37.712Z"
+      "state": "[\"same-file\",null,\".github/workflows/build-android.yml\",207,null,null,null,null,null]",
+      "since": "2026-12-31T08:21:18.264Z"
     },
     {
       "repo": "volan",
