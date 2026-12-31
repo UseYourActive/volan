@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T01:28:05.077Z",
+  "at": "2026-12-31T01:28:52.544Z",
   "limit": null,
   "tickets": [
     {
@@ -136,11 +136,11 @@
       "repo": "volan",
       "issue": 40,
       "title": "The client leads to Google and says who may come in",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to start",
+      "kind": "running",
+      "reason": "running: frontend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T01:28:05.077Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T01:28:52.544Z"
     },
     {
       "repo": "volan",
@@ -646,21 +646,21 @@
       "repo": "volan",
       "issue": 96,
       "title": "Keep all copies of garage within the connections PostgreSQL has",
-      "kind": "running",
-      "reason": "running: idea-judge",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"idea-judge\",null]",
-      "since": "2026-12-31T01:28:05.077Z"
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T01:28:52.544Z"
     },
     {
       "repo": "volan",
       "issue": 97,
       "title": "Decide how events travel on the free server, before garage runs there",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "next",
+      "reason": "next: idea-judge starts for the idea judge",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T01:03:19.221Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"idea-judge\",\"run\"]",
+      "since": "2026-12-31T01:28:52.544Z"
     }
   ]
 }
