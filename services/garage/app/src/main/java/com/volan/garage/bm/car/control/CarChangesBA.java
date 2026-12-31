@@ -14,6 +14,7 @@ import io.opentelemetry.api.metrics.Meter;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 import java.time.Clock;
+import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 import org.jboss.logging.Logger;
@@ -51,12 +52,7 @@ public class CarChangesBA {
   public CarBE add(final CarRequestDO request) {
     year.check(request.details());
     final CarBE car =
-        new CarBE(
-            UUID.randomUUID(),
-            request.ownerId(),
-            request.details(),
-            // As exact as the database, so the first answer and later ones are the same.
-            clock.instant().truncatedTo(ChronoUnit.MICROS));
+        new CarBE(UUID.randomUUID(), request.ownerId(), request.details(), now(), null);
     if (access.insert(car, request.idempotencyKey())) {
       announce("CarAdded", car);
       return car;
@@ -73,7 +69,7 @@ public class CarChangesBA {
   /** The same content again changes nothing, so the others hear nothing. */
   public CarBE change(final UUID carId, final String ownerId, final CarDetailsDO details) {
     year.check(details);
-    final CarBE car = access.findForChange(carId, ownerId).orElseThrow(() -> notFound(carId));
+    final CarBE car = getForChange(carId, ownerId);
     if (details.equals(car.details())) {
       return car;
     }
@@ -81,6 +77,46 @@ public class CarChangesBA {
     access.update(changed);
     announce("CarChanged", changed);
     return changed;
+  }
+
+  /** The car cannot be archived by somebody else until the transaction ends. */
+  public CarBE getForChange(final UUID carId, final String ownerId) {
+    final CarBE car = lock(carId, ownerId);
+    if (car.isArchived()) {
+      throw new ConflictException(CarErrorCode.CAR_ARCHIVED, "This car is archived: " + carId);
+    }
+    return car;
+  }
+
+  /** Again keeps the first moment, and the others hear nothing. */
+  public CarBE archive(final UUID carId, final String ownerId) {
+    final CarBE car = lock(carId, ownerId);
+    if (car.isArchived()) {
+      return car;
+    }
+    final CarBE archived = car.archived(now());
+    access.update(archived);
+    announce("CarArchived", archived);
+    return archived;
+  }
+
+  /** For a car in use nothing happens, and the others hear nothing. */
+  public void restore(final UUID carId, final String ownerId) {
+    final CarBE car = lock(carId, ownerId);
+    if (car.isArchived()) {
+      final CarBE restored = car.restored();
+      access.update(restored);
+      announce("CarRestored", restored);
+    }
+  }
+
+  private CarBE lock(final UUID carId, final String ownerId) {
+    return access.findForChange(carId, ownerId).orElseThrow(() -> notFound(carId));
+  }
+
+  /** As exact as the database, so the first answer and later ones are the same. */
+  private Instant now() {
+    return clock.instant().truncatedTo(ChronoUnit.MICROS);
   }
 
   /** The same for a car of somebody else: that it exists is not said. */
