@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:25:45.765Z",
+  "at": "2026-12-31T02:27:30.561Z",
   "limit": null,
   "tickets": [
     {
@@ -99,8 +99,7 @@
       "kind": "running",
       "reason": "running: code-reviewer on PR #126",
       "also": [
-        "no free place for its next run for a review",
-        "no free place for its next run for a review"
+        "next: examiner starts for a review"
       ],
       "state": "[\"running\",null,null,126,null,null,null,\"code-reviewer\",null]",
       "since": "2026-12-31T02:25:45.765Z"
@@ -109,13 +108,11 @@
       "repo": "volan",
       "issue": 40,
       "title": "The client leads to Google and says who may come in",
-      "kind": "running",
-      "reason": "running: designer on PR #104",
-      "also": [
-        "PR #104 is being changed"
-      ],
-      "state": "[\"running\",null,null,104,null,null,null,\"designer\",null]",
-      "since": "2026-12-31T02:25:01.427Z"
+      "kind": "pr",
+      "reason": "PR #104 is approved and waits to be merged; 1 ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,104,null,null,null,null,null]",
+      "since": "2026-12-31T02:27:30.561Z"
     },
     {
       "repo": "volan",
