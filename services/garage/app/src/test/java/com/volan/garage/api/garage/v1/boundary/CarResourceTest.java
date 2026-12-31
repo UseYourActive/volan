@@ -17,10 +17,13 @@ import static org.hamcrest.Matchers.hasKey;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
+import static org.junit.jupiter.api.DynamicTest.dynamicTest;
 
 import com.volan.commons.test.TestIdentity;
 import com.volan.garage.testing.CatalogStandIn;
 import com.volan.garage.testing.Database;
+import com.volan.testdata.NewCar;
+import com.volan.testdata.TestData;
 import io.quarkus.test.common.WithTestResource;
 import io.quarkus.test.junit.QuarkusMock;
 import io.quarkus.test.junit.QuarkusTest;
@@ -40,8 +43,11 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.stream.IntStream;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestFactory;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -468,6 +474,29 @@ class CarResourceTest {
     }
     assertThat(database.cars()).isEqualTo(before);
     assertThat(database.events(car)).containsExactly("CarAdded");
+  }
+
+  @TestFactory
+  Stream<DynamicTest> everyBrokenCarOfTheGeneratorIsRefused() {
+    return TestData.random().brokenCars().stream()
+        .map(broken -> dynamicTest(broken.mistake(), () -> isRefusedForOneMistake(broken.car())));
+  }
+
+  private void isRefusedForOneMistake(final NewCar car) {
+    add(member("anna"), car)
+        .statusCode(400)
+        .body("code", is("INVALID_REQUEST"))
+        .body("errors", hasSize(1));
+    assertThat(database.count("t_car")).isZero();
+  }
+
+  /** Otherwise the broken ones could be refused for something that all cars have. */
+  @Test
+  void theOtherCarsOfTheGeneratorAreAccepted() {
+    for (final NewCar car : TestData.random().cars(50, 1)) {
+      add(member("anna"), car).statusCode(201).body("name", is(car.name()));
+    }
+    assertThat(database.count("t_car")).isEqualTo(50);
   }
 
   @Test
