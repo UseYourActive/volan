@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T01:45:35.917Z",
+  "at": "2026-12-31T01:46:39.750Z",
   "limit": null,
   "tickets": [
     {
@@ -94,23 +94,13 @@
     },
     {
       "repo": "volan",
-      "issue": 38,
-      "title": "Keycloak gives the tokens that volan accepts",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T01:45:35.917Z"
-    },
-    {
-      "repo": "volan",
       "issue": 39,
       "title": "Only invited people get in",
-      "kind": "waits-for",
-      "reason": "waits for ticket #38",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[38],null,null,null]",
-      "since": "2026-12-31T00:33:23.114Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T01:46:39.750Z"
     },
     {
       "repo": "volan",
