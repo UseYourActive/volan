@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T05:54:27.315Z",
+  "at": "2026-12-31T05:56:56.360Z",
   "limit": null,
   "tickets": [
     {
@@ -237,10 +237,10 @@
       "issue": 63,
       "title": "The app starts on an emulator in the checks",
       "kind": "pr",
-      "reason": "PR #157 waits for its checks",
+      "reason": "PR #157 is approved and waits to be merged; 3 tickets wait for its files",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,157,null,null,null,null,null]",
-      "since": "2026-12-31T05:52:52.095Z"
+      "state": "[\"pr\",\"approved\",null,157,null,null,null,null,null]",
+      "since": "2026-12-31T05:56:56.360Z"
     },
     {
       "repo": "volan",
@@ -538,21 +538,21 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 PRs wait for their checks",
+      "kind": "same-file",
+      "reason": "same file as ticket #167: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"waiting-prs\",null,null]",
-      "since": "2026-12-31T05:54:27.315Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,167,null,null,null,null]",
+      "since": "2026-12-31T05:56:56.360Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 PRs wait for their checks",
+      "kind": "same-file",
+      "reason": "same file as ticket #125: `tools/checks/lib.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"waiting-prs\",null,null]",
-      "since": "2026-12-31T05:54:27.315Z"
+      "state": "[\"same-file\",null,\"tools/checks/lib.mjs\",null,125,null,null,null,null]",
+      "since": "2026-12-31T05:56:56.360Z"
     },
     {
       "repo": "volan",
@@ -618,11 +618,11 @@
       "repo": "volan",
       "issue": 167,
       "title": "[deps] Hold jOOQ at 3.20.3 until quarkus-jooq moves with it",
-      "kind": "no-free-place",
-      "reason": "no free place: 3 PRs wait for their checks",
+      "kind": "next",
+      "reason": "next: backend-developer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"waiting-prs\",null,null]",
-      "since": "2026-12-31T05:54:27.315Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T05:56:56.360Z"
     },
     {
       "repo": "volan",
