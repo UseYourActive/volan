@@ -18,8 +18,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PARTS } from '../orchestrator/settings.mjs';
 import {
-  ADMINISTRATOR, administratorJob, changed, chosenSignIn, endOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets, providerDuring,
-  providerIn, rememberedOf, repositories, runsHere, signInFiles, signInOf, standIns, tight, unready, unwell, without,
+  ADMINISTRATOR, administratorJob, changed, chosenSignIn, clientSecrets, clientValues, endOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets,
+  providerDuring, providerIn, rememberedOf, repositories, runsHere, signInFiles, signInOf, standIns, tight, unready, unwell, without,
 } from './plan.mjs';
 import { isHere, neighbours, oldCopies } from './repositories.mjs';
 
@@ -288,11 +288,7 @@ async function handOver(wanted, last, { namespace, address, realm }) {
       await new Promise((r) => setTimeout(r, 1000));
     }
     await remember({ provider: providerDuring(last, wanted.played) });
-    said = await giveValues({
-      at: address, admin, realm, invite: wanted.secrets['sign-in-invitations']['client-secret'],
-      readers: { trips: wanted.secrets['sign-in-trips']['client-secret'] },
-      google: { id: wanted.secrets['sign-in-google']['client-id'], secret: wanted.secrets['sign-in-google']['client-secret'] },
-    });
+    said = await giveValues({ at: address, admin, realm, ...clientValues(wanted.secrets) });
   } catch (error) {
     await clear().catch((also) => { throw new Error(`${error.message}\n${also.message}`); });
     throw error;
@@ -313,7 +309,7 @@ async function keycloak(all, signIn, google) {
   const database = JSON.parse(readFileSync(join(gitops.folder, 'secrets/local.json'), 'utf8'))[`${namespace}/sign-in-db`];
   const wanted = keycloakSecrets({ ...(database && { 'sign-in-db': database }), ...known }, google, () => randomBytes(24).toString('base64url'));
   const { secrets, played } = wanted;
-  hidden.push(...['sign-in-google', 'sign-in-invitations', 'sign-in-trips'].map((name) => secrets[name]['client-secret']));
+  hidden.push(...clientSecrets(secrets));
   if (!database) hidden.push(secrets['sign-in-db'].password); // the one of gitops is public, and an ordinary word
   const realmFile = join(gitops.copy, 'sign-in/base/realm-volan.json');
 

@@ -641,10 +641,12 @@ async function main() {
       keys: await published(inRealm),
       people: (await Promise.all((await people(inRealm)).map(async (p) => ({ id: p.id, name: p.username, enabled: p.enabled, roles: (await manage(`/${inRealm}/users/${p.id}/role-mappings/realm`)).map((r) => r.name).sort() })))).sort((a, b) => (a.id < b.id ? -1 : 1)),
     });
+    /** Name, state and whether a member, in the order of the names. */
+    const membersIn = ({ people: all }) => all.map((p) => [p.name, p.enabled, p.roles.includes('member')]).sort(([a], [b]) => a.localeCompare(b));
     const everybody = await kept();
 
     await check('another client id for the same kind of provider keeps the links of people', async () => {
-      assert.deepEqual(everybody.people.map((p) => [p.name, p.enabled, p.roles.includes('member')]).sort(), [['anna@example.com', true, true], ['ben@example.com', false, true], ['eva@example.com', true, true]]);
+      assert.deepEqual(membersIn(everybody), [['anna@example.com', true, true], ['ben@example.com', false, true], ['eva@example.com', true, true]]);
       const links = await linksOf();
       assert.equal(links[anna].length, 1);
       await changeValues(toPlayed('made-up-second', passwords.invite, passwords.trips));
@@ -660,7 +662,7 @@ async function main() {
       }
       const own = await signIn(jar(), 'anna', 'before');
       const there = await kept('before');
-      assert.deepEqual(there.people.map((p) => [p.name, p.enabled, p.roles.includes('member')]).sort(), [['anna@example.com', true, true], ['ben@example.com', false, true]]);
+      assert.deepEqual(membersIn(there), [['anna@example.com', true, true], ['ben@example.com', false, true]]);
       assert.equal((await token(asTrips(passwords.trips), 'before')).status, 401, 'trips is not there yet');
 
       const inBefore = { realm: { ...withPlayed, realm: 'before' } };

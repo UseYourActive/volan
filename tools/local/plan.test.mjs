@@ -5,8 +5,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 import {
-  ADMINISTRATOR, administratorJob, changed, chosenSignIn, endOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets, markOf, placeOf,
-  providerDuring, providerIn, rememberedOf, repositories, signInFiles, signInOf, standIns, tight, unready, unwell, without,
+  ADMINISTRATOR, administratorJob, changed, chosenSignIn, clientSecrets, clientValues, endOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets,
+  markOf, placeOf, providerDuring, providerIn, rememberedOf, repositories, signInFiles, signInOf, standIns, tight, unready, unwell, without,
 } from './plan.mjs';
 import { giveValues } from '../../gitops/tools/sign-in/values.mjs';
 
@@ -187,6 +187,13 @@ test('a cluster from before the client trips gets its secret once, and hands it 
   const further = keycloakSecrets(next.secrets, null, chance);
   assert.deepEqual(further.secrets, next.secrets);
   assert.equal(handsOver(further, markOf(next)), false);
+});
+
+test('each client is handed its own secret, and none of them reaches the screen', () => {
+  const { secrets } = keycloakSecrets({}, GOOGLE, chances());
+  const [invite, trips] = ['sign-in-invitations', 'sign-in-trips'].map((name) => secrets[name]['client-secret']);
+  assert.deepEqual(clientValues(secrets), { google: GOOGLE, invite, readers: { trips } });
+  assert.deepEqual(new Set(clientSecrets(secrets)), new Set([GOOGLE.secret, invite, trips]));
 });
 
 /** What of the deployment `sign-in` the Job takes, as the cluster gives it. */

@@ -148,6 +148,19 @@ export function keycloakSecrets(known, google, chance) {
   return { secrets, played, first: !known['sign-in-invitations'] && !before };
 }
 
+/** The secrets of the clients as `giveValues` of gitops/tools/sign-in/values.mjs takes them. */
+export function clientValues(secrets) {
+  const google = secrets['sign-in-google'];
+  return {
+    google: { id: google['client-id'], secret: google['client-secret'] },
+    invite: secrets['sign-in-invitations']['client-secret'],
+    readers: { trips: secrets['sign-in-trips']['client-secret'] },
+  };
+}
+
+/** Every secret of a client, so that none reaches the screen. */
+export const clientSecrets = (secrets) => Object.values(secrets).map((s) => s['client-secret']).filter(Boolean);
+
 /** Stands for the values that Keycloak got, without saying them. */
 export function markOf({ secrets, played }) {
   const { 'sign-in-google': google, 'sign-in-invitations': invitations, 'sign-in-trips': trips } = secrets;
