@@ -1,6 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { ChangeDetectionStrategy, Component, type ElementRef, inject, viewChild } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { filter } from 'rxjs';
 import { SignIn } from './core/sign-in/sign-in';
 import type { Texts } from './core/texts/en';
 import { Language } from './core/texts/language';
@@ -22,6 +25,9 @@ const PAGES: Entry[] = [
   },
 ];
 
+/** From here on the menu is at the left, as in menu.scss. */
+const WIDE = '(width >= 840px)';
+
 /** At the left of a wide window, at the bottom of a phone. Only for somebody who is signed in. */
 @Component({
   selector: 'app-menu',
@@ -34,4 +40,16 @@ export class Menu {
   protected readonly signIn = inject(SignIn);
   protected readonly t = inject(Language).texts;
   protected readonly pages = PAGES;
+  private readonly account = viewChild<ElementRef<HTMLElement>>('account');
+
+  constructor() {
+    // Whoever turns the phone while it is open: the browser keeps an open popover above the page, there over the menu
+    inject(BreakpointObserver)
+      .observe(WIDE)
+      .pipe(
+        filter(({ matches }) => matches),
+        takeUntilDestroyed(),
+      )
+      .subscribe(() => this.account()?.nativeElement.hidePopover());
+  }
 }

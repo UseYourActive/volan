@@ -16,7 +16,7 @@
       </svg>
       {{ t().app.account }}
     </button>
-    <div id="account" class="account" popover role="group" [attr.aria-label]="t().app.account">
+    <div #account id="account" class="account" popover role="group" [attr.aria-label]="t().app.account">
       <span class="person">{{ signIn.name() }}</span>
       <app-language-choice />
       <button matButton class="leave" type="button" (click)="signIn.signOut()">{{ t().app.signOut }}</button>

@@ -42,7 +42,11 @@ import { CAR } from './shared/car-shape';
   styles: `
     :host {
       --paint: color-mix(in srgb, var(--mat-sys-outline) 58%, var(--mat-sys-inverse-on-surface));
-      --night: color-mix(in srgb, var(--mat-sys-scrim) 82%, var(--mat-sys-outline));
+      /* Lighter in the dark, or the tyres are lost in the ground */
+      --night: light-dark(
+        color-mix(in srgb, var(--mat-sys-scrim) 82%, var(--mat-sys-outline)),
+        color-mix(in srgb, var(--mat-sys-scrim) 55%, var(--mat-sys-outline))
+      );
     }
 
     :host,

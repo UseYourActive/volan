@@ -31,6 +31,8 @@ Every page stands in the same frame, [`menu.ts`](../src/app/menu.ts):
 | 840 px and wider | At the left, `--menu` wide, with the name above | At its bottom, always visible |
 | Narrower | A bar at the bottom, `--bar` high, above the bar of the phone; the name stands above the page and scrolls away | Behind the button "Account" |
 
+When the window becomes wide while "Account" is open, for example because the phone is turned, `menu.ts` closes it: the browser would keep it above the menu.
+
 - **D1.3** The menu shows only pages that exist. A new page adds one line to `PAGES` in `menu.ts`: address, name and icon. At most five fit on a phone. *Check:* does every entry lead somewhere?
 - **D1.4** The chosen entry has a line beside or above it and `aria-current`, never only another colour. *Check:* the browser test `menu`.
 - **D1.5** Whatever is fixed to the bottom of the window, or scrolls there, adds `--bar` to `--covered-bottom`. `--bar` is zero where there is no bar. *Check:* the browser tests `menu` and `home-screen`.

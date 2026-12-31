@@ -144,9 +144,9 @@ svg {
     text-align: center;
     border-top-width: var(--line-of-chosen);
 
-    /* Inside the bar, or the edge of the window cuts it off */
+    /* Inside the bar, or the edge of the window cuts it off, and apart from the line of the chosen entry */
     &:focus-visible {
-      outline-offset: calc(-1 * var(--line-of-chosen));
+      outline-offset: calc(-2 * var(--line-of-chosen));
     }
   }
 

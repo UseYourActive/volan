@@ -79,6 +79,30 @@ test('the language, the person and signing out are reached with the keyboard alo
   await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
 });
 
+test('whoever turns the phone while "Account" is open finds the whole menu at the left', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await signIn(page, 'Anna');
+  await openAccount(page);
+  const language = page.getByRole('combobox', { name: 'Language' });
+  await language.focus();
+  await page.setViewportSize({ width: 844, height: 390 });
+  const account = page.getByRole('group', { name: 'Account' });
+  await expect(account.and(page.locator(':popover-open'))).toHaveCount(0);
+  await expect(language, 'the keyboard goes on where it was').toBeFocused();
+  // A trial presses nothing, but fails when something lies above it
+  await page.getByRole('link', { name: 'Volan', exact: true }).click({ trial: true });
+  await entry(page).click({ trial: true });
+  const [pages, person] = [await entry(page).boundingBox(), await account.boundingBox()];
+  expect(person?.y).toBeGreaterThanOrEqual((pages?.y ?? NaN) + (pages?.height ?? NaN));
+  await page.getByRole('button', { name: 'Sign out' }).click({ trial: true });
+  await looksRight(page);
+
+  // And back: it is closed, and opens again
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(language).toBeHidden();
+  await openAccount(page);
+});
+
 test('the chosen entry has a line and not only another colour', async ({ page }) => {
   await signIn(page, 'Anna', 'nothing-here');
   await expect(page.getByRole('heading', { name: 'There is no such page' })).toBeVisible();
