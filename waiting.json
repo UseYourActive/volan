@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T09:34:18.153Z",
+  "at": "2026-12-31T09:35:08.273Z",
   "limit": null,
   "tickets": [
     {
@@ -36,11 +36,13 @@
       "repo": "volan",
       "issue": 41,
       "title": "Start the whole project with Keycloak",
-      "kind": "next",
-      "reason": "next: platform-engineer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,211,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T09:34:18.153Z"
+      "kind": "running",
+      "reason": "running: platform-engineer on PR #211",
+      "also": [
+        "PR #211 is being changed"
+      ],
+      "state": "[\"running\",null,null,211,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T09:35:08.273Z"
     },
     {
       "repo": "volan",
@@ -189,7 +191,7 @@
       "kind": "running",
       "reason": "running: ui-tester on PR #209",
       "also": [
-        "no free place for its next run for a review"
+        "next: designer starts for a review"
       ],
       "state": "[\"running\",null,null,209,null,null,null,\"ui-tester\",null]",
       "since": "2026-12-31T09:34:18.153Z"
