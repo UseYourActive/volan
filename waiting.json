@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T14:11:58.694Z",
+  "at": "2026-12-31T14:12:43.814Z",
   "limit": null,
   "tickets": [
     {
@@ -422,11 +422,13 @@
       "repo": "volan",
       "issue": 248,
       "title": "One analysis by SonarQube for the whole repository, with coverage",
-      "kind": "next",
-      "reason": "next: platform-engineer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,274,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T14:11:58.694Z"
+      "kind": "running",
+      "reason": "running: platform-engineer on PR #274",
+      "also": [
+        "PR #274 is being changed"
+      ],
+      "state": "[\"running\",null,null,274,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T14:12:43.814Z"
     },
     {
       "repo": "volan",
