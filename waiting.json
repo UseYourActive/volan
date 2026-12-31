@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:03:28.055Z",
+  "at": "2026-12-31T02:04:13.102Z",
   "limit": null,
   "tickets": [
     {
@@ -248,13 +248,13 @@
       "repo": "volan",
       "issue": 54,
       "title": "A route may allow a larger body",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #113",
       "also": [
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,113,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T02:03:28.055Z"
+      "state": "[\"running\",null,null,113,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T02:04:13.102Z"
     },
     {
       "repo": "volan",
@@ -712,11 +712,11 @@
       "repo": "volan",
       "issue": 118,
       "title": "[deps] Hold back Quarkus 4.0 and take the security patch 3.40.2.1 instead",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
+      "kind": "same-file",
+      "reason": "same file as PR #109: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T02:03:28.055Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",109,null,null,null,null,null]",
+      "since": "2026-12-31T02:04:13.102Z"
     },
     {
       "repo": "volan",
@@ -727,6 +727,16 @@
       "also": [],
       "state": "[\"idea\",null,null,null,null,null,null,null,null]",
       "since": "2026-12-31T02:03:28.055Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 120,
+      "title": "[deps] Update WireMock and the Maven plugins, keep jOOQ at 3.20.3 until quarkus-jooq follows",
+      "kind": "same-kind",
+      "reason": "no files named, and a backend-developer is already at work",
+      "also": [],
+      "state": "[\"same-kind\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2026-12-31T02:04:13.102Z"
     }
   ]
 }
