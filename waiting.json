@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T13:59:29.108Z",
+  "at": "2026-12-31T14:00:49.975Z",
   "limit": null,
   "tickets": [
     {
@@ -7,7 +7,7 @@
       "issue": 37,
       "title": "Drop the tables of the example",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T13:04:12.156Z"
@@ -46,15 +46,14 @@
       "repo": "volan",
       "issue": 49,
       "title": "Pages for fuel",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #275",
       "also": [
-        "no free place for its next run for a review",
-        "no free place for its next run for a review",
+        "next: examiner starts for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,275,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T13:59:29.108Z"
+      "state": "[\"running\",null,null,275,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T14:00:49.975Z"
     },
     {
       "repo": "volan",
@@ -333,7 +332,7 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T13:11:16.642Z"
@@ -343,7 +342,7 @@
       "issue": 139,
       "title": "Decide how events travel on the free server",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T13:11:16.642Z"
@@ -363,7 +362,7 @@
       "issue": 196,
       "title": "No address of a blocked person in the log of Keycloak",
       "kind": "no-free-place",
-      "reason": "no free place: 4 tickets are in work, as many as agents may work",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T13:04:12.156Z"
@@ -422,25 +421,21 @@
       "repo": "volan",
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #276",
-      "also": [
-        "PR #276 is being changed"
-      ],
-      "state": "[\"running\",null,null,276,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T13:46:38.525Z"
+      "kind": "pr",
+      "reason": "PR #276 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,276,null,null,null,null,null]",
+      "since": "2026-12-31T14:00:49.975Z"
     },
     {
       "repo": "volan",
       "issue": 248,
       "title": "One analysis by SonarQube for the whole repository, with coverage",
-      "kind": "running",
-      "reason": "running: examiner on PR #274",
-      "also": [
-        "PR #274 is being changed"
-      ],
-      "state": "[\"running\",null,null,274,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T13:54:20.260Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for requested changes",
+      "also": [],
+      "state": "[\"no-free-place\",null,null,274,null,null,null,null,null]",
+      "since": "2026-12-31T14:00:49.975Z"
     },
     {
       "repo": "volan",
