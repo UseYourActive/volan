@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T20:32:43.183Z",
+  "at": "2026-12-31T20:33:28.488Z",
   "limit": null,
   "tickets": [
     {
@@ -36,11 +36,13 @@
       "repo": "volan",
       "issue": 51,
       "title": "Pages for expenses and the service history",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,398,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T20:32:43.183Z"
+      "kind": "running",
+      "reason": "running: designer on PR #398",
+      "also": [
+        "PR #398 is being changed"
+      ],
+      "state": "[\"running\",null,null,398,null,null,null,\"designer\",null]",
+      "since": "2026-12-31T20:33:28.488Z"
     },
     {
       "repo": "volan",
