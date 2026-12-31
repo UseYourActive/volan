@@ -44,6 +44,7 @@ paths:
         '400': { $ref: '#/components/responses/Problem' }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
     post:
       tags: [Cars]
       operationId: addCar
@@ -73,6 +74,7 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/cars/{carId}:
     parameters:
       - name: carId
@@ -92,6 +94,7 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoCar' }
+        '503': { $ref: '#/components/responses/Problem' }
     put:
       tags: [Cars]
       operationId: changeCar
@@ -117,6 +120,7 @@ paths:
           content:
             application/problem+json:
               schema: { $ref: '#/components/schemas/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/cars/{carId}/archive:
     parameters:
       - name: carId
@@ -137,6 +141,7 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoCar' }
+        '503': { $ref: '#/components/responses/Problem' }
     delete:
       tags: [Cars]
       operationId: restoreCar
@@ -148,6 +153,7 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoCar' }
+        '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/cars/{carId}/fills:
     parameters:
       - name: carId
@@ -177,6 +183,7 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoCar' }
+        '503': { $ref: '#/components/responses/Problem' }
     post:
       tags: [Fills]
       operationId: addFill
@@ -212,6 +219,7 @@ paths:
             application/problem+json:
               schema: { $ref: '#/components/schemas/Problem' }
         '422': { $ref: '#/components/responses/FillRefused' }
+        '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/cars/{carId}/fills/{fillId}:
     parameters:
       - name: carId
@@ -244,6 +252,7 @@ paths:
         '404': { $ref: '#/components/responses/NoFill' }
         '409': { $ref: '#/components/responses/ArchivedCar' }
         '422': { $ref: '#/components/responses/FillRefused' }
+        '503': { $ref: '#/components/responses/Problem' }
     delete:
       tags: [Fills]
       operationId: deleteFill
@@ -256,6 +265,7 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoFill' }
         '409': { $ref: '#/components/responses/ArchivedCar' }
+        '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/cars/{carId}/papers:
     parameters:
       - name: carId
@@ -285,6 +295,7 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoCar' }
+        '503': { $ref: '#/components/responses/Problem' }
     post:
       tags: [Papers]
       operationId: addPaper
@@ -321,6 +332,7 @@ paths:
             application/problem+json:
               schema: { $ref: '#/components/schemas/Problem' }
         '422': { $ref: '#/components/responses/PaperRefused' }
+        '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/cars/{carId}/papers/{paperId}:
     parameters:
       - name: carId
@@ -353,6 +365,7 @@ paths:
         '404': { $ref: '#/components/responses/NoPaper' }
         '409': { $ref: '#/components/responses/ArchivedCar' }
         '422': { $ref: '#/components/responses/PaperRefused' }
+        '503': { $ref: '#/components/responses/Problem' }
     delete:
       tags: [Papers]
       operationId: deletePaper
@@ -365,6 +378,7 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoPaper' }
         '409': { $ref: '#/components/responses/ArchivedCar' }
+        '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/cars/{carId}/paper-proposal:
     parameters:
       - name: carId
@@ -420,6 +434,7 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoCar' }
+        '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/insurers:
     get:
       tags: [Insurers]
@@ -438,6 +453,7 @@ paths:
               schema: { $ref: '#/components/schemas/InsurerList' }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/cars/{carId}/expenses:
     parameters:
       - name: carId
@@ -471,6 +487,7 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoCar' }
+        '503': { $ref: '#/components/responses/Problem' }
     post:
       tags: [Expenses]
       operationId: addExpense
@@ -505,6 +522,7 @@ paths:
           content:
             application/problem+json:
               schema: { $ref: '#/components/schemas/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/cars/{carId}/expenses/{expenseId}:
     parameters:
       - name: carId
@@ -536,6 +554,7 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoExpense' }
         '409': { $ref: '#/components/responses/ArchivedCar' }
+        '503': { $ref: '#/components/responses/Problem' }
     delete:
       tags: [Expenses]
       operationId: deleteExpense
@@ -547,6 +566,7 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoExpense' }
         '409': { $ref: '#/components/responses/ArchivedCar' }
+        '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/cars/{carId}/costs:
     parameters:
       - name: carId
@@ -581,6 +601,7 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoCar' }
+        '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/phones/{phoneId}:
     parameters:
       - name: phoneId
@@ -608,6 +629,7 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoPhone' }
+        '503': { $ref: '#/components/responses/Problem' }
     delete:
       tags: [Phones]
       operationId: forgetPhone
@@ -618,6 +640,7 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoPhone' }
+        '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/alert-settings:
     get:
       tags: [AlertSettings]
@@ -631,6 +654,7 @@ paths:
               schema: { $ref: '#/components/schemas/AlertSettings' }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/makes:
     get:
       tags: [Makes]
@@ -647,6 +671,7 @@ paths:
               schema: { $ref: '#/components/schemas/MakeList' }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/makes/{makeKey}/models:
     parameters:
       - name: makeKey
@@ -675,6 +700,7 @@ paths:
           content:
             application/problem+json:
               schema: { $ref: '#/components/schemas/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
 components:
   headers:
     KeptForAnHour:
