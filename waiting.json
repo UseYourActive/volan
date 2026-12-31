@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T05:41:18.131Z",
+  "at": "2026-12-31T05:44:20.909Z",
   "limit": null,
   "tickets": [
     {
@@ -521,20 +521,20 @@
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
       "kind": "same-file",
-      "reason": "same file as PR #176: `.github/workflows/build-garage.yml`",
+      "reason": "same file as PR #157: `agents/settings.json`",
       "also": [],
-      "state": "[\"same-file\",null,\".github/workflows/build-garage.yml\",176,null,null,null,null,null]",
-      "since": "2026-12-31T05:21:20.804Z"
+      "state": "[\"same-file\",null,\"agents/settings.json\",157,null,null,null,null,null]",
+      "since": "2026-12-31T05:44:20.909Z"
     },
     {
       "repo": "volan",
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "same-file",
-      "reason": "same file as PR #176: `tools/checks/checks.test.mjs`",
+      "reason": "same file as PR #157: `agents/settings.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/checks/checks.test.mjs\",176,null,null,null,null,null]",
-      "since": "2026-12-31T05:21:20.804Z"
+      "state": "[\"same-file\",null,\"agents/settings.json\",157,null,null,null,null,null]",
+      "since": "2026-12-31T05:44:20.909Z"
     },
     {
       "repo": "volan",
@@ -550,11 +550,11 @@
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "same-file",
-      "reason": "same file as PR #176: `.github/workflows/weekly-garage.yml`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\".github/workflows/weekly-garage.yml\",176,null,null,null,null,null]",
-      "since": "2026-12-31T05:21:20.804Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T05:44:20.909Z"
     },
     {
       "repo": "volan",
@@ -580,11 +580,11 @@
       "repo": "volan",
       "issue": 146,
       "title": "Only the job that needs everything saves the Maven cache",
-      "kind": "pr",
-      "reason": "PR #176 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,176,null,null,null,null,null]",
-      "since": "2026-12-31T05:40:19.600Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T05:44:20.909Z"
     },
     {
       "repo": "volan",
@@ -650,11 +650,11 @@
       "repo": "volan",
       "issue": 178,
       "title": "The tests of commons-flags notice at least 80 of 100 mistakes",
-      "kind": "same-file",
-      "reason": "same file as PR #176: `.github/workflows/weekly-commons.yml`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\".github/workflows/weekly-commons.yml\",176,null,null,null,null,null]",
-      "since": "2026-12-31T05:39:04.449Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T05:44:20.909Z"
     }
   ]
 }
