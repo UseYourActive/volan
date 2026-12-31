@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T22:53:19.047Z",
+  "at": "2026-12-31T22:54:30.134Z",
   "limit": null,
   "tickets": [
     {
@@ -329,10 +329,10 @@
       "issue": 296,
       "title": "The kilometres of an inspection count for the cost per 100 km",
       "kind": "pr",
-      "reason": "PR #423 is approved and waits to be merged; 1 ticket waits for its files",
+      "reason": "PR #423 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,423,null,null,null,null,null]",
-      "since": "2026-12-31T22:53:19.047Z"
+      "state": "[\"pr\",\"checks\",null,423,null,null,null,null,null]",
+      "since": "2026-12-31T22:54:30.134Z"
     },
     {
       "repo": "volan",
@@ -834,13 +834,11 @@
       "repo": "volan",
       "issue": 412,
       "title": "Page: what ends next, over all cars",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #427",
-      "also": [
-        "PR #427 is being changed"
-      ],
-      "state": "[\"running\",null,null,427,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T22:39:54.473Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [],
+      "state": "[\"next\",null,null,427,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T22:54:30.134Z"
     },
     {
       "repo": "volan",
