@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-31T00:20:57.450Z",
+  "limit": null,
+  "tickets": [
+    {
+      "repo": "volan",
+      "issue": 7,
+      "title": "Idea: the garage, cars instead of orders",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
+      "also": [],
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T00:20:57.450Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 8,
+      "title": "Idea: the Android app",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T00:20:57.450Z"
+    }
+  ]
+}
