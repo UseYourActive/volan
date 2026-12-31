@@ -1,9 +1,10 @@
 import { inject, resource, type Signal } from '@angular/core';
 import { answer, Api, ApiProblem, type Car } from '../../core/api/api';
 
-const NOT_FOUND = 'CAR_NOT_FOUND';
+export const NO_CAR = 'CAR_NOT_FOUND';
 const ARCHIVED = 'CAR_ARCHIVED';
-const NUMBER_OF_A_CAR = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+const NUMBER = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+export const isNumberOfACar = (text: string): boolean => NUMBER.test(text);
 
 /**
  * The car whose number stands in the address. Another number throws the old answer away, also one that is still coming.
@@ -14,7 +15,7 @@ export function carInAddress(carId: Signal<string>) {
   return resource({
     params: () => carId(),
     loader: ({ params, abortSignal }) => {
-      if (!NUMBER_OF_A_CAR.test(params)) return Promise.reject(new ApiProblem(NOT_FOUND));
+      if (!isNumberOfACar(params)) return Promise.reject(new ApiProblem(NO_CAR));
       return answer(
         api.garage.GET('/garage/v1/cars/{carId}', { params: { path: { carId: params } }, signal: abortSignal }),
       );
@@ -31,4 +32,4 @@ export const bringBack = (api: Api, carId: string): Promise<unknown> =>
 export const isArchived = (error: unknown): boolean => error instanceof ApiProblem && error.code === ARCHIVED;
 
 /** Trying again does not help then. */
-export const doesNotExist = (error: unknown): boolean => error instanceof ApiProblem && error.code === NOT_FOUND;
+export const doesNotExist = (error: unknown): boolean => error instanceof ApiProblem && error.code === NO_CAR;

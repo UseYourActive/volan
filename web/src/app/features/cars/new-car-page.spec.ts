@@ -93,7 +93,7 @@ describe('NewCarPage', () => {
     expect(keys[0]).toBeTruthy();
     expect(keys[1]).toBe(keys[0]);
     expect(keys[2]).not.toBe(keys[0]);
-    expect(page.textContent).toContain('This car was already sent with other details.');
+    expect(page.textContent).toContain('This was already sent with other details.');
     expect([name.value, plate.value]).toEqual(['Family car', 'TEST 001']);
   });
 

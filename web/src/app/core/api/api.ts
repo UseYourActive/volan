@@ -6,6 +6,9 @@ import { SignIn } from '../sign-in/sign-in';
 export type Car = components['schemas']['Car'];
 export type CarDetails = components['schemas']['CarDetails'];
 export type Fuel = components['schemas']['Fuel'];
+export type Paper = components['schemas']['Paper'];
+export type PaperDetails = components['schemas']['PaperDetails'];
+export type PaperKind = components['schemas']['PaperKind'];
 type Problem = components['schemas']['Problem'];
 
 const PATIENCE = 15_000;

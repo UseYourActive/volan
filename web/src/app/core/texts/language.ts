@@ -6,6 +6,8 @@ export const LANGUAGES = { en, bg } satisfies Record<string, Texts>;
 export type LanguageCode = keyof typeof LANGUAGES;
 const KEPT = 'language';
 const CURRENCY = 'EUR';
+/** How dates and amounts are written: day before month, as in the countries where the cars are. */
+const WRITTEN = { en: 'en-GB', bg: 'bg' } satisfies Record<LanguageCode, string>;
 
 const isLanguage = (code: string | null | undefined): code is LanguageCode => !!code && Object.hasOwn(LANGUAGES, code);
 const codeOf = (wanted: readonly string[]): LanguageCode =>
@@ -32,11 +34,19 @@ export class Language {
   readonly texts = computed<Texts>(() => LANGUAGES[this.chosen()]);
   readonly all = Object.entries(LANGUAGES).map(([code, { name }]) => ({ code: code as LanguageCode, name }));
 
-  private readonly day = computed(
-    () => new Intl.DateTimeFormat(this.chosen(), { dateStyle: 'long', timeStyle: 'short' }),
+  private readonly written = computed(() => WRITTEN[this.chosen()]);
+  private readonly moments = computed(
+    () => new Intl.DateTimeFormat(this.written(), { dateStyle: 'long', timeStyle: 'short' }),
+  );
+  /** In UTC, because a day alone is read as its midnight there: in any other zone it could become the day before. */
+  private readonly days = computed(
+    () => new Intl.DateTimeFormat(this.written(), { dateStyle: 'long', timeZone: 'UTC' }),
   );
   private readonly amount = computed(
-    () => new Intl.NumberFormat(this.chosen(), { style: 'currency', currency: CURRENCY }),
+    () => new Intl.NumberFormat(this.written(), { style: 'currency', currency: CURRENCY }),
+  );
+  private readonly typed = computed(
+    () => new Intl.NumberFormat(this.written(), { minimumFractionDigits: 2, useGrouping: false }),
   );
 
   constructor() {
@@ -52,10 +62,20 @@ export class Language {
   }
 
   date(moment: string): string {
-    return this.day().format(new Date(moment));
+    return this.moments().format(new Date(moment));
+  }
+
+  /** A day without a time, such as 2027-03-31. It is the same day in every time zone. */
+  day(day: string): string {
+    return this.days().format(new Date(day));
   }
 
   money(cents: number): string {
     return this.amount().format(cents / 100);
+  }
+
+  /** An amount as somebody types it into a field, without the currency. */
+  moneyToType(cents: number): string {
+    return this.typed().format(cents / 100);
   }
 }

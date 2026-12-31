@@ -28,6 +28,7 @@
   } @else if (!car.value().archivedAt) {
     <p>{{ t().car.onlyName }}</p>
   }
+  <app-papers-section [carId]="car.value().carId" [archived]="!!car.value().archivedAt" />
   @if (problem()) {
     <app-problem [error]="problem()" />
   }
