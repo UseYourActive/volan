@@ -1,12 +1,13 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { InMemoryWebStorage, User, UserManager, WebStorageStateStore } from 'oidc-client-ts';
+import { InMemoryWebStorage, type SigninRedirectArgs, User, UserManager, WebStorageStateStore } from 'oidc-client-ts';
 import { SETTINGS } from '../settings';
 
 /** Says that this tab was signed in before a reload. It holds no key, only the fact. */
 const WAS_SIGNED_IN = 'was-signed-in';
 const BACK = 'signed-in';
 
-export type SignInState = 'signed-out' | 'signed-in' | 'failed' | 'expired';
+/** `refused`: the sign-in knows who it is, but this account is not invited. `failed`: anything else went wrong. */
+export type SignInState = 'signed-out' | 'signed-in' | 'failed' | 'refused' | 'expired';
 
 /**
  * Signing in with OpenID Connect (code with PKCE). The tokens live only in the memory of the page: a script that gets in
@@ -15,11 +16,14 @@ export type SignInState = 'signed-out' | 'signed-in' | 'failed' | 'expired';
 @Injectable({ providedIn: 'root' })
 export class SignIn {
   private readonly base = document.baseURI;
+  private readonly settings = inject(SETTINGS).signIn;
   private readonly manager = this.make();
   private user: User | null = null;
 
   readonly state = signal<SignInState>('signed-out');
   readonly name = signal('');
+  /** The way to the sign-in is being opened, which takes a while when it answers slowly. */
+  readonly leaving = signal(false);
 
   token(): string | null {
     return this.user && !this.user.expired ? this.user.access_token : null;
@@ -34,23 +38,27 @@ export class SignIn {
         history.replaceState(null, '', typeof user.state === 'string' ? user.state : this.base);
         this.accept(user);
       } else if (sessionStorage.getItem(WAS_SIGNED_IN)) {
+        const shownAgain = this.shownAgain(); // before leaving: signinRedirect itself ends only when the page is shown again
         await this.signIn(here);
-        await new Promise(() => undefined); // the browser is leaving; showing something now would only flicker
+        // The browser is leaving; showing a page now would only flicker. After a fault nobody leaves, and the page says it
+        if (this.state() !== 'failed') await shownAgain;
       }
     } catch {
-      if (location.href.startsWith(this.base + BACK)) history.replaceState(null, '', this.base);
-      this.state.set('failed');
+      sessionStorage.removeItem(WAS_SIGNED_IN); // a reload shows the page again and does not leave by itself
+      const refused = new URLSearchParams(location.search).get('error') === 'access_denied';
+      history.replaceState(null, '', this.base);
+      this.state.set(refused ? 'refused' : 'failed');
     }
   }
 
   /** Leaves the page. Afterwards the person is back at the same place. */
-  async signIn(to = location.pathname + location.search): Promise<void> {
-    sessionStorage.removeItem(WAS_SIGNED_IN); // set again when it worked, so that a refusal does not go round in circles
-    try {
-      await this.manager.signinRedirect({ state: to });
-    } catch {
-      this.state.set('failed');
-    }
+  signIn(to = location.pathname + location.search): Promise<void> {
+    return this.leave({ state: to });
+  }
+
+  /** As `signIn`, but asks which account: otherwise the one that was refused would be taken again without a question. */
+  chooseAnother(): Promise<void> {
+    return this.leave({ state: location.pathname + location.search, prompt: 'select_account' });
   }
 
   async signOut(): Promise<void> {
@@ -65,6 +73,35 @@ export class SignIn {
   /** The server no longer accepts the token. */
   expire(): void {
     if (this.user) this.forget('expired');
+  }
+
+  private async leave(ask: SigninRedirectArgs): Promise<void> {
+    if (this.leaving()) return;
+    const { provider } = this.settings;
+    this.leaving.set(true);
+    sessionStorage.removeItem(WAS_SIGNED_IN); // set again when it worked, so that a refusal does not go round in circles
+    try {
+      await this.manager.signinRedirect({
+        ...ask,
+        ...(provider ? { extraQueryParams: { kc_idp_hint: provider } } : {}),
+      });
+    } catch {
+      this.state.set('failed');
+    } finally {
+      this.leaving.set(false); // it failed, or the person came back with the button of the browser
+    }
+  }
+
+  /** Ends only when the browser brings this page back as it was left, for example with its button "back". */
+  private shownAgain(): Promise<void> {
+    return new Promise((done) => {
+      const shown = ({ persisted }: PageTransitionEvent) => {
+        if (!persisted) return; // the first time it is shown
+        removeEventListener('pageshow', shown);
+        done();
+      };
+      addEventListener('pageshow', shown);
+    });
   }
 
   private accept(user: User): void {
@@ -82,7 +119,7 @@ export class SignIn {
   }
 
   private make(): UserManager {
-    const { authority, clientId, metadata } = inject(SETTINGS).signIn;
+    const { authority, clientId, metadata } = this.settings;
     const manager = new UserManager({
       authority,
       client_id: clientId,
@@ -94,6 +131,7 @@ export class SignIn {
       stateStore: new WebStorageStateStore({ store: sessionStorage }),
       automaticSilentRenew: true,
       monitorSession: false,
+      requestTimeoutInSeconds: 15, // as for the services; without it a silent sign-in is waited for without an end
     });
     manager.events.addUserLoaded((user) => this.accept(user));
     manager.events.addAccessTokenExpired(() => this.expire());

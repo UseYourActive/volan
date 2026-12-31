@@ -2,15 +2,22 @@
 export const en = {
   name: 'English',
   doesNotStart: 'The page cannot start. Please load it again in a few minutes.',
+  starting: 'The page is loading',
   app: {
     name: 'volan',
     skip: 'To the content',
     menu: 'Main menu',
     language: 'Language',
     signIn: 'Sign in',
+    signInWith: { google: 'Sign in with Google' },
+    chooseAnother: 'Choose another account',
+    openingSignIn: 'Opening the sign-in',
     signOut: 'Sign out',
     welcome: 'Welcome',
     pleaseSignIn: 'Sign in to see and place orders.',
+    onlyInvited: 'Volan is for invited people.',
+    signInRefused:
+      'This account is not invited. Choose another account, or ask the person who runs Volan to invite you.',
     signInFailed: 'Signing in did not work. Please try it again.',
     signInExpired: 'You were signed out because the time was over. Sign in to go on.',
     notFound: 'There is no such page',

@@ -22,7 +22,33 @@
     <router-outlet />
   } @else {
     <h1>{{ t().app.welcome }}</h1>
+    @if (signIn.state() === 'signed-out') {
+      <p>{{ t().app.onlyInvited }}</p>
+    }
     <p role="status">{{ why() }}</p>
-    <button matButton="filled" type="button" (click)="signIn.signIn()">{{ t().app.signIn }}</button>
+    @if (signIn.state() === 'refused') {
+      <button
+        matButton="filled"
+        type="button"
+        [disabled]="signIn.leaving()"
+        disabledInteractive
+        (click)="signIn.chooseAnother()"
+      >
+        {{ t().app.chooseAnother }}
+      </button>
+    } @else {
+      <button
+        matButton="filled"
+        type="button"
+        [disabled]="signIn.leaving()"
+        disabledInteractive
+        (click)="signIn.signIn()"
+      >
+        {{ signInText() }}
+      </button>
+    }
+    @if (signIn.leaving()) {
+      <app-loading class="opening" [text]="t().app.openingSignIn" />
+    }
   }
 </main>

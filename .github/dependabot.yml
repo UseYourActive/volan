@@ -32,6 +32,12 @@ updates: # an update we refuse goes into "ignore" here and, with its reason, int
       # From 1.10 on its authors ask that agents do not use it, and agents build this repository.
       - dependency-name: 'net.jqwik:jqwik'
         versions: ['>=1.10']
+      # jOOQ must be the version quarkus-jooq was built with, and quarkus-jooq 2.2.0 is paired with jOOQ 3.20.3.
+      - dependency-name: 'org.jooq:*'
+        versions: ['>=3.21']
+      # We use only long-term versions of Quarkus, 4.0 is not one, and quarkus-jooq 2.2.0, which all queries need, is not proven to work with Quarkus 4.
+      - dependency-name: 'io.quarkus.platform:*'
+        versions: ['>=4']
   - package-ecosystem: docker
     directories: [/services/garage/app, /services/garage/db-migration, /web]
     schedule: { interval: weekly, day: monday }

@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { UserManager } from 'oidc-client-ts';
 import { surroundings } from '../../../testing/server';
+import { type Provider, SETTINGS } from '../settings';
 import { SignIn } from './sign-in';
 
 /** The real sign-in is tried in the browser tests; here it is about what happens around it. */
@@ -47,11 +48,117 @@ describe('SignIn', () => {
     expect(sessionStorage.getItem('was-signed-in')).toBeNull();
   });
 
+  it.each([
+    ['access_denied', 'refused'],
+    ['server_error', 'failed'],
+    ['login_required', 'failed'],
+  ])('%s at the return is told as %s, and no reload leaves the page by itself', async (error, state) => {
+    const leaves = vi.spyOn(UserManager.prototype, 'signinRedirect').mockResolvedValue();
+    sessionStorage.setItem('was-signed-in', 'yes');
+    at(`/signed-in?error=${error}`);
+    const signIn = TestBed.inject(SignIn);
+    await signIn.start();
+    expect(signIn.state()).toBe(state);
+    expect(location.pathname + location.search).toBe('/');
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [surroundings] });
+    const afterReload = TestBed.inject(SignIn);
+    await afterReload.start();
+    expect(afterReload.state()).toBe('signed-out');
+    expect(leaves).not.toHaveBeenCalled();
+  });
+
+  describe('leads', () => {
+    const leaves = (provider?: Provider) => {
+      const settings = { signIn: { authority: 'http://login', clientId: 'web', ...(provider ? { provider } : {}) } };
+      TestBed.overrideProvider(SETTINGS, { useValue: settings });
+      return vi.spyOn(UserManager.prototype, 'signinRedirect').mockResolvedValue();
+    };
+
+    it('straight to the provider when there is one', async () => {
+      const asked = leaves('google');
+      await TestBed.inject(SignIn).signIn('/orders');
+      expect(asked).toHaveBeenCalledExactlyOnceWith({ state: '/orders', extraQueryParams: { kc_idp_hint: 'google' } });
+    });
+
+    it('to the sign-in itself without a provider', async () => {
+      const asked = leaves();
+      await TestBed.inject(SignIn).signIn('/orders');
+      expect(asked).toHaveBeenCalledExactlyOnceWith({ state: '/orders' });
+    });
+
+    it('to the choice of an account when another one is wanted', async () => {
+      const asked = leaves('google');
+      await TestBed.inject(SignIn).chooseAnother();
+      expect(asked).toHaveBeenCalledExactlyOnceWith({
+        state: '/',
+        prompt: 'select_account',
+        extraQueryParams: { kc_idp_hint: 'google' },
+      });
+    });
+  });
+
   it('a sign-in that does not answer is said', async () => {
     vi.spyOn(UserManager.prototype, 'signinRedirect').mockRejectedValue(new Error('away'));
     const signIn = TestBed.inject(SignIn);
     await signIn.signIn();
     expect(signIn.state()).toBe('failed');
+  });
+
+  it('a reload while the sign-in does not answer goes on to the page, and says it', async () => {
+    vi.spyOn(UserManager.prototype, 'signinRedirect').mockRejectedValue(new Error('away'));
+    sessionStorage.setItem('was-signed-in', 'yes');
+    at('/orders/new');
+    const signIn = TestBed.inject(SignIn);
+    await signIn.start();
+    expect(signIn.state()).toBe('failed');
+    expect(location.pathname).toBe('/orders/new');
+  });
+
+  it('a reload that leaves shows no page, until the browser brings it back', async () => {
+    vi.spyOn(UserManager.prototype, 'signinRedirect').mockResolvedValue();
+    sessionStorage.setItem('was-signed-in', 'yes');
+    const signIn = TestBed.inject(SignIn);
+    let shown = false;
+    const start = signIn.start().then(() => (shown = true));
+    const turn = () => new Promise((done) => setTimeout(done));
+    await turn();
+    dispatchEvent(new PageTransitionEvent('pageshow', { persisted: false }));
+    await turn();
+    expect(shown).toBe(false);
+    dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+    await start;
+    expect(signIn.state()).toBe('signed-out');
+  });
+
+  it('a reload that leaves shows the page when the browser brings it back, also when that ends the leaving', async () => {
+    // As the real one: it ends with the same event that says that the page is shown again
+    const leaves = vi
+      .spyOn(UserManager.prototype, 'signinRedirect')
+      .mockImplementation(() => new Promise((done) => addEventListener('pageshow', () => done(), { once: true })));
+    sessionStorage.setItem('was-signed-in', 'yes');
+    const signIn = TestBed.inject(SignIn);
+    const start = signIn.start();
+    await vi.waitFor(() => expect(leaves).toHaveBeenCalledOnce());
+    dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+    await start;
+    expect([signIn.leaving(), signIn.state()]).toEqual([false, 'signed-out']);
+  });
+
+  it('is leaving until it failed, and a second press asks nothing more', async () => {
+    let fail: (reason: Error) => void = () => undefined;
+    const asked = vi
+      .spyOn(UserManager.prototype, 'signinRedirect')
+      .mockReturnValue(new Promise((_, reject) => (fail = reject)));
+    const signIn = TestBed.inject(SignIn);
+    const first = signIn.signIn();
+    expect(signIn.leaving()).toBe(true);
+    await signIn.signIn();
+    expect(asked).toHaveBeenCalledOnce();
+    fail(new Error('away'));
+    await first;
+    expect([signIn.leaving(), signIn.state()]).toEqual([false, 'failed']);
   });
 
   it('gives no token that has ended, and forgets everything when the server refuses it', async () => {
