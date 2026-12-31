@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T06:28:34.374Z",
+  "at": "2026-12-31T06:30:27.960Z",
   "limit": null,
   "tickets": [
     {
@@ -7,22 +7,20 @@
       "issue": 31,
       "title": "Archive a car and bring it back",
       "kind": "pr",
-      "reason": "PR #182 is approved and waits to be merged; 5 tickets wait for its files",
+      "reason": "PR #182 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,182,null,null,null,null,null]",
-      "since": "2026-12-31T06:28:34.374Z"
+      "state": "[\"pr\",\"checks\",null,182,null,null,null,null,null]",
+      "since": "2026-12-31T06:30:27.960Z"
     },
     {
       "repo": "volan",
       "issue": 32,
       "title": "Made-up cars in the test data generator",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #186",
-      "also": [
-        "PR #186 is being changed"
-      ],
-      "state": "[\"running\",null,null,186,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T06:27:27.250Z"
+      "kind": "next",
+      "reason": "next: backend-developer starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,186,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T06:30:27.960Z"
     },
     {
       "repo": "volan",
@@ -438,11 +436,11 @@
       "repo": "volan",
       "issue": 86,
       "title": "Each release brings the signed app",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to start",
+      "kind": "running",
+      "reason": "running: platform-engineer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T06:28:34.374Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T06:30:27.960Z"
     },
     {
       "repo": "volan",
@@ -600,11 +598,11 @@
       "repo": "volan",
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
-      "kind": "same-file",
-      "reason": "same file as ticket #66: `android/AGENTS.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"android/AGENTS.md\",null,66,null,null,null,null]",
-      "since": "2026-12-31T06:28:34.374Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T06:30:27.960Z"
     },
     {
       "repo": "volan",
