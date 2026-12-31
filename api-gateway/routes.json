@@ -10,6 +10,8 @@
     { "name": "cars", "service": "garage", "methods": ["GET", "POST"], "path": "/garage/v1/cars" },
     { "name": "car", "service": "garage", "methods": ["GET", "PUT"], "path": "/garage/v1/cars/{carId}" },
     { "name": "car-archive", "service": "garage", "methods": ["PUT", "DELETE"], "path": "/garage/v1/cars/{carId}/archive" },
+    { "name": "car-fills", "service": "garage", "methods": ["GET", "POST"], "path": "/garage/v1/cars/{carId}/fills" },
+    { "name": "car-fill", "service": "garage", "methods": ["PUT", "DELETE"], "path": "/garage/v1/cars/{carId}/fills/{fillId}" },
     { "name": "phone", "service": "garage", "methods": ["PUT", "DELETE"], "path": "/garage/v1/phones/{phoneId}" },
     { "name": "alert-settings", "service": "garage", "methods": ["GET"], "path": "/garage/v1/alert-settings" }
   ]
