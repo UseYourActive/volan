@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T21:25:49.932Z",
+  "at": "2026-12-31T21:26:44.857Z",
   "limit": null,
   "tickets": [
     {
@@ -300,11 +300,13 @@
       "repo": "volan",
       "issue": 244,
       "title": "Stay signed in when the access token ends, also after the page slept",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to solve a merge conflict",
-      "also": [],
-      "state": "[\"next\",null,null,386,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T21:25:49.932Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #386",
+      "also": [
+        "PR #386 is being changed"
+      ],
+      "state": "[\"running\",null,null,386,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T21:26:44.857Z"
     },
     {
       "repo": "volan",
@@ -370,11 +372,13 @@
       "repo": "volan",
       "issue": 299,
       "title": "A menu at the side or at the bottom, and a page for signing in, in the new look",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to solve a merge conflict",
-      "also": [],
-      "state": "[\"next\",null,null,404,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T21:25:49.932Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #404",
+      "also": [
+        "PR #404 is being changed"
+      ],
+      "state": "[\"running\",null,null,404,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T21:26:44.857Z"
     },
     {
       "repo": "volan",
@@ -882,11 +886,11 @@
       "repo": "volan",
       "issue": 419,
       "title": "Reading a CSV file skips separators it does not have, so the test with 5 MB of quotes is reliable",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #420 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T21:23:33.514Z"
+      "state": "[\"pr\",\"checks\",null,420,null,null,null,null,null]",
+      "since": "2026-12-31T21:26:44.857Z"
     }
   ]
 }
