@@ -1,26 +1,16 @@
 {
-  "at": "2026-12-31T07:12:23.553Z",
+  "at": "2026-12-31T07:13:08.658Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
-      "issue": 32,
-      "title": "Made-up cars in the test data generator",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T07:12:23.553Z"
-    },
-    {
-      "repo": "volan",
       "issue": 33,
       "title": "Test the running service with cars",
-      "kind": "waits-for",
-      "reason": "waits for ticket #32",
+      "kind": "same-file",
+      "reason": "same file as PR #192: `services/garage/docs/requirements.md`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[32],null,null,null]",
-      "since": "2026-12-31T06:38:28.340Z"
+      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",192,null,null,null,null,null]",
+      "since": "2026-12-31T07:13:08.658Z"
     },
     {
       "repo": "volan",
@@ -488,11 +478,11 @@
       "repo": "volan",
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #66: `.github/workflows/build-web.yml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T07:05:46.972Z"
+      "state": "[\"same-file\",null,\".github/workflows/build-web.yml\",null,66,null,null,null,null]",
+      "since": "2026-12-31T07:13:08.658Z"
     },
     {
       "repo": "volan",
@@ -508,21 +498,21 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #125: `agents/held-updates.json`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T07:05:46.972Z"
+      "state": "[\"same-file\",null,\"agents/held-updates.json\",null,125,null,null,null,null]",
+      "since": "2026-12-31T07:13:08.658Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #33: `services/garage/load-test/src/test/java/com/volan/garage/load/OrderLoadTest.java`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T07:05:46.972Z"
+      "state": "[\"same-file\",null,\"services/garage/load-test/src/test/java/com/volan/garage/load/OrderLoadTest.java\",null,33,null,null,null,null]",
+      "since": "2026-12-31T07:13:08.658Z"
     },
     {
       "repo": "volan",
@@ -548,13 +538,11 @@
       "repo": "volan",
       "issue": 152,
       "title": "A script gives a realm that is there new values for Google, and loses nobody",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #190",
-      "also": [
-        "PR #190 is being changed"
-      ],
-      "state": "[\"running\",null,null,190,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T07:10:44.117Z"
+      "kind": "pr",
+      "reason": "PR #190 is approved and waits to be merged; 1 ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,190,null,null,null,null,null]",
+      "since": "2026-12-31T07:13:08.658Z"
     },
     {
       "repo": "volan",
@@ -580,11 +568,11 @@
       "repo": "volan",
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #66: `android/AGENTS.md`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T07:05:46.972Z"
+      "state": "[\"same-file\",null,\"android/AGENTS.md\",null,66,null,null,null,null]",
+      "since": "2026-12-31T07:13:08.658Z"
     },
     {
       "repo": "volan",
