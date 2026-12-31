@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:25:01.427Z",
+  "at": "2026-12-31T02:25:45.765Z",
   "limit": null,
   "tickets": [
     {
@@ -96,14 +96,14 @@
       "repo": "volan",
       "issue": 39,
       "title": "Only invited people get in",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #126",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,126,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T02:25:01.427Z"
+      "state": "[\"running\",null,null,126,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T02:25:45.765Z"
     },
     {
       "repo": "volan",
