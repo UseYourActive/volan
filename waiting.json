@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T19:58:39.232Z",
+  "at": "2026-12-31T19:59:22.695Z",
   "limit": null,
   "tickets": [
     {
@@ -360,33 +360,23 @@
     },
     {
       "repo": "volan",
-      "issue": 293,
-      "title": "The service proposes the days and the price of a paper from the rules in force",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T19:58:39.232Z"
-    },
-    {
-      "repo": "volan",
       "issue": 294,
       "title": "Forms of their own for vignette and inspection",
-      "kind": "waits-for",
-      "reason": "waits for ticket #293",
+      "kind": "same-file",
+      "reason": "same file as PR #398: `web/localdeployment/stand-ins/garage.mjs`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[293],null,null,null]",
-      "since": "2026-12-31T19:18:23.089Z"
+      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",398,null,null,null,null,null]",
+      "since": "2026-12-31T19:59:22.695Z"
     },
     {
       "repo": "volan",
       "issue": 295,
       "title": "Forms of their own for insurance and tax, with their parts",
       "kind": "waits-for",
-      "reason": "waits for ticket #292, #293, #294",
+      "reason": "waits for ticket #292, #294",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[292,293,294],null,null,null]",
-      "since": "2026-12-31T19:18:23.089Z"
+      "state": "[\"waits-for\",null,null,null,null,[292,294],null,null,null]",
+      "since": "2026-12-31T19:59:22.695Z"
     },
     {
       "repo": "volan",
@@ -872,16 +862,6 @@
     },
     {
       "repo": "volan",
-      "issue": 399,
-      "title": "After a reload, \"back\" leads to the page before and not to the same page again",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T19:53:07.919Z"
-    },
-    {
-      "repo": "volan",
       "issue": 400,
       "title": "Signing out of the app ends its lasting session at Keycloak",
       "kind": "idea",
@@ -889,6 +869,16 @@
       "also": [],
       "state": "[\"idea\",null,null,null,null,null,null,null,null]",
       "since": "2026-12-31T19:52:25.145Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 402,
+      "title": "After a reload, one press of \"back\" leads to the page before",
+      "kind": "waits-for",
+      "reason": "waits for ticket #244",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[244],null,null,null]",
+      "since": "2026-12-31T19:59:22.695Z"
     }
   ]
 }
