@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T21:40:21.820Z",
+  "at": "2026-12-31T21:41:51.371Z",
   "limit": null,
   "tickets": [
     {
@@ -886,13 +886,11 @@
       "repo": "volan",
       "issue": 419,
       "title": "Reading a CSV file skips separators it does not have, so the test with 5 MB of quotes is reliable",
-      "kind": "running",
-      "reason": "running: designer on PR #420",
-      "also": [
-        "PR #420 is being changed"
-      ],
-      "state": "[\"running\",null,null,420,null,null,null,\"designer\",null]",
-      "since": "2026-12-31T21:38:45.183Z"
+      "kind": "pr",
+      "reason": "PR #420 is approved and waits to be merged; no ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,420,null,null,null,null,null]",
+      "since": "2026-12-31T21:41:51.371Z"
     }
   ]
 }
