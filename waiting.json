@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:50:54.450Z",
+  "at": "2026-12-31T17:51:39.113Z",
   "limit": null,
   "tickets": [
     {
@@ -665,16 +665,6 @@
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T17:49:46.774Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 335,
-      "title": "May I drive in? Low-emission zones, first Sofia",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T17:44:55.023Z"
     },
     {
       "repo": "volan",
