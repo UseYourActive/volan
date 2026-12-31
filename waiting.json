@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:52:26.367Z",
+  "at": "2026-12-31T17:53:29.713Z",
   "limit": null,
   "tickets": [
     {
@@ -288,21 +288,21 @@
       "repo": "volan",
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #270: `tools/ci/changed-parts.mjs`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T17:52:26.367Z"
+      "state": "[\"same-file\",null,\"tools/ci/changed-parts.mjs\",null,270,null,null,null,null]",
+      "since": "2026-12-31T17:53:29.713Z"
     },
     {
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #55: `services/garage/assembly-kubernetes/base/deployment.yaml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T17:52:26.367Z"
+      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/base/deployment.yaml\",null,55,null,null,null,null]",
+      "since": "2026-12-31T17:53:29.713Z"
     },
     {
       "repo": "volan",
@@ -328,21 +328,21 @@
       "repo": "volan",
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #244: `web/e2e/frame.spec.ts`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T17:52:26.367Z"
+      "state": "[\"same-file\",null,\"web/e2e/frame.spec.ts\",null,244,null,null,null,null]",
+      "since": "2026-12-31T17:53:29.713Z"
     },
     {
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #55: `services/garage/app/pom.xml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T17:52:26.367Z"
+      "state": "[\"same-file\",null,\"services/garage/app/pom.xml\",null,55,null,null,null,null]",
+      "since": "2026-12-31T17:53:29.713Z"
     },
     {
       "repo": "volan",
@@ -598,13 +598,11 @@
       "repo": "volan",
       "issue": 324,
       "title": "A service gets a token from Keycloak that opens only the events",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #349",
-      "also": [
-        "PR #349 is approved and waits to be merged; 4 tickets wait for its files"
-      ],
-      "state": "[\"running\",null,null,349,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T17:43:41.955Z"
+      "kind": "pr",
+      "reason": "PR #349 is approved and waits to be merged; 4 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,349,null,null,null,null,null]",
+      "since": "2026-12-31T17:53:29.713Z"
     },
     {
       "repo": "volan",
@@ -640,31 +638,31 @@
       "repo": "volan",
       "issue": 328,
       "title": "Fix SonarQube rule javascript:S2970: Complete this assertion; 'expect' doesn't assert anything by itself.",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "next",
+      "reason": "next: backend-developer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T17:52:26.367Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T17:53:29.713Z"
     },
     {
       "repo": "volan",
       "issue": 329,
       "title": "Fix SonarQube rule javascript:S2189: 'toMerge' is not modified in this loop.",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T17:52:26.367Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T17:53:29.713Z"
     },
     {
       "repo": "volan",
       "issue": 330,
       "title": "Fix SonarQube rule jssecurity:S5131: Reflected XSS via unsanitized user input",
       "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T17:52:26.367Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T17:53:29.713Z"
     },
     {
       "repo": "volan",
@@ -700,11 +698,13 @@
       "repo": "volan",
       "issue": 341,
       "title": "The web client reads CSV files, with their days, numbers and leva",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,368,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T17:52:26.367Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #368",
+      "also": [
+        "PR #368 is being changed"
+      ],
+      "state": "[\"running\",null,null,368,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T17:53:29.713Z"
     },
     {
       "repo": "volan",
