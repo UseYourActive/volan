@@ -27,7 +27,7 @@ Everything on one page: what works today, what is being built, and what comes la
 | [The new look](design/README.md), with your own photo of the car | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | Make and model from lists, and a short form of its own for each paper | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | Reminders before a paper ends | [#1](https://github.com/UseYourActive/volan/issues/1) |
-| What the car costs in all and for each kilometre; the service can do it, the page follows | [#1](https://github.com/UseYourActive/volan/issues/1) |
+| What the car costs in all and for each kilometre, also from the kilometres of an inspection; the service can do it, the page follows | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | Photos and PDFs of papers and bills | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | The same in the Android app, readable without a connection, with alerts on the phone | [#2](https://github.com/UseYourActive/volan/issues/2) |
 | Take over fuel and expenses from a spreadsheet, CarDiary or Drivvo | [#99](https://github.com/UseYourActive/volan/issues/99) |
