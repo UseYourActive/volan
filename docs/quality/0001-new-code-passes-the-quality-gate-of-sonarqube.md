@@ -24,7 +24,7 @@ These are the limits of "Sonar way". The free plan allows no others. The builds 
 
 One analysis for each pull request and each change of `main`, with `sonar.qualitygate.wait=true`. What it looks at, and what it leaves out for which reason, stands in [`sonar-project.properties`](https://github.com/UseYourActive/volan/blob/main/sonar-project.properties).
 
-A run builds only the parts that changed. A part without a build has no coverage in that run, so it is left out of the coverage, and only of that. A pull request loses nothing: the code it changes is in a part that is built. On `main` the coverage of the whole repository therefore holds only the parts of the last run.
+A run builds only the parts that changed. A part without a build has no coverage in that run, so it is left out of the coverage, and only of that. A pull request loses nothing: the code it changes is in a part that is built. The one exception is `tools/site/`, which belongs to the documentation: without another change in `tools/` its tested lines are not counted. On `main` the coverage of the whole repository therefore holds only the parts of the last run.
 
 Scripts that are tried on a cluster, a phone or a cloud have no coverage; their folders stand in the same file.
 
