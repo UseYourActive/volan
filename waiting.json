@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T04:16:38.971Z",
+  "at": "2026-12-31T04:17:29.319Z",
   "limit": null,
   "tickets": [
     {
@@ -9,7 +9,7 @@
       "kind": "running",
       "reason": "running: ui-tester on PR #148",
       "also": [
-        "no free place for its next run for a review"
+        "next: designer starts for a review"
       ],
       "state": "[\"running\",null,null,148,null,null,null,\"ui-tester\",null]",
       "since": "2026-12-31T04:16:38.971Z"
