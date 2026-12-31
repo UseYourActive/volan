@@ -1,7 +1,7 @@
 {
   "background": {
-    "light": "#f7faf9",
-    "dark": "#101414"
+    "light": "#f5f5f2",
+    "dark": "#111315"
   },
   "error": {
     "light": "#ba1a1a",
@@ -12,20 +12,20 @@
     "dark": "#93000a"
   },
   "inverse-on-surface": {
-    "light": "#eff1f0",
-    "dark": "#2d3131"
+    "light": "#f5f5f2",
+    "dark": "#111315"
   },
   "inverse-primary": {
-    "light": "#00dddd",
-    "dark": "#006a6a"
+    "light": "#f5f5f2",
+    "dark": "#111315"
   },
   "inverse-surface": {
-    "light": "#2d3131",
-    "dark": "#e0e3e2"
+    "light": "#111315",
+    "dark": "#f2f0ec"
   },
   "on-background": {
-    "light": "#191c1c",
-    "dark": "#e0e3e2"
+    "light": "#111315",
+    "dark": "#f2f0ec"
   },
   "on-error": {
     "light": "#ffffff",
@@ -37,162 +37,162 @@
   },
   "on-primary": {
     "light": "#ffffff",
-    "dark": "#003737"
+    "dark": "#ffffff"
   },
   "on-primary-container": {
-    "light": "#004f4f",
-    "dark": "#00fbfb"
+    "light": "#111315",
+    "dark": "#f2f0ec"
   },
   "on-primary-fixed": {
-    "light": "#002020",
-    "dark": "#002020"
+    "light": "#111315",
+    "dark": "#111315"
   },
   "on-primary-fixed-variant": {
-    "light": "#004f4f",
-    "dark": "#004f4f"
+    "light": "#111315",
+    "dark": "#111315"
   },
   "on-secondary": {
-    "light": "#ffffff",
-    "dark": "#1b3534"
+    "light": "#f5f5f2",
+    "dark": "#111315"
   },
   "on-secondary-container": {
-    "light": "#324b4b",
-    "dark": "#cce8e7"
+    "light": "#111315",
+    "dark": "#f2f0ec"
   },
   "on-secondary-fixed": {
-    "light": "#051f1f",
-    "dark": "#051f1f"
+    "light": "#111315",
+    "dark": "#111315"
   },
   "on-secondary-fixed-variant": {
-    "light": "#324b4b",
-    "dark": "#324b4b"
+    "light": "#111315",
+    "dark": "#111315"
   },
   "on-surface": {
-    "light": "#191c1c",
-    "dark": "#e0e3e2"
+    "light": "#111315",
+    "dark": "#f2f0ec"
   },
   "on-surface-variant": {
-    "light": "#3f4948",
-    "dark": "#dae5e4"
+    "light": "#62666e",
+    "dark": "#a0a4ab"
   },
   "on-tertiary": {
-    "light": "#ffffff",
-    "dark": "#502400"
+    "light": "#f5f5f2",
+    "dark": "#111315"
   },
   "on-tertiary-container": {
-    "light": "#723600",
-    "dark": "#ffdcc7"
+    "light": "#111315",
+    "dark": "#f2f0ec"
   },
   "on-tertiary-fixed": {
-    "light": "#311300",
-    "dark": "#311300"
+    "light": "#111315",
+    "dark": "#111315"
   },
   "on-tertiary-fixed-variant": {
-    "light": "#723600",
-    "dark": "#723600"
+    "light": "#111315",
+    "dark": "#111315"
   },
   "outline": {
-    "light": "#6f7979",
-    "dark": "#889392"
+    "light": "#62666e",
+    "dark": "#a0a4ab"
   },
   "outline-variant": {
-    "light": "#bec9c8",
-    "dark": "#3f4948"
+    "light": "#d8d8d2",
+    "dark": "#33373d"
   },
   "primary": {
-    "light": "#006a6a",
-    "dark": "#00dddd"
+    "light": "#d93d1a",
+    "dark": "#d93d1a"
   },
   "primary-container": {
-    "light": "#00fbfb",
-    "dark": "#004f4f"
+    "light": "#eaeae5",
+    "dark": "#1a1d21"
   },
   "primary-fixed": {
-    "light": "#00fbfb",
-    "dark": "#00fbfb"
+    "light": "#eaeae5",
+    "dark": "#eaeae5"
   },
   "primary-fixed-dim": {
-    "light": "#00dddd",
-    "dark": "#00dddd"
+    "light": "#d8d8d2",
+    "dark": "#d8d8d2"
   },
   "scrim": {
     "light": "#000000",
     "dark": "#000000"
   },
   "secondary": {
-    "light": "#4a6363",
-    "dark": "#b0cccb"
+    "light": "#62666e",
+    "dark": "#a0a4ab"
   },
   "secondary-container": {
-    "light": "#cce8e7",
-    "dark": "#324b4b"
+    "light": "#d8d8d2",
+    "dark": "#33373d"
   },
   "secondary-fixed": {
-    "light": "#cce8e7",
-    "dark": "#cce8e7"
+    "light": "#eaeae5",
+    "dark": "#eaeae5"
   },
   "secondary-fixed-dim": {
-    "light": "#b0cccb",
-    "dark": "#b0cccb"
+    "light": "#d8d8d2",
+    "dark": "#d8d8d2"
   },
   "shadow": {
     "light": "#000000",
     "dark": "#000000"
   },
   "surface": {
-    "light": "#f7faf9",
-    "dark": "#101414"
+    "light": "#f5f5f2",
+    "dark": "#111315"
   },
   "surface-bright": {
-    "light": "#f7faf9",
-    "dark": "#363a39"
+    "light": "#f5f5f2",
+    "dark": "#111315"
   },
   "surface-container": {
-    "light": "#ebefed",
-    "dark": "#1c2020"
+    "light": "#eaeae5",
+    "dark": "#1a1d21"
   },
   "surface-container-high": {
-    "light": "#e6e9e7",
-    "dark": "#272b2a"
+    "light": "#eaeae5",
+    "dark": "#1a1d21"
   },
   "surface-container-highest": {
-    "light": "#e0e3e2",
-    "dark": "#313635"
+    "light": "#eaeae5",
+    "dark": "#1a1d21"
   },
   "surface-container-low": {
-    "light": "#f1f4f3",
-    "dark": "#191c1c"
+    "light": "#eaeae5",
+    "dark": "#1a1d21"
   },
   "surface-container-lowest": {
-    "light": "#ffffff",
-    "dark": "#0b0f0e"
+    "light": "#f5f5f2",
+    "dark": "#111315"
   },
   "surface-dim": {
-    "light": "#d7dbd9",
-    "dark": "#101414"
+    "light": "#eaeae5",
+    "dark": "#1a1d21"
   },
   "surface-tint": {
-    "light": "#006a6a",
-    "dark": "#00dddd"
+    "light": "#f5f5f2",
+    "dark": "#111315"
   },
   "surface-variant": {
-    "light": "#dae5e4",
-    "dark": "#3f4948"
+    "light": "#eaeae5",
+    "dark": "#1a1d21"
   },
   "tertiary": {
-    "light": "#964900",
-    "dark": "#ffb787"
+    "light": "#62666e",
+    "dark": "#a0a4ab"
   },
   "tertiary-container": {
-    "light": "#ffdcc7",
-    "dark": "#723600"
+    "light": "#d8d8d2",
+    "dark": "#33373d"
   },
   "tertiary-fixed": {
-    "light": "#ffdcc7",
-    "dark": "#ffdcc7"
+    "light": "#eaeae5",
+    "dark": "#eaeae5"
   },
   "tertiary-fixed-dim": {
-    "light": "#ffb787",
-    "dark": "#ffb787"
+    "light": "#d8d8d2",
+    "dark": "#d8d8d2"
   }
 }

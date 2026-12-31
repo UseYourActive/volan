@@ -5,7 +5,7 @@ import { createServer } from 'node:http';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { played } from './try.mjs';
-import { decide, giveValues, readerOf, valuesOf, wantedOf } from './values.mjs';
+import { appOf, decide, giveValues, readerOf, valuesOf, wantedOf } from './values.mjs';
 
 const realm = JSON.parse(readFileSync(new URL('../../sign-in/base/realm-volan.json', import.meta.url), 'utf8'));
 const env = {
@@ -23,9 +23,15 @@ const withoutTrips = { role: null, client: null, scope: [], roles: [] };
 const CLIENT = '/volan/clients/c';
 const ACCOUNT = '/volan/users/s/role-mappings/realm';
 
+const MEMBER = { id: 'm', name: 'member' };
+const APP = '/volan/clients/a';
+/** What a realm has of the app: everything, or with `changes` less of it. */
+const withApp = (changes = {}) => ({ client: { id: 'a', clientId: 'android', redirectUris: ['old:/'], attributes: { kept: 'yes' }, protocolMappers: [{ id: 'n' }] }, scope: [MEMBER], ...changes });
+const withoutApp = { client: null, scope: [] };
+
 /** Plays Keycloak with a state, as far as the script needs it. `faults` has answers for "METHOD path" instead of the right one. */
-function keycloak({ provider = null, mappers = [], trips = withTrips(), faults = {} } = {}) {
-  const here = { trips: { ...trips }, provider, mappers: [...mappers], invitations: { id: 'i', clientId: 'invitations', secret: 'old', enabled: false, name: 'kept' }, temporary: true, tokens: 0 };
+function keycloak({ provider = null, mappers = [], trips = withTrips(), app = withApp(), faults = {} } = {}) {
+  const here = { trips: { ...trips }, app: { ...app }, realm: {}, provider, mappers: [...mappers], invitations: { id: 'i', clientId: 'invitations', secret: 'old', enabled: false, name: 'kept' }, temporary: true, tokens: 0 };
   const asked = [];
   const answer = (method, path, body) => {
     const ok = (value) => [200, value];
@@ -35,7 +41,15 @@ function keycloak({ provider = null, mappers = [], trips = withTrips(), faults =
       case 'GET /volan/roles/events-reader': return here.trips.role ? ok(here.trips.role) : [404, {}];
       case 'POST /volan/roles': here.trips.role = { ...body, id: 'r' }; return [201];
       case 'GET /volan/clients?clientId=trips': return ok(here.trips.client ? [here.trips.client] : []);
-      case 'POST /volan/clients': here.trips.client = { ...body, id: 'c' }; here.trips.roles = [EVERYBODY]; return [201]; // as the real one does
+      case 'PUT /volan': here.realm = body; return [204];
+      case 'GET /volan/clients?clientId=android': return ok(here.app.client ? [here.app.client] : []);
+      case `PUT ${APP}`: here.app.client = body; return [204];
+      case `GET ${APP}/scope-mappings/realm`: return ok(here.app.scope);
+      case `POST ${APP}/scope-mappings/realm`: here.app.scope = [...here.app.scope, ...body]; return [204];
+      case 'GET /volan/roles/member': return ok(MEMBER);
+      case 'POST /volan/clients':
+        if (body.clientId === 'android') { here.app.client = { ...body, id: 'a' }; return [201]; }
+        here.trips.client = { ...body, id: 'c' }; here.trips.roles = [EVERYBODY]; return [201]; // as the real one does
       case `PUT ${CLIENT}`: here.trips.client = body; return [204];
       case `GET ${CLIENT}/scope-mappings/realm`: return ok(here.trips.scope);
       case `POST ${CLIENT}/scope-mappings/realm`: here.trips.scope = [...here.trips.scope, ...body]; return [204];
@@ -96,7 +110,7 @@ test('the kind of the provider decides whether it is changed or takes the place 
 test('another kind of provider: remove, end the sessions, make, four mappers, the client, and at the end the administrator', async () => {
   const { here, changes, run } = keycloak(fromPlayed());
   await run();
-  assert.deepEqual(changes(), [`DELETE ${PROVIDERS}/google`, 'POST /volan/logout-all', `POST ${PROVIDERS}`, ...Array(4).fill(`POST ${PROVIDERS}/google/mappers`), 'PUT /volan/clients/i', `PUT ${CLIENT}`, 'DELETE /master/clients/t']);
+  assert.deepEqual(changes(), [`DELETE ${PROVIDERS}/google`, 'POST /volan/logout-all', `POST ${PROVIDERS}`, ...Array(4).fill(`POST ${PROVIDERS}/google/mappers`), 'PUT /volan/clients/i', `PUT ${CLIENT}`, 'PUT /volan', `PUT ${APP}`, 'DELETE /master/clients/t']);
   assert.deepEqual([here.provider.providerId, here.provider.config.clientId, here.provider.config.issuer], ['google', 'new-id', undefined]);
   assert.deepEqual(here.invitations, { id: 'i', clientId: 'invitations', secret: 'secret-of-invite', enabled: true, name: 'kept' });
   assert.equal(here.temporary, false);
@@ -105,7 +119,7 @@ test('another kind of provider: remove, end the sessions, make, four mappers, th
 test('the same kind of provider is changed in its place, so the links of people stay', async () => {
   const { here, changes, run } = keycloak(fromGoogle());
   await run();
-  assert.deepEqual(changes(), [`PUT ${PROVIDERS}/google`, 'PUT /volan/clients/i', `PUT ${CLIENT}`, 'DELETE /master/clients/t']);
+  assert.deepEqual(changes(), [`PUT ${PROVIDERS}/google`, 'PUT /volan/clients/i', `PUT ${CLIENT}`, 'PUT /volan', `PUT ${APP}`, 'DELETE /master/clients/t']);
   assert.deepEqual([here.provider.internalId, here.provider.config.clientId], ['n', 'new-id']);
 });
 
@@ -158,20 +172,20 @@ test('a realm without the role and the client trips gets both as the realm file 
   const { here, changes, run } = keycloak({ ...fromGoogle(), trips: withoutTrips });
   const said = await run();
   assert.deepEqual(changes(), [
-    `PUT ${PROVIDERS}/google`, 'PUT /volan/clients/i', 'POST /volan/roles', 'POST /volan/clients', `POST ${CLIENT}/scope-mappings/realm`, `POST ${ACCOUNT}`, `DELETE ${ACCOUNT}`, 'DELETE /master/clients/t',
+    `PUT ${PROVIDERS}/google`, 'PUT /volan/clients/i', 'POST /volan/roles', 'POST /volan/clients', `POST ${CLIENT}/scope-mappings/realm`, `POST ${ACCOUNT}`, `DELETE ${ACCOUNT}`, 'PUT /volan', `PUT ${APP}`, 'DELETE /master/clients/t',
   ]);
   const inFile = realm.clients.find((c) => c.clientId === 'trips');
   assert.deepEqual(here.trips.client, { ...inFile, id: 'c', enabled: true, secret: 'secret-of-trips' });
   assert.doesNotMatch(JSON.stringify(here.trips), /\$\{/); // only the import replaces these names
   assert.deepEqual(here.trips.role, { ...realm.roles.realm.find((r) => r.name === 'events-reader'), id: 'r' });
   assert.deepEqual(complete(here), COMPLETE);
-  assert.equal(said.at(-1), 'The client trips is new and has its secret.');
+  assert.equal(said.at(-2), 'The client trips is new and has its secret.');
   assert.doesNotMatch(said.join(), /secret-of|sign in again/);
 });
 
 test('the client trips that is there gets only its secret, and everything else of it stays', async () => {
   const { here, run } = keycloak(fromGoogle());
-  assert.equal((await run()).at(-1), 'The client trips has its secret.');
+  assert.equal((await run()).at(-2), 'The client trips has its secret.');
   assert.deepEqual(here.trips, withTrips({ client: { id: 'c', clientId: 'trips', secret: 'secret-of-trips', enabled: true, name: 'kept' } }));
 });
 
@@ -204,6 +218,57 @@ test('whatever call for a new reader fails: the step is named without a secret, 
       here.temporary = true; // a new one for the next run
       await run();
       assert.deepEqual(complete(here), COMPLETE, call);
+    }
+  }
+});
+
+const RELEASE = 'com.volan.app:/signed-in';
+const TEST = 'com.volan.app.test:/signed-in';
+const LASTING = { revokeRefreshToken: true, refreshTokenMaxReuse: 0, offlineSessionIdleTimeout: 5_184_000 };
+
+test('the app is taken from the realm file, and the test build may come back only where its address was given', () => {
+  assert.deepEqual([undefined, '', TEST].map((value) => appOf(realm, value).client.redirectUris), [[RELEASE], [RELEASE], [RELEASE, TEST]]);
+  assert.deepEqual([appOf(realm).roles, appOf(realm).settings], [['member'], LASTING]);
+  assert.doesNotMatch(JSON.stringify(appOf(realm)), /\$\{/); // only the import replaces these names
+  assert.deepEqual([valuesOf(env).testReturn, valuesOf({ ...env, ANDROID_TEST_RETURN: TEST }).testReturn], [undefined, TEST]);
+  assert.throws(() => appOf({ ...realm, clients: [] }), /no client android/);
+  assert.throws(() => appOf({ ...realm, scopeMappings: [] }), /no client android with a role/);
+  assert.throws(() => appOf({ ...realm, revokeRefreshToken: undefined }), /no revokeRefreshToken/);
+});
+
+test('a realm without the client of the app gets it with its role, and how long it stays signed in', async () => {
+  const { here, changes, run } = keycloak({ ...fromGoogle(), app: withoutApp });
+  const said = await run({ testReturn: TEST });
+  assert.deepEqual(changes().slice(-4), ['PUT /volan', 'POST /volan/clients', `POST ${APP}/scope-mappings/realm`, 'DELETE /master/clients/t']);
+  assert.deepEqual(here.app, { client: { ...appOf(realm, TEST).client, id: 'a' }, scope: [MEMBER] });
+  assert.deepEqual(here.realm, LASTING); // nothing else of the realm is named, so nothing else changes
+  assert.equal(said.at(-1), 'The client android is new.');
+  assert.doesNotMatch(said.join(), /sign in again/);
+});
+
+test('the client of the app that is there becomes as the realm file has it, and keeps what the file does not say', async () => {
+  const { here, run } = keycloak(fromGoogle());
+  assert.equal((await run()).at(-1), 'The client android is as the realm file has it.');
+  const { client } = here.app;
+  assert.deepEqual([client.id, client.redirectUris, client.attributes, client.protocolMappers], ['a', [RELEASE], { kept: 'yes', ...appOf(realm).client.attributes }, [{ id: 'n' }]]);
+});
+
+test('whatever call for the app fails: the step is named, the administrator is deleted, and the next run does the rest', async () => {
+  const calls = {
+    'GET /volan/clients?clientId=android': 'Looking for the client android', 'PUT /volan': 'Changing how long the app stays signed in', 'POST /volan/clients': 'Making the client android',
+    [`GET ${APP}/scope-mappings/realm`]: 'Looking for what the client android may have', 'GET /volan/roles/member': 'Looking for the role member',
+    [`POST ${APP}/scope-mappings/realm`]: 'Allowing the client android its role', [`PUT ${APP}`]: 'Changing the client android',
+  };
+  for (const [call, step] of Object.entries(calls)) {
+    for (const fault of [[500, BAD], [200, BAD], new Error(BAD)]) {
+      const faults = { [call]: fault };
+      const { here, run, asked } = keycloak({ ...fromGoogle(), app: call === `PUT ${APP}` ? withApp() : withoutApp, faults });
+      await assert.rejects(run(), ({ message }) => message.startsWith(`${step} did not work`) && !/secret|text of/.test(message), `${call} ${fault}`);
+      assert.equal(asked.at(-1), 'DELETE /master/clients/t', call);
+      delete faults[call];
+      here.temporary = true; // a new one for the next run
+      await run();
+      assert.deepEqual([here.app.client.redirectUris, here.app.scope, here.realm], [[RELEASE], [MEMBER], LASTING], call);
     }
   }
 });

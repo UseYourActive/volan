@@ -33,10 +33,10 @@ const FOR_ACTIONLINT = /^(\.github\/(workflows\/|actions\/|actionlint\.ya?ml$)|t
 /**
  * What to run for the changed files. Pure, so it can be tested.
  * @param {string[]} files
- * @param {{ ref?: string, pom?: string|null, scripts?: object|null, gradle?: boolean, tools?: boolean }} repository the text of pom.xml, the
- *   scripts of package.json, whether it has the wrapper of Gradle
+ * @param {{ ref?: string, pom?: string|null, scripts?: object|null, gradle?: string[]|null, tools?: boolean }} repository the text of pom.xml, the
+ *   scripts of package.json, the tasks for the wrapper of Gradle when there is one
  */
-export function plan(files, { ref, pom = null, scripts = null, gradle = false, tools = false }) {
+export function plan(files, { ref, pom = null, scripts = null, gradle = null, tools = false }) {
   if (!files.length) return [];
   const parts = [{ name: 'rules', cmd: 'node', args: ['tools/checks/run.mjs', ...(ref ? ['--base', ref] : [])] }];
   if (tools && files.some((f) => f.startsWith('tools/') || f.startsWith('agents/') || f.startsWith('.github/'))) {
@@ -59,12 +59,18 @@ export function plan(files, { ref, pom = null, scripts = null, gradle = false, t
       if (touched.length) parts.push({ name: `compile (${touched.join(', ')})`, cmd: 'mvn', args: ['-B', '-ntp', 'test-compile', '-P', profile, '-pl', touched.join(','), '-am'] });
     }
   }
-  if (scripts && files.some((f) => !/^(?:(?:docs|agents|\.github|tools)\/.*|.*\.md)$/.test(f))) {
+  const code = files.some((f) => !/^(?:(?:docs|agents|\.github|tools)\/.*|.*\.md)$/.test(f));
+  if (scripts && code) {
     for (const name of ['lint', 'test', 'build'].filter((s) => scripts[s])) parts.push({ name: `npm run ${name}`, cmd: 'npm', args: ['run', '-s', name] });
   }
-  // The same command as in build-android.yml
-  if (gradle) parts.push({ name: 'check and build', cmd: './gradlew', args: ['--console=plain', 'check', 'assembleDebug'] });
+  if (gradle && code) parts.push({ name: 'check and build', cmd: './gradlew', args: ['--console=plain', ...gradle] });
   return parts;
+}
+
+/** The tasks of Gradle for a folder, or null without its wrapper. An Android app is also put together: "check" does not do that. */
+export function gradleTasks(folder) {
+  if (!existsSync(join(folder, 'gradlew'))) return null;
+  return ['check', ...(existsSync(join(folder, 'app/src/main/AndroidManifest.xml')) ? ['assembleDebug'] : [])];
 }
 
 /** What every Java part of a whole project needs, in this order. */
@@ -140,7 +146,7 @@ async function main(argv) {
   const { ref, files } = changedFiles(at < 0 ? undefined : argv[at + 1]);
   const about = (folder) => {
     const packageJson = text(join(folder, 'package.json'));
-    return { ref, pom: text(join(folder, 'pom.xml')), scripts: packageJson && JSON.parse(packageJson).scripts, gradle: existsSync(join(folder, 'gradlew')), tools: existsSync(join(folder, 'tools')) };
+    return { ref, pom: text(join(folder, 'pom.xml')), scripts: packageJson && JSON.parse(packageJson).scripts, gradle: gradleTasks(folder), tools: existsSync(join(folder, 'tools')) };
   };
   const inside = partsIn('.');
   const parts = inside.length ? planParts(files, inside.map((p) => ({ ...p, ...about(p.folder) })), about('.')) : plan(files, about('.'));

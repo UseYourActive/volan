@@ -47,6 +47,12 @@ test('the top is the site or the tools, a pipeline belongs to its part, and what
   assert.equal(ask('tools/ci/mutation.mjs').length, parts.length);
 });
 
+test('a document in the folder of a part also builds the documentation, which draws its diagrams', () => {
+  assert.deepEqual(ask('web/docs/architecture.md'), ['documentation', 'web']);
+  assert.deepEqual(ask('services/orders/docs/architecture.md'), ['documentation', 'orders']);
+  assert.deepEqual(ask('web/docs/picture.svg'), ['web']);
+});
+
 test('every part of this project has a build that the checks wait for', () => {
   const [{ name, parts: real }] = JSON.parse(readFileSync('agents/repositories.json', 'utf8')).repositories;
   const checks = readFileSync('.github/workflows/checks.yml', 'utf8');

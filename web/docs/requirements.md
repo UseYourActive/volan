@@ -26,6 +26,9 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | WEB-020 | A member MUST be able to note, change and delete the fills of their car with a phone and with the keyboard alone, and an amount MUST be understood with a comma and with a point | `fuel`, `new-fill-page`, `decimal` |
 | WEB-021 | A fill without a consumption MUST say why in words, never with 0. While the reason depends on older fills that are not shown yet, it MUST say that the consumption cannot be calculated | `fuel-page`, `fills-of-car` |
 | WEB-022 | A cell of a CSV file that can be read in two ways, such as `03/04/2024` or `1,234`, MUST NOT be decided without the person, and what cannot be read for certain MUST be reported | `days`, `numbers`, `rows` |
-| WEB-023 | Somebody MUST stay signed in when the access token ends, as long as the sign-in still knows them | `renewal`, `sign-in` |
+| WEB-023 | A member MUST be able to note, change and delete the expenses of their car with a phone and with the keyboard alone | `expenses`, `new-expense-page`, `edit-expense-page` |
+| WEB-024 | The service history MUST show only maintenance, repairs and tyres, and its address MUST open it again after a reload and with the back button | `expenses`, `expenses-page` |
+| WEB-025 | A month whose expenses are not all shown yet MUST say so and MUST NOT show a sum | `expenses-page` |
+| WEB-026 | Somebody MUST stay signed in when the access token ends, as long as the sign-in still knows them | `renewal`, `sign-in` |
 
 Before you add one, ask: can I imagine the test? If not, the sentence is not finished.

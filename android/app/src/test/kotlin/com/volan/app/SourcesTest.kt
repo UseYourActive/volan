@@ -40,6 +40,16 @@ class SourcesTest {
     }
 
     @Test
+    fun theAccentAndTheButtonsOfMaterialAreOnlyInTheirOwnFile() {
+        val files = File("src/main/kotlin").walk().filter { it.extension == "kt" && it.name != "Buttons.kt" && it.name != "Colours.kt" }
+        val found = files.flatMap { file -> ACCENT.findAll(file.readText()).map { "${file.name}: ${it.value}" } }.toList()
+        assertEquals("Take a button of shared/Buttons.kt; the accent is only for what docs/design.md, D2 names", emptyList<String>(), found)
+        for (wrong in listOf("MaterialTheme.colorScheme.primary,", "import androidx.compose.material3.TextButton")) {
+            assertTrue(wrong, ACCENT.containsMatchIn(wrong))
+        }
+    }
+
+    @Test
     fun whatNobodyReadsIsAllowed() {
         val fine =
             """
@@ -157,6 +167,11 @@ class SourcesTest {
         val LETTERS = Regex("""\p{L}{2,}""")
         val COLOURS =
             Regex("""\bColor\s*\(|\bColor\.(?!Transparent\b|Unspecified\b)\w+|\bcolorResource\b|\bdynamic(?:Light|Dark)ColorScheme\b""")
+        val ACCENT =
+            Regex(
+                """\bcolorScheme\s*\.\s*primary\b|\bimport androidx\.compose\.material3\.(?:Text|Outlined|Elevated|FilledTonal)?Button$""",
+                RegexOption.MULTILINE,
+            )
         val SIZES = Regex("""\b\d+(?:\.\d+)?f?\.(?:dp|sp|em)\b""")
     }
 }

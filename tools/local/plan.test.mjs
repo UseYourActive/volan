@@ -5,10 +5,11 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 import {
-  ADMINISTRATOR, administratorJob, changed, chosenSignIn, clientSecrets, clientValues, endOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets,
+  ADMINISTRATOR, administratorJob, appIn, changed, chosenSignIn, clientSecrets, clientValues, endOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets,
   markOf, placeOf, providerDuring, providerIn, rememberedOf, repositories, signInFiles, signInOf, standIns, tight, unready, unwell, without,
 } from './plan.mjs';
-import { giveValues } from '../../gitops/tools/sign-in/values.mjs';
+import { settingsOf } from '../../gitops/tools/sign-in/try.mjs';
+import { appOf, giveValues } from '../../gitops/tools/sign-in/values.mjs';
 
 const project = [
   { name: 'my-shop-devtools', kind: 'devtools' }, { name: 'my-shop-documentation', kind: 'documentation' }, { name: 'my-shop-gitops', kind: 'gitops' },
@@ -69,7 +70,7 @@ test('every image of the surroundings has a fixed version', () => {
 test('the tests, the compose files and the cluster use the same PostgreSQL', () => {
   // An update from outside changes only the compose file, and then the tests prove nothing about what runs.
   const root = new URL('../../', import.meta.url);
-  const files = execFileSync('git', ['ls-files', '-z', '--', '*.yaml', '*.yml', '*.properties'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
+  const files = execFileSync('git', ['ls-files', '-z', '-co', '--exclude-standard', '--', '*.yaml', '*.yml', '*.properties'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
   const places = files.flatMap((f) => [...readFileSync(new URL(f, root), 'utf8').matchAll(/(?:image: |image-name=)(postgres:\S+)/g)].map((m) => ({ f, image: m[1] })));
   assert.ok(places.some(({ f }) => f === 'tools/local/manifests/postgres.yaml'));
   assert.equal(new Set(places.map(({ image }) => image)).size, 1, places.map(({ f, image }) => `${f}: ${image}`).join('\n'));
@@ -189,10 +190,29 @@ test('a cluster from before the client trips gets its secret once, and hands it 
   assert.equal(handsOver(further, markOf(next)), false);
 });
 
+test('a cluster from before the client of the app, or with another one, gets it once', () => {
+  const realm = JSON.parse(file('gitops/sign-in/base/realm-volan.json'));
+  const before = keycloakSecrets({}, null, chances());
+  const next = { ...before, first: false, app: appOf(realm, 'made.up:/') };
+  assert.equal(handsOver(next, markOf(before)), true);
+  assert.equal(handsOver(next, markOf(next)), false);
+  for (const other of [appOf(realm), appOf({ ...realm, offlineSessionIdleTimeout: 1 }, 'made.up:/')]) assert.equal(handsOver({ ...next, app: other }, markOf(next)), true);
+});
+
+test('the cluster knows the test build of the app from the files of gitops, and hands both over', () => {
+  const { app, testReturn } = appIn((name) => file(`gitops/${name}`), { appOf, settingsOf });
+  assert.equal(testReturn, 'com.volan.app.test:/signed-in');
+  assert.deepEqual(app.client.redirectUris, ['com.volan.app:/signed-in', testReturn]);
+  assert.equal(clientValues({ ...keycloakSecrets({}, null, chances()), app, testReturn }).testReturn, testReturn);
+
+  const released = appIn((name) => (name.endsWith('.env') ? 'KC_HOSTNAME=made-up' : file(`gitops/${name}`)), { appOf, settingsOf });
+  assert.deepEqual([released.testReturn, released.app.client.redirectUris], [undefined, ['com.volan.app:/signed-in']]);
+});
+
 test('each client is handed its own secret, and none of them reaches the screen', () => {
   const { secrets } = keycloakSecrets({}, GOOGLE, chances());
   const [invite, trips] = ['sign-in-invitations', 'sign-in-trips'].map((name) => secrets[name]['client-secret']);
-  assert.deepEqual(clientValues(secrets), { google: GOOGLE, invite, readers: { trips } });
+  assert.deepEqual(clientValues({ secrets, testReturn: 'made.up:/' }), { google: GOOGLE, invite, readers: { trips }, testReturn: 'made.up:/' });
   assert.deepEqual(new Set(clientSecrets(secrets)), new Set([GOOGLE.secret, invite, trips]));
 });
 
@@ -251,9 +271,12 @@ test('who has to sign in again is told so, with the words of values.mjs', () => 
   assert.doesNotMatch(handedOver([said[1]], false, 'google'), /sign in again/);
 });
 
+/** What `giveValues` needs of the realm file for the app. */
+const pick = ({ clients, scopeMappings, revokeRefreshToken, refreshTokenMaxReuse, offlineSessionIdleTimeout }) => ({ clients, scopeMappings, revokeRefreshToken, refreshTokenMaxReuse, offlineSessionIdleTimeout });
+
 test('when a run broke off after the sessions ended, the next one says that everybody has to sign in again', async () => {
   const mapper = { name: 'first name', identityProviderAlias: 'google' };
-  const realm = { realm: 'volan', identityProviders: [{ alias: 'google', providerId: 'google', config: {} }], identityProviderMappers: [mapper] };
+  const realm = { realm: 'volan', identityProviders: [{ alias: 'google', providerId: 'google', config: {} }], identityProviderMappers: [mapper], ...pick(JSON.parse(file('gitops/sign-in/base/realm-volan.json'))) };
   let provider = { alias: 'google', providerId: 'oidc' };
   let works = false;
   let ended = 0;
@@ -261,8 +284,9 @@ test('when a run broke off after the sessions ended, the next one says that ever
     const { pathname } = new URL(address);
     const answer = (status, value) => new Response(value === undefined ? null : JSON.stringify(value), { status });
     if (pathname.endsWith('/token')) return answer(200, { access_token: 'made-up', expires_in: 60 });
-    if (pathname.endsWith('/clients')) return answer(200, ['invitations', 'temporary'].map((clientId) => ({ id: clientId, clientId })));
+    if (pathname.endsWith('/clients')) return answer(200, ['invitations', 'temporary', 'android'].map((clientId) => ({ id: clientId, clientId })));
     if (pathname.endsWith('/mappers')) return method === 'GET' ? answer(200, []) : answer(works ? 201 : 500);
+    if (pathname.endsWith('/scope-mappings/realm')) return answer(200, [{ name: 'member' }]);
     if (pathname.endsWith('/logout-all')) ended++;
     if (pathname.includes('/identity-provider/') && method === 'GET') return answer(provider ? 200 : 404, provider);
     if (pathname.endsWith('/google') && method === 'DELETE') provider = null;

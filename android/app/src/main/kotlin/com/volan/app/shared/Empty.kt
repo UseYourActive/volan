@@ -3,7 +3,6 @@ package com.volan.app.shared
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -19,6 +18,6 @@ fun Empty(
 ) {
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Sizes.Space2)) {
         Text(text)
-        if (action != null) Button(onAction) { Text(action) }
+        if (action != null) MainButton(action, onAction)
     }
 }

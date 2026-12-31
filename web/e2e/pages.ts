@@ -89,13 +89,69 @@ export async function standsStill(page: Page): Promise<void> {
   });
 }
 
+/** What breaks the look of docs/design/README.md on the page as it is shown now: the place of the accent, and the letters. */
+const againstTheLook = (page: Page): Promise<string[]> =>
+  page.evaluate(() => {
+    const LEAST = 14;
+    const LARGE = 24;
+    const asColour = (value: string) => {
+      const probe = document.createElement('i');
+      probe.style.color = value;
+      document.body.append(probe);
+      const { color } = getComputedStyle(probe);
+      probe.remove();
+      return color;
+    };
+    const accent = asColour('var(--mat-sys-primary)');
+    /** The size as it is drawn: the name of a field is made smaller by a transform. */
+    const scaleOf = (element: Element | null): number =>
+      element ? new DOMMatrix(getComputedStyle(element).transform).a * scaleOf(element.parentElement) : 1;
+    const found: string[] = [];
+    for (const element of document.body.querySelectorAll<HTMLElement>('*')) {
+      const { width, height } = element.getBoundingClientRect();
+      if (width <= 1 || height <= 1 || !element.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+        continue;
+      const say = (what: string) => found.push(`${what}: ${element.outerHTML.slice(0, 120)}`);
+      const style = getComputedStyle(element);
+      const hasText =
+        element.matches('input:not([type=checkbox]), select, textarea') ||
+        [...element.childNodes].some((node) => node instanceof Text && node.data.trim());
+      if (hasText) {
+        const size = parseFloat(style.fontSize) * scaleOf(element);
+        if (size < LEAST - 0.01) say(`text of ${size} px`);
+        if (style.color === accent && size < LARGE) say(`text of ${size} px in the accent`);
+        if (!style.fontFamily.startsWith('"Sofia Sans')) say(`text in ${style.fontFamily}`);
+      }
+      if (/hidden|clip/.test(style.overflowX) && element.innerText && element.scrollWidth > element.clientWidth + 1)
+        say('text cut off');
+      for (const pseudo of [null, '::before', '::after']) {
+        const part = getComputedStyle(element, pseudo);
+        if (pseudo && part.content === 'none') continue;
+        if (part.backgroundColor === accent && !element.matches('.mat-mdc-unelevated-button'))
+          say('filled with the accent');
+        const lines = (['Top', 'Right', 'Bottom', 'Left'] as const).filter(
+          (side) => parseFloat(part[`border${side}Width`]) > 0 && part[`border${side}Color`] === accent,
+        );
+        if (lines.length && !element.matches('.ended')) say('a line in the accent');
+        if (part.outlineStyle !== 'none' && part.outlineColor === accent) say('the focus in the accent');
+      }
+    }
+    return found;
+  });
+
+/** Also for the pictures, which show every page. */
+export async function expectTheLook(page: Page): Promise<void> {
+  await standsStill(page);
+  expect(await againstTheLook(page), 'the look of docs/design/README.md').toEqual([]);
+}
+
 /** What must be true of every page, in every state. */
 export async function looksRight(page: Page): Promise<void> {
   const wider = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(wider, 'the page can be moved sideways').toBeLessThanOrEqual(0);
   for (const colorScheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
-    await standsStill(page);
+    await expectTheLook(page);
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(
       violations.map((v) => `${colorScheme}: ${v.id} ${v.nodes.map((n) => n.html).join(' ')}`),

@@ -30,8 +30,11 @@ class SentencesTest {
         assertEquals("Това не беше успешно. Моля, опитайте отново по-късно.", say("bg", "BRAND_NEW_CODE"))
     }
 
-    /** The contract has no list of its codes; it names them in its descriptions and examples. */
-    private fun codesIn(contract: String) = Regex("""\b[A-Z]+(?:_[A-Z]+)+\b""").findAll(contract).map { it.value }.toSet()
+    /** The contract has no list of its codes; it names them in its descriptions and examples. The values of an enum look the same. */
+    private fun codesIn(contract: String): Set<String> {
+        val values = Regex("""enum: \[([^]]*)]""").findAll(contract).flatMap { it.groupValues[1].split(", ") }.toSet()
+        return Regex("""\b[A-Z]+(?:_[A-Z]+)+\b""").findAll(contract).map { it.value }.toSet() - values
+    }
 
     private fun say(
         language: String,

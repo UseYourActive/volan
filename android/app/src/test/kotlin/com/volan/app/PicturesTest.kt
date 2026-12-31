@@ -1,5 +1,7 @@
 package com.volan.app
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import com.volan.app.api.ApiProblem
@@ -83,6 +85,21 @@ class PicturesTest(
             PageFrame(picture.say("Things that end soon", "Какво изтича скоро"), onBack = {}) {
                 for (days in listOf(12L, 0L, -3L)) item { Text(words.untilTheEnd(TODAY.plusDays(days), TODAY)) }
                 item { Text(words.money(1_234_567)) }
+            }
+        }
+
+    /** The names of a paper, a price, and the one large number that no page has yet. */
+    @Test
+    fun letters() =
+        picture.ofPart("part-letters") {
+            val words = RuntimeEnvironment.getApplication()
+            Column {
+                Text(picture.say("12 days", "12 дни"), style = MaterialTheme.typography.displayLarge)
+                Text(picture.say("Insurance", "Гражданска отговорност"), style = MaterialTheme.typography.headlineMedium)
+                Text(picture.say("Insurance", "Гражданска отговорност"))
+                Text(words.money(1_234_567), style = MaterialTheme.typography.bodySmall)
+                Text("1111 €")
+                Text("8888 €")
             }
         }
 
