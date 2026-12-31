@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T09:52:13.811Z",
+  "at": "2026-12-31T09:57:25.400Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 35,
       "title": "Remove the example order",
-      "kind": "running",
-      "reason": "running: backend-developer",
+      "kind": "next",
+      "reason": "next: backend-developer starts to repair failed checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T09:47:51.979Z"
+      "state": "[\"next\",null,null,217,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T09:57:25.400Z"
     },
     {
       "repo": "volan",
@@ -59,10 +59,10 @@
       "issue": 43,
       "title": "Papers of a car in the service",
       "kind": "same-file",
-      "reason": "same file as ticket #35: `api-gateway/routes.json`",
+      "reason": "same file as PR #217: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,35,null,null,null,null]",
-      "since": "2026-12-31T08:57:23.938Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",217,null,null,null,null,null]",
+      "since": "2026-12-31T09:57:25.400Z"
     },
     {
       "repo": "volan",
@@ -109,10 +109,10 @@
       "issue": 48,
       "title": "Fuel and consumption in the service",
       "kind": "same-file",
-      "reason": "same file as ticket #35: `api-gateway/routes.json`",
+      "reason": "same file as PR #217: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,35,null,null,null,null]",
-      "since": "2026-12-31T08:57:23.938Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",217,null,null,null,null,null]",
+      "since": "2026-12-31T09:57:25.400Z"
     },
     {
       "repo": "volan",
@@ -129,10 +129,10 @@
       "issue": 50,
       "title": "Expenses and service history in the service",
       "kind": "same-file",
-      "reason": "same file as ticket #35: `api-gateway/routes.json`",
+      "reason": "same file as PR #217: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,35,null,null,null,null]",
-      "since": "2026-12-31T08:57:23.938Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",217,null,null,null,null,null]",
+      "since": "2026-12-31T09:57:25.400Z"
     },
     {
       "repo": "volan",
@@ -199,10 +199,10 @@
       "issue": 67,
       "title": "Calls of the app are generated from the contract",
       "kind": "same-file",
-      "reason": "same file as ticket #35: `web/src/app/core/api/api.ts`",
+      "reason": "same file as PR #217: `web/src/app/core/api/api.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",null,35,null,null,null,null]",
-      "since": "2026-12-31T08:57:23.938Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",217,null,null,null,null,null]",
+      "since": "2026-12-31T09:57:25.400Z"
     },
     {
       "repo": "volan",
@@ -421,20 +421,20 @@
       "issue": 110,
       "title": "Keep a new car that was typed when the sign-in runs out",
       "kind": "same-file",
-      "reason": "same file as ticket #35: `web/src/app/core/api/api.ts`",
+      "reason": "same file as PR #217: `web/src/app/core/sign-in/sign-in.spec.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",null,35,null,null,null,null]",
-      "since": "2026-12-31T09:44:30.431Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/sign-in/sign-in.spec.ts\",217,null,null,null,null,null]",
+      "since": "2026-12-31T09:57:25.400Z"
     },
     {
       "repo": "volan",
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "same-file",
-      "reason": "same file as PR #211: `tools/local/plan.test.mjs`",
+      "reason": "same file as PR #217: `tools/local/cluster.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/local/plan.test.mjs\",211,null,null,null,null,null]",
-      "since": "2026-12-31T08:52:13.674Z"
+      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",217,null,null,null,null,null]",
+      "since": "2026-12-31T09:57:25.400Z"
     },
     {
       "repo": "volan",
@@ -451,30 +451,30 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "same-file",
-      "reason": "same file as ticket #35: `services/garage/load-test/src/test/java/com/volan/garage/load/OrderLoadTest.java`",
+      "reason": "same file as PR #217: `services/garage/load-test/src/test/java/com/volan/garage/load/OrderLoadTest.java`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/load-test/src/test/java/com/volan/garage/load/OrderLoadTest.java\",null,35,null,null,null,null]",
-      "since": "2026-12-31T08:57:23.938Z"
+      "state": "[\"same-file\",null,\"services/garage/load-test/src/test/java/com/volan/garage/load/OrderLoadTest.java\",217,null,null,null,null,null]",
+      "since": "2026-12-31T09:57:25.400Z"
     },
     {
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
       "kind": "same-file",
-      "reason": "same file as ticket #35: `iac/modules/messaging/main.tf`",
+      "reason": "same file as PR #217: `services/garage/assembly-kubernetes/overlays/prod/settings.env`",
       "also": [],
-      "state": "[\"same-file\",null,\"iac/modules/messaging/main.tf\",null,35,null,null,null,null]",
-      "since": "2026-12-31T08:57:23.938Z"
+      "state": "[\"same-file\",null,\"services/garage/assembly-kubernetes/overlays/prod/settings.env\",217,null,null,null,null,null]",
+      "since": "2026-12-31T09:57:25.400Z"
     },
     {
       "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
       "kind": "same-file",
-      "reason": "same file as ticket #35: `api-gateway/routes.json`",
+      "reason": "same file as PR #217: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,35,null,null,null,null]",
-      "since": "2026-12-31T08:57:23.938Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",217,null,null,null,null,null]",
+      "since": "2026-12-31T09:57:25.400Z"
     },
     {
       "repo": "volan",
@@ -510,21 +510,21 @@
       "repo": "volan",
       "issue": 206,
       "title": "A valid token gets 503 quickly, not 401, while the keys of the sign-in are away",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as PR #217: `services/garage/app/src/test/java/com/volan/garage/testing/CatalogStandIn.java`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T09:45:29.084Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/test/java/com/volan/garage/testing/CatalogStandIn.java\",217,null,null,null,null,null]",
+      "since": "2026-12-31T09:57:25.400Z"
     },
     {
       "repo": "volan",
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as PR #217: `web/README.md`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T09:45:29.084Z"
+      "state": "[\"same-file\",null,\"web/README.md\",217,null,null,null,null,null]",
+      "since": "2026-12-31T09:57:25.400Z"
     }
   ]
 }
