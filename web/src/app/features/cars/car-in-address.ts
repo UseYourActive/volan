@@ -1,7 +1,8 @@
 import { inject, resource, type Signal } from '@angular/core';
-import { answer, Api, ApiProblem } from '../../core/api/api';
+import { answer, Api, ApiProblem, type Car } from '../../core/api/api';
 
 const NOT_FOUND = 'CAR_NOT_FOUND';
+const ARCHIVED = 'CAR_ARCHIVED';
 const NUMBER_OF_A_CAR = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 /**
@@ -20,6 +21,14 @@ export function carInAddress(carId: Signal<string>) {
     },
   });
 }
+
+/** Both can be repeated: a second time changes nothing. */
+export const archive = (api: Api, carId: string): Promise<Car> =>
+  answer(api.garage.PUT('/garage/v1/cars/{carId}/archive', { params: { path: { carId } } }));
+export const bringBack = (api: Api, carId: string): Promise<unknown> =>
+  answer(api.garage.DELETE('/garage/v1/cars/{carId}/archive', { params: { path: { carId } } }));
+
+export const isArchived = (error: unknown): boolean => error instanceof ApiProblem && error.code === ARCHIVED;
 
 /** Trying again does not help then. */
 export const doesNotExist = (error: unknown): boolean => error instanceof ApiProblem && error.code === NOT_FOUND;

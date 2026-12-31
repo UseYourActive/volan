@@ -27,7 +27,7 @@ export const en = {
   cars: {
     title: 'Your cars',
     loading: 'Loading your cars',
-    empty: 'You have no cars yet. Add your first one.',
+    empty: 'There is no car in your list. Add one.',
     create: 'Add a car',
     more: 'Show more',
     shown: (count: number) => (count === 1 ? '1 car' : `${count} cars`),
@@ -36,6 +36,7 @@ export const en = {
     noPlate: 'No plate',
     added: (name: string) => `The car "${name}" was added.`,
   },
+  archivedCars: { title: 'Archived cars', empty: 'You have no archived cars.' },
   newCar: { title: 'Add a car', add: 'Add the car', adding: 'Adding the car' },
   carForm: {
     name: 'Name',
@@ -63,6 +64,15 @@ export const en = {
     back: 'All cars',
     onlyName: 'Only the name is known so far. Choose "Change the car" to add the rest.',
     saved: 'The changes are saved.',
+    archivedAt: (date: string) => `Archived on ${date}. Bring it back to change it.`,
+    archive: 'Archive the car',
+    archiveTitle: 'Archive this car?',
+    archiveText:
+      'It leaves your list and can no longer be changed. Everything about it is kept, and you can bring it back at any time.',
+    keep: 'Keep it in the list',
+    archived: 'The car is archived. You find it under "Archived cars".',
+    restore: 'Bring back',
+    restored: 'The car is back in your list.',
   },
   editCar: {
     title: 'Change the car',
@@ -123,6 +133,7 @@ export const en = {
       SYSTEM_UNAVAILABLE: 'The service is not available right now. Please try again in a few minutes.',
       IDEMPOTENCY_KEY_REUSED:
         'This car was already sent with other details. Look at your cars before you add it again.',
+      CAR_ARCHIVED: 'This car is archived. Bring it back to change it.',
       CAR_NOT_FOUND: 'This car does not exist.',
       ORDER_NOT_FOUND: 'This order does not exist.',
       UNKNOWN_PRODUCT: 'One of these products is not sold.',

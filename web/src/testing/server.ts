@@ -29,6 +29,9 @@ export const car = (changes: Partial<Car> = {}): Car => ({
 export const json = (body: unknown, status = 200): Response =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
+/** 204, what a deletion answers. */
+export const nothing = (): Response => new Response(null, { status: 204 });
+
 /** Answers the calls of a test one after the other, and keeps what was asked. */
 export function server(...answers: (Response | Error | Promise<Response>)[]): Request[] {
   const asked: Request[] = [];

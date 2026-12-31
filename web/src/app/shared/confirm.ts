@@ -9,7 +9,7 @@ export interface Question {
   no: string;
 }
 
-/** Asks before something that cannot be undone. Closes with true only after a clear yes. */
+/** Asks before something that should not happen by accident. Closes with true only after a clear yes. */
 @Component({
   selector: 'app-confirm',
   imports: [MatButtonModule, MatDialogModule],

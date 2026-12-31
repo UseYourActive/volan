@@ -1,8 +1,10 @@
 # Architecture
 
-People add their cars here, see them in a list, open one and change it. Beside them the example of the blueprint is still there until a later ticket: orders are placed, shown and cancelled, with prices from the catalog and news about parcels from a queue. Every change is told to the other services.
+People add their cars here, see them in a list, open one, change it, and archive it when it is sold. Beside them the example of the blueprint is still there until a later ticket: orders are placed, shown and cancelled, with prices from the catalog and news about parcels from a queue. Every change is told to the other services.
 
 A car belongs to the claim `sub` of the token, because a name or an address can change. Only the role `member` has cars, and nobody sees those of others.
+
+An archived car keeps everything but is read only until its owner brings it back. Whatever changes something of a car asks `CarBF.getForChange` in its own transaction: it refuses an archived car, and keeps the car from being archived until the transaction ends.
 
 ```mermaid
 flowchart LR
@@ -10,7 +12,7 @@ flowchart LR
   member([Member]) -->|REST garage-v1| app
   app[garage] -->|price| catalog[catalog]
   app --> db[(PostgreSQL)]
-  app -->|OrderPlaced, OrderCancelled, OrderShipped, CarAdded, CarChanged| topic{{events topic}}
+  app -->|OrderPlaced, OrderCancelled, OrderShipped, CarAdded, CarChanged, CarArchived, CarRestored| topic{{events topic}}
   queue{{shipments queue}} -->|ShipmentDispatched| app
   queue -.->|after 5 tries| dead{{dead letter queue}}
 ```

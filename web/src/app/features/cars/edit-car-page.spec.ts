@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
-import { car, json, server, settled, surroundings } from '../../../testing/server';
+import { car, json, nothing, server, settled, surroundings } from '../../../testing/server';
 import { Language } from '../../core/texts/language';
 import EditCarPage from './edit-car-page';
 
@@ -32,7 +32,12 @@ describe('EditCarPage', () => {
       await settled(fixture);
     };
     const links = () => [...page.querySelectorAll('a')].map((a) => [a.textContent?.trim(), a.getAttribute('href')]);
-    return { fixture, page, navigate, values, rename, save, goTo, links };
+    const formShown = () => page.querySelector('app-car-form')?.matches(':not([hidden])') ?? false;
+    const bringBack = async () => {
+      [...page.querySelectorAll('button')].find((b) => b.textContent?.trim() === 'Bring back')?.click();
+      await settled(fixture);
+    };
+    return { fixture, page, navigate, values, rename, save, goTo, links, formShown, bringBack };
   };
   afterEach(() => vi.unstubAllGlobals());
 
@@ -57,6 +62,40 @@ describe('EditCarPage', () => {
     expect(values().slice(0, 2)).toEqual(['Old van', 'TEST 001']);
     expect(page.querySelector('button')?.textContent?.trim()).toBe('Save the changes');
     expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it('a car archived meanwhile is offered back instead of the form, and nothing typed is lost', async () => {
+    const asked = server(
+      json(car()),
+      json({ code: 'CAR_ARCHIVED' }, 409),
+      json({ code: 'SYSTEM_UNAVAILABLE' }, 503),
+      nothing(),
+    );
+    const { page, values, rename, save, formShown, bringBack } = await show();
+    rename('Old van');
+    await save();
+    expect(page.textContent).toContain('This car is archived. Bring it back to change it.');
+    expect(formShown()).toBe(false);
+    await bringBack();
+    expect(page.textContent).toContain('not available right now');
+    expect(formShown()).toBe(false);
+    await bringBack();
+    expect(asked.slice(2).map((r) => [r.method, new URL(r.url).pathname])).toEqual(
+      Array(2).fill(['DELETE', `/garage/v1/cars/${car().carId}/archive`]),
+    );
+    expect(page.textContent).toContain('The car is back in your list.');
+    expect(page.textContent).not.toMatch(/is archived|not available/);
+    expect(formShown()).toBe(true);
+    expect(values()[0]).toBe('Old van');
+  });
+
+  it('a car that is archived already is offered back at once', async () => {
+    server(json(car({ archivedAt: '2026-05-02T10:00:00Z' })), nothing());
+    const { page, formShown, bringBack } = await show();
+    expect(page.textContent).toContain('This car is archived. Bring it back to change it.');
+    expect(formShown()).toBe(false);
+    await bringBack();
+    expect(formShown()).toBe(true);
   });
 
   it('switches the button off while it saves', async () => {

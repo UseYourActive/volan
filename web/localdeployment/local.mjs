@@ -32,6 +32,7 @@ function front(services, reports) {
     const service = Object.entries(services).find(([path]) => url.pathname.startsWith(path))?.[1];
     if (service) {
       const { status, type, body: text } = service({ method: request.method, url, headers: request.headers, body });
+      if (text === undefined) return answer.writeHead(status).end();
       return answer.writeHead(status, { 'content-type': type }).end(JSON.stringify(text));
     }
     const behind = call({ port: PORTS.image, host: '127.0.0.1', path: request.url, method: request.method, headers: request.headers }, (a) => {
