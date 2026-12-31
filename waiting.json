@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T07:45:57.492Z",
+  "at": "2026-12-31T07:46:36.646Z",
   "limit": null,
   "tickets": [
     {
@@ -17,14 +17,13 @@
       "issue": 34,
       "title": "The client begins with the cars",
       "kind": "running",
-      "reason": "running: examiner on PR #197",
+      "reason": "running: security-reviewer on PR #197",
       "also": [
-        "next: security-reviewer starts for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,197,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T07:41:31.115Z"
+      "state": "[\"running\",null,null,197,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T07:46:36.646Z"
     },
     {
       "repo": "volan",
