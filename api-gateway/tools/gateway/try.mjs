@@ -8,7 +8,7 @@ import { request } from 'node:http';
 import { createServer } from 'node:net';
 import { join, resolve } from 'node:path';
 import { promisify } from 'node:util';
-import { build } from './build.mjs';
+import { build, routesIn } from './build.mjs';
 
 const name = `gateway-try-${process.pid}`;
 const docker = (...args) => execFileSync('docker', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
@@ -19,7 +19,7 @@ const environment = [...deployment.matchAll(/\{ name: (KONG_\w+), value: (?:"([^
 /** Where nginx writes a body, inside the container. */
 const bodies = `${/\{ name: KONG_PREFIX, value: (\S+) \}/.exec(deployment)[1]}/client_body_temp`;
 const memory = `${/limits: \{ memory: (\d+)Mi \}/.exec(deployment)[1]}m`;
-const source = JSON.parse(readFileSync('routes.json', 'utf8'));
+const source = routesIn('.');
 // Until a real route allows a larger body, one made only for this try
 if (!source.routes.some((r) => r.kilobytes)) source.routes.push({ name: 'try-uploads', service: 'try-uploads', methods: ['POST'], path: '/try/uploads', kilobytes: 10_240 });
 const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });

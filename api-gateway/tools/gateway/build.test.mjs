@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { build, MOST_KILOBYTES, pattern, problems, run, signingKey } from './build.mjs';
+import { build, MOST_KILOBYTES, pattern, problems, routesIn, run, signingKey } from './build.mjs';
 
 const limits = { requestsPerMinute: 300, kilobytes: 64 };
 const good = { name: 'order', service: 'orders', methods: ['GET'], path: '/orders/v1/orders/{id}' };
@@ -11,6 +13,25 @@ const wrong = (...routes) => problems({ limits, routes }).join('\n');
 
 test('the routes of this repository are complete and kong.json is up to date', () => {
   assert.deepEqual(run(fileURLToPath(new URL('../../', import.meta.url)), { check: true }), []);
+});
+
+test('every feature has a file of its own, and a door that is in two of them is refused', () => {
+  const root = mkdtempSync(join(tmpdir(), 'routes-'));
+  try {
+    const save = (path, content) => writeFileSync(join(root, path), JSON.stringify(content));
+    save('routes.json', { limits, routes: [{ ...good, name: 'start' }] });
+    assert.deepEqual(routesIn(root).routes.map((r) => r.name), ['start'], 'a project without the folder');
+    mkdirSync(join(root, 'routes'));
+    save('routes/orders.json', [good]);
+    save('routes/invoices.json', [{ ...good, name: 'invoice', path: '/orders/v1/invoices/{id}' }]);
+    assert.deepEqual(routesIn(root).routes.map((r) => r.name), ['start', 'invoice', 'order']);
+    assert.deepEqual(routesIn(root).limits, limits);
+    assert.match(problems(routesIn(root)).join(), /order: GET \/orders\/v1\/orders\/\{id\} is there twice/);
+    save('routes/orders.json', { routes: [good] });
+    assert.throws(() => routesIn(root), /routes\/orders\.json is a list/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test('a complete route has no problem', () => assert.equal(wrong(good), ''));
