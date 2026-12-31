@@ -11,7 +11,7 @@ The Android app. The [start file of the project](../AGENTS.md) holds here too. C
 | Only the tests | `./gradlew testDebugUnitTest` |
 | Only Android lint | `./gradlew lintDebug` |
 | Which lines no test runs | `./gradlew koverHtmlReportDebug` |
-| Write the lock file again after a changed library | `./gradlew check assembleDebug --write-locks` |
+| Write the lock file again after a changed library | `./gradlew :app:dependencies --write-locks` |
 
 ## Read
 

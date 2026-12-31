@@ -47,7 +47,7 @@ android {
     }
 }
 
-// Every version stands in gradle.lockfile, also those that a library brings along. How to renew it: README.md
+// Every version stands in gradle.lockfile, also those that a library brings along. How to renew it: agents/playbooks/library.md
 dependencyLocking {
     lockAllConfigurations()
     lockMode = LockMode.STRICT

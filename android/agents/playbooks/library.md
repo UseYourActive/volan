@@ -12,7 +12,7 @@ Open this when a ticket needs a new library or another version.
 ## Commands
 
 ```bash
-./gradlew check assembleDebug --write-locks
+./gradlew :app:dependencies --write-locks                              # not with check: that writes only the part it uses
 ./gradlew :app:dependencies --configuration releaseRuntimeClasspath    # who brings what
 ```
 
