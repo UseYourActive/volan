@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:50:42.168Z",
+  "at": "2026-12-31T10:51:33.102Z",
   "limit": null,
   "tickets": [
     {
@@ -77,12 +77,12 @@
       "issue": 48,
       "title": "Fuel and consumption in the service",
       "kind": "running",
-      "reason": "running: examiner on PR #223",
+      "reason": "running: security-reviewer on PR #223",
       "also": [
-        "next: security-reviewer starts for a review"
+        "PR #223 is being changed"
       ],
-      "state": "[\"running\",null,null,223,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T10:48:40.375Z"
+      "state": "[\"running\",null,null,223,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T10:51:33.102Z"
     },
     {
       "repo": "volan",
@@ -158,13 +158,13 @@
       "repo": "volan",
       "issue": 67,
       "title": "Calls of the app are generated from the contract",
-      "kind": "next",
-      "reason": "next: examiner starts for a review",
+      "kind": "running",
+      "reason": "running: examiner on PR #225",
       "also": [
-        "no free place for its next run for a review"
+        "next: security-reviewer starts for a review"
       ],
-      "state": "[\"next\",null,null,225,null,null,null,\"examiner\",\"run\"]",
-      "since": "2026-12-31T10:50:42.168Z"
+      "state": "[\"running\",null,null,225,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T10:51:33.102Z"
     },
     {
       "repo": "volan",
