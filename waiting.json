@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:54:11.027Z",
+  "at": "2026-12-31T17:55:15.067Z",
   "limit": null,
   "tickets": [
     {
@@ -7,10 +7,10 @@
       "issue": 37,
       "title": "Drop the tables of the example",
       "kind": "same-file",
-      "reason": "same file as PR #309: `services/garage/db-migration/common`",
+      "reason": "same file as ticket #291: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",309,null,null,null,null,null]",
-      "since": "2026-12-31T15:10:06.697Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",null,291,null,null,null,null]",
+      "since": "2026-12-31T17:55:15.067Z"
     },
     {
       "repo": "volan",
@@ -24,23 +24,13 @@
     },
     {
       "repo": "volan",
-      "issue": 46,
-      "title": "Reminders before a paper ends",
-      "kind": "waits-for",
-      "reason": "waits for ticket #45, #292",
-      "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[45,292],null,null,null]",
-      "since": "2026-12-31T14:31:27.024Z"
-    },
-    {
-      "repo": "volan",
       "issue": 47,
       "title": "Show reminders in the client",
       "kind": "waits-for",
-      "reason": "waits for ticket #46, #295",
+      "reason": "waits for ticket #295",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[46,295],null,null,null]",
-      "since": "2026-12-31T14:31:27.024Z"
+      "state": "[\"waits-for\",null,null,null,null,[295],null,null,null]",
+      "since": "2026-12-31T17:55:15.067Z"
     },
     {
       "repo": "volan",
@@ -67,10 +57,10 @@
       "issue": 55,
       "title": "Attachments: keep a photo or PDF of a paper or bill",
       "kind": "same-file",
-      "reason": "same file as PR #309: `services/garage/db-migration/common`",
+      "reason": "same file as ticket #291: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",309,null,null,null,null,null]",
-      "since": "2026-12-31T15:10:06.697Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",null,291,null,null,null,null]",
+      "since": "2026-12-31T17:55:15.067Z"
     },
     {
       "repo": "volan",
@@ -167,10 +157,10 @@
       "issue": 78,
       "title": "Reminders reach the phone without the services of Google",
       "kind": "waits-for",
-      "reason": "waits for ticket #73, #46",
+      "reason": "waits for ticket #73",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[73,46],null,null,null]",
-      "since": "2026-12-31T00:48:40.115Z"
+      "state": "[\"waits-for\",null,null,null,null,[73],null,null,null]",
+      "since": "2026-12-31T17:55:15.067Z"
     },
     {
       "repo": "volan",
@@ -186,11 +176,11 @@
       "repo": "volan",
       "issue": 81,
       "title": "The service wakes phones through Google",
-      "kind": "waits-for",
-      "reason": "waits for ticket #46",
+      "kind": "same-file",
+      "reason": "same file as PR #349: `tools/local/cluster.mjs`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[46],null,null,null]",
-      "since": "2026-12-31T07:39:54.811Z"
+      "state": "[\"same-file\",null,\"tools/local/cluster.mjs\",349,null,null,null,null,null]",
+      "since": "2026-12-31T17:55:15.067Z"
     },
     {
       "repo": "volan",
@@ -308,21 +298,21 @@
       "repo": "volan",
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
-      "kind": "same-file",
-      "reason": "same file as PR #309: `api-gateway/routes.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: 3 tickets are in work, as many as agents may work",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",309,null,null,null,null,null]",
-      "since": "2026-12-31T15:10:06.697Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
+      "since": "2026-12-31T17:55:15.067Z"
     },
     {
       "repo": "volan",
       "issue": 206,
       "title": "A valid token gets 503 quickly, not 401, while the keys of the sign-in are away",
       "kind": "same-file",
-      "reason": "same file as PR #309: `services/garage/docs/requirements.md`",
+      "reason": "same file as ticket #291: `services/garage/docs/requirements.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",309,null,null,null,null,null]",
-      "since": "2026-12-31T15:10:06.697Z"
+      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",null,291,null,null,null,null]",
+      "since": "2026-12-31T17:55:15.067Z"
     },
     {
       "repo": "volan",
@@ -368,11 +358,11 @@
       "repo": "volan",
       "issue": 285,
       "title": "Lists of car makes and models in the service",
-      "kind": "pr",
-      "reason": "PR #309 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,309,null,null,null,null,null]",
-      "since": "2026-12-31T17:45:58.102Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T17:55:15.067Z"
     },
     {
       "repo": "volan",
@@ -398,11 +388,11 @@
       "repo": "volan",
       "issue": 291,
       "title": "Each kind of paper keeps details of its own, in the service",
-      "kind": "same-file",
-      "reason": "same file as PR #309: `services/garage/docs/requirements.md`",
+      "kind": "next",
+      "reason": "next: backend-developer starts to start",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",309,null,null,null,null,null]",
-      "since": "2026-12-31T15:10:06.697Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T17:55:15.067Z"
     },
     {
       "repo": "volan",
@@ -539,10 +529,10 @@
       "issue": 316,
       "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
       "kind": "same-file",
-      "reason": "same file as PR #309: `services/garage/db-migration/common`",
+      "reason": "same file as ticket #291: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",309,null,null,null,null,null]",
-      "since": "2026-12-31T16:14:48.545Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",null,291,null,null,null,null]",
+      "since": "2026-12-31T17:55:15.067Z"
     },
     {
       "repo": "volan",
@@ -599,7 +589,7 @@
       "issue": 324,
       "title": "A service gets a token from Keycloak that opens only the events",
       "kind": "pr",
-      "reason": "PR #349 is approved and waits to be merged; 4 tickets wait for its files",
+      "reason": "PR #349 is approved and waits to be merged; 5 tickets wait for its files",
       "also": [],
       "state": "[\"pr\",\"approved\",null,349,null,null,null,null,null]",
       "since": "2026-12-31T17:53:29.713Z"
@@ -669,10 +659,10 @@
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
       "kind": "same-file",
-      "reason": "same file as PR #309: `api-gateway/routes.json`",
+      "reason": "same file as ticket #291: `services/garage/agents/playbooks/rest-endpoint.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",309,null,null,null,null,null]",
-      "since": "2026-12-31T17:12:44.803Z"
+      "state": "[\"same-file\",null,\"services/garage/agents/playbooks/rest-endpoint.md\",null,291,null,null,null,null]",
+      "since": "2026-12-31T17:55:15.067Z"
     },
     {
       "repo": "volan",
@@ -698,13 +688,11 @@
       "repo": "volan",
       "issue": 341,
       "title": "The web client reads CSV files, with their days, numbers and leva",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #368",
-      "also": [
-        "PR #368 is being changed"
-      ],
-      "state": "[\"running\",null,null,368,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T17:53:29.713Z"
+      "kind": "pr",
+      "reason": "PR #368 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,368,null,null,null,null,null]",
+      "since": "2026-12-31T17:55:15.067Z"
     },
     {
       "repo": "volan",
@@ -761,10 +749,10 @@
       "issue": 350,
       "title": "The service knows the parking zones of Sofia and Varna and the text of the message",
       "kind": "same-file",
-      "reason": "same file as PR #309: `api-gateway/routes.json`",
+      "reason": "same file as ticket #291: `services/garage/agents/playbooks/rest-endpoint.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",309,null,null,null,null,null]",
-      "since": "2026-12-31T17:19:05.842Z"
+      "state": "[\"same-file\",null,\"services/garage/agents/playbooks/rest-endpoint.md\",null,291,null,null,null,null]",
+      "since": "2026-12-31T17:55:15.067Z"
     },
     {
       "repo": "volan",
@@ -871,10 +859,10 @@
       "issue": 364,
       "title": "What ends next and reminders also reach people a car is shared with, in the service",
       "kind": "waits-for",
-      "reason": "waits for ticket #360, #46, #81",
+      "reason": "waits for ticket #360, #81",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[360,46,81],null,null,null]",
-      "since": "2026-12-31T17:37:09.534Z"
+      "state": "[\"waits-for\",null,null,null,null,[360,81],null,null,null]",
+      "since": "2026-12-31T17:55:15.067Z"
     },
     {
       "repo": "volan",
@@ -911,10 +899,10 @@
       "issue": 369,
       "title": "A car knows its ecological group, in the service",
       "kind": "same-file",
-      "reason": "same file as PR #309: `services/garage/docs/requirements.md`",
+      "reason": "same file as ticket #291: `services/garage/agents/playbooks/database-change.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",309,null,null,null,null,null]",
-      "since": "2026-12-31T17:50:54.450Z"
+      "state": "[\"same-file\",null,\"services/garage/agents/playbooks/database-change.md\",null,291,null,null,null,null]",
+      "since": "2026-12-31T17:55:15.067Z"
     },
     {
       "repo": "volan",
