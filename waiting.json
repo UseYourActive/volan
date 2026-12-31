@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T00:26:03.405Z",
+  "at": "2026-12-31T00:26:53.713Z",
   "limit": null,
   "tickets": [
     {
@@ -26,21 +26,21 @@
       "repo": "volan",
       "issue": 24,
       "title": "[deps] PostgreSQL 17 to 19 in all four places, not only in the compose file",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
+      "kind": "next",
+      "reason": "next: backend-developer starts to start",
       "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T00:26:03.405Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2026-12-31T00:26:53.713Z"
     },
     {
       "repo": "volan",
       "issue": 25,
       "title": "[deps] Hold mermaid at 11 until vitepress-plugin-mermaid supports 12 or later",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T00:26:03.405Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T00:26:53.713Z"
     }
   ]
 }
