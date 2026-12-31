@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T17:17:23.101Z",
+  "at": "2026-12-31T17:18:22.730Z",
   "limit": null,
   "tickets": [
     {
@@ -338,14 +338,14 @@
       "repo": "volan",
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #315",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,315,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T17:17:23.101Z"
+      "state": "[\"running\",null,null,315,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T17:18:22.730Z"
     },
     {
       "repo": "volan",
@@ -391,13 +391,14 @@
       "repo": "volan",
       "issue": 285,
       "title": "Lists of car makes and models in the service",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #309",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [
-        "PR #309 is being changed"
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,309,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T17:03:03.573Z"
+      "state": "[\"next\",null,null,309,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T17:18:22.730Z"
     },
     {
       "repo": "volan",
