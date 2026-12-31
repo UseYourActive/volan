@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T23:54:53.417Z",
+  "at": "2026-12-31T23:55:33.144Z",
   "limit": null,
   "tickets": [
     {
@@ -815,12 +815,12 @@
       "issue": 440,
       "title": "The agents get the rules of our Angular version and can measure a slow page",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #445",
+      "reason": "running: examiner on PR #445",
       "also": [
         "PR #445 is being changed"
       ],
-      "state": "[\"running\",null,null,445,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T23:47:32.415Z"
+      "state": "[\"running\",null,null,445,null,null,null,\"examiner\",null]",
+      "since": "2026-12-31T23:55:33.144Z"
     },
     {
       "repo": "volan",
