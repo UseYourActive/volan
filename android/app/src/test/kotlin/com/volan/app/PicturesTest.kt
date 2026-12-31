@@ -87,55 +87,55 @@ class PicturesTest(
         }
 
     @Test
-    fun server() = picture.ofPage("page-server") { server(Step.ChooseServer("")) }
+    fun server() = picture.ofPage("page-server") { Server(Step.ChooseServer("")) }
 
     @Test
-    fun serverLooking() = picture.ofPage("page-server-looking") { server(Step.ChooseServer(SERVER, looking = true)) }
+    fun serverLooking() = picture.ofPage("page-server-looking") { Server(Step.ChooseServer(SERVER, looking = true)) }
 
     @Test
     fun serverWrong() =
         picture.ofPage("page-server-wrong") {
-            server(Step.ChooseServer(SERVER.replace("https", "http"), Step.SignedOut(SERVER), fault = AddressFault.NOT_SAFE))
+            Server(Step.ChooseServer(SERVER.replace("https", "http"), Step.SignedOut(SERVER), fault = AddressFault.NOT_SAFE))
         }
 
     @Test
     fun serverNoConnection() =
         picture.ofPage("page-server-no-connection") {
-            server(Step.ChooseServer("https://volan.example.com", problem = noConnection))
+            Server(Step.ChooseServer("https://volan.example.com", problem = noConnection))
         }
 
     @Test
-    fun welcome() = picture.ofPage("page-welcome") { welcome(Step.SignedOut(SERVER)) }
+    fun welcome() = picture.ofPage("page-welcome") { Welcome(Step.SignedOut(SERVER)) }
 
     @Test
-    fun welcomeOpening() = picture.ofPage("page-welcome-opening") { welcome(Step.SignedOut(SERVER, doing = Doing.OPENING)) }
+    fun welcomeOpening() = picture.ofPage("page-welcome-opening") { Welcome(Step.SignedOut(SERVER, doing = Doing.OPENING)) }
 
     @Test
-    fun welcomeClosed() = picture.ofPage("page-welcome-closed") { welcome(Step.SignedOut(SERVER, SignedOutWhy.CLOSED)) }
+    fun welcomeClosed() = picture.ofPage("page-welcome-closed") { Welcome(Step.SignedOut(SERVER, SignedOutWhy.CLOSED)) }
 
     @Test
-    fun welcomeRefused() = picture.ofPage("page-welcome-refused") { welcome(Step.SignedOut(SERVER, SignedOutWhy.REFUSED)) }
+    fun welcomeRefused() = picture.ofPage("page-welcome-refused") { Welcome(Step.SignedOut(SERVER, SignedOutWhy.REFUSED)) }
 
     @Test
-    fun welcomeOnlyHere() = picture.ofPage("page-welcome-only-here") { welcome(Step.SignedOut(SERVER, SignedOutWhy.ONLY_HERE)) }
+    fun welcomeOnlyHere() = picture.ofPage("page-welcome-only-here") { Welcome(Step.SignedOut(SERVER, SignedOutWhy.ONLY_HERE)) }
 
     @Test
-    fun signedIn() = picture.ofPage("page-signed-in") { signedIn(Step.SignedIn(PERSON)) }
+    fun signedIn() = picture.ofPage("page-signed-in") { SignedIn(Step.SignedIn(PERSON)) }
 
     @Test
-    fun signedInNoConnection() = picture.ofPage("page-signed-in-no-connection") { signedIn(Step.SignedIn(problem = noConnection)) }
+    fun signedInNoConnection() = picture.ofPage("page-signed-in-no-connection") { SignedIn(Step.SignedIn(problem = noConnection)) }
 
     @Test
-    fun signedInSigningOut() = picture.ofPage("page-signed-in-signing-out") { signedIn(Step.SignedIn(PERSON, Doing.SIGNING_OUT)) }
+    fun signedInSigningOut() = picture.ofPage("page-signed-in-signing-out") { SignedIn(Step.SignedIn(PERSON, Doing.SIGNING_OUT)) }
 
     @Composable
-    private fun server(step: Step.ChooseServer) = ServerPage(step, {}, {})
+    private fun Server(step: Step.ChooseServer) = ServerPage(step, {}, {})
 
     @Composable
-    private fun welcome(step: Step.SignedOut) = WelcomePage(step, {}, {})
+    private fun Welcome(step: Step.SignedOut) = WelcomePage(step, {}, {})
 
     @Composable
-    private fun signedIn(step: Step.SignedIn) = SignedInPage(step, {}, {})
+    private fun SignedIn(step: Step.SignedIn) = SignedInPage(step, {}, {})
 
     companion object {
         private const val SERVER = "https://volan.the-longest-name-of-a-family.example.com"
