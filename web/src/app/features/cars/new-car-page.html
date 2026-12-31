@@ -1,7 +1,9 @@
 <h1>{{ t().newCar.title }}</h1>
 <app-car-form
+  [draft]="draft"
   [button]="working() ? t().newCar.adding : t().newCar.add"
   [working]="working()"
   [problem]="problem()"
   (send)="add($event)"
+  (discarded)="problem.set(undefined)"
 />
