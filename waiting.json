@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:04:13.102Z",
+  "at": "2026-12-31T02:05:22.351Z",
   "limit": null,
   "tickets": [
     {
@@ -106,13 +106,11 @@
       "repo": "volan",
       "issue": 40,
       "title": "The client leads to Google and says who may come in",
-      "kind": "running",
-      "reason": "running: examiner on PR #104",
-      "also": [
-        "PR #104 is being changed"
-      ],
-      "state": "[\"running\",null,null,104,null,null,null,\"examiner\",null]",
-      "since": "2026-12-31T02:01:12.303Z"
+      "kind": "next",
+      "reason": "next: frontend-developer starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,104,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T02:05:22.351Z"
     },
     {
       "repo": "volan",
@@ -591,10 +589,10 @@
       "issue": 95,
       "title": "[deps] Take WireMock 3.13.3 and the Maven plugins, hold jOOQ at 3.20.3",
       "kind": "pr",
-      "reason": "PR #109 waits for its checks",
+      "reason": "PR #109 is approved and waits to be merged; 5 tickets wait for its files",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,109,null,null,null,null,null]",
-      "since": "2026-12-31T01:56:02.787Z"
+      "state": "[\"pr\",\"approved\",null,109,null,null,null,null,null]",
+      "since": "2026-12-31T02:05:22.351Z"
     },
     {
       "repo": "volan",
