@@ -1,26 +1,26 @@
 {
-  "at": "2026-12-31T19:19:06.526Z",
+  "at": "2026-12-31T19:21:57.695Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 37,
       "title": "Drop the tables of the example",
-      "kind": "pr",
-      "reason": "PR #391 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,391,null,null,null,null,null]",
-      "since": "2026-12-31T19:13:02.431Z"
+      "state": "[\"next\",null,null,391,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2026-12-31T19:21:57.695Z"
     },
     {
       "repo": "volan",
       "issue": 45,
       "title": "What ends next, over all cars",
       "kind": "same-file",
-      "reason": "same file as ticket #51: `web/src/app/app.routes.ts`",
+      "reason": "same file as ticket #293: `api-gateway/routes.json`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/app.routes.ts\",null,51,null,null,null,null]",
-      "since": "2026-12-31T19:19:06.526Z"
+      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,293,null,null,null,null]",
+      "since": "2026-12-31T19:21:57.695Z"
     },
     {
       "repo": "volan",
@@ -46,11 +46,11 @@
       "repo": "volan",
       "issue": 51,
       "title": "Pages for expenses and the service history",
-      "kind": "running",
-      "reason": "running: designer",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"designer\",null]",
-      "since": "2026-12-31T19:19:06.526Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2026-12-31T19:21:57.695Z"
     },
     {
       "repo": "volan",
@@ -291,12 +291,12 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #385",
+      "reason": "running: code-reviewer on PR #385",
       "also": [
         "PR #385 is being changed"
       ],
-      "state": "[\"running\",null,null,385,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T19:18:23.089Z"
+      "state": "[\"running\",null,null,385,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T19:21:57.695Z"
     },
     {
       "repo": "volan",
@@ -355,10 +355,10 @@
       "issue": 286,
       "title": "The service saves only makes and models of the list",
       "kind": "same-file",
-      "reason": "same file as ticket #51: `web/localdeployment/stand-ins/garage.mjs`",
+      "reason": "same file as ticket #293: `services/garage/agents/playbooks/domain-rule.md`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",null,51,null,null,null,null]",
-      "since": "2026-12-31T19:19:06.526Z"
+      "state": "[\"same-file\",null,\"services/garage/agents/playbooks/domain-rule.md\",null,293,null,null,null,null]",
+      "since": "2026-12-31T19:21:57.695Z"
     },
     {
       "repo": "volan",
