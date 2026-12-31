@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { modulesOf, plan, planParts, problems, resultOf, unableReason } from './quick.mjs';
+import { modulesOf, outcomeOf, plan, planParts, problems, resultOf, unableReason } from './quick.mjs';
 
 const POM = `<project><modules><module>api-management</module><module>app</module></modules>
 <profiles><profile><id>outside</id><modules><module>system-test</module></modules></profile></profiles></project>`;
@@ -23,6 +23,27 @@ test('runs only what the changed files need', () => {
   assert.deepEqual(names(['tools/x.mjs'], { tools: true }), ['rules', 'tests of the tools']);
 });
 
+test('actionlint runs when something it reads changed, and only then', () => {
+  const brings = (file) => [names([file], { tools: true }), planParts([file], [{ folder: 'web', kind: 'web', scripts: { test: 'x' } }], { tools: true }).map((p) => p.name)]
+    .map((parts) => parts.includes('actionlint'));
+  for (const file of ['.github/workflows/checks.yml', '.github/actions/agent/action.yml', '.github/actionlint.yaml', '.github/actionlint.yml', 'tools/checks/actionlint.mjs']) {
+    assert.deepEqual(brings(file), [true, true], file);
+  }
+  for (const file of ['README.md', '.github/dependabot.yml', 'web/src/a.ts', 'tools/checks/actionlint.test.mjs', 'docs/.github/workflows/a.yml']) {
+    assert.deepEqual(brings(file), [false, false], file);
+  }
+  assert.deepEqual(names(['.github/workflows/checks.yml']), ['rules']);
+});
+
+test('a finding of actionlint is a failure, also when its message quotes words of an outage', () => {
+  const [part] = plan(['.github/workflows/a.yml'], { tools: true }).filter((p) => p.name === 'actionlint');
+  assert.equal(outcomeOf(part, 1, '.github/workflows/a.yml:5:14: label "status code: 403" is unknown [runner-label]').state, 'failed');
+  assert.equal(outcomeOf(part, 2, 'BROKEN actionlint could not run: no such host').state, 'unable');
+  assert.equal(outcomeOf(part, 0, '').state, 'passed');
+  assert.equal(outcomeOf({ name: 'build' }, 1, 'Could not transfer artifact x').state, 'unable');
+  assert.equal(outcomeOf({ name: 'build' }, null, 'Error: spawn mvn ENOENT').state, 'unable');
+});
+
 test('a part that could not run is not a failure, and never a pass', () => {
   assert.equal(unableReason('[ERROR] a\n[ERROR] Could not transfer artifact x from github: status code: 401'), 'Could not transfer artifact x from github: status code: 401');
   assert.equal(unableReason('Error: spawn mvn ENOENT'), 'Error: spawn mvn ENOENT');
@@ -39,6 +60,8 @@ test('shows the lines that say what is wrong', () => {
   assert.deepEqual(problems('> Task :app:lintDebug FAILED\n/r/strings.xml:4: Error: unused [UnusedResources]\nMainActivityTest > itStarts FAILED'),
     ['/r/strings.xml:4: Error: unused [UnusedResources]', 'MainActivityTest > itStarts FAILED']);
   assert.deepEqual(problems('one\ntwo'), ['one', 'two']);
+  const findings = Array.from({ length: 15 }, (_, i) => `.github/workflows/a.${i % 2 ? 'yml' : 'yaml'}:${i + 1}:9: SC2086`);
+  assert.deepEqual(problems(findings.join('\n')), findings);
 });
 
 test('in a repository of the whole project each part runs in its folder, after the libraries it needs', () => {

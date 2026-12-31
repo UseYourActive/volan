@@ -32,4 +32,4 @@ jobs:
           if-no-files-found: error
           overwrite: true # by a second attempt of this run
       - name: Workflows
-        run: docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint@sha256:887a259a5a534f3c4f36cb02dca341673c6089431057242cdc931e9f133147e9 -color
+        run: node tools/checks/actionlint.mjs
