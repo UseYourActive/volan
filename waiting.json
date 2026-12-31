@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T03:51:30.606Z",
+  "at": "2026-12-31T03:52:20.580Z",
   "limit": null,
   "tickets": [
     {
@@ -9,8 +9,7 @@
       "kind": "running",
       "reason": "running: security-reviewer on PR #148",
       "also": [
-        "no free place for its next run for a review",
-        "no free place for its next run for a review"
+        "PR #148 is being changed"
       ],
       "state": "[\"running\",null,null,148,null,null,null,\"security-reviewer\",null]",
       "since": "2026-12-31T03:51:30.606Z"
@@ -259,11 +258,11 @@
       "repo": "volan",
       "issue": 63,
       "title": "The app starts on an emulator in the checks",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T03:51:30.606Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T03:52:20.580Z"
     },
     {
       "repo": "volan",
@@ -571,11 +570,11 @@
       "repo": "volan",
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
-      "kind": "no-free-place",
-      "reason": "no free place: all 3 places for agents are taken",
+      "kind": "same-file",
+      "reason": "same file as ticket #63: `.github/workflows/build-web.yml`",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
-      "since": "2026-12-31T03:51:30.606Z"
+      "state": "[\"same-file\",null,\".github/workflows/build-web.yml\",null,63,null,null,null,null]",
+      "since": "2026-12-31T03:52:20.580Z"
     },
     {
       "repo": "volan",
