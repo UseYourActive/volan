@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T15:45:27.303Z",
+  "at": "2026-12-31T15:46:12.432Z",
   "limit": null,
   "tickets": [
     {
@@ -291,7 +291,7 @@
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T15:45:27.303Z"
@@ -311,7 +311,7 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T15:45:27.303Z"
@@ -371,7 +371,7 @@
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T15:45:27.303Z"
@@ -411,7 +411,7 @@
       "issue": 281,
       "title": "Fields that may stay empty say so, and the plate has a real-looking example",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T15:45:27.303Z"
@@ -420,11 +420,14 @@
       "repo": "volan",
       "issue": 285,
       "title": "Lists of car makes and models in the service",
-      "kind": "pr",
-      "reason": "PR #309 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,309,null,null,null,null,null]",
-      "since": "2026-12-31T15:42:55.232Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"no-free-place\",null,null,309,null,null,null,null,null]",
+      "since": "2026-12-31T15:46:12.432Z"
     },
     {
       "repo": "volan",
@@ -511,7 +514,7 @@
       "issue": 298,
       "title": "The colours, the type and the distances of the new look, for the web client and the app",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T15:45:27.303Z"
