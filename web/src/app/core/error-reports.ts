@@ -7,7 +7,7 @@ const MOST = 5;
 const ERROR = 17;
 
 /**
- * An error in the browser of a customer is as real as one on the server, but nobody sees it. It is sent to where the
+ * An error in the browser of a member is as real as one on the server, but nobody sees it. It is sent to where the
  * services write their logs, and the same alarm hears it. Neither the name of the person nor what they typed goes along.
  */
 @Injectable()
