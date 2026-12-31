@@ -2,28 +2,27 @@
 @use 'sass:string';
 @use '@angular/material' as mat;
 
-/* Part of the client, never asked of another server. How to renew them: docs/design.md, D3 */
-@each $family, $file in ('Sofia Sans': 'sofia-sans', 'Sofia Sans Semi Condensed': 'sofia-sans-semi-condensed') {
-  @each $letters,
-    $range
-      in (
-        'latin':
-          'U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212',
-        'latin-ext': 'U+100-130, U+132-151, U+154-17E, U+192, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3',
-        'cyrillic': 'U+301, U+400-45F, U+490-491, U+2116'
-      )
-  {
-    @font-face {
-      font-family: $family;
-      font-weight: 1 1000;
-      font-display: swap;
-      src: url('./fonts/#{$file}-#{$letters}.woff2') format('woff2');
-      unicode-range: string.unquote($range);
-    }
+/* Part of the client, never asked of another server: docs/design.md, D3. A browser loads only what a page needs */
+@mixin letters($family, $file, $range) {
+  @font-face {
+    font-family: $family;
+    font-weight: 1 1000;
+    font-display: swap;
+    src: url('./fonts/#{$file}.woff2') format('woff2');
+    unicode-range: string.unquote($range);
   }
 }
 
-$type: 'Sofia Sans', system-ui, sans-serif;
+$latin: 'U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212';
+$latin-ext: 'U+100-130, U+132-151, U+154-17E, U+192, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3';
+$cyrillic: 'U+301, U+400-45F, U+490-491, U+2116';
+@include letters('Sofia Sans', 'sofia-sans-latin', $latin);
+@include letters('Sofia Sans', 'sofia-sans-latin-ext', $latin-ext);
+@include letters('Sofia Sans', 'sofia-sans-cyrillic', $cyrillic);
+@include letters('Sofia Sans Semi Condensed', 'sofia-sans-semi-condensed-latin', $latin);
+@include letters('Sofia Sans Semi Condensed', 'sofia-sans-semi-condensed-cyrillic', $cyrillic);
+
+$type: 'Sofia Sans', sans-serif;
 $number: 'Sofia Sans Semi Condensed', $type;
 
 /* The values of docs/design/README.md, light and dark */
@@ -125,14 +124,18 @@ html {
 
   /* Material gives the accent to each of these. Here only the main button has it */
   $quiet: var(--mat-sys-on-surface);
+  $pressed: color-mix(in srgb, currentColor 12%, transparent);
   @include mat.button-overrides(
     (
       text-label-text-color: $quiet,
       text-state-layer-color: $quiet,
+      text-ripple-color: $pressed,
       outlined-label-text-color: $quiet,
       outlined-state-layer-color: $quiet,
+      outlined-ripple-color: $pressed,
       /* Lighter than the accent its white text could not be read: it gets darker below the mouse */
         filled-state-layer-color: var(--mat-sys-scrim),
+      filled-ripple-color: transparent,
     )
   );
   @include mat.checkbox-overrides(

@@ -75,6 +75,13 @@ main > p {
   top: var(--covered-top);
   inset-inline-start: calc(var(--space-1) + var(--covered-left));
   transform: translateY(calc(-200% - var(--covered-top)));
+  min-height: var(--touch);
+  padding: 0 var(--space-2);
+  font: var(--mat-sys-label-large);
+  color: var(--mat-sys-on-surface);
+  background: var(--mat-sys-surface);
+  border: var(--line-of-control);
+  border-radius: var(--round);
 
   &:focus {
     transform: none;

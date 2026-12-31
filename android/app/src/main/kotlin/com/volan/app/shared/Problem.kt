@@ -4,12 +4,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -34,7 +31,7 @@ fun Problem(
 ) {
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(Sizes.Round),
+        shape = MaterialTheme.shapes.small,
         color = MaterialTheme.colorScheme.errorContainer,
         contentColor = MaterialTheme.colorScheme.onErrorContainer,
     ) {
@@ -42,10 +39,7 @@ fun Problem(
             Text(text, Modifier.semantics { liveRegion = LiveRegionMode.Assertive })
             if (number != null) Text(stringResource(R.string.problem_number, number), style = MaterialTheme.typography.bodySmall)
             if (onAgain != null) {
-                TextButton(
-                    onClick = onAgain,
-                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onErrorContainer),
-                ) { Text(stringResource(R.string.problem_again)) }
+                SmallButton(stringResource(R.string.problem_again), onAgain, colour = MaterialTheme.colorScheme.onErrorContainer)
             }
         }
     }
