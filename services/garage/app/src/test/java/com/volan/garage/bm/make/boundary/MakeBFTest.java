@@ -113,7 +113,25 @@ class MakeBFTest {
     "Toyota, Carina, Carina E",
     "Volkswagen, Transporter, T1",
     "Volkswagen, Transporter, T2",
-    "Volkswagen, Transporter, T3"
+    "Volkswagen, Transporter, T3",
+    "Rover, P6, 2000",
+    "Rover, P6, 2200",
+    "Rover, P6, 3500",
+    "Rover, 100, Metro",
+    "Nissan, 200SX, Silvia",
+    "Ferrari, 365, Daytona",
+    "TVR, M Series, 3000S",
+    "Mercedes-Benz, MB 100, 100 D",
+    "Audi, e-tron, Q8 e-tron",
+    "DS, 4, N°4",
+    "Suzuki, Vitara, Grand Vitara",
+    "Toyota, Aygo, Aygo X",
+    "Toyota, Verso, Corolla Verso",
+    "Volkswagen, Beetle, New Beetle",
+    "Citroën, C5, C5 X",
+    "Dacia, Nova, SupeRNova",
+    "Fiat, 500, 500 Topolino",
+    "Honda, CR-X, CR-X del Sol"
   })
   void anotherNameOfACarOrOfItsGenerationIsASearchName(
       final String make, final String model, final String otherName) {
@@ -124,6 +142,32 @@ class MakeBFTest {
         .singleElement()
         .satisfies(one -> assertThat(one.searchNames()).contains(otherName));
     assertThat(models).extracting(ModelDO::name).doesNotContain(otherName);
+  }
+
+  /** The car and its papers carry only one of these names, see the table of decision 0003. */
+  @ParameterizedTest
+  @CsvSource({
+    "Volkswagen, Vento, Jetta",
+    "Hyundai, Lantra, Elantra",
+    "Rover, 200, 25",
+    "Mercedes-Benz, M-Class, GLE-Class",
+    "Chevrolet, Kalos, Aveo",
+    "Citroën, GS, GSA",
+    "Citroën, LN, LNA",
+    "Jaguar, Mark 2, 240",
+    "Jaguar, Mark 2, 340",
+    "Jaguar, Mark X, 420G",
+    "Daimler, 2.5 V8, V8-250",
+    "LDV, 200, Pilot",
+    "LDV, 400, Convoy",
+    "Lincoln, Zephyr, MKZ",
+    "Moskvich, 3, 3e"
+  })
+  void aCarThatChangedWithItsNameIsAnEntryOfItsOwn(
+      final String make, final String model, final String otherModel) {
+    assertThat(makes.listModels(named(make).key()))
+        .extracting(ModelDO::name)
+        .contains(model, otherModel);
   }
 
   @Test
@@ -175,7 +219,7 @@ class MakeBFTest {
             .toList();
 
     assertThat(makesThen).hasSize(178);
-    assertThat(modelsThen).hasSize(2828);
+    assertThat(modelsThen).hasSize(2824);
     assertThat(makesNow).containsAll(makesThen);
     assertThat(modelsNow).containsAll(modelsThen);
   }
