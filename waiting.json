@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T02:46:41.599Z",
+  "at": "2026-12-31T02:48:42.735Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 29,
       "title": "Add a car and see it in the list",
-      "kind": "same-file",
-      "reason": "same file as PR #138: `web/package.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"web/package.json\",138,null,null,null,null,null]",
-      "since": "2026-12-31T02:39:05.943Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T02:48:42.735Z"
     },
     {
       "repo": "volan",
@@ -678,11 +678,11 @@
       "repo": "volan",
       "issue": 134,
       "title": "[deps] Update @types/node in web from 24.19.5 to 26.6.12",
-      "kind": "pr",
-      "reason": "PR #138 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,138,null,null,null,null,null]",
-      "since": "2026-12-31T02:45:54.388Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T02:48:42.735Z"
     },
     {
       "repo": "volan",
