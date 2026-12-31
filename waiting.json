@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T09:11:54.574Z",
+  "at": "2026-12-31T09:15:02.149Z",
   "limit": null,
   "tickets": [
     {
@@ -39,7 +39,7 @@
       "kind": "running",
       "reason": "running: examiner on PR #211",
       "also": [
-        "no free place for its next run for a review"
+        "next: security-reviewer starts for a review"
       ],
       "state": "[\"running\",null,null,211,null,null,null,\"examiner\",null]",
       "since": "2026-12-31T09:11:54.574Z"
@@ -188,16 +188,15 @@
       "repo": "volan",
       "issue": 57,
       "title": "Install the client on the home screen",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #209",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
       "also": [
-        "no free place for its next run for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"running\",null,null,209,null,null,null,\"code-reviewer\",null]",
-      "since": "2026-12-31T09:10:12.000Z"
+      "state": "[\"no-free-place\",null,null,209,null,null,null,null,null]",
+      "since": "2026-12-31T09:15:02.149Z"
     },
     {
       "repo": "volan",
@@ -445,11 +444,14 @@
       "repo": "volan",
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
-      "kind": "pr",
-      "reason": "PR #214 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,214,null,null,null,null,null]",
-      "since": "2026-12-31T09:09:27.884Z"
+      "kind": "no-free-place",
+      "reason": "no free place for its next run for a review",
+      "also": [
+        "no free place for its next run for a review",
+        "no free place for its next run for a review"
+      ],
+      "state": "[\"no-free-place\",null,null,214,null,null,null,null,null]",
+      "since": "2026-12-31T09:15:02.149Z"
     },
     {
       "repo": "volan",
@@ -466,7 +468,7 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T08:57:23.938Z"
@@ -516,7 +518,7 @@
       "issue": 171,
       "title": "The emulator job finds all its libraries in the cache of Gradle and works offline",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T08:57:23.938Z"
@@ -536,7 +538,7 @@
       "issue": 206,
       "title": "A valid token gets 503 quickly, not 401, while the keys of the sign-in are away",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T09:02:56.324Z"
