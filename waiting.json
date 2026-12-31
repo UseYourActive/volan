@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T11:46:20.692Z",
+  "at": "2026-12-31T11:47:07.748Z",
   "limit": null,
   "tickets": [
     {
@@ -26,11 +26,11 @@
       "repo": "volan",
       "issue": 44,
       "title": "Pages for the papers of a car",
-      "kind": "next",
-      "reason": "next: designer starts for its mockup",
+      "kind": "running",
+      "reason": "running: designer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"designer\",\"run\"]",
-      "since": "2026-12-31T11:46:20.692Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"designer\",null]",
+      "since": "2026-12-31T11:47:07.748Z"
     },
     {
       "repo": "volan",
@@ -470,11 +470,11 @@
       "repo": "volan",
       "issue": 238,
       "title": "The silent renewal of the token is refused by the policy of the page",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2026-12-31T11:46:20.692Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T11:47:07.748Z"
     }
   ]
 }
