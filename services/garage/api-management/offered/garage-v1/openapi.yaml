@@ -2,9 +2,11 @@ openapi: 3.0.3
 info:
   title: Garage
   version: 1.0.0
-  description: The cars of a person. Every operation needs the role member and shows only what belongs to the caller.
+  description: The cars of a person, and the phones that hear about them. Every operation needs the role member and shows only what belongs to the caller.
 tags:
   - name: Cars
+  - name: Phones
+  - name: AlertSettings
 security:
   - token: []
 paths:
@@ -139,6 +141,56 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoCar' }
+  /garage/v1/phones/{phoneId}:
+    parameters:
+      - name: phoneId
+        in: path
+        required: true
+        description: Made by the app, and a new one when another person signs in on the same phone
+        schema: { type: string, format: uuid }
+    put:
+      tags: [Phones]
+      operationId: registerPhone
+      summary: Say that the caller uses this phone, and where it is reached
+      description: >-
+        It is safe to repeat, and the app does so now and then, because it says when the phone was last seen. A new
+        address replaces the old one. An address belongs to one phone: another phone that had it, also one of another
+        person, is forgotten. A person has at most 10 phones; one more pushes out the one not seen longest.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PhoneRegistration' }
+      responses:
+        '204':
+          description: The phone is known, also when it was before
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoPhone' }
+    delete:
+      tags: [Phones]
+      operationId: forgetPhone
+      summary: Forget a phone, for example before signing out on it
+      responses:
+        '204':
+          description: The phone and its address are deleted
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoPhone' }
+  /garage/v1/alert-settings:
+    get:
+      tags: [AlertSettings]
+      operationId: getAlertSettings
+      summary: What an app needs to receive alerts through Google
+      responses:
+        '200':
+          description: The values, or that Google is not set up here
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AlertSettings' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
 components:
   securitySchemes:
     token: { type: http, scheme: bearer, bearerFormat: JWT }
@@ -150,6 +202,11 @@ components:
           schema: { $ref: '#/components/schemas/Problem' }
     NoCar:
       description: CAR_NOT_FOUND. There is no such car, or it belongs to somebody else; the answer does not tell which
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    NoPhone:
+      description: PHONE_NOT_FOUND. The phone belongs to somebody else, or, when it should be forgotten, there is none; the answer does not tell which
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
@@ -218,6 +275,32 @@ components:
           description: Absent on the last page
           type: integer
           format: int64
+    PhoneRegistration:
+      type: object
+      required: [address]
+      properties:
+        address:
+          type: string
+          description: The registration token that Google gave the app on this phone. Letters, digits and signs, without spaces
+          minLength: 1
+          maxLength: 4096
+          pattern: '^[\x21-\x7E]*$'
+          example: made-up-address-of-a-phone
+    AlertSettings:
+      type: object
+      required: [googleSetUp]
+      properties:
+        googleSetUp: { type: boolean, description: false when messages through Google are not set up here }
+        firebase: { $ref: '#/components/schemas/FirebaseSettings' }
+    FirebaseSettings:
+      type: object
+      description: The public values with which an app starts Firebase. Absent when Google is not set up
+      required: [projectId, applicationId, apiKey, senderId]
+      properties:
+        projectId: { type: string }
+        applicationId: { type: string }
+        apiKey: { type: string }
+        senderId: { type: string }
     Problem:
       type: object
       required: [title, status, code]
