@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:56:14.460Z",
+  "at": "2026-12-31T10:57:02.724Z",
   "limit": null,
   "tickets": [
     {
@@ -156,11 +156,13 @@
       "repo": "volan",
       "issue": 67,
       "title": "Calls of the app are generated from the contract",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to solve a merge conflict",
-      "also": [],
-      "state": "[\"next\",null,null,225,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2026-12-31T10:56:14.460Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #225",
+      "also": [
+        "PR #225 is being changed"
+      ],
+      "state": "[\"running\",null,null,225,null,null,null,\"frontend-developer\",null]",
+      "since": "2026-12-31T10:57:02.724Z"
     },
     {
       "repo": "volan",
@@ -418,11 +420,11 @@
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
-      "kind": "same-file",
-      "reason": "same file as ticket #43: `services/garage/db-migration/common/V002.00__outbox_and_inbox.sql`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common/V002.00__outbox_and_inbox.sql\",null,43,null,null,null,null]",
-      "since": "2026-12-31T10:56:14.460Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T10:57:02.724Z"
     },
     {
       "repo": "volan",
@@ -438,11 +440,11 @@
       "repo": "volan",
       "issue": 153,
       "title": "Values of Google that come later reach the Keycloak on the laptop",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to start",
+      "kind": "running",
+      "reason": "running: platform-engineer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T10:56:14.460Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
+      "since": "2026-12-31T10:57:02.724Z"
     },
     {
       "repo": "volan",
@@ -478,11 +480,11 @@
       "repo": "volan",
       "issue": 230,
       "title": "Decide whether jqwik gets an exception in the dependency review",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2026-12-31T10:45:39.692Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2026-12-31T10:57:02.724Z"
     },
     {
       "repo": "volan",
