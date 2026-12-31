@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T01:02:23.249Z",
+  "at": "2026-12-31T01:03:19.221Z",
   "limit": null,
   "tickets": [
     {
@@ -126,14 +126,13 @@
       "repo": "volan",
       "issue": 38,
       "title": "Keycloak gives the tokens that volan accepts",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #89",
       "also": [
-        "no free place for its next run for a review",
-        "no free place for its next run for a review"
+        "next: examiner starts for a review"
       ],
-      "state": "[\"next\",null,null,89,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T01:02:23.249Z"
+      "state": "[\"running\",null,null,89,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T01:03:19.221Z"
     },
     {
       "repo": "volan",
@@ -654,6 +653,26 @@
       "also": [],
       "state": "[\"same-kind\",null,null,null,null,null,null,\"backend-developer\",null]",
       "since": "2026-12-31T00:59:32.181Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 96,
+      "title": "Keep all copies of garage within the connections PostgreSQL has",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T01:03:19.221Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 97,
+      "title": "Decide how events travel on the free server, before garage runs there",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T01:03:19.221Z"
     }
   ]
 }
