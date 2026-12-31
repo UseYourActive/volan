@@ -1,16 +1,16 @@
 {
-  "at": "2026-12-31T19:09:57.464Z",
+  "at": "2026-12-31T19:13:02.431Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 37,
       "title": "Drop the tables of the example",
-      "kind": "running",
-      "reason": "running: backend-developer",
+      "kind": "pr",
+      "reason": "PR #391 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T19:06:19.331Z"
+      "state": "[\"pr\",\"checks\",null,391,null,null,null,null,null]",
+      "since": "2026-12-31T19:13:02.431Z"
     },
     {
       "repo": "volan",
@@ -67,10 +67,10 @@
       "issue": 55,
       "title": "Attachments: keep a photo or PDF of a paper or bill",
       "kind": "same-file",
-      "reason": "same file as ticket #293: `api-gateway/routes.json`",
+      "reason": "same file as PR #391: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"same-file\",null,\"api-gateway/routes.json\",null,293,null,null,null,null]",
-      "since": "2026-12-31T19:05:31.158Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",391,null,null,null,null,null]",
+      "since": "2026-12-31T19:13:02.431Z"
     },
     {
       "repo": "volan",
@@ -86,11 +86,11 @@
       "repo": "volan",
       "issue": 68,
       "title": "Keycloak knows the app",
-      "kind": "pr",
-      "reason": "PR #390 waits for its checks",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to repair failed checks",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,390,null,null,null,null,null]",
-      "since": "2026-12-31T19:09:57.464Z"
+      "state": "[\"next\",null,null,390,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2026-12-31T19:13:02.431Z"
     },
     {
       "repo": "volan",
@@ -499,10 +499,10 @@
       "issue": 316,
       "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
       "kind": "same-file",
-      "reason": "same file as ticket #293: `services/garage/docs/requirements.md`",
+      "reason": "same file as PR #391: `commons/messaging/src/test/java/com/volan/commons/messaging`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/docs/requirements.md\",null,293,null,null,null,null]",
-      "since": "2026-12-31T19:05:31.158Z"
+      "state": "[\"same-file\",null,\"commons/messaging/src/test/java/com/volan/commons/messaging\",391,null,null,null,null,null]",
+      "since": "2026-12-31T19:13:02.431Z"
     },
     {
       "repo": "volan",
