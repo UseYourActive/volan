@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T15:43:40.536Z",
+  "at": "2026-12-31T15:44:39.939Z",
   "limit": null,
   "tickets": [
     {
@@ -290,11 +290,11 @@
       "repo": "volan",
       "issue": 125,
       "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
-      "kind": "same-file",
-      "reason": "same file as PR #276: `agents/settings.json`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"agents/settings.json\",276,null,null,null,null,null]",
-      "since": "2026-12-31T15:30:43.145Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T15:44:39.939Z"
     },
     {
       "repo": "volan",
@@ -311,20 +311,20 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T15:43:40.536Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T15:44:39.939Z"
     },
     {
       "repo": "volan",
       "issue": 139,
       "title": "Decide how events travel on the free server",
-      "kind": "running",
-      "reason": "running: architect",
+      "kind": "pr",
+      "reason": "PR #311 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"architect\",null]",
-      "since": "2026-12-31T15:36:00.629Z"
+      "state": "[\"pr\",\"checks\",null,311,null,null,null,null,null]",
+      "since": "2026-12-31T15:44:39.939Z"
     },
     {
       "repo": "volan",
@@ -370,11 +370,11 @@
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
-      "kind": "same-file",
-      "reason": "same file as PR #276: `.github/dependency-review.yml`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\".github/dependency-review.yml\",276,null,null,null,null,null]",
-      "since": "2026-12-31T13:06:42.246Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T15:44:39.939Z"
     },
     {
       "repo": "volan",
@@ -385,16 +385,6 @@
       "also": [],
       "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/login.mjs\",284,null,null,null,null,null]",
       "since": "2026-12-31T15:30:43.145Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 247,
-      "title": "The design detector of Impeccable checks every page of the web client",
-      "kind": "pr",
-      "reason": "PR #276 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,276,null,null,null,null,null]",
-      "since": "2026-12-31T15:36:00.629Z"
     },
     {
       "repo": "volan",
@@ -420,11 +410,11 @@
       "repo": "volan",
       "issue": 281,
       "title": "Fields that may stay empty say so, and the plate has a real-looking example",
-      "kind": "same-file",
-      "reason": "same file as PR #276: `web/docs/design.md`",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"same-file\",null,\"web/docs/design.md\",276,null,null,null,null,null]",
-      "since": "2026-12-31T14:38:56.323Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T15:44:39.939Z"
     },
     {
       "repo": "volan",
@@ -520,11 +510,11 @@
       "repo": "volan",
       "issue": 298,
       "title": "The colours, the type and the distances of the new look, for the web client and the app",
-      "kind": "waits-for",
-      "reason": "waits for ticket #247",
+      "kind": "no-free-place",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[247],null,null,null]",
-      "since": "2026-12-31T14:39:42.020Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T15:44:39.939Z"
     },
     {
       "repo": "volan",
@@ -595,6 +585,36 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[304,305],null,null,null]",
       "since": "2026-12-31T14:51:05.363Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 312,
+      "title": "Garage offers its events as a feed over HTTP",
+      "kind": "running",
+      "reason": "running: ticket-writer",
+      "also": [],
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2026-12-31T15:44:39.939Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 313,
+      "title": "A service can read the feed of another one, and failed events are put aside",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T15:44:39.939Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 314,
+      "title": "Every environment uses the feed of events, without AWS",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T15:44:39.939Z"
     }
   ]
 }
