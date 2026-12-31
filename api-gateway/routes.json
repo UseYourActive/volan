@@ -19,6 +19,7 @@
     { "name": "alert-settings", "service": "garage", "methods": ["GET"], "path": "/garage/v1/alert-settings" },
     { "name": "makes", "service": "garage", "methods": ["GET"], "path": "/garage/v1/makes" },
     { "name": "make-models", "service": "garage", "methods": ["GET"], "path": "/garage/v1/makes/{makeKey}/models" },
+    { "name": "deadlines", "service": "garage", "methods": ["GET"], "path": "/garage/v1/deadlines" },
     { "name": "insurers", "service": "garage", "methods": ["GET"], "path": "/garage/v1/insurers" }
   ]
 }
