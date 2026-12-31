@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T10:57:50.382Z",
+  "at": "2026-12-31T10:59:37.366Z",
   "limit": null,
   "tickets": [
     {
@@ -495,6 +495,26 @@
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
       "since": "2026-12-31T10:56:14.460Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 232,
+      "title": "Owner: choose how property tests are written, with jqwik or with JUnit",
+      "kind": "needs-owner",
+      "reason": "needs the owner",
+      "also": [],
+      "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
+      "since": "2026-12-31T10:59:37.366Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 233,
+      "title": "Property tests: rule, libraries and licence check say the same",
+      "kind": "waits-for",
+      "reason": "waits for ticket #232, #48",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[232,48],null,null,null]",
+      "since": "2026-12-31T10:59:37.366Z"
     }
   ]
 }
