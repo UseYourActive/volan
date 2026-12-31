@@ -1,6 +1,5 @@
 package com.volan.garage.api.garage.v1.boundary;
 
-import com.volan.commons.error.InvalidFieldException;
 import com.volan.garage.bm.cost.boundary.CostBF;
 import com.volan.garage.bm.cost.entity.CostOfKindDO;
 import com.volan.garage.bm.cost.entity.CostOfMonthDO;
@@ -12,8 +11,6 @@ import com.volan.garage.generated.contract.garage.v1.model.CostOfMonth;
 import com.volan.garage.generated.contract.garage.v1.model.Costs;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.ws.rs.Path;
-import java.time.DateTimeException;
-import java.time.LocalDate;
 import java.util.UUID;
 import org.eclipse.microprofile.jwt.JsonWebToken;
 
@@ -32,16 +29,12 @@ public class CostResource implements CostsApi {
 
   @Override
   public Costs getCosts(final UUID carId, final String from, final String to) {
-    return toContract(costs.get(carId, token.getSubject(), toDay("from", from), toDay("to", to)));
-  }
-
-  /** The framework would answer 404 for a day that is none, such as February 30. */
-  private static LocalDate toDay(final String field, final String text) {
-    try {
-      return text == null ? null : LocalDate.parse(text);
-    } catch (final DateTimeException _) {
-      throw new InvalidFieldException(field, "must be a day of the calendar");
-    }
+    return toContract(
+        costs.get(
+            carId,
+            token.getSubject(),
+            QueryValues.toDay("from", from),
+            QueryValues.toDay("to", to)));
   }
 
   private static Costs toContract(final CostsDO found) {
