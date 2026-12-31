@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T02:12:45.913Z",
+  "at": "2026-12-31T02:13:48.955Z",
   "limit": null,
   "tickets": [
     {
@@ -249,10 +249,10 @@
       "issue": 54,
       "title": "A route may allow a larger body",
       "kind": "pr",
-      "reason": "PR #113 is approved and waits to be merged; no ticket waits for its files",
+      "reason": "PR #113 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,113,null,null,null,null,null]",
-      "since": "2026-12-31T02:08:03.367Z"
+      "state": "[\"pr\",\"checks\",null,113,null,null,null,null,null]",
+      "since": "2026-12-31T02:13:48.955Z"
     },
     {
       "repo": "volan",
