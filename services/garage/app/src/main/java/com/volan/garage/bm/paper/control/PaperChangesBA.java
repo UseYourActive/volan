@@ -1,5 +1,6 @@
 package com.volan.garage.bm.paper.control;
 
+import com.volan.commons.error.BusinessException;
 import com.volan.commons.error.ConflictException;
 import com.volan.commons.error.NotFoundException;
 import com.volan.garage.bm.car.boundary.CarBF;
@@ -28,23 +29,26 @@ public class PaperChangesBA {
   private final CarBF cars;
   private final PaperAccessBA access;
   private final PaperReadingBA reading;
+  private final PaperKindBA kinds;
   private final PaperDaysBA days;
 
   public PaperChangesBA(
       final CarBF cars,
       final PaperAccessBA access,
       final PaperReadingBA reading,
+      final PaperKindBA kinds,
       final PaperDaysBA days) {
     this.cars = cars;
     this.access = access;
     this.reading = reading;
+    this.kinds = kinds;
     this.days = days;
   }
 
   /** A repeated click gets the first paper. */
   public MarkedPaperDO add(final PaperRequestDO request) {
     final UUID carId = cars.getForChange(request.carId(), request.ownerId()).id();
-    days.check(request.details());
+    check(request.details());
     final Optional<PaperBE> earlier = access.findByKey(carId, request.idempotencyKey());
     if (earlier.isPresent()) {
       return repeated(request, earlier.get());
@@ -66,10 +70,13 @@ public class PaperChangesBA {
   public MarkedPaperDO change(
       final UUID paperId, final UUID carId, final String ownerId, final PaperDetailsDO wanted) {
     cars.getForChange(carId, ownerId);
-    days.check(wanted);
-    if (!access.update(paperId, carId, wanted)) {
-      throw notFound(paperId);
+    check(wanted);
+    final PaperBE paper = access.find(paperId, carId).orElseThrow(() -> notFound(paperId));
+    if (paper.details().kind() != wanted.kind()) {
+      throw new BusinessException(
+          PaperErrorCode.PAPER_KIND_IS_FIXED, "The kind of a paper cannot be changed");
     }
+    access.update(paperId, carId, wanted);
     LOG.infof("Paper %s of car %s was changed", paperId, carId);
     return reading.get(paperId, carId);
   }
@@ -80,6 +87,11 @@ public class PaperChangesBA {
       throw notFound(paperId);
     }
     LOG.infof("Paper %s of car %s was deleted", paperId, carId);
+  }
+
+  private void check(final PaperDetailsDO details) {
+    kinds.check(details);
+    days.check(details);
   }
 
   /** The same for a paper of another car: that it exists is not said. */

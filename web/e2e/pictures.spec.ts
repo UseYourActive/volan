@@ -1,6 +1,6 @@
 import { expect, type Page, type TestInfo } from '@playwright/test';
 import { measure, test } from './design';
-import { signIn } from './pages';
+import { expectTheLook, signIn } from './pages';
 
 /** The pictures a person or the designer looks at: npm run pictures, then test-results/pictures */
 test.skip(!process.env['PICTURES'], 'only when asked for');
@@ -12,6 +12,7 @@ const camera =
   async (name: string, fullPage = false): Promise<void> => {
     const path = `test-results/pictures/${name}-${info.project.name}.png`;
     await page.screenshot({ path, animations: 'disabled', fullPage });
+    await expectTheLook(page);
     await measure(page, devtools, info, name);
   };
 

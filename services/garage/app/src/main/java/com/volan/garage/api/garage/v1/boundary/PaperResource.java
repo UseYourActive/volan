@@ -2,20 +2,32 @@ package com.volan.garage.api.garage.v1.boundary;
 
 import com.volan.commons.web.Status;
 import com.volan.garage.bm.paper.boundary.PaperBF;
+import com.volan.garage.bm.paper.entity.InspectionDO;
+import com.volan.garage.bm.paper.entity.InspectionResult;
+import com.volan.garage.bm.paper.entity.InsuranceDO;
 import com.volan.garage.bm.paper.entity.MarkedPaperDO;
 import com.volan.garage.bm.paper.entity.PaperDetailsDO;
 import com.volan.garage.bm.paper.entity.PaperKind;
 import com.volan.garage.bm.paper.entity.PaperPlaceDO;
 import com.volan.garage.bm.paper.entity.PaperRequestDO;
+import com.volan.garage.bm.paper.entity.TaxDO;
+import com.volan.garage.bm.paper.entity.VignetteDO;
+import com.volan.garage.bm.paper.entity.VignetteSort;
 import com.volan.garage.generated.contract.garage.v1.PapersApi;
+import com.volan.garage.generated.contract.garage.v1.model.InspectionDetails;
+import com.volan.garage.generated.contract.garage.v1.model.InsuranceDetails;
 import com.volan.garage.generated.contract.garage.v1.model.Paper;
 import com.volan.garage.generated.contract.garage.v1.model.PaperDetails;
 import com.volan.garage.generated.contract.garage.v1.model.PaperPage;
+import com.volan.garage.generated.contract.garage.v1.model.TaxDetails;
+import com.volan.garage.generated.contract.garage.v1.model.VignetteDetails;
 import io.vertx.core.http.HttpServerResponse;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.core.HttpHeaders;
+import java.time.LocalTime;
 import java.util.UUID;
+import java.util.function.Function;
 import org.eclipse.microprofile.jwt.JsonWebToken;
 
 /** Translates between the contract and our own words. It decides nothing. */
@@ -70,7 +82,28 @@ public class PaperResource implements PapersApi {
         request.getValidFrom(),
         request.getValidUntil(),
         request.getPriceCents(),
-        request.getNote());
+        request.getNote(),
+        ifThere(
+            request.getInsurance(),
+            said -> new InsuranceDO(said.getInsurer(), said.getPolicyNumber())),
+        ifThere(
+            request.getInspection(),
+            said ->
+                new InspectionDO(
+                    InspectionResult.valueOf(said.getResult().name()),
+                    said.getOdometerKm(),
+                    said.getStation())),
+        ifThere(
+            request.getVignette(),
+            said ->
+                new VignetteDO(
+                    VignetteSort.valueOf(said.getSort().name()),
+                    ifThere(said.getStartsAt(), LocalTime::parse))),
+        ifThere(request.getTax(), said -> new TaxDO(said.getYear())));
+  }
+
+  private static <T, R> R ifThere(final T said, final Function<T, R> translate) {
+    return said == null ? null : translate.apply(said);
   }
 
   private static Paper toContract(final MarkedPaperDO marked) {
@@ -84,6 +117,34 @@ public class PaperResource implements PapersApi {
         .validUntil(details.validUntil())
         .priceCents(details.priceCents())
         .note(details.note())
+        .insurance(ifThere(details.insurance(), PaperResource::toContract))
+        .inspection(ifThere(details.inspection(), PaperResource::toContract))
+        .vignette(ifThere(details.vignette(), PaperResource::toContract))
+        .tax(ifThere(details.tax(), tax -> new TaxDetails().year(tax.year())))
         .current(marked.current());
+  }
+
+  private static InsuranceDetails toContract(final InsuranceDO insurance) {
+    return new InsuranceDetails()
+        .insurer(insurance.insurer())
+        .policyNumber(insurance.policyNumber());
+  }
+
+  private static InspectionDetails toContract(final InspectionDO inspection) {
+    return new InspectionDetails()
+        .result(
+            com.volan.garage.generated.contract.garage.v1.model.InspectionResult.fromValue(
+                inspection.result().name()))
+        .odometerKm(inspection.odometerKm())
+        .station(inspection.station());
+  }
+
+  private static VignetteDetails toContract(final VignetteDO vignette) {
+    return new VignetteDetails()
+        .sort(
+            com.volan.garage.generated.contract.garage.v1.model.VignetteSort.fromValue(
+                vignette.sort().name()))
+        // Always HH:mm, because the contract lets no seconds in
+        .startsAt(ifThere(vignette.startsAt(), LocalTime::toString));
   }
 }

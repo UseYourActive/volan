@@ -7,11 +7,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -32,8 +30,12 @@ import com.volan.app.R
 import com.volan.app.api.ApiProblem
 import com.volan.app.api.sentence
 import com.volan.app.shared.Loading
+import com.volan.app.shared.MainButton
 import com.volan.app.shared.PageFrame
 import com.volan.app.shared.Problem
+import com.volan.app.shared.SecondButton
+import com.volan.app.shared.SmallButton
+import com.volan.app.shared.fieldColours
 import com.volan.app.theme.Sizes
 
 /** The way into Volan: which server, signing in, and being signed in. */
@@ -80,11 +82,13 @@ internal fun ServerPage(
                     Text(stringResource(step.fault?.sentence ?: R.string.signin_server_example), said)
                 },
                 isError = step.fault != null,
+                shape = MaterialTheme.shapes.small,
+                colors = fieldColours(),
                 keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { connect() }),
             )
         }
-        item { Button(connect, enabled = !step.looking) { Text(stringResource(R.string.signin_server_connect)) } }
+        item { MainButton(stringResource(R.string.signin_server_connect), connect, enabled = !step.looking) }
         if (step.looking) item { Loading(stringResource(R.string.signin_server_looking)) }
         problem(step.problem, connect)
     }
@@ -101,15 +105,17 @@ internal fun WelcomePage(
         if (step.why == SignedOutWhy.READY) item { Text(stringResource(R.string.signin_invited)) }
         item { Text(stringResource(step.why.sentence), Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
         item {
-            Button({ onSignIn(another) }, enabled = step.doing == null) {
-                Text(stringResource(if (another) R.string.signin_another else R.string.signin_button))
-            }
+            MainButton(
+                stringResource(if (another) R.string.signin_another else R.string.signin_button),
+                { onSignIn(another) },
+                enabled = step.doing == null,
+            )
         }
         doing(step.doing)
         problem(step.problem) { onSignIn(another) }
         item { Text(stringResource(R.string.signin_server, step.server), Modifier.padding(top = Sizes.Space1)) }
         item {
-            OutlinedButton(onOtherServer, enabled = step.doing == null) { Text(stringResource(R.string.signin_other_server)) }
+            SecondButton(stringResource(R.string.signin_other_server), onOtherServer, enabled = step.doing == null)
         }
     }
 }
@@ -125,7 +131,7 @@ internal fun SignedInPage(
         if (step.name != null) item { Text(step.name) }
         problem(step.problem, onAgain)
         if (step.doing == Doing.SIGNING_IN) doing(step.doing)
-        item { TextButton(onSignOut, enabled = step.doing == null) { Text(stringResource(R.string.signout_button)) } }
+        item { SmallButton(stringResource(R.string.signout_button), onSignOut, enabled = step.doing == null) }
         if (step.doing == Doing.SIGNING_OUT) doing(step.doing)
     }
 }

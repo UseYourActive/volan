@@ -9,8 +9,11 @@ The [design guide of the web client](../../web/docs/design.md) holds here too: t
 | Web client | App |
 | --- | --- |
 | `var(--mat-sys-on-surface)` | `MaterialTheme.colorScheme.onSurface`; `ThemeTest` compares every role |
-| `--space-1` to `--space-4`, `--round`, `--reading` | [`Sizes`](../app/src/main/kotlin/com/volan/app/theme/Sizes.kt) |
+| `--space-1` to `--space-4`, `--round`, `--reading`; `Edge` is the 24 dp to the edge of the phone | [`Sizes`](../app/src/main/kotlin/com/volan/app/theme/Sizes.kt) |
 | `--touch`: 40 px | `Sizes.Touch`: 48 dp, as Android asks. The buttons of Material keep it by themselves |
+| `var(--mat-sys-title-small)` | `MaterialTheme.typography.titleSmall`, from [`Type`](../app/src/main/kotlin/com/volan/app/theme/Type.kt). `displayLarge`, the one large number, is always 64 sp |
+| `matButton="filled"`, `"outlined"`, `matButton` | `MainButton`, `SecondButton`, `SmallButton` of [`Buttons`](../app/src/main/kotlin/com/volan/app/shared/Buttons.kt). Those of Material would have the accent and round ends; `SourcesTest` refuses them |
+| A form field | `OutlinedTextField` with `colors = fieldColours()` and `shape = MaterialTheme.shapes.small` |
 | `headline-medium` for the `h1` | [`PageFrame`](../app/src/main/kotlin/com/volan/app/shared/PageFrame.kt) |
 | `app-loading`, `app-problem`, `Confirm` | [`Loading`](../app/src/main/kotlin/com/volan/app/shared/Loading.kt), [`Problem`](../app/src/main/kotlin/com/volan/app/shared/Problem.kt), [`Confirm`](../app/src/main/kotlin/com/volan/app/shared/Confirm.kt) |
 | One sentence for an empty list | [`Empty`](../app/src/main/kotlin/com/volan/app/shared/Empty.kt), with the button that fills it |
@@ -36,3 +39,8 @@ The [design guide of the web client](../../web/docs/design.md) holds here too: t
 ## A4. Colours of the phone
 
 - **A4.1** Colours never come from the wallpaper. *Check:* `SourcesTest`.
+- **A4.2** Only `MainButton` takes the accent by itself. Another place that D2.4 allows gets a part of its own in `shared/`, and `SourcesTest` names its file. *Check:* `SourcesTest`.
+
+## A5. Letters
+
+- **A5.1** Sofia Sans is part of the app, in `app/src/main/res/font`: the unchanged variable files of [Google Fonts](https://github.com/google/fonts/tree/main/ofl/sofiasans), version 4.101, under the SIL Open Font License, whose text is in `app/src/main/assets`. Neither the letters of the phone nor downloaded ones. *Check:* `LettersTest`.

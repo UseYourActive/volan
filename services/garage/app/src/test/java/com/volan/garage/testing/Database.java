@@ -59,6 +59,17 @@ public class Database {
     return db.fetch("SELECT * FROM t_paper ORDER BY position").intoMaps();
   }
 
+  /** A paper as the service wrote it before each kind had details of its own. */
+  public void insertPaperFromBefore(final UUID paperId, final UUID carId, final String kind) {
+    db.execute(
+        "INSERT INTO t_paper (paper_id, car_id, idempotency_key, kind, valid_from, valid_until)"
+            + " VALUES (?, ?, 'before-' || ?, ?, DATE '2026-04-01', DATE '2027-03-31')",
+        paperId,
+        carId,
+        kind,
+        kind);
+  }
+
   /** The database refuses every paper meanwhile, and its message shows the whole row. */
   public void whileNoPaperCanBeSaved(final Runnable work) {
     db.execute(

@@ -25,6 +25,15 @@
     <string name="problem_car_archived">This car is archived. Bring it back to change it.</string>
     <string name="problem_car_not_found">This car does not exist.</string>
     <string name="problem_phone_not_found">This phone is not registered for alerts.</string>
+    <string name="problem_paper_not_found">This paper does not exist.</string>
+    <string name="problem_paper_ends_before_it_begins">The last day is before the first day. Choose a later last day.</string>
+    <string name="problem_failed_inspection_ends_the_same_day">A failed inspection ends on the day it was done. Choose the same day as the last day.</string>
+    <string name="problem_paper_kind_is_fixed">The kind of a paper cannot be changed. Delete the paper and add a new one.</string>
+    <string name="problem_fill_not_found">This fill does not exist.</string>
+    <string name="problem_fuel_missing">Choose the fuel.</string>
+    <string name="problem_odometer_does_not_fit">This does not fit your other fills: a later day cannot have fewer kilometres. Check the kilometres and the day.</string>
+    <string name="problem_expense_not_found">This expense does not exist.</string>
+    <string name="problem_make_not_found">This make is not in the list.</string>
 
     <string name="ends_today">ends today</string>
     <plurals name="ends_in_days">

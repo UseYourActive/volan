@@ -47,7 +47,7 @@ fun PageFrame(
         Box(Modifier.windowInsetsPadding(WindowInsets.safeDrawing), Alignment.TopCenter) {
             LazyColumn(
                 modifier = Modifier.widthIn(max = Sizes.Reading).fillMaxSize(),
-                contentPadding = PaddingValues(Sizes.Space2),
+                contentPadding = PaddingValues(Sizes.Edge),
                 verticalArrangement = Arrangement.spacedBy(Sizes.Space2),
             ) {
                 if (onBack != null) {
@@ -60,7 +60,7 @@ fun PageFrame(
                     }
                 }
                 if (above != null) {
-                    item { Text(above, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleLarge) }
+                    item { Text(above, color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.titleLarge) }
                 }
                 item { Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium) }
                 content()
