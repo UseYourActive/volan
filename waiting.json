@@ -1,18 +1,16 @@
 {
-  "at": "2026-12-31T08:43:22.378Z",
+  "at": "2026-12-31T08:44:18.986Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 33,
       "title": "Test the running service with cars",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #204",
-      "also": [
-        "PR #204 is being changed"
-      ],
-      "state": "[\"running\",null,null,204,null,null,null,\"security-reviewer\",null]",
-      "since": "2026-12-31T08:38:07.016Z"
+      "kind": "pr",
+      "reason": "PR #204 is approved and waits to be merged; 5 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,204,null,null,null,null,null]",
+      "since": "2026-12-31T08:44:18.986Z"
     },
     {
       "repo": "volan",
@@ -221,7 +219,7 @@
       "kind": "running",
       "reason": "running: code-reviewer on PR #207",
       "also": [
-        "no free place for its next run for a review"
+        "next: security-reviewer starts for a review"
       ],
       "state": "[\"running\",null,null,207,null,null,null,\"code-reviewer\",null]",
       "since": "2026-12-31T08:43:22.378Z"
@@ -463,10 +461,10 @@
       "issue": 111,
       "title": "Publish every image for ARM as well as x64",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T08:21:18.264Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T08:44:18.986Z"
     },
     {
       "repo": "volan",
@@ -513,10 +511,10 @@
       "issue": 141,
       "title": "The gateway stops a body without Content-Length at 11 MB, in the form of our contracts",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: all 3 places for agents are taken",
       "also": [],
-      "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
-      "since": "2026-12-31T08:22:01.695Z"
+      "state": "[\"no-free-place\",null,null,null,null,null,\"agents\",null,null]",
+      "since": "2026-12-31T08:44:18.986Z"
     },
     {
       "repo": "volan",
