@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T15:24:35.583Z",
+  "at": "2026-12-31T15:25:23.951Z",
   "limit": null,
   "tickets": [
     {
@@ -338,11 +338,13 @@
       "repo": "volan",
       "issue": 196,
       "title": "No address of a blocked person in the log of Keycloak",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,310,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T15:24:35.583Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #310",
+      "also": [
+        "PR #310 is being changed"
+      ],
+      "state": "[\"running\",null,null,310,null,null,null,\"security-reviewer\",null]",
+      "since": "2026-12-31T15:25:23.951Z"
     },
     {
       "repo": "volan",
