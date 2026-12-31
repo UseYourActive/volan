@@ -3,7 +3,7 @@
     "name": "mermaid 12 and later",
     "dependency": "mermaid",
     "versions": ">=12",
-    "reason": "vitepress-plugin-mermaid 2.0.17, which draws the diagrams of the site, supports only mermaid 10 and 11.",
+    "reason": "mermaid 12 changes the default layout and look of our diagrams, and nobody has compared them yet.",
     "ticket": 25,
     "until": {
       "date": "2027-03-31"
