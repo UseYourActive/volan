@@ -1,0 +1,36 @@
+{
+  "role": "blueprint-keeper",
+  "repo": "ai-friendly-blueprint",
+  "issue": null,
+  "pr": null,
+  "reason": "scheduled",
+  "mode": "build",
+  "runId": 52963092428,
+  "attempt": 1,
+  "key": "plan",
+  "startedAt": "2026-12-31T12:17:30.000Z",
+  "finishedAt": "2026-12-31T12:23:37.174Z",
+  "durationMs": 367174,
+  "turns": 85,
+  "modelMs": 353999,
+  "tokens": {
+    "input": 38,
+    "output": 34096,
+    "cacheRead": 2873898,
+    "cacheWrite": 226296,
+    "total": 3134328
+  },
+  "costUsd": 3.0674435000000004,
+  "model": "claude-opus-5-6",
+  "phasesMs": {
+    "preparation": 2000,
+    "reading": 140028,
+    "changing": 57145,
+    "checking": 156305,
+    "handingIn": 15247
+  },
+  "failedCommands": 4,
+  "repeatedCommands": 0,
+  "timelineEstimated": false,
+  "result": "done"
+}
