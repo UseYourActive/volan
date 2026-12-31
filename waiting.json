@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T15:08:24.439Z",
+  "at": "2026-12-31T15:09:13.038Z",
   "limit": null,
   "tickets": [
     {
@@ -96,14 +96,14 @@
       "repo": "volan",
       "issue": 70,
       "title": "Sign in from the app through the browser of the phone",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
+      "kind": "running",
+      "reason": "running: code-reviewer on PR #284",
       "also": [
         "no free place for its next run for a review",
         "no free place for its next run for a review"
       ],
-      "state": "[\"next\",null,null,284,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2026-12-31T15:08:24.439Z"
+      "state": "[\"running\",null,null,284,null,null,null,\"code-reviewer\",null]",
+      "since": "2026-12-31T15:09:13.038Z"
     },
     {
       "repo": "volan",
@@ -302,7 +302,7 @@
       "issue": 132,
       "title": "Draw the diagrams of the site with our own component, and check that each one draws",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T15:06:29.578Z"
@@ -312,7 +312,7 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T15:06:29.578Z"
@@ -372,7 +372,7 @@
       "issue": 231,
       "title": "The quick check also runs actionlint when a workflow changed",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T15:05:49.657Z"
@@ -401,11 +401,11 @@
       "repo": "volan",
       "issue": 247,
       "title": "The design detector of Impeccable checks every page of the web client",
-      "kind": "pr",
-      "reason": "PR #276 is approved and waits to be merged; 5 tickets wait for its files",
+      "kind": "no-free-place",
+      "reason": "no free place for its next run to repair failed checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,276,null,null,null,null,null]",
-      "since": "2026-12-31T15:08:24.439Z"
+      "state": "[\"no-free-place\",null,null,276,null,null,null,null,null]",
+      "since": "2026-12-31T15:09:13.038Z"
     },
     {
       "repo": "volan",
@@ -422,7 +422,7 @@
       "issue": 270,
       "title": "Improvements of the blueprint to look at (0.12.1)",
       "kind": "no-free-place",
-      "reason": "no free place: 3 tickets are in work, as many as agents may work",
+      "reason": "no free place: 4 tickets are in work, as many as agents may work",
       "also": [],
       "state": "[\"no-free-place\",null,null,null,null,null,\"in-progress\",null,null]",
       "since": "2026-12-31T15:05:49.657Z"
