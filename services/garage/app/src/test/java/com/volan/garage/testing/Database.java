@@ -297,6 +297,23 @@ public class Database {
     }
   }
 
+  /** Every column of every sharing, to see what is kept and that nothing changed. */
+  public List<Map<String, Object>> shares() {
+    return db.fetch("SELECT * FROM t_car_share ORDER BY expires_at, share_id").intoMaps();
+  }
+
+  /** The database refuses every sharing meanwhile, and its message shows the whole row. */
+  public void whileNoShareCanBeSaved(final Runnable work) {
+    db.execute(
+        "ALTER TABLE t_car_share ADD CONSTRAINT no_share_can_be_saved CHECK (name IS NULL) NOT"
+            + " VALID");
+    try {
+      work.run();
+    } finally {
+      db.execute("ALTER TABLE t_car_share DROP CONSTRAINT no_share_can_be_saved");
+    }
+  }
+
   /** So many cars of different people, each with an inspection that ends on this day. */
   public void insertCarsWithAPaper(final int howMany, final LocalDate end) {
     db.execute(

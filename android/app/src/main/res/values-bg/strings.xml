@@ -36,6 +36,11 @@
     <string name="problem_attachment_not_found">Няма такъв файл.</string>
     <string name="problem_file_kind_not_allowed">Могат да се запазват само снимки (JPEG или PNG) и PDF файлове.</string>
     <string name="problem_too_many_attachments">Тук вече има 5 файла. Изтрийте един, за да добавите друг.</string>
+    <string name="problem_already_shared">Тази кола вече е споделена с вас. Връзката все още важи за друг човек.</string>
+    <string name="problem_car_is_yours">Тази кола е ваша. Изпратете връзката на човека, с когото я споделяте.</string>
+    <string name="problem_share_code_not_found">Тази връзка не е валидна или вече не важи. Поискайте нова от собственика на колата.</string>
+    <string name="problem_share_not_found">Това споделяне вече го няма.</string>
+    <string name="problem_too_many_shares">Тази кола вече е споделена 10 пъти, заедно с връзките, които още никой не е използвал. Прекратете едно споделяне, за да добавите ново.</string>
     <string name="problem_make_not_found">Тази марка я няма в списъка.</string>
     <string name="problem_make_not_in_list">Тази марка я няма в списъка. Напишете марка от списъка или оставете марката и модела празни.</string>
     <string name="problem_model_not_of_make">Този модел го няма в списъка на марката. Напишете модел от списъка или оставете модела празен.</string>
