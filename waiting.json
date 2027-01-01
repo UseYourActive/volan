@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:38:48.685Z",
+  "at": "2027-01-01T00:41:12.864Z",
   "limit": null,
   "tickets": [
     {
@@ -786,11 +786,11 @@
       "repo": "volan",
       "issue": 403,
       "title": "Signing out of the app ends its lasting session at Keycloak, also for a copied token",
-      "kind": "pr",
-      "reason": "PR #455 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,455,null,null,null,null,null]",
-      "since": "2027-01-01T00:38:48.685Z"
+      "state": "[\"next\",null,null,455,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T00:41:12.864Z"
     },
     {
       "repo": "volan",
@@ -816,11 +816,11 @@
       "repo": "volan",
       "issue": 441,
       "title": "Trial: the backend developer works with the Quarkus agent server",
-      "kind": "pr",
-      "reason": "PR #457 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,457,null,null,null,null,null]",
-      "since": "2027-01-01T00:38:00.900Z"
+      "state": "[\"next\",null,null,457,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T00:41:12.864Z"
     },
     {
       "repo": "volan",
