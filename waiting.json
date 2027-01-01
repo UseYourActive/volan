@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T11:14:01.419Z",
+  "at": "2027-01-01T11:15:41.741Z",
   "limit": null,
   "tickets": [
     {
@@ -986,13 +986,11 @@
       "repo": "volan",
       "issue": 599,
       "title": "Compare the ways to send an SMS, free and paid",
-      "kind": "running",
-      "reason": "running: examiner on PR #614",
-      "also": [
-        "PR #614 is being changed"
-      ],
-      "state": "[\"running\",null,null,614,null,null,null,\"examiner\",null]",
-      "since": "2027-01-01T11:14:01.419Z"
+      "kind": "next",
+      "reason": "next: architect starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,614,null,null,null,\"architect\",\"run\"]",
+      "since": "2027-01-01T11:15:41.741Z"
     },
     {
       "repo": "volan",
@@ -1005,16 +1003,6 @@
       ],
       "state": "[\"waits-for\",null,null,null,null,[599],null,null,null]",
       "since": "2027-01-01T11:00:55.238Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 602,
-      "title": "The web client writes two full stops after the Bulgarian date of an archived car",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2027-01-01T11:13:14.257Z"
     },
     {
       "repo": "volan",
@@ -1125,6 +1113,16 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[607],null,null,null]",
       "since": "2027-01-01T11:10:15.421Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 615,
+      "title": "The page of an archived car names the day without a time, and in Bulgarian with one full stop",
+      "kind": "same-file",
+      "reason": "same file as PR #561: `web/src/app/core/texts/language.ts`",
+      "also": [],
+      "state": "[\"same-file\",null,\"web/src/app/core/texts/language.ts\",561,null,null,null,null,null]",
+      "since": "2027-01-01T11:15:41.741Z"
     }
   ]
 }
