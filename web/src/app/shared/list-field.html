@@ -1,0 +1,36 @@
+<mat-form-field appearance="outline" subscriptSizing="dynamic">
+  <mat-label>{{ name() }}</mat-label>
+  <input
+    #field
+    matInput
+    autocomplete="off"
+    [value]="text()"
+    [disabled]="off()"
+    disabledInteractive
+    [matAutocomplete]="list"
+    (input)="typed.emit(field.value)"
+    (blur)="blurred()"
+  />
+  <mat-autocomplete
+    #list="matAutocomplete"
+    [displayWith]="nameOf"
+    (optionSelected)="choose($event)"
+    (closed)="closed()"
+  >
+    @for (entry of found(); track entry.key) {
+      <mat-option [value]="entry">{{ entry.name }}</mat-option>
+    }
+  </mat-autocomplete>
+  <mat-hint>{{ shownHint() }}</mat-hint>
+  <mat-error>{{ wrong() }}</mat-error>
+</mat-form-field>
+@if (problem()) {
+  <app-problem [error]="problem()" canRepeat (again)="again.emit()" />
+}
+<p role="status">{{ nothingFits() ? t().listField.nothing : '' }}</p>
+@if (reportShown()) {
+  <p class="report">
+    <a [href]="report()" target="_blank" rel="noopener noreferrer">{{ missing() }}</a>
+    {{ t().listField.public }}
+  </p>
+}
