@@ -582,9 +582,9 @@ paths:
       operationId: listReminders
       summary: The reminders that the caller has not seen, over all cars in use
       description: >-
-        The service looks every hour for deadlines and makes a reminder 30, 7 and 1 days before each one. Of several
-        reminders of the same deadline only the last one counts: it is here until it is seen, and the earlier ones are
-        not. A reminder is here only as long as its deadline is one of listDeadlines: not after the paper was renewed
+        The service looks every hour for deadlines and makes a reminder 30, 7 and 1 days before each one; when it could
+        not look for some days, only the one that fits the days left. Of several reminders of the same deadline only the
+        last one counts: it is here until it is seen, and the earlier ones are not. A reminder is here only as long as its deadline is one of listDeadlines: not after the paper was renewed
         or deleted, the day changed, the part was paid or the car archived.
       responses:
         '200':

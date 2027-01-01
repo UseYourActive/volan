@@ -67,7 +67,7 @@ public class PaperBF {
   /**
    * For features that need the deadlines and not what is missing.
    *
-   * @param inUse cars that are in use; whose they are, was checked before
+   * @param inUse cars that are in use; who may see them, the caller has to know
    * @return every deadline of their papers, however many there are, the soonest first
    */
   public List<DeadlineDO> deadlinesOf(final List<CarBE> inUse) {
