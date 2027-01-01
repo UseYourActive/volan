@@ -160,6 +160,11 @@ html {
       focused-arrow-color: $quiet,
     )
   );
+  @include mat.autocomplete-overrides(
+    (
+      container-elevation-shadow: none,
+    )
+  );
   @include mat.form-field-overrides(
     (
       outlined-caret-color: $quiet,
@@ -219,7 +224,8 @@ html .mat-mdc-form-field {
 }
 
 /* No shadow, so a line says where the list of a choice ends */
-.mat-mdc-select-panel {
+.mat-mdc-select-panel,
+.mat-mdc-autocomplete-panel {
   border: var(--line);
 }
 
@@ -249,7 +255,7 @@ body::after {
   box-sizing: border-box;
   padding-bottom: var(--covered-bottom);
 
-  &:has(> .mat-mdc-select-panel-above) {
+  &:has(.mat-mdc-select-panel-above, .mat-mdc-autocomplete-panel-above) {
     padding-block: var(--covered-top) 0;
   }
 }
