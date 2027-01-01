@@ -39,7 +39,7 @@ A judgement, not a measurement.
 | 9 | "May I drive in?" for low-emission zones | The zone in Sofia is set to grow from 2027 | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | 10 | Fault codes in plain words | For cars whose maker offers no app | [#5](https://github.com/UseYourActive/volan/issues/5) |
 
-**What we do not copy:** booking workshops, valuing cars, reports about the police and live traffic. Others do them well, and they need partners or millions of users.
+**Not copied:** booking workshops, valuing cars, reports about the police and live traffic. Others do them well, and they need partners or millions of users.
 
 ## How we will know that it works
 
