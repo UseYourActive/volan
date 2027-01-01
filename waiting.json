@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T03:42:53.538Z",
+  "at": "2027-01-01T03:43:41.898Z",
   "limit": null,
   "tickets": [
     {
@@ -799,6 +799,16 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[350],null,null,null]",
       "since": "2027-01-01T03:42:06.618Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 508,
+      "title": "The table of \"What ends next\" leaves room for the ring of the focus",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
+      "also": [],
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2027-01-01T03:43:41.898Z"
     }
   ]
 }
