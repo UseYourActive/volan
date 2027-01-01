@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:49:45.391Z",
+  "at": "2027-01-01T00:50:33.798Z",
   "limit": null,
   "tickets": [
     {
@@ -36,13 +36,11 @@
       "repo": "volan",
       "issue": 55,
       "title": "Attachments: keep a photo or PDF of a paper or bill",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #456",
-      "also": [
-        "PR #456 is being changed"
-      ],
-      "state": "[\"running\",null,null,456,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T00:34:08.253Z"
+      "kind": "pr",
+      "reason": "PR #456 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,456,null,null,null,null,null]",
+      "since": "2027-01-01T00:50:33.798Z"
     },
     {
       "repo": "volan",
@@ -271,10 +269,10 @@
       "issue": 286,
       "title": "The service saves only makes and models of the list",
       "kind": "same-file",
-      "reason": "same file as ticket #53: `web/localdeployment/stand-ins/garage.mjs`",
+      "reason": "same file as PR #473: `web/localdeployment/stand-ins/garage.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",null,53,null,null,null,null]",
-      "since": "2027-01-01T00:47:17.024Z"
+      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",473,null,null,null,null,null]",
+      "since": "2027-01-01T00:50:33.798Z"
     },
     {
       "repo": "volan",
@@ -291,20 +289,20 @@
       "issue": 292,
       "title": "An insurance and a tax know their parts and which of them are paid",
       "kind": "same-file",
-      "reason": "same file as PR #449: `web/src/app/core/texts/bg.ts`",
+      "reason": "same file as PR #473: `web/src/app/core/texts/bg.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/texts/bg.ts\",449,null,null,null,null,null]",
-      "since": "2026-12-31T23:53:52.842Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/texts/bg.ts\",473,null,null,null,null,null]",
+      "since": "2027-01-01T00:50:33.798Z"
     },
     {
       "repo": "volan",
       "issue": 294,
       "title": "Forms of their own for vignette and inspection",
       "kind": "same-file",
-      "reason": "same file as ticket #53: `web/localdeployment/stand-ins/garage.mjs`",
+      "reason": "same file as PR #473: `web/localdeployment/stand-ins/garage.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",null,53,null,null,null,null]",
-      "since": "2027-01-01T00:47:17.024Z"
+      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",473,null,null,null,null,null]",
+      "since": "2027-01-01T00:50:33.798Z"
     },
     {
       "repo": "volan",
@@ -869,10 +867,10 @@
       "issue": 466,
       "title": "A slipped digit in the kilometres of a new fill is asked about, and the entry that blocks it is named",
       "kind": "same-file",
-      "reason": "same file as PR #449: `web/src/app/core/texts/en.ts`",
+      "reason": "same file as PR #473: `web/src/app/core/texts/en.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/texts/en.ts\",449,null,null,null,null,null]",
-      "since": "2027-01-01T00:42:23.505Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/texts/en.ts\",473,null,null,null,null,null]",
+      "since": "2027-01-01T00:50:33.798Z"
     },
     {
       "repo": "volan",
