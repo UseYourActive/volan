@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T20:10:04.395Z",
+  "at": "2027-01-01T20:10:51.484Z",
   "limit": {
     "since": "2027-01-01T11:28:35.703Z",
     "nextTry": "2027-01-01T20:39:52.434Z",
@@ -428,15 +428,15 @@
       "repo": "volan",
       "issue": 360,
       "title": "Somebody a car is shared with reads it, and a stranger still gets nothing",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #559",
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 20:39 UTC, with one run",
       "also": [
         "the plan has no capacity: the next try is about 20:39 UTC, with one run",
         "the plan has no capacity: the next try is about 20:39 UTC, with one run",
         "the plan has no capacity: the next try is about 20:39 UTC, with one run"
       ],
-      "state": "[\"running\",null,null,559,null,null,null,\"code-reviewer\",null]",
-      "since": "2027-01-01T20:10:04.395Z"
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T20:10:51.484Z"
     },
     {
       "repo": "volan",
