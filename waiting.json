@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T07:17:05.291Z",
+  "at": "2027-01-01T07:17:50.976Z",
   "limit": null,
   "tickets": [
     {
@@ -210,13 +210,11 @@
       "repo": "volan",
       "issue": 287,
       "title": "Choose make and model from lists in the client",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #529",
-      "also": [
-        "PR #529 is being changed"
-      ],
-      "state": "[\"running\",null,null,529,null,null,null,\"frontend-developer\",null]",
-      "since": "2027-01-01T07:03:13.377Z"
+      "kind": "pr",
+      "reason": "PR #529 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,529,null,null,null,null,null]",
+      "since": "2027-01-01T07:17:50.976Z"
     },
     {
       "repo": "volan",
@@ -486,13 +484,11 @@
       "repo": "volan",
       "issue": 359,
       "title": "The owner shares a car by a link that works once, and ends it, in the service",
-      "kind": "running",
-      "reason": "running: backend-developer",
-      "also": [
-        "PR #536 is being changed"
-      ],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T06:57:04.068Z"
+      "kind": "pr",
+      "reason": "PR #536 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,536,null,null,null,null,null]",
+      "since": "2027-01-01T07:17:50.976Z"
     },
     {
       "repo": "volan",
