@@ -39,5 +39,6 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | WEB-033 | Without two different readings of the kilometres the page MUST say what is missing for the cost for each kilometre, never with 0 | `costs`, `costs-page` |
 | WEB-034 | Every number the bars of the months show MUST stand in a table that a screen reader reads, and the bars of ten years MUST fit on a phone without moving sideways | `costs`, `costs-page` |
 | WEB-035 | The chosen time of the costs MUST be in the address, and a late answer for another time MUST NOT be shown | `costs`, `costs-page` |
+| WEB-036 | The forms of a vignette and of an inspection MUST show at most five fields before "More" and none for the kind, MUST fill what follows from a choice only where the person has typed nothing else, MUST NOT show or save a proposal for an earlier choice as that for the last one, also after a reload, MUST say so when they cannot tell whether the stored values of a changed paper still fit, and MUST work without a proposal | `vignette-form`, `inspection-form`, `papers` |
 
 Before you add one, ask: can I imagine the test? If not, the sentence is not finished.

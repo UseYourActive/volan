@@ -74,6 +74,23 @@ describe('PapersSection', () => {
     expect(page.querySelector('details')).toBeNull();
   });
 
+  it('shows the sort of a vignette, and the result and the kilometres of an inspection', async () => {
+    const inspection = { kind: 'INSPECTION', inspection: { result: 'PASSED', odometerKm: 123456 } } as const;
+    server(
+      list([
+        paper({ kind: 'VIGNETTE', vignette: { sort: 'YEAR' }, priceCents: 6450 }),
+        paper({ paperId: OTHER, validUntil: '2027-05-01', ...inspection }),
+        paper({ validUntil: '2026-01-01', current: false, kind: 'INSPECTION', inspection: { result: 'FAILED' } }),
+      ]),
+    );
+    const { rows, links, cells, openEarlier } = await show();
+    expect(rows()[0]).toContain('on 31 March 2027 Year · €64.50');
+    expect(rows()[1]).toContain('on 1 May 2027 Passed · 123,456 km');
+    expect(links()[1]).toEqual(['Renew the vignette', `${CAR}/papers/new?kind=VIGNETTE&from=2027-04-01&sort=YEAR`]);
+    await openEarlier();
+    expect(cells()[0]?.[0]).toBe('Inspection, 1 April 2026 to 1 January 2026 Failed');
+  });
+
   it.each([
     ['2026-12-31', 'Ends today, on 31 December 2026', 'Изтича днес, на 31 декември 2026 г.'],
     ['2027-01-01', 'Ends tomorrow, on 1 January 2027', 'Изтича утре, на 1 януари 2027 г.'],

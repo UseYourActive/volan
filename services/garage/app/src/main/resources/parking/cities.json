@@ -1,5 +1,51 @@
 [
   {
+    "key": "burgas",
+    "nameBg": "Бургас",
+    "nameEn": "Burgas",
+    "zones": [
+      {
+        "kind": "BLUE",
+        "number": "1356",
+        "minutesPerMessage": 60,
+        "priceCents": 100,
+        "freeOnHolidays": true,
+        "hours": [
+          {
+            "days": ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"],
+            "opensAt": "09:00",
+            "closesAt": "19:00"
+          }
+        ],
+        "source": "https://www.transportburgas.bg/bg/%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0-%D0%B2-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%B8-%D0%B7%D0%BE%D0%BD%D0%B8-%D0%B3%D1%80%D0%B0%D0%B4-%D0%B1%D1%83%D1%80%D0%B3%D0%B0%D1%81",
+        "checkedOn": "2027-01-01"
+      },
+      {
+        "kind": "GREEN",
+        "number": "1357",
+        "minutesPerMessage": 60,
+        "priceCents": 100,
+        "freeOnHolidays": true,
+        "hours": [
+          {
+            "days": ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"],
+            "opensAt": "11:00",
+            "closesAt": "20:00",
+            "season": { "firstDay": "05-01", "lastDay": "09-30" }
+          },
+          {
+            "days": ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"],
+            "opensAt": "09:00",
+            "closesAt": "19:00",
+            "season": { "firstDay": "10-01", "lastDay": "04-30" }
+          }
+        ],
+        "source": "https://www.transportburgas.bg/bg/%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0-%D0%B2-%D0%B7%D0%B5%D0%BB%D0%B5%D0%BD%D0%B0-%D0%B7%D0%BE%D0%BD%D0%B0-%D0%B3%D1%80%D0%B0%D0%B4-%D0%B1%D1%83%D1%80%D0%B3%D0%B0%D1%81",
+        "checkedOn": "2027-01-01"
+      }
+    ]
+  },
+  {
     "key": "sofia",
     "nameBg": "София",
     "nameEn": "Sofia",

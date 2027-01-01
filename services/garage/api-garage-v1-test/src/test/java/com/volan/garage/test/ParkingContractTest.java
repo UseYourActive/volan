@@ -31,7 +31,13 @@ class ParkingContractTest {
     assertThat(parking.getMessage()).isEqualTo("TEST001");
     assertThat(parking.getMessageMissing()).isNull();
     assertThat(parking.getCities()).extracting(ParkingCity::getKey).contains("sofia", "varna");
-    final ParkingZone blue = parking.getCities().getFirst().getZones().getFirst();
+    final ParkingZone blue =
+        parking.getCities().stream()
+            .filter(city -> "sofia".equals(city.getKey()))
+            .findFirst()
+            .orElseThrow()
+            .getZones()
+            .getFirst();
     assertThat(blue.getKind()).isEqualTo(ParkingZoneKind.BLUE);
     assertThat(blue).hasNoNullFieldsOrProperties();
     assertThat(blue.getHours())

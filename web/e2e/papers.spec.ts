@@ -14,6 +14,7 @@ interface Said {
   validUntil: string;
   priceCents?: number;
   note?: string;
+  vignette?: { sort: string };
 }
 
 /** A new car of Ben with these papers, and its page is open. The papers go to the played service as the client sends them. */
@@ -43,6 +44,17 @@ async function openCarWith(page: Page, ...papers: Said[]): Promise<void> {
   await expect(page.getByRole('listitem')).toHaveCount(4);
 }
 
+/** The whole button can be seen: on a phone the menu lies over the lower edge of the screen. */
+async function expectAboveTheMenu(page: Page, button: string): Promise<void> {
+  const place = page.getByRole('button', { name: button });
+  await expect(place).toBeInViewport({ ratio: 1 });
+  const covered = await place.evaluate((element) => {
+    const { left, right, bottom } = element.getBoundingClientRect();
+    return !element.contains(document.elementFromPoint((left + right) / 2, bottom - 2));
+  });
+  expect(covered, 'the menu covers the button').toBe(false);
+}
+
 const row = (page: Page, kind: string) =>
   page.getByRole('region', { name: 'Papers' }).getByRole('listitem').filter({ hasText: kind });
 const INSURANCE = { kind: 'INSURANCE', validFrom: '2026-04-01', validUntil: '2027-03-31' };
@@ -54,17 +66,15 @@ test('somebody adds, renews, corrects and deletes a paper, with the keyboard alo
   await looksRight(page);
   await tabTo(page, page.getByRole('link', { name: 'Add an insurance' }));
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { name: 'Add a paper' })).toBeVisible();
-  await expect(page).toHaveTitle('Add a paper – Volan');
+  await expect(page.getByRole('heading', { name: 'Add an insurance' })).toBeVisible();
+  await expect(page).toHaveTitle('Add an insurance – Volan');
   await expect(page.getByLabel('First day')).toHaveValue('2026-12-31');
   await expect(page.getByLabel('Last day')).toHaveValue('2027-12-30');
   await expect(page.getByRole('button', { name: 'Add the paper' })).toBeInViewport({ ratio: 1 });
   await looksRight(page);
 
-  await tabTo(page, page.getByRole('combobox', { name: 'Kind' }));
-  await expect(page.getByRole('combobox', { name: 'Kind' })).toHaveText('Insurance');
-  await page.keyboard.press('Tab');
-  await expect(page.getByLabel('First day')).toBeFocused();
+  await expect(page.getByLabel('Kind')).toHaveCount(0);
+  await tabTo(page, page.getByLabel('First day'));
   await page.keyboard.type('04042026'); // the same in every order of day and month
   await expect(page.getByLabel('First day')).toHaveValue('2026-04-04');
   await expect(page.getByLabel('Last day')).toHaveValue('2027-04-03');
@@ -85,9 +95,8 @@ test('somebody adds, renews, corrects and deletes a paper, with the keyboard alo
 
   await tabTo(page, page.getByRole('link', { name: 'Renew the insurance' }), PAST_THE_PAGE);
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { name: 'Renew a paper' })).toBeVisible();
-  await expect(page).toHaveTitle('Renew a paper – Volan');
-  await expect(page.getByRole('combobox', { name: 'Kind' })).toHaveText('Insurance');
+  await expect(page.getByRole('heading', { name: 'Renew the insurance' })).toBeVisible();
+  await expect(page).toHaveTitle('Renew the insurance – Volan');
   await expect(page.getByLabel('First day')).toHaveValue('2027-04-04');
   await expect(page.getByLabel('Last day')).toHaveValue('2028-04-03');
   await tabTo(page, page.getByRole('button', { name: 'Add the paper' }));
@@ -102,7 +111,7 @@ test('somebody adds, renews, corrects and deletes a paper, with the keyboard alo
 
   await tabTo(page, old);
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { name: 'Change a paper' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Change the insurance' })).toBeVisible();
   await expect(page.getByLabel('Price in euro')).toHaveValue('250.00');
   await expect(page.getByLabel('Note')).toHaveValue('Paid in\ntwo parts');
   await looksRight(page);
@@ -240,8 +249,7 @@ test('a new paper is there again after the sign-in ran out, and saving makes exa
   await expect(page.getByText('You were signed out because the time was over.')).toBeVisible();
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page.getByText('We kept what you typed. Check it and save.')).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Renew a paper' })).toBeVisible();
-  await expect(page.getByRole('combobox', { name: 'Kind' })).toHaveText('Insurance');
+  await expect(page.getByRole('heading', { name: 'Renew the insurance' })).toBeVisible();
   await expect(page.getByLabel('First day')).toHaveValue('2027-04-01');
   await expect(page.getByLabel('Last day')).toHaveValue('2027-09-30');
   await expect(page.getByLabel('Price in euro')).toHaveValue('125.50');
@@ -289,12 +297,253 @@ test('a car with a hundred and fifty papers in Bulgarian', async ({ page }) => {
   await expect(page.getByText('40 документа')).toBeVisible();
   await looksRight(page);
   await page.getByRole('link', { name: 'Поднови прегледа' }).click();
+  await page.getByText('Минал', { exact: true }).click();
+  await page.getByText('Още', { exact: true }).click();
   await expect(page.getByRole('textbox', { name: 'Цена в евро (по желание)', exact: true })).toBeVisible();
   await expect(page.getByRole('textbox', { name: 'Бележка (по желание)', exact: true })).toBeVisible();
   await expectWholeNames(page);
-  await page.getByLabel('Последен ден').fill('2026-12-01');
+  await page.getByLabel('Следващ преглед до').fill('2026-12-01');
   await page.getByLabel('Цена в евро').fill('?');
   await page.getByRole('button', { name: 'Добави документа' }).click();
-  await expect(page.getByText('Изберете 1 януари 2027 г. или по-късен ден.')).toBeVisible();
+  await expect(page.getByText(/Изберете .* или по-късен ден\./)).toBeVisible();
   await looksRight(page);
+});
+
+test('somebody adds a vignette with one choice and renews it, with the keyboard alone', async ({ page }) => {
+  test.slow(); // looks at every state, light and dark
+  await page.clock.setFixedTime(new Date('2027-03-10T12:00:00+02:00')); // a Wednesday
+  await openCarWith(page);
+  await tabTo(page, page.getByRole('link', { name: 'Add a vignette' }), PAST_THE_PAGE);
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Add a vignette' })).toBeVisible();
+  const add = page.getByRole('button', { name: 'Add the paper' });
+  await expect(add).toBeInViewport({ ratio: 1 });
+  await looksRight(page);
+  await page.getByRole('radio', { name: 'Day', exact: true }).focus();
+  await page.keyboard.press('Space');
+  await expect(page.getByLabel('Hour (optional)')).toBeVisible();
+  await expect(add).toBeInViewport({ ratio: 1 });
+  await expectWholeNames(page);
+  await looksRight(page);
+
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('radio', { name: 'Weekend' })).toBeChecked();
+  await expect(page.getByLabel('First day')).toHaveValue('2027-03-12');
+  await expect(page.getByText('begins on a Friday: this one on 12 March 2027')).toBeVisible();
+  await looksRight(page);
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('radio', { name: 'Month' })).toBeChecked();
+  await expect(page.getByLabel('First day')).toHaveValue('2027-03-10');
+  await expect(page.getByLabel('Last day')).toHaveValue('2027-04-09');
+  await expect(page.getByLabel('Price in euro')).toHaveValue('19.90');
+  await tabTo(page, page.getByText('More', { exact: true }));
+  await page.keyboard.press('Enter');
+  await expect(page.getByLabel('Note')).toBeVisible();
+  await looksRight(page);
+  await tabTo(page, add);
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('The paper was added.')).toBeVisible();
+  await expect(row(page, 'Vignette')).toContainText('Ends in 30 days, on 9 April 2027');
+  await expect(row(page, 'Vignette')).toContainText('Month · €19.90');
+
+  await tabTo(page, page.getByRole('link', { name: 'Renew the vignette' }), PAST_THE_PAGE);
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Renew the vignette' })).toBeVisible();
+  await expect(page.getByRole('radio', { name: 'Month' })).toBeChecked();
+  await expect(page.getByLabel('First day')).toHaveValue('2027-04-10');
+  await expect(page.getByLabel('Last day')).toHaveValue('2027-05-09');
+});
+
+test('somebody adds an inspection, with the keyboard alone', async ({ page }) => {
+  test.slow(); // looks at every state, light and dark
+  await page.clock.setFixedTime(new Date('2027-03-10T12:00:00+02:00'));
+  await openCarWith(page);
+  await tabTo(page, page.getByRole('link', { name: 'Add an inspection' }), PAST_THE_PAGE);
+  await page.keyboard.press('Enter');
+  const add = page.getByRole('button', { name: 'Add the paper' });
+  await expect(page.getByText('Add the year of the car')).toBeVisible();
+  await expect(add).toBeInViewport({ ratio: 1 });
+  await looksRight(page);
+  await tabTo(page, add);
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Choose the result of the inspection.')).toBeVisible();
+  await expect(page.getByRole('radio', { name: 'Passed' })).toBeFocused();
+  await looksRight(page);
+
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('radio', { name: 'Failed' })).toBeChecked();
+  await expect(page.getByLabel('Next inspection until')).toHaveCount(0);
+  await looksRight(page);
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.getByLabel('Next inspection until')).toHaveValue('2028-03-09');
+  await tabTo(page, page.getByLabel('Kilometres'));
+  await page.keyboard.type('84650');
+  await tabTo(page, page.getByText('More', { exact: true }));
+  await page.keyboard.press('Enter');
+  await expect(page.getByLabel('Station')).toBeVisible();
+  await expectWholeNames(page);
+  await looksRight(page);
+  await tabTo(page, add);
+  await page.keyboard.press('Enter');
+  await expect(row(page, 'Inspection')).toContainText('Passed · 84,650 km');
+});
+
+test('a proposal that does not come is said, and the vignette is typed by hand', async ({ page, allowed }) => {
+  allowed.push(REFUSED);
+  await openCarWith(page);
+  await page.route('**/paper-proposal?**', (route) =>
+    route.fulfill({ status: 503, contentType: 'application/problem+json', body: '{"code":"SYSTEM_UNAVAILABLE"}' }),
+  );
+  await page.getByRole('link', { name: 'Add a vignette' }).click();
+  await page.getByRole('radio', { name: 'Week', exact: true }).check();
+  await expect(page.getByRole('alert')).toContainText('could not be worked out');
+  await looksRight(page);
+  await page.getByLabel('First day').fill('2027-03-10');
+  await page.getByLabel('Last day').fill('2027-03-16');
+  await page.getByRole('button', { name: 'Add the paper' }).click();
+  await expect(row(page, 'Vignette')).toContainText('16 March 2027');
+});
+
+test('a known vignette is not saved with the days of its old sort when the first proposal fails', async ({
+  page,
+  allowed,
+}) => {
+  allowed.push(REFUSED);
+  await page.clock.setFixedTime(new Date('2027-03-10T12:00:00+02:00'));
+  const month = { validFrom: '2027-03-10', validUntil: '2027-04-09', priceCents: 1990, vignette: { sort: 'MONTH' } };
+  await openCarWith(page, { kind: 'VIGNETTE', ...month });
+  let fails = true;
+  await page.route('**/paper-proposal?**', (route) =>
+    fails
+      ? route.fulfill({ status: 503, contentType: 'application/problem+json', body: '{"code":"SYSTEM_UNAVAILABLE"}' })
+      : route.continue(),
+  );
+  const compared = page.waitForResponse('**/paper-proposal?**');
+  await row(page, 'Vignette').getByRole('link', { name: 'Vignette', exact: true }).click();
+  await compared;
+  await page.getByRole('radio', { name: 'Week', exact: true }).check();
+  await expect(page.getByRole('alert')).toContainText('They are as they were saved: check them.');
+  await expect(page.getByLabel('Last day')).toHaveValue('2027-04-09');
+  await looksRight(page);
+
+  fails = false;
+  await page.getByRole('radio', { name: 'Month' }).check();
+  await page.getByRole('radio', { name: 'Week', exact: true }).check();
+  await expect(page.getByLabel('Last day')).toHaveValue('2027-03-16');
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Save the changes' }).click();
+  await expect(row(page, 'Vignette')).toContainText('Week · €10.00');
+});
+
+test('while a proposal is slow the form says so and shows no older day; a reload asks again', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-03-10T12:00:00+02:00'));
+  await openCarWith(page);
+  await page.getByRole('link', { name: 'Add a vignette' }).click();
+  await page.getByRole('radio', { name: 'Month' }).check();
+  await expect(page.getByLabel('Last day')).toHaveValue('2027-04-09');
+  let answers = false;
+  await page.route('**/paper-proposal?**', (route) => (answers ? route.continue() : undefined));
+  await page.getByRole('radio', { name: 'Week', exact: true }).check();
+  await expect(page.getByText('Working out the days and the price')).toBeVisible();
+  await expect(page.getByLabel('Last day')).toHaveValue('');
+  await expect(page.getByLabel('Price in euro')).toHaveValue('');
+  await page.getByRole('button', { name: 'Add the paper' }).click();
+  await expect(page.getByRole('button', { name: 'Working it out' })).toBeDisabled();
+  await looksRight(page);
+
+  answers = true; // from now on: unroute() would let the first one go too, and the press that waits for it would save
+  await page.reload();
+  await expect(page.getByText('We kept what you typed. Check it and save.')).toBeVisible();
+  await expect(page.getByRole('radio', { name: 'Week', exact: true })).toBeChecked();
+  await expect(page.getByLabel('Last day')).toHaveValue('2027-03-16');
+  await expect(page.getByLabel('Price in euro')).toHaveValue('10.00');
+  await expectAboveTheMenu(page, 'Add the paper');
+  await page.getByRole('button', { name: 'Add the paper' }).click();
+  await expect(row(page, 'Vignette')).toContainText('16 March 2027');
+  await expect(row(page, 'Vignette')).toContainText('Week · €10.00');
+});
+
+test('when the sign-in runs out at the proposal, it is asked for again', async ({ page, allowed }) => {
+  allowed.push(REFUSED);
+  await page.clock.setFixedTime(new Date('2027-03-10T12:00:00+02:00'));
+  await openCarWith(page);
+  await page.getByRole('link', { name: 'Add an inspection' }).click();
+  await page.route('**/paper-proposal?**', (route) => route.fulfill(NOT_SIGNED_IN));
+  await page.getByText('Passed', { exact: true }).click(); // check() would look at it again, and the form is gone by then
+  await expect(page.getByText('You were signed out because the time was over.')).toBeVisible();
+  await page.unroute('**/paper-proposal?**');
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await expect(page.getByRole('radio', { name: 'Passed' })).toBeChecked();
+  await expect(page.getByLabel('Next inspection until')).toHaveValue('2028-03-09');
+  await expectAboveTheMenu(page, 'Add the paper');
+});
+
+test('with a kept draft the button is not behind the menu, in the longest forms in Bulgarian', async ({ page }) => {
+  await openCarWith(page);
+  const car = page.url();
+  await chooseLanguage(page, 'Български');
+  for (const [kind, choice] of [
+    ['VIGNETTE', 'Ден'],
+    ['INSPECTION', 'Нова кола, без преглед'],
+  ]) {
+    await page.goto(`${car}/papers/new?kind=${kind}`);
+    await page.getByRole('radio', { name: choice, exact: true }).check();
+    await page.reload();
+    await expect(page.getByText('Запазихме въведеното.')).toBeVisible();
+    await expect(page.getByRole('radio', { name: choice, exact: true })).toBeChecked();
+    await expectAboveTheMenu(page, 'Добави документа');
+    await page.getByText('Още', { exact: true }).click();
+    await expect(page.getByRole('textbox', { name: 'Бележка (по желание)', exact: true })).toBeVisible();
+    await looksRight(page);
+  }
+});
+
+test('a vignette is there again after the sign-in ran out, and not in the form of an inspection', async ({
+  page,
+  allowed,
+}) => {
+  allowed.push(REFUSED);
+  await openCarWith(page);
+  await page.getByRole('link', { name: 'Add a vignette' }).click();
+  await page.getByRole('radio', { name: 'Month' }).check();
+  // An answer that arrives while the price is being typed would leave "19.905" in the field
+  await expect(page.getByLabel('Price in euro')).toHaveValue('19.90');
+  await page.getByLabel('Price in euro').fill('5');
+  await page.route(PAPERS, (route) =>
+    route.request().method() === 'POST' ? route.fulfill(NOT_SIGNED_IN) : route.continue(),
+  );
+  await page.getByRole('button', { name: 'Add the paper' }).click();
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await expect(page.getByText('We kept what you typed. Check it and save.')).toBeVisible();
+  await expect(page.getByRole('radio', { name: 'Month' })).toBeChecked();
+  await expect(page.getByLabel('Price in euro')).toHaveValue('5');
+  await looksRight(page);
+  await page.getByRole('link', { name: 'Back to the car' }).click();
+  await page.getByRole('link', { name: 'Add an inspection' }).click();
+  await expect(page.getByRole('radio', { name: 'Passed' })).not.toBeChecked();
+  await expect(page.getByText('We kept what you typed.')).toHaveCount(0);
+});
+
+test('on the narrowest phone every sort stands on one line, in Bulgarian', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await openCarWith(page);
+  await page.getByRole('link', { name: 'Add a vignette' }).click();
+  await chooseLanguage(page, 'Български');
+  const heights = await page
+    .getByRole('group', { name: 'Срок' })
+    .locator('label')
+    .evaluateAll((all) => all.map((label) => label.getBoundingClientRect().height));
+  expect(new Set(heights)).toEqual(new Set([48]));
+  await looksRight(page);
+});
+
+test('an address without a kind offers the four', async ({ page }) => {
+  await openCarWith(page);
+  await page.goto(`${page.url()}/papers/new`);
+  await expect(page.getByRole('heading', { name: 'Add a paper' })).toBeVisible();
+  await looksRight(page);
+  await page.getByRole('link', { name: 'Add a tax' }).click();
+  await expect(page.getByRole('heading', { name: 'Add a tax' })).toBeVisible();
+  await expect(page.getByLabel('Last day')).toBeVisible();
 });

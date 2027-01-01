@@ -1,13 +1,29 @@
 <p>
   <a [routerLink]="['/cars', carId()]">{{ t().editCar.back }}</a>
 </p>
-<h1>{{ renews() ? t().newPaper.renew : t().newPaper.title }}</h1>
-<app-paper-form
-  [paper]="proposed()"
-  [draft]="draft"
-  [button]="working() ? t().newPaper.adding : t().newPaper.add"
-  [working]="working()"
-  [problem]="problem()"
-  (send)="add($event)"
-  (discarded)="problem.set(undefined)"
-/>
+<!-- Another address is another form, with a draft of its own -->
+@for (one of [form()]; track one) {
+  @if (one) {
+    <h1>{{ (renews() ? t().papers.renew : t().papers.add)[one.paper.kind] }}</h1>
+    <app-paper-form
+      [carId]="one.carId"
+      [paper]="one.paper"
+      [draft]="one.draft"
+      [button]="working() ? t().newPaper.adding : t().newPaper.add"
+      [working]="working()"
+      [problem]="problem()"
+      (send)="add($event, one)"
+      (discarded)="problem.set(undefined)"
+    />
+  } @else {
+    <h1>{{ t().newPaper.title }}</h1>
+    <p>{{ t().newPaper.choose }}</p>
+    <ul>
+      @for (kind of kinds; track kind) {
+        <li>
+          <a [routerLink]="[]" [queryParams]="{ kind }">{{ t().papers.add[kind] }}</a>
+        </li>
+      }
+    </ul>
+  }
+}
