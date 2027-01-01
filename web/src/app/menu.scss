@@ -156,7 +156,8 @@ svg {
       auto;
     max-width: calc(100vw - var(--space-2));
     margin: 0;
-    padding: var(--space-2);
+    /* It cuts off what stands over its edge: beside "Sign out" there is room for the ring of the focus */
+    padding: var(--space-2) var(--space-3);
     border: var(--line-of-control);
     border-radius: var(--round);
 

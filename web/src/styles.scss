@@ -263,7 +263,11 @@ a {
   color: inherit;
 }
 
-:focus-visible {
+/* Material takes the ring from its buttons and gives a checkbox an invisible input: "html" weighs more than its rule,
+   and the ring of a checkbox is around the box that is seen */
+:focus-visible,
+html .mat-mdc-button-base:focus-visible,
+.mdc-checkbox:has(:focus-visible) {
   outline: 3px solid var(--mat-sys-on-surface);
   outline-offset: 2px;
 }
