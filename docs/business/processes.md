@@ -1,5 +1,5 @@
 ---
-checked: 2026-12-31
+checked: 2027-01-01
 ---
 # Processes in BPMN
 
@@ -9,9 +9,9 @@ Four processes in the standard notation [BPMN 2.0](https://www.omg.org/spec/BPMN
 
 ## A paper never runs out unnoticed
 
-![A paper is entered, Volan shows the days left, waits until 30, 7 and 1 days before the end and sends a reminder. The owner renews it now or is reminded again.](renew-a-paper.svg)
+![A paper is entered, Volan shows the days left, waits until 30, 7 and 1 days before the end and shows a reminder. The owner renews it now or is reminded again.](renew-a-paper.svg)
 
-Entering, [looking over all cars](../use-cases/see-what-ends-next.md) and [renewing](../use-cases/renew-a-paper.md) work today. **Waiting and reminding are in work:** the service already waits and makes the reminders, but no page ([#47](https://github.com/UseYourActive/volan/issues/47)) and no phone ([#2](https://github.com/UseYourActive/volan/issues/2)) shows them yet. They turn Volan from a list into a helper.
+Every step of Volan and of the owner works today: entering, [looking over all cars](../use-cases/see-what-ends-next.md), waiting, [reminding](../use-cases/get-reminded-of-a-paper.md) and [renewing](../use-cases/renew-a-paper.md). **The reminder stands in the browser**, so whoever does not open Volan does not see it; the message on the phone is in work ([#2](https://github.com/UseYourActive/volan/issues/2)).
 
 [Open it large](https://github.com/UseYourActive/volan/blob/main/docs/business/renew-a-paper.svg) · [the BPMN file](https://github.com/UseYourActive/volan/blob/main/docs/business/renew-a-paper.bpmn)
 

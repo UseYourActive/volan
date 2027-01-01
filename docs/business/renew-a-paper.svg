@@ -37,8 +37,8 @@
 <path d="M745 248v7h5" fill="none" stroke="#22242a" stroke-width="1.8"/>
 <text x="745" y="213" text-anchor="middle">30, 7, 1 days</text>
 <text x="745" y="228" text-anchor="middle">left</text>
-<rect x="843" y="221" width="104" height="68" rx="9" fill="#FFFFFF" stroke="#111315" stroke-width="2"/>
-<text x="895" y="251.5" text-anchor="middle" >Sends a</text>
+<rect x="843" y="221" width="104" height="68" rx="9" fill="#F7D9D0" stroke="#8F2409" stroke-width="2"/>
+<text x="895" y="251.5" text-anchor="middle" >Shows a</text>
 <text x="895" y="266.5" text-anchor="middle" >reminder</text>
 <path d="M1045 120L1070 145L1045 170L1020 145Z" fill="#ffffff" stroke="#22242a" stroke-width="2"/>
 <path d="M1039 138l12 14m0 -14l-12 14" fill="none" stroke="#22242a" stroke-width="3"/>

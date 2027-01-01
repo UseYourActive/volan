@@ -33,7 +33,7 @@ Every page stands in the same frame, [`menu.ts`](../src/app/menu.ts):
 
 When the window becomes wide while "Account" is open, for example because the phone is turned, `menu.ts` closes it: the browser would keep it above the menu.
 
-- **D1.3** The menu shows only pages that exist. A new page adds one line to `PAGES` in `menu.ts`: address, name and icon. Each name, and "Account" beside them, stands on one line inside its entry at 320 px, in every language; a name that does not fit gets a shorter one. *Check:* does every entry lead somewhere? The browser test `menu` measures the names.
+- **D1.3** The menu shows only pages that exist. A new page adds one line to `PAGES` in `menu.ts`: address, name and icon. Each name, and "Account" beside them, stands on one line inside its entry at 320 px, in every language; a name that does not fit gets a shorter one. *Check:* does every entry lead somewhere? The browser test `menu` measures the names. Beside "What ends next" stands the number of open reminders, on a phone beside its picture: a plain number without a coloured circle, and a word for screen readers.
 - **D1.4** The chosen entry has a line beside or above it and `aria-current`, never only another colour. *Check:* the browser test `menu`.
 - **D1.5** Whatever is fixed to the bottom of the window, or scrolls there, adds `--bar` to `--covered-bottom`. `--bar` is zero where there is no bar. *Check:* the browser tests `menu` and `home-screen`.
 

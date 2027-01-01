@@ -9,7 +9,7 @@
 1. The member opens the car, from "Your cars" or from [what ends next](see-what-ends-next.md). Under "Papers" they see the current paper of each kind, what ends first on top, with the day it ends and how far away that is.
 2. They choose "Renew the insurance". For a kind that has no paper yet it is "Add an insurance", for a tax "Add the next tax".
 3. The form of this kind opens; the kind stands in its title. What follows from a choice is filled in, and they change what is different:
-   - **Vignette:** it begins on the day after the old one ends, or today when that has passed, with the sort of the old one. The last day and the price follow from the sort, the first day and, for one day, the hour. A weekend begins on its Friday. For a first vignette they choose the sort.
+   - **Vignette:** it begins on the day after the old one ends, or today when that has passed, with the sort of the old one; whoever comes from a reminder chooses it. The last day and the price follow from the sort, the first day and, for one day, the hour. A weekend begins on its Friday. For a first vignette they choose the sort.
    - **Inspection:** it was done today. They choose the result, and can add the kilometres. Until when the next one is due follows from the result and the day, but the day on the protocol counts. A failed one has no last day. For a new car that was not inspected yet they give the day of its first registration.
    - **Insurance:** it begins on the day after the old one ends, or today when that has passed, and is good for a year. They can add the insurer, whose name is offered while they type, and the number of the policy, and choose whether it is paid in 1, 2 or 4 parts. A sentence says when it ends and until when each part is paid. When a new one begins today or earlier, its first part is ticked as paid.
    - **Tax:** it is for the year after the last one, or for this year when there is none. They choose whether it is paid at once or in two parts. A sentence says until when, and until which day it costs less at once, as long as that day has not passed.
@@ -46,4 +46,4 @@ PAP-001 and PAP-002 of `services/garage`; WEB-002, WEB-004, WEB-016, WEB-017, WE
 ## Not part of it
 
 - [What ends next over all cars](see-what-ends-next.md)
-- Reminders before a paper ends: the service makes them, no page shows them yet
+- [The reminder before a paper ends](get-reminded-of-a-paper.md), which also leads to the form
