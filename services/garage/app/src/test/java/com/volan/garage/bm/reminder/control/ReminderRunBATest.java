@@ -10,6 +10,7 @@ import static com.volan.garage.testing.PaperSteps.markPart;
 import static com.volan.garage.testing.PaperSteps.paper;
 import static com.volan.garage.testing.PaperSteps.part;
 import static com.volan.garage.testing.PaperSteps.taxInParts;
+import static com.volan.garage.testing.ReminderSteps.remind;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -20,6 +21,7 @@ import com.volan.garage.bm.car.boundary.CarBF;
 import com.volan.garage.bm.car.entity.CarBE;
 import com.volan.garage.bm.paper.boundary.PaperBF;
 import com.volan.garage.bm.paper.entity.DeadlineDO;
+import com.volan.garage.bm.reminder.entity.DueReminderDO;
 import com.volan.garage.testing.Database;
 import com.volan.garage.testing.LogLines;
 import com.volan.garage.testing.Measurements;
@@ -33,6 +35,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -59,8 +62,7 @@ class ReminderRunBATest {
   @Inject Database database;
   @Inject ReminderRunBA reminders;
   @Inject ReminderChangesBA changes;
-  @Inject ReminderStepBA steps;
-  @Inject ReminderAccessBA access;
+  @Inject DueRemindersBA due;
   @Inject CarBF cars;
   @Inject PaperBF papers;
   @Inject Clock clock;
@@ -123,29 +125,224 @@ class ReminderRunBATest {
   }
 
   @Test
-  void aReminderIsMade30And7And1DaysBeforeTheEndAndOnNoDayBetween() {
+  void aReminderIsMade30And14And7And1DaysBeforeTheEndAndOnNoDayBetween() {
     final String paper = inspection();
 
     runWith(31);
     assertThat(database.steps(paper)).isEmpty();
     runWith(30);
     assertThat(database.steps(paper)).containsExactly(30);
-    for (int daysLeft = 29; daysLeft >= 8; daysLeft--) {
+    for (int daysLeft = 29; daysLeft >= 15; daysLeft--) {
       runWith(daysLeft);
     }
     assertThat(database.steps(paper)).containsExactly(30);
+    runWith(14);
+    assertThat(database.steps(paper)).containsExactly(30, 14);
+    for (int daysLeft = 13; daysLeft >= 8; daysLeft--) {
+      runWith(daysLeft);
+    }
+    assertThat(database.steps(paper)).containsExactly(30, 14);
     runWith(7);
-    assertThat(database.steps(paper)).containsExactly(30, 7);
+    assertThat(database.steps(paper)).containsExactly(30, 14, 7);
     for (int daysLeft = 6; daysLeft >= 2; daysLeft--) {
       runWith(daysLeft);
     }
-    assertThat(database.steps(paper)).containsExactly(30, 7);
+    assertThat(database.steps(paper)).containsExactly(30, 14, 7);
     for (int daysLeft = 1; daysLeft >= -40; daysLeft--) {
       runWith(daysLeft);
     }
 
-    assertThat(database.steps(paper)).containsExactly(30, 7, 1);
-    assertThat(told()).extracting(event -> event.get("daysLeft")).containsExactly(30, 7, 1);
+    assertThat(database.steps(paper)).containsExactly(30, 14, 7, 1);
+    assertThat(told()).extracting(event -> event.get("daysLeft")).containsExactly(30, 14, 7, 1);
+  }
+
+  @Test
+  void anOpenPartOfAnInsuranceAndOfATaxIsAnnouncedAtTheSameFourTimes() {
+    final LocalDate due = LocalDate.of(2026, 10, 31);
+    final String insurance = added(insuranceInParts(part(due.toString(), false)));
+    final String tax = added(taxInParts(2026, part(due.toString(), false)));
+
+    for (LocalDate day = due.minusDays(35); day.isBefore(due); day = day.plusDays(1)) {
+      stopTheClockAt(day.atTime(12, 0).toInstant(ZoneOffset.UTC));
+      reminders.run();
+    }
+
+    assertThat(database.steps(insurance)).containsExactly(30, 14, 7, 1);
+    assertThat(database.steps(tax)).containsExactly(30, 14, 7, 1);
+    assertThat(database.reminders()).extracting(row -> row.get("reason")).containsOnly("PAYMENT");
+    assertThat(told()).extracting(event -> event.get("reason")).containsOnly("PAYMENT").hasSize(8);
+  }
+
+  @Test
+  void aPaperAnnouncedBeforeTheTwoWeeksWereAddedIsNotAnnouncedLateForThem() {
+    final String paper = inspection();
+    runWith(30);
+
+    database.timeWasAdded(14, Instant.parse("2027-03-20T12:00:00Z"));
+    for (final int daysLeft : List.of(11, 10, 9, 8)) {
+      runWith(daysLeft);
+      assertThat(database.steps(paper)).containsExactly(30);
+    }
+
+    runWith(7);
+    assertThat(database.steps(paper)).containsExactly(30, 7);
+  }
+
+  @Test
+  void whoeverChoosesForTheFirstTimeDoesNotGetTheTwoWeeksLateEither() {
+    final String paper = inspection();
+    runWith(30);
+    database.timeWasAdded(14, Instant.parse("2027-03-20T12:00:00Z"));
+
+    daysBeforeTheEnd(20);
+    remind("anna", 30, 14, 7);
+    runWith(10);
+
+    assertThat(database.steps(paper)).containsExactly(30);
+  }
+
+  @Test
+  void aPaperAddedWith11DaysLeftGetsOneReminderAtOnceForTheTwoWeeks() {
+    daysBeforeTheEnd(11);
+    final String paper = inspection();
+    database.timeWasAdded(14, noon(11));
+
+    reminders.run();
+    reminders.run();
+
+    assertThat(database.steps(paper)).containsExactly(14);
+    assertThat(told()).extracting(event -> event.get("daysLeft")).containsExactly(11);
+  }
+
+  @Test
+  void aTimeSwitchedOnAfterItsDayIsNotMadeUpAndOneBeforeItsDayIsMade() {
+    final String paper = inspection();
+    remind("anna", 30);
+    runWith(30);
+
+    daysBeforeTheEnd(11);
+    remind("anna", 30, 14);
+    reminders.run();
+    assertThat(database.steps(paper)).containsExactly(30);
+
+    remind("anna", 30, 14, 7);
+    runWith(8);
+    assertThat(database.steps(paper)).containsExactly(30);
+    runWith(7);
+    assertThat(database.steps(paper)).containsExactly(30, 7);
+  }
+
+  @Test
+  void theDayOnWhichATimeIsSwitchedOnIsTheOneInBulgaria() {
+    final String paper = inspection();
+    remind("anna", 30);
+    runWith(30);
+
+    // Still the 16th in London, but the 17th in Bulgaria, which is 14 days before the end
+    stopTheClockAt(Instant.parse("2027-03-16T22:30:00Z"));
+    remind("anna", 30, 14);
+    reminders.run();
+    assertThat(database.steps(paper)).containsExactly(30, 14);
+  }
+
+  @Test
+  void aTimeSwitchedOnAnHourAfterItsDayInBulgariaIsTooLate() {
+    final String paper = inspection();
+    remind("anna", 30);
+    runWith(30);
+
+    // Still the 17th in London, but the 18th in Bulgaria
+    stopTheClockAt(Instant.parse("2027-03-17T22:30:00Z"));
+    remind("anna", 30, 14);
+    reminders.run();
+
+    assertThat(database.steps(paper)).containsExactly(30);
+  }
+
+  @Test
+  void aTimeThatWasOnAndWasSleptThroughIsMadeUp() {
+    final String paper = inspection();
+    runWith(30);
+
+    runWith(9);
+
+    assertThat(database.steps(paper)).containsExactly(30, 14);
+  }
+
+  @Test
+  void switchingATimeOffAndOnNeverAnnouncesItAgain() {
+    final String paper = inspection();
+    runWith(6);
+    assertThat(database.steps(paper)).containsExactly(7);
+
+    remind("anna", 30, 14, 1);
+    reminders.run();
+    runWith(5);
+    assertThat(database.steps(paper)).containsExactly(7);
+    remind("anna", 30, 14, 7, 1);
+    reminders.run();
+    runWith(4);
+    remind("anna");
+    remind("anna", 7);
+    reminders.run();
+
+    assertThat(database.steps(paper)).containsExactly(7);
+    assertThat(told()).hasSize(1);
+  }
+
+  @Test
+  void withEveryTimeOffNoReminderIsMadeAlsoNotAfterTheEndAndTheRunIsGood() {
+    final String paper = inspection();
+    remind("anna");
+
+    for (int daysLeft = 31; daysLeft >= -31; daysLeft--) {
+      runWith(daysLeft);
+      assertThat(reminders.sinceTheLastGoodRun()).isZero();
+    }
+
+    assertThat(database.steps(paper)).isEmpty();
+    assertThat(told()).isEmpty();
+  }
+
+  @Test
+  void theChoicesOf200CarsAreReadWithOneQuery() {
+    // With the car of anna these are 200
+    database.insertCarsWithAPaper(199, END);
+    database.letFewerPeopleHaveTheCars(5);
+    remind("owner-1", 7);
+    remind("owner-2");
+    runWith(7);
+    final int made = database.reminders().size();
+    assertThat(made).isBetween(150, 170);
+
+    final Database.Work work = database.watch(reminders::run);
+
+    assertThat(work.statements())
+        .filteredOn(statement -> statement.contains("t_reminder_choice"))
+        .hasSize(1);
+    assertThat(database.reminders()).hasSize(made);
+  }
+
+  /** The run had read the old choice; the transaction that makes the reminder reads the new one. */
+  @Test
+  void aTimeThatIsSwitchedOffDuringTheRunMakesNone() {
+    final String paper = inspection();
+    daysBeforeTheEnd(7);
+    final DueRemindersBA old =
+        new DueRemindersBA(null, null, null) {
+          @Override
+          public List<DueReminderDO> of(
+              final Collection<DeadlineDO> deadlines, final Map<UUID, String> owners) {
+            final List<DueReminderDO> found = due.of(deadlines, owners);
+            assertThat(found).hasSize(1);
+            remind("anna", 30);
+            return found;
+          }
+        };
+
+    new ReminderRunBA(cars, papers, old, changes, clock, meter).run();
+
+    assertThat(database.steps(paper)).isEmpty();
   }
 
   @Test
@@ -203,15 +400,15 @@ class ReminderRunBATest {
   void runsAtTheSameMomentMakeEachReminderAndItsEventOnce() {
     final List<String> both =
         List.of(inspection(), added(paper("VIGNETTE", "2026-04-01", END.toString())));
-    for (final int daysLeft : List.of(30, 7, 1)) {
+    for (final int daysLeft : List.of(30, 14, 7, 1)) {
       daysBeforeTheEnd(daysLeft);
       runAtOnce();
     }
 
     for (final String paper : both) {
-      assertThat(database.steps(paper)).containsExactly(30, 7, 1);
+      assertThat(database.steps(paper)).containsExactly(30, 14, 7, 1);
     }
-    assertThat(told()).hasSize(6);
+    assertThat(told()).hasSize(8);
     assertThat(reminders.sinceTheLastGoodRun()).isZero();
   }
 
@@ -308,7 +505,7 @@ class ReminderRunBATest {
     }
 
     assertThat(database.steps(paid)).isEmpty();
-    assertThat(database.steps(whole)).containsExactly(30, 7, 1);
+    assertThat(database.steps(whole)).containsExactly(30, 14, 7, 1);
   }
 
   @Test
@@ -345,7 +542,7 @@ class ReminderRunBATest {
             return found;
           }
         };
-    return new ReminderRunBA(cars, slow, steps, access, changes, clock, meter);
+    return new ReminderRunBA(cars, slow, due, changes, clock, meter);
   }
 
   @Test
@@ -407,7 +604,7 @@ class ReminderRunBATest {
     final Instant good = noon(7);
     try (Measurements measured = new Measurements()) {
       final ReminderRunBA run =
-          new ReminderRunBA(cars, papers, steps, access, changes, clock, measured.meter());
+          new ReminderRunBA(cars, papers, due, changes, clock, measured.meter());
       run.run();
       assertThat(ageAfter(run, measured)).isZero();
 

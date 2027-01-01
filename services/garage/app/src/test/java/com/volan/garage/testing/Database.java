@@ -30,7 +30,10 @@ public class Database {
   public void clean() {
     db.execute(
         "TRUNCATE t_outbox, t_inbox, t_car, t_import, t_fill, t_paper, t_paper_payment, t_expense,"
-            + " t_attachment, t_car_photo, t_phone, t_reminder, t_wake, t_car_share");
+            + " t_attachment, t_car_photo, t_phone, t_reminder, t_wake, t_car_share,"
+            + " t_reminder_choice, t_reminder_choice_time");
+    // The script wrote the moment at which the tests began, but they stop the clock on other days
+    timeWasAdded(14, Instant.parse("2020-01-01T00:00:00Z"));
   }
 
   public int count(final String table) {
@@ -384,6 +387,26 @@ public class Database {
             "SELECT step FROM t_reminder WHERE paper_id = ?::uuid ORDER BY created_at, due_on",
             paperId)
         .getValues(0, Integer.class);
+  }
+
+  /** As if the script that adds this time to those that are usual had run at this moment. */
+  public void timeWasAdded(final int days, final Instant moment) {
+    db.execute(
+        "UPDATE t_reminder_time_added SET added_at = ?::timestamptz WHERE days = ?",
+        moment.toString(),
+        days);
+  }
+
+  /** Every time that somebody has on by their own choice, and since when. */
+  public List<Map<String, Object>> chosenTimes() {
+    return db.fetch("SELECT * FROM t_reminder_choice_time ORDER BY owner_id, days DESC").intoMaps();
+  }
+
+  /** Shares the cars of insertCarsWithAPaper among so many people. */
+  public void letFewerPeopleHaveTheCars(final int people) {
+    db.execute(
+        "UPDATE t_car SET owner_id = 'owner-' || (position % ?) WHERE owner_id LIKE 'owner-%'",
+        people);
   }
 
   /** The same reminder once more with another id, past everything that looks before. */
