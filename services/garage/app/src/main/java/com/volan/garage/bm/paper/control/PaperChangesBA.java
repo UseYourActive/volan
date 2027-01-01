@@ -95,7 +95,7 @@ public class PaperChangesBA {
   }
 
   /** The same for a paper of another car: that it exists is not said. */
-  private static NotFoundException notFound(final UUID paperId) {
+  public static NotFoundException notFound(final UUID paperId) {
     return new NotFoundException(PaperErrorCode.PAPER_NOT_FOUND, "There is no paper " + paperId);
   }
 }
