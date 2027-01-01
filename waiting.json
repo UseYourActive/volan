@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T02:07:47.966Z",
+  "at": "2027-01-01T02:09:14.798Z",
   "limit": null,
   "tickets": [
     {
@@ -26,11 +26,13 @@
       "repo": "volan",
       "issue": 53,
       "title": "Page: what the car costs",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,485,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T02:07:47.966Z"
+      "kind": "running",
+      "reason": "running: designer on PR #485",
+      "also": [
+        "PR #485 is being changed"
+      ],
+      "state": "[\"running\",null,null,485,null,null,null,\"designer\",null]",
+      "since": "2027-01-01T02:09:14.798Z"
     },
     {
       "repo": "volan",
@@ -440,11 +442,13 @@
       "repo": "volan",
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,449,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T02:07:47.966Z"
+      "kind": "running",
+      "reason": "running: ui-tester on PR #449",
+      "also": [
+        "PR #449 is being changed"
+      ],
+      "state": "[\"running\",null,null,449,null,null,null,\"ui-tester\",null]",
+      "since": "2027-01-01T02:09:14.798Z"
     },
     {
       "repo": "volan",
@@ -520,13 +524,11 @@
       "repo": "volan",
       "issue": 350,
       "title": "The service knows the parking zones of Sofia and Varna and the text of the message",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #453",
-      "also": [
-        "PR #453 is being changed"
-      ],
-      "state": "[\"running\",null,null,453,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T02:00:09.462Z"
+      "kind": "pr",
+      "reason": "PR #453 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,453,null,null,null,null,null]",
+      "since": "2027-01-01T02:09:14.798Z"
     },
     {
       "repo": "volan",
@@ -739,16 +741,6 @@
       "also": [],
       "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",489,null,null,null,null,null]",
       "since": "2027-01-01T02:00:52.883Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 402,
-      "title": "After a reload, one press of \"back\" leads to the page before",
-      "kind": "pr",
-      "reason": "PR #476 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,476,null,null,null,null,null]",
-      "since": "2027-01-01T01:55:45.004Z"
     },
     {
       "repo": "volan",
