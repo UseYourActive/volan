@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T01:36:32.171Z",
+  "at": "2027-01-01T01:37:35.704Z",
   "limit": null,
   "tickets": [
     {
@@ -762,11 +762,13 @@
       "repo": "volan",
       "issue": 402,
       "title": "After a reload, one press of \"back\" leads to the page before",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,476,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T01:36:32.171Z"
+      "kind": "running",
+      "reason": "running: ui-tester on PR #476",
+      "also": [
+        "PR #476 is being changed"
+      ],
+      "state": "[\"running\",null,null,476,null,null,null,\"ui-tester\",null]",
+      "since": "2027-01-01T01:37:35.704Z"
     },
     {
       "repo": "volan",
