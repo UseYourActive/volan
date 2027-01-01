@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T02:28:06.482Z",
+  "at": "2027-01-01T02:29:27.675Z",
   "limit": null,
   "tickets": [
     {
@@ -26,13 +26,11 @@
       "repo": "volan",
       "issue": 53,
       "title": "Page: what the car costs",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #485",
-      "also": [
-        "PR #485 is being changed"
-      ],
-      "state": "[\"running\",null,null,485,null,null,null,\"frontend-developer\",null]",
-      "since": "2027-01-01T02:14:27.382Z"
+      "kind": "pr",
+      "reason": "PR #485 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,485,null,null,null,null,null]",
+      "since": "2027-01-01T02:29:27.675Z"
     },
     {
       "repo": "volan",
@@ -264,11 +262,13 @@
       "repo": "volan",
       "issue": 294,
       "title": "Forms of their own for vignette and inspection",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,489,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T02:28:06.482Z"
+      "kind": "running",
+      "reason": "running: designer on PR #489",
+      "also": [
+        "PR #489 is being changed"
+      ],
+      "state": "[\"running\",null,null,489,null,null,null,\"designer\",null]",
+      "since": "2027-01-01T02:29:27.675Z"
     },
     {
       "repo": "volan",
@@ -807,6 +807,16 @@
       "also": [],
       "state": "[\"same-kind\",null,null,null,null,null,null,\"backend-developer\",null]",
       "since": "2027-01-01T01:19:40.811Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 494,
+      "title": "A browser test about a new car fails when another test adds a car at the same moment",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
+      "also": [],
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2027-01-01T02:29:27.675Z"
     }
   ]
 }
