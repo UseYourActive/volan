@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:34:38.531Z",
+  "at": "2027-01-01T10:36:36.636Z",
   "limit": null,
   "tickets": [
     {
@@ -17,10 +17,10 @@
       "issue": 56,
       "title": "Add and open attachments in the client",
       "kind": "same-file",
-      "reason": "same file as PR #558: `web/src/app/core/api/api.ts`",
+      "reason": "same file as PR #561: `web/src/app/features/papers`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",558,null,null,null,null,null]",
-      "since": "2027-01-01T10:33:37.500Z"
+      "state": "[\"same-file\",null,\"web/src/app/features/papers\",561,null,null,null,null,null]",
+      "since": "2027-01-01T10:36:36.636Z"
     },
     {
       "repo": "volan",
@@ -67,12 +67,12 @@
       "issue": 76,
       "title": "What a car costs, in the app",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #550",
+      "reason": "running: examiner on PR #550",
       "also": [
         "PR #550 is being changed"
       ],
-      "state": "[\"running\",null,null,550,null,null,null,\"security-reviewer\",null]",
-      "since": "2027-01-01T10:32:15.196Z"
+      "state": "[\"running\",null,null,550,null,null,null,\"examiner\",null]",
+      "since": "2027-01-01T10:36:36.636Z"
     },
     {
       "repo": "volan",
@@ -200,11 +200,11 @@
       "repo": "volan",
       "issue": 300,
       "title": "The page of a car: the days until something ends, and a line of twelve months",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #561 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2027-01-01T10:10:32.258Z"
+      "state": "[\"pr\",\"checks\",null,561,null,null,null,null,null]",
+      "since": "2027-01-01T10:36:36.636Z"
     },
     {
       "repo": "volan",
@@ -250,13 +250,11 @@
       "repo": "volan",
       "issue": 316,
       "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #544",
-      "also": [
-        "PR #544 is being changed"
-      ],
-      "state": "[\"running\",null,null,544,null,null,null,\"code-reviewer\",null]",
-      "since": "2027-01-01T10:34:38.531Z"
+      "kind": "pr",
+      "reason": "PR #544 is approved and waits to be merged; 3 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,544,null,null,null,null,null]",
+      "since": "2027-01-01T10:36:36.636Z"
     },
     {
       "repo": "volan",
@@ -625,10 +623,10 @@
       "issue": 466,
       "title": "A slipped digit in the kilometres of a new fill is asked about, and the entry that blocks it is named",
       "kind": "same-file",
-      "reason": "same file as PR #558: `web/e2e/pictures.spec.ts`",
+      "reason": "same file as PR #561: `web/src/app/shared/day.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/e2e/pictures.spec.ts\",558,null,null,null,null,null]",
-      "since": "2027-01-01T10:33:37.500Z"
+      "state": "[\"same-file\",null,\"web/src/app/shared/day.ts\",561,null,null,null,null,null]",
+      "since": "2027-01-01T10:36:36.636Z"
     },
     {
       "repo": "volan",
@@ -654,13 +652,11 @@
       "repo": "volan",
       "issue": 549,
       "title": "The checks that need Docker wait out a short outage of the registry, and none passes without Docker",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #552",
-      "also": [
-        "PR #552 is being changed"
-      ],
-      "state": "[\"running\",null,null,552,null,null,null,\"security-reviewer\",null]",
-      "since": "2027-01-01T10:33:37.500Z"
+      "kind": "pr",
+      "reason": "PR #552 is approved and waits to be merged; 2 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,552,null,null,null,null,null]",
+      "since": "2027-01-01T10:36:36.636Z"
     },
     {
       "repo": "volan",
