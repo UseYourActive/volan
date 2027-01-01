@@ -82,7 +82,8 @@ test('a page that was not measured at both widths, in light and in dark, refuses
 test('the routes are read from the application, without those that only lead on', () => {
   const routes = routesOf(read('src/app/app.routes.ts'));
   assert.ok(routes.includes('cars') && routes.includes('cars/:carId/papers/:paperId') && routes.includes('**'), routes.join(' '));
-  assert.ok(!routes.includes(''));
+  assert.ok(routes.includes(''), 'the start page is a page of its own');
+  assert.deepEqual(routesOf("{ path: '', pathMatch: 'full', redirectTo: 'cars' }, { path: 'cars', title: 'Cars' }"), ['cars']);
 });
 
 test('the summary shows hints, only counts rules that are off, and no finding can break its table', () => {

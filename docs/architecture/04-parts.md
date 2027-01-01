@@ -14,12 +14,13 @@ flowchart LR
   garage & gateway & web --> observe[OpenObserve]
   android[Android app] -- where is the sign-in --> gateway
   android --> login
+  android -- /garage --> gateway
 ```
 
 | Part | Decides | Never |
 | --- | --- | --- |
 | Web client | How something is shown | What somebody is allowed to do |
-| Android app | How something is shown on the phone. So far people sign in with it; its calls to the garage are ready, but no page uses them | What somebody is allowed to do |
+| Android app | How something is shown on the phone. So far it shows what ends next and the cars, also without a connection: it keeps a copy of what it read last | What somebody is allowed to do |
 | API gateway | Which path is open, whether a token is real | Whose car it is |
 | Garage (`garage`) | Everything about a car, its fills, papers and expenses, what it costs, what the rules in force say about a new paper, how parking is paid by message, and which phones a person uses | Who is invited |
 | Feature flags | Whether a feature is on. No feature has a switch now | What the feature does |

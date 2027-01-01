@@ -23,11 +23,38 @@ export const test = base.extend<{ allowed: RegExp[] }>({
   ],
 });
 
+/** The menu is there only for somebody who is signed in; on a phone signing out itself is behind a button. */
+export async function expectSignedIn(page: Page): Promise<void> {
+  await expect(page.getByRole('banner').getByRole('navigation')).toBeVisible();
+}
+
 export async function signIn(page: Page, person: string, to = 'cars'): Promise<void> {
   await page.goto(`/app/${to}`);
   await page.getByRole('button', { name: 'Sign in' }).click();
   await page.getByRole('link', { name: person }).click();
-  await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
+  await expectSignedIn(page);
+}
+
+const languages = (page: Page) => page.getByRole('combobox', { name: /^(Language|Език)$/ });
+
+/** On a phone the language, the person and signing out are behind a button; elsewhere they are always there. */
+export async function openAccount(page: Page): Promise<void> {
+  const button = page.getByRole('button', { name: /^(Account|Профил)$/ });
+  await expect(button.or(languages(page)).first()).toBeVisible();
+  if (!(await languages(page).isVisible())) await button.click();
+  await expect(languages(page)).toBeVisible();
+}
+
+/** Afterwards nothing covers the page. */
+export async function chooseLanguage(page: Page, language: string): Promise<void> {
+  await openAccount(page);
+  await languages(page).selectOption(language);
+  await page.keyboard.press('Escape');
+}
+
+export async function signOut(page: Page): Promise<void> {
+  await openAccount(page);
+  await page.getByRole('button', { name: 'Sign out' }).click();
 }
 
 const renews = (request: Request) =>
@@ -132,7 +159,8 @@ const againstTheLook = (page: Page): Promise<string[]> =>
         const lines = (['Top', 'Right', 'Bottom', 'Left'] as const).filter(
           (side) => parseFloat(part[`border${side}Width`]) > 0 && part[`border${side}Color`] === accent,
         );
-        if (lines.length && !element.matches('.ended')) say('a line in the accent');
+        // D2.4: what has ended, and on the page of what ends next also what ends soon
+        if (lines.length && !element.matches('.ended, .urgent')) say('a line in the accent');
         if (part.outlineStyle !== 'none' && part.outlineColor === accent) say('the focus in the accent');
       }
     }

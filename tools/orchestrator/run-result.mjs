@@ -128,6 +128,10 @@ export function buildPrompt({ role, repo, reason, pr, since, ticket = true, whol
       BLOCKED_RULE,
     );
   }
+  if (mode === 'build') {
+    lines.push('Before you hand in, also after a review, follow `.control/agents/playbooks/documents-after-a-change.md`: correct what your change made false, and prove each sentence you wrote. '
+      + 'A false sentence in a document or comment is the most frequent reason for a rejection.');
+  }
   if (role === 'ui-tester' || role === 'designer') lines.push('Start the application with the command in `AGENTS.md`, and stop it when you have finished.');
   if (mode === 'build') {
     lines.push('Check your changes with `node tools/checks/quick.mjs`: it runs the checks of the repository and builds and tests only the parts you changed. '

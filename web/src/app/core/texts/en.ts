@@ -6,17 +6,16 @@ export const en = {
   /** The name of a field that may stay empty. */
   optional: (field: string) => `${field} (optional)`,
   app: {
-    name: 'volan',
-    skip: 'To the content',
+    name: 'Volan',
+    skip: 'Skip to the content',
     menu: 'Main menu',
     language: 'Language',
+    account: 'Account',
     signIn: 'Sign in',
     signInWith: { google: 'Sign in with Google' },
     chooseAnother: 'Choose another account',
     openingSignIn: 'Opening the sign-in',
     signOut: 'Sign out',
-    welcome: 'Welcome',
-    pleaseSignIn: 'Sign in to see your cars.',
     onlyInvited: 'Volan is for invited people.',
     signInRefused:
       'This account is not invited. Choose another account, or ask the person who runs Volan to invite you.',
@@ -135,6 +134,50 @@ export const en = {
     named: (kind: string, first: string, last: string) => `${kind}, ${first} to ${last}`,
     shown: (count: number) => (count === 1 ? '1 paper' : `${count} papers`),
     more: 'Show more',
+  },
+  deadlines: {
+    title: 'What ends next',
+    /** In the menu: it fits a phone (D1.3). */
+    menu: 'What ends next',
+    loading: 'Loading what ends next',
+    noCars: 'There is no car in your list. Add one and then its papers, and you see here what ends next.',
+    noPapers: 'There are no papers yet. Open a car and add the one you have at hand.',
+    nothingSoon: 'Nothing ends within 30 days.',
+    ends: 'Ends',
+    of: (kind: string, car: string) => `${kind}, ${car}`,
+    missing: 'Missing papers',
+    notAdded: (kinds: string[]) => `Not added yet: ${kinds.join(', ')}`,
+    nothingMissing: 'Nothing is missing',
+    /** The large number, @param days from today to the last day; below 0 it has passed */
+    number: (days: number) => {
+      if (days === 0) return 'Today';
+      return Math.abs(days) === 1 ? '1 day' : `${Math.abs(days)} days`;
+    },
+    /** What the large number counts to, or since when. */
+    until: {
+      INSURANCE: 'until the insurance ends',
+      INSPECTION: 'until the inspection ends',
+      VIGNETTE: 'until the vignette ends',
+      TAX: 'until the last day to pay the tax',
+    },
+    lastDay: {
+      INSURANCE: 'is the last day of the insurance',
+      INSPECTION: 'is the last day of the inspection',
+      VIGNETTE: 'is the last day of the vignette',
+      TAX: 'is the last day to pay the tax',
+    },
+    since: {
+      INSURANCE: 'since the insurance ended',
+      INSPECTION: 'since the inspection ended',
+      VIGNETTE: 'since the vignette ended',
+      TAX: 'since the last day to pay the tax',
+    },
+    ended: (days: number) => (days === 1 ? 'Ended yesterday' : `Ended ${days} days ago`),
+    soon: (days: number) => {
+      if (days === 0) return 'Soon, today';
+      return days === 1 ? 'Soon, tomorrow' : `Soon, in ${days} days`;
+    },
+    later: (days: number) => `In ${days} days`,
   },
   newPaper: { title: 'Add a paper', renew: 'Renew a paper', add: 'Add the paper', adding: 'Adding the paper' },
   editPaper: {

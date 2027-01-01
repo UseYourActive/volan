@@ -27,6 +27,17 @@ export function docker(args, places = PLACES) {
 }
 
 /**
+ * Why a run of docker did not do its work.
+ * @param {{ status: number|null, signal?: string|null, stderr?: string|null, error?: Error }} run as spawnSync returns it
+ */
+export function reasonOf({ status, signal, stderr, error }) {
+  if (error) return `docker does not start: ${error.message}`;
+  // The last line is the reason: before it stands the progress of the download, after it only a hint.
+  const said = (stderr ?? '').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("Run 'docker")).at(-1);
+  return said ?? (signal ? `stopped by ${signal}` : `exit ${status}`);
+}
+
+/**
  * What a run of the image means. Docker that is not running also ends with 1, but then nothing is on stdout.
  * @param {{ status: number|null, signal?: string|null, stdout?: string|null, stderr?: string|null, error?: Error }} run as spawnSync returns it
  * @returns {{ code: 0|1|2, text: string }} the exit code of this script and what it prints
@@ -35,10 +46,7 @@ export function judge({ status, signal, stdout, stderr, error }) {
   const found = (stdout ?? '').trim();
   if (!error && status === 0) return { code: 0, text: 'ok    actionlint: nothing found' };
   if (!error && status === 1 && found) return { code: 1, text: found };
-  // The last line is the reason: before it stands the progress of the download, after it only a hint.
-  const said = (stderr ?? '').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("Run 'docker")).at(-1);
-  const reason = error ? `docker does not start: ${error.message}` : said ?? (signal ? `stopped by ${signal}` : `exit ${status}`);
-  return { code: 2, text: `BROKEN actionlint could not run: ${reason}` };
+  return { code: 2, text: `BROKEN actionlint could not run: ${reasonOf({ status, signal, stderr, error })}` };
 }
 
 function main() {

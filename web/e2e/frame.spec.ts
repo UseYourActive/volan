@@ -1,17 +1,17 @@
 import { expect } from '@playwright/test';
-import { looksRight, signIn, tabTo, test } from './pages';
+import { chooseLanguage, looksRight, signIn, tabTo, test } from './pages';
 
 test('a visitor is asked to sign in, and an address inside is kept', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveURL(/\/app\/(cars)?$/);
-  await expect(page.getByText('Sign in to see your cars.')).toBeVisible();
+  await expect(page.getByText('Volan is for invited people.')).toBeVisible();
   await looksRight(page);
 
   await signIn(page, 'Anna', 'cars/new');
   await expect(page.getByRole('heading', { name: 'Add a car' })).toBeVisible();
 });
 
-test('whoever signs in at the start page lands on their cars, with the keyboard alone', async ({ page }) => {
+test('whoever signs in at the start page lands on what ends next, with the keyboard alone', async ({ page }) => {
   await page.goto('/app/');
   const button = page.getByRole('button', { name: 'Sign in' });
   await expect(button).toBeVisible();
@@ -21,14 +21,23 @@ test('whoever signs in at the start page lands on their cars, with the keyboard 
   await expect(person).toBeVisible();
   await tabTo(page, person);
   await page.keyboard.press('Enter');
-  await expect(page.getByText('20 cars')).toBeVisible();
-  expect(new URL(page.url()).pathname).toBe('/app/cars');
-  await expect(page.getByRole('navigation').getByRole('link')).toHaveText(['Your cars']);
+  await expect(page.getByRole('heading', { name: 'What ends next' })).toBeVisible();
+  await expect(page.getByText('20 papers')).toBeVisible();
+  expect(new URL(page.url()).pathname).toBe('/app/');
+  const menu = page.getByRole('navigation').getByRole('link');
+  await expect(menu).toHaveText(['What ends next', 'Your cars']);
+  await expect(menu.first()).toHaveAttribute('aria-current', 'page');
   await looksRight(page);
 
+  await tabTo(page, menu.last());
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('20 cars')).toBeVisible();
+  await expect(menu.last()).toHaveAttribute('aria-current', 'page');
+  await expect(menu.first()).not.toHaveAttribute('aria-current');
+
   // Over the menu, straight to what the page is for
-  const skip = page.getByRole('button', { name: 'To the content' });
-  await tabTo(page, skip);
+  const skip = page.getByRole('button', { name: 'Skip to the content' });
+  await tabTo(page, skip, 30); // behind all the cars of the page
   await page.keyboard.press('Enter');
   await expect(page.getByRole('main')).toBeFocused();
   await page.keyboard.press('Tab');
@@ -36,10 +45,10 @@ test('whoever signs in at the start page lands on their cars, with the keyboard 
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Add a car' })).toBeVisible();
 
-  await tabTo(page, page.getByRole('link', { name: 'volan' }));
+  await tabTo(page, page.getByRole('link', { name: 'Volan' }));
   await page.keyboard.press('Enter');
-  await expect(page.getByText('20 cars')).toBeVisible();
-  expect(new URL(page.url()).pathname).toBe('/app/cars');
+  await expect(page.getByRole('heading', { name: 'What ends next' })).toBeVisible();
+  expect(new URL(page.url()).pathname).toBe('/app/');
 });
 
 for (const language of ['English', 'Български'])
@@ -55,15 +64,15 @@ for (const language of ['English', 'Български'])
       );
     const orders = /\borders?\b|поръчк/i;
     await page.goto('/app/');
-    await page.getByRole('combobox').selectOption(language);
+    await chooseLanguage(page, language);
     await expect(page.getByRole('main').getByRole('button')).toBeVisible();
     expect(await words()).not.toMatch(orders);
     await page.getByRole('main').getByRole('button').click();
     await page.getByRole('link', { name: 'Anna' }).click();
     await expect(page.getByRole('banner').getByRole('navigation')).toBeVisible();
 
-    // One car stands for all of them; the wrong address is the page with the way back
-    const kind = (path: string) => path.replace(/[0-9a-f-]{36}/, 'one');
+    // One car stands for all of them, and so does one of its papers, fills and expenses; the wrong address is the page with the way back
+    const kind = (path: string) => path.replace(/[0-9a-f-]{36}/g, 'one');
     const seen = new Set<string>();
     const open = ['/app/', '/app/nothing-here'];
     for (let path = open.shift(); path; path = open.shift()) {
@@ -85,16 +94,19 @@ for (const language of ['English', 'Български'])
       '/app/cars/one/edit',
       '/app/cars/one/expenses',
       '/app/cars/one/expenses/new',
+      '/app/cars/one/expenses/one',
       '/app/cars/one/fuel',
       '/app/cars/one/fuel/new',
+      '/app/cars/one/fuel/one',
       '/app/cars/one/papers/new',
+      '/app/cars/one/papers/one',
       '/app/nothing-here',
     ]);
   });
 
 test('the language changes everything and is remembered', async ({ page }) => {
   await signIn(page, 'Anna');
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await expect(page.getByRole('heading', { name: 'Вашите коли' })).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'bg');
   await looksRight(page);

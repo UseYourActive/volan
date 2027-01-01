@@ -26,7 +26,7 @@ describe('App', () => {
   };
 
   it.each<[SignInState, string]>([
-    ['signed-out', 'Sign in to see your cars.'],
+    ['signed-out', 'Volan is for invited people.'],
     ['failed', 'Signing in did not work.'],
     ['refused', 'This account is not invited.'],
     ['ended', 'You were not signed in. You can choose another account'],
@@ -35,8 +35,10 @@ describe('App', () => {
     expect(show(state).page.textContent).toContain(text);
   });
 
-  it('says to a visitor that Volan is for invited people', () => {
-    expect(show('signed-out').page.textContent).toContain('Volan is for invited people.');
+  it('has the language to choose with and without a sign-in', () => {
+    expect(show('signed-in').page.querySelectorAll('select')).toHaveLength(1);
+    TestBed.resetTestingModule();
+    expect(show('signed-out').page.querySelectorAll('select')).toHaveLength(1);
   });
 
   it('names the provider on the button only where there is one', () => {
@@ -94,18 +96,22 @@ describe('App', () => {
   });
 
   it.each([
-    ['en', 'Your cars'],
-    ['bg', 'Вашите коли'],
-  ])('%s: the menu and the name lead to the cars, and nothing to the orders', (code, title) => {
-    const { fixture, page } = show('signed-in');
-    TestBed.inject(Language).choose(code);
-    fixture.detectChanges();
-    const links = [...page.querySelectorAll('a')].map((a) => [a.textContent.trim(), a.getAttribute('href')]);
-    expect(links).toEqual([
-      ['volan', '/cars'],
-      [title, '/cars'],
-    ]);
-  });
+    ['en', 'What ends next', 'Your cars'],
+    ['bg', 'Срокове', 'Вашите коли'],
+  ])(
+    '%s: the name leads to what ends next, the menu there and to the cars, and nothing to the orders',
+    (code, next, cars) => {
+      const { fixture, page } = show('signed-in');
+      TestBed.inject(Language).choose(code);
+      fixture.detectChanges();
+      const links = [...page.querySelectorAll('a')].map((a) => [a.textContent.trim(), a.getAttribute('href')]);
+      expect(links).toEqual([
+        ['Volan', '/'],
+        [next, '/'],
+        [cars, '/cars'],
+      ]);
+    },
+  );
 
   it('changes the language of everything at once', () => {
     const { fixture, page } = show('signed-in');
