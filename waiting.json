@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T02:14:27.382Z",
+  "at": "2027-01-01T02:15:33.613Z",
   "limit": null,
   "tickets": [
     {
@@ -228,16 +228,6 @@
     },
     {
       "repo": "volan",
-      "issue": 137,
-      "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "pr",
-      "reason": "PR #483 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,483,null,null,null,null,null]",
-      "since": "2027-01-01T02:10:03.598Z"
-    },
-    {
-      "repo": "volan",
       "issue": 286,
       "title": "The service saves only makes and models of the list",
       "kind": "pr",
@@ -261,12 +251,12 @@
       "issue": 292,
       "title": "An insurance and a tax know their parts and which of them are paid",
       "kind": "running",
-      "reason": "running: designer on PR #488",
+      "reason": "running: ui-tester on PR #488",
       "also": [
         "PR #488 is being changed"
       ],
-      "state": "[\"running\",null,null,488,null,null,null,\"designer\",null]",
-      "since": "2027-01-01T02:12:03.419Z"
+      "state": "[\"running\",null,null,488,null,null,null,\"ui-tester\",null]",
+      "since": "2027-01-01T02:15:33.613Z"
     },
     {
       "repo": "volan",
@@ -444,13 +434,11 @@
       "repo": "volan",
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
-      "kind": "running",
-      "reason": "running: ui-tester on PR #449",
-      "also": [
-        "PR #449 is approved and waits to be merged; 4 tickets wait for its files"
-      ],
-      "state": "[\"running\",null,null,449,null,null,null,\"ui-tester\",null]",
-      "since": "2027-01-01T02:09:14.798Z"
+      "kind": "pr",
+      "reason": "PR #449 is approved and waits to be merged; 4 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,449,null,null,null,null,null]",
+      "since": "2027-01-01T02:15:33.613Z"
     },
     {
       "repo": "volan",
