@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T11:13:14.257Z",
+  "at": "2027-01-01T11:14:01.419Z",
   "limit": null,
   "tickets": [
     {
@@ -200,11 +200,13 @@
       "repo": "volan",
       "issue": 300,
       "title": "The page of a car: the days until something ends, and a line of twelve months",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,561,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T11:13:14.257Z"
+      "kind": "running",
+      "reason": "running: designer on PR #561",
+      "also": [
+        "PR #561 is being changed"
+      ],
+      "state": "[\"running\",null,null,561,null,null,null,\"designer\",null]",
+      "since": "2027-01-01T11:14:01.419Z"
     },
     {
       "repo": "volan",
@@ -984,11 +986,13 @@
       "repo": "volan",
       "issue": 599,
       "title": "Compare the ways to send an SMS, free and paid",
-      "kind": "next",
-      "reason": "next: examiner starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,614,null,null,null,\"examiner\",\"run\"]",
-      "since": "2027-01-01T11:13:14.257Z"
+      "kind": "running",
+      "reason": "running: examiner on PR #614",
+      "also": [
+        "PR #614 is being changed"
+      ],
+      "state": "[\"running\",null,null,614,null,null,null,\"examiner\",null]",
+      "since": "2027-01-01T11:14:01.419Z"
     },
     {
       "repo": "volan",
