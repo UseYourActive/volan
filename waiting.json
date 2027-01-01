@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T07:50:15.892Z",
+  "at": "2027-01-01T07:59:35.234Z",
   "limit": null,
   "tickets": [
     {
@@ -198,11 +198,11 @@
       "repo": "volan",
       "issue": 287,
       "title": "Choose make and model from lists in the client",
-      "kind": "pr",
-      "reason": "PR #529 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,529,null,null,null,null,null]",
-      "since": "2027-01-01T07:47:21.645Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T07:59:35.234Z"
     },
     {
       "repo": "volan",
