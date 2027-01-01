@@ -84,6 +84,27 @@ class GaragePagesTest {
     }
 
     @Test
+    fun aPartThatIsNotPaidSaysThatAPaymentIsDueBesideTheEndOfTheSamePaper() {
+        val end = paper("INSURANCE", 90)
+        val parts = listOf(-61L, 10L, 40L).map { end.copy(dueOn = TODAY.plusDays(it).toEpochDay(), payment = true) }
+        home(Home(Part(parts + end, READ), Part(listOf(family), READ), reading = false))
+        sees("61 days ago")
+        sees("Payment was due on 31 October 2026")
+        sees("Due soon")
+        sees("Payment due on 10 January 2027")
+        sees("Payment due on 9 February 2027")
+        sees("Ends in 90 days, on 31 March 2027")
+    }
+
+    @Test
+    fun aMissedPartBelowAnotherIsOverdue() {
+        val missed = listOf(-61L, -3L).map { paper("TAX", it).copy(payment = true) }
+        home(Home(Part(missed, READ), Part(listOf(family), READ), reading = false))
+        sees("Overdue")
+        sees("Payment was due on 28 December 2026")
+    }
+
+    @Test
     fun aPaperWithTwoDaysLeftIsShownAsEndedYesterdayThreeDaysLater() {
         val today = mutableStateOf(TODAY)
         val home =
@@ -124,7 +145,7 @@ class GaragePagesTest {
         sees("Your cars could not be read, and nothing is kept on this phone yet.")
         sees(NO_CONNECTION)
         compose.onNodeWithText("no car", substring = true).assertDoesNotExist()
-        compose.onNodeWithText("no papers", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Nothing ends", substring = true).assertDoesNotExist()
     }
 
     @Test
@@ -138,7 +159,7 @@ class GaragePagesTest {
         sees("There is no car in your list. Add one in the browser.")
         compose.onNodeWithText("Your cars").assertDoesNotExist()
         home.value = Home(Part(emptyList(), READ), Part(listOf(family, trailer), READ), reading = false)
-        sees("There are no papers yet. Add them in the browser, and you see here what ends next.")
+        sees("Nothing ends and no payment is due. Add papers in the browser, and you see here what ends next.")
         sees("No plate")
         sees("2 cars")
     }

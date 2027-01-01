@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.volan.garage.generated.contract.garage.v1.model.Car;
 import com.volan.garage.generated.contract.garage.v1.model.CarWithMissingPapers;
 import com.volan.garage.generated.contract.garage.v1.model.Deadline;
+import com.volan.garage.generated.contract.garage.v1.model.DeadlineReason;
 import com.volan.garage.generated.contract.garage.v1.model.Deadlines;
 import com.volan.garage.generated.contract.garage.v1.model.Paper;
 import com.volan.garage.generated.contract.garage.v1.model.PaperDetails;
@@ -58,6 +59,8 @@ class DeadlinesContractTest {
                             .paperId(paper.getPaperId())
                             .kind(PaperKind.INSURANCE)
                             .validUntil(LONG_AGO)
+                            .dueOn(LONG_AGO)
+                            .reason(DeadlineReason.END)
                             .daysLeft(daysLeft)))
                 .cars(
                     List.of(

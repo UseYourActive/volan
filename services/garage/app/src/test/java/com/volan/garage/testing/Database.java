@@ -2,6 +2,7 @@ package com.volan.garage.testing;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
 import java.util.List;
@@ -13,6 +14,7 @@ import org.jooq.DSLContext;
 import org.jooq.ExecuteContext;
 import org.jooq.ExecuteListener;
 import org.jooq.ExecuteListenerProvider;
+import org.jooq.impl.DSL;
 import org.jooq.impl.DefaultExecuteListenerProvider;
 
 /** Lets tests start fresh and look at what was written. */
@@ -27,11 +29,12 @@ public class Database {
 
   public void clean() {
     db.execute(
-        "TRUNCATE t_outbox, t_inbox, t_car, t_fill, t_paper, t_expense, t_attachment, t_phone");
+        "TRUNCATE t_outbox, t_inbox, t_car, t_import, t_fill, t_paper, t_paper_payment, t_expense,"
+            + " t_attachment, t_car_photo, t_phone, t_reminder, t_wake, t_car_share");
   }
 
   public int count(final String table) {
-    return db.fetchCount(org.jooq.impl.DSL.table(org.jooq.impl.DSL.name(table)));
+    return db.fetchCount(DSL.table(DSL.name(table)));
   }
 
   /** A car as the service wrote it before it knew make, model, year and fuel. */
@@ -42,6 +45,74 @@ public class Database {
         carId,
         ownerId,
         name);
+  }
+
+  /** A car as the service wrote it while make and model were free texts. */
+  public void insertCarWithTypedMake(
+      final UUID carId, final String ownerId, final String make, final String model) {
+    db.execute(
+        "INSERT INTO t_car"
+            + " (car_id, owner_id, idempotency_key, name, plate, make, model, created_at)"
+            + " VALUES (?, ?, 'click-' || ?, 'Old van', 'TEST 002', ?, ?, now())",
+        carId,
+        ownerId,
+        carId.toString(),
+        make,
+        model);
+  }
+
+  /** A change as the version before the keys writes it: it knows only the two texts. */
+  public void typeOver(final UUID carId, final String make, final String model) {
+    db.execute("UPDATE t_car SET make = ?, model = ? WHERE car_id = ?", make, model, carId);
+  }
+
+  /** Corrects the name of a make until the work is done. */
+  public void whileTheMakeIsCalled(final String key, final String name, final Runnable work) {
+    final String before =
+        db.fetchOne("SELECT name FROM t_make WHERE make_key = ?", key).get(0, String.class);
+    db.execute("UPDATE t_make SET name = ? WHERE make_key = ?", name, key);
+    try {
+      work.run();
+    } finally {
+      db.execute("UPDATE t_make SET name = ? WHERE make_key = ?", before, key);
+    }
+  }
+
+  /** Corrects the name of a model, and nothing else, until the work is done. */
+  public void whileTheModelIsCalled(
+      final String makeKey, final String key, final String name, final Runnable work) {
+    final String before =
+        db.fetchOne("SELECT name FROM t_model WHERE make_key = ? AND model_key = ?", makeKey, key)
+            .get(0, String.class);
+    final String rename = "UPDATE t_model SET name = ? WHERE make_key = ? AND model_key = ?";
+    db.execute(rename, name, makeKey, key);
+    try {
+      work.run();
+    } finally {
+      db.execute(rename, before, makeKey, key);
+    }
+  }
+
+  /** As the playbook car-list says it for a script that corrects the name of a model. */
+  public void writeTheNewNameIntoCars(
+      final String makeKey, final String key, final String oldName, final String newName) {
+    db.execute(
+        "UPDATE t_car SET model = ? WHERE make_key = ? AND model_key = ? AND model = ?",
+        newName,
+        makeKey,
+        key,
+        oldName);
+  }
+
+  /** Adds a model to the list until the work is done. */
+  public void whileThereIsAModel(
+      final String makeKey, final String key, final String name, final Runnable work) {
+    db.execute("INSERT INTO t_model VALUES (?, ?, ?, '{}', NULL)", makeKey, key, name);
+    try {
+      work.run();
+    } finally {
+      db.execute("DELETE FROM t_model WHERE make_key = ? AND model_key = ?", makeKey, key);
+    }
   }
 
   /** Every column of every car, to see that nothing changed. */
@@ -57,6 +128,11 @@ public class Database {
   /** Every column of every paper, to see that nothing changed. */
   public List<Map<String, Object>> papers() {
     return db.fetch("SELECT * FROM t_paper ORDER BY position").intoMaps();
+  }
+
+  /** Every part of every paper, to see that nothing changed. */
+  public List<Map<String, Object>> payments() {
+    return db.fetch("SELECT * FROM t_paper_payment ORDER BY paper_id, due_on").intoMaps();
   }
 
   /** A paper as the service wrote it before each kind had details of its own. */
@@ -160,6 +236,51 @@ public class Database {
         carId, paperId, expenseId);
   }
 
+  /** Every column of every picture, the content as its hash, to see that nothing changed. */
+  public List<Map<String, Object>> photos() {
+    return db.fetch(
+            "SELECT car_id, photo_id, kind, md5(content) AS content FROM t_car_photo"
+                + " ORDER BY car_id")
+        .intoMaps();
+  }
+
+  /** The bytes of the picture as they are in the table. */
+  public byte[] photoOf(final UUID carId) {
+    return db.fetchOne("SELECT content FROM t_car_photo WHERE car_id = ?", carId)
+        .get(0, byte[].class);
+  }
+
+  /** So many cars of one person, each with a small picture; written directly. */
+  public void insertCarsWithAPhoto(final String ownerId, final int howMany) {
+    db.execute(
+        "INSERT INTO t_car (car_id, owner_id, idempotency_key, name, created_at)"
+            + " SELECT gen_random_uuid(), ?, 'many-' || i, 'Made-up car', now()"
+            + " FROM generate_series(1, ?) i",
+        ownerId,
+        howMany);
+    db.execute(
+        "INSERT INTO t_car_photo (car_id, photo_id, kind, content)"
+            + " SELECT car_id, gen_random_uuid(), 'PNG', 'made-up' FROM t_car WHERE owner_id = ?",
+        ownerId);
+  }
+
+  /** What the service never does itself. */
+  public void deleteCar(final UUID carId) {
+    db.execute("DELETE FROM t_car WHERE car_id = ?", carId);
+  }
+
+  /** The database refuses every picture meanwhile, and its message shows the whole row. */
+  public void whileNoPhotoCanBeSaved(final Runnable work) {
+    db.execute(
+        "ALTER TABLE t_car_photo ADD CONSTRAINT no_photo_can_be_saved CHECK (kind IS NULL)"
+            + " NOT VALID");
+    try {
+      work.run();
+    } finally {
+      db.execute("ALTER TABLE t_car_photo DROP CONSTRAINT no_photo_can_be_saved");
+    }
+  }
+
   /**
    * What the service asked the database for.
    *
@@ -218,6 +339,71 @@ public class Database {
       work.run();
     } finally {
       db.execute("ALTER TABLE t_phone DROP CONSTRAINT no_phone_can_be_saved");
+    }
+  }
+
+  /** Every column of every sharing, to see what is kept and that nothing changed. */
+  public List<Map<String, Object>> shares() {
+    return db.fetch("SELECT * FROM t_car_share ORDER BY expires_at, share_id").intoMaps();
+  }
+
+  /** The database refuses every sharing meanwhile, and its message shows the whole row. */
+  public void whileNoShareCanBeSaved(final Runnable work) {
+    db.execute(
+        "ALTER TABLE t_car_share ADD CONSTRAINT no_share_can_be_saved CHECK (name IS NULL) NOT"
+            + " VALID");
+    try {
+      work.run();
+    } finally {
+      db.execute("ALTER TABLE t_car_share DROP CONSTRAINT no_share_can_be_saved");
+    }
+  }
+
+  /** So many cars of different people, each with an inspection that ends on this day. */
+  public void insertCarsWithAPaper(final int howMany, final LocalDate end) {
+    db.execute(
+        "INSERT INTO t_car (car_id, owner_id, idempotency_key, name, created_at)"
+            + " SELECT gen_random_uuid(), 'owner-' || i, 'many-' || i, 'Made-up car', now()"
+            + " FROM generate_series(1, ?) i",
+        howMany);
+    db.execute(
+        "INSERT INTO t_paper (paper_id, car_id, idempotency_key, kind, valid_from, valid_until)"
+            + " SELECT gen_random_uuid(), car_id, 'many', 'INSPECTION', ?::date - 365, ?::date"
+            + " FROM t_car WHERE owner_id LIKE 'owner-%'",
+        end, end);
+  }
+
+  /** Every column of every reminder, the first made first, to see what changed. */
+  public List<Map<String, Object>> reminders() {
+    return db.fetch("SELECT * FROM t_reminder ORDER BY created_at, due_on, step DESC").intoMaps();
+  }
+
+  /** The steps of all reminders of a paper, in the order they were made. */
+  public List<Integer> steps(final String paperId) {
+    return db.fetch(
+            "SELECT step FROM t_reminder WHERE paper_id = ?::uuid ORDER BY created_at, due_on",
+            paperId)
+        .getValues(0, Integer.class);
+  }
+
+  /** The same reminder once more with another id, past everything that looks before. */
+  public void repeatReminders() {
+    db.execute(
+        "INSERT INTO t_reminder (reminder_id, car_id, paper_id, reason, due_on, step, created_at)"
+            + " SELECT gen_random_uuid(), car_id, paper_id, reason, due_on, step, created_at"
+            + " FROM t_reminder");
+  }
+
+  /** The database refuses the reminders of this paper meanwhile, and those of no other. */
+  public void whileNoReminderCanBeMadeFor(final String paperId, final Runnable work) {
+    db.execute(
+        "ALTER TABLE t_reminder ADD CONSTRAINT no_reminder_can_be_made CHECK (paper_id <> {0})"
+            + " NOT VALID",
+        DSL.inline(UUID.fromString(paperId)));
+    try {
+      work.run();
+    } finally {
+      db.execute("ALTER TABLE t_reminder DROP CONSTRAINT no_reminder_can_be_made");
     }
   }
 

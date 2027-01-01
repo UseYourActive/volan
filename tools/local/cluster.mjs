@@ -18,8 +18,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PARTS } from '../orchestrator/settings.mjs';
 import {
-  ADMINISTRATOR, administratorJob, appIn, changed, chosenSignIn, clientSecrets, clientValues, endOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets,
-  providerDuring, providerIn, rememberedOf, repositories, runsHere, signInFiles, signInOf, standIns, tight, unready, unwell, without,
+  ADMINISTRATOR, administratorJob, appIn, changed, chosenSignIn, clientSecrets, clientValues, endOf, firebaseOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets,
+  providerDuring, providerIn, rememberedOf, repositories, runsHere, signInFiles, signInOf, standIns, tight, unready, unwell, withFirebase, without,
 } from './plan.mjs';
 import { isHere, neighbours, oldCopies } from './repositories.mjs';
 
@@ -31,6 +31,7 @@ const KEY = join(work, 'private-key.pem');
 /** Which sign-in was chosen. It goes with the cluster. */
 const CHOICE = join(work, 'sign-in');
 const GOOGLE = join(root, '.local/google.json');
+const FIREBASE = join(root, '.local/firebase.json');
 const FIRST = Number(process.env.LOCAL_PORT ?? 8000);
 export const PORTS = { gateway: [FIRST, 80], argocd: [FIRST + 1, 8001], openobserve: [FIRST + 2, 8002], aws: [FIRST + 3, 4566], signIn: [FIRST + 4, 8004], provider: [FIRST + 5, 8005] };
 const at = (door) => `http://127.0.0.1:${PORTS[door][0]}`;
@@ -258,6 +259,22 @@ function googleHere() {
   return google;
 }
 
+/** What is needed to send messages through Google, or null when nothing is sent. */
+function firebaseHere() {
+  const text = textOf(FIREBASE);
+  const firebase = text === undefined ? null : firebaseOf(text);
+  // As it stands in JSON, where a line break is two characters, and as it is
+  if (firebase) hidden.push(firebase.key, JSON.stringify(firebase.secret).slice(1, -1), firebase.secret);
+  return firebase;
+}
+
+/** The key goes straight into the cluster, never into a copy of a repository. Argo CD does not know it and leaves it alone. */
+async function giveFirebase(firebase) {
+  const metadata = { name: 'garage-firebase', namespace: `${NAME}-local` };
+  if (!firebase) return kubectl(['-n', metadata.namespace, 'delete', `secret/${metadata.name}`, '--ignore-not-found']);
+  return apply(JSON.stringify({ apiVersion: 'v1', kind: 'Secret', metadata, stringData: { 'key.json': firebase.key } }));
+}
+
 /** The mark of the values that Keycloak got last, and its provider. They stand where its database is, because all go together. */
 const MEMORY = { mark: 'sign-in-values', provider: 'sign-in-provider' };
 const remember = (what) => kubectl(['annotate', 'namespace', 'data', ...Object.entries(what).map(([name, value]) => (value ? `${MEMORY[name]}=${value}` : `${MEMORY[name]}-`)), '--overwrite']);
@@ -419,6 +436,7 @@ async function settled(all) {
 async function up(...args) {
   const signIn = signInOf(chosenSignIn(args, remembered()), at('signIn'));
   const google = signIn.kind === 'keycloak' ? googleHere() : null; // before anything changes: with a wrong file everything stays as it runs
+  const firebase = firebaseHere();
   if (spawnSync('docker', ['info'], { stdio: 'ignore' }).status !== 0) throw new Error('Docker does not answer. Is it running?');
   const all = repositories(PARTS, root, isHere);
   if (!all.some((r) => r.kind === 'gitops')) throw new Error(`${NAME}-gitops is missing: it says what runs`);
@@ -461,6 +479,11 @@ async function up(...args) {
       const text = textOf(path);
       if (text !== undefined) writeFileSync(path, change(text));
     }
+    if (r.kind === 'business-service') {
+      const path = join(r.copy, 'assembly-kubernetes/overlays/local/settings.env');
+      const text = textOf(path);
+      if (text !== undefined) writeFileSync(path, withFirebase(text, firebase));
+    }
     if (r.kind === 'api-gateway') await run(process.execPath, ['tools/gateway/build.mjs'], { cwd: r.copy });
     if (r.kind === 'business-service' && libraries().length) writeFileSync(join(r.copy, '.libraries'), await markOfLibraries());
     if (changed(r)) r.sha = await commit(r.name, r.copy);
@@ -474,7 +497,8 @@ async function up(...args) {
   const last = signIn.kind === 'keycloak' ? around.then(() => keycloak(all, signIn, google)).then((key) => Promise.all(all.filter(waits).map((r) => copy(r, key)))) : null;
   await Promise.all([
     around.then(() => cloud(all)),
-    Promise.all([made, last]).then(([m]) => delivery(all, m)),
+    // The key first: a service with its settings and without the key does not start
+    Promise.all([made, last, around.then(() => giveFirebase(firebase))]).then(([m]) => delivery(all, m)),
   ]);
   await settled(all);
   say('Everything runs');

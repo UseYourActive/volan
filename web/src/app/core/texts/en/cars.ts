@@ -25,12 +25,23 @@ export const texts = {
     makeHint: 'Such as Toyota',
     model: 'Model',
     modelHint: 'Such as Corolla',
-    wordTooLong: 'Write at most 40 characters.',
+    makeFirst: 'Choose the make first',
+    notChosen: 'Choose from the list, or leave the field empty.',
+    notLoaded: 'The list could not be loaded, so nothing can be chosen now. Leave the field empty, or try again.',
+    makeMissing: 'The make is missing? Report it',
+    modelMissing: 'The model is missing? Report it',
     year: 'Year',
     yearHint: 'Such as 2015',
     yearWrong: (first: number, last: number) => `Write a year from ${first} to ${last}.`,
     fuel: 'Fuel',
     noFuel: 'Not given',
+  },
+  listField: {
+    loading: 'The list is loading.',
+    failed: 'The list could not be loaded. The rest can be filled in and saved.',
+    old: 'This is not in the list. It may stay as it is.',
+    nothing: 'Nothing in the list fits.',
+    public: 'The report is public and needs an account at GitHub.',
   },
   fuels: { PETROL: 'Petrol', DIESEL: 'Diesel', LPG: 'LPG', CNG: 'CNG', ELECTRIC: 'Electric' },
   car: {
@@ -63,4 +74,6 @@ export const texts = {
 export const codes = {
   CAR_ARCHIVED: 'This car is archived. Bring it back to change it.',
   CAR_NOT_FOUND: 'This car does not exist.',
+  MAKE_NOT_IN_LIST: 'This make is not in the list. Choose one from the list, or leave make and model empty.',
+  MODEL_NOT_OF_MAKE: 'This model is not in the list of its make. Choose one from the list, or leave the model empty.',
 };

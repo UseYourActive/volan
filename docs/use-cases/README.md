@@ -10,3 +10,4 @@ What a person does and gets, without a word about technology: [`<name>.md`](../b
 - [Renew a paper](renew-a-paper.md)
 - [Note a fill](note-a-fill.md)
 - [Note a repair](note-a-repair.md)
+- [See what the car costs](see-what-the-car-costs.md)

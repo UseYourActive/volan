@@ -236,6 +236,12 @@ describe('CarPage', () => {
     expect(link('Expenses and service history')).toBe(`/cars/${car().carId}/expenses`);
   });
 
+  it('leads to what the car costs, also of an archived car', async () => {
+    server(json(ARCHIVED));
+    const { link } = await show();
+    expect(link('What the car costs')).toBe(`/cars/${car().carId}/costs`);
+  });
+
   it('archiving the car takes the buttons away from its papers', async () => {
     server(json(car()), json(ARCHIVED));
     const { page, link, press, says } = await show();

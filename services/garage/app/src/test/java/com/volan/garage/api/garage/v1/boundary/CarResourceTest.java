@@ -5,8 +5,10 @@ import static com.volan.garage.testing.CarSteps.add;
 import static com.volan.garage.testing.CarSteps.addedCar;
 import static com.volan.garage.testing.CarSteps.archive;
 import static com.volan.garage.testing.CarSteps.change;
+import static com.volan.garage.testing.CarSteps.detailsIn;
 import static com.volan.garage.testing.CarSteps.list;
 import static com.volan.garage.testing.CarSteps.listArchived;
+import static com.volan.garage.testing.CarSteps.makeAndModel;
 import static com.volan.garage.testing.CarSteps.member;
 import static com.volan.garage.testing.CarSteps.open;
 import static com.volan.garage.testing.CarSteps.restore;
@@ -55,6 +57,7 @@ import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestFactory;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 /** The whole service, with a real PostgreSQL, the real scripts and signed tokens. */
@@ -67,10 +70,15 @@ class CarResourceTest {
       Map.of(
           "name", "Old van",
           "plate", "TEST 002",
+          "makeKey", "toyota",
           "make", "Toyota",
+          "modelKey", "corolla",
           "model", "Corolla",
           "year", 2015,
           "fuel", "DIESEL");
+
+  private static final Map<String, Object> A3_ROW =
+      Map.of("make_key", "audi", "make", "Audi", "model_key", "a3", "model", "A3");
 
   @Inject Database database;
   @Inject CarBF cars;
@@ -594,16 +602,319 @@ class CarResourceTest {
   }
 
   @ParameterizedTest
-  @ValueSource(strings = {"make", "model"})
+  @ValueSource(strings = {"makeKey", "make", "modelKey", "model"})
   void makeAndModelHaveAtMostFortyCharactersInOneLine(final String field) {
     add(member("anna"), "click-0001", Map.of("name", "Old van", field, "m".repeat(40)))
-        .statusCode(201)
-        .body(field, is("m".repeat(40)));
-    database.clean();
+        .statusCode(422);
+    assertThat(database.count("t_car")).isZero();
 
     aWrongFieldIsRefused(field, "m".repeat(41));
     database.clean();
     aWrongFieldIsRefused(field, "To\nyota");
+  }
+
+  private static Map<String, Object> van(final String... keysAndValues) {
+    final Map<String, Object> details = new HashMap<>(Map.of("name", "Old van"));
+    for (int i = 0; i < keysAndValues.length; i += 2) {
+      details.put(keysAndValues[i], keysAndValues[i + 1]);
+    }
+    return details;
+  }
+
+  @Test
+  void aCarIsAddedAndChangedWithTheKeysOfTheLists() {
+    final var a3 = Map.of("makeKey", "audi", "make", "Audi", "modelKey", "a3", "model", "A3");
+
+    final var added =
+        add(member("anna"), "click-0001", van("makeKey", "audi", "modelKey", "a3")).statusCode(201);
+    assertThat(makeAndModel(added)).isEqualTo(a3);
+
+    final String car = addedCar("anna", "click-0002");
+    final var changed =
+        change(member("anna"), car, van("makeKey", "audi", "modelKey", "a3")).statusCode(200);
+    assertThat(makeAndModel(changed)).isEqualTo(a3);
+    assertThat(makeAndModel(open(member("anna"), car))).isEqualTo(a3);
+    // The version before the keys reads only these
+    assertThat(database.cars()).allSatisfy(row -> assertThat(row).containsAllEntriesOf(A3_ROW));
+  }
+
+  @Test
+  void besideAKeyTheTextIsNotLookedAt() {
+    final var typed = van("makeKey", "audi", "make", "Toyotta", "modelKey", "a3", "model", "Golf");
+
+    assertThat(makeAndModel(add(member("anna"), "click-0001", typed).statusCode(201)))
+        .isEqualTo(Map.of("makeKey", "audi", "make", "Audi", "modelKey", "a3", "model", "A3"));
+  }
+
+  @ParameterizedTest
+  @CsvSource({
+    "skoda, OCTAVIA, skoda, Škoda, octavia, Octavia",
+    "Шкода, октавия, skoda, Škoda, octavia, Octavia",
+    "mercedes benz, c klasse, mercedes-benz, Mercedes-Benz, c-class, C-Class"
+  })
+  void aTypedNameIsSavedAsTheListWritesIt(
+      final String typedMake,
+      final String typedModel,
+      final String makeKey,
+      final String make,
+      final String modelKey,
+      final String model) {
+    assertThat(
+            makeAndModel(
+                add(member("anna"), "click-0001", van("make", typedMake, "model", typedModel))
+                    .statusCode(201)))
+        .isEqualTo(Map.of("makeKey", makeKey, "make", make, "modelKey", modelKey, "model", model));
+  }
+
+  @Test
+  void aShortNameOfAMakeIsEnoughAlsoWithoutAModel() {
+    assertThat(makeAndModel(add(member("anna"), "click-0001", van("make", "vw")).statusCode(201)))
+        .isEqualTo(Map.of("makeKey", "volkswagen", "make", "Volkswagen"));
+  }
+
+  @Test
+  void aMakeThatIsNotInTheListIsRefused() {
+    isRefusedByTheLists(van("makeKey", "no-such-make"), "MAKE_NOT_IN_LIST");
+    isRefusedByTheLists(van("makeKey", "no-such-make", "make", "Audi"), "MAKE_NOT_IN_LIST");
+    isRefusedByTheLists(van("make", "Toyotta"), "MAKE_NOT_IN_LIST");
+    isRefusedByTheLists(van("make", "Toyotta", "model", "Corolla"), "MAKE_NOT_IN_LIST");
+  }
+
+  @Test
+  void aModelThatIsNotOneOfTheMakeIsRefused() {
+    isRefusedByTheLists(van("makeKey", "audi", "modelKey", "golf"), "MODEL_NOT_OF_MAKE");
+    isRefusedByTheLists(van("make", "Audi", "model", "Golf"), "MODEL_NOT_OF_MAKE");
+    isRefusedByTheLists(van("modelKey", "golf"), "MODEL_NOT_OF_MAKE");
+    isRefusedByTheLists(van("model", "Golf"), "MODEL_NOT_OF_MAKE");
+  }
+
+  /** By adding and by changing. */
+  private void isRefusedByTheLists(final Map<String, Object> wrong, final String code) {
+    database.clean();
+    final String car = addedCar("anna", "click-0001");
+    final List<Map<String, Object>> before = database.cars();
+
+    for (final var answer :
+        List.of(add(member("anna"), "click-0002", wrong), change(member("anna"), car, wrong))) {
+      answer.statusCode(422).body("code", is(code));
+    }
+
+    assertThat(database.cars()).isEqualTo(before);
+    assertThat(database.count("t_outbox")).isEqualTo(1);
+  }
+
+  @Test
+  void makeAndModelMayBeLeftOutAndThenBecomeEmpty() {
+    final String car =
+        add(member("anna"), "click-0001", van("makeKey", "audi", "modelKey", "a3"))
+            .extract()
+            .path("carId");
+
+    assertThat(makeAndModel(change(member("anna"), car, van()).statusCode(200))).isEmpty();
+    assertThat(makeAndModel(open(member("anna"), car))).isEmpty();
+    assertThat(makeAndModel(add(member("anna"), "click-0002", van()).statusCode(201))).isEmpty();
+  }
+
+  private UUID typedCar(final String make, final String model) {
+    final UUID car = UUID.randomUUID();
+    database.insertCarWithTypedMake(car, "anna", make, model);
+    return car;
+  }
+
+  @Test
+  void anOldCarThatIsFoundInTheListsIsAnsweredWithItsKeysAndNothingIsWritten() {
+    final UUID car = typedCar("toyota", "Corolla");
+    final List<Map<String, Object>> before = database.cars();
+    final var corolla =
+        Map.of("makeKey", "toyota", "make", "Toyota", "modelKey", "corolla", "model", "Corolla");
+
+    final var answer = open(member("anna"), car);
+    assertThat(makeAndModel(answer)).isEqualTo(corolla);
+    final Map<String, Object> inTheList = list(member("anna")).extract().path("cars[0]");
+    assertThat(inTheList).isEqualTo(answer.extract().<Map<String, Object>>path("$"));
+
+    change(member("anna"), car, detailsIn(answer)).statusCode(200);
+    change(member("anna"), car, van("plate", "TEST 002", "make", "toyota", "model", "Corolla"))
+        .statusCode(200);
+
+    assertThat(database.cars()).isEqualTo(before);
+    assertThat(database.count("t_outbox")).isZero();
+    assertThat(makeAndModel(archive(member("anna"), car))).isEqualTo(corolla);
+    assertThat(makeAndModel(archive(member("anna"), car))).isEqualTo(corolla);
+    assertThat(database.cars().getFirst()).containsEntry("make", "toyota");
+  }
+
+  @Test
+  void anOldMakeThatIsNotInTheListStaysUntilItsOwnerReplacesIt() {
+    final UUID car = typedCar("Toyotta", null);
+    assertThat(makeAndModel(open(member("anna"), car))).isEqualTo(Map.of("make", "Toyotta"));
+
+    final var changed =
+        change(member("anna"), car, van("plate", "TEST 003", "make", "Toyotta")).statusCode(200);
+    changed.body("plate", is("TEST 003"));
+    assertThat(makeAndModel(changed)).isEqualTo(Map.of("make", "Toyotta"));
+    isNotAccepted(car, van("make", "Toyottta"), "MAKE_NOT_IN_LIST");
+    isNotAccepted(car, van("make", "toyotta"), "MAKE_NOT_IN_LIST");
+
+    change(member("anna"), car, van("makeKey", "toyota")).statusCode(200);
+    isNotAccepted(car, van("make", "Toyotta"), "MAKE_NOT_IN_LIST");
+  }
+
+  @Test
+  void anOldTextThatWasEmptiedDoesNotComeBack() {
+    final UUID car = typedCar("Toyotta", "Corola");
+    change(member("anna"), car, van("make", "Toyotta", "model", "Corola")).statusCode(200);
+
+    change(member("anna"), car, van()).statusCode(200);
+
+    isNotAccepted(car, van("make", "Toyotta"), "MAKE_NOT_IN_LIST");
+  }
+
+  @Test
+  void anOldModelThatIsNotInTheListStaysOnlyWithTheSameMake() {
+    final UUID car = typedCar("vw", "Golf of my aunt");
+    final var shown =
+        Map.of("makeKey", "volkswagen", "make", "Volkswagen", "model", "Golf of my aunt");
+    assertThat(makeAndModel(open(member("anna"), car))).isEqualTo(shown);
+
+    // The same make, however it is said
+    for (final String[] make :
+        new String[][] {{"make", "vw"}, {"make", "Volkswagen"}, {"makeKey", "volkswagen"}}) {
+      final var same = van(make[0], make[1], "model", "Golf of my aunt", "plate", make[1]);
+      assertThat(makeAndModel(change(member("anna"), car, same).statusCode(200))).isEqualTo(shown);
+    }
+
+    isNotAccepted(car, van("make", "Audi", "model", "Golf of my aunt"), "MODEL_NOT_OF_MAKE");
+    isNotAccepted(car, van("model", "Golf of my aunt"), "MODEL_NOT_OF_MAKE");
+    isNotAccepted(car, van("make", "vw", "model", "Golf of my uncle"), "MODEL_NOT_OF_MAKE");
+  }
+
+  private void isNotAccepted(final UUID car, final Map<String, Object> wrong, final String code) {
+    final List<Map<String, Object>> before = database.cars();
+    final int events = database.count("t_outbox");
+
+    change(member("anna"), car, wrong).statusCode(422).body("code", is(code));
+
+    assertThat(database.cars()).isEqualTo(before);
+    assertThat(database.count("t_outbox")).isEqualTo(events);
+  }
+
+  @Test
+  void aModelThatComesIntoTheListLaterIsFoundForAnOldCar() {
+    final UUID car = typedCar("toyota", "Example");
+    assertThat(makeAndModel(open(member("anna"), car))).doesNotContainKey("modelKey");
+
+    database.whileThereIsAModel(
+        "toyota",
+        "example",
+        "EXAMPLE",
+        () ->
+            assertThat(makeAndModel(open(member("anna"), car)))
+                .containsEntry("modelKey", "example")
+                .containsEntry("model", "EXAMPLE"));
+  }
+
+  @Test
+  void aCorrectedNameIsShownForTheCarsThatHaveItsKey() {
+    final String car =
+        add(member("anna"), "click-0001", van("makeKey", "audi")).extract().path("carId");
+
+    database.whileTheMakeIsCalled(
+        "audi",
+        "Example",
+        () ->
+            assertThat(makeAndModel(open(member("anna"), car)))
+                .isEqualTo(Map.of("makeKey", "audi", "make", "Example")));
+  }
+
+  /** The second step is the one of the playbook car-list. */
+  @Test
+  void aCarKeepsItsModelWhenAnotherOneGetsTheOldName() {
+    final String car =
+        add(member("anna"), "click-0001", van("makeKey", "toyota", "modelKey", "corolla"))
+            .extract()
+            .path("carId");
+
+    database.whileTheModelIsCalled(
+        "toyota",
+        "corolla",
+        "New",
+        () ->
+            database.whileThereIsAModel(
+                "toyota",
+                "example",
+                "Corolla",
+                () -> {
+                  assertThat(makeAndModel(open(member("anna"), car)))
+                      .containsEntry("modelKey", "example");
+
+                  database.writeTheNewNameIntoCars("toyota", "corolla", "Corolla", "New");
+
+                  assertThat(makeAndModel(open(member("anna"), car)))
+                      .containsEntry("modelKey", "corolla")
+                      .containsEntry("model", "New");
+                }));
+  }
+
+  /** During a deploy it still runs, and it leaves the keys as they were. */
+  @Test
+  void whatTheVersionBeforeTheKeysWroteIsNotHiddenByOldKeys() {
+    final String car =
+        add(member("anna"), "click-0001", van("makeKey", "audi", "modelKey", "a3"))
+            .extract()
+            .path("carId");
+
+    database.typeOver(UUID.fromString(car), "Toyota", "Corolla");
+    assertThat(makeAndModel(open(member("anna"), car)))
+        .containsEntry("makeKey", "toyota")
+        .containsEntry("modelKey", "corolla");
+
+    database.typeOver(UUID.fromString(car), null, null);
+    assertThat(makeAndModel(open(member("anna"), car))).isEmpty();
+  }
+
+  @Test
+  void aRepeatedClickIsRecognisedByNameAndByKey() {
+    final String first =
+        add(member("anna"), "click-0001", van("make", "skoda", "model", "OCTAVIA"))
+            .statusCode(201)
+            .extract()
+            .path("carId");
+
+    add(member("anna"), "click-0001", van("makeKey", "skoda", "modelKey", "octavia"))
+        .statusCode(201)
+        .body("carId", is(first));
+
+    assertThat(database.count("t_car")).isEqualTo(1);
+    assertThat(database.count("t_outbox")).isEqualTo(1);
+  }
+
+  @Test
+  void aForeignOrArchivedCarIsNamedBeforeAWrongMake() {
+    final String car = addedCar("anna", "click-0001");
+    change(member("boris"), car, van("make", "Toyotta"))
+        .statusCode(404)
+        .body("code", is("CAR_NOT_FOUND"));
+
+    archive(member("anna"), car).statusCode(200);
+
+    change(member("anna"), car, van("make", "Toyotta"))
+        .statusCode(409)
+        .body("code", is("CAR_ARCHIVED"));
+    change(member("boris"), car, van("make", "Toyotta")).statusCode(404);
+  }
+
+  /** Otherwise a list of a hundred cars would be slow. */
+  @Test
+  void theListsAreAskedOnceForAWholePage() {
+    for (int i = 0; i < 20; i++) {
+      typedCar(i % 2 == 0 ? "toyota" : "skoda", i % 2 == 0 ? "Corolla" : "Octavia");
+    }
+
+    final var work = database.watch(() -> list(member("anna")).body("cars.modelKey", hasSize(20)));
+
+    // The cars, their makes, their models, and the ids of their pictures
+    assertThat(work.queries()).isEqualTo(4);
   }
 
   /** By adding and by changing. */
@@ -641,7 +952,13 @@ class CarResourceTest {
   @Test
   void theOtherCarsOfTheGeneratorAreAccepted() {
     for (final NewCar car : TestData.random().cars(50, 1)) {
-      add(member("anna"), car).statusCode(201).body("name", is(car.name()));
+      add(member("anna"), car)
+          .statusCode(201)
+          .body("name", is(car.name()))
+          .body("make", is(car.make()))
+          .body("model", is(car.model()))
+          .body("$", car.make() == null ? not(hasKey("makeKey")) : hasKey("makeKey"))
+          .body("$", car.model() == null ? not(hasKey("modelKey")) : hasKey("modelKey"));
     }
     assertThat(database.count("t_car")).isEqualTo(50);
   }

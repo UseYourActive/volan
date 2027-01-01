@@ -1,10 +1,12 @@
 import { inject, Injectable } from '@angular/core';
 import createClient, { type Middleware } from 'openapi-fetch';
-import type { components, paths } from './generated/garage-v1';
+import type { components, operations, paths } from './generated/garage-v1';
 import { SignIn } from '../sign-in/sign-in';
 
 export type Car = components['schemas']['Car'];
 export type CarDetails = components['schemas']['CarDetails'];
+export type CostKind = components['schemas']['CostKind'];
+export type Costs = components['schemas']['Costs'];
 export type Deadline = components['schemas']['Deadline'];
 export type Deadlines = components['schemas']['Deadlines'];
 export type Expense = components['schemas']['Expense'];
@@ -15,9 +17,16 @@ export type Fill = components['schemas']['Fill'];
 export type FillDetails = components['schemas']['FillDetails'];
 export type FillPage = components['schemas']['FillPage'];
 export type Fuel = components['schemas']['Fuel'];
+export type InspectionResult = components['schemas']['InspectionResult'];
 export type Paper = components['schemas']['Paper'];
 export type PaperDetails = components['schemas']['PaperDetails'];
 export type PaperKind = components['schemas']['PaperKind'];
+/** A part of an insurance or a tax. */
+export type Payment = components['schemas']['Payment'];
+export type PaperProposal = components['schemas']['PaperProposal'];
+/** What the service needs to know before it proposes the days and the price of a paper. */
+export type ProposalQuestion = operations['proposePaper']['parameters']['query'];
+export type VignetteSort = components['schemas']['VignetteSort'];
 type Problem = components['schemas']['Problem'];
 
 const PATIENCE = 15_000;

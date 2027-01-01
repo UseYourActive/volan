@@ -1,7 +1,7 @@
 import { expect, type Page, type TestInfo } from '@playwright/test';
 import { measure, test } from './design';
 import { answerWith, DEADLINES, PAPERS } from './deadlines';
-import { chooseLanguage, expectTheLook, openAccount, signIn } from './pages';
+import { chooseLanguage, expectTheLook, openAccount, signIn, fieldOf } from './pages';
 
 /** The pictures a person or the designer looks at: npm run pictures, then test-results/pictures */
 test.skip(!process.env['PICTURES'], 'only when asked for');
@@ -137,6 +137,54 @@ test('pictures of a new car', async ({ page, devtools }, info) => {
   await take('car-added');
 });
 
+test('pictures of choosing make and model', async ({ page, devtools, allowed }, info) => {
+  allowed.push(/Failed to load resource/); // the lists that are refused
+  const take = camera(page, devtools, info);
+  await signIn(page, 'Ben', 'cars/new');
+  await page.getByLabel('Name').fill('Family car');
+  await fieldOf(page, 'Make').fill('m');
+  await expect(page.getByRole('listbox').getByRole('option')).toHaveCount(2);
+  await take('new-car-makes');
+  await fieldOf(page, 'Make').fill('bmw');
+  await page.getByRole('option', { name: 'BMW' }).click();
+  await fieldOf(page, 'Model (optional)').click();
+  await expect(page.getByRole('option', { name: '2 Series Active Tourer' })).toBeVisible();
+  await take('new-car-models');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('new-car-models-dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.getByRole('option', { name: '2 Series Active Tourer' }).click();
+  await take('new-car-chosen');
+  await fieldOf(page, 'Make').fill('Toyotta');
+  await page.getByRole('button', { name: 'Add the car' }).click();
+  await expect(page.getByText('Choose from the list, or leave the field empty.')).toBeVisible();
+  await take('new-car-not-in-list');
+  await chooseLanguage(page, 'Български');
+  await take('new-car-not-in-list-bg');
+  await chooseLanguage(page, 'English');
+  await page.route('**/garage/v1/makes', (route) =>
+    route.fulfill({ status: 503, contentType: 'application/problem+json', body: '{"code":"SYSTEM_UNAVAILABLE"}' }),
+  );
+  await fieldOf(page, 'Make').fill('');
+  await page.reload();
+  await expect(page.getByText('The list could not be loaded.')).toBeVisible();
+  await take('new-car-no-lists', true);
+});
+
+test('the picture of a car with a make from before the lists', async ({ page, devtools }, info) => {
+  const take = camera(page, devtools, info);
+  await signIn(page, 'Anna', 'cars');
+  await page.getByRole('button', { name: 'Show more' }).click();
+  await expect(page.getByText('40 cars')).toBeVisible();
+  await page.getByRole('button', { name: 'Show more' }).click();
+  await expect(page.getByText('45 cars')).toBeVisible();
+  await page.getByRole('row').last().getByRole('link').click();
+  await page.getByRole('link', { name: 'Change the car' }).click();
+  await expect(fieldOf(page, 'Make')).toHaveValue('Toyotta');
+  await expect(page.getByText('This is not in the list.')).toBeVisible();
+  await take('edit-car-old-make');
+});
+
 test('pictures of one car and its form', async ({ page, devtools }, info) => {
   const take = camera(page, devtools, info);
   await signIn(page, 'Anna', 'cars');
@@ -188,8 +236,9 @@ test('pictures of the papers of a car', async ({ page, devtools }, info) => {
   await take('papers-earlier-bg', true);
   await chooseLanguage(page, 'English');
   await page.getByRole('link', { name: 'Renew the insurance' }).click();
-  await expect(page.getByLabel('Last day')).toBeVisible();
+  await expect(page.getByText(/^It ends on/)).toBeVisible();
   await take('renew-paper');
+  await page.getByText('More', { exact: true }).click();
   await page.getByLabel('Last day').fill('2020-01-01');
   await page.getByRole('button', { name: 'Add the paper' }).click();
   await expect(page.getByText(/or a later day/)).toBeVisible();
@@ -201,6 +250,142 @@ test('pictures of the papers of a car', async ({ page, devtools }, info) => {
   await page.getByRole('button', { name: 'Delete the paper' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await take('delete-paper');
+});
+
+test('pictures of an insurance and a tax in parts', async ({ page, devtools, allowed }, info) => {
+  allowed.push(/Failed to load resource/); // the refused proposal
+  const take = camera(page, devtools, info);
+  await signIn(page, 'Ben', 'cars/new');
+  const name = `Car in parts ${info.project.name}`;
+  await page.getByLabel('Name').fill(name);
+  await page.getByRole('button', { name: 'Add the car' }).click();
+  await page.getByRole('link', { name }).click();
+  await page.getByRole('link', { name: 'Add an insurance' }).click();
+  await page.getByLabel('Insurer').pressSequentially('бул');
+  await expect(page.getByRole('listbox').getByRole('option')).toHaveCount(2);
+  await take('new-insurance-insurers');
+  await page.getByRole('option', { name: 'Бул Инс' }).click();
+  await page.getByLabel('First day').fill('2026-04-01');
+  await page.getByText('4 parts', { exact: true }).click();
+  await expect(page.getByText(/^To pay until .* 1 January 2027/)).toBeVisible();
+  await take('new-insurance');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('new-insurance-dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await chooseLanguage(page, 'Български');
+  await take('new-insurance-bg');
+  await chooseLanguage(page, 'English');
+  await page.getByText('More', { exact: true }).click();
+  await expect(page.getByLabel('Part 4, to pay until')).toBeVisible();
+  await take('new-insurance-more', true);
+  await page.getByRole('button', { name: 'Add the paper' }).click();
+  await page.getByRole('link', { name: 'Add a tax' }).click();
+  await expect(page.getByText(/^To pay until/)).toBeVisible();
+  await take('new-tax');
+  await page.getByText('In two parts', { exact: true }).click();
+  await expect(page.getByText(/^To pay until .* and/)).toBeVisible();
+  await page.getByText('More', { exact: true }).click();
+  await take('new-tax-more', true);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('new-tax-more-dark', true);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.getByRole('button', { name: 'Add the paper' }).click();
+  await expect(page.getByRole('button', { name: /^Paid: / })).toHaveCount(5);
+  await page
+    .getByRole('button', { name: /^Paid: / })
+    .first()
+    .click();
+  await expect(page.getByRole('button', { name: /^Take back: / })).toBeVisible();
+  await take('papers-parts', true);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('papers-parts-dark', true);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await chooseLanguage(page, 'Български');
+  await take('papers-parts-bg', true);
+  await chooseLanguage(page, 'English');
+  await page.route('**/paper-proposal?**', (route) => route.fulfill({ status: 503, json: {} }));
+  await page.getByRole('link', { name: 'Renew the insurance' }).click();
+  await expect(page.getByRole('alert')).toBeVisible();
+  await take('new-insurance-failed');
+});
+
+test('pictures of the form of a vignette', async ({ page, devtools, allowed }, info) => {
+  allowed.push(/Failed to load resource/); // the refused proposal
+  const take = camera(page, devtools, info);
+  await signIn(page, 'Anna', 'cars');
+  await page
+    .getByRole('link', { name: /^Old van/ })
+    .first()
+    .click();
+  await page.getByRole('link', { name: 'Add a vignette' }).click();
+  await expect(page.getByLabel('Last day')).toBeVisible();
+  await take('new-vignette');
+  await page.getByRole('button', { name: 'Add the paper' }).click();
+  await expect(page.getByText('Choose for how long')).toBeVisible();
+  await take('new-vignette-wrong');
+  await page.getByLabel('First day').fill('2027-03-10');
+  await page.getByText('Weekend', { exact: true }).click();
+  await expect(page.getByLabel('Last day')).toHaveValue('2027-03-14');
+  await take('new-vignette-weekend');
+  await page.getByText('Day', { exact: true }).click();
+  await expect(page.getByLabel('Last day')).toHaveValue('2027-03-10');
+  await take('new-vignette-day');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('new-vignette-day-dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await chooseLanguage(page, 'Български');
+  await take('new-vignette-day-bg');
+  await chooseLanguage(page, 'English');
+  await page.reload(); // brings back what was chosen as after a sign-in that ran out
+  await expect(page.getByText('We kept what you typed.')).toBeVisible();
+  await take('new-vignette-kept');
+  await chooseLanguage(page, 'Български');
+  await take('new-vignette-kept-bg');
+  await chooseLanguage(page, 'English');
+  await page.route('**/paper-proposal?**', () => undefined); // never answered
+  await page.getByText('Month', { exact: true }).click();
+  await expect(page.getByText('Working out the days')).toBeVisible();
+  await take('new-vignette-slow');
+  await page.unroute('**/paper-proposal?**');
+  await page.route('**/paper-proposal?**', (route) => route.fulfill({ status: 503, json: {} }));
+  await page.getByText('Week', { exact: true }).click();
+  await expect(page.getByRole('alert')).toBeVisible();
+  await take('new-vignette-failed');
+});
+
+test('pictures of the form of an inspection', async ({ page, devtools }, info) => {
+  const take = camera(page, devtools, info);
+  await signIn(page, 'Anna', 'cars');
+  await page
+    .getByRole('link', { name: /^Old van/ })
+    .first()
+    .click();
+  await page.getByRole('link', { name: 'Renew the inspection' }).click();
+  await expect(page.getByLabel('Next inspection until')).toBeVisible();
+  await take('renew-inspection');
+  await page.getByText('Passed', { exact: true }).click();
+  await expect(page.getByLabel('Next inspection until')).not.toHaveValue('');
+  await page.getByText('More', { exact: true }).click();
+  await take('renew-inspection-more', true);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('renew-inspection-more-dark', true);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await chooseLanguage(page, 'Български');
+  await take('renew-inspection-bg', true);
+  await page.getByText('Нова кола', { exact: false }).click();
+  await take('new-car-inspection-bg');
+  await page.reload();
+  await expect(page.getByText('Запазихме')).toBeVisible();
+  await take('new-car-inspection-kept-bg');
+  await chooseLanguage(page, 'English');
+  await take('new-car-inspection-kept');
+  await page.getByRole('link', { name: 'Back to the car' }).click();
+  await page.getByRole('link', { name: 'Inspection', exact: true }).click();
+  await expect(page.getByLabel('Station')).toHaveValue('Example Station');
+  await take('edit-inspection', true);
+  await page.goto(page.url().replace(/papers\/.*$/, 'papers/new'));
+  await expect(page.getByText('Choose what kind of paper')).toBeVisible();
+  await take('new-paper-kinds');
 });
 
 test('pictures of the fills of a car', async ({ page, devtools, allowed }, info) => {
@@ -297,6 +482,77 @@ test('pictures of the expenses of a car', async ({ page, devtools, allowed }, in
   await page.getByRole('link', { name: 'Expenses and service history' }).click();
   await expect(page.getByText('There are no expenses yet.')).toBeVisible();
   await take('expenses-empty');
+});
+
+test('pictures of what a car costs', async ({ page, devtools, allowed }, info) => {
+  allowed.push(/Failed to load resource/); // the refused answer
+  const take = camera(page, devtools, info);
+  await signIn(page, 'Anna', 'cars');
+  await page
+    .getByRole('link', { name: /^Old van/ })
+    .first()
+    .click();
+  const open = (name: string) => page.getByRole('link', { name, exact: true }).click();
+  await open('What the car costs');
+  await expect(page.getByText('in the last 12 months')).toBeVisible();
+  await take('costs', true);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('costs-dark', true);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await chooseLanguage(page, 'Български');
+  await take('costs-bg', true);
+  await chooseLanguage(page, 'English');
+
+  // Ten years with a large sum, as the service would answer
+  const byMonth = Array.from({ length: 120 }, (_, i) => ({
+    month: `${2017 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, '0')}`,
+    totalCents: i % 7 === 3 ? 0 : 4000 + ((i * 7919) % 31) * 1700,
+  }));
+  const sum = byMonth.reduce((cents, { totalCents }) => cents + totalCents, 0);
+  const costs = { from: '1977-01-01', to: '2026-12-31', totalCents: sum, byMonth };
+  await page.route('**/costs?**', (route) =>
+    route.fulfill({
+      json: {
+        ...{
+          ...costs,
+          byKind: [
+            { kind: 'FUEL', totalCents: sum - 90_000 },
+            { kind: 'INSURANCE', totalCents: 90_000 },
+          ],
+        },
+        ...{ kilometres: 189_330, centsPer100Km: Math.round((sum * 100) / 189_330) },
+      },
+    }),
+  );
+  await open('Everything');
+  await expect(page.getByText('in all')).toBeVisible();
+  await take('costs-ten-years');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('costs-ten-years-dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.unroute('**/costs?**');
+  const taxInMay = byMonth.slice(-12).map(({ month }, i) => ({ month, totalCents: i === 4 ? 4000 : 0 }));
+  await page.route('**/costs?**', (route) =>
+    route.fulfill({
+      json: { ...costs, totalCents: 4000, byKind: [{ kind: 'TAX', totalCents: 4000 }], byMonth: taxInMay },
+    }),
+  );
+  await open('Last year');
+  await expect(page.getByText('needs two different readings')).toBeVisible();
+  await take('costs-without-kilometres');
+  await page.unroute('**/costs?**');
+  await page.route('**/costs?**', (route) =>
+    route.fulfill({ status: 503, contentType: 'application/problem+json', body: '{"code":"SYSTEM_UNAVAILABLE"}' }),
+  );
+  await open('This year');
+  await expect(page.getByRole('alert')).toBeVisible();
+  await take('costs-failed');
+  await page.unroute('**/costs?**');
+  await page.goto('/app/cars');
+  await page.getByRole('link', { name: 'Trailer', exact: true }).first().click();
+  await open('What the car costs');
+  await expect(page.getByText('Nothing was paid in this time.')).toBeVisible();
+  await take('costs-empty');
 });
 
 test('pictures of an archived car', async ({ page, devtools }, info) => {

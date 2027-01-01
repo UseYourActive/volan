@@ -6,6 +6,7 @@ import com.volan.garage.bm.car.entity.CarBE;
 import com.volan.garage.bm.car.entity.CarDetailsDO;
 import com.volan.garage.bm.car.entity.CarRequestDO;
 import com.volan.garage.bm.car.entity.Fuel;
+import com.volan.garage.bm.photo.boundary.PhotoBF;
 import com.volan.garage.generated.contract.garage.v1.CarsApi;
 import com.volan.garage.generated.contract.garage.v1.model.Car;
 import com.volan.garage.generated.contract.garage.v1.model.CarDetails;
@@ -15,6 +16,7 @@ import jakarta.annotation.security.RolesAllowed;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.core.HttpHeaders;
 import java.time.ZoneOffset;
+import java.util.List;
 import java.util.UUID;
 import org.eclipse.microprofile.jwt.JsonWebToken;
 
@@ -31,12 +33,17 @@ public class CarResource implements CarsApi {
   static final String PATH = "/garage/v1/cars";
 
   private final CarBF cars;
+  private final PhotoBF photos;
   private final JsonWebToken token;
   private final HttpServerResponse response;
 
   public CarResource(
-      final CarBF cars, final JsonWebToken token, final HttpServerResponse response) {
+      final CarBF cars,
+      final PhotoBF photos,
+      final JsonWebToken token,
+      final HttpServerResponse response) {
     this.cars = cars;
+    this.photos = photos;
     this.token = token;
     this.response = response;
   }
@@ -52,14 +59,12 @@ public class CarResource implements CarsApi {
   @Override
   public CarPage listCars(final Boolean archived, final Long after, final Integer size) {
     final var page = cars.list(ownerId(), archived, after, size);
-    return new CarPage()
-        .cars(page.cars().stream().map(CarResource::toContract).toList())
-        .nextAfter(page.nextAfter());
+    return new CarPage().cars(toContract(page.cars())).nextAfter(page.nextAfter());
   }
 
   @Override
   public Car getCar(final UUID carId) {
-    return toContract(cars.get(carId, ownerId()));
+    return toContract(cars.open(carId, ownerId()));
   }
 
   @Override
@@ -87,13 +92,24 @@ public class CarResource implements CarsApi {
     return new CarDetailsDO(
         request.getName(),
         request.getPlate(),
+        request.getMakeKey(),
         request.getMake(),
+        request.getModelKey(),
         request.getModel(),
         request.getYear(),
         fuel == null ? null : Fuel.valueOf(fuel.name()));
   }
 
-  private static Car toContract(final CarBE car) {
+  private Car toContract(final CarBE car) {
+    return toContract(List.of(car)).getFirst();
+  }
+
+  private List<Car> toContract(final List<CarBE> found) {
+    final var photoIds = photos.idsOf(found.stream().map(CarBE::id).toList());
+    return found.stream().map(car -> toContract(car, photoIds.get(car.id()))).toList();
+  }
+
+  private static Car toContract(final CarBE car, final UUID photoId) {
     final var details = car.details();
     final var fuel = details.fuel();
     final var archivedAt = car.archivedAt();
@@ -101,7 +117,9 @@ public class CarResource implements CarsApi {
         .carId(car.id())
         .name(details.name())
         .plate(details.plate())
+        .makeKey(details.makeKey())
         .make(details.make())
+        .modelKey(details.modelKey())
         .model(details.model())
         .year(details.year())
         .fuel(
@@ -109,6 +127,7 @@ public class CarResource implements CarsApi {
                 ? null
                 : com.volan.garage.generated.contract.garage.v1.model.Fuel.fromValue(fuel.name()))
         .createdAt(car.createdAt().atOffset(ZoneOffset.UTC))
-        .archivedAt(archivedAt == null ? null : archivedAt.atOffset(ZoneOffset.UTC));
+        .archivedAt(archivedAt == null ? null : archivedAt.atOffset(ZoneOffset.UTC))
+        .photoId(photoId);
   }
 }

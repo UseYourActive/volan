@@ -1,0 +1,6 @@
+[
+  { "name": "car-shares", "service": "garage", "methods": ["GET", "POST"], "path": "/garage/v1/cars/{carId}/shares" },
+  { "name": "car-share", "service": "garage", "methods": ["PUT", "DELETE"], "path": "/garage/v1/cars/{carId}/shares/{shareId}" },
+  { "name": "shared-cars", "service": "garage", "methods": ["POST"], "path": "/garage/v1/shared-cars" },
+  { "name": "shared-car", "service": "garage", "methods": ["DELETE"], "path": "/garage/v1/shared-cars/{carId}" }
+]

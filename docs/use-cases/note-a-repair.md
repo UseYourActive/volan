@@ -36,4 +36,4 @@ WEB-002, WEB-004, WEB-016, WEB-023, WEB-024 and WEB-025 of `web`, EXP-001 and EX
 
 - Printing and export
 - Photos of the bill
-- What the car costs altogether
+- [What the car costs](see-what-the-car-costs.md) altogether

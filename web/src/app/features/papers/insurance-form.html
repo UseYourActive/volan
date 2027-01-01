@@ -1,0 +1,83 @@
+<form
+  appPaperFrame
+  [formGroup]="form"
+  [draft]="draft()"
+  [button]="button()"
+  [working]="working()"
+  [problem]="problem()"
+  [behind]="behind"
+  [opening]="opening"
+  [ready]="ready"
+  (checked)="give()"
+  (discarded)="empty()"
+>
+  <div class="pair">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ t().optional(t().paperForm.insurer) }}</mat-label>
+      <input
+        matInput
+        name="insurer"
+        autocomplete="off"
+        [formControl]="form.controls.insurer"
+        [matAutocomplete]="names"
+        [matAutocompleteDisabled]="!known().length"
+      />
+      <mat-autocomplete #names="matAutocomplete">
+        @for (name of offered(); track name) {
+          <mat-option [value]="name">{{ name }}</mat-option>
+        }
+      </mat-autocomplete>
+      <mat-error>{{ t().paperForm.atMost(80) }}</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ t().optional(t().paperForm.policy) }}</mat-label>
+      <input matInput name="policyNumber" autocomplete="off" [formControl]="form.controls.policyNumber" />
+      <mat-error>{{ t().paperForm.atMost(40) }}</mat-error>
+    </mat-form-field>
+  </div>
+  <div class="pair">
+    <app-day-field
+      field="validFrom"
+      [control]="form.controls.validFrom"
+      [label]="t().paperForm.first"
+      [missing]="t().paperForm.firstMissing"
+    />
+    <app-price-field [control]="form.controls.price" />
+  </div>
+  <app-choice-field
+    field="parts"
+    short
+    [control]="form.controls.parts"
+    [label]="needsParts ? t().paperForm.paidIn : t().optional(t().paperForm.paidIn)"
+    [missing]="t().paperForm.partsMissing"
+    [choices]="choices()"
+  />
+  <div role="status" [class.empty]="!ends() && !toPay() && !(slow() && waits())">
+    @if (proposing() === 'asking' && slow() && waits()) {
+      <p>{{ t().paperForm.daysAsked }}</p>
+    }
+    @if (ends()) {
+      <p>{{ ends() }}</p>
+    }
+    @if (toPay()) {
+      <p>{{ toPay() }}</p>
+    }
+  </div>
+  @if (proposing() === 'failed') {
+    <p class="failed" role="alert">{{ t().paperForm.daysNotProposed }}</p>
+  } @else if (proposing() === 'unsure') {
+    <p class="failed" role="alert">{{ t().paperForm.daysNotCompared }}</p>
+  }
+  <ng-template #more>
+    <app-day-field
+      field="validUntil"
+      [control]="form.controls.validUntil"
+      [label]="t().paperForm.last"
+      [missing]="t().paperForm.lastMissing"
+      [notBefore]="form.controls.validFrom.value"
+      (input)="typed('validUntil')"
+    />
+    <app-parts-field [parts]="rows()" (typed)="typed($event)" (ticked)="paidTicked()" />
+    <app-note-field [control]="form.controls.note" />
+  </ng-template>
+</form>

@@ -25,7 +25,7 @@ Our assumption; nobody outside has been asked yet.
 | Who | What they need done | What hurts today | What Volan gives them |
 | --- | --- | --- | --- |
 | The owner and invited friends, now | Miss no date, know what the car costs | Papers in a drawer, dates in the head | Everything on one line of twelve months |
-| A family with two or three cars | One person looks after everybody's cars | CarDiary is free for one car only | Several cars free; [sharing a car](https://github.com/UseYourActive/volan/issues/357) is planned |
+| A family with two or three cars | One person looks after everybody's cars | CarDiary is free for one car only | Several cars free; [sharing a car](https://github.com/UseYourActive/volan/issues/357) is being built |
 | The owner of an older import | Keep it running, sell it with proof | No history that a buyer believes | History with bills; fault codes later |
 | The driver of a group of friends | Collect everybody without typing addresses | Two navigations one after the other | A over B to C from the contacts, later |
 

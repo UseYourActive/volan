@@ -1,5 +1,15 @@
 import { expect, type Page } from '@playwright/test';
-import { chooseLanguage, expectWholeNames, looksRight, refuseRenewals, signIn, signOut, tabTo, test } from './pages';
+import {
+  chooseLanguage,
+  expectWholeNames,
+  looksRight,
+  refuseRenewals,
+  signIn,
+  signOut,
+  tabTo,
+  test,
+  fieldOf,
+} from './pages';
 
 const CALLS = '**/garage/v1/cars**';
 /** A browser reports every refused answer, and these tests ask for them. */
@@ -23,8 +33,9 @@ test('somebody adds a car and reads its name in the list, with the keyboard alon
   await page.keyboard.press('Tab');
   await expect(page.getByLabel('Name')).toBeFocused();
   for (const label of ['Number plate', 'Make', 'Model', 'Year', 'Fuel']) {
+    // Without a make the model is off, but the keyboard reaches it and hears why
     await page.keyboard.press('Tab');
-    await expect(page.getByLabel(`${label} (optional)`, { exact: true })).toBeFocused();
+    await expect(fieldOf(page, `${label} (optional)`, true)).toBeFocused();
   }
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Add the car' })).toBeFocused();
@@ -55,9 +66,10 @@ test('a screen reader hears which fields may stay empty, and nobody sees half of
   await signIn(page, 'Ben', 'cars/new');
   const expectNames = async (needed: string, optional: string[], word: string) => {
     await expect(page.getByRole('textbox', { name: needed, exact: true })).toBeVisible();
-    for (const name of optional.slice(0, -1))
-      await expect(page.getByRole('textbox', { name: `${name} (${word})`, exact: true })).toBeVisible();
-    await expect(page.getByRole('combobox', { name: `${optional.at(-1)} (${word})`, exact: true })).toBeVisible();
+    for (const [i, name] of optional.entries()) {
+      const role = i === 0 || i === 3 ? 'textbox' : 'combobox'; // make, model and fuel have a list
+      await expect(page.getByRole(role, { name: `${name} (${word})`, exact: true })).toBeVisible();
+    }
     await expectWholeNames(page);
     await looksRight(page);
   };
@@ -204,16 +216,16 @@ test('a wrong form is explained at every field, before anything is sent', async 
   await signIn(page, 'Ben', 'cars/new');
   const sent: string[] = [];
   page.on('request', (request) => {
-    if (request.url().includes('/garage/')) sent.push(request.url());
+    if (request.url().includes('/garage/v1/cars')) sent.push(request.url());
   });
   await page.getByLabel('Name').fill('n'.repeat(61));
   await page.getByLabel('Number plate').fill('p'.repeat(13));
-  await page.getByLabel('Make').fill('m'.repeat(41));
+  await fieldOf(page, 'Make').fill('Toyotta');
   await page.getByLabel('Year').fill('1899');
   await page.getByRole('button', { name: 'Add the car' }).click();
   await expect(page.getByText('Write a shorter name, at most 60 characters.')).toBeVisible();
   await expect(page.getByText('Write at most 12 characters.')).toBeVisible();
-  await expect(page.getByText('Write at most 40 characters.')).toBeVisible();
+  await expect(page.getByText('Choose from the list, or leave the field empty.')).toBeVisible();
   await expect(page.getByText(/Write a year from 1900 to \d{4}\./)).toBeVisible();
   await expect(page.getByLabel('Name')).toBeFocused();
   expect(sent, 'nothing was sent').toEqual([]);
@@ -249,6 +261,22 @@ const ONE_CAR = '**/garage/v1/cars/*';
 
 /** Steps enough for the links of a full page of cars: other tests add cars to the same list. */
 const PAST_A_LIST = 80;
+
+/** What the open list offers. The choice of the language has options too. */
+const suggestions = (page: Page) => page.getByRole('listbox').getByRole('option');
+
+/** Chooses from the list of the field that has the focus, with the keyboard alone. */
+async function pick(page: Page, text: string, name: string): Promise<void> {
+  await page.keyboard.type(text);
+  await expect(suggestions(page)).toHaveText([name]);
+  // Angular Material forgets the active entry in a timer of its own after the list changed; no person is that quick
+  await page.evaluate(() => new Promise((done) => setTimeout(done, 20)));
+  await page.keyboard.press('ArrowDown');
+  await expect(page.getByRole('option', { name })).toHaveClass(/active/);
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('listbox')).toBeHidden();
+  await expect(page.locator(':focus')).toHaveValue(name);
+}
 
 async function addCar(page: Page, name: string): Promise<void> {
   await signIn(page, 'Ben', 'cars/new');
@@ -321,10 +349,14 @@ test('somebody opens a car, changes it and finds it changed after a reload, with
   await expect(page.getByRole('button', { name: 'Save the changes' })).toBeInViewport({ ratio: 1 });
   for (const label of ['Name', 'Number plate', 'Make', 'Model', 'Year']) {
     await page.keyboard.press('Tab');
-    await expect(page.getByLabel(label === 'Name' ? label : `${label} (optional)`)).toBeFocused();
+    await expect(fieldOf(page, label === 'Name' ? label : `${label} (optional)`)).toBeFocused();
     if (label === 'Number plate') await page.keyboard.type('test 002');
-    if (label === 'Make') await page.keyboard.type('Toyota');
-    if (label === 'Model') await page.keyboard.type('Corolla');
+    if (label === 'Make') await pick(page, 'тойо', 'Toyota');
+    if (label === 'Model') {
+      await pick(page, 'cor', 'Corolla');
+      await page.keyboard.press('Tab');
+      await expect(page.getByRole('link', { name: 'The model is missing? Report it' })).toBeFocused();
+    }
     if (label === 'Year') await page.keyboard.type('1899');
   }
   await page.keyboard.press('Tab');
@@ -365,8 +397,18 @@ test('the longest name moves nothing sideways, also in Bulgarian', async ({ page
   await looksRight(page);
   await page.getByRole('link', { name }).click();
   await page.getByRole('link', { name: 'Change the car' }).click();
-  await page.getByLabel('Make').fill('m'.repeat(40));
-  await page.getByLabel('Model').fill('m'.repeat(40));
+  // Such a text is not in the lists. A car from before them can have it, so the service is heard as for one of those
+  const long = { make: 'm'.repeat(40), model: 'm'.repeat(40) };
+  await page.route(ONE_CAR, async (route) => {
+    const said = route.request().postDataJSON() as object | null;
+    const postData = said ? { ...said, make: undefined, model: undefined } : undefined;
+    const response = await route.fetch({ postData });
+    await route.fulfill({ response, json: { ...((await response.json()) as object), ...long } });
+  });
+  await page.reload();
+  await expect(fieldOf(page, 'Make')).toHaveValue(long.make);
+  await expect(fieldOf(page, 'Model')).toHaveValue(long.model);
+  await looksRight(page);
   await page.getByLabel('Year').fill('1');
   await page.getByRole('combobox', { name: 'Fuel' }).click();
   await page.getByRole('option', { name: 'CNG' }).click();
@@ -382,13 +424,123 @@ test('the longest name moves nothing sideways, also in Bulgarian', async ({ page
   await looksRight(page);
 });
 
+test('a make that is not in the list is explained at its field and never sent, in both languages', async ({
+  page,
+}, info) => {
+  const name = `Typed ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;
+  await addCar(page, name);
+  await page.getByRole('link', { name }).click();
+  await page.getByRole('link', { name: 'Change the car' }).click();
+  const sent: string[] = [];
+  page.on('request', (request) => {
+    if (request.method() === 'PUT') sent.push(request.url());
+  });
+  await fieldOf(page, 'Make').fill('Toyotta');
+  await expect(page.getByText('Nothing in the list fits.')).toBeVisible();
+  await looksRight(page);
+  await page.getByRole('button', { name: 'Save the changes' }).click();
+  await expect(page.getByText('Choose from the list, or leave the field empty.')).toBeVisible();
+  await expect(fieldOf(page, 'Make')).toBeFocused();
+  await looksRight(page);
+  await chooseLanguage(page, 'Български');
+  await expect(page.getByText('Изберете от списъка или оставете полето празно.')).toBeVisible();
+  await page.getByRole('button', { name: 'Запази промените' }).click();
+  await expect(fieldOf(page, 'Марка (по желание)')).toBeFocused();
+  await looksRight(page);
+  expect(sent, 'nothing was sent').toEqual([]);
+});
+
+test('a refusal of the service because of a make is told in our words, in both languages', async ({
+  page,
+  allowed,
+}) => {
+  allowed.push(REFUSED);
+  await signIn(page, 'Ben', 'cars/new');
+  await page.getByLabel('Name').fill('Family car');
+  const refuse = async (code: string, button: string, told: string) => {
+    await page.route(CALLS, (route) =>
+      route.fulfill({ status: 422, contentType: 'application/problem+json', body: JSON.stringify({ code }) }),
+    );
+    await page.getByRole('button', { name: button }).click();
+    await expect(page.getByRole('alert')).toContainText(told);
+    await page.unroute(CALLS);
+  };
+  await refuse('MAKE_NOT_IN_LIST', 'Add the car', 'This make is not in the list.');
+  await chooseLanguage(page, 'Български');
+  await refuse('MODEL_NOT_OF_MAKE', 'Добави колата', 'Този модел го няма в списъка на марката.');
+});
+
+test('make and model are chosen with a press, and another make offers only its own models', async ({ page }, info) => {
+  const name = `Chosen ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;
+  await signIn(page, 'Ben', 'cars/new');
+  await page.getByLabel('Name').fill(name);
+  const model = fieldOf(page, 'Model (optional)');
+  await expect(model).toBeDisabled();
+  await expect(page.getByText('Choose the make first')).toBeVisible();
+  for (const text of ['ау', 'au', 'AU']) {
+    await fieldOf(page, 'Make').fill(text);
+    await expect(suggestions(page)).toHaveText(['Audi']);
+  }
+  await looksRight(page); // with the open list
+  await page.getByRole('option', { name: 'Audi' }).click();
+  await model.click();
+  await expect(suggestions(page)).toHaveText(['A3', 'A4']);
+  await page.getByRole('option', { name: 'A3' }).click();
+  const request = page.waitForRequest((r) => r.method() === 'POST' && r.url().includes('/garage/'));
+  await page.getByRole('button', { name: 'Add the car' }).click();
+  expect((await request).postDataJSON()).toEqual({ name, makeKey: 'audi', modelKey: 'a3' });
+
+  await page.getByRole('link', { name }).click();
+  await page.getByRole('link', { name: 'Change the car' }).click();
+  await expect(model).toHaveValue('A3');
+  await fieldOf(page, 'Make').fill('skoda');
+  await page.getByRole('option', { name: 'Škoda' }).click();
+  await expect(model).toHaveValue('');
+  await model.click();
+  await expect(suggestions(page)).toHaveText(['Octavia']);
+  await page.getByRole('option', { name: 'Octavia' }).click();
+  await page.getByRole('button', { name: 'Save the changes' }).click();
+  await expect(page.getByRole('definition')).toHaveText(['Škoda', 'Octavia']);
+});
+
+test('the longest name of the list is readable and moves nothing sideways', async ({ page }) => {
+  await signIn(page, 'Ben', 'cars/new');
+  await fieldOf(page, 'Make').fill('bmw');
+  await page.getByRole('option', { name: 'BMW' }).click();
+  await fieldOf(page, 'Model (optional)').click();
+  const longest = page.getByRole('option', { name: '2 Series Active Tourer' });
+  await expect(longest).toBeInViewport({ ratio: 1 });
+  await looksRight(page); // also finds a text that is cut off
+  await longest.click();
+  const field = fieldOf(page, 'Model (optional)');
+  await expect(field).toHaveValue('2 Series Active Tourer');
+  expect(await field.evaluate((e) => e.scrollWidth - e.clientWidth), 'cut off in the field').toBeLessThanOrEqual(0);
+});
+
+test('without the lists a car can be saved, and trying again loads them', async ({ page, allowed }, info) => {
+  allowed.push(REFUSED);
+  const MAKES = '**/garage/v1/makes**';
+  await page.route(MAKES, (route) =>
+    route.fulfill({ status: 503, contentType: 'application/problem+json', body: '{"code":"SYSTEM_UNAVAILABLE"}' }),
+  );
+  const name = `No lists ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;
+  await addCar(page, name);
+  await page.getByRole('link', { name: 'Add a car' }).click();
+  await expect(page.getByText('The list could not be loaded.')).toBeVisible();
+  await looksRight(page);
+  await page.unroute(MAKES);
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await fieldOf(page, 'Make').fill('au');
+  await expect(suggestions(page)).toHaveText(['Audi']);
+});
+
 test('a refused change keeps everything typed, and can be sent again', async ({ page, allowed }, info) => {
   allowed.push(REFUSED);
   const name = `Trailer ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;
   await addCar(page, name);
   await page.getByRole('link', { name }).click();
   await page.getByRole('link', { name: 'Change the car' }).click();
-  await page.getByLabel('Make').fill('Toyota');
+  await fieldOf(page, 'Make').fill('Toyota');
   await page.getByRole('combobox', { name: 'Fuel' }).click();
   await page.getByRole('option', { name: 'Electric' }).click();
   await page.route(ONE_CAR, (route) =>
@@ -401,7 +553,7 @@ test('a refused change keeps everything typed, and can be sent again', async ({ 
   await page.getByRole('button', { name: 'Save the changes' }).click();
   await expect(page.getByRole('alert')).toContainText('The service is not available right now.');
   await expect(page.getByLabel('Name')).toHaveValue(name);
-  await expect(page.getByLabel('Make')).toHaveValue('Toyota');
+  await expect(fieldOf(page, 'Make')).toHaveValue('Toyota');
   await expect(page.getByRole('combobox', { name: 'Fuel' })).toHaveText('Electric');
   await looksRight(page);
   await page.unroute(ONE_CAR);
@@ -493,7 +645,7 @@ test('a car archived meanwhile is offered back instead of the form, and nothing 
   await addCar(page, name);
   await page.getByRole('link', { name }).click();
   await page.getByRole('link', { name: 'Change the car' }).click();
-  await page.getByLabel('Make').fill('Toyota');
+  await fieldOf(page, 'Make').fill('Toyota');
   // Another window does it: the same person, with the token of this one
   await page.route(
     ONE_CAR,
@@ -508,13 +660,13 @@ test('a car archived meanwhile is offered back instead of the form, and nothing 
   await page.getByRole('button', { name: 'Save the changes' }).click();
   expect((await refusal).status()).toBe(409);
   await expect(page.getByRole('alert')).toContainText('This car is archived. Bring it back to change it.');
-  await expect(page.getByLabel('Make')).toBeHidden();
+  await expect(fieldOf(page, 'Make')).toBeHidden();
   await expect(page.getByRole('button', { name: 'Bring back' })).toBeFocused();
   await looksRight(page);
 
   await page.keyboard.press('Enter');
   await expect(page.getByText('The car is back in your list.')).toBeFocused();
-  await expect(page.getByLabel('Make')).toHaveValue('Toyota');
+  await expect(fieldOf(page, 'Make')).toHaveValue('Toyota');
   await looksRight(page);
   await page.getByRole('button', { name: 'Save the changes' }).click();
   await expect(page.getByRole('definition')).toHaveText(['Toyota']);
@@ -551,8 +703,10 @@ const drafts = (page: Page) =>
 async function fillCar(page: Page, name: string, year = '2015'): Promise<void> {
   await page.getByLabel('Name').fill(name);
   await page.getByLabel('Number plate').fill('TEST 001');
-  await page.getByLabel('Make').fill('Toyota');
-  await page.getByLabel('Model').fill('Corolla');
+  await fieldOf(page, 'Make').fill('toyo');
+  await page.getByRole('option', { name: 'Toyota' }).click();
+  await fieldOf(page, 'Model (optional)').fill('coro');
+  await page.getByRole('option', { name: 'Corolla' }).click();
   await page.getByLabel('Year').fill(year);
   await page.getByRole('combobox', { name: 'Fuel' }).click();
   await page.getByRole('option', { name: 'LPG' }).click();
@@ -562,8 +716,8 @@ async function carIsThere(page: Page, name: string, year = '2015'): Promise<void
   await expect(page.getByRole('status').filter({ hasText: KEPT })).toBeVisible();
   await expect(page.getByLabel('Name')).toHaveValue(name);
   await expect(page.getByLabel('Number plate')).toHaveValue('TEST 001');
-  await expect(page.getByLabel('Make')).toHaveValue('Toyota');
-  await expect(page.getByLabel('Model')).toHaveValue('Corolla');
+  await expect(fieldOf(page, 'Make')).toHaveValue('Toyota');
+  await expect(fieldOf(page, 'Model')).toHaveValue('Corolla');
   await expect(page.getByLabel('Year')).toHaveValue(year);
   await expect(page.getByRole('combobox', { name: 'Fuel' })).toHaveText('LPG');
   expect(new URL(page.url()).pathname).toBe('/app/cars/new');
@@ -587,7 +741,7 @@ test('a new car is there again after the sign-in ran out while saving, and nothi
   await saveSignedOut(page);
   const sent: string[] = [];
   page.on('request', (request) => {
-    if (request.url().includes('/garage/')) sent.push(request.url());
+    if (request.url().includes('/garage/v1/cars')) sent.push(request.url());
   });
   await page.getByRole('button', { name: 'Sign in' }).click();
   await carIsThere(page, name);
@@ -663,7 +817,7 @@ test('a second person on the same tab finds an empty form', async ({ page, conte
   await page.getByRole('link', { name: 'Ben' }).click();
   await expect(page.getByRole('heading', { name: 'Add a car' })).toBeVisible();
   for (const label of ['Name', 'Number plate', 'Make', 'Model', 'Year'])
-    await expect(page.getByLabel(label === 'Name' ? label : `${label} (optional)`)).toHaveValue('');
+    await expect(fieldOf(page, label === 'Name' ? label : `${label} (optional)`)).toHaveValue('');
   await expect(page.getByText(KEPT)).toBeHidden();
   expect(await drafts(page)).toEqual([]);
 });

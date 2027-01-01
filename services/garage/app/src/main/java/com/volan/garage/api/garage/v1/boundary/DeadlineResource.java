@@ -6,6 +6,7 @@ import com.volan.garage.bm.paper.entity.MissingPapersDO;
 import com.volan.garage.generated.contract.garage.v1.DeadlinesApi;
 import com.volan.garage.generated.contract.garage.v1.model.CarWithMissingPapers;
 import com.volan.garage.generated.contract.garage.v1.model.Deadline;
+import com.volan.garage.generated.contract.garage.v1.model.DeadlineReason;
 import com.volan.garage.generated.contract.garage.v1.model.Deadlines;
 import com.volan.garage.generated.contract.garage.v1.model.PaperKind;
 import jakarta.annotation.security.RolesAllowed;
@@ -39,7 +40,9 @@ public class DeadlineResource implements DeadlinesApi {
         .carName(deadline.carName())
         .paperId(deadline.paperId())
         .kind(toContract(deadline.kind()))
-        .validUntil(deadline.validUntil())
+        .validUntil(deadline.place().validUntil())
+        .dueOn(deadline.deadline().dueOn())
+        .reason(DeadlineReason.fromValue(deadline.deadline().reason().name()))
         .daysLeft(deadline.daysLeft());
   }
 

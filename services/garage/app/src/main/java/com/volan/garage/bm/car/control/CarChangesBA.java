@@ -31,6 +31,7 @@ public class CarChangesBA {
 
   private final CarAccessBA access;
   private final CarYearBA year;
+  private final CarMakeBA make;
   private final Outbox outbox;
   private final Clock clock;
   private final LongCounter counter;
@@ -38,19 +39,22 @@ public class CarChangesBA {
   public CarChangesBA(
       final CarAccessBA access,
       final CarYearBA year,
+      final CarMakeBA make,
       final Outbox outbox,
       final Clock clock,
       final Meter meter) {
     this.access = access;
     this.year = year;
+    this.make = make;
     this.outbox = outbox;
     this.clock = clock;
     this.counter = meter.counterBuilder("cars.changes").build();
   }
 
   /** A repeated click gets the first car. */
-  public CarBE add(final CarRequestDO request) {
-    year.check(request.details());
+  public CarBE add(final CarRequestDO asked) {
+    year.check(asked.details());
+    final CarRequestDO request = asked.with(make.accepted(asked.details(), null));
     final CarBE car =
         new CarBE(UUID.randomUUID(), request.ownerId(), request.details(), now(), null);
     if (access.insert(car, request.idempotencyKey())) {
@@ -58,7 +62,7 @@ public class CarChangesBA {
       return car;
     }
     final CarBE earlier =
-        access.findByKey(request.ownerId(), request.idempotencyKey()).orElseThrow();
+        make.listed(access.findByKey(request.ownerId(), request.idempotencyKey()).orElseThrow());
     if (!request.asksFor(earlier)) {
       throw new ConflictException(
           CarErrorCode.IDEMPOTENCY_KEY_REUSED, "This key belongs to a car with other details");
@@ -69,11 +73,12 @@ public class CarChangesBA {
   /** The same content again changes nothing, so the others hear nothing. */
   public CarBE change(final UUID carId, final String ownerId, final CarDetailsDO details) {
     year.check(details);
-    final CarBE car = getForChange(carId, ownerId);
-    if (details.equals(car.details())) {
+    final CarBE car = make.listed(getForChange(carId, ownerId));
+    final CarDetailsDO accepted = make.accepted(details, car.details());
+    if (accepted.equals(car.details())) {
       return car;
     }
-    final CarBE changed = car.with(details);
+    final CarBE changed = car.with(accepted);
     access.update(changed);
     announce("CarChanged", changed);
     return changed;
@@ -92,12 +97,12 @@ public class CarChangesBA {
   public CarBE archive(final UUID carId, final String ownerId) {
     final CarBE car = lock(carId, ownerId);
     if (car.isArchived()) {
-      return car;
+      return make.listed(car);
     }
     final CarBE archived = car.archived(now());
     access.update(archived);
     announce("CarArchived", archived);
-    return archived;
+    return make.listed(archived);
   }
 
   /** For a car in use nothing happens, and the others hear nothing. */
@@ -110,8 +115,14 @@ public class CarChangesBA {
     }
   }
 
-  private CarBE lock(final UUID carId, final String ownerId) {
+  /** Also an archived one. Nobody else can change the car until the transaction ends. */
+  public CarBE lock(final UUID carId, final String ownerId) {
     return access.findForChange(carId, ownerId).orElseThrow(() -> notFound(carId));
+  }
+
+  /** The same, whoever owns it. */
+  public CarBE lockOfAnybody(final UUID carId) {
+    return access.findOfAnybodyForChange(carId).orElseThrow(() -> notFound(carId));
   }
 
   /** As exact as the database, so the first answer and later ones are the same. */

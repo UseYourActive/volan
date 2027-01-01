@@ -6,7 +6,9 @@ import static com.volan.garage.generated.db.tables.TModel.T_MODEL;
 import com.volan.garage.bm.make.entity.MakeDO;
 import com.volan.garage.bm.make.entity.ModelDO;
 import jakarta.enterprise.context.ApplicationScoped;
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import org.jooq.DSLContext;
 
 /** The queries on t_make and t_model. The service only reads them; scripts fill them. */
@@ -29,10 +31,13 @@ public class MakeAccessBA {
     return db.fetchExists(T_MAKE, T_MAKE.MAKE_KEY.eq(makeKey));
   }
 
-  public List<ModelDO> findModels(final String makeKey) {
-    return db.select(T_MODEL.MODEL_KEY, T_MODEL.NAME, T_MODEL.SEARCH_NAMES)
+  /** The models of each of these makes, by the key of the make. One without models is not there. */
+  public Map<String, List<ModelDO>> findModels(final Collection<String> makeKeys) {
+    return db.select(T_MODEL.MAKE_KEY, T_MODEL.MODEL_KEY, T_MODEL.NAME, T_MODEL.SEARCH_NAMES)
         .from(T_MODEL)
-        .where(T_MODEL.MAKE_KEY.eq(makeKey))
-        .fetch(row -> new ModelDO(row.value1(), row.value2(), List.of(row.value3())));
+        .where(T_MODEL.MAKE_KEY.in(makeKeys))
+        .fetchGroups(
+            row -> row.value1(),
+            row -> new ModelDO(row.value2(), row.value3(), List.of(row.value4())));
   }
 }

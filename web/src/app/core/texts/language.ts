@@ -42,6 +42,7 @@ export class Language {
   private readonly days = computed(
     () => new Intl.DateTimeFormat(this.written(), { dateStyle: 'long', timeZone: 'UTC' }),
   );
+  private readonly lists = computed(() => new Intl.ListFormat(this.written(), { type: 'conjunction' }));
   private readonly months = computed(
     () => new Intl.DateTimeFormat(this.written(), { month: 'long', year: 'numeric', timeZone: 'UTC' }),
   );
@@ -91,13 +92,31 @@ export class Language {
     return this.days().format(new Date(day));
   }
 
+  /** Several things in one sentence: "a, b and c". */
+  list(things: readonly string[]): string {
+    return this.lists().format(things);
+  }
+
   /** The month of a day, such as March 2027. */
   month(day: string): string {
     return this.months().format(new Date(day));
   }
 
+  /** The first letter of the name of a month, as it stands below a bar. */
+  monthLetter(day: string): string {
+    return this.month(day).charAt(0).toLocaleUpperCase(this.written());
+  }
+
   money(cents: number): string {
     return this.inEuro().format(cents / 100);
+  }
+
+  /** The same words as `money`, cut before the cents, so that the euros can be written larger. */
+  moneyInParts(cents: number): { euros: string; rest: string } {
+    const parts = this.inEuro().formatToParts(cents / 100);
+    const at = parts.findIndex(({ type }) => type === 'decimal');
+    const text = (some: Intl.NumberFormatPart[]) => some.map(({ value }) => value).join('');
+    return { euros: text(parts.slice(0, at)), rest: text(parts.slice(at)) };
   }
 
   /** An amount as somebody types it into a field, without the currency. */

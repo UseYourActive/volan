@@ -1,0 +1,17 @@
+ul {
+  max-width: var(--reading);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--line);
+}
+
+li {
+  border-bottom: var(--line);
+}
+
+li a {
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--touch) + var(--space-1));
+}

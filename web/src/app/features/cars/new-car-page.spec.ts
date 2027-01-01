@@ -101,18 +101,62 @@ describe('NewCarPage', () => {
     const asked = server(json({ code: 'NOT_SIGNED_IN' }, 401), json(car(), 201));
     const before = show();
     const typed = ['Family car', 'TEST 001', 'Toyota', 'Corolla', '2015'];
-    before.page.querySelectorAll('input').forEach((field, i) => before.type(field, typed[i] ?? ''));
+    for (const [i, field] of before.page.querySelectorAll('input').entries()) {
+      before.type(field, typed[i] ?? '');
+      field.dispatchEvent(new Event('blur')); // the make is chosen now, and its models come
+      await settled(before.fixture);
+    }
     await before.send();
 
     const { page, send } = show();
     expect([...page.querySelectorAll('input')].map((field) => field.value)).toEqual(typed);
     expect(page.textContent).toContain('We kept what you typed. Check it and save.');
     expect(asked).toHaveLength(1);
+    expect(await asked[0]?.clone().json()).toMatchObject({ makeKey: 'toyota', modelKey: 'corolla' });
     await send();
+    expect(await asked[1]?.clone().json()).toMatchObject({ makeKey: 'toyota', modelKey: 'corolla' });
     const keys = asked.map((r) => r.headers.get('Idempotency-Key'));
     expect(keys[0]).toBeTruthy();
     expect(keys[1]).toBe(keys[0]);
     expect(sessionStorage).toHaveLength(0);
+  });
+
+  it.each([
+    ['a draft from before the lists', { make: 'Toyotta', model: 'Corolla' }, ''],
+    [
+      'a draft with a text that is not in the list',
+      { make: 'Toyotta', makeKey: '', model: '', modelKey: '' },
+      'Toyotta',
+    ],
+  ])('%s does not break the page', async (_, typed, make) => {
+    server(json(car(), 201));
+    const values = { name: 'Old van', plate: '', ...typed, year: '', fuel: null };
+    sessionStorage.setItem('draft:ben:car', JSON.stringify({ values, key: 'k' }));
+    const { fixture, page, name, type, send } = show();
+    await settled(fixture);
+    expect(page.querySelectorAll('input')[2]?.value).toBe(make);
+    expect(name.value).toBe(make && 'Old van');
+    type(name, 'Family car');
+    await send();
+    expect(page.textContent?.includes('Choose from the list, or leave the field empty.')).toBe(!!make);
+  });
+
+  it('a model that was kept without its make is not sent', async () => {
+    const asked = server(json(car(), 201));
+    const values = {
+      name: 'Old van',
+      plate: '',
+      make: '',
+      makeKey: '',
+      model: 'A3',
+      modelKey: 'a3',
+      year: '',
+      fuel: null,
+    };
+    sessionStorage.setItem('draft:ben:car', JSON.stringify({ values, key: 'k' }));
+    const { send } = show();
+    await send();
+    expect(await asked[0]?.json()).toEqual({ name: 'Old van' });
   });
 
   it('discarding a kept car also takes away why it was refused, and leads to the first field', async () => {

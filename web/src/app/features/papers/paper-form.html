@@ -1,66 +1,50 @@
-@if (draft(); as draft) {
-  <app-draft-note [draft]="draft" [form]="shown" [working]="working()" (discarded)="empty()" />
-}
-<form #shown="ngForm" [formGroup]="form" (ngSubmit)="check()" novalidate>
-  <mat-form-field appearance="outline" subscriptSizing="dynamic">
-    <mat-label>{{ t().paperForm.kind }}</mat-label>
-    <mat-select #field required formControlName="kind">
-      @for (kind of kinds; track kind) {
-        <mat-option [value]="kind">{{ t().paperKinds[kind] }}</mat-option>
-      }
-    </mat-select>
-    <mat-error>{{ t().paperForm.kindMissing }}</mat-error>
-  </mat-form-field>
-  <div class="days">
-    <!-- The limits keep the browser from taking a year with six digits -->
-    <mat-form-field appearance="outline" subscriptSizing="dynamic">
-      <mat-label>{{ t().paperForm.first }}</mat-label>
-      <input #field matInput required type="date" min="1900-01-01" max="9999-12-31" formControlName="validFrom" />
-      <mat-error>
-        {{ form.controls.validFrom.hasError('year') ? t().paperForm.yearWrong : t().paperForm.firstMissing }}
-      </mat-error>
-    </mat-form-field>
-    <mat-form-field appearance="outline" subscriptSizing="dynamic">
-      <mat-label>{{ t().paperForm.last }}</mat-label>
-      <input
-        #field
-        matInput
-        required
-        type="date"
-        min="1900-01-01"
-        max="9999-12-31"
-        formControlName="validUntil"
-        (input)="lastDayTyped()"
-      />
-      <mat-hint>{{ t().paperForm.lastHint }}</mat-hint>
-      <mat-error>
-        @if (form.controls.validUntil.hasError('year')) {
-          {{ t().paperForm.yearWrong }}
-        } @else if (form.controls.validUntil.hasError('early')) {
-          {{ t().paperForm.lastTooEarly(language.day(form.controls.validFrom.value)) }}
-        } @else {
-          {{ t().paperForm.lastMissing }}
-        }
-      </mat-error>
-    </mat-form-field>
-  </div>
-  <mat-form-field appearance="outline" subscriptSizing="dynamic">
-    <mat-label>{{ t().optional(t().paperForm.price) }}</mat-label>
-    <input #field matInput formControlName="price" autocomplete="off" inputmode="decimal" />
-    <mat-hint>{{ t().paperForm.priceHint }}</mat-hint>
-    <mat-error>{{ t().paperForm.priceWrong }}</mat-error>
-  </mat-form-field>
-  <!-- design D7.5 exception: a note may have several lines, so Enter makes a new one and does not send the form -->
-  <mat-form-field appearance="outline" subscriptSizing="dynamic">
-    <mat-label>{{ t().optional(t().paperForm.note) }}</mat-label>
-    <textarea #field matInput rows="2" formControlName="note" autocomplete="off"></textarea>
-    <mat-hint>{{ t().paperForm.noteHint }}</mat-hint>
-    <mat-error>{{ t().paperForm.noteTooLong }}</mat-error>
-  </mat-form-field>
-  @if (problem()) {
-    <app-problem [error]="problem()" />
+@switch (paper().kind) {
+  @case ('VIGNETTE') {
+    <app-vignette-form
+      [carId]="carId()"
+      [paper]="paper()"
+      [draft]="draft()"
+      [button]="button()"
+      [working]="working()"
+      [problem]="problem()"
+      (send)="send.emit($event)"
+      (discarded)="discarded.emit()"
+    />
   }
-  <div class="actions">
-    <button matButton="filled" type="submit" [disabled]="working()" disabledInteractive>{{ button() }}</button>
-  </div>
-</form>
+  @case ('INSPECTION') {
+    <app-inspection-form
+      [carId]="carId()"
+      [paper]="paper()"
+      [draft]="draft()"
+      [button]="button()"
+      [working]="working()"
+      [problem]="problem()"
+      (send)="send.emit($event)"
+      (discarded)="discarded.emit()"
+    />
+  }
+  @case ('INSURANCE') {
+    <app-insurance-form
+      [carId]="carId()"
+      [paper]="paper()"
+      [draft]="draft()"
+      [button]="button()"
+      [working]="working()"
+      [problem]="problem()"
+      (send)="send.emit($event)"
+      (discarded)="discarded.emit()"
+    />
+  }
+  @case ('TAX') {
+    <app-tax-form
+      [carId]="carId()"
+      [paper]="paper()"
+      [draft]="draft()"
+      [button]="button()"
+      [working]="working()"
+      [problem]="problem()"
+      (send)="send.emit($event)"
+      (discarded)="discarded.emit()"
+    />
+  }
+}

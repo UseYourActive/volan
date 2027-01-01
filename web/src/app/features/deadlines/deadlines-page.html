@@ -22,13 +22,16 @@
             </tr>
           </thead>
           <tbody>
-            @for (paper of shownPapers(); track paper.paperId) {
+            @for (paper of shownPapers(); track paper.key) {
               <tr>
                 <td>
                   <a [routerLink]="['/cars', paper.carId]">{{ paper.name }}</a>
                 </td>
                 <td class="value">
                   <div class="ends" [class.urgent]="paper.urgent">
+                    @if (paper.payment) {
+                      <p>{{ paper.payment }}</p>
+                    }
                     <p>{{ paper.ends }}</p>
                     <p>{{ paper.day }}</p>
                   </div>
@@ -38,12 +41,12 @@
           </tbody>
         </table>
       </div>
-      <p role="status">{{ t().papers.shown(shownPapers().length) }}</p>
+      <p role="status">{{ t().papers.shown(countOfPapers()) }}</p>
       @if (morePapers()) {
         <button matButton="outlined" type="button" (click)="showMorePapers()">{{ t().papers.more }}</button>
       }
     } @else {
-      <p class="sentence">{{ t().deadlines.noPapers }}</p>
+      <p class="sentence">{{ hasPapers() ? t().deadlines.nothingDue : t().deadlines.noPapers }}</p>
     }
     <section aria-labelledby="cars">
       <h2 id="cars">{{ t().cars.title }}</h2>

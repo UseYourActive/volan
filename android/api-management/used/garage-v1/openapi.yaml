@@ -2,19 +2,24 @@ openapi: 3.0.3
 info:
   title: Garage
   version: 1.0.0
-  description: The cars of a person with their fills, papers, expenses, the photos and PDFs of them, and what they cost, what ends next over all cars, the phones that hear about them, the makes and models a car can have, and what the law says about a new paper. Every operation needs the role member and shows only what belongs to the caller; the makes, models and insurers are the same for everybody.
+  description: The cars of a person with a picture of each, their fills, papers, expenses, the photos and PDFs of them, and what they cost, taking over many fills at once, what ends next over all cars, the reminders of it, the phones that hear about them, sharing a car with another member by a code that works once, the makes and models a car can have, what the law says about a new paper, and how parking is paid by message. Every operation needs the role member and shows only what belongs to the caller, also when a car is shared with them; the makes, models, insurers and parking zones are the same for everybody.
 tags:
   - name: Cars
+  - name: CarPhotos
   - name: Fills
+  - name: Imports
   - name: Papers
   - name: PaperProposals
   - name: Deadlines
+  - name: Reminders
   - name: Insurers
   - name: Expenses
   - name: Attachments
   - name: Costs
+  - name: Parking
   - name: Phones
   - name: AlertSettings
+  - name: Shares
   - name: Makes
 security:
   - token: []
@@ -76,6 +81,7 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/CarRefused' }
         '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/cars/{carId}:
     parameters:
@@ -101,7 +107,10 @@ paths:
       tags: [Cars]
       operationId: changeCar
       summary: Replace everything the owner says about a car
-      description: A field that is left out becomes empty. It is safe to repeat. An archived car is read only; bring it back first.
+      description: >-
+        A field that is left out becomes empty. It is safe to repeat. An archived car is read only; bring it back first.
+        A make or model that the car has without a key, because it was typed before there were lists, may be sent again
+        exactly as it is answered, the model only with the same make
       requestBody:
         required: true
         content:
@@ -122,6 +131,7 @@ paths:
           content:
             application/problem+json:
               schema: { $ref: '#/components/schemas/Problem' }
+        '422': { $ref: '#/components/responses/CarRefused' }
         '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/cars/{carId}/archive:
     parameters:
@@ -155,6 +165,90 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoCar' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/cars/{carId}/photo:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [CarPhotos]
+      operationId: getCarPhoto
+      summary: The picture of a car
+      description: Also for an archived car. The Content-Type is always the one of the picture, whatever Accept prefers.
+      responses:
+        '200':
+          description: The picture. Its Content-Disposition is attachment, and nobody may keep a copy on the way (Cache-Control)
+          headers:
+            Content-Disposition:
+              description: attachment, with the name photo.jpg or photo.png
+              schema: { type: string }
+            X-Content-Type-Options:
+              description: Always nosniff
+              schema: { type: string }
+            Cache-Control:
+              description: Always private, no-store
+              schema: { type: string }
+          content:
+            image/jpeg:
+              schema: { type: string, format: binary }
+            image/png:
+              schema: { type: string, format: binary }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoPhoto' }
+        '503': { $ref: '#/components/responses/BusyOrAway' }
+    put:
+      tags: [CarPhotos]
+      operationId: putCarPhoto
+      summary: Store the picture of a car, in place of the one it has
+      description: |
+        The body is the file itself: a JPEG or a PNG of at most 3 MB (3,145,728 bytes). Its first bytes decide what it is,
+        never the Content-Type. A PNG can have a transparent background. The pixels are not touched, but what does not
+        belong to the picture is removed: of a JPEG the segments APP1 to APP15, except a colour profile (ICC), the
+        comments, and what follows its end; of a PNG everything except IHDR, PLTE, IDAT, IEND, tRNS, gAMA, cHRM, sRGB and
+        iCCP. So a photo that is only turned by its EXIF data has to be turned before it is sent. A repeat stores the
+        picture again, with a new photoId.
+      requestBody:
+        required: true
+        content:
+          '*/*':
+            schema: { type: string, format: binary }
+      responses:
+        '200':
+          description: The picture is stored
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CarPhoto' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+        '409': { $ref: '#/components/responses/ArchivedCar' }
+        '413':
+          description: TOO_LARGE. The file has more than 3,145,728 bytes. Far above that the answer can come without a body
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '422':
+          description: FILE_KIND_NOT_ALLOWED. The file is no JPEG and no PNG, or it is cut off or broken
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '503': { $ref: '#/components/responses/BusyOrAway' }
+    delete:
+      tags: [CarPhotos]
+      operationId: deleteCarPhoto
+      summary: Delete the picture of a car for good
+      description: It is safe to repeat, also when there is no picture.
+      responses:
+        '204':
+          description: The car has no picture
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+        '409': { $ref: '#/components/responses/ArchivedCar' }
         '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/cars/{carId}/fills:
     parameters:
@@ -267,6 +361,74 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoFill' }
         '409': { $ref: '#/components/responses/ArchivedCar' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/cars/{carId}/import-check:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      tags: [Imports]
+      operationId: checkImport
+      summary: Say what an import would do, and save nothing
+      description: One bad entry does not refuse the request, it has a result of its own. The order of the entries does not change what is said about each.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ImportRequest' }
+      responses:
+        '200':
+          description: One result for each entry, in the order they were sent
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ImportCheck' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+        '409': { $ref: '#/components/responses/ArchivedCar' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/cars/{carId}/imports:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      tags: [Imports]
+      operationId: addImport
+      summary: Save many entries at once, all or none
+      description: Send exactly the entries that checkImport called NEW, each with the equalNumber of its result when it has one. They are checked again, and when one of them is not NEW any more nothing is saved.
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: Made by the client for each click. A repeat with the same key and the same content returns the first import; with other content it is refused with IDEMPOTENCY_KEY_REUSED.
+          schema: { type: string, minLength: 8, maxLength: 64 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ImportRequest' }
+      responses:
+        '201':
+          description: Everything was saved, or had been saved with this key before
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Import' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+        '409':
+          description: >-
+            IMPORT_CHECK_OUTDATED when an entry is already there or refused; check again. CAR_ARCHIVED or
+            IDEMPOTENCY_KEY_REUSED
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/cars/{carId}/papers:
     parameters:
@@ -381,6 +543,50 @@ paths:
         '404': { $ref: '#/components/responses/NoPaper' }
         '409': { $ref: '#/components/responses/ArchivedCar' }
         '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/cars/{carId}/papers/{paperId}/payments/{dueOn}:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+      - name: paperId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+      - name: dueOn
+        in: path
+        required: true
+        description: The day on which the part is due
+        schema: { type: string, format: date }
+        example: '2026-10-01'
+    put:
+      tags: [Papers]
+      operationId: changePayment
+      summary: Say whether one part of an insurance or a tax is paid
+      description: Everything else of the paper stays as it is. It is safe to repeat.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PaymentState' }
+      responses:
+        '200':
+          description: The paper as it is now, also when nothing differed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Paper' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404':
+          description: >-
+            CAR_NOT_FOUND or PAPER_NOT_FOUND when there is no such car or no such paper of this car, or it belongs to
+            somebody else; the answer does not tell which. PAYMENT_NOT_FOUND when no part of the paper is due on this day
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '409': { $ref: '#/components/responses/ArchivedCar' }
+        '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/cars/{carId}/paper-proposal:
     parameters:
       - name: carId
@@ -443,16 +649,58 @@ paths:
       operationId: listDeadlines
       summary: What ends next, over all cars in use of the caller
       description: >-
-        The current papers of all cars, the one that ends soonest first, so those that have ended are on top. For each
-        car also the kinds of which it has no paper. Archived cars and papers that are history are not in it.
+        The days on which a current paper ends or a part has to be paid, the soonest first, so those that have passed are
+        on top. A part that is not paid is in it also when its paper is history. A tax with payments is in it only with
+        those that are not paid, so not at all when all are. For each car also the kinds of which it has no paper.
+        Archived cars are not in it.
       responses:
         '200':
-          description: The papers and the cars; without any the lists are empty
+          description: The deadlines and the cars; without any the lists are empty
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Deadlines' }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/reminders:
+    get:
+      tags: [Reminders]
+      operationId: listReminders
+      summary: The reminders that the caller has not seen, over all cars in use
+      description: >-
+        The service looks every hour for deadlines and makes a reminder 30, 7 and 1 days before each one; when it could
+        not look for some days, only the one that fits the days left. Of several reminders of the same deadline only the
+        last one counts: it is here until it is seen, and the earlier ones are not. A reminder is here only as long as
+        its deadline is there: not after the paper was renewed or deleted, the day changed, the part was paid or the car
+        archived. It is here also when its deadline is not among the first 100 that listDeadlines gives.
+      responses:
+        '200':
+          description: The reminders; without any the list is empty
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ReminderList' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/reminders/{reminderId}/seen:
+    parameters:
+      - name: reminderId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    put:
+      tags: [Reminders]
+      operationId: markReminderSeen
+      summary: Say that the caller has seen a reminder
+      description: >-
+        It is safe to repeat. It also works for a reminder that is not in the list any more, because the page of the
+        caller can be older.
+      responses:
+        '204':
+          description: The reminder is seen, also when it was before
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoReminder' }
         '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/insurers:
     get:
@@ -784,6 +1032,30 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoCar' }
         '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/cars/{carId}/parking:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Parking]
+      operationId: getParking
+      summary: The text of the message that pays for parking this car, and the cities with their zones
+      description: >-
+        The cities are there each time, also when there is no message. They change only with a new version of the
+        service. Whether a zone costs something right now is not said; the signs in the street count. Also for an
+        archived car.
+      responses:
+        '200':
+          description: The message, or why there is none, and all cities
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Parking' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+        '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/phones/{phoneId}:
     parameters:
       - name: phoneId
@@ -836,6 +1108,183 @@ paths:
               schema: { $ref: '#/components/schemas/AlertSettings' }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/cars/{carId}/shares:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Shares]
+      operationId: listShares
+      summary: Who has a car of the caller, and which codes wait for somebody
+      description: >-
+        The one made first is first. Only for the owner, also for an archived car. A code that ran out, one that was
+        taken back and a sharing that ended are not here. The code itself is never shown again.
+      responses:
+        '200':
+          description: All of them; a car has at most 10
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ShareList' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      tags: [Shares]
+      operationId: addShare
+      summary: Make a code with which one other member gets the car
+      description: >-
+        The code works once and for 7 days. Only this answer has it, so the client shows it at once; the service keeps
+        nothing from which it could be read.
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: >-
+            Made by the client for each click. A repeat with the same key is refused with IDEMPOTENCY_KEY_REUSED,
+            because the code is no longer known. The key is forgotten with a code that nobody used: when it is taken
+            back, or when it ran out and another one is made
+          schema: { type: string, minLength: 8, maxLength: 64 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ShareDetails' }
+      responses:
+        '201':
+          description: The code waits for somebody
+          headers:
+            Location:
+              description: The address of the sharing, where it is changed and ended
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NewShare' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+        '409':
+          description: CAR_ARCHIVED, IDEMPOTENCY_KEY_REUSED, or TOO_MANY_SHARES when 10 codes that wait and people who have the car are there already
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/cars/{carId}/shares/{shareId}:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+      - name: shareId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    put:
+      tags: [Shares]
+      operationId: changeShare
+      summary: Replace the name and the right of a sharing
+      description: It is safe to repeat. Also for a code that nobody used yet.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ShareDetails' }
+      responses:
+        '200':
+          description: The sharing as it is now, also when nothing differed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Share' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404':
+          description: >-
+            CAR_NOT_FOUND as everywhere, or SHARE_NOT_FOUND when listShares of this car does not have it, for example
+            because it ended
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '409':
+          description: CAR_ARCHIVED. The car is archived, so names and rights stay as they are
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      tags: [Shares]
+      operationId: endShare
+      summary: End a sharing, or take back a code that nobody used
+      description: It is safe to repeat, and works for an archived car too. The same person can get the car again with a new code.
+      responses:
+        '204':
+          description: The sharing has ended or the code does not work, also when the car had no such sharing
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/shared-cars:
+    post:
+      tags: [Shares]
+      operationId: takeOverCar
+      summary: Get the car of another member with a code from its owner
+      description: >-
+        Also an archived car. So far only the owner sees that the caller has it: no other operation shows a shared car
+        to the caller yet.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ShareCode' }
+      responses:
+        '201':
+          description: The caller has the car, and the code does not work any more
+          headers:
+            Location:
+              description: The address where the caller leaves the car
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SharedCar' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404':
+          description: SHARE_CODE_NOT_FOUND. The code is unknown, was used or taken back, or is 7 days old; the answer does not tell which
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '409':
+          description: CAR_IS_YOURS when the caller owns the car, ALREADY_SHARED when they have it already. The code still works for another member
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/shared-cars/{carId}:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    delete:
+      tags: [Shares]
+      operationId: leaveCar
+      summary: Leave a car that somebody shares with the caller
+      description: Also an archived car. Its owner can share it with the caller again.
+      responses:
+        '204':
+          description: The caller does not have the car any more
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404':
+          description: CAR_NOT_FOUND. The car is not shared with the caller, or not any more; whether it exists is not said
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/makes:
     get:
@@ -902,13 +1351,20 @@ components:
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
+    CarRefused:
+      description: >-
+        MAKE_NOT_IN_LIST when there is no such make. MODEL_NOT_OF_MAKE when the make has no such model, or when there is
+        a model and no make. Nothing was saved
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
     NoFill:
       description: CAR_NOT_FOUND or FILL_NOT_FOUND. There is no such car or no such fill of this car, or it belongs to somebody else; the answer does not tell which
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
     ArchivedCar:
-      description: CAR_ARCHIVED. The car is archived, so its fills, papers, expenses and attachments stay as they are
+      description: CAR_ARCHIVED. The car is archived, so its picture, fills, papers, expenses and attachments stay as they are
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
@@ -928,7 +1384,8 @@ components:
       description: >-
         PAPER_ENDS_BEFORE_IT_BEGINS when validUntil is before validFrom; the same day is accepted.
         FAILED_INSPECTION_ENDS_THE_SAME_DAY when an inspection with the result FAILED has another validUntil than
-        validFrom. PAPER_KIND_IS_FIXED when a change names another kind than the paper has; a wrong paper is deleted
+        validFrom. PAYMENT_OUTSIDE_THE_PAPER when a part is due before validFrom or after validUntil.
+        PAPER_KIND_IS_FIXED when a change names another kind than the paper has; a wrong paper is deleted
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
@@ -939,6 +1396,11 @@ components:
           schema: { $ref: '#/components/schemas/Problem' }
     NoCarOrEntry:
       description: CAR_NOT_FOUND, or PAPER_NOT_FOUND, FILL_NOT_FOUND or EXPENSE_NOT_FOUND when this car has no such entry. Somebody else's look the same
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    NoPhoto:
+      description: CAR_NOT_FOUND, or PHOTO_NOT_FOUND when this car of the caller has no picture. A car of somebody else looks like one that does not exist
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
@@ -958,6 +1420,11 @@ components:
           schema: { $ref: '#/components/schemas/Problem' }
     NoPhone:
       description: PHONE_NOT_FOUND. The phone belongs to somebody else, or, when it should be forgotten, there is none; the answer does not tell which
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    NoReminder:
+      description: REMINDER_NOT_FOUND. There is no such reminder, or it belongs to somebody else; the answer does not tell which
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
@@ -1036,15 +1503,27 @@ components:
           maxLength: 12
           pattern: '^[^\x00-\x1F\x7F]*$'
           example: TEST 001
+        makeKey:
+          type: string
+          description: The key of a make, as GET /garage/v1/makes answers it. With it, make is not looked at. Spaces at the ends are removed; without anything left it is like leaving it out
+          maxLength: 40
+          pattern: '^[^\x00-\x1F\x7F]*$'
+          example: toyota
         make:
           type: string
-          description: Who built it. Spaces at the ends are removed; without anything left it is empty
+          description: The name or a search name of a make, for clients without the keys. Capitals, marks on letters, spaces and hyphens do not count. Spaces at the ends are removed; without anything left it is empty
           maxLength: 40
           pattern: '^[^\x00-\x1F\x7F]*$'
           example: Toyota
+        modelKey:
+          type: string
+          description: The key of a model of this make, as GET /garage/v1/makes/{makeKey}/models answers it. With it, model is not looked at. Otherwise treated like makeKey
+          maxLength: 40
+          pattern: '^[^\x00-\x1F\x7F]*$'
+          example: corolla
         model:
           type: string
-          description: Treated like make
+          description: The name or a search name of a model of this make, treated like make
           maxLength: 40
           pattern: '^[^\x00-\x1F\x7F]*$'
           example: Corolla
@@ -1065,12 +1544,20 @@ components:
         carId: { type: string, format: uuid }
         name: { type: string }
         plate: { type: string, description: Absent when the car has none }
-        make: { type: string, description: Absent when it is not known }
-        model: { type: string, description: Absent when it is not known }
+        makeKey: { type: string, description: 'Absent when the make is not known, or was typed once and is not in the list' }
+        make: { type: string, description: 'The name from the list; without a key, what was typed once. Absent when it is not known' }
+        modelKey: { type: string, description: 'Absent when the model is not known, or was typed once and is not one of the make' }
+        model: { type: string, description: 'The name from the list; without a key, what was typed once. Absent when it is not known' }
         year: { type: integer, format: int32, description: Absent when it is not known }
         fuel: { $ref: '#/components/schemas/Fuel' }
         createdAt: { type: string, format: date-time }
         archivedAt: { type: string, format: date-time, description: Absent while the car is in use }
+        photoId: { type: string, format: uuid, description: 'Absent when the car has no picture. Each stored picture has a new one, so the same photoId means the same picture' }
+    CarPhoto:
+      type: object
+      required: [photoId]
+      properties:
+        photoId: { type: string, format: uuid, description: The one that the car shows from now on }
     FillDetails:
       type: object
       description: What the owner says about a fill, when it is noted and when it is changed. Without fuel it is the one of the car
@@ -1128,10 +1615,100 @@ components:
           type: array
           items: { $ref: '#/components/schemas/Fill' }
         nextAfter: { type: string, description: Absent on the last page. Its form can change; only send it back }
+    ImportRequest:
+      type: object
+      description: What is taken over from another app or a spreadsheet. Without any list it is refused with 400
+      properties:
+        fills:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: { $ref: '#/components/schemas/ImportFill' }
+    ImportFill:
+      type: object
+      description: The fields of FillDetails without its limits, so that one bad row has a result of its own. The limits of FillDetails hold all the same
+      properties:
+        filledOn: { type: string, format: date, example: '2026-05-02' }
+        odometerKm: { type: integer, format: int64, example: 10800 }
+        fuel: { $ref: '#/components/schemas/Fuel' }
+        amountMilli: { type: integer, format: int64, description: 'Thousandths of a litre, for CNG of a kilogram, for ELECTRIC of a kWh', example: 28000 }
+        totalCents: { type: integer, format: int64, description: What was paid, example: 4200 }
+        full: { type: boolean, description: Whether it was filled up completely }
+        missedBefore: { type: boolean, default: false, description: A fill of this fuel before this one was not noted }
+        equalNumber:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 1000
+          description: >-
+            Which one this is of several entries with the same day, kilometres and amount, as the result of checkImport
+            says it. So it is still the second one when the first is there already and is not sent. Entries without it are
+            counted from 1 in each request
+          example: 2
+    ImportCheck:
+      type: object
+      required: [fills]
+      properties:
+        fills:
+          type: array
+          description: One for each entry, in the order they were sent
+          items: { $ref: '#/components/schemas/ImportResult' }
+    ImportResult:
+      type: object
+      required: [state]
+      properties:
+        state: { $ref: '#/components/schemas/ImportState' }
+        code: { $ref: '#/components/schemas/ImportRefusal' }
+        field: { type: string, description: 'Only with INVALID_FIELD: one that is missing or outside its limits, and only one also when there are several; equalNumber when an equal entry of this request has the same', example: amountMilli }
+        contradicts: { $ref: '#/components/schemas/ImportContradiction' }
+        equalNumber: { type: integer, format: int32, description: 'Only with NEW, and only from the second of several equal entries on: send it with this entry to addImport', example: 2 }
+    ImportState:
+      type: string
+      description: >-
+        NEW would be saved. ALREADY_THERE has the same day, kilometres and amount as a fill of the car, or was imported
+        before and changed since; of several equal entries the n-th is there when the car has at least n such fills, or
+        still has the one that was imported as the n-th. REFUSED breaks a rule, and code says which
+      enum: [NEW, ALREADY_THERE, REFUSED]
+    ImportRefusal:
+      type: string
+      description: >-
+        Only with REFUSED. INVALID_FIELD comes with field. FUEL_MISSING when neither the entry nor the car says a fuel.
+        ODOMETER_DOES_NOT_FIT comes with contradicts
+      enum: [INVALID_FIELD, FUEL_MISSING, ODOMETER_DOES_NOT_FIT]
+    ImportContradiction:
+      type: object
+      description: 'Only with ODOMETER_DOES_NOT_FIT: a fill of the car, or an entry of this request, that has more kilometres on an earlier day or fewer on a later one'
+      required: [filledOn, odometerKm]
+      properties:
+        filledOn: { type: string, format: date, example: '2026-05-02' }
+        odometerKm: { type: integer, format: int32, example: 10800 }
+    ImportKind:
+      type: string
+      enum: [FILLS]
+    Import:
+      type: object
+      required: [importId, importedAt, kind, entries]
+      properties:
+        importId: { type: string, format: uuid }
+        importedAt: { type: string, format: date-time }
+        kind: { $ref: '#/components/schemas/ImportKind' }
+        entries: { type: integer, format: int32, description: How many entries of this import exist; fewer once some were deleted, example: 3 }
     PaperKind:
       type: string
       description: INSURANCE is the one the law asks for, INSPECTION the technical one
       enum: [INSURANCE, INSPECTION, VIGNETTE, TAX]
+    Payment:
+      type: object
+      description: A part of the price that is paid on its own day. How much it is, is not kept
+      required: [dueOn, paid]
+      properties:
+        dueOn: { type: string, format: date, description: 'The last day to pay it, from validFrom to validUntil', example: '2026-10-01' }
+        paid: { type: boolean }
+    PaymentState:
+      type: object
+      required: [paid]
+      properties:
+        paid: { type: boolean, description: 'true when it was paid, false takes that back' }
     InsuranceDetails:
       type: object
       description: Only for the kind INSURANCE. Without anything in it, it is absent in the answer
@@ -1148,6 +1725,13 @@ components:
           maxLength: 40
           pattern: '^[^\x00-\x1F\x7F]*$'
           example: EXAMPLE-0001
+        payments:
+          type: array
+          description: >-
+            The parts it is paid in, sorted by their day, each day only once; otherwise refused with 400. Without any it
+            is absent in the answer
+          maxItems: 4
+          items: { $ref: '#/components/schemas/Payment' }
     InspectionResult:
       type: string
       description: >-
@@ -1194,6 +1778,13 @@ components:
       required: [year]
       properties:
         year: { type: integer, format: int32, description: The year it is for, minimum: 1900, maximum: 9999, example: 2026 }
+        payments:
+          type: array
+          description: >-
+            The parts it is paid in, sorted by their day, each day only once; otherwise refused with 400. Without any it
+            is absent in the answer
+          maxItems: 2
+          items: { $ref: '#/components/schemas/Payment' }
     PaperDetails:
       type: object
       description: >-
@@ -1269,7 +1860,9 @@ components:
       properties:
         papers:
           type: array
-          description: The one that ends soonest first, on the same day the one added first. With more than 100 only the first 100
+          description: >-
+            One entry for each deadline, so a paper can be there more than once. The soonest first; on the same day the
+            paper added first, and of one paper the part before the end. With more than 100 only the first 100
           maxItems: 100
           items: { $ref: '#/components/schemas/Deadline' }
         cars:
@@ -1278,18 +1871,50 @@ components:
           items: { $ref: '#/components/schemas/CarWithMissingPapers' }
     Deadline:
       type: object
-      required: [carId, carName, paperId, kind, validUntil, daysLeft]
+      required: [carId, carName, paperId, kind, validUntil, dueOn, reason, daysLeft]
       properties:
         carId: { type: string, format: uuid }
         carName: { type: string, example: Family car }
         paperId: { type: string, format: uuid }
         kind: { $ref: '#/components/schemas/PaperKind' }
         validUntil: { type: string, format: date, description: 'The last day it is good, for TAX the last day to pay', example: '2027-03-31' }
+        dueOn: { type: string, format: date, description: 'The day that counts: validUntil for END, that of the part for PAYMENT', example: '2027-03-31' }
+        reason: { $ref: '#/components/schemas/DeadlineReason' }
         daysLeft:
           type: integer
           format: int32
-          description: From today, by the calendar in Bulgaria, to validUntil. 0 on the last day, negative after it
+          description: From today, by the calendar in Bulgaria, to dueOn. 0 on that day, negative after it
           example: 90
+    ReminderList:
+      type: object
+      required: [reminders]
+      properties:
+        reminders:
+          type: array
+          description: At most one for each deadline, in the order of listDeadlines
+          items: { $ref: '#/components/schemas/Reminder' }
+    Reminder:
+      type: object
+      description: The deadline as it is today, in the words of Deadline
+      required: [reminderId, carId, carName, paperId, kind, validUntil, dueOn, reason, daysLeft]
+      properties:
+        reminderId: { type: string, format: uuid }
+        carId: { type: string, format: uuid }
+        carName: { type: string, example: Family car }
+        paperId: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/PaperKind' }
+        validUntil: { type: string, format: date, description: 'The last day the paper is good, for TAX the last day to pay', example: '2027-03-31' }
+        dueOn: { type: string, format: date, description: 'The day that counts: validUntil for END, that of the part for PAYMENT', example: '2027-03-31' }
+        reason: { $ref: '#/components/schemas/DeadlineReason' }
+        daysLeft:
+          type: integer
+          format: int32
+          description: From today, not from when the reminder was made, to dueOn. 0 on that day, negative after it
+          example: 7
+    DeadlineReason:
+      type: string
+      description: END when the paper ends, for TAX the last day to pay it. PAYMENT when a part is due that is not paid
+      enum: [PAYMENT, END]
     CarWithMissingPapers:
       type: object
       required: [carId, name, missing]
@@ -1471,6 +2096,77 @@ components:
       properties:
         month: { type: string, description: Year and month, pattern: '^\d{4}-\d{2}$', example: 2026-05 }
         totalCents: { type: integer, format: int64, example: 20000 }
+    Parking:
+      type: object
+      description: Exactly one of message and messageMissing is there
+      required: [cities]
+      properties:
+        message:
+          type: string
+          description: The whole text to send to the number of a zone. The plate without spaces and hyphens, in Latin letters
+          pattern: '^[A-Z0-9]{4,9}$'
+          example: CA1234AB
+        messageMissing: { $ref: '#/components/schemas/ParkingMessageMissing' }
+        cities:
+          type: array
+          description: Sorted by key
+          items: { $ref: '#/components/schemas/ParkingCity' }
+    ParkingMessageMissing:
+      type: string
+      description: >-
+        Why there is no message. NO_PLATE: the car has no plate. PLATE_DOES_NOT_FIT: without spaces and hyphens it is
+        not 4 to 9 Latin letters and digits, also after the Cyrillic letters that look like Latin ones were replaced
+      enum: [NO_PLATE, PLATE_DOES_NOT_FIT]
+    ParkingCity:
+      type: object
+      required: [key, nameBg, nameEn, zones]
+      properties:
+        key: { type: string, description: Never changes, example: sofia }
+        nameBg: { type: string, example: София }
+        nameEn: { type: string, example: Sofia }
+        zones:
+          type: array
+          items: { $ref: '#/components/schemas/ParkingZone' }
+    ParkingZone:
+      type: object
+      required: [kind, number, minutesPerMessage, priceCents, freeOnHolidays, hours, source, checkedOn, checkAgainFrom]
+      properties:
+        kind: { $ref: '#/components/schemas/ParkingZoneKind' }
+        number: { type: string, description: The short number to which the message goes, pattern: '^[0-9]{4}$', example: '1302' }
+        minutesPerMessage: { type: integer, format: int32, description: How long one message pays, example: 60 }
+        priceCents: { type: integer, format: int32, description: 'What one message pays for parking, in euro cents. The operator adds the price of the message itself', example: 102 }
+        mostMinutes: { type: integer, format: int32, description: The longest stay. Absent when the city names none, example: 120 }
+        freeOnHolidays: { type: boolean, description: Whether it costs nothing on public holidays. The cities announce other free days; they are not known here }
+        hours:
+          type: array
+          description: When it costs something. On a day that is in no entry it is free
+          items: { $ref: '#/components/schemas/ParkingHours' }
+        source: { type: string, description: The page of the city or its operator that says so. Begins with https, example: 'https://parking.sofiatraffic.bg/' }
+        checkedOn: { type: string, format: date, description: When somebody last compared this with the source, example: '2026-12-31' }
+        checkAgainFrom: { type: string, format: date, description: From this day on it may be out of date and a client says so, example: '2027-06-29' }
+    ParkingZoneKind:
+      type: string
+      enum: [BLUE, GREEN]
+    ParkingHours:
+      type: object
+      required: [days, opensAt, closesAt]
+      properties:
+        days:
+          type: array
+          items: { $ref: '#/components/schemas/Weekday' }
+        opensAt: { type: string, description: 'From when it costs something, in Bulgaria', pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$', example: '08:30' }
+        closesAt: { type: string, description: 'Until when, later on the same day', pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$', example: '20:00' }
+        season: { $ref: '#/components/schemas/ParkingSeason' }
+    ParkingSeason:
+      type: object
+      description: The part of each year in which these hours hold, both days included. It can go over New Year. Absent for the whole year
+      required: [firstDay, lastDay]
+      properties:
+        firstDay: { type: string, description: Month and day, pattern: '^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$', example: '10-01' }
+        lastDay: { type: string, description: Month and day, pattern: '^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$', example: '04-30' }
+    Weekday:
+      type: string
+      enum: [MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY]
     CarPage:
       type: object
       required: [cars]
@@ -1482,6 +2178,57 @@ components:
           description: Absent on the last page
           type: integer
           format: int64
+    ShareRight:
+      type: string
+      description: READ only looks, ADD may also note fills and expenses. Saved and shown, but no operation asks for it yet
+      enum: [READ, ADD]
+    ShareDetails:
+      type: object
+      description: What the owner says about a sharing, when it is made and when it is changed
+      required: [name, right]
+      properties:
+        name:
+          type: string
+          description: What the owner calls the person on this car. Not only spaces, and no control characters
+          minLength: 1
+          maxLength: 60
+          pattern: '^(?=.*\S)[^\x00-\x1F\x7F]*$'
+          example: Mum
+        right: { $ref: '#/components/schemas/ShareRight' }
+    Share:
+      type: object
+      description: A code that waits for somebody, with codeValidUntil, or a person who has the car, with sharedSince. Never both
+      required: [shareId, name, right]
+      properties:
+        shareId: { type: string, format: uuid }
+        name: { type: string, description: What the owner calls the person, example: Mum }
+        right: { $ref: '#/components/schemas/ShareRight' }
+        codeValidUntil: { type: string, format: date-time, description: From this moment on the code does not work. Absent when it was used }
+        sharedSince: { type: string, format: date-time, description: When the person took the car over. Absent while the code waits }
+    ShareList:
+      type: object
+      required: [shares]
+      properties:
+        shares:
+          type: array
+          maxItems: 10
+          items: { $ref: '#/components/schemas/Share' }
+    NewShare:
+      type: object
+      required: [share, code]
+      properties:
+        share: { $ref: '#/components/schemas/Share' }
+        code: { type: string, description: 'Whoever has it gets the car: it belongs into no log and no address that is sent to a server', example: made-up-code-that-the-owner-sends-to-Mum-00 }
+    ShareCode:
+      type: object
+      required: [code]
+      properties:
+        code: { type: string, description: As addShare answered it, minLength: 1, maxLength: 100, example: made-up-code-that-the-owner-sends-to-Mum-00 }
+    SharedCar:
+      type: object
+      required: [carId]
+      properties:
+        carId: { type: string, format: uuid }
     PhoneRegistration:
       type: object
       required: [address]

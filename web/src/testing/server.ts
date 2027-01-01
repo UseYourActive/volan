@@ -1,6 +1,6 @@
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { SETTINGS } from '../app/core/settings';
-import type { Car, Deadline, Expense, Fill, Paper } from '../app/core/api/api';
+import type { Car, Costs, Deadline, Expense, Fill, Paper } from '../app/core/api/api';
 
 /** The surroundings of a component in a test. The real sign-in is never asked. */
 export const surroundings = [
@@ -25,12 +25,15 @@ export const paper = (changes: Partial<Paper> = {}): Paper => ({
   ...changes,
 });
 
+/** The end of a paper, when the changes say nothing else. */
 export const deadline = (changes: Partial<Deadline> = {}): Deadline => ({
   carId: car().carId,
   carName: 'Family car',
   paperId: paper().paperId,
   kind: 'INSURANCE',
   validUntil: '2027-03-31',
+  dueOn: changes.validUntil ?? '2027-03-31',
+  reason: 'END',
   daysLeft: 90,
   ...changes,
 });
@@ -58,18 +61,59 @@ export const expense = (changes: Partial<Expense> = {}): Expense => ({
   ...changes,
 });
 
+export const costs = (changes: Partial<Costs> = {}): Costs => ({
+  from: '2026-11-01',
+  to: '2027-01-15',
+  totalCents: 91200,
+  byKind: [
+    { kind: 'REPAIR', totalCents: 61200 },
+    { kind: 'FUEL', totalCents: 30000 },
+  ],
+  byMonth: [
+    { month: '2026-11', totalCents: 61200 },
+    { month: '2026-12', totalCents: 0 },
+    { month: '2027-01', totalCents: 30000 },
+  ],
+  kilometres: 6080,
+  centsPer100Km: 1500,
+  ...changes,
+});
+
 export const json = (body: unknown, status = 200): Response =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
 /** 204, what a deletion answers. */
 export const nothing = (): Response => new Response(null, { status: 204 });
 
-/** Answers the calls of a test one after the other, and keeps what was asked. */
+const entry = (key: string, name: string, ...searchNames: string[]) => ({ key, name, searchNames });
+const MAKES = [
+  entry('audi', 'Audi', 'Ауди'),
+  entry('renault', 'Renault', 'Рено'),
+  entry('skoda', 'Škoda', 'Шкода'),
+  entry('toyota', 'Toyota', 'Тойота'),
+];
+const MODELS: Record<string, ReturnType<typeof entry>[]> = {
+  audi: [entry('a3', 'A3'), entry('a4', 'A4')],
+  renault: [entry('clio', 'Clio', 'Клио')],
+  skoda: [entry('octavia', 'Octavia', 'Октавия')],
+  toyota: [entry('corolla', 'Corolla', 'Корола'), entry('yaris', 'Yaris', 'Ярис')],
+};
+
+/** The answer to a question for the lists of makes and models, and nothing for every other question. */
+export function lists({ url }: Request): Response | undefined {
+  const match = /\/garage\/v1\/makes(?:\/([^/]+)\/models)?$/.exec(new URL(url).pathname);
+  if (!match) return undefined;
+  return json(match[1] ? { models: MODELS[match[1]] } : { makes: MAKES });
+}
+
+/** Answers the calls of a test one after the other, and keeps what was asked. The lists of makes come by themselves. */
 export function server(...answers: (Response | Error | Promise<Response>)[]): Request[] {
   const asked: Request[] = [];
   vi.stubGlobal(
     'fetch',
     vi.fn((input: Request) => {
+      const list = lists(input);
+      if (list) return Promise.resolve(list);
       asked.push(input);
       const next = answers.shift();
       if (!next) return Promise.reject(new Error(`Nobody expected ${input.url}`));

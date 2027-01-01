@@ -1,13 +1,15 @@
 import type { Routes } from '@angular/router';
 import { title } from '../../core/title';
 import { isDay } from '../../shared/day';
+import { isKind } from './papers-of-car';
 
 export const papers: Routes = [
   {
     path: 'cars/:carId/papers/new',
-    title: title((t, { queryParams }) =>
-      isDay(queryParams['from'] as string | undefined) ? t.newPaper.renew : t.newPaper.title,
-    ),
+    title: title((t, { queryParams }) => {
+      const { kind, from } = queryParams as Record<string, string | undefined>;
+      return isKind(kind) ? (isDay(from) ? t.papers.renew : t.papers.add)[kind] : t.newPaper.title;
+    }),
     loadComponent: () => import('./new-paper-page'),
   },
   {

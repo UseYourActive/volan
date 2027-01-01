@@ -1,6 +1,7 @@
 [
   { "name": "car-papers", "service": "garage", "methods": ["GET", "POST"], "path": "/garage/v1/cars/{carId}/papers" },
   { "name": "car-paper", "service": "garage", "methods": ["PUT", "DELETE"], "path": "/garage/v1/cars/{carId}/papers/{paperId}" },
+  { "name": "car-paper-payment", "service": "garage", "methods": ["PUT"], "path": "/garage/v1/cars/{carId}/papers/{paperId}/payments/{dueOn}" },
   { "name": "car-paper-proposal", "service": "garage", "methods": ["GET"], "path": "/garage/v1/cars/{carId}/paper-proposal" },
   { "name": "insurers", "service": "garage", "methods": ["GET"], "path": "/garage/v1/insurers" }
 ]

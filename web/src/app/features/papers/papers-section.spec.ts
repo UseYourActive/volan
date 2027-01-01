@@ -31,6 +31,12 @@ describe('PapersSection', () => {
       [...page.querySelectorAll('button')].find((b) => text(b) === name)?.click();
       await settled(fixture);
     };
+    const pressNamed = async (name: string) => {
+      const found = page.querySelector<HTMLElement>(`button[aria-label="${name}"]`);
+      if (!found) throw new Error(`there is no button ${name}`);
+      found.click();
+      await settled(fixture);
+    };
     const openEarlier = async () => {
       const details = page.querySelector('details');
       if (!details) throw new Error('there are no earlier papers');
@@ -39,7 +45,7 @@ describe('PapersSection', () => {
       await settled(fixture);
     };
     const cells = () => [...page.querySelectorAll('tbody tr')].map((r) => [...r.children].map(text));
-    return { fixture, page, rows, links, press, openEarlier, cells };
+    return { fixture, page, rows, links, press, pressNamed, openEarlier, cells };
   };
   const at = (time: string) => vi.useFakeTimers({ now: new Date(time), toFake: ['Date'] });
   beforeEach(() => at('2026-12-31T12:00:00'));
@@ -72,6 +78,23 @@ describe('PapersSection', () => {
       ['Add a tax', `${CAR}/papers/new?kind=TAX`],
     ]);
     expect(page.querySelector('details')).toBeNull();
+  });
+
+  it('shows the sort of a vignette, and the result and the kilometres of an inspection', async () => {
+    const inspection = { kind: 'INSPECTION', inspection: { result: 'PASSED', odometerKm: 123456 } } as const;
+    server(
+      list([
+        paper({ kind: 'VIGNETTE', vignette: { sort: 'YEAR' }, priceCents: 6450 }),
+        paper({ paperId: OTHER, validUntil: '2027-05-01', ...inspection }),
+        paper({ validUntil: '2026-01-01', current: false, kind: 'INSPECTION', inspection: { result: 'FAILED' } }),
+      ]),
+    );
+    const { rows, links, cells, openEarlier } = await show();
+    expect(rows()[0]).toContain('on 31 March 2027 Year · €64.50');
+    expect(rows()[1]).toContain('on 1 May 2027 Passed · 123,456 km');
+    expect(links()[1]).toEqual(['Renew the vignette', `${CAR}/papers/new?kind=VIGNETTE&from=2027-04-01&sort=YEAR`]);
+    await openEarlier();
+    expect(cells()[0]?.[0]).toBe('Inspection, 1 April 2026 to 1 January 2026 Failed');
   });
 
   it.each([
@@ -122,6 +145,119 @@ describe('PapersSection', () => {
     const { rows } = await show();
     expect(rows()[0]).toContain('€0.00');
     expect(rows()[1]).toBe('Tax Ends in 90 days, on 31 March 2027 Add the next tax');
+  });
+
+  const part = (dueOn: string, paid = false) => ({ dueOn, paid });
+  const inTwo = (first = false, second = false) =>
+    paper({ insurance: { payments: [part('2026-04-01', first), part('2026-10-01', second)] } });
+  const PAID = 'Paid: the part until 1 October 2026';
+  const BACK = 'Take back: the part until 1 October 2026';
+  const WARNING = 'The insurer may end the insurance, from 15 days after that day when the policy says so.';
+
+  it('ticks an open part without loading the papers again, and takes it back', async () => {
+    const asked = server(list([inTwo(true)]), json(inTwo(true, true)), json(inTwo(true)));
+    const { page, rows, pressNamed } = await show();
+    expect(rows()[0]).toContain('To pay until 1 October 2026 Paid');
+    expect(rows()[0]).not.toContain('1 April 2026');
+    await pressNamed(PAID);
+    expect(asked[1]?.method).toBe('PUT');
+    expect(new URL(asked[1]?.url ?? '').pathname).toBe(
+      `/garage/v1${CAR}/papers/${paper().paperId}/payments/2026-10-01`,
+    );
+    expect(await asked[1]?.json()).toEqual({ paid: true });
+    expect(asked, 'nothing is loaded again').toHaveLength(2);
+    expect(rows()[0]).toContain('Paid: the part until 1 October 2026 Take back All parts are paid.');
+    await pressNamed(BACK);
+    expect(await asked[2]?.json()).toEqual({ paid: false });
+    expect(rows()[0]).toContain('To pay until 1 October 2026 Paid');
+    expect(page.textContent).not.toContain('All parts are paid.');
+  });
+
+  it('a part that was paid before the page was opened is not taken back here', async () => {
+    server(
+      list([
+        inTwo(true, true),
+        paper({ paperId: OTHER, kind: 'TAX', tax: { year: 2026, payments: [part('2026-04-30', true)] } }),
+      ]),
+    );
+    const { rows, page } = await show();
+    expect(rows().filter((row) => row.includes('All parts are paid.'))).toHaveLength(1);
+    expect(rows().filter((row) => row.includes('It is paid.'))).toHaveLength(1);
+    expect(page.querySelectorAll('li button')).toHaveLength(0);
+  });
+
+  it('when the service refuses, the part stays open and the reason is shown', async () => {
+    server(list([inTwo(true)]), json({ code: 'PAYMENT_NOT_FOUND' }, 404), json(inTwo(true, true)));
+    const { page, rows, pressNamed } = await show();
+    await pressNamed(PAID);
+    expect(page.querySelector('[role=alert]')?.textContent).toContain('No part is due on this day.');
+    expect(rows()[0]).toContain('To pay until 1 October 2026');
+    await pressNamed(PAID);
+    expect(page.querySelector('[role=alert]')).toBeNull();
+    expect(rows()[0]).toContain('All parts are paid.');
+  });
+
+  it('while it works a second press does nothing', async () => {
+    let reply = (_answer: Response): void => undefined;
+    const asked = server(list([inTwo(true)]), new Promise<Response>((done) => (reply = done)));
+    const { fixture, page, pressNamed } = await show();
+    await pressNamed(PAID);
+    await pressNamed(PAID);
+    expect(asked).toHaveLength(2);
+    expect(page.querySelector('li button')?.getAttribute('aria-disabled')).toBe('true');
+    reply(json(inTwo(true, true)));
+    await settled(fixture);
+  });
+
+  it.each([
+    ['2026-10-01', false],
+    ['2026-10-02', true],
+    ['2027-03-31', true],
+    ['2027-04-01', false], // the insurance itself has ended
+  ])('on %s the sentence about the end of the insurance is there: %s', async (now, there) => {
+    at(`${now}T12:00:00`);
+    server(list([inTwo(true)]));
+    const { page } = await show();
+    expect(page.textContent.includes(WARNING)).toBe(there);
+  });
+
+  it('a paid part and a tax bring no such sentence', async () => {
+    const tax = { year: 2026, payments: [part('2026-04-30')] };
+    server(list([inTwo(true, true), paper({ paperId: OTHER, kind: 'TAX', tax })]));
+    const { page } = await show();
+    expect(page.textContent).toContain('To pay until 30 April 2026');
+    expect(page.textContent).not.toContain('The insurer may');
+  });
+
+  it('a paper without parts says nothing about them', async () => {
+    server(list([paper()]));
+    const { page } = await show();
+    expect(page.textContent).not.toMatch(/paid|To pay/i);
+  });
+
+  it('an archived car shows its open parts without "Paid"', async () => {
+    server(list([inTwo(true)]));
+    const { page, rows } = await show({ archived: true });
+    expect(rows()[0]).toContain('To pay until 1 October 2026');
+    expect(page.querySelectorAll('button')).toHaveLength(0);
+  });
+
+  it('an earlier paper with an open part is open from the beginning, and stays so once it is paid', async () => {
+    const next = paper({ paperId: OTHER, validFrom: '2027-04-01', validUntil: '2028-03-31' });
+    server(list([next, { ...inTwo(true), current: false }]), json({ ...inTwo(true, true), current: false }));
+    const { cells, pressNamed } = await show();
+    expect(cells()[0]?.[0]).toContain('To pay until 1 October 2026 Paid');
+    await pressNamed(PAID);
+    expect(cells()[0]?.[0]).toContain('All parts are paid.');
+  });
+
+  it.each([
+    [{ validUntil: '2026-10-31' }, 2027],
+    [{ validUntil: '2027-02-10', tax: { year: 2026 } }, 2027],
+  ])('the next tax is for the year after the last one: %j', async (said, year) => {
+    server(list([paper({ kind: 'TAX', validFrom: '2026-01-01', ...said })]));
+    const { links } = await show();
+    expect(links()).toContainEqual(['Add the next tax', `${CAR}/papers/new?kind=TAX&from=${year}-01-01`]);
   });
 
   it('reads every page before it says that a kind has no paper', async () => {

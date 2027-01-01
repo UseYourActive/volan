@@ -24,6 +24,9 @@ export function todayInBulgaria(): string {
 /** Only the years the service takes. A field for a day passes through others while somebody types the year. */
 export const hasPossibleYear = (day: string): boolean => /^(19|[2-9]\d)\d{2}-/.test(day);
 
+/** Only the days from which the service counts on: the longest paper it proposes still ends in a year with four digits. */
+export const isPossibleBeginning = (day: string): boolean => hasPossibleYear(day) && day <= '9996-12-31';
+
 /** Whether this is a day of the calendar that the service takes; an address can say anything. */
 export function isDay(text: string | undefined): text is string {
   if (!text || !/^\d{4}-\d{2}-\d{2}$/.test(text) || !hasPossibleYear(text)) return false;
@@ -35,9 +38,3 @@ export function isDay(text: string | undefined): text is string {
 export const daysFrom = (now: string, day: string): number => (Date.parse(day) - Date.parse(now)) / DAY;
 
 export const dayAfter = (day: string): string => write(Date.parse(day) + DAY);
-
-/** The last day of a year that begins on this one. */
-export function yearFrom(first: string): string {
-  const day = new Date(first);
-  return write(Date.UTC(day.getUTCFullYear() + 1, day.getUTCMonth(), day.getUTCDate() - 1));
-}

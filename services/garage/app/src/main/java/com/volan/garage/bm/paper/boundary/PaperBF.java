@@ -6,11 +6,13 @@ import com.volan.garage.bm.paper.control.PaperAccessBA;
 import com.volan.garage.bm.paper.control.PaperChangesBA;
 import com.volan.garage.bm.paper.control.PaperDeadlinesBA;
 import com.volan.garage.bm.paper.control.PaperReadingBA;
+import com.volan.garage.bm.paper.entity.DeadlineDO;
 import com.volan.garage.bm.paper.entity.DeadlinesDO;
 import com.volan.garage.bm.paper.entity.MarkedPaperDO;
 import com.volan.garage.bm.paper.entity.PaperCostDO;
 import com.volan.garage.bm.paper.entity.PaperDetailsDO;
 import com.volan.garage.bm.paper.entity.PaperPageDO;
+import com.volan.garage.bm.paper.entity.PaperPartsDO;
 import com.volan.garage.bm.paper.entity.PaperPlaceDO;
 import com.volan.garage.bm.paper.entity.PaperRequestDO;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -59,7 +61,21 @@ public class PaperBF {
   /** What ends next over all cars in use of a person, and what these have no paper of. */
   public DeadlinesDO deadlines(final String ownerId) {
     final List<CarBE> inUse = cars.listInUse(ownerId);
-    return deadlines.of(inUse, access.findCurrent(inUse.stream().map(CarBE::id).toList()));
+    return deadlines.of(inUse, findPapers(inUse));
+  }
+
+  /**
+   * For features that need the deadlines and not what is missing.
+   *
+   * @param inUse cars that are in use; who may see them, the caller has to know
+   * @return every deadline of their papers, however many there are, the soonest first
+   */
+  public List<DeadlineDO> deadlinesOf(final List<CarBE> inUse) {
+    return deadlines.soonestFirst(inUse, findPapers(inUse));
+  }
+
+  private List<PaperPartsDO> findPapers(final List<CarBE> inUse) {
+    return access.findWithDeadlines(inUse.stream().map(CarBE::id).toList());
   }
 
   public MarkedPaperDO add(final PaperRequestDO request) {
@@ -69,6 +85,15 @@ public class PaperBF {
   public MarkedPaperDO change(
       final UUID paperId, final UUID carId, final String ownerId, final PaperDetailsDO details) {
     return changes.change(paperId, carId, ownerId, details);
+  }
+
+  public MarkedPaperDO changePayment(
+      final UUID paperId,
+      final UUID carId,
+      final String ownerId,
+      final LocalDate dueOn,
+      final boolean paid) {
+    return changes.changePayment(paperId, carId, ownerId, dueOn, paid);
   }
 
   public void delete(final UUID paperId, final UUID carId, final String ownerId) {

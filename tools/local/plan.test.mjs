@@ -5,8 +5,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 import {
-  ADMINISTRATOR, administratorJob, appIn, changed, chosenSignIn, clientSecrets, clientValues, endOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets,
-  markOf, placeOf, providerDuring, providerIn, rememberedOf, repositories, signInFiles, signInOf, standIns, tight, unready, unwell, without,
+  ADMINISTRATOR, administratorJob, appIn, changed, chosenSignIn, clientSecrets, clientValues, endOf, firebaseOf, googleOf, handedOver, handsOver, keycloakDatabase, keycloakSecrets,
+  markOf, placeOf, providerDuring, providerIn, rememberedOf, repositories, signInFiles, signInOf, standIns, tight, unready, unwell, withFirebase, without,
 } from './plan.mjs';
 import { settingsOf } from '../../gitops/tools/sign-in/try.mjs';
 import { appOf, giveValues } from '../../gitops/tools/sign-in/values.mjs';
@@ -131,6 +131,34 @@ test('the values of Google are read, and a wrong file is reported without its te
   for (const text of ['{"clientId": "made-up", "clientSecret": hush}', '{"clientSecret": "hush"}', '{"clientId": "hush", "clientSecret": ""}', 'null', '"hush"']) {
     assert.throws(() => googleOf(text), (error) => /google\.json/.test(error.message) && !/hush|made-up/.test(error.message), text);
   }
+});
+
+const FIREBASE = { projectId: 'made-up', applicationId: '1:2:android:3', apiKey: 'public', senderId: '2', key: { type: 'service_account', project_id: 'made-up', client_email: 'a@b.example', token_uri: 'https://t.example', private_key: 'hush\nhush' } };
+
+test('the file for the messages of Google is taken whole, and a wrong one is not repeated', () => {
+  const { settings, key, secret } = firebaseOf(JSON.stringify(FIREBASE));
+  assert.deepEqual(settings, { FIREBASE_PROJECT_ID: 'made-up', FIREBASE_APPLICATION_ID: '1:2:android:3', FIREBASE_API_KEY: 'public', FIREBASE_SENDER_ID: '2' });
+  assert.deepEqual([JSON.parse(key), secret], [FIREBASE.key, 'hush\nhush']);
+  const { senderId, ...noSender } = FIREBASE;
+  const noKey = { ...FIREBASE, key: { ...FIREBASE.key, private_key: '' } };
+  const other = { ...FIREBASE, key: { ...FIREBASE.key, project_id: 'another' } };
+  for (const [text, why] of [['{hush}', /not JSON/], ['null', /"projectId"/], [JSON.stringify(noSender), /"senderId"/], [JSON.stringify({ ...FIREBASE, apiKey: 'hush\nDB_HOST=x' }), /"apiKey"/],
+    [JSON.stringify({ ...FIREBASE, key: 'hush' }), /"project_id"/], [JSON.stringify(noKey), /"private_key"/], [JSON.stringify(other), /another project/]]) {
+    assert.throws(() => firebaseOf(text), (error) => why.test(error.message) && /firebase\.json/.test(error.message) && !/hush/.test(error.message), text);
+  }
+});
+
+test('only the copy of garage gets the values of Google, never the key, and another key starts it again', () => {
+  const settings = file(`services/garage/${LOCAL}/settings.env`);
+  assert.equal(withFirebase(settings, null), settings);
+  assert.equal(withFirebase('DB_HOST=x\n', firebaseOf(JSON.stringify(FIREBASE))), 'DB_HOST=x\n');
+  const first = withFirebase(settings, firebaseOf(JSON.stringify(FIREBASE)));
+  assert.match(first, /^FIREBASE_PROJECT_ID=made-up$/m);
+  assert.match(first, /^FIREBASE_SENDER_ID=2$/m);
+  assert.match(first, /^DB_HOST=postgres\.data$/m);
+  assert.doesNotMatch(first, /hush/);
+  const second = withFirebase(settings, firebaseOf(JSON.stringify({ ...FIREBASE, key: { ...FIREBASE.key, private_key: 'other' } })));
+  assert.notEqual(first, second);
 });
 
 const chances = () => { let n = 0; return () => `chance-${++n}`; };

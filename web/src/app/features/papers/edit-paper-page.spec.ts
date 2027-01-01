@@ -2,7 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { of } from 'rxjs';
-import { car, json, nothing, paper, server, settled, surroundings } from '../../../testing/server';
+import { besides } from '../../../testing/paper-pages';
+import { car, json, nothing, paper, server as answers, settled, surroundings } from '../../../testing/server';
 import type { Paper } from '../../core/api/api';
 import { SignIn } from '../../core/sign-in/sign-in';
 import { Language } from '../../core/texts/language';
@@ -11,6 +12,9 @@ import EditPaperPage from './edit-paper-page';
 const OTHER = '6f0d6c1e-1111-4222-8333-444455556666';
 const list = (...papers: Paper[]) => json({ papers });
 const ONE = `/garage/v1/cars/${car().carId}/papers/${paper().paperId}`;
+
+/** These answer what is read and saved, and not what the form asks by itself. */
+const server = (...all: Parameters<typeof answers>) => besides(answers(...all));
 
 describe('EditPaperPage', () => {
   const show = async ({ carId = car().carId, language = 'en', answered = true } = {}) => {
@@ -24,15 +28,17 @@ describe('EditPaperPage', () => {
     fixture.autoDetectChanges();
     if (answered) await settled(fixture);
     const page = fixture.nativeElement as HTMLElement;
-    const values = () => [
-      page.querySelector('mat-select')?.textContent.trim(),
-      ...[...page.querySelectorAll<HTMLInputElement>('input, textarea')].map((field) => field.value),
-    ];
-    const type = (at: number, text: string) => {
-      const field = page.querySelectorAll<HTMLInputElement>('input, textarea')[at];
-      if (!field) throw new Error('the field is missing');
-      field.value = text;
-      field.dispatchEvent(new Event('input'));
+    if (answered) page.querySelector<HTMLElement>('details:not([open]) summary')?.click(); // jsdom opens it as a browser does
+    if (answered) await settled(fixture);
+    const NAMES = ['validFrom', 'validUntil', 'price', 'note'];
+    const field = (name = '') => page.querySelector<HTMLInputElement>(`[name=${name}]`);
+    const values = () => NAMES.map((name) => field(name)?.value);
+    const type = async (at: number, text: string) => {
+      const found = field(NAMES[at]);
+      if (!found) throw new Error('the field is missing');
+      found.value = text;
+      found.dispatchEvent(new Event('input', { bubbles: true }));
+      await settled(fixture);
     };
     const save = async () => {
       page.querySelector('form')?.dispatchEvent(new Event('submit'));
@@ -55,9 +61,9 @@ describe('EditPaperPage', () => {
     const known = paper({ priceCents: 25000, note: 'Paid in two parts' });
     const asked = server(list(paper({ paperId: OTHER, kind: 'TAX' }), known), json(known));
     const { page, navigate, values, type, save } = await show();
-    expect(page.querySelector('h1')?.textContent).toBe('Change a paper');
-    expect(values()).toEqual(['Insurance', '2026-04-01', '2027-03-31', '250.00', 'Paid in two parts']);
-    type(2, '');
+    expect(page.querySelector('h1')?.textContent).toBe('Change the insurance');
+    expect(values()).toEqual(['2026-04-01', '2027-03-31', '250.00', 'Paid in two parts']);
+    await type(2, '');
     await save();
     expect(asked[1]?.method).toBe('PUT');
     expect(new URL(asked[1]?.url ?? '').pathname).toBe(ONE);
@@ -70,11 +76,21 @@ describe('EditPaperPage', () => {
     expect(navigate).toHaveBeenCalledWith(['/cars', car().carId], { replaceUrl: true, info: { saved: true } });
   });
 
-  it('nothing moves by itself, and no draft is kept', async () => {
-    server(list(paper()), json({ code: 'NOT_SIGNED_IN' }, 401));
+  it('keeps the details that the form does not show', async () => {
+    const tax = { year: 2026, payments: [{ dueOn: '2026-10-31', paid: false }] };
+    const known = paper({ kind: 'TAX', tax });
+    const asked = server(list(known), json(known));
+    const { page, save } = await show();
+    expect(page.querySelector('h1')?.textContent).toBe('Change the tax');
+    await save();
+    expect(await asked[1]?.json()).toMatchObject({ kind: 'TAX', tax });
+  });
+
+  it('a last day that was typed does not move, and no draft is kept', async () => {
+    server(list(paper({ validUntil: '2026-09-30' })), json({ code: 'NOT_SIGNED_IN' }, 401));
     const { values, type, save } = await show();
-    type(0, '2026-05-01');
-    expect(values().slice(1, 3)).toEqual(['2026-05-01', '2027-03-31']);
+    await type(0, '2026-05-01');
+    expect(values().slice(0, 2)).toEqual(['2026-05-01', '2026-09-30']);
     await save();
     expect(sessionStorage).toHaveLength(0);
   });
@@ -82,7 +98,7 @@ describe('EditPaperPage', () => {
   it('writes the price as the language does', async () => {
     server(list(paper({ priceCents: 125050 })));
     const { values } = await show({ language: 'bg' });
-    expect(values()[3]).toBe('1250,50');
+    expect(values()[2]).toBe('1250,50');
   });
 
   it('deletes only after a yes to a question that names the paper', async () => {
@@ -126,13 +142,13 @@ describe('EditPaperPage', () => {
   it('a refusal is shown, keeps what was typed and can be repeated', async () => {
     server(list(paper()), json({ code: 'CAR_ARCHIVED' }, 409), json({ code: 'PAPER_NOT_FOUND' }, 404));
     const { page, values, type, save, press, says, button } = await show();
-    type(3, 'Paid at once');
+    await type(3, 'Paid at once');
     await save();
     expect(page.querySelector('[role=alert]')?.textContent).toContain('This car is archived.');
     says(true);
     await press('Delete the paper');
     expect(page.querySelector('[role=alert]')?.textContent).toContain('This paper does not exist.');
-    expect(values()[4]).toBe('Paid at once');
+    expect(values()[3]).toBe('Paid at once');
     expect(button('Delete the paper')?.getAttribute('aria-disabled')).not.toBe('true');
   });
 
@@ -175,6 +191,6 @@ describe('EditPaperPage', () => {
     const { page, press, values } = await show();
     expect(page.textContent).toContain('not available right now');
     await press('Try again');
-    expect(values()[0]).toBe('Insurance');
+    expect(values()[0]).toBe('2026-04-01');
   });
 });

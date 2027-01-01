@@ -13,7 +13,7 @@ Open this when the checks of your pull request failed. `ci-ok` only sums up the 
 | Red | Usual cause | Repeat it |
 | --- | --- | --- |
 | `rules` | A rule of `docs/blueprint/rules`; the line names file and rule | `node tools/checks/run.mjs --base origin/main` |
-| `dependencies` | A new library with a known hole or a licence we do not allow | read the summary of the job; choose another version or library |
+| `dependencies` | A new library with a known hole | read the summary of the job; choose another version or library |
 | `build / test` | Format, a test, or the architecture | the build command in `AGENTS.md` |
 | `build / outside` | The image does not start, or behaves differently from the tests inside | start it locally, then run the tests from outside (`AGENTS.md`) |
 | `sonarqube` | The quality gate: a finding, copied lines or untested code among what you changed ([the limits](../../docs/quality/0001-new-code-passes-the-quality-gate-of-sonarqube.md)) | open the link at the end of the step; repair the code or add the test |

@@ -35,6 +35,10 @@ export async function signIn(page: Page, person: string, to = 'cars'): Promise<v
   await expectSignedIn(page);
 }
 
+/** The field with this name. The list that belongs to a field of make or model has the same name. */
+export const fieldOf = (page: Page, name: string, exact = false): Locator =>
+  page.getByLabel(name, { exact }).and(page.locator(':not([role=listbox])'));
+
 const languages = (page: Page) => page.getByRole('combobox', { name: /^(Language|Език)$/ });
 
 /** On a phone the language, the person and signing out are behind a button; elsewhere they are always there. */
@@ -82,14 +86,18 @@ export async function refuseRenewals(page: Page): Promise<void> {
   );
 }
 
-/** No name of a field ends in dots because it is too long for the field. */
+/**
+ * No name of a field ends in dots because it is too long for the field. Asked again until it is so: Material makes the
+ * gap for a new name only in the frame after it, and a name that is really too long stays cut off.
+ */
 export async function expectWholeNames(page: Page): Promise<void> {
   const names = page.locator('mat-form-field label');
   await expect(names.first()).toBeVisible();
-  const cut = await names.evaluateAll((all) =>
-    all.filter((name) => name.scrollWidth > name.clientWidth).map((name) => name.textContent),
-  );
-  expect(cut, 'names that are cut off').toEqual([]);
+  const cut = () =>
+    names.evaluateAll((all) =>
+      all.filter((name) => name.scrollWidth > name.clientWidth).map((name) => name.textContent),
+    );
+  await expect.poll(cut, { message: 'names that are cut off' }).toEqual([]);
 }
 
 /** Until the wanted thing has the focus, as somebody without a mouse does it. */
@@ -98,6 +106,32 @@ export async function tabTo(page: Page, wanted: Locator, steps = 15): Promise<vo
     await page.keyboard.press('Tab');
   await expect(wanted).toBeFocused();
 }
+
+/** What the ring needs around a control: its width and its distance. */
+export const ROOM = 5;
+
+/** The sides on which something that cuts off its content leaves less room than the ring needs. */
+export const cutOff = (element: Locator) =>
+  element.evaluate((e, room) => {
+    const own = e.getBoundingClientRect();
+    const found: string[] = [];
+    for (let one = e.parentElement; one && one !== document.body; one = one.parentElement) {
+      const { overflowX, overflowY, clipPath } = getComputedStyle(one);
+      if (overflowX === 'visible' && overflowY === 'visible' && clipPath === 'none') continue;
+      const box = one.getBoundingClientRect();
+      const left = box.left + one.clientLeft;
+      const top = box.top + one.clientTop;
+      const free = {
+        left: own.left - left,
+        top: own.top - top,
+        right: left + one.clientWidth - own.right,
+        bottom: top + one.clientHeight - own.bottom,
+      };
+      for (const [side, px] of Object.entries(free))
+        if (px < room) found.push(`${side} of ${one.tagName} ${one.className}: ${px} px`);
+    }
+    return found;
+  }, ROOM);
 
 /** Waits until nothing fades or moves any more: in the middle of a fade every colour is a wrong one. */
 export async function standsStill(page: Page): Promise<void> {

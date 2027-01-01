@@ -49,6 +49,29 @@ describe('Language', () => {
     expect(language.date('2026-05-01T10:00:00Z')).toMatch(/^1 May 2026 at \d\d:00$/);
   });
 
+  it('cuts an amount before its cents, and the parts together are the same words', () => {
+    const language = TestBed.inject(Language);
+    for (const [code, euros, rest] of [
+      ['en', '€12,345', '.60'],
+      ['bg', '12 345', ',60 €'],
+    ] as const) {
+      language.choose(code);
+      const parts = language.moneyInParts(1_234_560);
+      expect([parts.euros, parts.rest].map((text) => text.replace(/\s/g, ' '))).toEqual([euros, rest]);
+      expect(parts.euros + parts.rest).toBe(language.money(1_234_560));
+    }
+  });
+
+  it('has one letter for each month', () => {
+    const language = TestBed.inject(Language);
+    const letters = () =>
+      Array.from({ length: 12 }, (_, i) => language.monthLetter(`2026-${String(i + 1).padStart(2, '0')}-01`)).join('');
+    language.choose('en');
+    expect(letters()).toBe('JFMAMJJASOND');
+    language.choose('bg');
+    expect(letters()).toBe('ЯФМАМЮЮАСОНД');
+  });
+
   it('writes an amount for a field without the currency', () => {
     const language = TestBed.inject(Language);
     language.choose('en');

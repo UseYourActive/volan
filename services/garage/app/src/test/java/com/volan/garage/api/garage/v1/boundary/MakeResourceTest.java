@@ -8,9 +8,11 @@ import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
 
 import com.volan.commons.test.TestIdentity;
+import com.volan.garage.testing.ScriptSettings;
 import io.quarkus.test.common.WithTestResource;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.sql.DataSource;
@@ -97,13 +99,16 @@ class MakeResourceTest {
     scriptsUntil("latest").migrate();
 
     assertThat(before).hasSize(1);
-    assertThat(db.fetch("SELECT * FROM had_cars.t_car").intoMaps()).isEqualTo(before);
+    final var expected = new HashMap<>(before.getFirst());
+    expected.put("make_key", null);
+    expected.put("model_key", null);
+    assertThat(db.fetch("SELECT * FROM had_cars.t_car").intoMaps()).containsExactly(expected);
     assertThat(db.fetchValue("SELECT count(*) FROM had_cars.t_make"))
         .isEqualTo(db.fetchValue("SELECT count(*) FROM t_make"));
   }
 
   private Flyway scriptsUntil(final String version) {
-    return Flyway.configure()
+    return ScriptSettings.flyway()
         .dataSource(dataSource)
         .schemas("had_cars")
         .locations("filesystem:../db-migration/common")

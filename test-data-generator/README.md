@@ -27,7 +27,7 @@ To fill the project on your computer: `node tools/local/cluster.mjs fill 200` in
 
 - One member in five has four of five cars, so lists are long for some and empty for others.
 - Every plate begins with `XX`, which no region has, for example `XX1234XX`. There is no VIN.
-- One car in five has only a name; the others have a plate, make, model, year and fuel that fit together.
+- One car in five has only a name; the others have a plate, make, model, year and fuel that fit together. Make and model are written as in the lists of `garage`.
 - Names of cars have quotes, long words, other alphabets and signs that mean something in HTML or a spreadsheet.
 - Nothing is "now", and nobody is real: an owner is only a made-up number.
 

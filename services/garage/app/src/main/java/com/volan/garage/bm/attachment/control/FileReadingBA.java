@@ -10,19 +10,25 @@ import java.io.InputStream;
 @ApplicationScoped
 public class FileReadingBA {
 
-  /** 10 MB. The contract and the route of the gateway name it too. */
+  /**
+   * 10 MB, the most an attachment can have. The contract and the route of the gateway name it too.
+   */
   public static final int MOST_BYTES = 10 * 1024 * 1024;
 
   public byte[] read(final InputStream body) {
+    return read(body, MOST_BYTES);
+  }
+
+  public byte[] read(final InputStream body, final int mostBytes) {
     final byte[] content;
     try {
-      content = body.readNBytes(MOST_BYTES + 1);
+      content = body.readNBytes(mostBytes + 1);
     } catch (final IOException _) {
       // The caller went away or sent less than announced: no fault of ours.
       throw new InvalidFieldException("body", "did not arrive completely");
     }
-    if (content.length > MOST_BYTES) {
-      throw new TooLargeException("A file has at most " + MOST_BYTES + " bytes");
+    if (content.length > mostBytes) {
+      throw new TooLargeException("A file has at most " + mostBytes + " bytes");
     }
     return content;
   }
