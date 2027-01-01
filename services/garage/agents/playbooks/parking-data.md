@@ -6,7 +6,7 @@ Open this when a city or zone is added, a price or an hour changed, or `checkAga
 
 Only a page of the city or of the operator of its zones counts for the short number and the hours, and `source` is its address. News, forums and other apps only show where to look. When the pages contradict each other or one is unclear, the zone stays out, or as it was, and the ticket says why.
 
-A changed page is never copied without looking: a price can be announced and then stopped by a court, as in Sofia in January 2026. Look for a second report that the change is in force today.
+A changed page is never copied without looking: a court can stop a new price, and another ruling can bring it back. The higher prices of Sofia were to hold from 5 January 2026. A court suspended them, [a ruling reported on 2026-01-29](https://bntnews.bg/news/supreme-administrative-court-reinstates-higher-parking-charges-in-sofia-with-retroactive-effect-1376530news.html) put them back, and [the final one, reported on 2026-03-24](https://bntnews.bg/news/court-stops-price-increase-for-paid-parking-zones-in-sofia-1385222news.html), stopped them. So look for the newest report, not only for any second one, that says which price is in force today.
 
 ## Steps
 
