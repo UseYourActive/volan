@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T03:07:19.371Z",
+  "at": "2027-01-01T03:08:03.548Z",
   "limit": null,
   "tickets": [
     {
@@ -27,12 +27,12 @@
       "issue": 53,
       "title": "Page: what the car costs",
       "kind": "running",
-      "reason": "running: designer on PR #485",
+      "reason": "running: ui-tester on PR #485",
       "also": [
         "PR #485 is being changed"
       ],
-      "state": "[\"running\",null,null,485,null,null,null,\"designer\",null]",
-      "since": "2027-01-01T03:06:31.988Z"
+      "state": "[\"running\",null,null,485,null,null,null,\"ui-tester\",null]",
+      "since": "2027-01-01T03:08:03.548Z"
     },
     {
       "repo": "volan",
