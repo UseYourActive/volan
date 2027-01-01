@@ -1,6 +1,7 @@
+import { inject, resource, type ResourceRef, type Signal } from '@angular/core';
 import {
   answer,
-  type Api,
+  Api,
   type InspectionResult,
   type Paper,
   type PaperKind,
@@ -26,6 +27,14 @@ export const RESULTS: readonly InspectionResult[] = ['PASSED', 'FAILED', 'NOT_YE
 export const partsOf = ({ insurance, tax }: Pick<Paper, 'insurance' | 'tax'>): readonly Payment[] =>
   (insurance ?? tax)?.payments ?? [];
 
+/** What ends in so many days, or has ended, stands out. */
+const SOON = 30;
+export const endsSoon = (days: number): boolean => days <= SOON;
+
+/** A tax whose parts are all paid: nobody has to think of its last day, as the service says too. */
+export const isSettled = ({ tax }: Pick<Paper, 'tax'>): boolean =>
+  !!tax?.payments?.length && tax.payments.every(({ paid }) => paid);
+
 /**
  * Every paper of the car, what ends last first. All pages, because they are sorted over all kinds: a kind that is not on
  * the first page can still have a paper on the next one.
@@ -46,3 +55,16 @@ export async function papersOf(api: Api, carId: string, signal: AbortSignal): Pr
   } while (after);
   return all;
 }
+
+/** The papers of the car, read once for everything on its page that shows them. */
+export function readPapers(carId: Signal<string>): ResourceRef<Paper[] | undefined> {
+  const api = inject(Api);
+  return resource({
+    params: () => carId(),
+    loader: ({ params, abortSignal }) => papersOf(api, params, abortSignal),
+  });
+}
+
+/** Undefined also after a failure, where `value()` itself would throw. */
+export const valueOf = (papers: ResourceRef<Paper[] | undefined>): Paper[] | undefined =>
+  papers.hasValue() ? papers.value() : undefined;

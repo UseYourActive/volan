@@ -1,24 +1,29 @@
+import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { of } from 'rxjs';
-import { car, json, nothing, server as played, settled, surroundings } from '../../../testing/server';
+import { car, expense, json, nothing, paper, server as played, settled, surroundings } from '../../../testing/server';
 import { Language } from '../../core/texts/language';
 import CarPage from './car-page';
 
 const OTHER = '4f0d6c1e-1111-4222-8333-444455556666';
 
 describe('CarPage', () => {
-  /** The sections ask by themselves; what they show is in papers-section.spec and last-consumption.spec. */
+  /** The sections ask by themselves; what they show is also in papers-section.spec, ends-next.spec and last-consumption.spec. */
   let papers: () => Response;
   let fills: () => Response;
+  let expenses: () => Response;
+  let cars: () => Response;
   const server = (...answers: Parameters<typeof played>) => {
     const asked = played(...answers);
     const others = fetch as unknown as (request: Request) => Promise<Response>;
     vi.stubGlobal('fetch', (request: Request) => {
       const { pathname } = new URL(request.url);
       if (pathname.endsWith('/papers')) return Promise.resolve(papers());
+      if (pathname.endsWith('/expenses')) return Promise.resolve(expenses());
+      if (pathname.endsWith('/cars')) return Promise.resolve(cars());
       return pathname.endsWith('/fills') ? Promise.resolve(fills()) : others(request);
     });
     return asked;
@@ -26,6 +31,8 @@ describe('CarPage', () => {
   beforeEach(() => {
     papers = () => json({ papers: [] });
     fills = () => json({ fills: [] });
+    expenses = () => json({ expenses: [] });
+    cars = () => json({ cars: [car()] });
   });
 
   const show = async ({ carId = car().carId, answered = true } = {}) => {
@@ -41,7 +48,10 @@ describe('CarPage', () => {
       [...page.querySelectorAll('dl > div')].map((d) => [...d.children].map((part) => part.textContent?.trim()));
     const link = (text: string) =>
       [...page.querySelectorAll('a')].find((a) => a.textContent?.trim() === text)?.getAttribute('href');
-    const button = () => page.querySelector<HTMLButtonElement>('dl ~ button');
+    const button = () =>
+      [...page.querySelectorAll('button')].find((b) =>
+        /^(Archive the car|Bring back)$/.test(b.textContent?.trim() ?? ''),
+      );
     const press = async () => {
       button()?.click();
       await settled(fixture);
@@ -281,5 +291,91 @@ describe('CarPage', () => {
     await router.navigate(['/cars', car().carId], { info: { paper } });
     await settled(harness.fixture);
     expect(harness.routeNativeElement?.querySelector('[role=status]')?.textContent).toBe(text);
+  });
+
+  it('papers that cannot be read: nothing above says that there are none or that nothing ends', async () => {
+    papers = () => json({ code: 'SYSTEM_UNAVAILABLE' }, 503);
+    server(json(car()));
+    const { page } = await show();
+    const above = page.querySelector('app-ends-next');
+    expect(above?.textContent).toContain('it is not known what ends next');
+    expect(above?.textContent).not.toMatch(/Nothing ends|Add/);
+    expect(page.querySelector('app-year-line')).toBeNull();
+    papers = () => json({ papers: [paper()] });
+    page.querySelector<HTMLButtonElement>('app-papers-section button')?.click();
+    await settled(TestBed.inject(ApplicationRef));
+    expect(above?.textContent).toContain('until the insurance ends');
+  });
+
+  it('asks for the papers once, for the number, the line and the rows', async () => {
+    let asked = 0;
+    papers = () => {
+      asked++;
+      return json({ papers: [paper()] });
+    };
+    server(json(car()));
+    const { page } = await show();
+    expect(page.querySelectorAll('app-year-line .name')).toHaveLength(1);
+    expect(page.querySelector('app-papers-section li')?.textContent).toContain('31 March 2027');
+    expect(asked).toBe(1);
+  });
+
+  const choice = (page: HTMLElement) =>
+    [...page.querySelectorAll('nav a')].map((a) => [
+      a.textContent?.trim(),
+      a.getAttribute('href'),
+      a.getAttribute('aria-current'),
+    ]);
+
+  it('offers the other cars when there are several, and marks the open one', async () => {
+    cars = () => json({ cars: [car({ carId: OTHER, name: 'Old van' }), car({ name: 'A name from before' })] });
+    server(json(car()));
+    const { page } = await show();
+    expect(choice(page)).toEqual([
+      ['Old van', `/cars/${OTHER}`, null],
+      ['Family car', `/cars/${car().carId}`, 'page'],
+      ['All cars', '/cars', null],
+    ]);
+  });
+
+  it('an open car that is none of the newest stands in front of them', async () => {
+    cars = () =>
+      json({ cars: [1, 2, 3].map((i) => car({ carId: OTHER.replace(/^4/, `${4 + i}`), name: `Van ${i}` })) });
+    server(json(car()));
+    const { page } = await show();
+    expect(choice(page).map(([name]) => name)).toEqual(['Family car', 'Van 1', 'Van 2', 'All cars']);
+  });
+
+  it.each([
+    ['one car', () => json({ cars: [car()] })],
+    ['cars that cannot be read', () => json({ code: 'SYSTEM_UNAVAILABLE' }, 503)],
+  ])('without a choice there is only the way to all cars: %s', async (_, answer) => {
+    cars = answer;
+    server(json(car()));
+    const { page, title } = await show();
+    expect(choice(page)).toEqual([['All cars', '/cars', null]]);
+    expect(title()).toBe('Family car');
+  });
+
+  const lastExpenses = (page: HTMLElement) =>
+    page.querySelector('app-last-expenses')?.textContent?.replace(/\s+/g, ' ').trim();
+
+  it('shows the last expenses', async () => {
+    expenses = () => json({ expenses: [expense()] });
+    server(json(car()));
+    const { page } = await show();
+    expect(lastExpenses(page)).toBe('Last expensesOil and filters18 December 2026€180.00Expenses and service history');
+  });
+
+  it('no expenses and expenses that cannot be read are two things', async () => {
+    server(json(car()), json(car()));
+    const { page } = await show();
+    expect(lastExpenses(page)).toContain('No expenses noted yet');
+    TestBed.resetTestingModule();
+    expenses = () => json({ code: 'SYSTEM_UNAVAILABLE' }, 503);
+    const failed = await show();
+    expect(lastExpenses(failed.page)).toContain('not available right now');
+    expect(lastExpenses(failed.page)).not.toContain('No expenses');
+    expect(failed.title()).toBe('Family car');
   });
 });

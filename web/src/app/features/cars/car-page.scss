@@ -4,14 +4,8 @@ dd {
   overflow-wrap: anywhere;
 }
 
-/* The space is below the row: a long name pushes the button under it */
 h1 {
-  min-width: 0;
-  margin: 0;
-}
-
-.title-row {
-  margin-bottom: var(--space-3);
+  margin: 0 0 var(--space-2);
 }
 
 /* It is there before it says something, or a screen reader stays silent; until then it takes no room */
@@ -21,6 +15,16 @@ h1 {
   &:not(:empty) {
     margin-bottom: var(--space-2);
   }
+}
+
+h2 {
+  font: var(--mat-sys-title-large);
+  margin: 0 0 var(--space-1);
+}
+
+section {
+  padding-top: var(--space-3);
+  border-top: var(--line);
 }
 
 dl {
@@ -40,12 +44,8 @@ dd {
 }
 
 /* The whole height of a finger */
-.ways {
-  margin: 0 0 var(--space-3);
-
-  p {
-    margin: 0;
-  }
+.way {
+  margin: 0;
 
   a {
     display: inline-flex;
@@ -54,6 +54,25 @@ dd {
   }
 }
 
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
 .whole {
   white-space: nowrap;
+}
+
+/* Beside the menu there is room for both only from here on */
+@media (width >= 1200px) {
+  .columns {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: var(--space-4);
+
+    > * {
+      min-width: 0;
+    }
+  }
 }

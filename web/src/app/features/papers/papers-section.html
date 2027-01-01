@@ -1,9 +1,9 @@
 <section aria-labelledby="papers">
   <h2 id="papers">{{ t().papers.title }}</h2>
-  @if (papers.isLoading()) {
+  @if (papers().isLoading()) {
     <app-loading [text]="t().papers.loading" />
-  } @else if (papers.error()) {
-    <app-problem [error]="papers.error()" canRepeat (again)="papers.reload()" />
+  } @else if (papers().error()) {
+    <app-problem [error]="papers().error()" canRepeat (again)="papers().reload()" />
   } @else {
     @if (!current().length) {
       <p>{{ archived() ? t().papers.emptyArchived : t().papers.empty }}</p>

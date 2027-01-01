@@ -252,6 +252,52 @@ test('pictures of the papers of a car', async ({ page, devtools }, info) => {
   await take('delete-paper');
 });
 
+test('pictures of the line of twelve months', async ({ page, devtools, allowed }, info) => {
+  allowed.push(/Failed to load resource/); // the refused papers
+  const take = camera(page, devtools, info);
+  await page.clock.setFixedTime(new Date('2026-12-31T12:00:00+02:00'));
+  await signIn(page, 'Anna', 'cars');
+  const papers = (...days: string[]) =>
+    days.map((validUntil, i) => ({
+      ...{
+        paperId: `00000000-0000-4000-8000-00000000000${i}`,
+        kind: ['INSURANCE', 'INSPECTION', 'VIGNETTE', 'TAX'][i],
+      },
+      ...{ validFrom: '2026-01-01', validUntil, current: true },
+    }));
+  let answer: { status?: number; json: object } = { json: { papers: [] } };
+  await page.route('**/cars/*/papers?**', (route) => route.fulfill(answer));
+  await page
+    .getByRole('link', { name: /^Old van/ })
+    .first()
+    .click();
+  const states = {
+    none: papers(),
+    week: papers('2027-01-10', '2027-01-08', '2027-01-06', '2027-01-04'),
+    spread: papers('2027-03-04', '2027-06-27', '2026-12-28', '2027-10-31'),
+    later: papers('2027-12-30', '2028-12-30'),
+  };
+  for (const [state, all] of Object.entries(states)) {
+    answer = { json: { papers: all } };
+    await page.reload();
+    await expect(page.getByRole('listitem')).toHaveCount(8); // four kinds and four expenses
+    await take(`car-${state}`, true);
+  }
+  answer = { json: { papers: states.week } };
+  await page.reload();
+  await expect(page.getByText('4 days', { exact: true })).toBeVisible();
+  await chooseLanguage(page, 'Български');
+  await take('car-week-bg', true);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('car-week-bg-dark', true);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await chooseLanguage(page, 'English');
+  answer = { status: 503, json: { code: 'SYSTEM_UNAVAILABLE' } };
+  await page.reload();
+  await expect(page.getByRole('alert')).toBeVisible();
+  await take('car-papers-failed', true);
+});
+
 test('pictures of an insurance and a tax in parts', async ({ page, devtools, allowed }, info) => {
   allowed.push(/Failed to load resource/); // the refused proposal
   const take = camera(page, devtools, info);

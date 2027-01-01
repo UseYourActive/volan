@@ -4,6 +4,20 @@ export const texts = {
   inspectionResults: { PASSED: 'Passed', FAILED: 'Failed', NOT_YET_INSPECTED: 'New car, not inspected yet' },
   papers: {
     title: 'Papers',
+    /** Above the papers: what ends next. The number and the words below it are those of `deadlines`. */
+    next: {
+      tomorrow: 'Tomorrow',
+      soon: 'Ends soon',
+      nothing: 'Nothing ends next.',
+      noPapers: 'Nothing ends next yet. Add the first paper below, and its days are counted here.',
+      unknown: 'The papers could not be read, so it is not known what ends next.',
+    },
+    /** On the line of twelve months, where a name has little room. */
+    line: {
+      names: { INSURANCE: 'Insurance', INSPECTION: 'Inspection', VIGNETTE: 'Vignette', TAX: 'Tax' },
+      today: 'Today',
+      ended: (date: string) => `ended ${date}`,
+    },
     loading: 'Loading the papers',
     empty: 'There are no papers yet. Add the one you have at hand.',
     emptyArchived: 'This car has no papers.',

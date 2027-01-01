@@ -218,6 +218,82 @@ test('papers that cannot be read are no missing papers, and the car stays', asyn
   await expect(row(page, 'Insurance')).toContainText('31 March 2027');
 });
 
+/** The boxes of the names on the line of twelve months, from left to right and as drawn. */
+const namesOnTheLine = (page: Page) =>
+  page.locator('app-year-line text.name').evaluateAll((all) =>
+    all.map((text) => {
+      const { left, right, top, bottom } = text.getBoundingClientRect();
+      return { name: text.textContent.trim(), left, right, top, bottom };
+    }),
+  );
+
+/** Every name is inside the window, and none touches another one. */
+async function expectReadable(page: Page, count: number): Promise<void> {
+  const boxes = await namesOnTheLine(page);
+  expect(boxes).toHaveLength(count);
+  const width = page.viewportSize()?.width ?? 0;
+  for (const [i, one] of boxes.entries()) {
+    expect(one.left, one.name).toBeGreaterThanOrEqual(0);
+    expect(one.right, one.name).toBeLessThanOrEqual(width);
+    for (const other of boxes.slice(i + 1)) {
+      const apart =
+        one.right <= other.left || other.right <= one.left || one.bottom <= other.top || other.bottom <= one.top;
+      expect(apart, `${one.name} and ${other.name}`).toBe(true);
+    }
+  }
+}
+
+const KINDS = ['INSURANCE', 'INSPECTION', 'VIGNETTE', 'TAX'];
+const endingOn = (...days: string[]) =>
+  days.map((validUntil, i) => ({ kind: KINDS[i] ?? '', validFrom: '2026-01-01', validUntil }));
+const WEEKS = {
+  'over the change of the year': ['2026-12-31', '2027-01-02', '2027-01-05', '2027-01-06'],
+  'in the middle of the line': ['2027-06-28', '2027-07-01', '2027-07-01', '2027-07-04'],
+  'at the end of the line': ['2027-12-25', '2027-12-29', '2027-12-30', '2027-12-31'],
+  'that has passed': ['2026-12-24', '2026-12-25', '2026-12-28', '2026-12-30'],
+};
+for (const [week, days] of Object.entries(WEEKS))
+  test(`four papers within one week ${week} can all be read on the line, in Bulgarian`, async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-31T12:00:00+02:00'));
+    await openCarWith(page, ...endingOn(...days));
+    await chooseLanguage(page, 'Български');
+    await expect(page.getByRole('heading', { name: 'Документи' })).toBeVisible();
+    await expectReadable(page, 4);
+    await looksRight(page);
+    await page.setViewportSize({ width: 320, height: 700 });
+    await expectReadable(page, 4);
+    const wider = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(wider, 'the page can be moved sideways').toBeLessThanOrEqual(0);
+  });
+
+test('the page begins with what ends next, and a screen reader hears each paper once, from its row', async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date('2026-12-31T12:00:00+02:00'));
+  await openCarWith(page, ...endingOn('2027-01-12', '2027-01-12', '2028-02-01'));
+  await expect(page.getByText('12 days', { exact: true })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByText('Ends soon', { exact: true })).toBeVisible();
+  const boxes = await namesOnTheLine(page);
+  expect(boxes.map(({ name }) => name)).toEqual(['Insurance12 Jan', 'Inspection12 Jan']);
+  expect(boxes[0]?.left).toBe(boxes[1]?.left);
+  await expectReadable(page, 2);
+  const heard = await page.getByRole('main').ariaSnapshot();
+  expect(heard.match(/12 January 2027/g)).toHaveLength(2); // the insurance and the inspection
+  expect(heard.match(/1 February 2028/g)).toHaveLength(1);
+  expect(heard).not.toMatch(/12 Jan\b/);
+});
+
+test('somebody goes from one car to another with the keyboard alone', async ({ page }) => {
+  await openCarWith(page);
+  const choice = page.getByRole('navigation', { name: 'Your cars' });
+  const other = choice.locator('a:not([aria-current])').first();
+  const name = (await other.textContent()) ?? '';
+  await tabTo(page, other);
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(name.trim());
+  await expect(choice.locator('[aria-current=page]')).toHaveText(name.trim());
+});
+
 test('an archived car shows its papers, and nothing to change them with', async ({ page }) => {
   await openCarWith(
     page,

@@ -1,18 +1,32 @@
+import { Component, input } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { car, json, paper, server, settled, surroundings } from '../../../testing/server';
 import type { Paper } from '../../core/api/api';
 import { Language } from '../../core/texts/language';
+import { readPapers } from './papers-of-car';
 import { PapersSection } from './papers-section';
 
 const CAR = `/cars/${car().carId}`;
 const OTHER = '4f0d6c1e-1111-4222-8333-444455556666';
 const list = (papers: Paper[], nextAfter?: string) => json({ papers, nextAfter });
 
+/** As the page of a car does it: the page reads the papers, the section shows them. */
+@Component({
+  selector: 'app-page-of-car',
+  imports: [PapersSection],
+  template: '<app-papers-section [carId]="carId()" [papers]="papers" [archived]="archived()" />',
+})
+class PageOfCar {
+  readonly carId = input.required<string>();
+  readonly archived = input(false);
+  protected readonly papers = readPapers(this.carId);
+}
+
 describe('PapersSection', () => {
   const show = async ({ archived = false, language = 'en', answered = true } = {}) => {
     TestBed.configureTestingModule({ providers: [surroundings] });
     TestBed.inject(Language).choose(language);
-    const fixture = TestBed.createComponent(PapersSection);
+    const fixture = TestBed.createComponent(PageOfCar);
     fixture.componentRef.setInput('carId', car().carId);
     fixture.componentRef.setInput('archived', archived);
     fixture.autoDetectChanges();
