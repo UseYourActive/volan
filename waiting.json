@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T02:58:30.463Z",
+  "at": "2027-01-01T03:00:14.413Z",
   "limit": null,
   "tickets": [
     {
@@ -26,13 +26,11 @@
       "repo": "volan",
       "issue": 53,
       "title": "Page: what the car costs",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #485",
-      "also": [
-        "PR #485 is being changed"
-      ],
-      "state": "[\"running\",null,null,485,null,null,null,\"frontend-developer\",null]",
-      "since": "2027-01-01T02:49:26.200Z"
+      "kind": "pr",
+      "reason": "PR #485 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,485,null,null,null,null,null]",
+      "since": "2027-01-01T03:00:14.413Z"
     },
     {
       "repo": "volan",
@@ -230,13 +228,11 @@
       "repo": "volan",
       "issue": 286,
       "title": "The service saves only makes and models of the list",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #487",
-      "also": [
-        "PR #487 is being changed"
-      ],
-      "state": "[\"running\",null,null,487,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T02:49:26.200Z"
+      "kind": "pr",
+      "reason": "PR #487 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,487,null,null,null,null,null]",
+      "since": "2027-01-01T03:00:14.413Z"
     },
     {
       "repo": "volan",
