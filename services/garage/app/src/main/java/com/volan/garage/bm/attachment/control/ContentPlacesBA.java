@@ -5,8 +5,10 @@ import com.volan.commons.error.SystemUnavailableException;
 import jakarta.enterprise.context.ApplicationScoped;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 /**
  * Lets only a few files into the memory at the same time. The JVM ends itself when its memory runs
@@ -15,10 +17,12 @@ import java.util.function.Consumer;
 @ApplicationScoped
 public class ContentPlacesBA {
 
-  private enum Place {
-    WAITED_FOR,
-    TAKEN,
-    GIVEN_BACK
+  /** How far a file is on its way out. */
+  private enum Step {
+    WAITING,
+    READING,
+    SENDING,
+    OVER
   }
 
   private final AttachmentsConfig config;
@@ -35,30 +39,52 @@ public class ContentPlacesBA {
    * @return gives the place back; doing it again changes nothing
    */
   public Runnable take() {
-    final AtomicReference<Runnable> giveBack = new AtomicReference<>();
-    takeUntil(giveBack::set);
-    return giveBack.get();
+    waitForOne();
+    final AtomicBoolean taken = new AtomicBoolean(true);
+    return () -> {
+      if (taken.getAndSet(false)) {
+        free.release();
+      }
+    };
   }
 
   /**
-   * Waits for a place for somebody who can leave meanwhile.
+   * Waits for a place and reads a file for somebody who can leave at any moment. The place is free
+   * again when the answer is over and the reading has ended, whichever is later: what is still
+   * being read fills the memory also when nobody wants it any more.
    *
-   * @param whenOver gets what gives the place back, before the waiting begins: whoever leaves while
-   *     waiting would otherwise keep a place for good. Doing it again changes nothing
+   * @param whenAnswered gets what has to run once the answer is over. It gets it before the waiting
+   *     begins, so that nobody who leaves meanwhile keeps a place for good
    */
-  public void takeUntil(final Consumer<Runnable> whenOver) {
-    final AtomicReference<Place> place = new AtomicReference<>(Place.WAITED_FOR);
-    whenOver.accept(
+  public <T> T read(final Supplier<T> reading, final Consumer<Runnable> whenAnswered) {
+    final AtomicReference<Step> step = new AtomicReference<>(Step.WAITING);
+    whenAnswered.accept(
         () -> {
-          if (place.getAndSet(Place.GIVEN_BACK) == Place.TAKEN) {
+          if (step.getAndSet(Step.OVER) == Step.SENDING) {
             free.release();
           }
         });
     waitForOne();
-    if (!place.compareAndSet(Place.WAITED_FOR, Place.TAKEN)) {
+    goOn(step, Step.WAITING, Step.READING);
+    final T read;
+    try {
+      read = reading.get();
+    } catch (final RuntimeException | Error e) {
+      // The answer is then the refusal or the fault, and nothing of the file is left.
+      step.set(Step.OVER);
+      free.release();
+      throw e;
+    }
+    goOn(step, Step.READING, Step.SENDING);
+    return read;
+  }
+
+  /** Whoever has left gets nothing more, and the place goes to the next one. */
+  private void goOn(final AtomicReference<Step> step, final Step from, final Step to) {
+    if (!step.compareAndSet(from, to)) {
       free.release();
       // As with a body that breaks off: no fault of ours, and nobody is there to read it.
-      throw new InvalidFieldException("connection", "ended before the file was there");
+      throw new InvalidFieldException("connection", "ended before the file was sent");
     }
   }
 

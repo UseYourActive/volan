@@ -87,11 +87,13 @@ public class AttachmentBF {
         access
             .find(attachmentId, carId)
             .orElseThrow(() -> AttachmentChangesBA.notFound(attachmentId));
-    places.takeUntil(whenAnswered);
     final byte[] content =
-        access
-            .findContent(attachmentId, carId)
-            .orElseThrow(() -> AttachmentChangesBA.notFound(attachmentId));
+        places.read(
+            () ->
+                access
+                    .findContent(attachmentId, carId)
+                    .orElseThrow(() -> AttachmentChangesBA.notFound(attachmentId)),
+            whenAnswered);
     return new ContentDO(
         names.shown(attachment), attachment.file().kind(), new ByteArrayInputStream(content));
   }
