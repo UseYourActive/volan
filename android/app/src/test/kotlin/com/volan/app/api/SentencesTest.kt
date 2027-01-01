@@ -16,7 +16,10 @@ class SentencesTest {
     fun everyCodeOfTheContractHasItsSentenceInBothLanguages() {
         val codes = codesIn(File(System.getProperty("garageContract")!!).readText())
         // Without these the test no longer finds the codes
-        assertTrue("$codes", codes.containsAll(setOf("CAR_NOT_FOUND", "CAR_ARCHIVED", "PHONE_NOT_FOUND", "IDEMPOTENCY_KEY_REUSED")))
+        assertTrue(
+            "$codes",
+            codes.containsAll(setOf("CAR_NOT_FOUND", "CAR_ARCHIVED", "PHONE_NOT_FOUND", "IDEMPOTENCY_KEY_REUSED") + alsoInAnEnum),
+        )
         val missing = codes.filter { ApiProblem(it).sentence == R.string.problem_unknown }
         assertEquals("Codes without a sentence in api/Sentences.kt", emptyList<String>(), missing)
         val english = codes.associateWith { say("en", it) }
@@ -30,10 +33,13 @@ class SentencesTest {
         assertEquals("Това не беше успешно. Моля, опитайте отново по-късно.", say("bg", "BRAND_NEW_CODE"))
     }
 
+    /** Codes of a refused fill that the check of an import also says about one entry, as the values of an enum. */
+    private val alsoInAnEnum = setOf("FUEL_MISSING", "ODOMETER_DOES_NOT_FIT")
+
     /** The contract has no list of its codes; it names them in its descriptions and examples. The values of an enum look the same. */
     private fun codesIn(contract: String): Set<String> {
         val values = Regex("""enum: \[([^]]*)]""").findAll(contract).flatMap { it.groupValues[1].split(", ") }.toSet()
-        return Regex("""\b[A-Z]+(?:_[A-Z]+)+\b""").findAll(contract).map { it.value }.toSet() - values
+        return Regex("""\b[A-Z]+(?:_[A-Z]+)+\b""").findAll(contract).map { it.value }.toSet() - (values - alsoInAnEnum)
     }
 
     private fun say(
