@@ -14,10 +14,13 @@ npm test             # components
 npm run browser      # once: gets the browser of the tests
 npm run e2e          # the real image in a real browser, desktop and phone
 npm run pictures     # a picture of every page, in test-results/pictures, and what the design detector measured there
+npm run speed        # how quick the pages are on a phone, against the limits in tools/speed/limits.mjs: about four minutes, needs the browser and Docker
 npm run icons        # after a change of public/icon.svg: the pictures for the home screen
 ```
 
 The sign-in asks who you are, without a password: Anna has many cars, Ben and Sam have none; everybody is a member. The same sign-in also serves the app: it sends people back to `com.volan.app:/signed-in`, to `com.volan.app.test:/signed-in` (the test build) and to `com.volan.app.shrunk:/signed-in` (the build for the emulator), and as Keycloak does it gives everybody a refresh token, also without `offline_access`. It works once, and the app gives it back at `/revoke` when somebody signs out. A restart ends these sessions.
+
+What `npm run speed` measures, where the limits come from and when they may change: [quality target](../docs/quality/0004-speed-of-the-pages.md). Run nothing else beside it, because the numbers depend on a free processor.
 
 With the real services: `node tools/local/cluster.mjs up` in the devtools.
 
