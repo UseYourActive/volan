@@ -34,4 +34,4 @@ PAP-015, PAP-016 and PAP-020 of `services/garage`; WEB-002, WEB-003, WEB-028, WE
 
 - Reminders before a paper ends: the service makes them, no page shows them yet
 - Choosing which kinds a car needs
-- Entering the parts of an insurance or a tax, and marking them as paid: no page does it yet, only the service
+- Entering the parts of an insurance or a tax, and marking them as paid: that is done [in the form and on the page of the car](renew-a-paper.md)

@@ -1,4 +1,5 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
@@ -46,6 +47,8 @@ const STYLES = `
           {{ t().paperForm.yearWrong }}
         } @else if (control().hasError('early')) {
           {{ t().paperForm.lastTooEarly(language.day(notBefore())) }}
+        } @else if (control().hasError('late')) {
+          {{ t().paperForm.dayTooLate(language.day(notAfter())) }}
         } @else {
           {{ missing() }}
         }
@@ -64,8 +67,10 @@ export class DayField {
   readonly label = input.required<string>();
   readonly missing = input.required<string>();
   readonly hint = input<string>();
-  /** The first day of the paper, for its last one. */
+  /** The earliest day it can be, such as the first day of the paper for its last one. */
   readonly notBefore = input('');
+  /** The latest day it can be, when there is one. */
+  readonly notAfter = input('');
 }
 
 @Component({
@@ -73,7 +78,7 @@ export class DayField {
   imports: IMPORTS,
   template: `
     <mat-form-field appearance="outline" subscriptSizing="dynamic">
-      <mat-label>{{ t().optional(t().paperForm.price) }}</mat-label>
+      <mat-label>{{ t().optional(label() ?? t().paperForm.price) }}</mat-label>
       <input matInput name="price" autocomplete="off" inputmode="decimal" [formControl]="control()" />
       <mat-hint>{{ t().paperForm.priceHint }}</mat-hint>
       <mat-error>{{ t().paperForm.priceWrong }}</mat-error>
@@ -84,6 +89,8 @@ export class DayField {
 })
 export class PriceField {
   protected readonly t = inject(Language).texts;
+  /** Instead of "Price in euro". */
+  readonly label = input<string>();
   readonly control = input.required<FormControl<string>>();
 }
 
@@ -115,7 +122,7 @@ export class NoteField {
   template: `
     <fieldset [attr.aria-describedby]="wrong() ? field() + '-wrong' : null">
       <legend>{{ label() }}</legend>
-      <div class="choices" [class.three]="choices().length === 3">
+      <div class="choices" [class.three]="choices().length === 3 && !short()" [class.two]="choices().length === 2">
         @for (choice of choices(); track choice.value) {
           <label>
             <input
@@ -147,6 +154,8 @@ export class ChoiceField implements OnInit {
   readonly label = input.required<string>();
   readonly missing = input.required<string>();
   readonly choices = input.required<readonly { value: string; text: string }[]>();
+  /** Three short choices fit beside each other on a phone. */
+  readonly short = input(false, { transform: booleanAttribute });
 
   ngOnInit(): void {
     this.control()

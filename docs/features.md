@@ -12,7 +12,7 @@ Everything on one page: what works today, what is being built, and what comes la
 | **Sign in** | With Google, only for invited people. Everybody sees only their own cars |
 | **Cars** | [Add](use-cases/add-a-car.md), [open and change](use-cases/open-and-change-a-car.md), [archive and bring back](use-cases/archive-a-car.md). Make and model are chosen from lists that are searched by typing, in Latin or Cyrillic letters. Several cars for each person |
 | **What ends next** | The first page after signing in: [the papers of all cars](use-cases/see-what-ends-next.md), the soonest first, also each part of an insurance or a tax that is not paid, and which kinds each car does not have yet |
-| **Papers** | Insurance, inspection, vignette and tax with the days they are left; add, [renew](use-cases/renew-a-paper.md), change, delete, and look at earlier ones. A vignette and an inspection have short forms of their own, which work out the last day, and for a vignette the price |
+| **Papers** | Insurance, inspection, vignette and tax with the days they are left; add, [renew](use-cases/renew-a-paper.md), change, delete, and look at earlier ones. Each kind has a short form of its own, which works out the last day, for a vignette the price, and for an insurance or a tax until when each part is paid. An open part is ticked as paid on the page of the car |
 | **Fuel** | [Note a fill](use-cases/note-a-fill.md) and see the consumption |
 | **Expenses** | [Note a repair](use-cases/note-a-repair.md), parking or a fine, and read the service history of a car |
 | **Costs** | [See what the car costs](use-cases/see-what-the-car-costs.md): the sum, the cost for each kilometre, by kind and by month, for the last 12 months, this year, last year or everything |
@@ -27,8 +27,6 @@ Everything on one page: what works today, what is being built, and what comes la
 | What | Epic |
 | --- | --- |
 | [The new look](design/README.md) for the page of a car, with your own photo of it; the service can keep the photo, the pages follow | [#1](https://github.com/UseYourActive/volan/issues/1) |
-| Short forms of their own for insurance and tax | [#1](https://github.com/UseYourActive/volan/issues/1) |
-| Enter the parts of an insurance or a tax and mark them as paid; the service can do it, the form follows | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | Reminders before a paper ends or a part of it is due; the service makes them, the page and the phone follow | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | Photos and PDFs of papers and bills; the service can do it, the pages follow | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | Take over fuel and expenses from a spreadsheet, CarDiary or Drivvo; for fuel the service can do it, the page follows | [#99](https://github.com/UseYourActive/volan/issues/99) |
