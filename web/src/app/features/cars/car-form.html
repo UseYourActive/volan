@@ -14,18 +14,7 @@
     <mat-hint>{{ t().carForm.plateHint }}</mat-hint>
     <mat-error>{{ t().carForm.plateTooLong }}</mat-error>
   </mat-form-field>
-  <mat-form-field appearance="outline" subscriptSizing="dynamic">
-    <mat-label>{{ t().optional(t().carForm.make) }}</mat-label>
-    <input #field matInput formControlName="make" autocomplete="off" />
-    <mat-hint>{{ t().carForm.makeHint }}</mat-hint>
-    <mat-error>{{ t().carForm.wordTooLong }}</mat-error>
-  </mat-form-field>
-  <mat-form-field appearance="outline" subscriptSizing="dynamic">
-    <mat-label>{{ t().optional(t().carForm.model) }}</mat-label>
-    <input #field matInput formControlName="model" autocomplete="off" />
-    <mat-hint>{{ t().carForm.modelHint }}</mat-hint>
-    <mat-error>{{ t().carForm.wordTooLong }}</mat-error>
-  </mat-form-field>
+  <app-make-and-model [form]="form" [car]="car()" />
   <div class="pair">
     <mat-form-field appearance="outline" subscriptSizing="dynamic">
       <mat-label>{{ t().optional(t().carForm.year) }}</mat-label>

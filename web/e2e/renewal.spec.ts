@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { expectSignedIn, looksRight, refuseRenewals, renewals, signIn, test } from './pages';
+import { expectSignedIn, looksRight, refuseRenewals, renewals, signIn, test, fieldOf } from './pages';
 
 const TIME_OVER = 'You were signed out because the time was over.';
 const SLEPT = '02:00:00';
@@ -100,7 +100,7 @@ test('after a sleep of two hours the form that changes a car is still there', as
   await page.clock.install();
   await signIn(page, 'Ben', 'cars/new');
   await openChange(page, name);
-  await page.getByLabel('Make').fill('Toyota');
+  await fieldOf(page, 'Make').fill('Toyota');
   const asked = renewals(page);
   const wasOver = await watchFor(page, TIME_OVER);
 
@@ -109,14 +109,14 @@ test('after a sleep of two hours the form that changes a car is still there', as
   await page.getByRole('button', { name: 'Save the changes' }).click();
   await expect(page.getByText('The changes are saved.')).toBeVisible();
   await page.getByRole('link', { name: 'Change the car' }).click();
-  await page.getByLabel('Model').fill('Corolla');
+  await fieldOf(page, 'Model').fill('Corolla');
 
   await jumpAndRenew(page, SLEPT);
   expect(asked).toHaveLength(2);
   await page.clock.fastForward(20_000); // longer than anybody waits for the renewal
   await expectSignedIn(page);
-  await expect(page.getByLabel('Make')).toHaveValue('Toyota');
-  await expect(page.getByLabel('Model')).toHaveValue('Corolla');
+  await expect(fieldOf(page, 'Make')).toHaveValue('Toyota');
+  await expect(fieldOf(page, 'Model')).toHaveValue('Corolla');
   expect(await wasOver()).toBe(false);
 });
 

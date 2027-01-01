@@ -10,7 +10,7 @@ Everything on one page: what works today, what is being built, and what comes la
 | What | How |
 | --- | --- |
 | **Sign in** | With Google, only for invited people. Everybody sees only their own cars |
-| **Cars** | [Add](use-cases/add-a-car.md), [open and change](use-cases/open-and-change-a-car.md), [archive and bring back](use-cases/archive-a-car.md). Several cars for each person |
+| **Cars** | [Add](use-cases/add-a-car.md), [open and change](use-cases/open-and-change-a-car.md), [archive and bring back](use-cases/archive-a-car.md). Make and model are chosen from lists that are searched by typing, in Latin or Cyrillic letters. Several cars for each person |
 | **What ends next** | The first page after signing in: [the papers of all cars](use-cases/see-what-ends-next.md), the soonest first, also each part of an insurance or a tax that is not paid, and which kinds each car does not have yet |
 | **Papers** | Insurance, inspection, vignette and tax with the days they are left; add, [renew](use-cases/renew-a-paper.md), change, delete, and look at earlier ones. A vignette and an inspection have short forms of their own, which work out the last day, and for a vignette the price |
 | **Fuel** | [Note a fill](use-cases/note-a-fill.md) and see the consumption |
@@ -27,7 +27,7 @@ Everything on one page: what works today, what is being built, and what comes la
 | What | Epic |
 | --- | --- |
 | [The new look](design/README.md) for the page of a car, with your own photo of it; the service can keep the photo, the pages follow | [#1](https://github.com/UseYourActive/volan/issues/1) |
-| Choosing make and model from lists; the service already takes only what is in them, the form still asks to type it. And short forms of their own for insurance and tax | [#1](https://github.com/UseYourActive/volan/issues/1) |
+| Short forms of their own for insurance and tax | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | Enter the parts of an insurance or a tax and mark them as paid; the service can do it, the form follows | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | Reminders before a paper ends or a part of it is due; the service makes them, the page and the phone follow | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | Photos and PDFs of papers and bills; the service can do it, the pages follow | [#1](https://github.com/UseYourActive/volan/issues/1) |

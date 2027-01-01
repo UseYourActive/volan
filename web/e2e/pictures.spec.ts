@@ -1,7 +1,7 @@
 import { expect, type Page, type TestInfo } from '@playwright/test';
 import { measure, test } from './design';
 import { answerWith, DEADLINES, PAPERS } from './deadlines';
-import { chooseLanguage, expectTheLook, openAccount, signIn } from './pages';
+import { chooseLanguage, expectTheLook, openAccount, signIn, fieldOf } from './pages';
 
 /** The pictures a person or the designer looks at: npm run pictures, then test-results/pictures */
 test.skip(!process.env['PICTURES'], 'only when asked for');
@@ -135,6 +135,54 @@ test('pictures of a new car', async ({ page, devtools }, info) => {
   await expect(page.getByText('was added')).toBeVisible();
   await expect(page.getByRole('table')).toBeVisible();
   await take('car-added');
+});
+
+test('pictures of choosing make and model', async ({ page, devtools, allowed }, info) => {
+  allowed.push(/Failed to load resource/); // the lists that are refused
+  const take = camera(page, devtools, info);
+  await signIn(page, 'Ben', 'cars/new');
+  await page.getByLabel('Name').fill('Family car');
+  await fieldOf(page, 'Make').fill('m');
+  await expect(page.getByRole('listbox').getByRole('option')).toHaveCount(2);
+  await take('new-car-makes');
+  await fieldOf(page, 'Make').fill('bmw');
+  await page.getByRole('option', { name: 'BMW' }).click();
+  await fieldOf(page, 'Model (optional)').click();
+  await expect(page.getByRole('option', { name: '2 Series Active Tourer' })).toBeVisible();
+  await take('new-car-models');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('new-car-models-dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.getByRole('option', { name: '2 Series Active Tourer' }).click();
+  await take('new-car-chosen');
+  await fieldOf(page, 'Make').fill('Toyotta');
+  await page.getByRole('button', { name: 'Add the car' }).click();
+  await expect(page.getByText('Choose from the list, or leave the field empty.')).toBeVisible();
+  await take('new-car-not-in-list');
+  await chooseLanguage(page, 'Български');
+  await take('new-car-not-in-list-bg');
+  await chooseLanguage(page, 'English');
+  await page.route('**/garage/v1/makes', (route) =>
+    route.fulfill({ status: 503, contentType: 'application/problem+json', body: '{"code":"SYSTEM_UNAVAILABLE"}' }),
+  );
+  await fieldOf(page, 'Make').fill('');
+  await page.reload();
+  await expect(page.getByText('The list could not be loaded.')).toBeVisible();
+  await take('new-car-no-lists', true);
+});
+
+test('the picture of a car with a make from before the lists', async ({ page, devtools }, info) => {
+  const take = camera(page, devtools, info);
+  await signIn(page, 'Anna', 'cars');
+  await page.getByRole('button', { name: 'Show more' }).click();
+  await expect(page.getByText('40 cars')).toBeVisible();
+  await page.getByRole('button', { name: 'Show more' }).click();
+  await expect(page.getByText('45 cars')).toBeVisible();
+  await page.getByRole('row').last().getByRole('link').click();
+  await page.getByRole('link', { name: 'Change the car' }).click();
+  await expect(fieldOf(page, 'Make')).toHaveValue('Toyotta');
+  await expect(page.getByText('This is not in the list.')).toBeVisible();
+  await take('edit-car-old-make');
 });
 
 test('pictures of one car and its form', async ({ page, devtools }, info) => {

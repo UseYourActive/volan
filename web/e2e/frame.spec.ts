@@ -83,7 +83,9 @@ for (const language of ['English', 'Български'])
       await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toBeVisible();
       await expect(page.getByRole('progressbar')).toHaveCount(0);
       expect(await words(), path).not.toMatch(orders);
-      open.push(...(await page.evaluate(() => [...document.links].map((a) => a.pathname))));
+      // The report of a missing model leads to GitHub, which is not ours to read
+      const ours = () => [...document.links].filter((a) => a.origin === location.origin).map((a) => a.pathname);
+      open.push(...(await page.evaluate(ours)));
     }
     expect([...seen].sort()).toEqual([
       '/app/',

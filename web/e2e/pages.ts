@@ -35,6 +35,10 @@ export async function signIn(page: Page, person: string, to = 'cars'): Promise<v
   await expectSignedIn(page);
 }
 
+/** The field with this name. The list that belongs to a field of make or model has the same name. */
+export const fieldOf = (page: Page, name: string, exact = false): Locator =>
+  page.getByLabel(name, { exact }).and(page.locator(':not([role=listbox])'));
+
 const languages = (page: Page) => page.getByRole('combobox', { name: /^(Language|Език)$/ });
 
 /** On a phone the language, the person and signing out are behind a button; elsewhere they are always there. */
