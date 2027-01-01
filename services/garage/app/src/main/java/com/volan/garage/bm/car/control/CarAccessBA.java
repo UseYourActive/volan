@@ -1,12 +1,16 @@
 package com.volan.garage.bm.car.control;
 
 import static com.volan.garage.generated.db.tables.TCar.T_CAR;
+import static com.volan.garage.generated.db.tables.VCarReader.V_CAR_READER;
 import static org.jooq.impl.DSL.noCondition;
 
 import com.volan.garage.bm.car.entity.CarBE;
 import com.volan.garage.bm.car.entity.CarDetailsDO;
 import com.volan.garage.bm.car.entity.CarPageDO;
+import com.volan.garage.bm.car.entity.CarRight;
 import com.volan.garage.bm.car.entity.Fuel;
+import com.volan.garage.bm.car.entity.ReadableCarDO;
+import com.volan.garage.bm.car.entity.ReadableCarPageDO;
 import jakarta.enterprise.context.ApplicationScoped;
 import java.time.Instant;
 import java.time.OffsetDateTime;
@@ -20,9 +24,11 @@ import org.jooq.Condition;
 import org.jooq.DSLContext;
 import org.jooq.Field;
 import org.jooq.Record;
+import org.jooq.SelectConditionStep;
 
 /**
- * The queries on t_car. Each one asks for the owner, so nobody gets the car of another person.
+ * The queries on t_car. Each one asks for the owner, or, with "readable" in its name, for whoever
+ * may read the car by v_car_reader: its owner and the people it is shared with at this moment.
  * There are two exceptions: {@link #findPageOfEverybody}, which no request may reach, and {@link
  * #findOfAnybodyForChange}, which only sharing a car needs.
  */
@@ -64,6 +70,12 @@ public class CarAccessBA {
     return db.selectFrom(T_CAR).where(isOf(carId, ownerId)).fetchOptional(CarAccessBA::toCar);
   }
 
+  public Optional<ReadableCarDO> findReadable(final UUID carId, final String personId) {
+    return selectReadable(personId)
+        .and(T_CAR.CAR_ID.eq(carId))
+        .fetchOptional(CarAccessBA::toReadableCar);
+  }
+
   /** Nobody else can change the car until the transaction ends. */
   public Optional<CarBE> findForChange(final UUID carId, final String ownerId) {
     return db.selectFrom(T_CAR)
@@ -89,35 +101,50 @@ public class CarAccessBA {
         .execute();
   }
 
-  /** Newest first. One row more than asked for tells whether there is a next page. */
-  public CarPageDO findPage(
-      final String ownerId, final boolean archived, final Long after, final int size) {
-    return findPage(
-        T_CAR
-            .OWNER_ID
-            .eq(ownerId)
-            .and(archived ? T_CAR.ARCHIVED_AT.isNotNull() : T_CAR.ARCHIVED_AT.isNull()),
-        after,
-        size);
+  /** Newest first, the own cars and the shared ones together. */
+  public ReadableCarPageDO findReadablePage(
+      final String personId, final boolean archived, final Long after, final int size) {
+    final var rows =
+        selectReadable(personId)
+            .and(archived ? T_CAR.ARCHIVED_AT.isNotNull() : T_CAR.ARCHIVED_AT.isNull())
+            .and(isAfter(after))
+            .orderBy(T_CAR.POSITION.desc())
+            .limit(size + 1)
+            .fetch();
+    return new ReadableCarPageDO(
+        rows.stream().limit(size).map(CarAccessBA::toReadableCar).toList(), nextAfter(rows, size));
   }
 
   /** The cars in use of all people, newest first. Only for what the service does by itself. */
   public CarPageDO findPageOfEverybody(final Long after, final int size) {
-    return findPage(T_CAR.ARCHIVED_AT.isNull(), after, size);
-  }
-
-  private CarPageDO findPage(final Condition which, final Long after, final int size) {
     final var rows =
         db.selectFrom(T_CAR)
-            .where(which)
-            .and(after == null ? noCondition() : T_CAR.POSITION.lt(after))
+            .where(T_CAR.ARCHIVED_AT.isNull())
+            .and(isAfter(after))
             .orderBy(T_CAR.POSITION.desc())
             .limit(size + 1)
             .fetch();
-    final var page = rows.subList(0, Math.min(size, rows.size()));
     return new CarPageDO(
-        page.stream().map(CarAccessBA::toCar).toList(),
-        rows.size() > size ? page.getLast().get(T_CAR.POSITION) : null);
+        rows.stream().limit(size).map(CarAccessBA::toCar).toList(), nextAfter(rows, size));
+  }
+
+  /** Each car once: nobody has one twice, nor one of their own by a sharing. */
+  private SelectConditionStep<Record> selectReadable(final String personId) {
+    return db.select(T_CAR.fields())
+        .select(V_CAR_READER.CAR_RIGHT)
+        .from(T_CAR)
+        .join(V_CAR_READER)
+        .on(V_CAR_READER.CAR_ID.eq(T_CAR.CAR_ID))
+        .where(V_CAR_READER.PERSON_ID.eq(personId));
+  }
+
+  private static Condition isAfter(final Long after) {
+    return after == null ? noCondition() : T_CAR.POSITION.lt(after);
+  }
+
+  /** One row more than asked for tells whether there is a next page. */
+  private static Long nextAfter(final List<? extends Record> rows, final int size) {
+    return rows.size() > size ? rows.get(size - 1).get(T_CAR.POSITION) : null;
   }
 
   /** Newest first. */
@@ -146,6 +173,10 @@ public class CarAccessBA {
     columns.put(T_CAR.MODEL_YEAR, details.year());
     columns.put(T_CAR.FUEL, details.fuel() == null ? null : details.fuel().name());
     return columns;
+  }
+
+  private static ReadableCarDO toReadableCar(final Record row) {
+    return new ReadableCarDO(toCar(row), CarRight.valueOf(row.get(V_CAR_READER.CAR_RIGHT)));
   }
 
   private static CarBE toCar(final Record row) {

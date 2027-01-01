@@ -36,6 +36,17 @@ public final class ShareSteps {
     return new Made(answer.path("share.shareId"), answer.path("code"));
   }
 
+  /** The owner shares the car and the person takes it over. */
+  public static Made shared(
+      final String owner, final Object carId, final String person, final String right) {
+    final var answer =
+        share(member(owner), carId, UUID.randomUUID().toString(), details("Somebody", right))
+            .statusCode(201)
+            .extract();
+    takeOver(member(person), answer.path("code")).statusCode(201);
+    return new Made(answer.path("share.shareId"), answer.path("code"));
+  }
+
   public static Map<String, String> details(final String name, final String right) {
     return Map.of("name", name, "right", right);
   }

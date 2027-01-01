@@ -14,9 +14,9 @@ import java.util.UUID;
 import org.jboss.logging.Logger;
 
 /**
- * Every change of an expense, each in one transaction. It begins with {@link CarBF#getForChange},
- * which lets changes of the same car wait for each other: so a look for the key is enough. The log
- * gets numbers only, never what the owner wrote.
+ * Every change of an expense, each in one transaction. It begins with {@link
+ * CarBF#getForChangeByOwner}, which lets changes of the same car wait for each other: so a look for
+ * the key is enough. The log gets numbers only, never what the owner wrote.
  */
 @ApplicationScoped
 @Transactional
@@ -36,7 +36,7 @@ public class ExpenseChangesBA {
 
   /** A repeated click gets the first expense. */
   public ExpenseBE add(final ExpenseRequestDO request) {
-    final UUID carId = cars.getForChange(request.carId(), request.ownerId()).id();
+    final UUID carId = cars.getForChangeByOwner(request.carId(), request.ownerId()).id();
     day.check(request.details().spentOn());
     final Optional<ExpenseBE> earlier = access.findByKey(carId, request.idempotencyKey());
     if (earlier.isPresent()) {
@@ -59,7 +59,7 @@ public class ExpenseChangesBA {
 
   public ExpenseBE change(
       final UUID expenseId, final UUID carId, final String ownerId, final ExpenseDetailsDO wanted) {
-    cars.getForChange(carId, ownerId);
+    cars.getForChangeByOwner(carId, ownerId);
     day.check(wanted.spentOn());
     final ExpenseBE changed =
         access.update(expenseId, carId, wanted).orElseThrow(() -> notFound(expenseId));
@@ -68,7 +68,7 @@ public class ExpenseChangesBA {
   }
 
   public void delete(final UUID expenseId, final UUID carId, final String ownerId) {
-    cars.getForChange(carId, ownerId);
+    cars.getForChangeByOwner(carId, ownerId);
     if (!access.delete(expenseId, carId)) {
       throw notFound(expenseId);
     }

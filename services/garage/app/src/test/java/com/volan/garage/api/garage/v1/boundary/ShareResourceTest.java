@@ -277,9 +277,14 @@ class ShareResourceTest {
   }
 
   @Test
-  void aSharedCarIsStillClosedToWhoeverHasIt() {
-    takeOver(member("ben"), made("anna", car, "Ben").code()).statusCode(201);
+  void aSharedCarIsOpenFromTakingItOverUntilTheEnd() {
+    final Made made = made("anna", car, "Ben");
+    refusedAsNoCar(open(member("ben"), car));
 
+    takeOver(member("ben"), made.code()).statusCode(201);
+    open(member("ben"), car).statusCode(200).body("carId", is(car));
+
+    end(member("anna"), car, made.shareId()).statusCode(204);
     refusedAsNoCar(open(member("ben"), car));
   }
 

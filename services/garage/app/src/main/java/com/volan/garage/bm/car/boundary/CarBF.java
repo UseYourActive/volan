@@ -8,11 +8,18 @@ import com.volan.garage.bm.car.entity.CarBE;
 import com.volan.garage.bm.car.entity.CarDetailsDO;
 import com.volan.garage.bm.car.entity.CarPageDO;
 import com.volan.garage.bm.car.entity.CarRequestDO;
+import com.volan.garage.bm.car.entity.ReadableCarDO;
+import com.volan.garage.bm.car.entity.ReadableCarPageDO;
 import jakarta.enterprise.context.ApplicationScoped;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.IntStream;
 
-/** The only door to cars. */
+/**
+ * The only door to cars. Every question about one car is for its owner only, except {@link
+ * #getToRead} and {@link #open}, which also answer whoever the car is shared with, and {@link
+ * #lockForSharing}.
+ */
 @ApplicationScoped
 public class CarBF {
 
@@ -30,29 +37,47 @@ public class CarBF {
     return changes.add(request);
   }
 
-  public CarBE change(final UUID carId, final String ownerId, final CarDetailsDO details) {
-    return changes.change(carId, ownerId, details);
+  /**
+   * Only the owner changes it.
+   *
+   * @throws com.volan.commons.error.NotAllowedException when this person may only read it, as also
+   *     by {@link #archive} and {@link #restore}
+   */
+  public CarBE change(final UUID carId, final String personId, final CarDetailsDO details) {
+    return changes.change(carId, personId, details);
   }
 
-  /** With make and model as the lists have them now. */
-  public CarBE open(final UUID carId, final String ownerId) {
-    return make.listed(get(carId, ownerId));
+  /** Like {@link #getToRead}, with make and model as the lists have them now. */
+  public ReadableCarDO open(final UUID carId, final String personId) {
+    final ReadableCarDO saved = getToRead(carId, personId);
+    return new ReadableCarDO(make.listed(saved.car()), saved.right());
+  }
+
+  /**
+   * For features that show something of a car to everybody who may read it: its owner, and whoever
+   * it is shared with at this moment.
+   *
+   * @throws NotFoundException for everybody else
+   */
+  public ReadableCarDO getToRead(final UUID carId, final String personId) {
+    return access.findReadable(carId, personId).orElseThrow(() -> notFound(carId));
   }
 
   /**
    * For features that need the car and not what it is called: make and model are as they were
-   * saved, like in every method for other features, which spares looking into the lists.
+   * saved, like in every method for other features, which spares looking into the lists. For the
+   * owner only: whoever the car is shared with gets the same answer as a stranger.
    */
   public CarBE get(final UUID carId, final String ownerId) {
     return access.find(carId, ownerId).orElseThrow(() -> CarChangesBA.notFound(carId));
   }
 
-  public CarBE archive(final UUID carId, final String ownerId) {
-    return changes.archive(carId, ownerId);
+  public CarBE archive(final UUID carId, final String personId) {
+    return changes.archive(carId, personId);
   }
 
-  public void restore(final UUID carId, final String ownerId) {
-    changes.restore(carId, ownerId);
+  public void restore(final UUID carId, final String personId) {
+    changes.restore(carId, personId);
   }
 
   /**
@@ -64,6 +89,16 @@ public class CarBF {
    */
   public CarBE getForChange(final UUID carId, final String ownerId) {
     return changes.getForChange(carId, ownerId);
+  }
+
+  /**
+   * Like {@link #getForChange}, for changing something that whoever the car is shared with may
+   * read.
+   *
+   * @throws com.volan.commons.error.NotAllowedException when this person may only read the car
+   */
+  public CarBE getForChangeByOwner(final UUID carId, final String personId) {
+    return changes.getForChangeByOwner(carId, personId);
   }
 
   /**
@@ -89,18 +124,25 @@ public class CarBF {
   }
 
   /**
-   * With make and model as the lists have them now.
+   * The cars that this person may read, their own and the shared ones, newest first. With make and
+   * model as the lists have them now.
    *
    * @param archived only the archived ones, or only those in use
    */
-  public CarPageDO list(
-      final String ownerId, final boolean archived, final Long after, final int size) {
-    final CarPageDO saved = access.findPage(ownerId, archived, after, size);
-    return new CarPageDO(make.listed(saved.cars()), saved.nextAfter());
+  public ReadableCarPageDO list(
+      final String personId, final boolean archived, final Long after, final int size) {
+    final ReadableCarPageDO saved = access.findReadablePage(personId, archived, after, size);
+    final var listed = make.listed(saved.cars().stream().map(ReadableCarDO::car).toList());
+    final var cars =
+        IntStream.range(0, listed.size())
+            .mapToObj(i -> new ReadableCarDO(listed.get(i), saved.cars().get(i).right()))
+            .toList();
+    return new ReadableCarPageDO(cars, saved.nextAfter());
   }
 
   /**
-   * For features that look at all cars of a person at once. Newest first, without archived ones.
+   * For features that look at all cars of an owner at once. Newest first, without archived ones and
+   * without those that are shared with them.
    */
   public List<CarBE> listInUse(final String ownerId) {
     return access.findInUse(ownerId);

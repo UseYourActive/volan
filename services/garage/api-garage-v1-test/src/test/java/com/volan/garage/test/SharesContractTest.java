@@ -4,6 +4,8 @@ import static com.volan.garage.test.Cars.member;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.endsWith;
 
+import com.volan.garage.generated.contract.garage.v1.model.Car;
+import com.volan.garage.generated.contract.garage.v1.model.CarAccess;
 import com.volan.garage.generated.contract.garage.v1.model.NewShare;
 import com.volan.garage.generated.contract.garage.v1.model.Problem;
 import com.volan.garage.generated.contract.garage.v1.model.Share;
@@ -11,6 +13,7 @@ import com.volan.garage.generated.contract.garage.v1.model.ShareRight;
 import com.volan.garage.generated.contract.garage.v1.model.SharedCar;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
+import java.util.List;
 import java.util.UUID;
 import java.util.function.Supplier;
 import org.junit.jupiter.api.Tag;
@@ -62,6 +65,22 @@ class SharesContractTest {
     Shares.end(member(anna), car, waiting.getShareId()).then().statusCode(204);
     assertThat(Shares.of(anna, car)).isEmpty();
     assertProblem(Shares.leave(member(ben), car), 404, "CAR_NOT_FOUND");
+  }
+
+  @Test
+  void aSharedCarIsReadButNotChanged() {
+    Shares.takeOver(member(ben), Shares.added(anna, car, "Ben").getCode()).then().statusCode(201);
+
+    final Car shared = Cars.open(ben, car).then().statusCode(200).extract().as(Car.class);
+    assertThat(shared.getCarId()).isEqualTo(car);
+    assertThat(shared.getAccess()).isEqualTo(CarAccess.READ);
+    for (final String part : List.of("/papers", "/fills", "/expenses", "/costs")) {
+      member(ben).get(Cars.PATH + "/" + car + part).then().statusCode(200);
+    }
+    assertProblem(Cars.archive(ben, car), 403, "CAR_NOT_YOURS");
+
+    Shares.leave(member(ben), car).then().statusCode(204);
+    assertProblem(Cars.open(ben, car), 404, "CAR_NOT_FOUND");
   }
 
   @Test

@@ -6,6 +6,7 @@ import com.volan.commons.error.BusinessException;
 import com.volan.commons.error.ConflictException;
 import com.volan.commons.error.ErrorCode;
 import com.volan.commons.error.InvalidFieldException;
+import com.volan.commons.error.NotAllowedException;
 import com.volan.commons.error.NotFoundException;
 import com.volan.commons.error.SystemUnavailableException;
 import com.volan.commons.error.TooLargeException;
@@ -34,6 +35,7 @@ public class ExampleResource {
   public String fail(@QueryParam("with") final String with) {
     throw switch (with) {
       case "business" -> new BusinessException(Code.EXAMPLE, "refused");
+      case "notAllowed" -> new NotAllowedException(Code.EXAMPLE, "not yours");
       case "notFound" -> new NotFoundException(Code.EXAMPLE, "not there");
       case "conflict" -> new ConflictException(Code.EXAMPLE, "not now");
       case "field" -> new InvalidFieldException("size", "at most 5 today");

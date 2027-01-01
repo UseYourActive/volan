@@ -27,7 +27,7 @@ export function garage() {
   const remindersOf = reminders();
 
   function make(owner, said, createdAt = new Date().toISOString()) {
-    return { owner, car: { carId: randomUUID(), ...said, createdAt }, papers: [], fills: [], expenses: [] };
+    return { owner, car: { carId: randomUUID(), ...said, createdAt, access: 'OWNER' }, papers: [], fills: [], expenses: [] };
   }
 
   const inUseOf = (owner) => all.filter((c) => c.owner === owner && !c.car.archivedAt);
@@ -62,7 +62,7 @@ export function garage() {
       if (said && mine.car.archivedAt) return problem(409, 'CAR_ARCHIVED');
       const listed = said && fromLists(said, mine.car);
       if (listed?.refused) return problem(422, listed.refused);
-      if (said) mine.car = { carId: mine.car.carId, ...listed.said, createdAt: mine.car.createdAt };
+      if (said) mine.car = { carId: mine.car.carId, ...listed.said, createdAt: mine.car.createdAt, access: 'OWNER' };
       return ok(mine.car);
     }
     if (url.pathname === '/garage/v1/deadlines') {

@@ -18,7 +18,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
-/** The only door to fills. The door to cars says whose they are. */
+/** The only door to fills. The door to cars says who may read or change them. */
 @ApplicationScoped
 public class FillBF {
 
@@ -42,16 +42,16 @@ public class FillBF {
   }
 
   public FillPageDO list(
-      final UUID carId, final String ownerId, final FillPlaceDO after, final int size) {
-    return reading.page(cars.get(carId, ownerId).id(), after, size);
+      final UUID carId, final String personId, final FillPlaceDO after, final int size) {
+    return reading.page(cars.getToRead(carId, personId).car().id(), after, size);
   }
 
   /**
    * What the fills of a car cost from one day to another, both included, added up by the database.
    */
   public List<FillCostDO> costs(
-      final UUID carId, final String ownerId, final LocalDate from, final LocalDate to) {
-    return access.sumUp(cars.get(carId, ownerId).id(), from, to);
+      final UUID carId, final String personId, final LocalDate from, final LocalDate to) {
+    return access.sumUp(cars.getToRead(carId, personId).car().id(), from, to);
   }
 
   public MeasuredFillDO add(final FillRequestDO request) {

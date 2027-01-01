@@ -264,6 +264,37 @@ public class Database {
         ownerId);
   }
 
+  /** So many cars of this person and as many of somebody else that are shared with them, mixed. */
+  public void insertOwnAndSharedCars(final String personId, final int howManyOfEach) {
+    db.execute(
+        "INSERT INTO t_car (car_id, owner_id, idempotency_key, name, created_at)"
+            + " SELECT gen_random_uuid(), CASE i % 2 WHEN 0 THEN ? ELSE 'somebody-else' END,"
+            + " 'many-' || i, 'Made-up car', now() FROM generate_series(1, 2 * ?) i",
+        personId, howManyOfEach);
+    db.execute(
+        "INSERT INTO t_car_share (share_id, car_id, idempotency_key, name, share_right, code_hash,"
+            + " expires_at, person_id, taken_at) SELECT gen_random_uuid(), car_id, 'many', 'Ben',"
+            + " 'READ', car_id::text, now(), ?, now() FROM t_car WHERE owner_id = 'somebody-else'",
+        personId);
+  }
+
+  /**
+   * Every row about cars and what belongs to them, and every event, to see that nothing changed.
+   */
+  public Map<String, List<Map<String, Object>>> everything() {
+    return Map.of(
+        "cars", cars(),
+        "fills", fills(),
+        "imports", db.fetch("SELECT * FROM t_import ORDER BY import_id").intoMaps(),
+        "papers", papers(),
+        "payments", payments(),
+        "expenses", expenses(),
+        "attachments", attachments(),
+        "photos", photos(),
+        "shares", shares(),
+        "events", db.fetch("SELECT * FROM t_outbox ORDER BY position").intoMaps());
+  }
+
   /** What the service never does itself. */
   public void deleteCar(final UUID carId) {
     db.execute("DELETE FROM t_car WHERE car_id = ?", carId);

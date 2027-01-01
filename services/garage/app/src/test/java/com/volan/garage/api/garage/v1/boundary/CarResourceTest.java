@@ -12,6 +12,7 @@ import static com.volan.garage.testing.CarSteps.makeAndModel;
 import static com.volan.garage.testing.CarSteps.member;
 import static com.volan.garage.testing.CarSteps.open;
 import static com.volan.garage.testing.CarSteps.restore;
+import static com.volan.garage.testing.ShareSteps.shared;
 import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -29,6 +30,8 @@ import com.volan.commons.error.ConflictException;
 import com.volan.commons.error.NotFoundException;
 import com.volan.commons.test.TestIdentity;
 import com.volan.garage.bm.car.boundary.CarBF;
+import com.volan.garage.bm.car.entity.CarRight;
+import com.volan.garage.bm.car.entity.ReadableCarPageDO;
 import com.volan.garage.testing.Database;
 import com.volan.testdata.NewCar;
 import com.volan.testdata.TestData;
@@ -42,6 +45,7 @@ import jakarta.inject.Inject;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -50,6 +54,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
@@ -324,6 +329,7 @@ class CarResourceTest {
     final Map<String, Object> expected = new HashMap<>(FULL);
     expected.put("carId", car);
     expected.put("createdAt", before.get("createdAt"));
+    expected.put("access", "OWNER");
     assertThat(answer).isEqualTo(expected);
     assertThat(open(member("anna"), car).statusCode(200).extract().<Map<String, Object>>path("$"))
         .isEqualTo(expected);
@@ -349,7 +355,7 @@ class CarResourceTest {
     change(member("anna"), car, Map.of("name", "Old van", "make", "  ")).statusCode(200);
 
     assertThat(open(member("anna"), car).extract().<Map<String, Object>>path("$"))
-        .containsOnlyKeys("carId", "name", "createdAt");
+        .containsOnlyKeys("carId", "name", "createdAt", "access");
   }
 
   @Test
@@ -358,9 +364,9 @@ class CarResourceTest {
     database.insertCarFromBefore(car, "anna", "Trailer");
 
     assertThat(open(member("anna"), car).statusCode(200).extract().<Map<String, Object>>path("$"))
-        .containsOnlyKeys("carId", "name", "createdAt");
+        .containsOnlyKeys("carId", "name", "createdAt", "access");
     assertThat(list(member("anna")).extract().<Map<String, Object>>path("cars[0]"))
-        .containsOnlyKeys("carId", "name", "createdAt");
+        .containsOnlyKeys("carId", "name", "createdAt", "access");
   }
 
   @Test
@@ -686,6 +692,82 @@ class CarResourceTest {
     isRefusedByTheLists(van("make", "Audi", "model", "Golf"), "MODEL_NOT_OF_MAKE");
     isRefusedByTheLists(van("modelKey", "golf"), "MODEL_NOT_OF_MAKE");
     isRefusedByTheLists(van("model", "Golf"), "MODEL_NOT_OF_MAKE");
+  }
+
+  @Test
+  void theSharedCarsAreInTheListBetweenTheOwnOnes() {
+    final String first = addedCar("ben", "click-0001");
+    final String shared = addedCar("anna", "click-0001");
+    final String notShared = addedCar("anna", "click-0002");
+    final String last = addedCar("ben", "click-0002");
+    shared("anna", shared, "ben", "ADD");
+
+    list(member("ben"))
+        .body("cars.carId", contains(last, shared, first))
+        .body("cars.access", contains("OWNER", "ADD", "OWNER"))
+        .body("$", not(hasKey("nextAfter")));
+    assertThat(onPagesOfOne("ben")).containsExactly(last, shared, first);
+    list(member("anna"))
+        .body("cars.carId", contains(notShared, shared))
+        .body("cars.access", contains("OWNER", "OWNER"));
+  }
+
+  /** What each page of one car shows, until no other follows. */
+  private static List<String> onPagesOfOne(final String person) {
+    final List<String> shown = new ArrayList<>();
+    Number after = null;
+    do {
+      final JsonPath page =
+          member(person)
+              .get(CARS + "?size=1" + (after == null ? "" : "&after=" + after))
+              .then()
+              .statusCode(200)
+              .extract()
+              .jsonPath();
+      assertThat(page.getList("cars")).hasSize(1);
+      shown.add(page.getString("cars[0].carId"));
+      after = page.get("nextAfter");
+    } while (after != null && shown.size() < 10);
+    return shown;
+  }
+
+  @Test
+  void anArchivedSharedCarIsOnlyInTheArchivedList() {
+    final String car = addedCar("anna", "click-0001");
+    shared("anna", car, "ben", "READ");
+    archive(member("anna"), car).statusCode(200);
+
+    list(member("ben")).body("cars", empty());
+    listArchived(member("ben"))
+        .body("cars.carId", contains(car))
+        .body("cars.access", contains("READ"));
+    // It is not said that it is archived: they may not change it anyway
+    change(member("ben"), car, FULL).statusCode(403).body("code", is("CAR_NOT_YOURS"));
+
+    restore(member("anna"), car).statusCode(204);
+
+    list(member("ben")).body("cars.carId", contains(car));
+    listArchived(member("ben")).body("cars", empty());
+  }
+
+  @Test
+  void aHundredCarsOfWhichHalfAreSharedNeedOneQuery() {
+    database.insertOwnAndSharedCars("ben", 50);
+
+    final var found = new AtomicReference<ReadableCarPageDO>();
+    final var work = database.watch(() -> found.set(cars.list("ben", false, null, 100)));
+
+    assertThat(work.queries()).isEqualTo(1);
+    assertThat(found.get().cars())
+        .hasSize(100)
+        .filteredOn(car -> car.right() == CarRight.READ)
+        .hasSize(50);
+    // With the answer comes one query for the ids of the pictures, as for a page of own cars
+    final var answer =
+        database.watch(
+            () -> member("ben").get(CARS + "?size=100").then().body("cars", hasSize(100)));
+    assertThat(answer.statements()).filteredOn(sql -> sql.contains("t_car_photo")).hasSize(1);
+    assertThat(answer.queries()).isEqualTo(2);
   }
 
   /** By adding and by changing. */

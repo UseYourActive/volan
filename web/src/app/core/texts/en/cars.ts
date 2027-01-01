@@ -74,6 +74,7 @@ export const texts = {
 export const codes = {
   CAR_ARCHIVED: 'This car is archived. Bring it back to change it.',
   CAR_NOT_FOUND: 'This car does not exist.',
+  CAR_NOT_YOURS: 'Only the owner of the car can change this.',
   MAKE_NOT_IN_LIST: 'This make is not in the list. Choose one from the list, or leave make and model empty.',
   MODEL_NOT_OF_MAKE: 'This model is not in the list of its make. Choose one from the list, or leave the model empty.',
 };

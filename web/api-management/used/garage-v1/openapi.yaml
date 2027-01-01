@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: Garage
   version: 1.0.0
-  description: The cars of a person with a picture of each, their fills, papers, expenses, the photos and PDFs of them, and what they cost, taking over many fills at once, what ends next over all cars, the reminders of it, the phones that hear about them, sharing a car with another member by a code that works once, the makes and models a car can have, what the law says about a new paper, and how parking is paid by message. Every operation needs the role member and shows only what belongs to the caller, also when a car is shared with them; the makes, models, insurers and parking zones are the same for everybody.
+  description: The cars of a person with a picture of each, their fills, papers, expenses, the photos and PDFs of them, and what they cost, taking over many fills at once, what ends next over all cars, the reminders of it, the phones that hear about them, sharing a car with another member by a code that works once, the makes and models a car can have, what the law says about a new paper, and how parking is paid by message. Every operation needs the role member and shows only what belongs to the caller; a car that is shared with them they can read too, with its papers, fills, expenses and costs, and nothing else of it. The makes, models, insurers and parking zones are the same for everybody.
 tags:
   - name: Cars
   - name: CarPhotos
@@ -28,7 +28,7 @@ paths:
     get:
       tags: [Cars]
       operationId: listCars
-      summary: The cars of the caller, newest first
+      summary: The cars of the caller and those shared with them, newest first
       description: Either those in use or the archived ones, never both
       parameters:
         - name: archived
@@ -92,7 +92,7 @@ paths:
     get:
       tags: [Cars]
       operationId: getCar
-      summary: One car of the caller
+      summary: One car of the caller, or one that is shared with them
       responses:
         '200':
           description: The car
@@ -124,7 +124,7 @@ paths:
               schema: { $ref: '#/components/schemas/Car' }
         '400': { $ref: '#/components/responses/Problem' }
         '401': { $ref: '#/components/responses/Problem' }
-        '403': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/NotYourCar' }
         '404': { $ref: '#/components/responses/NoCar' }
         '409':
           description: CAR_ARCHIVED. The car is archived and stays as it is
@@ -151,7 +151,7 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Car' }
         '401': { $ref: '#/components/responses/Problem' }
-        '403': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/NotYourCar' }
         '404': { $ref: '#/components/responses/NoCar' }
         '503': { $ref: '#/components/responses/Problem' }
     delete:
@@ -163,7 +163,7 @@ paths:
         '204':
           description: The car is in use, also when it was not archived
         '401': { $ref: '#/components/responses/Problem' }
-        '403': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/NotYourCar' }
         '404': { $ref: '#/components/responses/NoCar' }
         '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/cars/{carId}/photo:
@@ -307,7 +307,7 @@ paths:
               schema: { $ref: '#/components/schemas/Fill' }
         '400': { $ref: '#/components/responses/Problem' }
         '401': { $ref: '#/components/responses/Problem' }
-        '403': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/NotYourCar' }
         '404': { $ref: '#/components/responses/NoCar' }
         '409':
           description: CAR_ARCHIVED or IDEMPOTENCY_KEY_REUSED
@@ -344,7 +344,7 @@ paths:
               schema: { $ref: '#/components/schemas/Fill' }
         '400': { $ref: '#/components/responses/Problem' }
         '401': { $ref: '#/components/responses/Problem' }
-        '403': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/NotYourCar' }
         '404': { $ref: '#/components/responses/NoFill' }
         '409': { $ref: '#/components/responses/ArchivedCar' }
         '422': { $ref: '#/components/responses/FillRefused' }
@@ -358,7 +358,7 @@ paths:
         '204':
           description: The fill is deleted
         '401': { $ref: '#/components/responses/Problem' }
-        '403': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/NotYourCar' }
         '404': { $ref: '#/components/responses/NoFill' }
         '409': { $ref: '#/components/responses/ArchivedCar' }
         '503': { $ref: '#/components/responses/Problem' }
@@ -488,7 +488,7 @@ paths:
               schema: { $ref: '#/components/schemas/Paper' }
         '400': { $ref: '#/components/responses/Problem' }
         '401': { $ref: '#/components/responses/Problem' }
-        '403': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/NotYourCar' }
         '404': { $ref: '#/components/responses/NoCar' }
         '409':
           description: CAR_ARCHIVED or IDEMPOTENCY_KEY_REUSED
@@ -525,7 +525,7 @@ paths:
               schema: { $ref: '#/components/schemas/Paper' }
         '400': { $ref: '#/components/responses/Problem' }
         '401': { $ref: '#/components/responses/Problem' }
-        '403': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/NotYourCar' }
         '404': { $ref: '#/components/responses/NoPaper' }
         '409': { $ref: '#/components/responses/ArchivedCar' }
         '422': { $ref: '#/components/responses/PaperRefused' }
@@ -539,7 +539,7 @@ paths:
         '204':
           description: The paper is deleted
         '401': { $ref: '#/components/responses/Problem' }
-        '403': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/NotYourCar' }
         '404': { $ref: '#/components/responses/NoPaper' }
         '409': { $ref: '#/components/responses/ArchivedCar' }
         '503': { $ref: '#/components/responses/Problem' }
@@ -577,11 +577,11 @@ paths:
               schema: { $ref: '#/components/schemas/Paper' }
         '400': { $ref: '#/components/responses/Problem' }
         '401': { $ref: '#/components/responses/Problem' }
-        '403': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/NotYourCar' }
         '404':
           description: >-
-            CAR_NOT_FOUND or PAPER_NOT_FOUND when there is no such car or no such paper of this car, or it belongs to
-            somebody else; the answer does not tell which. PAYMENT_NOT_FOUND when no part of the paper is due on this day
+            CAR_NOT_FOUND or PAPER_NOT_FOUND when there is no such car or no such paper of this car, or the caller may
+            not read the car; the answer does not tell which. PAYMENT_NOT_FOUND when no part of the paper is due on this day
           content:
             application/problem+json:
               schema: { $ref: '#/components/schemas/Problem' }
@@ -652,7 +652,7 @@ paths:
         The days on which a current paper ends or a part has to be paid, the soonest first, so those that have passed are
         on top. A part that is not paid is in it also when its paper is history. A tax with payments is in it only with
         those that are not paid, so not at all when all are. For each car also the kinds of which it has no paper.
-        Archived cars are not in it.
+        Archived cars are not in it, nor are those that somebody shares with the caller.
       responses:
         '200':
           description: The deadlines and the cars; without any the lists are empty
@@ -782,7 +782,7 @@ paths:
               schema: { $ref: '#/components/schemas/Expense' }
         '400': { $ref: '#/components/responses/Problem' }
         '401': { $ref: '#/components/responses/Problem' }
-        '403': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/NotYourCar' }
         '404': { $ref: '#/components/responses/NoCar' }
         '409':
           description: CAR_ARCHIVED or IDEMPOTENCY_KEY_REUSED
@@ -818,7 +818,7 @@ paths:
               schema: { $ref: '#/components/schemas/Expense' }
         '400': { $ref: '#/components/responses/Problem' }
         '401': { $ref: '#/components/responses/Problem' }
-        '403': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/NotYourCar' }
         '404': { $ref: '#/components/responses/NoExpense' }
         '409': { $ref: '#/components/responses/ArchivedCar' }
         '503': { $ref: '#/components/responses/Problem' }
@@ -830,7 +830,7 @@ paths:
         '204':
           description: The expense is deleted
         '401': { $ref: '#/components/responses/Problem' }
-        '403': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/NotYourCar' }
         '404': { $ref: '#/components/responses/NoExpense' }
         '409': { $ref: '#/components/responses/ArchivedCar' }
         '503': { $ref: '#/components/responses/Problem' }
@@ -1233,8 +1233,8 @@ paths:
       operationId: takeOverCar
       summary: Get the car of another member with a code from its owner
       description: >-
-        Also an archived car. So far only the owner sees that the caller has it: no other operation shows a shared car
-        to the caller yet.
+        Also an archived car. From now on the caller reads the car, its papers, fills, expenses and costs; the rest of it
+        stays with the owner.
       requestBody:
         required: true
         content:
@@ -1347,7 +1347,14 @@ components:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
     NoCar:
-      description: CAR_NOT_FOUND. There is no such car, or it belongs to somebody else; the answer does not tell which
+      description: CAR_NOT_FOUND. There is no such car, or this is not open to the caller; the answer does not tell which
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    NotYourCar:
+      description: >-
+        CAR_NOT_YOURS when the car is shared with the caller, who may read this but not change it. NOT_ALLOWED when the
+        caller does not have the role member
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
@@ -1359,7 +1366,7 @@ components:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
     NoFill:
-      description: CAR_NOT_FOUND or FILL_NOT_FOUND. There is no such car or no such fill of this car, or it belongs to somebody else; the answer does not tell which
+      description: CAR_NOT_FOUND or FILL_NOT_FOUND. There is no such car or no such fill of this car, or the caller may not read the car; the answer does not tell which
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
@@ -1376,7 +1383,7 @@ components:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
     NoPaper:
-      description: CAR_NOT_FOUND or PAPER_NOT_FOUND. There is no such car or no such paper of this car, or it belongs to somebody else; the answer does not tell which
+      description: CAR_NOT_FOUND or PAPER_NOT_FOUND. There is no such car or no such paper of this car, or the caller may not read the car; the answer does not tell which
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
@@ -1390,7 +1397,7 @@ components:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
     NoExpense:
-      description: CAR_NOT_FOUND or EXPENSE_NOT_FOUND. There is no such car or no such expense of this car, or it belongs to somebody else; the answer does not tell which
+      description: CAR_NOT_FOUND or EXPENSE_NOT_FOUND. There is no such car or no such expense of this car, or the caller may not read the car; the answer does not tell which
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
@@ -1552,7 +1559,16 @@ components:
         fuel: { $ref: '#/components/schemas/Fuel' }
         createdAt: { type: string, format: date-time }
         archivedAt: { type: string, format: date-time, description: Absent while the car is in use }
-        photoId: { type: string, format: uuid, description: 'Absent when the car has no picture. Each stored picture has a new one, so the same photoId means the same picture' }
+        photoId: { type: string, format: uuid, description: 'Absent when the car has no picture. Each stored picture has a new one, so the same photoId means the same picture. A shared car has it too, but so far only the owner gets the picture' }
+        access: { $ref: '#/components/schemas/CarAccess' }
+    CarAccess:
+      type: string
+      description: >-
+        What the caller may do with the car. OWNER everything. READ and ADD are for a car that is shared with them: they
+        read it, its papers, fills, expenses and costs. ADD is to let them note fills and expenses too, but until that is
+        built it opens no more than READ. Every answer about a car has it; it is not required, so that a client still
+        reads the answers of the version of the service before it
+      enum: [OWNER, ADD, READ]
     CarPhoto:
       type: object
       required: [photoId]
@@ -2180,7 +2196,7 @@ components:
           format: int64
     ShareRight:
       type: string
-      description: READ only looks, ADD may also note fills and expenses. Saved and shown, but no operation asks for it yet
+      description: READ only looks, ADD is to note fills and expenses too. Until that is built, both open the same
       enum: [READ, ADD]
     ShareDetails:
       type: object

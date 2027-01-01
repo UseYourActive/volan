@@ -14,7 +14,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
-/** The only door to expenses. The door to cars says whose they are. */
+/** The only door to expenses. The door to cars says who may read or change them. */
 @ApplicationScoped
 public class ExpenseBF {
 
@@ -33,11 +33,11 @@ public class ExpenseBF {
    */
   public ExpensePageDO list(
       final UUID carId,
-      final String ownerId,
+      final String personId,
       final boolean history,
       final ExpensePlaceDO after,
       final int size) {
-    return access.findPage(cars.get(carId, ownerId).id(), history, after, size);
+    return access.findPage(cars.getToRead(carId, personId).car().id(), history, after, size);
   }
 
   /**
@@ -45,8 +45,8 @@ public class ExpenseBF {
    * database.
    */
   public List<ExpenseCostDO> costs(
-      final UUID carId, final String ownerId, final LocalDate from, final LocalDate to) {
-    return access.sumUp(cars.get(carId, ownerId).id(), from, to);
+      final UUID carId, final String personId, final LocalDate from, final LocalDate to) {
+    return access.sumUp(cars.getToRead(carId, personId).car().id(), from, to);
   }
 
   public ExpenseBE add(final ExpenseRequestDO request) {

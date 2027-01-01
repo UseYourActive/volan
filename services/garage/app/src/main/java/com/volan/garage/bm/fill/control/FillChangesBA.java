@@ -17,9 +17,9 @@ import java.util.UUID;
 import org.jboss.logging.Logger;
 
 /**
- * Every change of a fill, each in one transaction. It begins with {@link CarBF#getForChange}, which
- * lets changes of the same car wait for each other: so the kilometres still fit when they are
- * written, and a look for the key is enough.
+ * Every change of a fill, each in one transaction. It begins with {@link
+ * CarBF#getForChangeByOwner}, which lets changes of the same car wait for each other: so the
+ * kilometres still fit when they are written, and a look for the key is enough.
  */
 @ApplicationScoped
 @Transactional
@@ -46,7 +46,7 @@ public class FillChangesBA {
   /** A repeated click gets the first fill. */
   public MeasuredFillDO add(final FillRequestDO request) {
     day.check(request.details().filledOn());
-    final CarBE car = cars.getForChange(request.carId(), request.ownerId());
+    final CarBE car = cars.getForChangeByOwner(request.carId(), request.ownerId());
     final Optional<FillBE> earlier = access.findByKey(car.id(), request.idempotencyKey());
     if (earlier.isPresent()) {
       return repeated(request, earlier.get());
@@ -69,7 +69,7 @@ public class FillChangesBA {
   public MeasuredFillDO change(
       final UUID fillId, final UUID carId, final String ownerId, final FillDetailsDO wanted) {
     day.check(wanted.filledOn());
-    final CarBE car = cars.getForChange(carId, ownerId);
+    final CarBE car = cars.getForChangeByOwner(carId, ownerId);
     access.find(fillId, carId).orElseThrow(() -> notFound(fillId));
     access.update(fillId, carId, fitting(car, wanted, fillId));
     LOG.infof("Fill %s of car %s was changed", fillId, carId);
@@ -77,7 +77,7 @@ public class FillChangesBA {
   }
 
   public void delete(final UUID fillId, final UUID carId, final String ownerId) {
-    cars.getForChange(carId, ownerId);
+    cars.getForChangeByOwner(carId, ownerId);
     if (!access.delete(fillId, carId)) {
       throw notFound(fillId);
     }
