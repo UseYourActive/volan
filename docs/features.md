@@ -1,5 +1,5 @@
 ---
-checked: 2026-12-31
+checked: 2027-01-01
 ---
 # What Volan can do
 
@@ -20,7 +20,7 @@ Everything on one page: what works today, what is being built, and what comes la
 | **Menu** | At the left of a wide window and at the bottom of a phone, in [the new look](design/README.md): the pages, the language and signing out |
 | **Everywhere** | English and Bulgarian, light and dark, phone and computer, and an icon on the home screen of a phone |
 
-**The Android app** can be [installed](how-to/install-the-app.md), but version 0.1.0 shows only its name. The next one signs in with Google and [shows what ends next over all cars](use-cases/see-what-ends-next-in-the-app.md), the cars, and the page of each car, also without a connection. Adding and changing something still needs the browser.
+**The Android app** can be [installed](how-to/install-the-app.md) from a release. From version 0.2.0 on it signs in with Google and shows [what ends next over all cars](use-cases/see-what-ends-next-in-the-app.md), the cars, and the page of each car, also without a connection: then it shows what it read last. Adding and changing something still needs the browser. The app of a release connects only to an address with `https`; for the Volan on your own computer, [use the test build](how-to/try-the-app-with-the-laptop.md).
 
 ## Being built
 

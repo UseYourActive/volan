@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 /** Folders in the order of the menu. One without documents is left out. */
 const PARTS = [
-  ['architecture', 'How it is built'], ['use-cases', 'What people do with it'], ['specifications', 'What exactly it does'], ['how-to', 'How to do it'],
+  ['business', 'Why it is worth it'], ['architecture', 'How it is built'], ['use-cases', 'What people do with it'], ['specifications', 'What exactly it does'], ['how-to', 'How to do it'],
   ['decisions', 'Why it is so'], ['quality', 'How good it must be'], ['changes', 'What is being changed'], ['debt', 'What is not right yet'],
   ['faults', 'What broke, and why'], ['knowledge', 'What everybody forgets'],
 ];

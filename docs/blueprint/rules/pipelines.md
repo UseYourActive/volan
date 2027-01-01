@@ -20,7 +20,7 @@
 | Tool | Finds | Runs | Then |
 | --- | --- | --- | --- |
 | Dependabot | New versions, known holes | weekly | pull request, see [Updates](#updates) |
-| Dependency review | A new library with a hole or a wrong licence | pull request | blocks |
+| Dependency review | A new library with a hole | pull request | blocks |
 | CodeQL | Security faults in code | pull request, weekly | ticket |
 | SonarQube | Bugs, copies, untested code | pull request, `main` | ticket |
 | Trivy | Holes in images and libraries, unsafe settings, keys in files | pull request, images also weekly | blocks; weekly: ticket |

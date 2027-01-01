@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="definitions" targetNamespace="https://example.com/processes">
+<bpmn:collaboration id="C"><bpmn:participant id="Pool" name="Cancel an order" processRef="Process"/></bpmn:collaboration>
+<bpmn:process id="Process" isExecutable="false">
+<bpmn:laneSet id="Lanes">
+<bpmn:lane id="Lane_Customer" name="Customer"><bpmn:flowNodeRef>s</bpmn:flowNodeRef><bpmn:flowNodeRef>a</bpmn:flowNodeRef><bpmn:flowNodeRef>r</bpmn:flowNodeRef><bpmn:flowNodeRef>e</bpmn:flowNodeRef></bpmn:lane>
+<bpmn:lane id="Lane_Shop" name="Shop"><bpmn:flowNodeRef>q</bpmn:flowNodeRef><bpmn:flowNodeRef>f</bpmn:flowNodeRef><bpmn:flowNodeRef>m</bpmn:flowNodeRef></bpmn:lane>
+<bpmn:lane id="Lane_Bank" name="Bank"><bpmn:flowNodeRef>b</bpmn:flowNodeRef></bpmn:lane>
+</bpmn:laneSet>
+<bpmn:startEvent id="s" name="Changed their mind"><bpmn:outgoing>F_s_a</bpmn:outgoing></bpmn:startEvent>
+<bpmn:task id="a" name="Asks to cancel"><bpmn:incoming>F_s_a</bpmn:incoming><bpmn:outgoing>F_a_q</bpmn:outgoing></bpmn:task>
+<bpmn:exclusiveGateway id="q" name="Shipped already?"><bpmn:incoming>F_a_q</bpmn:incoming><bpmn:outgoing>F_q_r</bpmn:outgoing><bpmn:outgoing>F_q_f</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:task id="r" name="Sends the parcel back"><bpmn:incoming>F_q_r</bpmn:incoming><bpmn:outgoing>F_r_f</bpmn:outgoing></bpmn:task>
+<bpmn:task id="f" name="Asks for the refund"><bpmn:incoming>F_q_f</bpmn:incoming><bpmn:incoming>F_r_f</bpmn:incoming><bpmn:outgoing>F_f_b</bpmn:outgoing></bpmn:task>
+<bpmn:task id="b" name="Pays the money back"><bpmn:incoming>F_f_b</bpmn:incoming><bpmn:outgoing>F_b_m</bpmn:outgoing></bpmn:task>
+<bpmn:task id="m" name="Confirms with the amount"><bpmn:incoming>F_b_m</bpmn:incoming><bpmn:outgoing>F_m_e</bpmn:outgoing></bpmn:task>
+<bpmn:endEvent id="e" name="Money is back"><bpmn:incoming>F_m_e</bpmn:incoming></bpmn:endEvent>
+<bpmn:sequenceFlow id="F_s_a" sourceRef="s" targetRef="a"/>
+<bpmn:sequenceFlow id="F_a_q" sourceRef="a" targetRef="q"/>
+<bpmn:sequenceFlow id="F_q_r" name="Yes" sourceRef="q" targetRef="r"/>
+<bpmn:sequenceFlow id="F_q_f" name="No" sourceRef="q" targetRef="f"/>
+<bpmn:sequenceFlow id="F_r_f" sourceRef="r" targetRef="f"/>
+<bpmn:sequenceFlow id="F_f_b" sourceRef="f" targetRef="b"/>
+<bpmn:sequenceFlow id="F_b_m" sourceRef="b" targetRef="m"/>
+<bpmn:sequenceFlow id="F_m_e" sourceRef="m" targetRef="e"/>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="D"><bpmndi:BPMNPlane id="Plane" bpmnElement="C">
+<bpmndi:BPMNShape id="Pool_a_di" bpmnElement="Pool" isHorizontal="true"><dc:Bounds x="100" y="90" width="1330" height="330"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Lane_Customer_di" bpmnElement="Lane_Customer" isHorizontal="true"><dc:Bounds x="130" y="90" width="1300" height="110"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Lane_Shop_di" bpmnElement="Lane_Shop" isHorizontal="true"><dc:Bounds x="130" y="200" width="1300" height="110"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Lane_Bank_di" bpmnElement="Lane_Bank" isHorizontal="true"><dc:Bounds x="130" y="310" width="1300" height="110"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="s_a_di" bpmnElement="s"><dc:Bounds x="277" y="127" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="245" y="168" width="100" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="a_a_di" bpmnElement="a"><dc:Bounds x="393" y="111" width="104" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="q_a_di" bpmnElement="q" isMarkerVisible="true"><dc:Bounds x="570" y="230" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="545" y="285" width="100" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="r_a_di" bpmnElement="r"><dc:Bounds x="693" y="111" width="104" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="f_a_di" bpmnElement="f"><dc:Bounds x="843" y="221" width="104" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="b_a_di" bpmnElement="b"><dc:Bounds x="993" y="331" width="104" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="m_a_di" bpmnElement="m"><dc:Bounds x="1143" y="221" width="104" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="e_a_di" bpmnElement="e"><dc:Bounds x="1327" y="127" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1295" y="168" width="100" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="F_s_a_a_di" bpmnElement="F_s_a"><di:waypoint x="313" y="145"/><di:waypoint x="393" y="145"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_a_q_a_di" bpmnElement="F_a_q"><di:waypoint x="497" y="145"/><di:waypoint x="550" y="145"/><di:waypoint x="550" y="255"/><di:waypoint x="570" y="255"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_q_r_a_di" bpmnElement="F_q_r"><di:waypoint x="595" y="230"/><di:waypoint x="595" y="145"/><di:waypoint x="693" y="145"/><bpmndi:BPMNLabel><dc:Bounds x="600" y="212" width="23" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_q_f_a_di" bpmnElement="F_q_f"><di:waypoint x="620" y="255"/><di:waypoint x="843" y="255"/><bpmndi:BPMNLabel><dc:Bounds x="625" y="237" width="16" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_r_f_a_di" bpmnElement="F_r_f"><di:waypoint x="797" y="145"/><di:waypoint x="823" y="145"/><di:waypoint x="823" y="255"/><di:waypoint x="843" y="255"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_f_b_a_di" bpmnElement="F_f_b"><di:waypoint x="947" y="255"/><di:waypoint x="973" y="255"/><di:waypoint x="973" y="365"/><di:waypoint x="993" y="365"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_b_m_a_di" bpmnElement="F_b_m"><di:waypoint x="1097" y="365"/><di:waypoint x="1123" y="365"/><di:waypoint x="1123" y="255"/><di:waypoint x="1143" y="255"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_m_e_a_di" bpmnElement="F_m_e"><di:waypoint x="1247" y="255"/><di:waypoint x="1277" y="255"/><di:waypoint x="1277" y="145"/><di:waypoint x="1327" y="145"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>
