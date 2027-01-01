@@ -1,0 +1,36 @@
+{
+  "role": "security-reviewer",
+  "repo": "ai-friendly-blueprint",
+  "issue": null,
+  "pr": 14,
+  "reason": "review-needed",
+  "mode": "review",
+  "runId": 53081701468,
+  "attempt": 1,
+  "key": "plan",
+  "startedAt": "2027-01-01T03:23:01.000Z",
+  "finishedAt": "2027-01-01T03:24:03.024Z",
+  "durationMs": 62024,
+  "turns": 13,
+  "modelMs": 41661,
+  "tokens": {
+    "input": 10,
+    "output": 4253,
+    "cacheRead": 189507,
+    "cacheWrite": 65775,
+    "total": 259545
+  },
+  "costUsd": 0.6493897,
+  "model": "claude-opus-5-6",
+  "phasesMs": {
+    "preparation": 6000,
+    "reading": 7631,
+    "changing": 0,
+    "checking": 6873,
+    "handingIn": 7956
+  },
+  "failedCommands": 0,
+  "repeatedCommands": 0,
+  "timelineEstimated": false,
+  "result": "approved"
+}
