@@ -1,16 +1,16 @@
 {
-  "at": "2027-01-01T04:53:13.940Z",
+  "at": "2027-01-01T04:55:02.300Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 46,
       "title": "Reminders before a paper ends",
-      "kind": "running",
-      "reason": "running: architect",
+      "kind": "next",
+      "reason": "next: domain-specialist starts to start",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"architect\",null]",
-      "since": "2027-01-01T04:51:50.248Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"domain-specialist\",\"run\"]",
+      "since": "2027-01-01T04:55:02.300Z"
     },
     {
       "repo": "volan",
@@ -712,11 +712,11 @@
       "repo": "volan",
       "issue": 472,
       "title": "The documents say what the app of release 0.2.0 does, and that it needs https",
-      "kind": "pr",
-      "reason": "PR #514 waits for its checks",
+      "kind": "next",
+      "reason": "next: examiner starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,514,null,null,null,null,null]",
-      "since": "2027-01-01T04:53:13.940Z"
+      "state": "[\"next\",null,null,514,null,null,null,\"examiner\",\"run\"]",
+      "since": "2027-01-01T04:55:02.300Z"
     },
     {
       "repo": "volan",
@@ -752,11 +752,11 @@
       "repo": "volan",
       "issue": 499,
       "title": "The update to blueprint 0.14.0 fails its checks",
-      "kind": "running",
-      "reason": "running: backend-developer",
+      "kind": "pr",
+      "reason": "PR #515 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T04:51:50.248Z"
+      "state": "[\"pr\",\"checks\",null,515,null,null,null,null,null]",
+      "since": "2027-01-01T04:55:02.300Z"
     },
     {
       "repo": "volan",
@@ -764,7 +764,9 @@
       "title": "A pull request with an old copy of a contract is refused",
       "kind": "running",
       "reason": "running: platform-engineer",
-      "also": [],
+      "also": [
+        "PR #516 is being changed"
+      ],
       "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
       "since": "2027-01-01T04:52:31.735Z"
     },
