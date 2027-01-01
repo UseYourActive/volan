@@ -3,6 +3,15 @@ import type * as en from '../en/papers';
 
 export const texts: Same<typeof en.texts> = {
   paperKinds: { INSURANCE: 'Застраховка', INSPECTION: 'Технически преглед', VIGNETTE: 'Винетка', TAX: 'Данък' },
+  vignetteSorts: {
+    DAY: 'Ден',
+    WEEKEND: 'Уикенд',
+    WEEK: 'Седмица',
+    MONTH: 'Месец',
+    QUARTER: 'Тримесечие',
+    YEAR: 'Година',
+  },
+  inspectionResults: { PASSED: 'Минал', FAILED: 'Не е минал', NOT_YET_INSPECTED: 'Нова кола, още без преглед' },
   papers: {
     title: 'Документи',
     loading: 'Документите се зареждат',
@@ -37,12 +46,18 @@ export const texts: Same<typeof en.texts> = {
   },
   newPaper: {
     title: 'Добави документ',
-    renew: 'Поднови документ',
+    choose: 'Изберете вида на документа.',
     add: 'Добави документа',
     adding: 'Документът се добавя',
   },
   editPaper: {
     title: 'Промени документ',
+    titles: {
+      INSURANCE: 'Промени застраховката',
+      INSPECTION: 'Промени прегледа',
+      VIGNETTE: 'Промени винетката',
+      TAX: 'Промени данъка',
+    },
     loading: 'Документът се зарежда',
     save: 'Запази промените',
     saving: 'Промените се запазват',
@@ -54,11 +69,11 @@ export const texts: Same<typeof en.texts> = {
   },
   paperForm: {
     kind: 'Вид',
-    kindMissing: 'Изберете вида на документа.',
+    more: 'Още',
     first: 'Първи ден',
     firstMissing: 'Изберете първия ден.',
     last: 'Последен ден',
-    lastHint: 'За данък: последният ден за плащане',
+    lastHint: 'Последният ден за плащане',
     lastMissing: 'Изберете последния ден.',
     lastTooEarly: (first) => `Изберете ${first} или по-късен ден.`,
     yearWrong: 'Напишете година от 1900 до 9999.',
@@ -68,6 +83,27 @@ export const texts: Same<typeof en.texts> = {
     note: 'Бележка',
     noteHint: 'Например къде е купен',
     noteTooLong: 'Напишете най-много 200 знака.',
+    sort: 'Срок',
+    sortMissing: 'Изберете за колко време е винетката.',
+    hour: 'Час',
+    hourHint: 'Празно: от полунощ',
+    weekend: (friday) => `Уикенд винетката започва в петък: тази на ${friday}`,
+    vignetteNotProposed:
+      'Последният ден и цената не можаха да се изчислят. Напишете ги както са на винетката и проверете първия ден.',
+    result: 'Резултат',
+    resultMissing: 'Изберете резултата от прегледа.',
+    inspected: 'Ден на прегледа',
+    registered: 'Първа регистрация на',
+    dayMissing: 'Изберете деня.',
+    next: 'Следващ преглед до',
+    nextMissing: 'Изберете до кога е следващият преглед.',
+    nextHint: 'Важи денят от протокола за прегледа.',
+    nextHintWithoutYear: 'Добавете годината на колата и предложението ще е по-добро.',
+    nextHintNewCar: 'Първият преглед е до три години след първата регистрация.',
+    inspectionNotProposed: 'Денят на следващия преглед не можа да се изчисли. Напишете го сами.',
+    station: 'Пункт',
+    stationHint: 'Къде е направен прегледът',
+    stationTooLong: 'Напишете най-много 80 знака.',
   },
 };
 

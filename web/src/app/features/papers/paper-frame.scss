@@ -1,0 +1,29 @@
+:host,
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+:host {
+  max-width: var(--reading);
+}
+
+summary {
+  box-sizing: border-box;
+  width: fit-content;
+  min-height: var(--touch);
+  padding: var(--space-1) 0;
+  line-height: var(--space-3);
+  cursor: pointer;
+}
+
+/* The name of a field stands on its border, so it needs a little room above */
+.fields {
+  padding-top: var(--space-1);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}

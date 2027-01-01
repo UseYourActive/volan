@@ -1,0 +1,25 @@
+.pair {
+  display: grid;
+  align-items: start; /* or one field grows with the hint of the other */
+  gap: var(--space-2);
+}
+
+/* On a phone they are below each other: a date does not fit into half of its width */
+@media (width >= 600px) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+p {
+  margin: 0;
+}
+
+/* Nothing to say takes no room, and a reader still knows the place where something will be said */
+.empty {
+  position: absolute;
+}
+
+.failed {
+  color: var(--mat-sys-error);
+}

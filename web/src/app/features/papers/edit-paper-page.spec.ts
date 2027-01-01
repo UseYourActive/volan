@@ -24,10 +24,7 @@ describe('EditPaperPage', () => {
     fixture.autoDetectChanges();
     if (answered) await settled(fixture);
     const page = fixture.nativeElement as HTMLElement;
-    const values = () => [
-      page.querySelector('mat-select')?.textContent.trim(),
-      ...[...page.querySelectorAll<HTMLInputElement>('input, textarea')].map((field) => field.value),
-    ];
+    const values = () => [...page.querySelectorAll<HTMLInputElement>('input, textarea')].map((field) => field.value);
     const type = (at: number, text: string) => {
       const field = page.querySelectorAll<HTMLInputElement>('input, textarea')[at];
       if (!field) throw new Error('the field is missing');
@@ -55,8 +52,8 @@ describe('EditPaperPage', () => {
     const known = paper({ priceCents: 25000, note: 'Paid in two parts' });
     const asked = server(list(paper({ paperId: OTHER, kind: 'TAX' }), known), json(known));
     const { page, navigate, values, type, save } = await show();
-    expect(page.querySelector('h1')?.textContent).toBe('Change a paper');
-    expect(values()).toEqual(['Insurance', '2026-04-01', '2027-03-31', '250.00', 'Paid in two parts']);
+    expect(page.querySelector('h1')?.textContent).toBe('Change the insurance');
+    expect(values()).toEqual(['2026-04-01', '2027-03-31', '250.00', 'Paid in two parts']);
     type(2, '');
     await save();
     expect(asked[1]?.method).toBe('PUT');
@@ -70,11 +67,20 @@ describe('EditPaperPage', () => {
     expect(navigate).toHaveBeenCalledWith(['/cars', car().carId], { replaceUrl: true, info: { saved: true } });
   });
 
+  it('keeps the details that the form does not show', async () => {
+    const known = paper({ kind: 'TAX', tax: { year: 2026 } });
+    const asked = server(list(known), json(known));
+    const { page, save } = await show();
+    expect(page.querySelector('h1')?.textContent).toBe('Change the tax');
+    await save();
+    expect(await asked[1]?.json()).toMatchObject({ kind: 'TAX', tax: { year: 2026 } });
+  });
+
   it('nothing moves by itself, and no draft is kept', async () => {
     server(list(paper()), json({ code: 'NOT_SIGNED_IN' }, 401));
     const { values, type, save } = await show();
     type(0, '2026-05-01');
-    expect(values().slice(1, 3)).toEqual(['2026-05-01', '2027-03-31']);
+    expect(values().slice(0, 2)).toEqual(['2026-05-01', '2027-03-31']);
     await save();
     expect(sessionStorage).toHaveLength(0);
   });
@@ -82,7 +88,7 @@ describe('EditPaperPage', () => {
   it('writes the price as the language does', async () => {
     server(list(paper({ priceCents: 125050 })));
     const { values } = await show({ language: 'bg' });
-    expect(values()[3]).toBe('1250,50');
+    expect(values()[2]).toBe('1250,50');
   });
 
   it('deletes only after a yes to a question that names the paper', async () => {
@@ -132,7 +138,7 @@ describe('EditPaperPage', () => {
     says(true);
     await press('Delete the paper');
     expect(page.querySelector('[role=alert]')?.textContent).toContain('This paper does not exist.');
-    expect(values()[4]).toBe('Paid at once');
+    expect(values()[3]).toBe('Paid at once');
     expect(button('Delete the paper')?.getAttribute('aria-disabled')).not.toBe('true');
   });
 
@@ -175,6 +181,6 @@ describe('EditPaperPage', () => {
     const { page, press, values } = await show();
     expect(page.textContent).toContain('not available right now');
     await press('Try again');
-    expect(values()[0]).toBe('Insurance');
+    expect(values()[0]).toBe('2026-04-01');
   });
 });

@@ -1,0 +1,69 @@
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0 0 var(--space-1);
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+label {
+  position: relative; /* the radio button lies over the whole of it */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: calc(var(--touch) + var(--space-1));
+  padding: var(--space-1) 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+  border: var(--line-of-control);
+  border-radius: var(--round);
+}
+
+label:has(:checked) {
+  color: var(--mat-sys-surface);
+  background: var(--mat-sys-on-surface);
+}
+
+label:has(:focus-visible) {
+  outline: var(--line-of-chosen) solid var(--mat-sys-on-surface);
+  outline-offset: calc(var(--round) / 2);
+}
+
+input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+p {
+  margin: var(--space-1) 0 0;
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-error);
+}
+
+/* The third of three has the longest words: on a phone it gets a row of its own */
+@media (width < 600px) {
+  .three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    > :last-child {
+      grid-column: 1 / -1;
+    }
+  }
+}
