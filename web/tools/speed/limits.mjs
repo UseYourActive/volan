@@ -1,5 +1,5 @@
 // The pages whose speed is measured, and their limits. Where the numbers come from and when they may change:
-// docs/quality/0003-speed-of-the-pages.md in the root folder.
+// docs/quality/0004-speed-of-the-pages.md in the root folder.
 
 /**
  * What is measured of each page. `show` writes it for people, with the unit of its limit.

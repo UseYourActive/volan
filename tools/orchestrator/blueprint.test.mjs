@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { fresh, judgedNow, KEEPER, lookTicket, newsText, ownerTicket, pullBody, redTicket, returnBranch, sameLook } from './blueprint.mjs';
+import { fresh, judgedNow, KEEPER, lookTicket, newsText, ownerTicket, portion, pullBody, redTicket, returnBranch, sameLook } from './blueprint.mjs';
 import { decideAll } from './decide.mjs';
 import { BLUEPRINT, blueprintOf, builderOf, requiredReviews, SETTINGS } from './settings.mjs';
 
@@ -27,6 +27,22 @@ test('the keeper reads each piece with its place in the blueprint, and a fence i
   const text = newsText(news);
   assert.match(text, /base\/tools\/x\.mjs/);
   assert.match(text, /````markdown\n# A\n```js/);
+});
+
+test('a new file is told apart from a change', () => {
+  const text = newsText([{ repo: 'shop-orders', path: 'tools/checks/new.mjs', source: null, lesson: false, added: true, hash: 'new', diff: 'export const a = 1;\n' }]);
+  assert.match(text, /A new file of the project/);
+  assert.match(text, /```mjs\nexport const a/);
+});
+
+test('the keeper gets no more than it can judge with care, and nothing is lost', () => {
+  const piece = (path, size, added) => ({ repo: 'r', path, hash: '1', added, diff: 'x'.repeat(size) });
+  const all = [piece('new', 50, true), piece('large', 500, true), piece('lesson', 60, false)];
+  assert.deepEqual(portion(all, 100).map((n) => n.path), ['lesson']);
+  assert.deepEqual(portion(all, 120).map((n) => n.path), ['lesson', 'new']);
+  let [left, runs] = [all, 0];
+  for (; left.length; runs++) { const now = portion(left, 100); left = left.filter((n) => !now.includes(n)); }
+  assert.equal(runs, 3, 'also the one that is larger than a portion');
 });
 
 test('what the update left alone becomes one ticket with the changes, and long ones are only named', () => {
