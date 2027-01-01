@@ -200,10 +200,12 @@ export class MakeAndModel implements OnInit {
 
   /** Another make empties the model. A make that is only half typed is none yet: it may become the same again. */
   private followMake(): void {
-    if (this.makeWrong() || this.makeNow() === this.modelOf) return;
+    // A kept form can have a model and no make: it was loaded again before the emptied make was left
+    const fits = this.makeNow() === this.modelOf && !this.modelOff();
+    if (this.makeWrong() || fits) return;
     this.modelOf = this.makeNow();
     this.lastModel = undefined;
     this.toldModel.set(false);
-    this.form().patchValue({ model: '', modelKey: '' });
+    if (this.values().model) this.form().patchValue({ model: '', modelKey: '' });
   }
 }

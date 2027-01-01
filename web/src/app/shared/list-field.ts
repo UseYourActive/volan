@@ -83,8 +83,8 @@ export class ListField {
     return this.entryKey() ? [...entries] : search(entries, this.text());
   });
   private readonly nothing = computed(() => !this.off() && !!this.entries() && !this.found().length);
-  /** An old text has its hint already. */
-  protected readonly nothingFits = computed(() => this.nothing() && !this.old());
+  /** An old text has its hint already, and a wrong one its reason. */
+  protected readonly nothingFits = computed(() => this.nothing() && !this.old() && !this.wrong());
   protected readonly shownHint = computed(() => {
     const t = this.t().listField;
     const old = this.old() ? t.old : '';

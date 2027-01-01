@@ -262,10 +262,13 @@ const ONE_CAR = '**/garage/v1/cars/*';
 /** Steps enough for the links of a full page of cars: other tests add cars to the same list. */
 const PAST_A_LIST = 80;
 
+/** What the open list offers. The choice of the language has options too. */
+const suggestions = (page: Page) => page.getByRole('listbox').getByRole('option');
+
 /** Chooses from the list of the field that has the focus, with the keyboard alone. */
 async function pick(page: Page, text: string, name: string): Promise<void> {
   await page.keyboard.type(text);
-  await expect(page.getByRole('option')).toHaveText([name]);
+  await expect(suggestions(page)).toHaveText([name]);
   await page.keyboard.press('ArrowDown');
   await expect(page.getByRole('option', { name })).toHaveClass(/active/);
   await page.keyboard.press('Enter');
@@ -474,12 +477,12 @@ test('make and model are chosen with a press, and another make offers only its o
   await expect(page.getByText('Choose the make first')).toBeVisible();
   for (const text of ['ау', 'au', 'AU']) {
     await fieldOf(page, 'Make').fill(text);
-    await expect(page.getByRole('option')).toHaveText(['Audi']);
+    await expect(suggestions(page)).toHaveText(['Audi']);
   }
   await looksRight(page); // with the open list
   await page.getByRole('option', { name: 'Audi' }).click();
   await model.click();
-  await expect(page.getByRole('option')).toHaveText(['A3', 'A4']);
+  await expect(suggestions(page)).toHaveText(['A3', 'A4']);
   await page.getByRole('option', { name: 'A3' }).click();
   const request = page.waitForRequest((r) => r.method() === 'POST' && r.url().includes('/garage/'));
   await page.getByRole('button', { name: 'Add the car' }).click();
@@ -492,7 +495,7 @@ test('make and model are chosen with a press, and another make offers only its o
   await page.getByRole('option', { name: 'Škoda' }).click();
   await expect(model).toHaveValue('');
   await model.click();
-  await expect(page.getByRole('option')).toHaveText(['Octavia']);
+  await expect(suggestions(page)).toHaveText(['Octavia']);
   await page.getByRole('option', { name: 'Octavia' }).click();
   await page.getByRole('button', { name: 'Save the changes' }).click();
   await expect(page.getByRole('definition')).toHaveText(['Škoda', 'Octavia']);
@@ -526,7 +529,7 @@ test('without the lists a car can be saved, and trying again loads them', async 
   await page.unroute(MAKES);
   await page.getByRole('button', { name: 'Try again' }).click();
   await fieldOf(page, 'Make').fill('au');
-  await expect(page.getByRole('option')).toHaveText(['Audi']);
+  await expect(suggestions(page)).toHaveText(['Audi']);
 });
 
 test('a refused change keeps everything typed, and can be sent again', async ({ page, allowed }, info) => {

@@ -141,6 +141,24 @@ describe('NewCarPage', () => {
     expect(page.textContent?.includes('Choose from the list, or leave the field empty.')).toBe(!!make);
   });
 
+  it('a model that was kept without its make is not sent', async () => {
+    const asked = server(json(car(), 201));
+    const values = {
+      name: 'Old van',
+      plate: '',
+      make: '',
+      makeKey: '',
+      model: 'A3',
+      modelKey: 'a3',
+      year: '',
+      fuel: null,
+    };
+    sessionStorage.setItem('draft:ben:car', JSON.stringify({ values, key: 'k' }));
+    const { send } = show();
+    await send();
+    expect(await asked[0]?.json()).toEqual({ name: 'Old van' });
+  });
+
   it('discarding a kept car also takes away why it was refused, and leads to the first field', async () => {
     server(json({ code: 'SYSTEM_UNAVAILABLE' }, 503));
     const before = show();

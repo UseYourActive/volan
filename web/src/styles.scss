@@ -219,7 +219,9 @@ html .mat-mdc-form-field {
 }
 
 /* No shadow, so a line says where the list of a choice ends */
-.mat-mdc-select-panel {
+.mat-mdc-select-panel,
+.mat-mdc-autocomplete-panel {
+  --mat-autocomplete-container-elevation-shadow: none;
   border: var(--line);
 }
 

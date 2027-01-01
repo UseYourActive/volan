@@ -143,7 +143,7 @@ test('pictures of choosing make and model', async ({ page, devtools, allowed }, 
   await signIn(page, 'Ben', 'cars/new');
   await page.getByLabel('Name').fill('Family car');
   await fieldOf(page, 'Make').fill('m');
-  await expect(page.getByRole('option')).toHaveCount(2);
+  await expect(page.getByRole('listbox').getByRole('option')).toHaveCount(2);
   await take('new-car-makes');
   await fieldOf(page, 'Make').fill('bmw');
   await page.getByRole('option', { name: 'BMW' }).click();
