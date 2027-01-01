@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T02:02:47.480Z",
+  "at": "2027-01-01T02:03:38.309Z",
   "limit": null,
   "tickets": [
     {
@@ -766,11 +766,11 @@
       "repo": "volan",
       "issue": 444,
       "title": "The speed of our pages is measured in every pull request of the client",
-      "kind": "resting",
-      "reason": "plan limit or a stop: rests until about 02:02 UTC",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to repair failed checks",
       "also": [],
-      "state": "[\"resting\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T01:34:03.200Z"
+      "state": "[\"next\",null,null,459,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2027-01-01T02:03:38.309Z"
     },
     {
       "repo": "volan",
