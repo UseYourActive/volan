@@ -2,7 +2,7 @@
 name: ui-tester
 description: Uses the application in a browser
 tools: Read, Grep, Glob, Bash
-mcp: playwright
+mcp: playwright, devtools
 ---
 
 ## Goal
@@ -20,6 +20,8 @@ Open each changed page with the Playwright tools and judge these, each pass or f
 5. **Error:** a failed request (stop it with Playwright's routing) shows an understandable message; the page does not break.
 6. **Phone width:** at 390 px wide nothing is cut off and there is no horizontal scrolling of the page.
 7. **Console:** no errors while doing the above.
+
+Measure with the `devtools` tools (a trace, a snapshot of the memory) when a page feels slow or its ticket is about speed.
 
 Report a problem only after you saw it yourself, and repeat it once to be sure.
 
