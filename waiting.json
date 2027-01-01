@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T05:27:28.612Z",
+  "at": "2027-01-01T05:28:12.769Z",
   "limit": null,
   "tickets": [
     {
@@ -713,10 +713,10 @@
       "issue": 479,
       "title": "Improvements of the blueprint to look at (0.14.0)",
       "kind": "pr",
-      "reason": "PR #518 is approved and waits to be merged; no ticket waits for its files",
+      "reason": "PR #518 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,518,null,null,null,null,null]",
-      "since": "2027-01-01T05:19:12.044Z"
+      "state": "[\"pr\",\"checks\",null,518,null,null,null,null,null]",
+      "since": "2027-01-01T05:28:12.769Z"
     },
     {
       "repo": "volan",
@@ -737,16 +737,6 @@
       "also": [],
       "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
       "since": "2027-01-01T02:41:56.911Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 507,
-      "title": "A pull request with an old copy of a contract is refused",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T05:27:28.612Z"
     },
     {
       "repo": "volan",
