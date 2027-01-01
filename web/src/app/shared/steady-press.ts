@@ -14,6 +14,6 @@ export class SteadyPress {
 
   /** Enter in a field also clicks the button, without a press (`detail` is 0). Then the field keeps the focus. */
   protected takeFocus({ detail }: MouseEvent): void {
-    if (detail) this.button.focus();
+    if (detail) this.button.focus({ focusVisible: false }); // the ring is for the keyboard
   }
 }

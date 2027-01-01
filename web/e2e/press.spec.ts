@@ -36,3 +36,20 @@ for (const { address, typed, button, first } of FORMS)
     await expect(field).toHaveAttribute('aria-invalid', 'true');
     await expect(fieldOf(page, first)).toBeFocused();
   });
+
+test.describe('when the service refuses', () => {
+  test.use({ allowed: [/Failed to load resource/] });
+
+  test('the pressed button has the focus, and no ring after the mouse', async ({ page }) => {
+    await signIn(page, 'Ben', 'cars/new');
+    await page.route('**/garage/v1/cars', (route) =>
+      route.request().method() === 'POST' ? route.fulfill({ status: 503 }) : route.fallback(),
+    );
+    await page.getByLabel('Name').fill('Car that is refused');
+    const send = page.getByRole('button', { name: 'Add the car' });
+    await send.click();
+    await expect(page.getByRole('alert')).toBeVisible();
+    await expect(send).toBeFocused();
+    await expect(send).toHaveCSS('outline-style', 'none');
+  });
+});
