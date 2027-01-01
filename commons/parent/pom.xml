@@ -24,8 +24,6 @@
     <assertj.version>3.27.7</assertj.version>
     <wiremock.version>3.13.3</wiremock.version>
     <openapi-generator.version>7.29.0</openapi-generator.version>
-    <!-- Not 1.10 or newer: from there on its authors ask that agents do not use it. -->
-    <jqwik.version>1.9.3</jqwik.version>
     <jacoco.version>0.8.16</jacoco.version>
     <!-- Share of the lines and branches that tests run. A repository may set them higher; lowering needs a person. -->
     <coverage.line.minimum>0.80</coverage.line.minimum>
@@ -100,11 +98,6 @@
         <groupId>com.tngtech.archunit</groupId>
         <artifactId>archunit</artifactId>
         <version>${archunit.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>net.jqwik</groupId>
-        <artifactId>jqwik</artifactId>
-        <version>${jqwik.version}</version>
       </dependency>
       <dependency>
         <groupId>org.assertj</groupId>
