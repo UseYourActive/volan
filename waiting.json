@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T05:55:54.519Z",
+  "at": "2027-01-01T05:56:43.837Z",
   "limit": null,
   "tickets": [
     {
@@ -7,12 +7,12 @@
       "issue": 46,
       "title": "Reminders before a paper ends",
       "kind": "running",
-      "reason": "running: examiner on PR #519",
+      "reason": "running: code-reviewer on PR #519",
       "also": [
         "PR #519 is being changed"
       ],
-      "state": "[\"running\",null,null,519,null,null,null,\"examiner\",null]",
-      "since": "2027-01-01T05:55:09.798Z"
+      "state": "[\"running\",null,null,519,null,null,null,\"code-reviewer\",null]",
+      "since": "2027-01-01T05:56:43.837Z"
     },
     {
       "repo": "volan",
