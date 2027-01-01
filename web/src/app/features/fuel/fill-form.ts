@@ -26,6 +26,7 @@ import { today } from '../../shared/day';
 import { partsOf } from '../../shared/decimal';
 import { type Draft, DraftNote } from '../../shared/draft';
 import { Problem } from '../../shared/problem';
+import { SteadyPress } from '../../shared/steady-press';
 import { FUELS, UNITS } from './fills-of-car';
 
 const LARGEST_AMOUNT = 1_000_000;
@@ -47,6 +48,7 @@ const centsOf = (text: string) => within(partsOf(text, 2), 0, HIGHEST_PRICE);
     MatSelectModule,
     Problem,
     ReactiveFormsModule,
+    SteadyPress,
   ],
   templateUrl: './fill-form.html',
   styleUrl: './fill-form.scss',

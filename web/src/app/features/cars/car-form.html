@@ -36,6 +36,8 @@
     <app-problem [error]="problem()" />
   }
   <div class="actions">
-    <button matButton="filled" type="submit" [disabled]="working()" disabledInteractive>{{ button() }}</button>
+    <button appSteadyPress matButton="filled" type="submit" [disabled]="working()" disabledInteractive>
+      {{ button() }}
+    </button>
   </div>
 </form>

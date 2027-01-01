@@ -19,6 +19,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { Language } from '../../core/texts/language';
 import { type Draft, DraftNote } from '../../shared/draft';
 import { Problem } from '../../shared/problem';
+import { SteadyPress } from '../../shared/steady-press';
 
 /**
  * What the forms of all kinds of papers share: the note about a draft, "More", the error, the button, and the way to the
@@ -28,7 +29,7 @@ import { Problem } from '../../shared/problem';
 @Component({
   // It is the form itself and not an element inside it
   selector: 'form[appPaperFrame]',
-  imports: [DraftNote, MatButtonModule, NgTemplateOutlet, Problem],
+  imports: [DraftNote, MatButtonModule, NgTemplateOutlet, Problem, SteadyPress],
   template: `
     @if (draft(); as draft) {
       <app-draft-note
@@ -53,7 +54,7 @@ import { Problem } from '../../shared/problem';
       <app-problem [error]="problem()" />
     }
     <div class="actions">
-      <button matButton="filled" type="submit" [disabled]="working() || waiting()" disabledInteractive>
+      <button appSteadyPress matButton="filled" type="submit" [disabled]="working() || waiting()" disabledInteractive>
         {{ waiting() ? t().paperForm.waiting : button() }}
       </button>
     </div>
