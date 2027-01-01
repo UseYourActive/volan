@@ -21,7 +21,7 @@ ON CONFLICT DO NOTHING;
 -- [jooq ignore stop]
 ```
 
-A wrong name or a further search name is an `UPDATE` of the row with this key; the key stays, also when it no longer looks like the name.
+A wrong name or a further search name is an `UPDATE` of the row with this key; the key stays, also when it no longer looks like the name. Cars with this key show the new name by themselves. Keep the old name as a search name, unless another entry is called so: cars without a key are found only by what their owner typed.
 
 ## Known mistakes
 

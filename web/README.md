@@ -8,7 +8,7 @@ You need Node 24.15 or newer, and Docker for the real image.
 
 ```shell
 npm ci --ignore-scripts
-npm start            # http://127.0.0.1:4200/app/ with every change at once; sign-in, cars, papers, what ends next, fills and expenses are played, no service is needed
+npm start            # http://127.0.0.1:4200/app/ with every change at once; sign-in, cars, a few makes and models, papers, what ends next, fills and expenses are played, no service is needed
 npm run lint         # types, style of the code, and that colours and texts are where they belong
 npm test             # components
 npm run browser      # once: gets the browser of the tests
