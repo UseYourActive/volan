@@ -59,7 +59,7 @@ public class CarResource implements CarsApi {
 
   @Override
   public Car getCar(final UUID carId) {
-    return toContract(cars.get(carId, ownerId()));
+    return toContract(cars.open(carId, ownerId()));
   }
 
   @Override
@@ -87,7 +87,9 @@ public class CarResource implements CarsApi {
     return new CarDetailsDO(
         request.getName(),
         request.getPlate(),
+        request.getMakeKey(),
         request.getMake(),
+        request.getModelKey(),
         request.getModel(),
         request.getYear(),
         fuel == null ? null : Fuel.valueOf(fuel.name()));
@@ -101,7 +103,9 @@ public class CarResource implements CarsApi {
         .carId(car.id())
         .name(details.name())
         .plate(details.plate())
+        .makeKey(details.makeKey())
         .make(details.make())
+        .modelKey(details.modelKey())
         .model(details.model())
         .year(details.year())
         .fuel(

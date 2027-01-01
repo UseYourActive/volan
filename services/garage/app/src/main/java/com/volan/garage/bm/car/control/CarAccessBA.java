@@ -113,7 +113,9 @@ public class CarAccessBA {
     final Map<Field<?>, Object> columns = new HashMap<>();
     columns.put(T_CAR.NAME, details.name());
     columns.put(T_CAR.PLATE, details.plate());
+    columns.put(T_CAR.MAKE_KEY, details.makeKey());
     columns.put(T_CAR.MAKE, details.make());
+    columns.put(T_CAR.MODEL_KEY, details.modelKey());
     columns.put(T_CAR.MODEL, details.model());
     columns.put(T_CAR.MODEL_YEAR, details.year());
     columns.put(T_CAR.FUEL, details.fuel() == null ? null : details.fuel().name());
@@ -129,7 +131,9 @@ public class CarAccessBA {
         new CarDetailsDO(
             row.get(T_CAR.NAME),
             row.get(T_CAR.PLATE),
+            row.get(T_CAR.MAKE_KEY),
             row.get(T_CAR.MAKE),
+            row.get(T_CAR.MODEL_KEY),
             row.get(T_CAR.MODEL),
             row.get(T_CAR.MODEL_YEAR),
             fuel == null ? null : Fuel.valueOf(fuel)),
