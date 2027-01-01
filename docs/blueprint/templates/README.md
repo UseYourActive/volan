@@ -14,6 +14,8 @@ Copy the file, fill it in, and delete parts that do not apply. An empty part is 
 | [fault-analysis](fault-analysis.md) | What broke, and why? | `docs/faults/<date>-<name>.md` | [example](examples/fault-analysis.md) |
 | [knowledge-note](knowledge-note.md) | How does this work that everybody forgets? | `docs/knowledge/<name>.md` | [example](examples/knowledge-note.md) |
 | [how-to](how-to.md) | How do I do this safely? | `docs/how-to/<name>.md` | [example](examples/how-to.md) |
+| [business-view](business-view.md) | Who else does this, and what do we do better? | `docs/business/<name>.md` | [example](examples/business-view.md) |
+| [process](process.md) | What happens between people, step by step? | `docs/business/<name>.md`, with `<name>.bpmn` | [example](examples/process.md) |
 | [epic](epic.md) | What will be possible, as a whole? | issue in `documentation` | [example](examples/epic.md) |
 
 Tickets for features, bugs, decisions and ideas have forms in `.github/ISSUE_TEMPLATE`.
