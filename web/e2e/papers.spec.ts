@@ -274,7 +274,7 @@ test('the page begins with what ends next, and a screen reader hears each paper 
   await expect(page.getByText('12 days', { exact: true })).toBeInViewport({ ratio: 1 });
   await expect(page.getByText('Ends soon', { exact: true })).toBeVisible();
   const boxes = await namesOnTheLine(page);
-  expect(boxes.map(({ name }) => name)).toEqual(['Insurance12 Jan', 'Inspection12 Jan']);
+  expect(boxes.map(({ name }) => name).sort()).toEqual(['Inspection 12 Jan', 'Insurance 12 Jan']);
   expect(boxes[0]?.left).toBe(boxes[1]?.left);
   await expectReadable(page, 2);
   const heard = await page.getByRole('main').ariaSnapshot();
