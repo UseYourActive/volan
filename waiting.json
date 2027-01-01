@@ -1,17 +1,7 @@
 {
-  "at": "2027-01-01T11:16:27.714Z",
+  "at": "2027-01-01T11:18:51.042Z",
   "limit": null,
   "tickets": [
-    {
-      "repo": "volan",
-      "issue": 47,
-      "title": "Show reminders in the client",
-      "kind": "pr",
-      "reason": "PR #558 is approved and waits to be merged; 3 tickets wait for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,558,null,null,null,null,null]",
-      "since": "2027-01-01T10:59:16.632Z"
-    },
     {
       "repo": "volan",
       "issue": 56,
@@ -181,10 +171,10 @@
       "issue": 108,
       "title": "A calendar file with the deadlines of a car, in the service",
       "kind": "waits-for",
-      "reason": "waits for ticket #47, #567",
+      "reason": "waits for ticket #567",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[47,567],null,null,null]",
-      "since": "2027-01-01T10:45:19.109Z"
+      "state": "[\"waits-for\",null,null,null,null,[567],null,null,null]",
+      "since": "2027-01-01T11:18:51.042Z"
     },
     {
       "repo": "volan",
@@ -201,12 +191,12 @@
       "issue": 300,
       "title": "The page of a car: the days until something ends, and a line of twelve months",
       "kind": "running",
-      "reason": "running: designer on PR #561",
+      "reason": "running: ui-tester on PR #561",
       "also": [
         "PR #561 is being changed"
       ],
-      "state": "[\"running\",null,null,561,null,null,null,\"designer\",null]",
-      "since": "2027-01-01T11:14:01.419Z"
+      "state": "[\"running\",null,null,561,null,null,null,\"ui-tester\",null]",
+      "since": "2027-01-01T11:18:51.042Z"
     },
     {
       "repo": "volan",
@@ -250,33 +240,23 @@
     },
     {
       "repo": "volan",
-      "issue": 316,
-      "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
-      "kind": "pr",
-      "reason": "PR #544 is approved and waits to be merged; 3 tickets wait for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,544,null,null,null,null,null]",
-      "since": "2027-01-01T11:00:08.133Z"
-    },
-    {
-      "repo": "volan",
       "issue": 317,
       "title": "Every car has its CarAdded again, also when it was deleted",
-      "kind": "waits-for",
-      "reason": "waits for ticket #316",
+      "kind": "same-file",
+      "reason": "same file as PR #559: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[316],null,null,null]",
-      "since": "2026-12-31T15:49:18.207Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",559,null,null,null,null,null]",
+      "since": "2027-01-01T11:18:51.042Z"
     },
     {
       "repo": "volan",
       "issue": 318,
       "title": "Other services read the events of garage in order over HTTP",
-      "kind": "waits-for",
-      "reason": "waits for ticket #316",
+      "kind": "same-file",
+      "reason": "same file as PR #559: `commons/core/src/main/java/com/volan/commons/web/ExceptionMappers.java`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[316],null,null,null]",
-      "since": "2026-12-31T15:49:18.207Z"
+      "state": "[\"same-file\",null,\"commons/core/src/main/java/com/volan/commons/web/ExceptionMappers.java\",559,null,null,null,null,null]",
+      "since": "2027-01-01T11:18:51.042Z"
     },
     {
       "repo": "volan",
@@ -495,10 +475,10 @@
       "issue": 365,
       "title": "Switch the reminders of a shared car on and off, in the web client",
       "kind": "waits-for",
-      "reason": "waits for ticket #363, #364, #47",
+      "reason": "waits for ticket #363, #364",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[363,364,47],null,null,null]",
-      "since": "2026-12-31T17:37:09.534Z"
+      "state": "[\"waits-for\",null,null,null,null,[363,364],null,null,null]",
+      "since": "2027-01-01T11:18:51.042Z"
     },
     {
       "repo": "volan",
@@ -587,20 +567,10 @@
       "issue": 389,
       "title": "Stay signed in when the connection comes back only some seconds after the page woke up",
       "kind": "same-file",
-      "reason": "same file as PR #558: `web/src/app/core/api/api.ts`",
+      "reason": "same file as PR #551: `web/e2e/pages.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",558,null,null,null,null,null]",
-      "since": "2027-01-01T10:33:37.500Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 444,
-      "title": "The speed of our pages is measured in every pull request of the client",
-      "kind": "pr",
-      "reason": "PR #459 is approved and waits to be merged; no ticket waits for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,459,null,null,null,null,null]",
-      "since": "2027-01-01T10:44:38.287Z"
+      "state": "[\"same-file\",null,\"web/e2e/pages.ts\",551,null,null,null,null,null]",
+      "since": "2027-01-01T11:18:51.042Z"
     },
     {
       "repo": "volan",
@@ -654,16 +624,6 @@
     },
     {
       "repo": "volan",
-      "issue": 549,
-      "title": "The checks that need Docker wait out a short outage of the registry, and none passes without Docker",
-      "kind": "pr",
-      "reason": "PR #552 is approved and waits to be merged; 2 tickets wait for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,552,null,null,null,null,null]",
-      "since": "2027-01-01T10:36:36.636Z"
-    },
-    {
-      "repo": "volan",
       "issue": 562,
       "title": "Каско beside the liability insurance, in the service",
       "kind": "same-file",
@@ -677,10 +637,10 @@
       "issue": 563,
       "title": "Гражданска отговорност and Каско have their own names in the web client and the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #562, #47, #76, #300",
+      "reason": "waits for ticket #562, #76, #300",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[562,47,76,300],null,null,null]",
-      "since": "2027-01-01T10:38:20.050Z"
+      "state": "[\"waits-for\",null,null,null,null,[562,76,300],null,null,null]",
+      "since": "2027-01-01T11:18:51.042Z"
     },
     {
       "repo": "volan",
@@ -706,11 +666,11 @@
       "repo": "volan",
       "issue": 566,
       "title": "Four usual times for reminders, which each person switches on and off, in the service",
-      "kind": "waits-for",
-      "reason": "waits for ticket #47",
+      "kind": "next",
+      "reason": "next: architect starts for its plan",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[47],null,null,null]",
-      "since": "2027-01-01T10:44:38.287Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"architect\",\"run\"]",
+      "since": "2027-01-01T11:18:51.042Z"
     },
     {
       "repo": "volan",
@@ -727,10 +687,10 @@
       "issue": 568,
       "title": "Settings in the web client: when Volan reminds",
       "kind": "waits-for",
-      "reason": "waits for ticket #566, #47",
+      "reason": "waits for ticket #566",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[566,47],null,null,null]",
-      "since": "2027-01-01T10:44:38.287Z"
+      "state": "[\"waits-for\",null,null,null,null,[566],null,null,null]",
+      "since": "2027-01-01T11:18:51.042Z"
     },
     {
       "repo": "volan",
@@ -857,10 +817,10 @@
       "issue": 584,
       "title": "Oil, filters and the rest in \"What ends next\", as reminders and on the page of the car, in the web client",
       "kind": "waits-for",
-      "reason": "waits for ticket #580, #583, #47, #300",
+      "reason": "waits for ticket #580, #583, #300",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[580,583,47,300],null,null,null]",
-      "since": "2027-01-01T10:54:14.316Z"
+      "state": "[\"waits-for\",null,null,null,null,[580,583,300],null,null,null]",
+      "since": "2027-01-01T11:18:51.042Z"
     },
     {
       "repo": "volan",
