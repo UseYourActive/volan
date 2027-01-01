@@ -1,0 +1,36 @@
+{
+  "role": "release-manager",
+  "repo": "volan",
+  "issue": null,
+  "pr": null,
+  "reason": "scheduled",
+  "mode": "build",
+  "runId": 53063417880,
+  "attempt": 1,
+  "key": "plan",
+  "startedAt": "2027-01-01T00:38:11.000Z",
+  "finishedAt": "2027-01-01T00:42:54.494Z",
+  "durationMs": 283494,
+  "turns": 21,
+  "modelMs": 262686,
+  "tokens": {
+    "input": 20,
+    "output": 8762,
+    "cacheRead": 510485,
+    "cacheWrite": 87988,
+    "total": 607255
+  },
+  "costUsd": 0.9816345000000002,
+  "model": "claude-opus-5-6",
+  "phasesMs": {
+    "preparation": 7000,
+    "reading": 228726,
+    "changing": 0,
+    "checking": 179700,
+    "handingIn": 10136
+  },
+  "failedCommands": 0,
+  "repeatedCommands": 0,
+  "timelineEstimated": false,
+  "result": "done"
+}
