@@ -1,16 +1,18 @@
 {
-  "at": "2027-01-01T10:49:28.471Z",
+  "at": "2027-01-01T10:50:21.124Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 47,
       "title": "Show reminders in the client",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,558,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T10:49:28.471Z"
+      "kind": "running",
+      "reason": "running: designer on PR #558",
+      "also": [
+        "PR #558 is being changed"
+      ],
+      "state": "[\"running\",null,null,558,null,null,null,\"designer\",null]",
+      "since": "2027-01-01T10:50:21.124Z"
     },
     {
       "repo": "volan",
@@ -200,11 +202,11 @@
       "repo": "volan",
       "issue": 300,
       "title": "The page of a car: the days until something ends, and a line of twelve months",
-      "kind": "pr",
-      "reason": "PR #561 waits for its checks",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to repair failed checks",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,561,null,null,null,null,null]",
-      "since": "2027-01-01T10:36:36.636Z"
+      "state": "[\"next\",null,null,561,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2027-01-01T10:50:21.124Z"
     },
     {
       "repo": "volan",
