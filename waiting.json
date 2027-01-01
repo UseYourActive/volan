@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:53:20.897Z",
+  "at": "2027-01-01T10:54:14.316Z",
   "limit": null,
   "tickets": [
     {
@@ -785,6 +785,136 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[567,569,570,73],null,null,null]",
       "since": "2027-01-01T10:44:38.287Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 575,
+      "title": "How far has the car driven? Readings and an estimate, in the service",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
+      "also": [],
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T10:54:14.316Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 576,
+      "title": "The service plan of a car: what is changed from time to time and when it is due, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #575",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[575],null,null,null]",
+      "since": "2027-01-01T10:54:14.316Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 577,
+      "title": "Usual values for oil, filters and the rest, as proposals with a source, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #576",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[576],null,null,null]",
+      "since": "2027-01-01T10:54:14.316Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 578,
+      "title": "\"Done\": one visit to the workshop counts the next changes anew and is one expense, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #576",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[576],null,null,null]",
+      "since": "2027-01-01T10:54:14.316Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 579,
+      "title": "\"What ends next\" also names oil, filters and the rest, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #578",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[578],null,null,null]",
+      "since": "2027-01-01T10:54:14.316Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 580,
+      "title": "Volan reminds of oil, filters and the rest by time or kilometres, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #579, #566",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[579,566],null,null,null]",
+      "since": "2027-01-01T10:54:14.316Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 581,
+      "title": "The service plan of a car in the web client",
+      "kind": "waits-for",
+      "reason": "waits for ticket #576, #577, #300",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[576,577,300],null,null,null]",
+      "since": "2027-01-01T10:54:14.316Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 582,
+      "title": "Tell Volan the kilometres of the car, in the web client",
+      "kind": "waits-for",
+      "reason": "waits for ticket #575, #581",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[575,581],null,null,null]",
+      "since": "2027-01-01T10:54:14.316Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 583,
+      "title": "\"Done\": note oil, filters and the rest of one visit at once, in the web client",
+      "kind": "waits-for",
+      "reason": "waits for ticket #578, #581",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[578,581],null,null,null]",
+      "since": "2027-01-01T10:54:14.316Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 584,
+      "title": "Oil, filters and the rest in \"What ends next\", as reminders and on the page of the car, in the web client",
+      "kind": "waits-for",
+      "reason": "waits for ticket #580, #583, #47, #300",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[580,583,47,300],null,null,null]",
+      "since": "2027-01-01T10:54:14.316Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 585,
+      "title": "The service plan of a car in the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #581, #72",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[581,72],null,null,null]",
+      "since": "2027-01-01T10:54:14.316Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 586,
+      "title": "\"Done\" and the kilometres of the car, in the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #585, #582, #583, #75",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[585,582,583,75],null,null,null]",
+      "since": "2027-01-01T10:54:14.316Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 587,
+      "title": "Oil, filters and the rest on the first page of the app and as notifications",
+      "kind": "waits-for",
+      "reason": "waits for ticket #580, #586, #584, #78",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[580,586,584,78],null,null,null]",
+      "since": "2027-01-01T10:54:14.316Z"
     }
   ]
 }
