@@ -1,16 +1,16 @@
 {
-  "at": "2027-01-01T04:50:53.260Z",
+  "at": "2027-01-01T04:51:50.248Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 46,
       "title": "Reminders before a paper ends",
-      "kind": "next",
-      "reason": "next: architect starts for its plan",
+      "kind": "running",
+      "reason": "running: architect",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"architect\",\"run\"]",
-      "since": "2027-01-01T04:50:53.260Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"architect\",null]",
+      "since": "2027-01-01T04:51:50.248Z"
     },
     {
       "repo": "volan",
@@ -228,13 +228,11 @@
       "repo": "volan",
       "issue": 294,
       "title": "Forms of their own for vignette and inspection",
-      "kind": "running",
-      "reason": "running: examiner on PR #489",
-      "also": [
-        "PR #489 is being changed"
-      ],
-      "state": "[\"running\",null,null,489,null,null,null,\"examiner\",null]",
-      "since": "2027-01-01T04:48:40.834Z"
+      "kind": "next",
+      "reason": "next: frontend-developer starts to solve a merge conflict",
+      "also": [],
+      "state": "[\"next\",null,null,489,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2027-01-01T04:51:50.248Z"
     },
     {
       "repo": "volan",
@@ -468,23 +466,13 @@
     },
     {
       "repo": "volan",
-      "issue": 350,
-      "title": "The service knows the parking zones of Sofia and Varna and the text of the message",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T04:50:53.260Z"
-    },
-    {
-      "repo": "volan",
       "issue": 351,
       "title": "Pay for parking: the message with number and plate filled in, in the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #350, #72",
+      "reason": "waits for ticket #72",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[350,72],null,null,null]",
-      "since": "2026-12-31T17:19:50.527Z"
+      "state": "[\"waits-for\",null,null,null,null,[72],null,null,null]",
+      "since": "2027-01-01T04:51:50.248Z"
     },
     {
       "repo": "volan",
@@ -510,11 +498,11 @@
       "repo": "volan",
       "issue": 354,
       "title": "Parking zones of Burgas and Plovdiv, from sources of the cities",
-      "kind": "waits-for",
-      "reason": "waits for ticket #350",
+      "kind": "same-kind",
+      "reason": "no files named, and a backend-developer is already at work",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[350],null,null,null]",
-      "since": "2026-12-31T17:19:50.527Z"
+      "state": "[\"same-kind\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T04:51:50.248Z"
     },
     {
       "repo": "volan",
@@ -601,10 +589,10 @@
       "issue": 367,
       "title": "People a car is shared with also get its picture and the text for parking, in the service",
       "kind": "waits-for",
-      "reason": "waits for ticket #360, #302, #350",
+      "reason": "waits for ticket #360, #302",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[360,302,350],null,null,null]",
-      "since": "2026-12-31T17:37:09.534Z"
+      "state": "[\"waits-for\",null,null,null,null,[360,302],null,null,null]",
+      "since": "2027-01-01T04:51:50.248Z"
     },
     {
       "repo": "volan",
@@ -722,11 +710,11 @@
       "repo": "volan",
       "issue": 472,
       "title": "The documents say what the app of release 0.2.0 does, and that it needs https",
-      "kind": "next",
-      "reason": "next: document-writer starts to start",
+      "kind": "running",
+      "reason": "running: document-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"document-writer\",\"run\"]",
-      "since": "2027-01-01T04:50:53.260Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"document-writer\",null]",
+      "since": "2027-01-01T04:51:50.248Z"
     },
     {
       "repo": "volan",
@@ -762,21 +750,21 @@
       "repo": "volan",
       "issue": 499,
       "title": "The update to blueprint 0.14.0 fails its checks",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2027-01-01T04:50:53.260Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T04:51:50.248Z"
     },
     {
       "repo": "volan",
       "issue": 507,
       "title": "A pull request with an old copy of a contract is refused",
-      "kind": "waits-for",
-      "reason": "waits for ticket #350",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[350],null,null,null]",
-      "since": "2027-01-01T03:42:06.618Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2027-01-01T04:51:50.248Z"
     },
     {
       "repo": "volan",
