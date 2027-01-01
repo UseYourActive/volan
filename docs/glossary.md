@@ -4,7 +4,9 @@ One word for one thing, in tickets, code, pages and talks. When two teams mean d
 
 | Word | Means | Not |
 | --- | --- | --- |
-| Car | A vehicle somebody added; it belongs to one person | A device or a tracker |
+| Car | A vehicle somebody added; it belongs to one person, its owner, also when it is shared | A device or a tracker |
+| Shared car | A car that its owner lets another member see; planned in [epic #357](https://github.com/UseYourActive/volan/issues/357). Its position is not shared with it | A car with two owners; a car that was given away |
+| Sharing | The owner's yes to one person for one car, with a typed name such as "Mum" and a right: "looks only" or "may add entries". It begins with a link that works once, and the owner or the person can end it; planned, see [decision 0008](decisions/0008-a-car-is-shared-by-a-link-that-works-once.md) | An invitation, which lets somebody into Volan; showing where one is |
 | Make | The name under which a car is sold: Škoda, Lada. It has a key that never changes | The company that builds it: a Dacia is not a Renault |
 | Model | What a make calls a car, over all its generations and bodies: A3, 3 Series, Golf | A generation (A3 8P), a body (A3 Sportback), an engine or a year |
 | Archived | The owner does not use the car any more, for example because it is sold: it is out of the list and can only be read, with its whole history. It can be brought back | Deleted, which nobody can undo |
@@ -24,5 +26,5 @@ One word for one thing, in tickets, code, pages and talks. When two teams mean d
 | Device | What reports positions: a phone or a tracker | The car |
 | Phone | Where alerts of a person arrive: one installation of the app with one person signed in. A person has at most 10 | A device, which reports positions; a name or a model, which nobody keeps |
 | Address of a phone | The text by which Google finds the app on a phone (its registration token). It can change, and stays out of every log | A postal or mail address |
-| Member | Somebody who was invited and may use Volan; the role `member`. A member sees only their own cars | Everybody with a Google account |
+| Member | Somebody who was invited and may use Volan; the role `member`. A member sees only their own cars, and later also those shared with them | Everybody with a Google account |
 | Invitation | The owner's yes to one address; without it nobody gets an account. It can be taken back | A mail: Volan sends none |

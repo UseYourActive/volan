@@ -41,7 +41,7 @@ Everything on one page: what works today, what is being built, and what comes la
 | --- | --- |
 | **Map and trips:** where the car is and was, parking spot, zones, business and private trips, the year in review | [#3](https://github.com/UseYourActive/volan/issues/3) |
 | **Navigation:** search, route, voice in Bulgarian and English, speed limits, cost of a route, music, vignette check and weather on the way | [#4](https://github.com/UseYourActive/volan/issues/4) |
-| **One car for several people:** the owner invites, and decides who may change something | [#357](https://github.com/UseYourActive/volan/issues/357) |
+| **One car for several people:** the owner shares it with another member by a link, and decides whether they only look or also add entries | [#357](https://github.com/UseYourActive/volan/issues/357) |
 | **Low-emission zones:** may I drive in, first for Sofia | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | **Friends:** on the map, and picked up on the way from A over B to C | [#200](https://github.com/UseYourActive/volan/issues/200) |
 | **Less typing:** receipts read by the camera, export, history for a buyer, official checks, fuel prices, service plan | [#99](https://github.com/UseYourActive/volan/issues/99) |
