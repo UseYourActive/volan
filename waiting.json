@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:48:03.365Z",
+  "at": "2027-01-01T00:49:02.333Z",
   "limit": null,
   "tickets": [
     {
@@ -816,11 +816,11 @@
       "repo": "volan",
       "issue": 442,
       "title": "Trial: agents for the app look things up with the Android command line",
-      "kind": "pr",
-      "reason": "PR #450 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,450,null,null,null,null,null]",
-      "since": "2027-01-01T00:42:23.505Z"
+      "state": "[\"next\",null,null,450,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T00:49:02.333Z"
     },
     {
       "repo": "volan",
