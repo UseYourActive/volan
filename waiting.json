@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T09:39:40.548Z",
+  "at": "2027-01-01T09:40:30.296Z",
   "limit": null,
   "tickets": [
     {
@@ -198,13 +198,11 @@
       "repo": "volan",
       "issue": 295,
       "title": "Forms of their own for insurance and tax, with their parts",
-      "kind": "running",
-      "reason": "running: ui-tester on PR #530",
-      "also": [
-        "PR #530 is being changed"
-      ],
-      "state": "[\"running\",null,null,530,null,null,null,\"ui-tester\",null]",
-      "since": "2027-01-01T09:31:30.504Z"
+      "kind": "next",
+      "reason": "next: frontend-developer starts to solve a merge conflict",
+      "also": [],
+      "state": "[\"next\",null,null,530,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2027-01-01T09:40:30.296Z"
     },
     {
       "repo": "volan",
@@ -218,23 +216,13 @@
     },
     {
       "repo": "volan",
-      "issue": 302,
-      "title": "One picture of each car in the service, for its owner only",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T09:39:40.548Z"
-    },
-    {
-      "repo": "volan",
       "issue": 303,
       "title": "The photo of the car in the web client, cut by hand",
       "kind": "waits-for",
-      "reason": "waits for ticket #302, #300",
+      "reason": "waits for ticket #300",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[302,300],null,null,null]",
-      "since": "2026-12-31T14:50:16.202Z"
+      "state": "[\"waits-for\",null,null,null,null,[300],null,null,null]",
+      "since": "2027-01-01T09:40:30.296Z"
     },
     {
       "repo": "volan",
@@ -251,10 +239,10 @@
       "issue": 305,
       "title": "The photo of the car in the app, cut by hand",
       "kind": "waits-for",
-      "reason": "waits for ticket #302, #72",
+      "reason": "waits for ticket #72",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[302,72],null,null,null]",
-      "since": "2026-12-31T14:50:16.202Z"
+      "state": "[\"waits-for\",null,null,null,null,[72],null,null,null]",
+      "since": "2027-01-01T09:40:30.296Z"
     },
     {
       "repo": "volan",
@@ -270,11 +258,11 @@
       "repo": "volan",
       "issue": 316,
       "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2027-01-01T09:39:40.548Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T09:40:30.296Z"
     },
     {
       "repo": "volan",
@@ -531,10 +519,10 @@
       "issue": 367,
       "title": "People a car is shared with also get its picture and the text for parking, in the service",
       "kind": "waits-for",
-      "reason": "waits for ticket #360, #302",
+      "reason": "waits for ticket #360",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[360,302],null,null,null]",
-      "since": "2027-01-01T04:51:50.248Z"
+      "state": "[\"waits-for\",null,null,null,null,[360],null,null,null]",
+      "since": "2027-01-01T09:40:30.296Z"
     },
     {
       "repo": "volan",
