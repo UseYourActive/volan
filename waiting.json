@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:10:33.341Z",
+  "at": "2027-01-01T00:11:35.400Z",
   "limit": null,
   "tickets": [
     {
@@ -470,11 +470,13 @@
       "repo": "volan",
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,449,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T00:10:33.341Z"
+      "kind": "running",
+      "reason": "running: ui-tester on PR #449",
+      "also": [
+        "PR #449 is being changed"
+      ],
+      "state": "[\"running\",null,null,449,null,null,null,\"ui-tester\",null]",
+      "since": "2027-01-01T00:11:35.400Z"
     },
     {
       "repo": "volan",
@@ -550,13 +552,11 @@
       "repo": "volan",
       "issue": 350,
       "title": "The service knows the parking zones of Sofia and Varna and the text of the message",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #453",
-      "also": [
-        "PR #453 is being changed"
-      ],
-      "state": "[\"running\",null,null,453,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T23:59:43.400Z"
+      "kind": "resting",
+      "reason": "plan limit or a stop: rests until about 00:41 UTC",
+      "also": [],
+      "state": "[\"resting\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T00:11:35.400Z"
     },
     {
       "repo": "volan",
@@ -814,11 +814,13 @@
       "repo": "volan",
       "issue": 441,
       "title": "Trial: the backend developer works with the Quarkus agent server",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,457,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2027-01-01T00:10:33.341Z"
+      "kind": "running",
+      "reason": "running: platform-engineer on PR #457",
+      "also": [
+        "PR #457 is being changed"
+      ],
+      "state": "[\"running\",null,null,457,null,null,null,\"platform-engineer\",null]",
+      "since": "2027-01-01T00:11:35.400Z"
     },
     {
       "repo": "volan",
@@ -836,13 +838,11 @@
       "repo": "volan",
       "issue": 443,
       "title": "A database script that could block the running service is refused",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #451",
-      "also": [
-        "PR #451 is being changed"
-      ],
-      "state": "[\"running\",null,null,451,null,null,null,\"code-reviewer\",null]",
-      "since": "2027-01-01T00:06:18.905Z"
+      "kind": "next",
+      "reason": "next: platform-engineer starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,451,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2027-01-01T00:11:35.400Z"
     },
     {
       "repo": "volan",
