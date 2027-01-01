@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T01:55:45.004Z",
+  "at": "2027-01-01T01:56:42.428Z",
   "limit": null,
   "tickets": [
     {
@@ -242,11 +242,13 @@
       "repo": "volan",
       "issue": 286,
       "title": "The service saves only makes and models of the list",
-      "kind": "next",
-      "reason": "next: backend-developer starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,487,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2027-01-01T01:55:45.004Z"
+      "kind": "running",
+      "reason": "running: backend-developer on PR #487",
+      "also": [
+        "PR #487 is being changed"
+      ],
+      "state": "[\"running\",null,null,487,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T01:56:42.428Z"
     },
     {
       "repo": "volan",
@@ -262,11 +264,13 @@
       "repo": "volan",
       "issue": 292,
       "title": "An insurance and a tax know their parts and which of them are paid",
-      "kind": "next",
-      "reason": "next: backend-developer starts to solve a merge conflict",
-      "also": [],
-      "state": "[\"next\",null,null,488,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2027-01-01T01:55:45.004Z"
+      "kind": "running",
+      "reason": "running: backend-developer on PR #488",
+      "also": [
+        "PR #488 is being changed"
+      ],
+      "state": "[\"running\",null,null,488,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T01:56:42.428Z"
     },
     {
       "repo": "volan",
