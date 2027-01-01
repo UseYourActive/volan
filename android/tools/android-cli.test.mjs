@@ -14,7 +14,7 @@ function played(t, ...answers) {
   const folder = mkdtempSync(join(tmpdir(), 'android-cli-'));
   t.after(() => rmSync(folder, { recursive: true, force: true }));
   t.mock.method(console, 'error', () => {});
-  const seen = { loaded: [], pauses: [], started: [] };
+  const seen = { loaded: [], pauses: [], started: [], environments: [] };
   const load = async (url) => {
     seen.loaded.push(url);
     const answer = answers.shift();
@@ -23,6 +23,7 @@ function played(t, ...answers) {
   };
   const start = (file, args, { env }) => {
     seen.started.push({ content: readFileSync(file, 'utf8'), args, home: env.ANDROID_USER_HOME });
+    seen.environments.push(env);
     return { status: 0, signal: null };
   };
   return { ...seen, options: { folder, platform: 'made-up', programs: PROGRAM, load, start, pause: async (ms) => { seen.pauses.push(ms); } } };
@@ -60,14 +61,33 @@ test('no call sends usage data, whatever the caller writes', () => {
   assert.deepEqual(argumentsFor(['docs', 'search', 'x']), wanted);
   assert.deepEqual(argumentsFor(['--no-metrics', 'docs', 'search', 'x']), wanted);
   assert.deepEqual(argumentsFor(['docs', 'search', 'x', '--no-metrics=false']), wanted);
-  for (const args of [['docs', 'fetch', 'kb://a'], ['skills', 'list'], ['skills', 'find', 'x'], ['analyze', 'a.apk']]) {
+  for (const args of [['docs', 'fetch', 'kb://a'], ['skills', 'list'], ['skills', 'find', 'x']]) {
     assert.deepEqual(argumentsFor(args), ['--no-metrics', ...args]);
   }
 });
 
+test('the program gets no other server to load from, and does not ask for a new version', async (t) => {
+  const { options, environments } = played(t, GOOD);
+  process.env.ANDROID_CLI_DOWNLOAD_URL = 'http://played.invalid';
+  t.after(() => { delete process.env.ANDROID_CLI_DOWNLOAD_URL; });
+  await run(['docs', 'search', 'x'], options);
+  assert.deepEqual(Object.keys(environments[0]).filter((name) => name.startsWith('ANDROID_CLI_')), []);
+  assert.equal(environments[0].PATH, process.env.PATH);
+  const asked = Number(readFileSync(join(options.folder, 'home', 'cli', 'last_update_check'), 'utf8'));
+  assert.ok(Math.abs(Date.now() / 1000 - asked) < 60, `last asked at ${asked}`);
+});
+
+test('a command that loads and starts programs nobody compares is refused before anything is loaded', async (t) => {
+  const { options, loaded, started } = played(t);
+  for (const args of [['analyze', 'a.aar'], ['analyze', '--analysis=permissions', 'a.aar'], ['preview', 'list']]) {
+    await assert.rejects(run(args, options), /^Error: Not passed on: (analyze|preview)\. There is only docs, skills\.$/);
+  }
+  assert.deepEqual([loaded, started], [[], []]);
+});
+
 test('every other command is refused before anything is loaded', async (t) => {
   const { options, loaded, started } = played(t);
-  const refused = ['auth', 'device', 'preview', 'studio', 'update', 'init', 'run', 'sdk', 'signals', 'emulator', 'help', '--sdk=x', '-V', 'toString'];
+  const refused = ['auth', 'device', 'studio', 'update', 'init', 'run', 'sdk', 'signals', 'emulator', 'help', '--sdk=x', '-V', 'toString'];
   for (const args of [...refused.map((c) => [c, 'login']), ['--no-metrics', 'auth', 'login'], ['--sdk=x', 'docs', 'search', 'x'], [],
     ['skills', 'add', 'edge-to-edge'], ['skills', 'remove', 'x'], ['skills', 'update'], ['skills'], ['docs', 'auth']]) {
     await assert.rejects(run(args, options), /^Error: Not passed on: /, args.join(' '));
@@ -98,6 +118,6 @@ test('Linux and Windows have a file, and another system gets a sentence', async 
 
 test('the exit code of the program is the answer, and one that does not start says so', async (t) => {
   const { options } = played(t, GOOD);
-  assert.equal(await run(['analyze', 'a.apk'], { ...options, start: () => ({ status: 2, signal: null }) }), 2);
-  await assert.rejects(run(['analyze', 'a.apk'], { ...options, start: () => ({ status: null, error: new Error('EACCES') }) }), /does not start: EACCES/);
+  assert.equal(await run(['skills', 'list'], { ...options, start: () => ({ status: 2, signal: null }) }), 2);
+  await assert.rejects(run(['skills', 'list'], { ...options, start: () => ({ status: null, error: new Error('EACCES') }) }), /does not start: EACCES/);
 });

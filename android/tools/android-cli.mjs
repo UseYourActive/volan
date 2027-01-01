@@ -1,10 +1,9 @@
-// Looks things up with the Android command line of Google, for whoever builds the app: its documentation, its ready
-// instructions ("skills"), and what is in an APK or a library. Only a help: no build, test or check may need it.
+// Looks things up with the Android command line of Google, for whoever builds the app: its documentation and its ready
+// instructions ("skills"). Only a help: no build, test or check may need it.
 // Usage, in android/:
 //   node tools/android-cli.mjs docs search "runtime permission location"   the pages that fit, each with a kb:// address
 //   node tools/android-cli.mjs docs fetch <kb://...>                       one of these pages, or an instruction, as text
 //   node tools/android-cli.mjs skills list | find <word>                   which instructions there are
-//   node tools/android-cli.mjs analyze <file.aar or .apk> [--analysis=permissions,optimization] [--format=json]
 // Exit: that of the program; 1 when it was not started, with the reason
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -18,14 +17,20 @@ export const VERSION = '1.1.17205650';
 /**
  * The program itself, not the small "android" that Google offers for installing: that one loads this file on its first
  * start and runs it without comparing anything. There is only "latest", so the checksum fixes the version.
+ * What this file unpacks from itself into the folder (its Java) is not compared again: who can change that can change
+ * this script too.
  */
 const LATEST = 'https://dl.google.com/android/cli/latest';
 export const PROGRAMS = {
   'linux-x64': { path: 'linux_x86_64/android-cli', sha256: 'b212fd14721f4d8eb384da72901230546bc67277a211eb1f41ef32f964896981' },
   'win32-x64': { path: 'windows_x86_64/android-cli.exe', sha256: '9ee3c5314655b8b52b4f3599be63a46ba84f8d5aa0f11c768178415c052378f1' },
 };
-/** `skills add` is missing on purpose: it copies the instructions of Google into the project. `docs fetch` shows them. */
-const PASSED_ON = { docs: ['search', 'fetch'], skills: ['list', 'find'], analyze: null };
+/**
+ * Only what loads texts. Missing on purpose: `skills add` copies the instructions of Google into the project (`docs fetch`
+ * shows them), and `analyze` and `preview` load "packs", which are programs that are started without comparing anything.
+ * Before a command is added here, watch what it loads and starts.
+ */
+const PASSED_ON = { docs: ['search', 'fetch'], skills: ['list', 'find'] };
 /** Said with every failure, so that nobody waits for the tool. */
 const WITHOUT = 'Go on without it: a page of developer.android.com with ".md" behind its address is plain text.';
 const TRY_MS = 180_000;
@@ -43,7 +48,7 @@ export function argumentsFor(args) {
     throw new Error(`Not passed on: ${command ?? '(nothing)'}. There is only ${Object.keys(PASSED_ON).join(', ')}.`);
   }
   const parts = PASSED_ON[command];
-  if (parts && !parts.includes(rest[0])) {
+  if (!parts.includes(rest[0])) {
     throw new Error(`Not passed on: ${command} ${rest[0] ?? '(nothing)'}. After "${command}" there is only ${parts.join(', ')}.`);
   }
   return ['--no-metrics', command, ...rest];
@@ -105,6 +110,21 @@ export async function program({
 }
 
 /**
+ * The environment of the program. Without its own variables: some of them name another server to load from.
+ * @param {string} home where the program keeps its files
+ */
+function environment(home) {
+  const own = Object.entries(process.env).filter(([name]) => !/^ANDROID_CLI_/i.test(name));
+  return { ...Object.fromEntries(own), ANDROID_USER_HOME: home };
+}
+
+/** Once a day the program asks for a new version and sends an id, also with --no-metrics. It does not when it "just asked". */
+function skipUpdateCheck(home) {
+  mkdirSync(join(home, 'cli'), { recursive: true });
+  writeFileSync(join(home, 'cli', 'last_update_check'), String(Math.floor(Date.now() / 1000)));
+}
+
+/**
  * Starts the program and returns its exit code.
  * @param {string[]} args
  * @param {{ start?: typeof spawnSync, folder?: string }} options also those of `program`
@@ -117,7 +137,9 @@ export async function run(args, { start = spawnSync, folder = FOLDER, ...from } 
   } catch (error) {
     throw new Error(`${error.message}\n${WITHOUT}`, { cause: error });
   }
-  const { status, signal, error } = start(file, passed, { stdio: 'inherit', env: { ...process.env, ANDROID_USER_HOME: join(folder, 'home') } });
+  const home = join(folder, 'home');
+  skipUpdateCheck(home);
+  const { status, signal, error } = start(file, passed, { stdio: 'inherit', env: environment(home) });
   if (error) throw new Error(`The Android command line does not start: ${error.message}\n${WITHOUT}`, { cause: error });
   if (signal) throw new Error(`The Android command line was stopped by ${signal}.`);
   return status;
