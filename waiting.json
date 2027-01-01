@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T09:41:14.830Z",
+  "at": "2027-01-01T09:42:29.483Z",
   "limit": null,
   "tickets": [
     {
@@ -657,6 +657,16 @@
       "also": [],
       "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
       "since": "2027-01-01T02:41:56.911Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 543,
+      "title": "Improvements of the blueprint to look at (0.16.0)",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T09:42:29.483Z"
     }
   ]
 }
