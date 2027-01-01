@@ -37,9 +37,12 @@ import com.volan.garage.testing.PaperSteps;
 import io.quarkus.test.common.WithTestResource;
 import io.quarkus.test.junit.QuarkusMock;
 import io.quarkus.test.junit.QuarkusTest;
+import io.restassured.RestAssured;
 import io.restassured.response.ValidatableResponse;
 import io.restassured.specification.RequestSpecification;
 import jakarta.inject.Inject;
+import java.io.IOException;
+import java.net.Socket;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
@@ -442,8 +445,7 @@ class AttachmentResourceTest {
   @Test
   void whileAllPlacesAreTakenAFileIsToldToComeBack() {
     final String attachment = added(BILL);
-    final List<Runnable> taken =
-        IntStream.range(0, config.atOnce()).mapToObj(_ -> places.take()).toList();
+    final List<Runnable> taken = allPlaces();
     try {
       final List<ValidatableResponse> answers =
           atOnce(
@@ -475,11 +477,68 @@ class AttachmentResourceTest {
     database.whileNoAttachmentCanBeSaved(
         () -> attach(member("anna"), car, expense, BILL).statusCode(500));
 
-    // All are free again: each of these would wait for a missing one and then fail
-    final List<Runnable> taken =
-        IntStream.range(0, config.atOnce()).mapToObj(_ -> places.take()).toList();
+    allPlacesAreFree();
+  }
+
+  /** Each of these would wait for a missing place and then fail. */
+  private void allPlacesAreFree() {
+    final List<Runnable> taken = allPlaces();
     taken.forEach(Runnable::run);
     assertThat(taken).hasSize(config.atOnce());
+  }
+
+  private List<Runnable> allPlaces() {
+    return IntStream.range(0, config.atOnce()).mapToObj(_ -> places.take()).toList();
+  }
+
+  /** The connection is closed before there is a place, so no answer ends that could free it. */
+  @ParameterizedTest
+  @ValueSource(strings = {"GET", "POST"})
+  void whoHangsUpWhileWaitingTakesNoPlaceAway(final String method) throws Exception {
+    final String attachment = added(BILL);
+    final List<Runnable> taken = allPlaces();
+    try {
+      final List<Socket> callers = new ArrayList<>();
+      for (int i = 0; i < config.atOnce(); i++) {
+        callers.add(
+            "GET".equals(method)
+                ? calling("GET", attachmentsOf(car) + "/" + attachment, 0)
+                : calling("POST", attachmentsOf(car) + "?" + expense, BILL.length));
+      }
+      // Long enough to reach the queue, and shorter than one waits there
+      Thread.sleep(1_000);
+      for (final Socket caller : callers) {
+        caller.close();
+      }
+      Thread.sleep(500);
+    } finally {
+      taken.forEach(Runnable::run);
+    }
+    // Whoever waited has had a place by now
+    Thread.sleep(500);
+
+    allPlacesAreFree();
+    assertThat(opened(attachment)).isEqualTo(BILL);
+    added(BILL);
+  }
+
+  /** A caller that can hang up, which the usual client of the tests cannot. */
+  private static Socket calling(final String method, final String path, final int announced)
+      throws IOException {
+    final Socket socket = new Socket("localhost", RestAssured.port);
+    final String head =
+        """
+        %s %s HTTP/1.1
+        Host: localhost
+        Authorization: Bearer %s
+        Idempotency-Key: %s
+        Content-Length: %d
+
+        """
+            .formatted(
+                method, path, TestIdentity.token("anna", "member"), UUID.randomUUID(), announced);
+    socket.getOutputStream().write(head.replace("\n", "\r\n").getBytes(StandardCharsets.US_ASCII));
+    return socket;
   }
 
   @Test

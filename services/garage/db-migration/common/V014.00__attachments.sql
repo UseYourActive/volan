@@ -1,4 +1,4 @@
--- Photos and PDFs of papers, fills and expenses. Files are in the database, so its nightly copy has them too.
+-- Photos and PDFs of papers, fills and expenses. Files are in the database, so a copy of it has them too.
 CREATE TABLE IF NOT EXISTS t_attachment (
     attachment_id   UUID PRIMARY KEY,
     -- Grows with every attachment: the order of the list and where a page continues.

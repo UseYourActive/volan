@@ -75,7 +75,7 @@ public class AttachmentBF {
 
   /**
    * @param whenAnswered gets what has to run once the answer is sent or has failed: until then the
-   *     content takes a place in the memory
+   *     content takes a place in the memory. It is called before the waiting for a place begins
    */
   public ContentDO open(
       final UUID attachmentId,
@@ -87,7 +87,7 @@ public class AttachmentBF {
         access
             .find(attachmentId, carId)
             .orElseThrow(() -> AttachmentChangesBA.notFound(attachmentId));
-    whenAnswered.accept(places.take());
+    places.takeUntil(whenAnswered);
     final byte[] content =
         access
             .findContent(attachmentId, carId)
