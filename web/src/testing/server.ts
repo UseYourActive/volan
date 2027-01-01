@@ -1,6 +1,6 @@
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { SETTINGS } from '../app/core/settings';
-import type { Car, Costs, Deadline, Expense, Fill, Paper } from '../app/core/api/api';
+import type { Car, Costs, Deadline, Expense, Fill, Paper, Reminder } from '../app/core/api/api';
 
 /** The surroundings of a component in a test. The real sign-in is never asked. */
 export const surroundings = [
@@ -35,6 +35,13 @@ export const deadline = (changes: Partial<Deadline> = {}): Deadline => ({
   dueOn: changes.validUntil ?? '2027-03-31',
   reason: 'END',
   daysLeft: 90,
+  ...changes,
+});
+
+/** An insurance that ends in a week, when the changes say nothing else. */
+export const reminder = (changes: Partial<Reminder> = {}): Reminder => ({
+  reminderId: '9f0d6c1e-1111-4222-8333-444455556666',
+  ...deadline({ validUntil: '2027-01-07', daysLeft: 7 }),
   ...changes,
 });
 
