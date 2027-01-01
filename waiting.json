@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T05:08:26.404Z",
+  "at": "2027-01-01T05:09:13.630Z",
   "limit": null,
   "tickets": [
     {
@@ -740,23 +740,23 @@
       "repo": "volan",
       "issue": 499,
       "title": "The update to blueprint 0.14.0 fails its checks",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #515",
-      "also": [
-        "PR #515 is being changed"
-      ],
-      "state": "[\"running\",null,null,515,null,null,null,\"security-reviewer\",null]",
-      "since": "2027-01-01T05:07:06.142Z"
+      "kind": "pr",
+      "reason": "PR #515 is approved and waits to be merged; no ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,515,null,null,null,null,null]",
+      "since": "2027-01-01T05:09:13.630Z"
     },
     {
       "repo": "volan",
       "issue": 507,
       "title": "A pull request with an old copy of a contract is refused",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,516,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T05:08:26.404Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #516",
+      "also": [
+        "PR #516 is being changed"
+      ],
+      "state": "[\"running\",null,null,516,null,null,null,\"security-reviewer\",null]",
+      "since": "2027-01-01T05:09:13.630Z"
     },
     {
       "repo": "volan",
