@@ -60,4 +60,20 @@ export const texts: Same<typeof en.texts> = {
       },
     },
   },
+  reminders: {
+    title: 'Напомняния',
+    loading: 'Напомнянията се зареждат',
+    failed: 'Напомнянията не можаха да се заредят. Възможно е да има такива, които не виждате тук.',
+    open: (count) => (count === 1 ? '1 напомняне' : `${count} напомняния`),
+    shown: (shown, all) => `${shown} от ${all} напомняния`,
+    more: 'Покажи още напомняния',
+    button: (does, reminder) => `${does}: ${reminder}`,
+    seen: 'Видяно',
+    isSeen: (reminder) => `Отбелязано като видяно: ${reminder}`,
+    isPaid: (reminder) => `Отбелязано като платено: ${reminder}`,
+  },
+};
+
+export const codes: Same<typeof en.codes> = {
+  REMINDER_NOT_FOUND: 'Това напомняне вече не съществува.',
 };

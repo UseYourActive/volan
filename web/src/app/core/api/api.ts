@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import createClient, { type Middleware } from 'openapi-fetch';
 import type { components, operations, paths } from './generated/garage-v1';
 import { SignIn } from '../sign-in/sign-in';
@@ -24,12 +24,15 @@ export type PaperKind = components['schemas']['PaperKind'];
 /** A part of an insurance or a tax. */
 export type Payment = components['schemas']['Payment'];
 export type PaperProposal = components['schemas']['PaperProposal'];
+export type Reminder = components['schemas']['Reminder'];
 /** What the service needs to know before it proposes the days and the price of a paper. */
 export type ProposalQuestion = operations['proposePaper']['parameters']['query'];
 export type VignetteSort = components['schemas']['VignetteSort'];
 type Problem = components['schemas']['Problem'];
 
 const PATIENCE = 15_000;
+/** A change of a car itself or its archiving, of a paper or of one of its parts. Each can change what the person is reminded of. */
+const CHANGES_DEADLINES = /^\/garage\/v1\/cars\/[^/]+(\/(papers|archive)(\/.*)?)?$/;
 
 /** Why a call did not work. Its code decides the text; the words of the server are never shown. */
 export class ApiProblem extends Error {
@@ -47,6 +50,10 @@ export class ApiProblem extends Error {
 export class Api {
   private readonly signIn = inject(SignIn);
 
+  private readonly changes = signal(0);
+  /** How often a car or a paper was changed here: what was read about deadlines before the last change can be old. */
+  readonly deadlineChanges = this.changes.asReadonly();
+
   private client<P extends object>() {
     const client = createClient<P>({ baseUrl: location.origin, fetch: (request) => this.send(request) });
     client.use(this.token);
@@ -59,8 +66,10 @@ export class Api {
       if (token) request.headers.set('Authorization', `Bearer ${token}`);
       return request;
     },
-    onResponse: ({ response }) => {
+    onResponse: ({ request, response }) => {
       if (response.status === 401) this.signIn.expire();
+      if (response.ok && request.method !== 'GET' && CHANGES_DEADLINES.test(new URL(request.url).pathname))
+        this.changes.update((count) => count + 1);
     },
   };
 
