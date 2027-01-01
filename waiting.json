@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:29:22.820Z",
+  "at": "2027-01-01T10:31:29.491Z",
   "limit": null,
   "tickets": [
     {
@@ -26,11 +26,11 @@
       "repo": "volan",
       "issue": 72,
       "title": "Add, change and archive a car in the app",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #553 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2027-01-01T10:09:51.672Z"
+      "state": "[\"pr\",\"checks\",null,553,null,null,null,null,null]",
+      "since": "2027-01-01T10:31:29.491Z"
     },
     {
       "repo": "volan",
@@ -66,11 +66,11 @@
       "repo": "volan",
       "issue": 76,
       "title": "What a car costs, in the app",
-      "kind": "pr",
-      "reason": "PR #550 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,550,null,null,null,null,null]",
-      "since": "2027-01-01T10:25:01.651Z"
+      "state": "[\"next\",null,null,550,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T10:31:29.491Z"
     },
     {
       "repo": "volan",
@@ -249,12 +249,12 @@
       "issue": 316,
       "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #544",
+      "reason": "running: examiner on PR #544",
       "also": [
         "PR #544 is being changed"
       ],
-      "state": "[\"running\",null,null,544,null,null,null,\"security-reviewer\",null]",
-      "since": "2027-01-01T10:27:32.149Z"
+      "state": "[\"running\",null,null,544,null,null,null,\"examiner\",null]",
+      "since": "2027-01-01T10:31:29.491Z"
     },
     {
       "repo": "volan",
@@ -593,10 +593,10 @@
       "issue": 444,
       "title": "The speed of our pages is measured in every pull request of the client",
       "kind": "pr",
-      "reason": "PR #459 waits for its checks",
+      "reason": "PR #459 is approved and waits to be merged; no ticket waits for its files",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,459,null,null,null,null,null]",
-      "since": "2027-01-01T10:18:23.732Z"
+      "state": "[\"pr\",\"approved\",null,459,null,null,null,null,null]",
+      "since": "2027-01-01T10:31:29.491Z"
     },
     {
       "repo": "volan",
@@ -652,13 +652,41 @@
       "repo": "volan",
       "issue": 549,
       "title": "The checks that need Docker wait out a short outage of the registry, and none passes without Docker",
-      "kind": "running",
-      "reason": "running: platform-engineer on PR #552",
-      "also": [
-        "PR #552 is being changed"
-      ],
-      "state": "[\"running\",null,null,552,null,null,null,\"platform-engineer\",null]",
-      "since": "2027-01-01T10:29:22.820Z"
+      "kind": "pr",
+      "reason": "PR #552 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,552,null,null,null,null,null]",
+      "since": "2027-01-01T10:31:29.491Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 554,
+      "title": "Каско as a paper of its own",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
+      "also": [],
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2027-01-01T10:31:29.491Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 555,
+      "title": "Everybody chooses when a paper reminds, also on a day of their own",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T10:31:29.491Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 556,
+      "title": "Reminders by e-mail and SMS",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T10:31:29.491Z"
     }
   ]
 }
