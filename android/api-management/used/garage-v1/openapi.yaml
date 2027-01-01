@@ -78,6 +78,7 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/CarRefused' }
         '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/cars/{carId}:
     parameters:
@@ -103,7 +104,10 @@ paths:
       tags: [Cars]
       operationId: changeCar
       summary: Replace everything the owner says about a car
-      description: A field that is left out becomes empty. It is safe to repeat. An archived car is read only; bring it back first.
+      description: >-
+        A field that is left out becomes empty. It is safe to repeat. An archived car is read only; bring it back first.
+        A make or model that the car has without a key, because it was typed before there were lists, may be sent again
+        exactly as it is answered, the model only with the same make
       requestBody:
         required: true
         content:
@@ -124,6 +128,7 @@ paths:
           content:
             application/problem+json:
               schema: { $ref: '#/components/schemas/Problem' }
+        '422': { $ref: '#/components/responses/CarRefused' }
         '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/cars/{carId}/archive:
     parameters:
@@ -996,6 +1001,13 @@ components:
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
+    CarRefused:
+      description: >-
+        MAKE_NOT_IN_LIST when there is no such make. MODEL_NOT_OF_MAKE when the make has no such model, or when there is
+        a model and no make. Nothing was saved
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
     NoFill:
       description: CAR_NOT_FOUND or FILL_NOT_FOUND. There is no such car or no such fill of this car, or it belongs to somebody else; the answer does not tell which
       content:
@@ -1130,15 +1142,27 @@ components:
           maxLength: 12
           pattern: '^[^\x00-\x1F\x7F]*$'
           example: TEST 001
+        makeKey:
+          type: string
+          description: The key of a make, as GET /garage/v1/makes answers it. With it, make is not looked at. Spaces at the ends are removed; without anything left it is like leaving it out
+          maxLength: 40
+          pattern: '^[^\x00-\x1F\x7F]*$'
+          example: toyota
         make:
           type: string
-          description: Who built it. Spaces at the ends are removed; without anything left it is empty
+          description: The name or a search name of a make, for clients without the keys. Capitals, marks on letters, spaces and hyphens do not count. Spaces at the ends are removed; without anything left it is empty
           maxLength: 40
           pattern: '^[^\x00-\x1F\x7F]*$'
           example: Toyota
+        modelKey:
+          type: string
+          description: The key of a model of this make, as GET /garage/v1/makes/{makeKey}/models answers it. With it, model is not looked at. Otherwise treated like makeKey
+          maxLength: 40
+          pattern: '^[^\x00-\x1F\x7F]*$'
+          example: corolla
         model:
           type: string
-          description: Treated like make
+          description: The name or a search name of a model of this make, treated like make
           maxLength: 40
           pattern: '^[^\x00-\x1F\x7F]*$'
           example: Corolla
@@ -1159,8 +1183,10 @@ components:
         carId: { type: string, format: uuid }
         name: { type: string }
         plate: { type: string, description: Absent when the car has none }
-        make: { type: string, description: Absent when it is not known }
-        model: { type: string, description: Absent when it is not known }
+        makeKey: { type: string, description: 'Absent when the make is not known, or was typed once and is not in the list' }
+        make: { type: string, description: 'The name from the list; without a key, what was typed once. Absent when it is not known' }
+        modelKey: { type: string, description: 'Absent when the model is not known, or was typed once and is not one of the make' }
+        model: { type: string, description: 'The name from the list; without a key, what was typed once. Absent when it is not known' }
         year: { type: integer, format: int32, description: Absent when it is not known }
         fuel: { $ref: '#/components/schemas/Fuel' }
         createdAt: { type: string, format: date-time }

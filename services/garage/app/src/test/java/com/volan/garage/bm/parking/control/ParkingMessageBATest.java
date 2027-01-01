@@ -18,7 +18,7 @@ class ParkingMessageBATest {
 
   /** The plate goes through the car, which makes the capitals. */
   private static ParkingMessageDO messageFor(final String typed) {
-    final var car = new CarDetailsDO("Family car", typed, null, null, null, null);
+    final var car = new CarDetailsDO("Family car", typed, null, null, null, null, null, null);
     return new ParkingMessageBA().of(car.plate());
   }
 
