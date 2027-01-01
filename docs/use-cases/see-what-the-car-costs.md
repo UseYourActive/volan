@@ -27,7 +27,7 @@ A reload, a bookmark and the back button open the time that was chosen.
 
 ## Rules behind it
 
-WEB-002, WEB-003, WEB-031, WEB-032, WEB-033 and WEB-034 of `web`, CST-001 and CST-002 of `services/garage`
+WEB-002, WEB-003, WEB-032, WEB-033, WEB-034 and WEB-035 of `web`, CST-001 and CST-002 of `services/garage`
 
 ## Not part of it
 
