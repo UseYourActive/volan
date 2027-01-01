@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:57:59.259Z",
+  "at": "2027-01-01T01:00:05.309Z",
   "limit": null,
   "tickets": [
     {
@@ -755,20 +755,20 @@
       "issue": 389,
       "title": "Stay signed in when the connection comes back only some seconds after the page woke up",
       "kind": "same-file",
-      "reason": "same file as PR #455: `web/localdeployment/stand-ins/login.mjs`",
+      "reason": "same file as PR #476: `web/src/app/core/sign-in/sign-in.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/login.mjs\",455,null,null,null,null,null]",
-      "since": "2027-01-01T00:03:56.106Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/sign-in/sign-in.ts\",476,null,null,null,null,null]",
+      "since": "2027-01-01T01:00:05.309Z"
     },
     {
       "repo": "volan",
       "issue": 402,
       "title": "After a reload, one press of \"back\" leads to the page before",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #476 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2027-01-01T00:48:03.365Z"
+      "state": "[\"pr\",\"checks\",null,476,null,null,null,null,null]",
+      "since": "2027-01-01T01:00:05.309Z"
     },
     {
       "repo": "volan",
@@ -785,10 +785,10 @@
       "issue": 414,
       "title": "Buttons and checkboxes show the focus of the keyboard with a clear ring",
       "kind": "same-file",
-      "reason": "same file as ticket #402: `web/e2e/pages.ts`",
+      "reason": "same file as ticket #53: `web/src/styles.scss`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/e2e/pages.ts\",null,402,null,null,null,null]",
-      "since": "2027-01-01T00:51:20.182Z"
+      "state": "[\"same-file\",null,\"web/src/styles.scss\",null,53,null,null,null,null]",
+      "since": "2027-01-01T01:00:05.309Z"
     },
     {
       "repo": "volan",
