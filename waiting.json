@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T02:51:58.832Z",
+  "at": "2027-01-01T02:52:56.119Z",
   "limit": null,
   "tickets": [
     {
@@ -252,11 +252,13 @@
       "repo": "volan",
       "issue": 292,
       "title": "An insurance and a tax know their parts and which of them are paid",
-      "kind": "next",
-      "reason": "next: backend-developer starts to solve a merge conflict",
-      "also": [],
-      "state": "[\"next\",null,null,488,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2027-01-01T02:51:58.832Z"
+      "kind": "running",
+      "reason": "running: backend-developer on PR #488",
+      "also": [
+        "PR #488 is being changed"
+      ],
+      "state": "[\"running\",null,null,488,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T02:52:56.119Z"
     },
     {
       "repo": "volan",
