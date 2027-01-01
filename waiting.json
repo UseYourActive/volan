@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:38:20.050Z",
+  "at": "2027-01-01T10:40:02.405Z",
   "limit": null,
   "tickets": [
     {
@@ -26,11 +26,13 @@
       "repo": "volan",
       "issue": 72,
       "title": "Add, change and archive a car in the app",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,553,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T10:38:20.050Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #553",
+      "also": [
+        "PR #553 is being changed"
+      ],
+      "state": "[\"running\",null,null,553,null,null,null,\"security-reviewer\",null]",
+      "since": "2027-01-01T10:40:02.405Z"
     },
     {
       "repo": "volan",
@@ -66,13 +68,11 @@
       "repo": "volan",
       "issue": 76,
       "title": "What a car costs, in the app",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #550",
-      "also": [
-        "PR #550 is being changed"
-      ],
-      "state": "[\"running\",null,null,550,null,null,null,\"code-reviewer\",null]",
-      "since": "2027-01-01T10:38:20.050Z"
+      "kind": "pr",
+      "reason": "PR #550 is approved and waits to be merged; no ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,550,null,null,null,null,null]",
+      "since": "2027-01-01T10:40:02.405Z"
     },
     {
       "repo": "volan",
@@ -632,11 +632,13 @@
       "repo": "volan",
       "issue": 495,
       "title": "The browser test about a new car passes whatever other tests add at the same moment",
-      "kind": "pr",
-      "reason": "PR #551 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,551,null,null,null,null,null]",
-      "since": "2027-01-01T10:25:01.651Z"
+      "kind": "running",
+      "reason": "running: examiner on PR #551",
+      "also": [
+        "PR #551 is being changed"
+      ],
+      "state": "[\"running\",null,null,551,null,null,null,\"examiner\",null]",
+      "since": "2027-01-01T10:40:02.405Z"
     },
     {
       "repo": "volan",
@@ -660,33 +662,23 @@
     },
     {
       "repo": "volan",
-      "issue": 554,
-      "title": "Каско as a paper of its own",
+      "issue": 555,
+      "title": "Everybody chooses when a paper reminds, also on a day of their own",
       "kind": "running",
       "reason": "running: ticket-writer",
       "also": [],
       "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2027-01-01T10:32:15.196Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 555,
-      "title": "Everybody chooses when a paper reminds, also on a day of their own",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
-      "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T10:31:29.491Z"
+      "since": "2027-01-01T10:40:02.405Z"
     },
     {
       "repo": "volan",
       "issue": 556,
       "title": "Reminders by e-mail and SMS",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T10:31:29.491Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T10:40:02.405Z"
     },
     {
       "repo": "volan",
