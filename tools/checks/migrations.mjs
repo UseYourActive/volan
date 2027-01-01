@@ -3,7 +3,7 @@
 // each connection. Scripts that are new since base are also read by squawk, which knows what blocks a table in use.
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { docker, reasonOf } from './actionlint.mjs';
+import { docker, fetchImage, listOf } from './actionlint.mjs';
 import { added, changedOrRemoved, files, read } from './lib.mjs';
 
 // Version 2.77.0. Which rules are on stands in squawk.toml.
@@ -30,16 +30,16 @@ const WITH_REASON = /^\s*-- squawk-ignore [a-z-]+(?:, ?[a-z-]+)* -- \S.{9,}$/;
  * @param {string} root
  * @param {string[]} scripts paths below root
  * @param {typeof docker} start starts docker
+ * @param time the clock and the pause of `fetchImage`
  * @throws when squawk did not run to its end, so that this is never a pass
  */
-export function squawk(root, scripts, start = docker) {
+export function squawk(root, scripts, start = docker, time = undefined) {
+  const missing = fetchImage(SQUAWK, start, time);
+  if (missing) throw new Error(`squawk: ${missing}`);
   // As the owner of the files, who can read them wherever they are
   const user = process.getuid ? ['--user', `${process.getuid()}:${process.getgid()}`] : [];
-  const run = start(['run', '--rm', '--network', 'none', ...user, '-v', `${resolve(root, 'db-migration')}:/repo/db-migration:ro`,
-    '-v', `${SETTINGS}:/squawk.toml:ro`, '-w', '/repo', SQUAWK, '--config', '/squawk.toml', '--reporter', 'json', ...scripts]);
-  let found = null;
-  try { found = JSON.parse(run.stdout); } catch { /* said below */ }
-  if (run.error || !Array.isArray(found) || run.status !== (found.length ? 1 : 0)) throw new Error(`squawk: ${reasonOf(run)}`);
+  const found = listOf('squawk', start(['run', '--rm', '--pull', 'never', '--network', 'none', ...user, '-v', `${resolve(root, 'db-migration')}:/repo/db-migration:ro`,
+    '-v', `${SETTINGS}:/squawk.toml:ro`, '-w', '/repo', SQUAWK, '--config', '/squawk.toml', '--reporter', 'json', ...scripts]));
   // It counts lines from 0
   return found.map((f) => ({ file: f.file, line: f.line + 1, text: `${f.rule_name}: ${f.message}${f.help ? `; ${f.help}` : ''}` }));
 }
@@ -47,7 +47,7 @@ export function squawk(root, scripts, start = docker) {
 /** Also looked at in every part, when the repository holds the whole project. */
 export const IN_PARTS = true;
 
-export function check(root, { base, start } = {}) {
+export function check(root, { base, start, time } = {}) {
   const all = files(root, SCRIPT);
   if (!all.length) return { skipped: 'no db-migration folder with scripts' };
   const problems = [];
@@ -82,7 +82,7 @@ export function check(root, { base, start } = {}) {
         if (EXCEPTION.test(text) && !WITH_REASON.test(text)) problems.push({ file, line: i + 1, text: 'an exception is written "-- squawk-ignore <rule> -- <reason>", in the line above the statement' });
       });
     }
-    if (fresh.length) problems.push(...squawk(root, fresh, start));
+    if (fresh.length) problems.push(...squawk(root, fresh, start, time));
   }
   return { problems, looked: all.length };
 }

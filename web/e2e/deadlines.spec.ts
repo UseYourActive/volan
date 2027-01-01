@@ -142,7 +142,7 @@ test('many cars: more of each table on request, and "back" from a car leads here
   await expect(page.getByText('3 days since the inspection ended')).toBeVisible();
   await expect(rows(page, 'Paper')).toHaveCount(20);
   await expect(rows(page, 'Name')).toHaveCount(20);
-  const more = page.getByRole('button', { name: 'Show more' });
+  const more = page.getByRole('button', { name: 'Show more', exact: true });
   await more.last().click();
   await expect(rows(page, 'Name')).toHaveCount(40);
   await expect(page.getByText('40 cars')).toBeVisible();
@@ -152,7 +152,7 @@ test('many cars: more of each table on request, and "back" from a car leads here
   await looksRight(page);
 
   await rows(page, 'Paper').first().getByRole('link').click();
-  await expect(page.getByRole('link', { name: 'Renew the inspection' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Renew the inspection', exact: true })).toBeVisible();
   await page.goBack();
   await expect(page.getByRole('heading', { name: 'What ends next' })).toBeVisible();
 });

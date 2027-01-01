@@ -33,6 +33,10 @@ header {
   }
 }
 
+.count {
+  color: var(--mat-sys-on-surface);
+}
+
 svg {
   flex: none;
   width: var(--space-3);
@@ -137,6 +141,7 @@ svg {
 
   .entry {
     flex: 1 1 0;
+    position: relative;
     flex-direction: column;
     justify-content: center;
     min-width: 0;
@@ -148,6 +153,13 @@ svg {
     &:focus-visible {
       outline-offset: calc(-2 * var(--line-of-chosen));
     }
+  }
+
+  /* Beside the picture, because the name fills its line */
+  .count {
+    position: absolute;
+    top: var(--space-1);
+    inset-inline-start: calc(50% + var(--space-2));
   }
 
   .account {

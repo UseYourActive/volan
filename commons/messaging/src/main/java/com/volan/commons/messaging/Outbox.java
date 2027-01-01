@@ -17,8 +17,9 @@ import org.jooq.impl.DSL;
 import org.jooq.impl.SQLDataType;
 
 /**
- * Events that wait for the topic. They are written in the transaction of the change they tell
- * about: both are there, or none. The table comes from the scripts of the service.
+ * The events of this service. They are written in the transaction of the change they tell about:
+ * both are there, or none. {@link OutboxSender} gives each its number afterwards. The table comes
+ * from the scripts of the service.
  */
 @ApplicationScoped
 public class Outbox {
@@ -35,6 +36,9 @@ public class Outbox {
   static final Field<OffsetDateTime> SENT_AT =
       DSL.field(DSL.name("sent_at"), SQLDataType.TIMESTAMPWITHTIMEZONE);
 
+  /** Empty while the event waits. */
+  static final Field<Long> FEED_NUMBER = DSL.field(DSL.name("feed_number"), SQLDataType.BIGINT);
+
   private final DSLContext db;
   private final ObjectMapper json;
   private final Clock clock;
@@ -45,7 +49,12 @@ public class Outbox {
     this.clock = clock;
   }
 
-  /** Refuses to work without a transaction, because then the event could get lost. */
+  /**
+   * Refuses to work without a transaction, because then the event could get lost.
+   *
+   * <p>Lock or insert the row that the key names before: otherwise two changes of it at the same
+   * moment can change places.
+   */
   @Transactional(Transactional.TxType.MANDATORY)
   public void append(final String type, final String key, final Object payload) {
     db.insertInto(TABLE)

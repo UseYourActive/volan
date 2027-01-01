@@ -8,6 +8,7 @@ import {
   type Payment,
   type VignetteSort,
 } from '../../core/api/api';
+import { dayAfter } from '../../shared/day';
 import { refuseWhatIsNoCar } from '../../shared/unknown-car';
 
 export const NO_PAPER = 'PAPER_NOT_FOUND';
@@ -34,6 +35,10 @@ export const endsSoon = (days: number): boolean => days <= SOON;
 /** A tax whose parts are all paid: nobody has to think of its last day, as the service says too. */
 export const isSettled = ({ tax }: Pick<Paper, 'tax'>): boolean =>
   !!tax?.payments?.length && tax.payments.every(({ paid }) => paid);
+
+/** The day the next paper of this kind can begin. A tax is for a year, also when its last day to pay is in the next one. */
+export const firstDayAfter = ({ kind, tax, validUntil }: Pick<Paper, 'kind' | 'tax' | 'validUntil'>): string =>
+  kind === 'TAX' ? `${(tax?.year ?? Number(validUntil.slice(0, 4))) + 1}-01-01` : dayAfter(validUntil);
 
 /**
  * Every paper of the car, what ends last first. All pages, because they are sorted over all kinds: a kind that is not on

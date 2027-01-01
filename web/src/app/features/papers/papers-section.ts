@@ -13,11 +13,11 @@ import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 import { answer, Api, type Paper } from '../../core/api/api';
 import { Language } from '../../core/texts/language';
-import { dayAfter, daysFrom, today } from '../../shared/day';
+import { daysFrom, today } from '../../shared/day';
 import { Loading } from '../../shared/loading';
 import { Problem } from '../../shared/problem';
 import { type Mark, PaperParts } from './paper-parts';
-import { KINDS, partsOf, valueOf } from './papers-of-car';
+import { firstDayAfter, KINDS, partsOf, valueOf } from './papers-of-car';
 
 const PAGE = 20;
 const hasOpenPart = (paper: Paper) => partsOf(paper).some(({ paid }) => !paid);
@@ -63,7 +63,7 @@ export class PapersSection {
               ? this.t().papers.begins(this.language.day(paper.validFrom))
               : undefined,
           more: [this.detailsOf(paper), this.priceOf(paper), paper.note].filter(Boolean).join(' · '),
-          next: { kind: paper.kind, from: this.nextOf(paper), sort: paper.vignette?.sort },
+          next: { kind: paper.kind, from: firstDayAfter(paper), sort: paper.vignette?.sort },
           parts: partsOf(paper).length > 0,
           ticked: this.tickedOf(paper),
         };
@@ -126,11 +126,6 @@ export class PapersSection {
     return partsOf(paper)
       .map(({ dueOn }) => dueOn)
       .filter((dueOn) => this.ticked().includes(placeOf(paper, dueOn)));
-  }
-
-  /** A tax is for a year, also when its last day to pay is in the next one. */
-  private nextOf({ kind, tax, validUntil }: Paper): string {
-    return kind === 'TAX' ? `${(tax?.year ?? Number(validUntil.slice(0, 4))) + 1}-01-01` : dayAfter(validUntil);
   }
 
   /** The sort of a vignette, or the result and the kilometres of an inspection. Older papers have none of it. */

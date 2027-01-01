@@ -7,7 +7,7 @@
 ## Steps
 
 1. The member chooses the name of the car in "Your cars".
-2. The page begins with what ends next: a large number of days until the next paper ends, or since it ended, and a line of the next twelve months with a mark for each paper. Below stand the papers and the last expenses. With several cars, links at the top lead to the newest ones and to all.
+2. The page begins with what ends next: a large number of days until the next paper ends, or since it ended, and a line of the next twelve months with a mark for each paper that ends by then or has ended. Below stand the papers and the last expenses. With several cars, links at the top lead to the newest ones and to all.
 3. Under "About the car" stands what is known: number plate, make, model, year and fuel. What is not known is left out.
 4. They choose "Change the car" there and correct or complete the form. Another make empties the model.
 5. They choose "Save the changes".
@@ -30,7 +30,7 @@
 
 ## Rules behind it
 
-CAR-001, CAR-003, CAR-004, CAR-005, CAR-007, CAR-009 and CAR-010 of `services/garage`; WEB-001, WEB-002, WEB-004, WEB-013, WEB-019, WEB-037, WEB-040 and WEB-041 of `web`
+CAR-001, CAR-003, CAR-004, CAR-005, CAR-007, CAR-009 and CAR-010 of `services/garage`; WEB-001, WEB-002, WEB-004, WEB-013, WEB-019, WEB-037, WEB-044 and WEB-045 of `web`
 
 ## Not part of it
 

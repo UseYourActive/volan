@@ -9,7 +9,7 @@ The facts about other apps stand in the [comparison](comparison.md).
 
 | Strengths | Weaknesses |
 | --- | --- |
-| One plan for papers, road, friends and the car | Today only cars, papers with what ends next, fuel, expenses and what a car costs work; reminders are made, but nobody sees them yet |
+| One plan for papers, road, friends and the car | Today only cars, papers with what ends next and reminders, fuel, expenses and what a car costs work; a reminder is seen only by whoever opens Volan in the browser |
 | Private first: every request is checked for whose car it is; no ads, no sold data | The Android app only shows what ends next and the cars, nothing can be added there yet; there is no iPhone app |
 | Cars from Moskvich to Tesla, of any age, several for free | No users, no ratings, no known name |
 | Costs almost nothing to run, so no pressure to earn | Runs on one laptop until the free server is there |
@@ -26,7 +26,7 @@ The facts about other apps stand in the [comparison](comparison.md).
 What follows when they are combined:
 
 - **Strength and opportunity, attack:** give away what others charge for, then add friends on the way
-- **Weakness and opportunity, catch up:** reminders and the Android app before anything new
+- **Weakness and opportunity, catch up:** reminders on the phone and the rest of the Android app before anything new
 - **Strength and threat, defend:** do not race Waze on traffic. Open Waze or Google Maps with one tap, and win on the cost of the trip, papers and friends
 - **Weakness and threat, avoid:** no strangers while it runs on a laptop. First the server, a backup and a tested restore
 
