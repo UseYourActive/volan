@@ -33,7 +33,8 @@ export function garage() {
     let who;
     try { who = JSON.parse(Buffer.from(/^Bearer [^.]+\.([^.]+)\./.exec(headers.authorization)[1], 'base64url')); } catch { return problem(401, 'NOT_SIGNED_IN'); }
     if (!who.realm_access?.roles.includes('member')) return problem(403, 'NOT_ALLOWED');
-    const [, carId, part, id, dueOn] = /^\/garage\/v1\/cars\/([^/]+)\/([^/]+)(?:\/([^/]+)(?:(?<=\/papers\/[^/]+)\/payments\/([^/]+))?)?$/.exec(url.pathname) ?? [];
+    const [, carId, part, id, dueOn] = /^\/garage\/v1\/cars\/([^/]+)\/(papers)\/([^/]+)\/payments\/([^/]+)$/.exec(url.pathname)
+      ?? /^\/garage\/v1\/cars\/([^/]+)\/([^/]+)(?:\/([^/]+))?$/.exec(url.pathname) ?? [];
     if (Object.hasOwn(OF_CAR, part ?? '')) {
       const mine = all.find((c) => c.owner === who.sub && c.car.carId === carId);
       return mine ? OF_CAR[part](mine, id, { method, url, headers, body }, keys, dueOn) : problem(404, 'CAR_NOT_FOUND');

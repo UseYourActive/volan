@@ -116,7 +116,8 @@ export class TaxForm extends PartsForm implements OnInit {
     const { year, validFrom, validUntil } = this.form.getRawValue();
     const { payments = [] } = this.payments();
     // A typed day can be later than the one of the law, for a car that was bought late in the year
-    const last = [validUntil, ...payments.map(({ dueOn }) => dueOn)].filter(hasPossibleYear).sort().at(-1) ?? validFrom;
+    const days = [validUntil, ...payments.map(({ dueOn }) => dueOn)].filter(hasPossibleYear);
+    const last = days.sort((a, b) => a.localeCompare(b)).at(-1) ?? validFrom;
     this.send.emit({
       kind: 'TAX',
       validFrom,
