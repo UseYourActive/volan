@@ -269,6 +269,8 @@ const suggestions = (page: Page) => page.getByRole('listbox').getByRole('option'
 async function pick(page: Page, text: string, name: string): Promise<void> {
   await page.keyboard.type(text);
   await expect(suggestions(page)).toHaveText([name]);
+  // Angular Material forgets the active entry in a timer of its own after the list changed; no person is that quick
+  await page.evaluate(() => new Promise((done) => setTimeout(done, 20)));
   await page.keyboard.press('ArrowDown');
   await expect(page.getByRole('option', { name })).toHaveClass(/active/);
   await page.keyboard.press('Enter');
