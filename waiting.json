@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T07:19:17.909Z",
+  "at": "2027-01-01T07:19:59.248Z",
   "limit": null,
   "tickets": [
     {
@@ -707,10 +707,10 @@
       "issue": 509,
       "title": "The links of \"What ends next\" show the whole ring of the focus",
       "kind": "pr",
-      "reason": "PR #528 is approved and waits to be merged; no ticket waits for its files",
+      "reason": "PR #528 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,528,null,null,null,null,null]",
-      "since": "2027-01-01T07:19:17.909Z"
+      "state": "[\"pr\",\"checks\",null,528,null,null,null,null,null]",
+      "since": "2027-01-01T07:19:59.248Z"
     }
   ]
 }
