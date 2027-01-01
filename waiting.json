@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:05:30.920Z",
+  "at": "2027-01-01T00:06:18.905Z",
   "limit": null,
   "tickets": [
     {
@@ -839,12 +839,12 @@
       "issue": 443,
       "title": "A database script that could block the running service is refused",
       "kind": "running",
-      "reason": "running: examiner on PR #451",
+      "reason": "running: code-reviewer on PR #451",
       "also": [
         "PR #451 is being changed"
       ],
-      "state": "[\"running\",null,null,451,null,null,null,\"examiner\",null]",
-      "since": "2027-01-01T00:05:30.920Z"
+      "state": "[\"running\",null,null,451,null,null,null,\"code-reviewer\",null]",
+      "since": "2027-01-01T00:06:18.905Z"
     },
     {
       "repo": "volan",
