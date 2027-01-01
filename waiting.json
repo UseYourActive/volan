@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T07:59:35.234Z",
+  "at": "2027-01-01T08:00:19.214Z",
   "limit": null,
   "tickets": [
     {
@@ -193,16 +193,6 @@
       "also": [],
       "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
       "since": "2026-12-31T16:40:43.566Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 287,
-      "title": "Choose make and model from lists in the client",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T07:59:35.234Z"
     },
     {
       "repo": "volan",
@@ -585,10 +575,10 @@
       "issue": 371,
       "title": "The ecological group in the form of a car, with where to find it",
       "kind": "waits-for",
-      "reason": "waits for ticket #369, #287",
+      "reason": "waits for ticket #369",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[369,287],null,null,null]",
-      "since": "2026-12-31T17:50:54.450Z"
+      "state": "[\"waits-for\",null,null,null,null,[369],null,null,null]",
+      "since": "2027-01-01T08:00:19.214Z"
     },
     {
       "repo": "volan",
