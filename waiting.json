@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T06:36:18.706Z",
+  "at": "2027-01-01T06:37:07.789Z",
   "limit": null,
   "tickets": [
     {
@@ -700,11 +700,11 @@
       "repo": "volan",
       "issue": 509,
       "title": "The links of \"What ends next\" show the whole ring of the focus",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #528 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2027-01-01T06:24:09.333Z"
+      "state": "[\"pr\",\"checks\",null,528,null,null,null,null,null]",
+      "since": "2027-01-01T06:37:07.789Z"
     }
   ]
 }
