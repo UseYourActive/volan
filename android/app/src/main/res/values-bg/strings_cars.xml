@@ -26,7 +26,8 @@
     <string name="car_archive_text">Тя ще излезе от списъка ви и няма да може да се променя. Всичко за нея се пази и можете да я върнете по всяко време.</string>
     <string name="car_archive_no">Остави я в списъка</string>
     <string name="car_archive_done">Колата е архивирана. Ще я намерите в „Архивирани коли“.</string>
-    <string name="car_archived">Архивирана на %1$s. Върнете я, за да я промените.</string>
+    <!-- Without a second full stop: a Bulgarian date ends with "г." -->
+    <string name="car_archived">Архивирана на %1$s Върнете я, за да я промените.</string>
     <string name="car_restore">Върни колата</string>
     <string name="car_restored">Колата отново е в списъка ви.</string>
     <string name="cars_archived">Архивирани коли</string>

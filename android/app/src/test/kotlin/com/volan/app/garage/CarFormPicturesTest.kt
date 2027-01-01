@@ -115,7 +115,13 @@ class CarFormPicturesTest(
         notRead: ApiProblem? = null,
         then: Pictures.() -> Unit = {},
     ) = picture.ofPage(name, { picture.then() }) {
-        CarFormPage(CarFormShown(isNew, draft, lists, sending, notRead, archived = archived, lastYear = 2027), CarFormActions())
+        CarFormPage(
+            CarFormShown(isNew, draft, lists, sending, notRead, archived = archived, lastYear = 2027),
+            CarFormActions({
+                draft
+                    ?: Draft()
+            }),
+        )
     }
 
     private fun Pictures.press(

@@ -70,14 +70,21 @@ class Pictures(
         part.compose.waitForIdle()
         captureScreenRoboImage("build/pictures/$name-${look.name.lowercase().replace('_', '-')}.png")
         assertEquals("These texts are cut off", emptyList<String>(), textsCutOff())
+        assertEquals("A Bulgarian date ends with a full stop, so none follows it", emptyList<String>(), texts().filter { ".." in it })
     }
 
     /** The texts on the screen that a person cannot read to their end. */
-    fun textsCutOff(): List<String> {
+    fun textsCutOff() = nodes().filter(::isCutOff).map(::textOf)
+
+    private fun texts() = nodes().map(::textOf)
+
+    private fun textOf(node: SemanticsNode) = layoutOf(node).layoutInput.text.text
+
+    private fun nodes(): List<SemanticsNode> {
         val texts = part.compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true)
         val nodes = texts.fetchSemanticsNodes()
         assertTrue("No text in the picture, or this check no longer finds them", nodes.isNotEmpty())
-        return nodes.filter(::isCutOff).map { layoutOf(it).layoutInput.text.text }
+        return nodes
     }
 
     /** Cut off by its own size, or by what it stands in. `hasVisualOverflow` cannot be used: it is also true for a short line. */

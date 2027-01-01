@@ -27,6 +27,7 @@ Open this when a ticket adds or changes a page or a shared part. How it must loo
 6. Show a refusal at its field (`ApiProblem.fields`, or its code), otherwise above the form, and scroll there. Without a connection say so as soon as the form opens.
 7. Before something existing is changed, read it again and put it into `Draft.before`.
 8. Going back asks with `Confirm` when `changed` is true.
+9. What a person does begins with the newest draft (`newest` of `CarFormActions`), never with the one the page was drawn with. Choosing an entry also leaves the field, and both happen before the page is drawn again.
 
 ## A feature on the page of a car
 
@@ -55,6 +56,8 @@ In the pipeline the pictures are at the bottom of the page of the run, as `pictu
 - A bar at the top with a fixed height, as Material offers it: a long title does not fit into it.
 - A list written with `for` instead of `items`: every entry is drawn, also the invisible ones.
 - What somebody typed kept with `remember`: it is gone when the field scrolls out of sight or the phone is turned. Keep it with `rememberSaveable` outside of the entries of `PageFrame`.
+- A test of a list in which no name contains another one: "A4" and "A4 Allroad" showed that the choice was replaced by what was typed.
+- A full stop after a Bulgarian date, which already ends with "г.": the pictures stop with "..".
 - The language of the phone used for a number: a phone in a third language shows English texts, so its numbers have to be English too. `Words.kt` does that.
 - The height of a control tested with `touchBoundsInRoot`: Compose enlarges it to 48 dp, so the test is green for a row of 24 dp. Use `PartRule.assertHighEnough`.
 - A late answer tested with `waitUntil { true }`: it returns before the main thread worked, so the answer never arrives. Use `PlayedVolan.letAnswersArrive`.

@@ -66,8 +66,14 @@ internal class CarFormShown(
     val lastYear: Int,
 )
 
-/** What a person does in the form of a car. */
+/**
+ * What a person does in the form of a car.
+ *
+ * @param newest the draft as it is now. Two things can happen before the page is drawn again, such as choosing an entry and leaving
+ * its field: the second one must not begin with what the page still shows
+ */
 internal class CarFormActions(
+    val newest: () -> Draft,
     val keep: (Draft) -> Unit = {},
     val send: (Draft, CarDetails) -> Unit = { _, _ -> },
     /** The refused value was changed. */
@@ -165,6 +171,8 @@ private fun CarForm(
         refused.firstOrNull { it != CarField.FUEL }?.let { focus.getValue(it).requestFocus() }
     }
 
+    fun now() = CarTyped(actions.newest())
+
     fun change(
         field: CarField,
         to: Draft,
@@ -174,18 +182,20 @@ private fun CarForm(
     }
 
     fun leave(field: CarField) {
-        val settled = car.settled(lists.makes.entries, lists.modelsNow(car))
-        if (settled.draft != draft) actions.keep(settled.draft)
-        if (car[field].isNotBlank()) told = (told + field.key).distinct()
+        val now = now()
+        val settled = now.settled(lists.makes.entries, lists.modelsNow(now))
+        if (settled.draft != now.draft) actions.keep(settled.draft)
+        if (now[field].isNotBlank()) told = (told + field.key).distinct()
     }
 
     fun send() {
         if (sending.working) return
-        val settled = car.settled(lists.makes.entries, lists.modelsNow(car))
+        val now = now()
+        val settled = now.settled(lists.makes.entries, lists.modelsNow(now))
         val wrong = CarField.entries.firstOrNull { settled.wrong(it, shown.lastYear, lists) != null }
         told = CarField.entries.map { it.key }
         if (wrong != null) {
-            if (settled.draft != draft) actions.keep(settled.draft)
+            if (settled.draft != now.draft) actions.keep(settled.draft)
             focus.getValue(wrong).requestFocus()
         } else {
             keys.clearFocus()
@@ -216,7 +226,7 @@ private fun CarForm(
         TextField(
             look(CarField.NAME, stringResource(R.string.car_name), R.string.car_name_example),
             car[CarField.NAME],
-            { change(CarField.NAME, car.typed(CarField.NAME, it)) },
+            { change(CarField.NAME, now().typed(CarField.NAME, it)) },
             ::send,
             KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Next),
         )
@@ -231,8 +241,8 @@ private fun CarForm(
                 car[CarField.MAKE],
                 lists.makes.entries,
                 car.makeKey.ifEmpty { null },
-                { change(CarField.MAKE, car.typed(CarField.MAKE, it)) },
-                { change(CarField.MAKE, car.chosen(CarField.MAKE, it)) },
+                { change(CarField.MAKE, now().typed(CarField.MAKE, it)) },
+                { change(CarField.MAKE, now().chosen(CarField.MAKE, it)) },
                 onEnter = { keys.clearFocus() },
                 onLeave = { leave(CarField.MAKE) },
                 onAgain = actions.readMakes.takeIf { lists.makes.problem != null && lists.makes.entries == null },
@@ -253,8 +263,8 @@ private fun CarForm(
                 car.model,
                 models.entries,
                 car.modelKey.ifEmpty { null },
-                { change(CarField.MODEL, car.typed(CarField.MODEL, it)) },
-                { change(CarField.MODEL, car.chosen(CarField.MODEL, it)) },
+                { change(CarField.MODEL, now().typed(CarField.MODEL, it)) },
+                { change(CarField.MODEL, now().chosen(CarField.MODEL, it)) },
                 onEnter = { keys.clearFocus() },
                 onLeave = { leave(CarField.MODEL) },
                 enabled = !car.modelOff,
@@ -264,20 +274,20 @@ private fun CarForm(
         TextField(
             look(CarField.PLATE, optional(stringResource(R.string.car_plate)), R.string.car_plate_example),
             car[CarField.PLATE],
-            { change(CarField.PLATE, car.typed(CarField.PLATE, it)) },
+            { change(CarField.PLATE, now().typed(CarField.PLATE, it)) },
             ::send,
             KeyboardOptions(KeyboardCapitalization.Characters, autoCorrectEnabled = false, imeAction = ImeAction.Next),
         )
         TextField(
             look(CarField.YEAR, optional(stringResource(R.string.car_year)), R.string.car_year_example),
             car[CarField.YEAR],
-            { change(CarField.YEAR, car.typed(CarField.YEAR, it)) },
+            { change(CarField.YEAR, now().typed(CarField.YEAR, it)) },
             ::send,
             KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
         )
         More(more, { more = it }) {
             ChoiceField(look(CarField.FUEL, optional(stringResource(R.string.car_fuel)), null), fuels(), car[CarField.FUEL]) {
-                change(CarField.FUEL, car.chosen(CarField.FUEL, it))
+                change(CarField.FUEL, now().chosen(CarField.FUEL, it))
             }
         }
         val button =

@@ -66,7 +66,8 @@ class Place private constructor(
     ) = change { copy(drafts = if (draft == null) drafts - name else drafts + (name to draft)) }
 
     /**
-     * Somebody is signed in.
+     * Somebody is signed in. What was typed stays for the same person. Was it typed while nobody knew who it was, it stays only until
+     * the process or the sign-in ends: after that somebody else may be there.
      *
      * @param person null as long as the sign-in did not say who
      * @param session another one after each end of the process or of the sign-in
@@ -77,8 +78,9 @@ class Place private constructor(
     ) {
         val before = saved.session
         val known = saved.person
-        if (known != null && person != null && known != person) return change { Saved(person = person, session = session) }
         val again = before != null && before != session
+        val mayBeAnother = person != null && person != known && (known != null || again)
+        if (mayBeAnother) return change { Saved(person = person, session = session) }
         change {
             copy(
                 person = person ?: known,

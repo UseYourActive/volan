@@ -81,7 +81,7 @@ class FieldLook(
 )
 
 /**
- * A field to write in. A long text gets a second line; Enter does not write one but sends.
+ * A field to write in. A long text gets a second line; Enter does not write one but sends. A pasted line break is only left out.
  *
  * @param onEnter Enter and "Done" of the keyboard
  */
@@ -257,13 +257,19 @@ private fun Field(
     sign: @Composable (() -> Unit)? = null,
 ) {
     val below = look.wrong ?: look.help
+    // Two changes can come before the field is drawn again, so the second one is not compared with what is drawn
+    var last by remember(value) { mutableStateOf(value) }
     OutlinedTextField(
         value = value,
         // A field with one line would hide the rest of a long text, and in one with several lines Enter is a letter. Here it sends
         onValueChange = { text ->
             val typed = text.filterNot(Char::isISOControl)
-            if (typed != value) onType(typed)
-            if (typed != text) onEnter()
+            if (typed != last) {
+                last = typed
+                onType(typed)
+            } else if (typed != text) {
+                onEnter()
+            }
         },
         modifier = modifier.fillMaxWidth().semantics { if (look.wrong != null) error(look.wrong) },
         enabled = enabled,

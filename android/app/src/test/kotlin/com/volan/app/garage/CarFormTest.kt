@@ -25,6 +25,7 @@ import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.volan.app.PartRule
 import com.volan.app.api.Calls
@@ -61,7 +62,7 @@ class CarFormTest {
     private val compose get() = page.compose
     private val turned by lazy { StateRestorationTester(compose) }
     private var garage by mutableStateOf<Garage?>(null)
-    private var person by mutableStateOf("anna")
+    private var person by mutableStateOf<String?>("anna")
     private var features by mutableStateOf(emptyList<CarFeature>())
     private val family =
         PlayedCar(1, "Family car", ""","plate":"TEST 045","make":"Moskvich","model":"412","year":1985,"fuel":"PETROL"""")
@@ -160,6 +161,55 @@ class CarFormTest {
         press("Model (optional)")
         sees("Yaris")
         compose.onNodeWithText("A6").assertDoesNotExist()
+    }
+
+    @Test
+    fun theChosenEntryStaysAlsoWhenTheTypedTextIsTheNameOfAnotherOne() {
+        openForm()
+        choose("Make (optional)", "audi", "Audi")
+        choose("Model (optional)", "A4", "A4 Allroad")
+        compose.onNode(field("Model (optional)")).assertTextContains("A4 Allroad")
+        type("Name", "Car")
+        press("Add the car")
+        sees("The car \"Car\" was added.")
+        assertEquals("""{"name":"Car","makeKey":"audi","modelKey":"a4 allroad"}""", service.changes.single()[3])
+    }
+
+    @Test
+    fun aPastedLineBreakNeitherSendsNorLosesTheText() {
+        openForm()
+        type("Name", "Car")
+        type("Number plate (optional)", "TEST 001\n")
+        compose.onNode(field("Number plate (optional)")).assertTextContains("TEST 001")
+        assertEquals(emptyList<Any>(), service.changes)
+        // Enter alone sends
+        type("Number plate (optional)", "TEST 001\n")
+        sees("The car \"Car\" was added.")
+        assertEquals("""{"name":"Car","plate":"TEST 001"}""", service.changes.single()[3])
+    }
+
+    @Test
+    fun whatIsTypedRightBeforeSendingIsSentToo() {
+        openForm()
+        type("Name", "Car")
+        val plate = compose.onNode(field("Number plate (optional)")).fetchSemanticsNode().config
+        // All of it before the page is drawn again
+        compose.runOnUiThread {
+            for (text in listOf("TEST 001", "TEST 001\n")) assertTrue(plate[SemanticsActions.SetText].action!!(AnnotatedString(text)))
+        }
+        sees("The car \"Car\" was added.")
+        assertEquals("""{"name":"Car","plate":"TEST 001"}""", service.changes.single()[3])
+    }
+
+    @Test
+    fun aTextThatIsEmptiedAtOnceIsNotSent() {
+        openForm()
+        type("Name", "Car")
+        val plate = compose.onNode(field("Number plate (optional)")).fetchSemanticsNode().config
+        compose.runOnUiThread { for (text in listOf("T", "")) assertTrue(plate[SemanticsActions.SetText].action!!(AnnotatedString(text))) }
+        press("Add the car")
+        sees("The car \"Car\" was added.")
+        assertEquals("""{"name":"Car"}""", service.changes.single()[3])
     }
 
     @Test
@@ -263,6 +313,29 @@ class CarFormTest {
         press("Add a car")
         compose.onNodeWithText("Family car").assertDoesNotExist()
         compose.onNodeWithText(KEPT).assertDoesNotExist()
+    }
+
+    @Test
+    fun whatWasTypedBeforeThePersonWasKnownIsNotShownToWhoeverSignsInNext() {
+        person = null
+        openForm()
+        type("Name", "Family car")
+        val kept = KeptGarage(RuntimeEnvironment.getApplication())
+        compose.runOnUiThread {
+            garage = service.garage(kept)
+            person = "boris"
+        }
+        sees("What ends next")
+        press("Add a car")
+        compose.onNodeWithText("Family car").assertDoesNotExist()
+        compose.onNodeWithText(KEPT).assertDoesNotExist()
+        // The first answer of the sign-in says who it is: nothing ended
+        person = null
+        compose.waitForIdle()
+        type("Name", "Van")
+        person = "boris"
+        compose.waitForIdle()
+        sees("Van")
     }
 
     @Test

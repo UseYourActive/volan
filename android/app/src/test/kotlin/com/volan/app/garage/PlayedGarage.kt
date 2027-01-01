@@ -146,7 +146,7 @@ class PlayedGarage : ExternalResource() {
             }
 
             path.startsWith("/garage/v1/makes/") -> {
-                val models = if ("audi" in path) listOf("A4", "A6") else listOf("Corolla", "Yaris")
+                val models = if ("audi" in path) listOf("A4", "A4 Allroad", "A6") else listOf("Corolla", "Yaris")
                 json("""{"models":[${models.joinToString { """{"key":"${it.lowercase()}","name":"$it","searchNames":[]}""" }}]}""")
             }
 

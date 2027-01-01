@@ -17,7 +17,8 @@
 
 | At step | What happens | What the person sees |
 | --- | --- | --- |
-| 2, 4 | There is no connection | That above the form, before they type much. When the connection is back, the sentence goes |
+| 2 | There is no connection when the form opens | That above the form. When the connection is back, the sentence goes |
+| 4 | There is no connection when they tap "Change the car" | "The server does not answer. Check your connection and try again." and "Try again". The form comes only when the car could be read |
 | 2, 4 | The list of makes or models cannot be loaded | That at the field, and "Try again". The rest can be saved |
 | 3, 4 | Something typed is wrong, or a make or model is not from the list | At the field, what to write; the first wrong one is shown. Nothing is sent. What the car had before there were lists may stay |
 | 3, 4 | The service refuses it or its answer gets lost | What did not work, and everything typed is still there. Pressing again does not make a second car |
@@ -28,7 +29,7 @@
 
 ## Rules behind it
 
-AND-038 to AND-046 of `android`; CAR-001, CAR-003, CAR-006, CAR-007 and CAR-009 of `services/garage`
+AND-038 to AND-047 of `android`; CAR-001 to CAR-007, CAR-009 and CAR-010 of `services/garage`
 
 ## Not part of it
 

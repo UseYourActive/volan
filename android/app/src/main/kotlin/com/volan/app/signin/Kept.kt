@@ -31,8 +31,9 @@ data class Awaited(
 )
 
 /**
- * What stays when the process ends. The file `server` says nothing about the person. Everything about the person is in the file
- * `person` and in the database of [garage]: whoever keeps more about them puts it there, or removes it in [forgetPerson].
+ * What the app keeps in files. The file `server` says nothing about the person. What the files hold about the person is in the file
+ * `person` and in the database of [garage]: whoever keeps more about them puts it there, or removes it in [forgetPerson]. What
+ * somebody typed is in no file of the app but in the saved state of Android, see `Place`.
  *
  * @param key encrypts the refresh token; it never leaves the Android Keystore
  */

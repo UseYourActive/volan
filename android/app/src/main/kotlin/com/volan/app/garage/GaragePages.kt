@@ -206,6 +206,7 @@ private fun FormOfCar(
             days.lastYearOfACar(),
         ),
         CarFormActions(
+            newest = { place.draft(page) ?: Draft() },
             keep = { place.keep(page, it) },
             send = { ready, details ->
                 place.say(null)
