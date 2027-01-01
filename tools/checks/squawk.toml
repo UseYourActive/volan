@@ -1,0 +1,17 @@
+# Which rules of squawk hold for our database scripts; the check "migrations" reads this file.
+# Every rule that squawk has on by default is on, except those below. What each one is for: docs/quality/0003.
+
+pg_version = "19.0"
+
+# Flyway puts each script into a transaction, except one that only creates or drops an index CONCURRENTLY.
+assume_in_transaction = true
+
+excluded_rules = [
+  # A text with a length is our way: the table refuses what the contract refuses.
+  "prefer-text-field",
+  # Money in cents and kilometres fit into an INT.
+  "prefer-bigint-over-int",
+  # Both limits are set once for all scripts, in db-migration/callbacks/afterConnect.sql.
+  "require-lock-timeout",
+  "require-statement-timeout",
+]
