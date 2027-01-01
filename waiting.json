@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T07:38:50.917Z",
+  "at": "2027-01-01T07:43:38.380Z",
   "limit": null,
   "tickets": [
     {
@@ -208,13 +208,11 @@
       "repo": "volan",
       "issue": 287,
       "title": "Choose make and model from lists in the client",
-      "kind": "running",
-      "reason": "running: ui-tester on PR #529",
-      "also": [
-        "PR #529 is being changed"
-      ],
-      "state": "[\"running\",null,null,529,null,null,null,\"ui-tester\",null]",
-      "since": "2027-01-01T07:34:07.017Z"
+      "kind": "pr",
+      "reason": "PR #529 is approved and waits to be merged; 4 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,529,null,null,null,null,null]",
+      "since": "2027-01-01T07:43:38.380Z"
     },
     {
       "repo": "volan",
