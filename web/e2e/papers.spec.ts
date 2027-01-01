@@ -553,6 +553,15 @@ test('on the narrowest phone every sort stands on one line, in Bulgarian', async
   await looksRight(page);
 });
 
+/** Also where a button has no room beside its day and stands below it. */
+async function expectPartsApart(page: Page): Promise<void> {
+  const parts = await page
+    .locator('app-paper-parts .part')
+    .evaluateAll((all) => all.map((part) => part.getBoundingClientRect()).map(({ top, bottom }) => ({ top, bottom })));
+  expect(parts.length).toBeGreaterThan(1);
+  parts.slice(1).forEach(({ top }, at) => expect(top - (parts[at]?.bottom ?? top)).toBeGreaterThanOrEqual(8));
+}
+
 test('somebody adds an insurance in four parts and ticks one, with the keyboard alone', async ({ page }) => {
   test.slow(); // looks at every state, light and dark
   await page.clock.setFixedTime(new Date('2027-04-01T12:00:00+03:00'));
@@ -606,6 +615,7 @@ test('somebody adds an insurance in four parts and ticks one, with the keyboard 
   await expect(back).toBeFocused();
   expect(loads, 'nothing is loaded again').toBe(0);
   await looksRight(page);
+  await expectPartsApart(page);
   await page.reload();
   await expect(insurance.getByRole('button')).toHaveCount(2);
   await expect(insurance).not.toContainText('1 July 2027');

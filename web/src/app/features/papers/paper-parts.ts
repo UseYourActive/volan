@@ -48,7 +48,11 @@ export type Mark = (paper: Paper, dueOn: string, paid: boolean) => Promise<void>
       flex-wrap: wrap;
       align-items: center;
       gap: 0 var(--space-2);
-      min-height: calc(var(--touch) + var(--space-1));
+    }
+
+    /* Below its own day a button that does not fit beside it has no distance, so the next part needs one */
+    .part + .part {
+      margin-top: var(--space-1);
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

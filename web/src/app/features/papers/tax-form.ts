@@ -36,6 +36,8 @@ const beginningOf = (year: string) => (/^(19|[2-9]\d)\d{2}$/.test(year.trim()) ?
 export class TaxForm extends PartsForm implements OnInit {
   /** One from before there were years can stay without one, until its parts are chosen. */
   protected needsYear = true;
+  /** As the form was opened. */
+  private known = { year: '', last: '' };
   private readonly possibleYear: ValidatorFn = (field) => {
     if (textOf(field)) return beginningOf(textOf(field)) ? null : { year: true };
     return this.needsYear || field.parent?.get('parts')?.value ? { missing: true } : null;
@@ -78,6 +80,7 @@ export class TaxForm extends PartsForm implements OnInit {
     const stored = tax ? String(tax.year) : '';
     const firstOf = (typed: string) => (typed.trim() === stored && validFrom) || beginningOf(typed);
     this.needsYear = !!tax;
+    this.known = { year: stored, last: validUntil };
     this.form.patchValue({
       year: stored,
       price: this.priceToType(priceCents),
@@ -97,6 +100,29 @@ export class TaxForm extends PartsForm implements OnInit {
     const from = beginningOf(year);
     if (!isPossibleBeginning(from)) return undefined;
     return { kind: 'TAX', from, ...(parts && { parts: Number(parts) }) };
+  }
+
+  protected override follow(): void {
+    super.follow();
+    if (!this.question()) this.lastDayIs(this.hasKnownYear() ? this.known.last : '');
+  }
+
+  /** The last day is no field, so nobody would see one that stayed from another year. */
+  protected override fill(question: ProposalQuestion, proposal: PaperProposal | undefined): void {
+    super.fill(question, proposal);
+    if (!this.hasKnownYear()) {
+      if (!proposal) this.lastDayIs('');
+    } else if (!question.parts) this.lastDayIs(this.known.last);
+  }
+
+  private hasKnownYear(): boolean {
+    return this.form.controls.year.value.trim() === this.known.year;
+  }
+
+  /** Every change leads to `follow` again. */
+  private lastDayIs(day: string): void {
+    const { validUntil } = this.form.controls;
+    if (validUntil.value !== day) validUntil.setValue(day);
   }
 
   /** At once it was proposed until the last day with the discount, and after that day until a later one. */

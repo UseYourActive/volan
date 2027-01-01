@@ -163,6 +163,65 @@ describe('the form of a tax', () => {
     });
   });
 
+  it.each(['2026', '2025'])('a year that was typed (%s) and cleared again leaves no last day behind', async (year) => {
+    const known = paper({ kind: 'TAX', validFrom: '2025-01-01', validUntil: '2025-12-31' });
+    const { body, show } = garage({ known });
+    const { send, type } = await show();
+    await type('year', year);
+    await type('year', year.slice(0, 3));
+    await type('year', '');
+    await send();
+    expect(await body()).toEqual(saidOf(known));
+  });
+
+  it('a year that is cleared before the answer came leaves the stored last day', async () => {
+    const known = paper({ kind: 'TAX', validFrom: '2025-01-01', validUntil: '2025-12-31' });
+    const { body, show } = garage({ known, propose: () => new Promise<Response>(() => undefined) });
+    const { send, type } = await show();
+    await type('year', '2026');
+    await type('year', '');
+    await send();
+    expect(await body()).toEqual(saidOf(known));
+  });
+
+  it('a year for which nothing is proposed does not take the last day of the one typed before', async () => {
+    const known = paper({ kind: 'TAX', validFrom: '2025-01-01', validUntil: '2025-12-31' });
+    const { sent, show } = garage({ known });
+    const { page, send, type } = await show();
+    await type('year', '2026');
+    await type('year', '9999');
+    await send();
+    expect(sent).toHaveLength(0);
+    expect(page.textContent).toContain('Choose how it is paid.');
+  });
+
+  it('one with a year and without parts has its stored last day again when its year comes back', async () => {
+    const known = paper({ kind: 'TAX', validFrom: '2026-01-01', validUntil: '2026-12-31', tax: { year: 2026 } });
+    const { body, show } = garage({ known });
+    const { send, type } = await show();
+    await type('year', '2027');
+    await type('year', '2026');
+    await send();
+    expect(await body()).toEqual(saidOf(known));
+  });
+
+  it('without a proposal another year does not keep the last day of the old one', async () => {
+    const known = paper({
+      kind: 'TAX',
+      validFrom: '2027-01-01',
+      validUntil: '2027-10-31',
+      tax: { year: 2027, payments: [part('2027-04-30')] },
+    });
+    const { body, show } = garage({ known, propose: failed });
+    const { page, more, send, type } = await show();
+    await type('year', '2026');
+    expect(page.querySelector('[role=alert]')).not.toBeNull();
+    await more();
+    await type('part1', '2026-04-30');
+    await send();
+    expect(await body()).toMatchObject({ validFrom: '2026-01-01', validUntil: '2026-04-30' });
+  });
+
   it('without a proposal the days are typed by hand', async () => {
     const { body, show } = garage({ propose: failed });
     const { page, field, send, type } = await show(NEW);
