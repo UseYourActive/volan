@@ -30,7 +30,7 @@ public class Database {
   public void clean() {
     db.execute(
         "TRUNCATE t_outbox, t_inbox, t_car, t_import, t_fill, t_paper, t_paper_payment, t_expense,"
-            + " t_attachment, t_phone, t_reminder, t_wake");
+            + " t_attachment, t_phone, t_reminder, t_wake, t_car_share");
   }
 
   public int count(final String table) {
@@ -294,6 +294,23 @@ public class Database {
       work.run();
     } finally {
       db.execute("ALTER TABLE t_phone DROP CONSTRAINT no_phone_can_be_saved");
+    }
+  }
+
+  /** Every column of every sharing, to see what is kept and that nothing changed. */
+  public List<Map<String, Object>> shares() {
+    return db.fetch("SELECT * FROM t_car_share ORDER BY expires_at, share_id").intoMaps();
+  }
+
+  /** The database refuses every sharing meanwhile, and its message shows the whole row. */
+  public void whileNoShareCanBeSaved(final Runnable work) {
+    db.execute(
+        "ALTER TABLE t_car_share ADD CONSTRAINT no_share_can_be_saved CHECK (name IS NULL) NOT"
+            + " VALID");
+    try {
+      work.run();
+    } finally {
+      db.execute("ALTER TABLE t_car_share DROP CONSTRAINT no_share_can_be_saved");
     }
   }
 

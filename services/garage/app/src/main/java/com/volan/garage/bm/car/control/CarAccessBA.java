@@ -22,8 +22,9 @@ import org.jooq.Field;
 import org.jooq.Record;
 
 /**
- * The queries on t_car. Each one asks for the owner, so nobody gets the car of another person. The
- * only exception is {@link #findPageOfEverybody}, which no request may reach.
+ * The queries on t_car. Each one asks for the owner, so nobody gets the car of another person.
+ * There are two exceptions: {@link #findPageOfEverybody}, which no request may reach, and {@link
+ * #findOfAnybodyForChange}, which only sharing a car needs.
  */
 @ApplicationScoped
 public class CarAccessBA {
@@ -67,6 +68,14 @@ public class CarAccessBA {
   public Optional<CarBE> findForChange(final UUID carId, final String ownerId) {
     return db.selectFrom(T_CAR)
         .where(isOf(carId, ownerId))
+        .forUpdate()
+        .fetchOptional(CarAccessBA::toCar);
+  }
+
+  /** The same whoever owns it, for a person who proved with a code or a sharing that they may. */
+  public Optional<CarBE> findOfAnybodyForChange(final UUID carId) {
+    return db.selectFrom(T_CAR)
+        .where(T_CAR.CAR_ID.eq(carId))
         .forUpdate()
         .fetchOptional(CarAccessBA::toCar);
   }

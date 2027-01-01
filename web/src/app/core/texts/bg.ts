@@ -8,6 +8,7 @@ import * as fuel from './bg/fuel';
 import * as help from './bg/help';
 import * as imports from './bg/imports';
 import * as papers from './bg/papers';
+import * as sharing from './bg/sharing';
 import type { Texts } from './en';
 
 export const bg: Texts = {
@@ -21,6 +22,7 @@ export const bg: Texts = {
   ...help.texts,
   ...imports.texts,
   ...papers.texts,
+  ...sharing.texts,
   problem: {
     ...app.problem,
     codes: {
@@ -30,6 +32,7 @@ export const bg: Texts = {
       ...fuel.codes,
       ...imports.codes,
       ...papers.codes,
+      ...sharing.codes,
     },
   },
 };

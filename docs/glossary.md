@@ -5,8 +5,8 @@ One word for one thing, in tickets, code, pages and talks. When two teams mean d
 | Word | Means | Not |
 | --- | --- | --- |
 | Car | A vehicle somebody added; it belongs to one person, its owner, also when it is shared | A device or a tracker |
-| Shared car | A car that its owner lets another member see; planned in [epic #357](https://github.com/UseYourActive/volan/issues/357). Its position is not shared with it | A car with two owners; a car that was given away |
-| Sharing | The owner's yes to one person for one car, with a typed name such as "Mum" and a right: "looks only" or "may add entries". It begins with a link that works once, and the owner or the person can end it; planned, see [decision 0008](decisions/0008-a-car-is-shared-by-a-link-that-works-once.md) | An invitation, which lets somebody into Volan; showing where one is |
+| Shared car | A car that its owner lets another member see; being built in [epic #357](https://github.com/UseYourActive/volan/issues/357). Its position is not shared with it | A car with two owners; a car that was given away |
+| Sharing | The owner's yes to one person for one car, with a typed name such as "Mum" and a right: "looks only" or "may add entries". It begins with a link that works once, and the owner or the person can end it. The service can do that, but it opens nothing yet, see [decision 0008](decisions/0008-a-car-is-shared-by-a-link-that-works-once.md) | An invitation, which lets somebody into Volan; showing where one is |
 | Make | The name under which a car is sold: Škoda, Lada. It has a key that never changes | The company that builds it: a Dacia is not a Renault |
 | Model | What a make calls a car, over all its generations and bodies: A3, 3 Series, Golf | A generation (A3 8P), a body (A3 Sportback), an engine or a year |
 | Archived | The owner does not use the car any more, for example because it is sold: it is out of the list and can only be read, with its whole history. It can be brought back | Deleted, which nobody can undo |
