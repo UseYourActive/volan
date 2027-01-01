@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T01:13:15.722Z",
+  "at": "2027-01-01T01:14:13.220Z",
   "limit": null,
   "tickets": [
     {
@@ -540,11 +540,11 @@
       "repo": "volan",
       "issue": 350,
       "title": "The service knows the parking zones of Sofia and Varna and the text of the message",
-      "kind": "resting",
-      "reason": "plan limit or a stop: rests until about 01:13 UTC",
+      "kind": "next",
+      "reason": "next: backend-developer starts to solve a merge conflict",
       "also": [],
-      "state": "[\"resting\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T00:45:51.611Z"
+      "state": "[\"next\",null,null,453,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2027-01-01T01:14:13.220Z"
     },
     {
       "repo": "volan",
@@ -762,11 +762,13 @@
       "repo": "volan",
       "issue": 402,
       "title": "After a reload, one press of \"back\" leads to the page before",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,476,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2027-01-01T01:13:15.722Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #476",
+      "also": [
+        "PR #476 is being changed"
+      ],
+      "state": "[\"running\",null,null,476,null,null,null,\"frontend-developer\",null]",
+      "since": "2027-01-01T01:14:13.220Z"
     },
     {
       "repo": "volan",
