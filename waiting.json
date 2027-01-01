@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T02:36:13.385Z",
+  "at": "2027-01-01T02:37:39.993Z",
   "limit": null,
   "tickets": [
     {
@@ -230,13 +230,11 @@
       "repo": "volan",
       "issue": 286,
       "title": "The service saves only makes and models of the list",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #487",
-      "also": [
-        "PR #487 is being changed"
-      ],
-      "state": "[\"running\",null,null,487,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T02:21:49.800Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [],
+      "state": "[\"next\",null,null,487,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T02:37:39.993Z"
     },
     {
       "repo": "volan",
@@ -820,11 +818,11 @@
       "repo": "volan",
       "issue": 496,
       "title": "Owner: rename one commit on the branch of #444, so that its pull request can be merged",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T02:36:13.385Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2027-01-01T02:37:39.993Z"
     }
   ]
 }
