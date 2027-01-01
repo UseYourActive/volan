@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T01:43:18.405Z",
+  "at": "2027-01-01T01:47:39.534Z",
   "limit": null,
   "tickets": [
     {
@@ -34,23 +34,13 @@
     },
     {
       "repo": "volan",
-      "issue": 55,
-      "title": "Attachments: keep a photo or PDF of a paper or bill",
-      "kind": "pr",
-      "reason": "PR #456 is approved and waits to be merged; 2 tickets wait for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,456,null,null,null,null,null]",
-      "since": "2027-01-01T01:04:10.912Z"
-    },
-    {
-      "repo": "volan",
       "issue": 56,
       "title": "Add and open attachments in the client",
-      "kind": "waits-for",
-      "reason": "waits for ticket #55",
+      "kind": "same-file",
+      "reason": "same file as ticket #294: `web/src/app/features/papers`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[55],null,null,null]",
-      "since": "2026-12-31T21:24:55.489Z"
+      "state": "[\"same-file\",null,\"web/src/app/features/papers\",null,294,null,null,null,null]",
+      "since": "2027-01-01T01:47:39.534Z"
     },
     {
       "repo": "volan",
@@ -107,10 +97,10 @@
       "issue": 77,
       "title": "Photos and PDFs in the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #73, #55",
+      "reason": "waits for ticket #73",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[73,55],null,null,null]",
-      "since": "2026-12-31T02:15:27.083Z"
+      "state": "[\"waits-for\",null,null,null,null,[73],null,null,null]",
+      "since": "2027-01-01T01:47:39.534Z"
     },
     {
       "repo": "volan",
@@ -248,16 +238,6 @@
     },
     {
       "repo": "volan",
-      "issue": 212,
-      "title": "The icon of the web client shows a car, not a cup",
-      "kind": "pr",
-      "reason": "PR #475 is approved and waits to be merged; no ticket waits for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,475,null,null,null,null,null]",
-      "since": "2027-01-01T01:19:40.811Z"
-    },
-    {
-      "repo": "volan",
       "issue": 286,
       "title": "The service saves only makes and models of the list",
       "kind": "running",
@@ -320,11 +300,11 @@
       "repo": "volan",
       "issue": 302,
       "title": "One picture of each car in the service, for its owner only",
-      "kind": "waits-for",
-      "reason": "waits for ticket #55",
+      "kind": "same-file",
+      "reason": "same file as PR #449: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[55],null,null,null]",
-      "since": "2026-12-31T14:50:16.202Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",449,null,null,null,null,null]",
+      "since": "2027-01-01T01:47:39.534Z"
     },
     {
       "repo": "volan",
@@ -371,10 +351,10 @@
       "issue": 316,
       "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
       "kind": "same-file",
-      "reason": "same file as PR #456: `services/garage/db-migration/common`",
+      "reason": "same file as PR #449: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",456,null,null,null,null,null]",
-      "since": "2027-01-01T00:03:56.106Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",449,null,null,null,null,null]",
+      "since": "2027-01-01T01:47:39.534Z"
     },
     {
       "repo": "volan",
@@ -460,13 +440,11 @@
       "repo": "volan",
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #449",
-      "also": [
-        "PR #449 is being changed"
-      ],
-      "state": "[\"running\",null,null,449,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T01:34:03.200Z"
+      "kind": "pr",
+      "reason": "PR #449 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,449,null,null,null,null,null]",
+      "since": "2027-01-01T01:47:39.534Z"
     },
     {
       "repo": "volan",
@@ -784,16 +762,6 @@
     },
     {
       "repo": "volan",
-      "issue": 442,
-      "title": "Trial: agents for the app look things up with the Android command line",
-      "kind": "pr",
-      "reason": "PR #450 is approved and waits to be merged; no ticket waits for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,450,null,null,null,null,null]",
-      "since": "2027-01-01T00:51:20.182Z"
-    },
-    {
-      "repo": "volan",
       "issue": 444,
       "title": "The speed of our pages is measured in every pull request of the client",
       "kind": "resting",
@@ -804,23 +772,13 @@
     },
     {
       "repo": "volan",
-      "issue": 448,
-      "title": "A commit with a wrong name is refused before it is made",
-      "kind": "pr",
-      "reason": "PR #478 is approved and waits to be merged; no ticket waits for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,478,null,null,null,null,null]",
-      "since": "2027-01-01T01:08:09.421Z"
-    },
-    {
-      "repo": "volan",
       "issue": 454,
       "title": "An index that gave up while it was built is cleared away and built again by the next run",
       "kind": "same-file",
-      "reason": "same file as PR #456: `services/garage/localdeployment/compose.yaml`",
+      "reason": "same file as PR #453: `services/garage/app/src/test/java/com/volan/garage`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/localdeployment/compose.yaml\",456,null,null,null,null,null]",
-      "since": "2027-01-01T00:34:08.253Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/test/java/com/volan/garage\",453,null,null,null,null,null]",
+      "since": "2027-01-01T01:47:39.534Z"
     },
     {
       "repo": "volan",
@@ -844,23 +802,13 @@
     },
     {
       "repo": "volan",
-      "issue": 470,
-      "title": "A later run of the builder renews the summary in the text of its pull request",
-      "kind": "pr",
-      "reason": "PR #477 is approved and waits to be merged; no ticket waits for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,477,null,null,null,null,null]",
-      "since": "2027-01-01T01:06:36.883Z"
-    },
-    {
-      "repo": "volan",
       "issue": 472,
       "title": "The documents say what the app of release 0.2.0 does, and that it needs https",
-      "kind": "waits-for",
-      "reason": "waits for ticket #467",
+      "kind": "same-file",
+      "reason": "same file as PR #449: `android/app/src/main/res/values/strings.xml`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[467],null,null,null]",
-      "since": "2027-01-01T00:49:45.391Z"
+      "state": "[\"same-file\",null,\"android/app/src/main/res/values/strings.xml\",449,null,null,null,null,null]",
+      "since": "2027-01-01T01:47:39.534Z"
     },
     {
       "repo": "volan",
