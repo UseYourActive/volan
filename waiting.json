@@ -1,26 +1,26 @@
 {
-  "at": "2027-01-01T10:32:15.196Z",
+  "at": "2027-01-01T10:33:37.500Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 47,
       "title": "Show reminders in the client",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #558 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2027-01-01T10:10:32.258Z"
+      "state": "[\"pr\",\"checks\",null,558,null,null,null,null,null]",
+      "since": "2027-01-01T10:33:37.500Z"
     },
     {
       "repo": "volan",
       "issue": 56,
       "title": "Add and open attachments in the client",
       "kind": "same-file",
-      "reason": "same file as ticket #47: `web/src/app/core/api/api.ts`",
+      "reason": "same file as PR #558: `web/src/app/core/api/api.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",null,47,null,null,null,null]",
-      "since": "2027-01-01T10:09:51.672Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",558,null,null,null,null,null]",
+      "since": "2027-01-01T10:33:37.500Z"
     },
     {
       "repo": "volan",
@@ -343,10 +343,10 @@
       "issue": 339,
       "title": "See the imports of a car and take one back, in the service",
       "kind": "same-file",
-      "reason": "same file as PR #544: `services/garage/app`",
+      "reason": "same file as PR #559: `services/garage/app`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app\",544,null,null,null,null,null]",
-      "since": "2027-01-01T10:00:38.455Z"
+      "state": "[\"same-file\",null,\"services/garage/app\",559,null,null,null,null,null]",
+      "since": "2027-01-01T10:33:37.500Z"
     },
     {
       "repo": "volan",
@@ -442,11 +442,11 @@
       "repo": "volan",
       "issue": 360,
       "title": "Somebody a car is shared with reads it, and a stranger still gets nothing",
-      "kind": "running",
-      "reason": "running: backend-developer",
+      "kind": "pr",
+      "reason": "PR #559 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T10:01:28.209Z"
+      "state": "[\"pr\",\"checks\",null,559,null,null,null,null,null]",
+      "since": "2027-01-01T10:33:37.500Z"
     },
     {
       "repo": "volan",
@@ -523,10 +523,10 @@
       "issue": 369,
       "title": "A car knows its ecological group, in the service",
       "kind": "same-file",
-      "reason": "same file as ticket #360: `services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java`",
+      "reason": "same file as PR #559: `services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java\",null,360,null,null,null,null]",
-      "since": "2027-01-01T10:00:38.455Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java\",559,null,null,null,null,null]",
+      "since": "2027-01-01T10:33:37.500Z"
     },
     {
       "repo": "volan",
@@ -585,10 +585,10 @@
       "issue": 389,
       "title": "Stay signed in when the connection comes back only some seconds after the page woke up",
       "kind": "same-file",
-      "reason": "same file as PR #551: `web/e2e/pages.ts`",
+      "reason": "same file as PR #558: `web/src/app/core/api/api.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/e2e/pages.ts\",551,null,null,null,null,null]",
-      "since": "2027-01-01T10:25:01.651Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",558,null,null,null,null,null]",
+      "since": "2027-01-01T10:33:37.500Z"
     },
     {
       "repo": "volan",
@@ -605,10 +605,10 @@
       "issue": 454,
       "title": "An index that gave up while it was built is cleared away and built again by the next run",
       "kind": "same-file",
-      "reason": "same file as PR #552: `tools/checks/migrations.mjs`",
+      "reason": "same file as PR #559: `services/garage/db-migration`",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/checks/migrations.mjs\",552,null,null,null,null,null]",
-      "since": "2027-01-01T10:27:32.149Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration\",559,null,null,null,null,null]",
+      "since": "2027-01-01T10:33:37.500Z"
     },
     {
       "repo": "volan",
@@ -625,10 +625,10 @@
       "issue": 466,
       "title": "A slipped digit in the kilometres of a new fill is asked about, and the entry that blocks it is named",
       "kind": "same-file",
-      "reason": "same file as ticket #300: `web/src/app/shared/day.ts`",
+      "reason": "same file as PR #558: `web/e2e/pictures.spec.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/shared/day.ts\",null,300,null,null,null,null]",
-      "since": "2027-01-01T10:09:51.672Z"
+      "state": "[\"same-file\",null,\"web/e2e/pictures.spec.ts\",558,null,null,null,null,null]",
+      "since": "2027-01-01T10:33:37.500Z"
     },
     {
       "repo": "volan",
@@ -645,20 +645,22 @@
       "issue": 543,
       "title": "Improvements of the blueprint to look at (0.16.0)",
       "kind": "same-file",
-      "reason": "same file as PR #552: `tools/checks/migrations.test.mjs`",
+      "reason": "same file as PR #559: `services/garage/app/pom.xml`",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/checks/migrations.test.mjs\",552,null,null,null,null,null]",
-      "since": "2027-01-01T10:27:32.149Z"
+      "state": "[\"same-file\",null,\"services/garage/app/pom.xml\",559,null,null,null,null,null]",
+      "since": "2027-01-01T10:33:37.500Z"
     },
     {
       "repo": "volan",
       "issue": 549,
       "title": "The checks that need Docker wait out a short outage of the registry, and none passes without Docker",
-      "kind": "pr",
-      "reason": "PR #552 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,552,null,null,null,null,null]",
-      "since": "2027-01-01T10:31:29.491Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #552",
+      "also": [
+        "PR #552 is being changed"
+      ],
+      "state": "[\"running\",null,null,552,null,null,null,\"security-reviewer\",null]",
+      "since": "2027-01-01T10:33:37.500Z"
     },
     {
       "repo": "volan",
