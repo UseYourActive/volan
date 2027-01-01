@@ -27,7 +27,7 @@ mvn -P outside verify -pl '!app' -Dgroups='smoke|inside|contract|system'   # lik
 mvn -P outside verify -pl '!app' -Dgroups=outage                    # takes the queues, the sign-in and the service away
 ```
 
-`api-garage-v1-test` holds the contract for cars, their pictures, fills, imports, papers, what ends next, reminders, expenses, costs, proposals for papers, parking, insurers, sharing a car, makes and models and the smoke test, `system-integration-test` the whole scenarios and the outages.
+`api-garage-v1-test` holds the contract for cars, their pictures, fills, imports, papers, what ends next, reminders, expenses, costs, proposals for papers, parking, insurers, the choice of messages on phones, sharing a car, makes and models and the smoke test, `system-integration-test` the whole scenarios and the outages.
 
 The speed target: put a token into the variable `TEST_TOKEN`, then `mvn -f load-test/pom.xml gatling:test`. It adds cars and looks at them.
 
