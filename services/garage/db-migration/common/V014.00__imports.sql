@@ -12,10 +12,3 @@ CREATE TABLE IF NOT EXISTS t_import (
     imported_at     TIMESTAMPTZ NOT NULL,
     CONSTRAINT uq_t_import_key UNIQUE (car_id, idempotency_key)
 );
--- Empty for a fill that was typed. An import that is deleted takes its fills along.
--- Two steps, because the generator of the classes cannot read a reference together with IF NOT EXISTS.
-ALTER TABLE t_fill ADD COLUMN IF NOT EXISTS import_id UUID;
-ALTER TABLE t_fill DROP CONSTRAINT IF EXISTS fk_t_fill_import;
-ALTER TABLE t_fill ADD CONSTRAINT fk_t_fill_import
-    FOREIGN KEY (import_id) REFERENCES t_import (import_id) ON DELETE CASCADE;
-CREATE INDEX IF NOT EXISTS idx_t_fill_import ON t_fill (import_id);

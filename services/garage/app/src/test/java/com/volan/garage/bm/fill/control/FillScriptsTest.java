@@ -3,13 +3,13 @@ package com.volan.garage.bm.fill.control;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.volan.commons.test.TestIdentity;
+import com.volan.garage.testing.ScriptSettings;
 import io.quarkus.test.common.WithTestResource;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
 import java.util.List;
 import java.util.Map;
 import javax.sql.DataSource;
-import org.flywaydb.core.Flyway;
 import org.jooq.DSLContext;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -37,6 +37,16 @@ class FillScriptsTest {
 
     assertThat(fills()).isEmpty();
     assertThat(db.fetch("SELECT * FROM with_fills.t_import")).isEmpty();
+    assertThat(
+            db.fetchValue(
+                "SELECT convalidated FROM pg_constraint WHERE conname = 'fk_t_fill_import'"
+                    + " AND conrelid = 'with_fills.t_fill'::regclass"))
+        .isEqualTo(true);
+    assertThat(
+            db.fetchValue(
+                "SELECT indisvalid FROM pg_index"
+                    + " WHERE indexrelid = 'with_fills.idx_t_fill_import'::regclass"))
+        .isEqualTo(true);
   }
 
   @Test
@@ -85,7 +95,7 @@ class FillScriptsTest {
   }
 
   private void migrateTo(final String version) {
-    Flyway.configure()
+    ScriptSettings.flyway()
         .dataSource(source)
         .schemas(SCHEMA)
         .locations("filesystem:../db-migration/common")

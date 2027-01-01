@@ -1058,15 +1058,15 @@ components:
       properties:
         state: { $ref: '#/components/schemas/ImportState' }
         code: { $ref: '#/components/schemas/ImportRefusal' }
-        field: { type: string, description: 'Only with INVALID_FIELD: the one that is missing or outside its limits, the first by name when there are several; equalNumber when an equal entry of this request has the same', example: amountMilli }
+        field: { type: string, description: 'Only with INVALID_FIELD: one that is missing or outside its limits, and only one also when there are several; equalNumber when an equal entry of this request has the same', example: amountMilli }
         contradicts: { $ref: '#/components/schemas/ImportContradiction' }
         equalNumber: { type: integer, format: int32, description: 'Only with NEW, and only from the second of several equal entries on: send it with this entry to addImport', example: 2 }
     ImportState:
       type: string
       description: >-
         NEW would be saved. ALREADY_THERE has the same day, kilometres and amount as a fill of the car, or was imported
-        before and changed since; of several equal entries as many are there as the car has. REFUSED breaks a rule, and
-        code says which
+        before and changed since; of several equal entries the n-th is there when the car has at least n such fills, or
+        still has the one that was imported as the n-th. REFUSED breaks a rule, and code says which
       enum: [NEW, ALREADY_THERE, REFUSED]
     ImportRefusal:
       type: string

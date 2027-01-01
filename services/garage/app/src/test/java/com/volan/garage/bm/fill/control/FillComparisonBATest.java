@@ -155,6 +155,19 @@ class FillComparisonBATest {
   }
 
   @Test
+  void aDeletedFillIsNewAgainButNotTheFirstOfTwoEqualOnes() {
+    final FillDetailsDO same = fill("2026-05-02", 10_000);
+    final List<String> keys = List.copyOf(check(Map.of(), same, same).accepted().keySet());
+
+    assertThat(check(Map.of(), same).findings()).containsExactly(NEW);
+    assertThat(check(Map.of(keys.getFirst(), same), same, same).findings())
+        .containsExactly(ALREADY_THERE, newWith(2));
+    // The one that is left is the first by its number and the second by its key
+    assertThat(check(Map.of(keys.getLast(), same), same, same).findings())
+        .containsExactly(ALREADY_THERE, ALREADY_THERE);
+  }
+
+  @Test
   void fewerKilometresThanAnOlderOneAreRefusedInBothOrders() {
     bothOrders(
         Map.of(),
