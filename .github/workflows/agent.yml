@@ -128,6 +128,10 @@ jobs:
           for image in $(jq -r '.mcpServers[] | select(.command == "docker") | .args[-1]' "$RUNNER_TEMP/mcp.json"); do
             docker pull -q "$image" || echo "::warning::$image could not be fetched"
           done
+      - name: Tools that come as a file
+        run: |
+          node .control/tools/orchestrator/fetch-servers.mjs < "$RUNNER_TEMP/mcp.json" > "$RUNNER_TEMP/mcp-ready.json"
+          mv "$RUNNER_TEMP/mcp-ready.json" "$RUNNER_TEMP/mcp.json"
       - name: Tell the agent about checks that fail while it works
         if: inputs.reason == 'checks-failed' && inputs.pr != ''
         env:
@@ -169,8 +173,8 @@ jobs:
           bot-name: ${{ steps.app.outputs.app-slug }}[bot]
           allowed-bots: ${{ steps.app.outputs.app-slug }}[bot]
           prompt: ${{ steps.prepare.outputs.prompt }}
-          tools: Bash,Read,Grep,Glob,Edit,Write,WebFetch,WebSearch,mcp__angular,mcp__context7,mcp__devtools,mcp__likec4,mcp__playwright,mcp__sonarqube
-          forbidden: ${{ inputs.role == 'ticket-writer' && 'NotebookEdit' || 'Bash(gh issue create:*)' }}
+          tools: Bash,Read,Grep,Glob,Edit,Write,WebFetch,WebSearch,mcp__angular,mcp__context7,mcp__devtools,mcp__likec4,mcp__playwright,mcp__quarkus__quarkus_list,mcp__quarkus__quarkus_logs,mcp__quarkus__quarkus_restart,mcp__quarkus__quarkus_searchDocs,mcp__quarkus__quarkus_skills,mcp__quarkus__quarkus_start,mcp__quarkus__quarkus_status,mcp__quarkus__quarkus_stop,mcp__sonarqube
+          forbidden: ${{ inputs.role == 'ticket-writer' && 'NotebookEdit' || 'Bash(gh issue create:*)' }},mcp__quarkus__quarkus_callTool,mcp__quarkus__quarkus_create,mcp__quarkus__quarkus_saveSkill,mcp__quarkus__quarkus_update,mcp__quarkus__quarkus_updateSkill
           mcp-config: ${{ runner.temp }}/mcp.json
           schema: ${{ steps.prepare.outputs.schema }}
           model: ${{ vars.AGENT_MODEL }}
@@ -207,8 +211,8 @@ jobs:
           bot-name: ${{ steps.app.outputs.app-slug }}[bot]
           allowed-bots: ${{ steps.app.outputs.app-slug }}[bot]
           prompt: ${{ steps.prepare.outputs.prompt }}
-          tools: Bash,Read,Grep,Glob,Edit,Write,WebFetch,WebSearch,mcp__angular,mcp__context7,mcp__devtools,mcp__likec4,mcp__playwright,mcp__sonarqube
-          forbidden: ${{ inputs.role == 'ticket-writer' && 'NotebookEdit' || 'Bash(gh issue create:*)' }}
+          tools: Bash,Read,Grep,Glob,Edit,Write,WebFetch,WebSearch,mcp__angular,mcp__context7,mcp__devtools,mcp__likec4,mcp__playwright,mcp__quarkus__quarkus_list,mcp__quarkus__quarkus_logs,mcp__quarkus__quarkus_restart,mcp__quarkus__quarkus_searchDocs,mcp__quarkus__quarkus_skills,mcp__quarkus__quarkus_start,mcp__quarkus__quarkus_status,mcp__quarkus__quarkus_stop,mcp__sonarqube
+          forbidden: ${{ inputs.role == 'ticket-writer' && 'NotebookEdit' || 'Bash(gh issue create:*)' }},mcp__quarkus__quarkus_callTool,mcp__quarkus__quarkus_create,mcp__quarkus__quarkus_saveSkill,mcp__quarkus__quarkus_update,mcp__quarkus__quarkus_updateSkill
           mcp-config: ${{ runner.temp }}/mcp.json
           schema: ${{ steps.prepare.outputs.schema }}
           model: ${{ vars.AGENT_MODEL }}

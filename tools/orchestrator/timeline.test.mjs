@@ -165,6 +165,8 @@ test('steps belong to phases by their kind and command', () => {
   assert.equal(phaseOf('StructuredOutput', {}), 'handingIn');
   assert.equal(phaseOf('mcp__playwright__browser_click', {}), 'checking');
   assert.equal(phaseOf('mcp__devtools__performance_start_trace', {}), 'checking');
+  assert.equal(phaseOf('mcp__quarkus__quarkus_start', {}), 'checking');
+  assert.equal(phaseOf('mcp__quarkus__quarkus_searchDocs', {}), 'reading');
   assert.equal(phaseOf('mcp__angular__get_best_practices', {}), 'reading');
   assert.equal(phaseOf('Bash', { command: 'node --test tools/orchestrator/timeline.test.mjs' }), 'checking');
   assert.equal(phaseOf('Bash', { command: 'node tools/checks/quick.mjs' }), 'checking');
