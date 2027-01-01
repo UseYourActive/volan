@@ -69,10 +69,17 @@ public class PaperDeadlinesBA {
    * @param papers of these cars all that are current or have a part that is not paid, in any order
    */
   public DeadlinesDO of(final List<CarBE> cars, final List<PaperPartsDO> papers) {
-    return new DeadlinesDO(soonestFirst(cars, papers), missing(cars, papers));
+    return new DeadlinesDO(
+        soonestFirst(cars, papers).stream().limit(MOST_DEADLINES).toList(), missing(cars, papers));
   }
 
-  private List<DeadlineDO> soonestFirst(final List<CarBE> cars, final List<PaperPartsDO> papers) {
+  /**
+   * Every deadline, however many there are.
+   *
+   * @param cars those of the papers, also of several people
+   * @param papers as in {@link #of}
+   */
+  public List<DeadlineDO> soonestFirst(final List<CarBE> cars, final List<PaperPartsDO> papers) {
     final LocalDate today = LocalDate.ofInstant(clock.instant(), config.timeZone());
     final Map<UUID, CarBE> byId =
         cars.stream().collect(Collectors.toMap(CarBE::id, Function.identity()));
@@ -82,7 +89,6 @@ public class PaperDeadlinesBA {
                 ofPaper(paper).stream()
                     .map(found -> toDeadline(paper, found, byId.get(paper.carId()), today)))
         .sorted(SOONEST_FIRST)
-        .limit(MOST_DEADLINES)
         .toList();
   }
 

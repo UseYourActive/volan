@@ -2,6 +2,7 @@ package com.volan.garage.testing;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
 import java.util.List;
@@ -28,7 +29,7 @@ public class Database {
   public void clean() {
     db.execute(
         "TRUNCATE t_outbox, t_inbox, t_car, t_import, t_fill, t_paper, t_paper_payment, t_expense,"
-            + " t_attachment, t_phone");
+            + " t_attachment, t_phone, t_reminder");
   }
 
   public int count(final String table) {
@@ -292,6 +293,54 @@ public class Database {
       work.run();
     } finally {
       db.execute("ALTER TABLE t_phone DROP CONSTRAINT no_phone_can_be_saved");
+    }
+  }
+
+  /** So many cars of different people, each with an inspection that ends on this day. */
+  public void insertCarsWithAPaper(final int howMany, final LocalDate end) {
+    db.execute(
+        "INSERT INTO t_car (car_id, owner_id, idempotency_key, name, created_at)"
+            + " SELECT gen_random_uuid(), 'owner-' || i, 'many-' || i, 'Made-up car', now()"
+            + " FROM generate_series(1, ?) i",
+        howMany);
+    db.execute(
+        "INSERT INTO t_paper (paper_id, car_id, idempotency_key, kind, valid_from, valid_until)"
+            + " SELECT gen_random_uuid(), car_id, 'many', 'INSPECTION', ?::date - 365, ?::date"
+            + " FROM t_car WHERE owner_id LIKE 'owner-%'",
+        end, end);
+  }
+
+  /** Every column of every reminder, the first made first, to see what changed. */
+  public List<Map<String, Object>> reminders() {
+    return db.fetch("SELECT * FROM t_reminder ORDER BY created_at, due_on, step DESC").intoMaps();
+  }
+
+  /** The steps of all reminders of a paper, in the order they were made. */
+  public List<Integer> steps(final String paperId) {
+    return db.fetch(
+            "SELECT step FROM t_reminder WHERE paper_id = ?::uuid ORDER BY created_at, due_on",
+            paperId)
+        .getValues(0, Integer.class);
+  }
+
+  /** The same reminder once more with another id, past everything that looks before. */
+  public void repeatReminders() {
+    db.execute(
+        "INSERT INTO t_reminder (reminder_id, car_id, paper_id, reason, due_on, step, created_at)"
+            + " SELECT gen_random_uuid(), car_id, paper_id, reason, due_on, step, created_at"
+            + " FROM t_reminder");
+  }
+
+  /** The database refuses the reminders of this paper meanwhile, and those of no other. */
+  public void whileNoReminderCanBeMadeFor(final String paperId, final Runnable work) {
+    db.execute(
+        "ALTER TABLE t_reminder ADD CONSTRAINT no_reminder_can_be_made CHECK (paper_id <> '"
+            + UUID.fromString(paperId)
+            + "') NOT VALID");
+    try {
+      work.run();
+    } finally {
+      db.execute("ALTER TABLE t_reminder DROP CONSTRAINT no_reminder_can_be_made");
     }
   }
 
