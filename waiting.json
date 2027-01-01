@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T11:38:53.280Z",
+  "at": "2027-01-01T11:40:19.961Z",
   "limit": {
     "since": "2027-01-01T11:28:35.703Z",
     "nextTry": "2027-01-01T12:05:19.358Z",
@@ -198,11 +198,11 @@
       "repo": "volan",
       "issue": 300,
       "title": "The page of a car: the days until something ends, and a line of twelve months",
-      "kind": "pr",
-      "reason": "PR #561 waits for its checks",
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 12:05 UTC, with one run",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,561,null,null,null,null,null]",
-      "since": "2027-01-01T11:35:54.851Z"
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T11:40:19.961Z"
     },
     {
       "repo": "volan",
