@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T01:42:33.521Z",
+  "at": "2027-01-01T01:43:18.405Z",
   "limit": null,
   "tickets": [
     {
@@ -238,11 +238,13 @@
       "repo": "volan",
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,483,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2027-01-01T01:42:33.521Z"
+      "kind": "running",
+      "reason": "running: platform-engineer on PR #483",
+      "also": [
+        "PR #483 is being changed"
+      ],
+      "state": "[\"running\",null,null,483,null,null,null,\"platform-engineer\",null]",
+      "since": "2027-01-01T01:43:18.405Z"
     },
     {
       "repo": "volan",
