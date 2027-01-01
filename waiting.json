@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:24:06.765Z",
+  "at": "2027-01-01T00:24:55.678Z",
   "limit": null,
   "tickets": [
     {
@@ -784,13 +784,11 @@
       "repo": "volan",
       "issue": 403,
       "title": "Signing out of the app ends its lasting session at Keycloak, also for a copied token",
-      "kind": "running",
-      "reason": "running: examiner on PR #455",
-      "also": [
-        "PR #455 is being changed"
-      ],
-      "state": "[\"running\",null,null,455,null,null,null,\"examiner\",null]",
-      "since": "2027-01-01T00:22:27.396Z"
+      "kind": "next",
+      "reason": "next: frontend-developer starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,455,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2027-01-01T00:24:55.678Z"
     },
     {
       "repo": "volan",
@@ -843,10 +841,10 @@
       "issue": 443,
       "title": "A database script that could block the running service is refused",
       "kind": "pr",
-      "reason": "PR #451 is approved and waits to be merged; 2 tickets wait for its files",
+      "reason": "PR #451 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,451,null,null,null,null,null]",
-      "since": "2027-01-01T00:24:06.765Z"
+      "state": "[\"pr\",\"checks\",null,451,null,null,null,null,null]",
+      "since": "2027-01-01T00:24:55.678Z"
     },
     {
       "repo": "volan",
