@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T07:49:32.671Z",
+  "at": "2027-01-01T07:50:15.892Z",
   "limit": null,
   "tickets": [
     {
@@ -230,11 +230,13 @@
       "repo": "volan",
       "issue": 302,
       "title": "One picture of each car in the service, for its owner only",
-      "kind": "next",
-      "reason": "next: backend-developer starts to solve a merge conflict",
-      "also": [],
-      "state": "[\"next\",null,null,531,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2027-01-01T07:49:32.671Z"
+      "kind": "running",
+      "reason": "running: backend-developer on PR #531",
+      "also": [
+        "PR #531 is being changed"
+      ],
+      "state": "[\"running\",null,null,531,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T07:50:15.892Z"
     },
     {
       "repo": "volan",
