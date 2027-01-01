@@ -33,10 +33,10 @@ class CarDetailsDOTest {
   @ValueSource(strings = {"", "   "})
   void nothingTypedIsEmpty(final String typed) {
     assertThat(withTexts(typed))
-        .isEqualTo(new CarDetailsDO("Family car", null, null, null, null, null));
+        .isEqualTo(new CarDetailsDO("Family car", null, null, null, null, null, null, null));
   }
 
   private static CarDetailsDO withTexts(final String typed) {
-    return new CarDetailsDO("Family car", typed, typed, typed, null, null);
+    return new CarDetailsDO("Family car", typed, typed, typed, typed, typed, null, null);
   }
 }

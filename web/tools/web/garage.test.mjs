@@ -41,3 +41,53 @@ test('nobody sees what ends for another', () => {
   assert.ok(as('anna', service)('GET', 'deadlines').body.papers.length > 20);
   assert.deepEqual(as('ben', service)('GET', 'deadlines').body, { papers: [], cars: [] });
 });
+
+test('a car is saved with the keys and names of the lists', () => {
+  const call = as('made-up');
+  const { makes } = call('GET', 'makes').body;
+  assert.ok(makes.length > 3);
+  for (const { key } of makes) assert.ok(call('GET', `makes/${key}/models`).body.models.length > 0, key);
+  assert.equal(call('GET', 'makes/opell/models').body.code, 'MAKE_NOT_FOUND');
+  assert.equal(call('POST', 'makes', {}).status, 405);
+
+  const octavia = { makeKey: 'skoda', make: 'Škoda', modelKey: 'octavia', model: 'Octavia' };
+  for (const said of [{ makeKey: 'skoda', make: 'Audi', modelKey: 'octavia' }, { make: 'skoda', model: 'OCTAVIA' }]) {
+    const { status, body: { carId, createdAt, ...car } } = call('POST', 'cars', { name: 'Old van', ...said });
+    assert.equal(status, 201);
+    assert.ok(createdAt);
+    assert.deepEqual(car, { name: 'Old van', ...octavia });
+    const { body: { carId: same, createdAt: then, ...emptied } } = call('PUT', `cars/${carId}`, { name: 'Old van' });
+    assert.deepEqual([same, then, emptied], [carId, createdAt, { name: 'Old van' }]);
+  }
+});
+
+test('what is not in the lists is refused, after a foreign or archived car', () => {
+  const service = garage();
+  const call = as('made-up', service);
+  const { carId } = call('POST', 'cars', { name: 'Old van' }).body;
+  const refused = [
+    [{ makeKey: 'opell' }, 'MAKE_NOT_IN_LIST'], [{ make: 'Toyotta' }, 'MAKE_NOT_IN_LIST'],
+    [{ makeKey: 'audi', modelKey: 'golf' }, 'MODEL_NOT_OF_MAKE'], [{ make: 'audi', model: 'golf' }, 'MODEL_NOT_OF_MAKE'], [{ model: 'golf' }, 'MODEL_NOT_OF_MAKE'],
+  ];
+  for (const [said, code] of refused) for (const [method, path] of [['POST', 'cars'], ['PUT', `cars/${carId}`]]) {
+    const { status, body } = call(method, path, { name: 'Old van', ...said });
+    assert.deepEqual([status, body.code], [422, code], JSON.stringify(said));
+  }
+  assert.equal(call('GET', 'cars').body.cars.length, 1);
+  assert.equal(call('POST', 'cars', { name: 'Old van', make: 'm'.repeat(41) }).status, 400);
+  assert.equal(as('ben', service)('PUT', `cars/${carId}`, { name: 'Old van', make: 'Toyotta' }).status, 404);
+  call('PUT', `cars/${carId}/archive`);
+  assert.equal(call('PUT', `cars/${carId}`, { name: 'Old van', make: 'Toyotta' }).body.code, 'CAR_ARCHIVED');
+});
+
+test('a make from before the lists stays until it is replaced', () => {
+  const call = as('anna');
+  const { carId, ...car } = call('GET', 'cars?size=100').body.cars.at(-1);
+  assert.equal(car.make, 'Toyotta');
+  assert.equal(car.makeKey, undefined);
+  const change = (said) => call('PUT', `cars/${carId}`, { name: 'Old van', ...said });
+  assert.equal(change({ plate: 'TEST 999', make: 'Toyotta' }).body.make, 'Toyotta');
+  assert.equal(change({ make: 'Toyottta' }).status, 422);
+  assert.equal(change({ make: 'Toyota' }).body.makeKey, 'toyota');
+  assert.equal(change({ make: 'Toyotta' }).status, 422);
+});

@@ -42,6 +42,48 @@ public class Database {
         name);
   }
 
+  /** A car as the service wrote it while make and model were free texts. */
+  public void insertCarWithTypedMake(
+      final UUID carId, final String ownerId, final String make, final String model) {
+    db.execute(
+        "INSERT INTO t_car"
+            + " (car_id, owner_id, idempotency_key, name, plate, make, model, created_at)"
+            + " VALUES (?, ?, 'click-' || ?, 'Old van', 'TEST 002', ?, ?, now())",
+        carId,
+        ownerId,
+        carId.toString(),
+        make,
+        model);
+  }
+
+  /** A change as the version before the keys writes it: it knows only the two texts. */
+  public void typeOver(final UUID carId, final String make, final String model) {
+    db.execute("UPDATE t_car SET make = ?, model = ? WHERE car_id = ?", make, model, carId);
+  }
+
+  /** Corrects the name of a make until the work is done. */
+  public void whileTheMakeIsCalled(final String key, final String name, final Runnable work) {
+    final String before =
+        db.fetchOne("SELECT name FROM t_make WHERE make_key = ?", key).get(0, String.class);
+    db.execute("UPDATE t_make SET name = ? WHERE make_key = ?", name, key);
+    try {
+      work.run();
+    } finally {
+      db.execute("UPDATE t_make SET name = ? WHERE make_key = ?", before, key);
+    }
+  }
+
+  /** Adds a model to the list until the work is done. */
+  public void whileThereIsAModel(
+      final String makeKey, final String key, final String name, final Runnable work) {
+    db.execute("INSERT INTO t_model VALUES (?, ?, ?, '{}', NULL)", makeKey, key, name);
+    try {
+      work.run();
+    } finally {
+      db.execute("DELETE FROM t_model WHERE make_key = ? AND model_key = ?", makeKey, key);
+    }
+  }
+
   /** Every column of every car, to see that nothing changed. */
   public List<Map<String, Object>> cars() {
     return db.fetch("SELECT * FROM t_car ORDER BY position").intoMaps();

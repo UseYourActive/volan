@@ -1,4 +1,4 @@
-// Plays the cars, fills, papers, what ends next and expenses of the service garage for the client: enough to work on pages without starting it. It follows the contract
+// Plays the cars, makes and models, fills, papers, what ends next and expenses of the service garage for the client: enough to work on pages without starting it. It follows the contract
 // api-management/used/garage-v1; whether the two really fit is tested with the real service (devtools, tools/local/cluster.mjs test).
 import { randomUUID } from 'node:crypto';
 import { details, NAMES, readCar } from './garage/cars.mjs';
@@ -6,6 +6,7 @@ import { ok, problem } from './garage/common.mjs';
 import { deadlinesOf } from './garage/deadlines.mjs';
 import { expensesOf, someExpenses } from './garage/expenses.mjs';
 import { fillsOf, someFills } from './garage/fills.mjs';
+import { fromLists, makesOf } from './garage/makes.mjs';
 import { papersOf, somePapers } from './garage/papers.mjs';
 
 /** What stands below /cars/{carId}/. Every feature has its own file in garage/. */
@@ -52,13 +53,17 @@ export function garage() {
       if (said === null) return problem(400, 'INVALID_REQUEST');
       if (!mine) return problem(404, 'CAR_NOT_FOUND');
       if (said && mine.car.archivedAt) return problem(409, 'CAR_ARCHIVED');
-      if (said) mine.car = { carId: mine.car.carId, ...said, createdAt: mine.car.createdAt };
+      const listed = said && fromLists(said, mine.car);
+      if (listed?.refused) return problem(422, listed.refused);
+      if (said) mine.car = { carId: mine.car.carId, ...listed.said, createdAt: mine.car.createdAt };
       return ok(mine.car);
     }
     if (url.pathname === '/garage/v1/deadlines') {
       if (method !== 'GET') return problem(405, 'HTTP_405');
       return ok(deadlinesOf(all.filter((c) => c.owner === who.sub && !c.car.archivedAt)));
     }
+    const makes = makesOf(method, url.pathname);
+    if (makes) return makes;
     if (url.pathname !== '/garage/v1/cars') return problem(404, 'HTTP_404');
     if (method === 'GET') {
       const after = Number(url.searchParams.get('after') ?? all.length + 1);
@@ -71,7 +76,9 @@ export function garage() {
     if (method !== 'POST') return problem(405, 'HTTP_405');
     const said = readCar(body);
     if (!headers['idempotency-key'] || !said) return problem(400, 'INVALID_REQUEST');
-    const added = make(who.sub, said);
+    const listed = fromLists(said);
+    if (listed.refused) return problem(422, listed.refused);
+    const added = make(who.sub, listed.said);
     const key = `${who.sub} ${headers['idempotency-key']}`;
     const before = keys.get(key);
     if (before) return JSON.stringify({ ...before, carId: '', createdAt: '' }) === JSON.stringify({ ...added.car, carId: '', createdAt: '' }) ? ok(before, 201) : problem(409, 'IDEMPOTENCY_KEY_REUSED');

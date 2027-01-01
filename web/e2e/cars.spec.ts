@@ -365,8 +365,16 @@ test('the longest name moves nothing sideways, also in Bulgarian', async ({ page
   await looksRight(page);
   await page.getByRole('link', { name }).click();
   await page.getByRole('link', { name: 'Change the car' }).click();
-  await page.getByLabel('Make').fill('m'.repeat(40));
-  await page.getByLabel('Model').fill('m'.repeat(40));
+  // Such a text is not in the lists. A car from before them can have it, so the service is heard as for one of those
+  const long = { make: 'm'.repeat(40), model: 'm'.repeat(40) };
+  await page.getByLabel('Make').fill(long.make);
+  await page.getByLabel('Model').fill(long.model);
+  await page.route(ONE_CAR, async (route) => {
+    const said = route.request().postDataJSON() as object | null;
+    const postData = said ? { ...said, make: undefined, model: undefined } : undefined;
+    const response = await route.fetch({ postData });
+    await route.fulfill({ response, json: { ...((await response.json()) as object), ...long } });
+  });
   await page.getByLabel('Year').fill('1');
   await page.getByRole('combobox', { name: 'Fuel' }).click();
   await page.getByRole('option', { name: 'CNG' }).click();
