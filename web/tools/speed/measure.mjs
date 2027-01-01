@@ -25,9 +25,13 @@ const PATIENCE = 30_000; // for a state of a page, never for a speed
  * Lighthouse loads each page with an empty cache and as a phone: a small screen, slow 4G and a quarter of the processor.
  * The browser really is slowed down (`devtools`). Its usual way, a fast load and a calculation (`simulate`), does not see
  * that our pages are drawn by their script: it gave the page for signing in 0.75 s, less than the script alone needs.
+ *
+ * The blocking time is only known when 5 s without a long task follow the page. Lighthouse waits 5.25 s by itself, and one task
+ * of just over 50 ms that it does not notice while it waits leaves no such window. In 11 s one task always leaves 5 s before or after it.
  */
-const FLAGS = {
+export const FLAGS = {
   throttlingMethod: 'devtools',
+  cpuQuietThresholdMs: 11_000,
   logLevel: 'error',
   output: 'json',
   onlyAudits: ['network-requests', 'largest-contentful-paint', 'total-blocking-time', 'cumulative-layout-shift'],

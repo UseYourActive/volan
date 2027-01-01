@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { routesOf } from '../design/report.mjs';
 import { judge, middle, numbersOf, summary } from './judge.mjs';
 import { NUMBERS, PAGES } from './limits.mjs';
+import { FLAGS } from './measure.mjs';
 
 const limits = { scripts: 195_000, largest: 4000, blocking: 200, shift: 0.1 };
 const cars = { name: 'the cars', limits };
@@ -78,4 +79,10 @@ test('every page has all limits, and its route exists unless it is still being b
     assert.ok(page.comesWith || routes.includes(page.route), `${page.name}: ${page.route} is no route`);
     for (const key of page.onlyWarns ?? []) assert.ok(Object.hasOwn(NUMBERS, key), `${page.name}: ${key}`);
   }
+});
+
+test('one short task while Lighthouse waits for quiet does not cost the blocking time', () => {
+  const window = 5000; // what Lighthouse needs without a long task, REQUIRED_QUIET_WINDOW in its computed/metrics/interactive.js
+  const task = 100;
+  assert.ok(FLAGS.cpuQuietThresholdMs >= 2 * window + task);
 });

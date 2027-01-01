@@ -39,8 +39,9 @@ The build has a limit of its own for the first scripts and styles, before compre
 
 1. `web/tools/speed/measure.mjs` starts the image as the browser tests do and signs in once by pressing the buttons. The token is only in the memory of the page and the mark "was signed in" belongs to one tab, so Lighthouse gets this very tab. That is why it is a library in `web/`: the ready-made action opens a tab of its own, which would show the page for signing in.
 2. The browser really is slowed down (`devtools`). The usual way of Lighthouse, a fast load with a calculation behind it, gave the page for signing in 0.75 s, although the script that draws it alone needs longer on slow 4G.
-3. After each load the address and a part that only this page has are compared with what was wanted. Another page, a page without its content or a missing number refuses the pull request.
-4. `web/tools/speed/judge.mjs` compares the numbers with the limits.
+3. Lighthouse waits until nothing long has run for 11 s, not 5.25 s as it does by itself. It needs 5 s of quiet for the blocking time, and one short task in between [left the number out](../lessons/ci/quiet-time-had-no-room.md). The numbers stay the same.
+4. After each load the address and a part that only this page has are compared with what was wanted. Another page, a page without its content or a missing number refuses the pull request.
+5. `web/tools/speed/judge.mjs` compares the numbers with the limits.
 
 **What ends next** is not a page of the web client yet: [#412](https://github.com/UseYourActive/volan/issues/412) builds it. It is measured from the moment its route is in `app.routes.ts`; until then the summary says that it is missing.
 
