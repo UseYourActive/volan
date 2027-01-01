@@ -103,11 +103,20 @@ describe('CostsPage', () => {
   });
 
   it.each([
-    [car(), 'The cost for each kilometre needs two different readings of the kilometres in this time. Note them'],
-    [ARCHIVED, 'The cost for each kilometre is not known: there are no two different readings'],
-  ])('without two readings it says what is missing, and no 0: %#', async (whose, text) => {
+    [
+      car(),
+      'en',
+      'The cost for each kilometre needs two different readings of the kilometres in this time. Note them with a fill or an expense.',
+    ],
+    [
+      car(),
+      'bg',
+      'За цената на километър са нужни две различни показания на километража в този период. Запишете ги при зареждане или разход.',
+    ],
+    [ARCHIVED, 'en', 'The cost for each kilometre is not known: there are no two different readings'],
+  ] as const)('without two readings it says what is missing, and no 0: %#', async (whose, language, text) => {
     server(json(whose), json(costs({ kilometres: undefined, centsPer100Km: undefined })));
-    const { says } = await show();
+    const { says } = await show({ language });
     expect(says(text)).toBe(true);
     expect(says('for each kilometre Over')).toBe(false);
     expect(says('0 km')).toBe(false);

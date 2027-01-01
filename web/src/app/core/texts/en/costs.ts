@@ -13,7 +13,7 @@ export const texts = {
     perKilometre: (price: string) => `${price} for each kilometre`,
     over: (kilometres: string) => `Over ${kilometres}`,
     noKilometres:
-      'The cost for each kilometre needs two different readings of the kilometres in this time. Note them with a fill, an expense or an inspection.',
+      'The cost for each kilometre needs two different readings of the kilometres in this time. Note them with a fill or an expense.',
     noKilometresArchived:
       'The cost for each kilometre is not known: there are no two different readings of the kilometres in this time.',
     byKind: 'By kind',
