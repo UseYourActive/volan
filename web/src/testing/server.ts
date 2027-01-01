@@ -85,12 +85,35 @@ export const json = (body: unknown, status = 200): Response =>
 /** 204, what a deletion answers. */
 export const nothing = (): Response => new Response(null, { status: 204 });
 
-/** Answers the calls of a test one after the other, and keeps what was asked. */
+const entry = (key: string, name: string, ...searchNames: string[]) => ({ key, name, searchNames });
+const MAKES = [
+  entry('audi', 'Audi', 'Ауди'),
+  entry('renault', 'Renault', 'Рено'),
+  entry('skoda', 'Škoda', 'Шкода'),
+  entry('toyota', 'Toyota', 'Тойота'),
+];
+const MODELS: Record<string, ReturnType<typeof entry>[]> = {
+  audi: [entry('a3', 'A3'), entry('a4', 'A4')],
+  renault: [entry('clio', 'Clio', 'Клио')],
+  skoda: [entry('octavia', 'Octavia', 'Октавия')],
+  toyota: [entry('corolla', 'Corolla', 'Корола'), entry('yaris', 'Yaris', 'Ярис')],
+};
+
+/** The answer to a question for the lists of makes and models, and nothing for every other question. */
+export function lists({ url }: Request): Response | undefined {
+  const match = /\/garage\/v1\/makes(?:\/([^/]+)\/models)?$/.exec(new URL(url).pathname);
+  if (!match) return undefined;
+  return json(match[1] ? { models: MODELS[match[1]] } : { makes: MAKES });
+}
+
+/** Answers the calls of a test one after the other, and keeps what was asked. The lists of makes come by themselves. */
 export function server(...answers: (Response | Error | Promise<Response>)[]): Request[] {
   const asked: Request[] = [];
   vi.stubGlobal(
     'fetch',
     vi.fn((input: Request) => {
+      const list = lists(input);
+      if (list) return Promise.resolve(list);
       asked.push(input);
       const next = answers.shift();
       if (!next) return Promise.reject(new Error(`Nobody expected ${input.url}`));

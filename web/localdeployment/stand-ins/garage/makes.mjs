@@ -3,8 +3,10 @@ import { ok, problem } from './common.mjs';
 
 const entry = (key, name, ...searchNames) => ({ key, name, searchNames });
 
+/** In the order of their names, as the service answers them. The 2 Series Active Tourer has the longest name of the real lists. */
 const MAKES = [
-  [entry('audi', 'Audi', 'Ауди'), [entry('a3', 'A3')]],
+  [entry('audi', 'Audi', 'Ауди'), [entry('a3', 'A3'), entry('a4', 'A4')]],
+  [entry('bmw', 'BMW', 'БМВ', 'Бемве'), [entry('2-series-active-tourer', '2 Series Active Tourer'), entry('3-series', '3 Series')]],
   [entry('mercedes-benz', 'Mercedes-Benz', 'Мерцедес-Бенц', 'Мерцедес', 'Mercedes', 'MB'), [entry('c-class', 'C-Class', 'C-Klasse', 'Ц класа')]],
   [entry('skoda', 'Škoda', 'Шкода'), [entry('octavia', 'Octavia', 'Октавия')]],
   [entry('tesla', 'Tesla', 'Тесла'), [entry('model-3', 'Model 3')]],

@@ -6,6 +6,7 @@ import {
   input,
   type OnInit,
   output,
+  viewChild,
   viewChildren,
 } from '@angular/core';
 import { type AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, type ValidatorFn } from '@angular/forms';
@@ -17,10 +18,11 @@ import type { Car, CarDetails, Fuel } from '../../core/api/api';
 import { Language } from '../../core/texts/language';
 import { type Draft, DraftNote } from '../../shared/draft';
 import { Problem } from '../../shared/problem';
+import type { CarFields } from './car-fields';
+import { MakeAndModel } from './make-and-model';
 
 const LONGEST_NAME = 60;
 const LONGEST_PLATE = 12;
-const LONGEST_WORD = 40;
 const FIRST_YEAR = 1900;
 /** In UTC like the service, so both change at the same moment. */
 const lastYear = () => new Date().getUTCFullYear() + 1;
@@ -43,6 +45,7 @@ const possibleYear: ValidatorFn = (field) => {
   selector: 'app-car-form',
   imports: [
     DraftNote,
+    MakeAndModel,
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
@@ -72,25 +75,28 @@ export class CarForm implements OnInit {
   /** The person discarded what was typed. */
   readonly discarded = output();
 
-  protected readonly form = this.build.group({
+  protected readonly form: CarFields = this.build.group({
     name: ['', [needed, atMost(LONGEST_NAME)]],
     plate: ['', [atMost(LONGEST_PLATE)]],
-    make: ['', [atMost(LONGEST_WORD)]],
-    model: ['', [atMost(LONGEST_WORD)]],
+    make: '',
+    makeKey: '',
+    model: '',
+    modelKey: '',
     year: ['', [possibleYear]],
     fuel: this.build.control<Fuel | null>(null),
   });
   protected readonly fuels: Fuel[] = ['PETROL', 'DIESEL', 'LPG', 'CNG', 'ELECTRIC'];
   protected readonly years = { first: FIRST_YEAR, last: lastYear };
-  /** In the order they are shown. */
+  private readonly makeAndModel = viewChild.required(MakeAndModel);
+  /** Name, number plate and year: make and model are between the last two. */
   private readonly fields = viewChildren<ElementRef<HTMLInputElement>>('field');
 
   ngOnInit(): void {
     this.draft()?.open(this.form);
     const car = this.car();
     if (!car) return;
-    const { name, plate = '', make = '', model = '', year, fuel = null } = car;
-    this.form.setValue({ name, plate, make, model, year: year ? String(year) : '', fuel });
+    const { name, plate = '', make = '', makeKey = '', model = '', modelKey = '', year, fuel = null } = car;
+    this.form.setValue({ name, plate, make, makeKey, model, modelKey, year: year ? String(year) : '', fuel });
   }
 
   protected empty(): void {
@@ -100,18 +106,27 @@ export class CarForm implements OnInit {
 
   protected check(): void {
     if (this.working()) return;
-    const { name, plate, make, model, year, fuel } = this.form.controls;
-    const wrong = [name, plate, make, model, year].findIndex((field) => field.invalid);
-    if (wrong >= 0) {
+    const makeAndModel = this.makeAndModel();
+    makeAndModel.settle();
+    const { name, plate, make, makeKey, model, modelKey, year, fuel } = this.form.controls;
+    const [nameField, plateField, yearField] = this.fields().map((field) => field.nativeElement);
+    const places = [
+      { wrong: name.invalid, field: nameField },
+      { wrong: plate.invalid, field: plateField },
+      { wrong: !!makeAndModel.wrong(), field: makeAndModel.wrong() },
+      { wrong: year.invalid, field: yearField },
+    ];
+    const first = places.find(({ wrong }) => wrong);
+    if (first) {
       this.form.markAllAsTouched();
-      this.fields()[wrong]?.nativeElement.focus();
+      first.field?.focus();
       return;
     }
     this.send.emit({
       name: textOf(name),
       ...(textOf(plate) && { plate: textOf(plate) }),
-      ...(textOf(make) && { make: textOf(make) }),
-      ...(textOf(model) && { model: textOf(model) }),
+      ...(makeKey.value ? { makeKey: makeKey.value } : textOf(make) && { make: textOf(make) }),
+      ...(modelKey.value ? { modelKey: modelKey.value } : textOf(model) && { model: textOf(model) }),
       ...(textOf(year) && { year: Number(textOf(year)) }),
       ...(fuel.value && { fuel: fuel.value }),
     });

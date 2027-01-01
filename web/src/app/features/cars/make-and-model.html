@@ -1,0 +1,38 @@
+<app-list-field
+  #makeField
+  [name]="t().optional(t().carForm.make)"
+  [hint]="t().carForm.makeHint"
+  [entries]="makeList()"
+  [loading]="makes.isLoading()"
+  [problem]="makes.error()"
+  [text]="values().make"
+  [entryKey]="values().makeKey"
+  [old]="!!oldMake() && !values().makeKey && values().make.trim() === oldMake()"
+  [wrong]="toldMake() && makeWrong() && !makes.isLoading() ? whyWrong(makes.error()) : undefined"
+  [missing]="t().carForm.makeMissing"
+  [report]="makeReport()"
+  (typed)="typeMake($event)"
+  (chosen)="chooseMake($event)"
+  (left)="leaveMake()"
+  (again)="makes.reload()"
+/>
+<app-list-field
+  #modelField
+  [name]="t().optional(t().carForm.model)"
+  [hint]="values().makeKey ? t().carForm.modelHint : t().carForm.makeFirst"
+  [entries]="modelList()"
+  [loading]="models.isLoading()"
+  [problem]="models.error()"
+  [text]="values().model"
+  [entryKey]="values().modelKey"
+  [off]="modelOff()"
+  [old]="!!oldModel() && !values().modelKey && values().model.trim() === oldModel()"
+  [wrong]="toldModel() && modelWrong() && !models.isLoading() ? whyWrong(models.error()) : undefined"
+  [missing]="t().carForm.modelMissing"
+  [report]="modelReport()"
+  [alwaysReport]="!!values().makeKey"
+  (typed)="typeModel($event)"
+  (chosen)="chooseModel($event)"
+  (left)="leaveModel()"
+  (again)="models.reload()"
+/>
