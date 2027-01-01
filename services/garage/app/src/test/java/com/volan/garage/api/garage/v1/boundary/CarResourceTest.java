@@ -913,7 +913,8 @@ class CarResourceTest {
 
     final var work = database.watch(() -> list(member("anna")).body("cars.modelKey", hasSize(20)));
 
-    assertThat(work.queries()).isEqualTo(3);
+    // The cars, their makes, their models, and the ids of their pictures
+    assertThat(work.queries()).isEqualTo(4);
   }
 
   /** By adding and by changing. */

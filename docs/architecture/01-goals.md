@@ -4,7 +4,7 @@ Volan is one place for your cars: papers and costs, map and trips, navigation, a
 
 | What matters | Means | Measured by |
 | --- | --- | --- |
-| 1. Nobody else sees where the car is | Every car belongs to somebody, and every request is checked for whose it is. Sharing a car, which is planned, does not share its position ([decision 0008](../decisions/0008-a-car-is-shared-by-a-link-that-works-once.md)) | A test for every endpoint that a stranger gets nothing, and, as soon as cars can be shared, that somebody whose sharing has ended gets nothing either |
+| 1. Nobody else sees where the car is | Every car belongs to somebody, and every request is checked for whose it is. Sharing a car, which is being built, does not share its position ([decision 0008](../decisions/0008-a-car-is-shared-by-a-link-that-works-once.md)) | A test for every endpoint that a stranger gets nothing, and, as soon as cars can be shared, that somebody whose sharing has ended gets nothing either |
 | 2. No deadline is missed | A paper that ends is announced in time, also when the phone slept | Tests with a moved clock; a reminder that was not delivered is an alarm |
 | 3. Free to run | Everything fits on one free server or a laptop | The memory of all parts together, measured by the daily run |
 | 4. Understandable | A stranger, person or agent, changes something small on the first day | Time from the start of a ticket to its merge, on the status page |

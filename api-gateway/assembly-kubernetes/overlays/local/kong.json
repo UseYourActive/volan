@@ -950,6 +950,49 @@
       ]
     },
     {
+      "name": "car-photo",
+      "url": "http://garage:80",
+      "connect_timeout": 1000,
+      "write_timeout": 10000,
+      "read_timeout": 30000,
+      "retries": 0,
+      "routes": [
+        {
+          "name": "car-photo",
+          "methods": [
+            "GET",
+            "PUT",
+            "DELETE"
+          ],
+          "paths": [
+            "~/garage/v1/cars/[^/]+/photo$"
+          ],
+          "strip_path": false,
+          "preserve_host": false,
+          "plugins": [
+            {
+              "name": "jwt",
+              "config": {
+                "key_claim_name": "iss",
+                "claims_to_verify": [
+                  "exp"
+                ],
+                "uri_param_names": []
+              }
+            },
+            {
+              "name": "request-size-limiting",
+              "config": {
+                "allowed_payload_size": 3072,
+                "size_unit": "kilobytes",
+                "require_content_length": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "reminders",
       "url": "http://garage:80",
       "connect_timeout": 1000,
@@ -997,6 +1040,140 @@
           ],
           "paths": [
             "~/garage/v1/reminders/[^/]+/seen$"
+          ],
+          "strip_path": false,
+          "preserve_host": false,
+          "plugins": [
+            {
+              "name": "jwt",
+              "config": {
+                "key_claim_name": "iss",
+                "claims_to_verify": [
+                  "exp"
+                ],
+                "uri_param_names": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "car-shares",
+      "url": "http://garage:80",
+      "connect_timeout": 1000,
+      "write_timeout": 10000,
+      "read_timeout": 10000,
+      "retries": 0,
+      "routes": [
+        {
+          "name": "car-shares",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "paths": [
+            "~/garage/v1/cars/[^/]+/shares$"
+          ],
+          "strip_path": false,
+          "preserve_host": false,
+          "plugins": [
+            {
+              "name": "jwt",
+              "config": {
+                "key_claim_name": "iss",
+                "claims_to_verify": [
+                  "exp"
+                ],
+                "uri_param_names": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "car-share",
+      "url": "http://garage:80",
+      "connect_timeout": 1000,
+      "write_timeout": 10000,
+      "read_timeout": 10000,
+      "retries": 0,
+      "routes": [
+        {
+          "name": "car-share",
+          "methods": [
+            "PUT",
+            "DELETE"
+          ],
+          "paths": [
+            "~/garage/v1/cars/[^/]+/shares/[^/]+$"
+          ],
+          "strip_path": false,
+          "preserve_host": false,
+          "plugins": [
+            {
+              "name": "jwt",
+              "config": {
+                "key_claim_name": "iss",
+                "claims_to_verify": [
+                  "exp"
+                ],
+                "uri_param_names": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shared-cars",
+      "url": "http://garage:80",
+      "connect_timeout": 1000,
+      "write_timeout": 10000,
+      "read_timeout": 10000,
+      "retries": 0,
+      "routes": [
+        {
+          "name": "shared-cars",
+          "methods": [
+            "POST"
+          ],
+          "paths": [
+            "~/garage/v1/shared-cars$"
+          ],
+          "strip_path": false,
+          "preserve_host": false,
+          "plugins": [
+            {
+              "name": "jwt",
+              "config": {
+                "key_claim_name": "iss",
+                "claims_to_verify": [
+                  "exp"
+                ],
+                "uri_param_names": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shared-car",
+      "url": "http://garage:80",
+      "connect_timeout": 1000,
+      "write_timeout": 10000,
+      "read_timeout": 10000,
+      "retries": 0,
+      "routes": [
+        {
+          "name": "shared-car",
+          "methods": [
+            "DELETE"
+          ],
+          "paths": [
+            "~/garage/v1/shared-cars/[^/]+$"
           ],
           "strip_path": false,
           "preserve_host": false,

@@ -1,0 +1,3 @@
+[
+  { "name": "car-photo", "service": "garage", "methods": ["GET", "PUT", "DELETE"], "path": "/garage/v1/cars/{carId}/photo", "kilobytes": 3072, "answerWithin": 30 }
+]

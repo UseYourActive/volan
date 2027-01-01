@@ -26,12 +26,13 @@ Everything on one page: what works today, what is being built, and what comes la
 
 | What | Epic |
 | --- | --- |
-| [The new look](design/README.md) for the page of a car, with your own photo of it | [#1](https://github.com/UseYourActive/volan/issues/1) |
+| [The new look](design/README.md) for the page of a car, with your own photo of it; the service can keep the photo, the pages follow | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | Reminders before a paper ends or a part of it is due; the service makes them, the page and the phone follow | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | Photos and PDFs of papers and bills; the service can do it, the pages follow | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | Take over fuel and expenses from a spreadsheet, CarDiary or Drivvo; for fuel the service can do it, the page follows | [#99](https://github.com/UseYourActive/volan/issues/99) |
 | The rest in the Android app: adding and changing, papers, fuel and expenses of a car, and alerts on the phone | [#2](https://github.com/UseYourActive/volan/issues/2) |
 | Parking by SMS with zone and plate filled in, first in Sofia, Varna and Burgas; the service can do it, the app follows | [#2](https://github.com/UseYourActive/volan/issues/2) |
+| **One car for several people:** the owner shares it with another member by a link, and decides whether they only look or also add entries. The service can make, change and end a sharing; it opens nothing to the other person yet, and the pages follow | [#357](https://github.com/UseYourActive/volan/issues/357) |
 | Deadlines in the calendar you already use | [#99](https://github.com/UseYourActive/volan/issues/99) |
 
 ## Later
@@ -40,7 +41,6 @@ Everything on one page: what works today, what is being built, and what comes la
 | --- | --- |
 | **Map and trips:** where the car is and was, parking spot, zones, business and private trips, the year in review | [#3](https://github.com/UseYourActive/volan/issues/3) |
 | **Navigation:** search, route, voice in Bulgarian and English, speed limits, cost of a route, music, vignette check and weather on the way | [#4](https://github.com/UseYourActive/volan/issues/4) |
-| **One car for several people:** the owner shares it with another member by a link, and decides whether they only look or also add entries | [#357](https://github.com/UseYourActive/volan/issues/357) |
 | **Low-emission zones:** may I drive in, first for Sofia | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | **Friends:** on the map, and picked up on the way from A over B to C | [#200](https://github.com/UseYourActive/volan/issues/200) |
 | **Less typing:** receipts read by the camera, export, history for a buyer, official checks, fuel prices, service plan | [#99](https://github.com/UseYourActive/volan/issues/99) |

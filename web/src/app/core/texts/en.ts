@@ -8,10 +8,11 @@ import * as fuel from './en/fuel';
 import * as help from './en/help';
 import * as imports from './en/imports';
 import * as papers from './en/papers';
+import * as sharing from './en/sharing';
 import type { Same } from './same';
 
 /** Every feature with its own file of texts. No two of them may have the same key: the later one would win in silence. */
-export const FEATURES = { app, cars, costs, deadlines, draft, expenses, fuel, help, imports, papers };
+export const FEATURES = { app, cars, costs, deadlines, draft, expenses, fuel, help, imports, papers, sharing };
 
 /** Every text a person can read. The other languages have the same keys, or the build fails. */
 export const en = {
@@ -25,6 +26,7 @@ export const en = {
   ...help.texts,
   ...imports.texts,
   ...papers.texts,
+  ...sharing.texts,
   problem: {
     ...app.problem,
     codes: {
@@ -34,6 +36,7 @@ export const en = {
       ...fuel.codes,
       ...imports.codes,
       ...papers.codes,
+      ...sharing.codes,
     },
   },
 };
