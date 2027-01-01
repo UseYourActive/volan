@@ -56,7 +56,14 @@ The build has a limit of its own for the first scripts and styles, before compre
 
 ## Result
 
-RESULTS
+| Date | Page | All scripts | Largest content | Blocking time | Shift of the layout | Conditions |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-31 | Signing in | 177.4 kB | 3.06 to 3.07 s | 57 to 61 ms | 0.000 | Ten measurements of `main` in a row on a machine of GitHub, lowest to highest |
+| 2026-12-31 | The cars | 177.4 kB | 4.94 to 4.96 s | 45 to 51 ms | 0.000 | The same |
+| 2026-12-31 | One car | 213.3 kB | 6.14 to 6.16 s | 46 to 51 ms | 0.019 | The same |
+| 2027-01-01 | What ends next | 178.6 kB | 5.04 s | 50 ms | 0.000 | One measurement of the unfinished page of #412, put together with `main` by hand |
+
+Tried by hand: 300 KB of script added to the list of cars, which the page for signing in loads too, gave 409.7 kB on both. Both were refused with the page and the number. A tab that had lost its sign-in was refused because the page for signing in was shown.
 
 ## When it is missed
 

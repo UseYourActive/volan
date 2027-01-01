@@ -81,14 +81,16 @@ const carOf = (tab) => tab.$$eval('app-cars-page tbody a', (links) => links.find
 
 /** Whether the tab shows the wanted page with its content, and not the page for signing in or another one. */
 async function reached(tab, path, shows) {
-  const there = await tab.waitForSelector(shows, { timeout: PATIENCE }).then(() => true, () => false);
+  const there = await tab.waitForSelector(shows, { timeout: 10_000 }).then(() => true, () => false); // Lighthouse has waited already
   const at = new URL(tab.url()).pathname;
   if (at !== path) return `${at} was shown instead of ${path}`;
-  return there ? '' : `${path} did not show ${shows}`;
+  if (there) return '';
+  return (await tab.$('app-sign-in-page')) ? `the page for signing in was shown at ${path}` : `${path} did not show ${shows}`;
 }
 
 /** One load of one page. */
 async function load(tab, page, path, name) {
+  await tab.bringToFront(); // a tab behind another one paints nothing
   const result = await lighthouse(FRONT + path, FLAGS, undefined, tab);
   if (!result) throw new Error('Lighthouse gave no result');
   writeFileSync(join(FOLDER, `${name}.json`), result.report);
