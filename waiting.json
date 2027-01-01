@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T06:51:14.254Z",
+  "at": "2027-01-01T06:53:47.457Z",
   "limit": null,
   "tickets": [
     {
@@ -701,12 +701,12 @@
       "issue": 509,
       "title": "The links of \"What ends next\" show the whole ring of the focus",
       "kind": "running",
-      "reason": "running: designer on PR #528",
+      "reason": "running: ui-tester on PR #528",
       "also": [
         "PR #528 is being changed"
       ],
-      "state": "[\"running\",null,null,528,null,null,null,\"designer\",null]",
-      "since": "2027-01-01T06:51:14.254Z"
+      "state": "[\"running\",null,null,528,null,null,null,\"ui-tester\",null]",
+      "since": "2027-01-01T06:53:47.457Z"
     }
   ]
 }
