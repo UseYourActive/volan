@@ -16,7 +16,7 @@
 
 | At step | What happens | What the person sees |
 | --- | --- | --- |
-| 1 | The address names a car that does not exist or belongs to somebody else | "This car does not exist.", the same for both |
+| 1 | The address names a car that does not exist, or belongs to somebody else who does not share it | "This car does not exist.", the same for both |
 | 1 | The car cannot be loaded | What did not work, and "Try again" |
 | 3 | The car is archived | That it is archived, and "Bring back" instead of the form |
 | 4 | The car was archived meanwhile, for example in another window | The same. After "Bring back" everything typed is still there |

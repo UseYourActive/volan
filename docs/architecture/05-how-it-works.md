@@ -22,7 +22,7 @@ sequenceDiagram
 
 - **The account is not invited:** the sign-in gives no token, and the person can choose another account.
 - **The token has ended:** the client says so, and the member signs in again.
-- **The car belongs to somebody else:** the answer is the same as for a car that does not exist.
+- **The car belongs to somebody else, who does not share it with them:** the answer is the same as for a car that does not exist.
 
 ## A member adds a car
 
