@@ -66,9 +66,9 @@ class Place private constructor(
     ) = change { copy(drafts = if (draft == null) drafts - name else drafts + (name to draft)) }
 
     /**
-     * Somebody is signed in. What was typed stays for the same person. Was it typed while the person
-     * was not known yet, it depends on the call that first names a person: with the same [session] as the call before, what was typed
-     * stays; with another one it is emptied, because somebody else may be there.
+     * Somebody is signed in. What was typed stays for the same person. Was it typed while the person was not known yet, the call that
+     * first names one decides: with the same [session] as the call before, what was typed stays; with another one it is emptied,
+     * because somebody else may be there.
      *
      * @param person null as long as the sign-in did not say who
      * @param session another one after each end of the process or of the sign-in
