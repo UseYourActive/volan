@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:32:23.145Z",
+  "at": "2027-01-01T00:34:08.253Z",
   "limit": null,
   "tickets": [
     {
@@ -36,11 +36,13 @@
       "repo": "volan",
       "issue": 55,
       "title": "Attachments: keep a photo or PDF of a paper or bill",
-      "kind": "next",
-      "reason": "next: backend-developer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,456,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2027-01-01T00:32:23.145Z"
+      "kind": "running",
+      "reason": "running: backend-developer on PR #456",
+      "also": [
+        "PR #456 is being changed"
+      ],
+      "state": "[\"running\",null,null,456,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T00:34:08.253Z"
     },
     {
       "repo": "volan",
@@ -239,10 +241,10 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "same-file",
-      "reason": "same file as PR #451: `tools/checks/lib.mjs`",
+      "reason": "same file as ticket #448: `tools/checks/lib.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"tools/checks/lib.mjs\",451,null,null,null,null,null]",
-      "since": "2026-12-31T23:56:23.978Z"
+      "state": "[\"same-file\",null,\"tools/checks/lib.mjs\",null,448,null,null,null,null]",
+      "since": "2027-01-01T00:34:08.253Z"
     },
     {
       "repo": "volan",
@@ -836,16 +838,6 @@
     },
     {
       "repo": "volan",
-      "issue": 443,
-      "title": "A database script that could block the running service is refused",
-      "kind": "pr",
-      "reason": "PR #451 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,451,null,null,null,null,null]",
-      "since": "2027-01-01T00:24:55.678Z"
-    },
-    {
-      "repo": "volan",
       "issue": 444,
       "title": "The speed of our pages is measured in every pull request of the client",
       "kind": "pr",
@@ -868,11 +860,11 @@
       "repo": "volan",
       "issue": 454,
       "title": "An index that gave up while it was built is cleared away and built again by the next run",
-      "kind": "waits-for",
-      "reason": "waits for ticket #443",
+      "kind": "same-file",
+      "reason": "same file as PR #456: `services/garage/localdeployment/compose.yaml`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[443],null,null,null]",
-      "since": "2027-01-01T00:00:51.423Z"
+      "state": "[\"same-file\",null,\"services/garage/localdeployment/compose.yaml\",456,null,null,null,null,null]",
+      "since": "2027-01-01T00:34:08.253Z"
     },
     {
       "repo": "volan",
