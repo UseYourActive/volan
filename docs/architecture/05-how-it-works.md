@@ -32,17 +32,16 @@ sequenceDiagram
   participant W as Web client
   participant G as Gateway
   participant S as Garage
-  participant Q as Events
   M->>W: "Add the car"
   W->>G: car, token, key of this click
   G->>S: the token is real
   S->>S: saves car and event together
   S-->>W: added
-  S--)Q: car added
+  S->>S: a moment later, the event gets its number
 ```
 
 - **The answer gets lost:** the member presses again, the key is the same, and the same car comes back.
-- **The queue is away:** the event waits in the database and is sent when the queue is back, in order.
-- **An event arrives twice:** it has the same number, by which a receiver knows it. Nobody receives events yet.
+- **The garage stops right after saving:** the event waits in the database and gets its number when the garage runs again, in order.
+- **An event arrives twice:** it has the same `id`, by which a receiver knows it. Nobody receives events yet.
 
-The queue is the one of AWS. On the free server there will be none: readers will fetch the events from the garage ([decision 0007](../decisions/0007-readers-fetch-events-over-http.md), not built yet).
+The garage needs no queue for this. Readers will fetch the events from it, in the order of the numbers ([decision 0007](../decisions/0007-readers-fetch-events-over-http.md)); this reading is not built yet. Only where the setting `EVENTS_WAY` is `aws`, as in the local cluster, an event goes to a queue like that of AWS first, and waits in the database while that is away.
