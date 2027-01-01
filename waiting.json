@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T06:57:04.068Z",
+  "at": "2027-01-01T07:02:02.192Z",
   "limit": null,
   "tickets": [
     {
@@ -106,11 +106,11 @@
       "repo": "volan",
       "issue": 81,
       "title": "The service wakes phones through Google",
-      "kind": "running",
-      "reason": "running: backend-developer",
+      "kind": "pr",
+      "reason": "PR #532 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T06:36:18.706Z"
+      "state": "[\"pr\",\"checks\",null,532,null,null,null,null,null]",
+      "since": "2027-01-01T07:02:02.192Z"
     },
     {
       "repo": "volan",
@@ -208,11 +208,11 @@
       "repo": "volan",
       "issue": 287,
       "title": "Choose make and model from lists in the client",
-      "kind": "pr",
-      "reason": "PR #529 waits for its checks",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to repair failed checks",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,529,null,null,null,null,null]",
-      "since": "2027-01-01T06:51:14.254Z"
+      "state": "[\"next\",null,null,529,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2027-01-01T07:02:02.192Z"
     },
     {
       "repo": "volan",
@@ -291,10 +291,10 @@
       "issue": 316,
       "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
       "kind": "same-file",
-      "reason": "same file as PR #531: `services/garage/db-migration/common`",
+      "reason": "same file as PR #532: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",531,null,null,null,null,null]",
-      "since": "2027-01-01T06:55:57.871Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",532,null,null,null,null,null]",
+      "since": "2027-01-01T07:02:02.192Z"
     },
     {
       "repo": "volan",
@@ -381,10 +381,10 @@
       "issue": 339,
       "title": "See the imports of a car and take one back, in the service",
       "kind": "same-file",
-      "reason": "same file as PR #531: `services/garage/app`",
+      "reason": "same file as PR #532: `services/garage/app`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app\",531,null,null,null,null,null]",
-      "since": "2027-01-01T06:55:57.871Z"
+      "state": "[\"same-file\",null,\"services/garage/app\",532,null,null,null,null,null]",
+      "since": "2027-01-01T07:02:02.192Z"
     },
     {
       "repo": "volan",
@@ -653,10 +653,10 @@
       "issue": 454,
       "title": "An index that gave up while it was built is cleared away and built again by the next run",
       "kind": "same-file",
-      "reason": "same file as PR #531: `services/garage/db-migration`",
+      "reason": "same file as PR #532: `services/garage/localdeployment/compose.yaml`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration\",531,null,null,null,null,null]",
-      "since": "2027-01-01T06:55:57.871Z"
+      "state": "[\"same-file\",null,\"services/garage/localdeployment/compose.yaml\",532,null,null,null,null,null]",
+      "since": "2027-01-01T07:02:02.192Z"
     },
     {
       "repo": "volan",
