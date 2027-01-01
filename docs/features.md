@@ -33,7 +33,7 @@ Everything on one page: what works today, what is being built, and what comes la
 | Photos and PDFs of papers and bills; the service can do it, the pages follow | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | Take over fuel and expenses from a spreadsheet, CarDiary or Drivvo; for fuel the service can do it, the page follows | [#99](https://github.com/UseYourActive/volan/issues/99) |
 | The rest in the Android app: adding and changing, papers, fuel and expenses of a car, and alerts on the phone | [#2](https://github.com/UseYourActive/volan/issues/2) |
-| Parking by SMS with zone and plate filled in, first in Sofia and Varna; the service can do it, the app follows | [#2](https://github.com/UseYourActive/volan/issues/2) |
+| Parking by SMS with zone and plate filled in, first in Sofia, Varna and Burgas; the service can do it, the app follows | [#2](https://github.com/UseYourActive/volan/issues/2) |
 | Deadlines in the calendar you already use | [#99](https://github.com/UseYourActive/volan/issues/99) |
 
 ## Later
