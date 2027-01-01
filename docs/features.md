@@ -9,7 +9,7 @@ Everything on one page: what works today, what is being built, and what comes la
 
 | What | How |
 | --- | --- |
-| **Sign in** | With Google, only for invited people. Everybody sees only their own cars |
+| **Sign in** | With Google, only for invited people. Everybody sees only their own cars and those shared with them; the pages for sharing one are still being built |
 | **Cars** | [Add](use-cases/add-a-car.md), [open and change](use-cases/open-and-change-a-car.md), [archive and bring back](use-cases/archive-a-car.md). Make and model are chosen from lists that are searched by typing, in Latin or Cyrillic letters. Several cars for each person |
 | **What ends next** | The first page after signing in: [the papers of all cars](use-cases/see-what-ends-next.md), the soonest first, also each part of an insurance or a tax that is not paid, and which kinds each car does not have yet |
 | **Papers** | Insurance, inspection, vignette and tax with the days they are left; add, [renew](use-cases/renew-a-paper.md), change, delete, and look at earlier ones. A vignette and an inspection have short forms of their own, which work out the last day, and for a vignette the price |
