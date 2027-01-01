@@ -1,9 +1,1126 @@
 {
-  "at": "2027-01-01T18:33:31.589Z",
+  "at": "2027-01-01T18:34:17.066Z",
   "limit": {
     "since": "2027-01-01T11:28:35.703Z",
     "nextTry": "2027-01-01T19:03:02.861Z",
     "text": "The plan has no capacity since 2027-01-01 11:28 UTC. Next try: about 2027-01-01 19:03 UTC, with one run. The plan names 2027-01-03 21:00 UTC as its reset."
   },
-  "tickets": []
+  "tickets": [
+    {
+      "repo": "volan",
+      "issue": 56,
+      "title": "Add and open attachments in the client",
+      "kind": "same-file",
+      "reason": "same file as PR #561: `web/src/app/features/papers`",
+      "also": [],
+      "state": "[\"same-file\",null,\"web/src/app/features/papers\",561,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 72,
+      "title": "Add, change and archive a car in the app",
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 19:03 UTC, with one run",
+      "also": [
+        "the plan has no capacity: the next try is about 19:03 UTC, with one run",
+        "the plan has no capacity: the next try is about 19:03 UTC, with one run"
+      ],
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 73,
+      "title": "Papers of a car in the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #72",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[72],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 74,
+      "title": "Fuel in the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #72",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[72],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 75,
+      "title": "Expenses and service history in the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #72",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[72],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 76,
+      "title": "What a car costs, in the app",
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 19:03 UTC, with one run",
+      "also": [
+        "the plan has no capacity: the next try is about 19:03 UTC, with one run",
+        "the plan has no capacity: the next try is about 19:03 UTC, with one run"
+      ],
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 77,
+      "title": "Photos and PDFs in the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #73",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[73],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 78,
+      "title": "Reminders reach the phone without the services of Google",
+      "kind": "waits-for",
+      "reason": "waits for ticket #73",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[73],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 79,
+      "title": "A page that shows whether the phone lets alerts through",
+      "kind": "waits-for",
+      "reason": "waits for ticket #78",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[78],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 82,
+      "title": "The app looks when Google wakes it",
+      "kind": "waits-for",
+      "reason": "waits for ticket #79",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[79],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 83,
+      "title": "Owner: the entry at Google for messages",
+      "kind": "needs-owner",
+      "reason": "needs the owner",
+      "also": [],
+      "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 84,
+      "title": "Measure how reliably alerts arrive on a real phone",
+      "kind": "waits-for",
+      "reason": "waits for ticket #82",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[82],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 85,
+      "title": "Owner: one night of measuring on your phone",
+      "kind": "needs-owner",
+      "reason": "needs the owner",
+      "also": [],
+      "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 88,
+      "title": "What another project can take from the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #79",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[79],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 106,
+      "title": "Add to calendar: the button on the page of a car",
+      "kind": "waits-for",
+      "reason": "waits for ticket #108",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[108],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 107,
+      "title": "Owner: try the calendar file in your calendars",
+      "kind": "waits-for",
+      "reason": "waits for ticket #106",
+      "also": [
+        "needs the owner"
+      ],
+      "state": "[\"waits-for\",null,null,null,null,[106],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 108,
+      "title": "A calendar file with the deadlines of a car, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #567",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[567],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 125,
+      "title": "Dependabot also watches the images of the gateway, the monitoring and the local cluster",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
+      "also": [],
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 300,
+      "title": "The page of a car: the days until something ends, and a line of twelve months",
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 19:03 UTC, with one run",
+      "also": [],
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 303,
+      "title": "The photo of the car in the web client, cut by hand",
+      "kind": "waits-for",
+      "reason": "waits for ticket #300",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[300],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 304,
+      "title": "The web client takes away the background of the photo of the car",
+      "kind": "waits-for",
+      "reason": "waits for ticket #303",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[303],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 305,
+      "title": "The photo of the car in the app, cut by hand",
+      "kind": "waits-for",
+      "reason": "waits for ticket #72",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[72],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 306,
+      "title": "The app takes away the background of the photo of the car",
+      "kind": "waits-for",
+      "reason": "waits for ticket #304, #305",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[304,305],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 317,
+      "title": "Every car has its CarAdded again, also when it was deleted",
+      "kind": "same-file",
+      "reason": "same file as PR #559: `services/garage/db-migration/common`",
+      "also": [],
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",559,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 318,
+      "title": "Other services read the events of garage in order over HTTP",
+      "kind": "same-file",
+      "reason": "same file as PR #559: `commons/core/src/main/java/com/volan/commons/web/ExceptionMappers.java`",
+      "also": [],
+      "state": "[\"same-file\",null,\"commons/core/src/main/java/com/volan/commons/web/ExceptionMappers.java\",559,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 320,
+      "title": "A service reads the events of another one in order over HTTP, each with one effect",
+      "kind": "waits-for",
+      "reason": "waits for ticket #318",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[318],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 321,
+      "title": "An event that fails again and again is put aside, and only its own car waits",
+      "kind": "waits-for",
+      "reason": "waits for ticket #320",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[320],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 322,
+      "title": "Events arrive once and in order also after garage, PostgreSQL and the reader were killed",
+      "kind": "waits-for",
+      "reason": "waits for ticket #320",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[320],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 325,
+      "title": "A service that reads events gets and renews its token by itself",
+      "kind": "waits-for",
+      "reason": "waits for ticket #320",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[320],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 326,
+      "title": "Garage runs everywhere without AWS, and its tests read the feed",
+      "kind": "waits-for",
+      "reason": "waits for ticket #318, #322",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[318,322],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 327,
+      "title": "The local cluster runs without a stand-in for AWS, and the architecture shows the feed",
+      "kind": "waits-for",
+      "reason": "waits for ticket #326",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[326],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 339,
+      "title": "See the imports of a car and take one back, in the service",
+      "kind": "same-file",
+      "reason": "same file as PR #559: `services/garage/app`",
+      "also": [],
+      "state": "[\"same-file\",null,\"services/garage/app\",559,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 340,
+      "title": "The service also takes over expenses, service history and papers",
+      "kind": "waits-for",
+      "reason": "waits for ticket #339",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[339],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 342,
+      "title": "Take over fuel from a CSV file: choose columns, look, confirm",
+      "kind": "waits-for",
+      "reason": "waits for ticket #339",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[339],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 343,
+      "title": "Take over expenses, service history and papers from a CSV file",
+      "kind": "waits-for",
+      "reason": "waits for ticket #340, #342",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[340,342],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 344,
+      "title": "Earlier imports of a car, and taking one back, in the client",
+      "kind": "waits-for",
+      "reason": "waits for ticket #339, #342",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[339,342],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 345,
+      "title": "Owner: how an export of CarDiary or Drivvo is built",
+      "kind": "needs-owner",
+      "reason": "needs the owner",
+      "also": [],
+      "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 346,
+      "title": "Exports of CarDiary and Drivvo are recognised",
+      "kind": "waits-for",
+      "reason": "waits for ticket #345, #343, #344",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[345,343,344],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 351,
+      "title": "Pay for parking: the message with number and plate filled in, in the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #72",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[72],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 352,
+      "title": "The phone reminds before the paid parking ends",
+      "kind": "waits-for",
+      "reason": "waits for ticket #351, #78",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[351,78],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 353,
+      "title": "Paid parking becomes an expense with one tap, in the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #351, #75",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[351,75],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 360,
+      "title": "Somebody a car is shared with reads it, and a stranger still gets nothing",
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 19:03 UTC, with one run",
+      "also": [
+        "the plan has no capacity: the next try is about 19:03 UTC, with one run",
+        "the plan has no capacity: the next try is about 19:03 UTC, with one run",
+        "the plan has no capacity: the next try is about 19:03 UTC, with one run"
+      ],
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 361,
+      "title": "Somebody a car is shared with notes fuel and expenses, and each entry says who made it",
+      "kind": "waits-for",
+      "reason": "waits for ticket #360",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[360],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 362,
+      "title": "A shared car in the web client: what one may do, and who made an entry",
+      "kind": "waits-for",
+      "reason": "waits for ticket #361",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[361],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 363,
+      "title": "Share this car: make a link, open it, and end the sharing, in the web client",
+      "kind": "waits-for",
+      "reason": "waits for ticket #362",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[362],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 364,
+      "title": "What ends next and reminders also reach people a car is shared with, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #360",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[360],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 365,
+      "title": "Switch the reminders of a shared car on and off, in the web client",
+      "kind": "waits-for",
+      "reason": "waits for ticket #363, #364",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[363,364],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 366,
+      "title": "A shared car in the app: what one may do, and who made an entry",
+      "kind": "waits-for",
+      "reason": "waits for ticket #361, #72, #73, #74, #75",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[361,72,73,74,75],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 367,
+      "title": "People a car is shared with also get its picture and the text for parking, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #360",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[360],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 369,
+      "title": "A car knows its ecological group, in the service",
+      "kind": "same-file",
+      "reason": "same file as PR #559: `services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java`",
+      "also": [],
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java\",559,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 370,
+      "title": "The service answers whether a car may enter the low-emission zones of Sofia",
+      "kind": "waits-for",
+      "reason": "waits for ticket #369",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[369],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 371,
+      "title": "The ecological group in the form of a car, with where to find it",
+      "kind": "waits-for",
+      "reason": "waits for ticket #369",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[369],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 372,
+      "title": "May I drive in? The zones of Sofia on the page of a car",
+      "kind": "waits-for",
+      "reason": "waits for ticket #370, #371, #300",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[370,371,300],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 373,
+      "title": "May I drive in? The ecological group and the zones in the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #370, #372, #72",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[370,372,72],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 374,
+      "title": "Read the rules of the low-emission zones of Sofia again",
+      "kind": "waits-for",
+      "reason": "waits for ticket #370",
+      "also": [
+        "waits until 2027-06-01 00:00 UTC (line `Not before:`)"
+      ],
+      "state": "[\"waits-for\",null,null,null,null,[370],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 389,
+      "title": "Stay signed in when the connection comes back only some seconds after the page woke up",
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 19:03 UTC, with one run",
+      "also": [],
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 454,
+      "title": "An index that gave up while it was built is cleared away and built again by the next run",
+      "kind": "same-file",
+      "reason": "same file as PR #559: `services/garage/db-migration`",
+      "also": [],
+      "state": "[\"same-file\",null,\"services/garage/db-migration\",559,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 462,
+      "title": "The page of a car keeps its place while fills and papers arrive",
+      "kind": "waits-for",
+      "reason": "waits for ticket #300",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[300],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 466,
+      "title": "A slipped digit in the kilometres of a new fill is asked about, and the entry that blocks it is named",
+      "kind": "same-file",
+      "reason": "same file as PR #561: `web/src/app/shared/day.ts`",
+      "also": [],
+      "state": "[\"same-file\",null,\"web/src/app/shared/day.ts\",561,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 543,
+      "title": "Improvements of the blueprint to look at (0.16.0)",
+      "kind": "same-file",
+      "reason": "same file as PR #559: `services/garage/app/pom.xml`",
+      "also": [],
+      "state": "[\"same-file\",null,\"services/garage/app/pom.xml\",559,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 562,
+      "title": "Каско beside the liability insurance, in the service",
+      "kind": "same-file",
+      "reason": "same file as PR #559: `services/garage/app/src/main/java/com/volan/garage/bm/paper/control/PaperChangesBA.java`",
+      "also": [],
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/paper/control/PaperChangesBA.java\",559,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 563,
+      "title": "Гражданска отговорност and Каско have their own names in the web client and the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #562, #76, #300",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[562,76,300],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 564,
+      "title": "Add, renew and change a Каско in the web client",
+      "kind": "waits-for",
+      "reason": "waits for ticket #563",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[563],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 565,
+      "title": "Каско in the app, with the telephone for a damage",
+      "kind": "waits-for",
+      "reason": "waits for ticket #73, #564",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[73,564],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 566,
+      "title": "Four usual times for reminders, which each person switches on and off, in the service",
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 19:03 UTC, with one run",
+      "also": [],
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 567,
+      "title": "Other reminder times for one paper, and days of one's own, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #566, #562",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[566,562],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 568,
+      "title": "Settings in the web client: when Volan reminds",
+      "kind": "waits-for",
+      "reason": "waits for ticket #566",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[566],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 569,
+      "title": "Reminder times and own days of a paper, with a calendar, in the web client",
+      "kind": "waits-for",
+      "reason": "waits for ticket #567, #568",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[567,568],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 570,
+      "title": "Settings in the app: when Volan reminds",
+      "kind": "waits-for",
+      "reason": "waits for ticket #566, #568, #72",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[566,568,72],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 571,
+      "title": "Reminder times and own days of a paper, with a calendar, in the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #567, #569, #570, #73",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[567,569,570,73],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 575,
+      "title": "How far has the car driven? Readings and an estimate, in the service",
+      "kind": "same-file",
+      "reason": "same file as PR #559: `services/garage/app/src/main/java/com/volan/garage/bm/cost/control/CostPartsBA.java`",
+      "also": [],
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/cost/control/CostPartsBA.java\",559,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 576,
+      "title": "The service plan of a car: what is changed from time to time and when it is due, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #575",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[575],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 577,
+      "title": "Usual values for oil, filters and the rest, as proposals with a source, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #576",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[576],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 578,
+      "title": "\"Done\": one visit to the workshop counts the next changes anew and is one expense, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #576",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[576],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 579,
+      "title": "\"What ends next\" also names oil, filters and the rest, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #578",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[578],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 580,
+      "title": "Volan reminds of oil, filters and the rest by time or kilometres, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #579, #566",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[579,566],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 581,
+      "title": "The service plan of a car in the web client",
+      "kind": "waits-for",
+      "reason": "waits for ticket #576, #577, #300",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[576,577,300],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 582,
+      "title": "Tell Volan the kilometres of the car, in the web client",
+      "kind": "waits-for",
+      "reason": "waits for ticket #575, #581",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[575,581],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 583,
+      "title": "\"Done\": note oil, filters and the rest of one visit at once, in the web client",
+      "kind": "waits-for",
+      "reason": "waits for ticket #578, #581",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[578,581],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 584,
+      "title": "Oil, filters and the rest in \"What ends next\", as reminders and on the page of the car, in the web client",
+      "kind": "waits-for",
+      "reason": "waits for ticket #580, #583, #300",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[580,583,300],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 585,
+      "title": "The service plan of a car in the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #581, #72",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[581,72],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 586,
+      "title": "\"Done\" and the kilometres of the car, in the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #585, #582, #583, #75",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[585,582,583,75],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 587,
+      "title": "Oil, filters and the rest on the first page of the app and as notifications",
+      "kind": "waits-for",
+      "reason": "waits for ticket #580, #586, #584, #78",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[580,586,584,78],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 589,
+      "title": "A way that fails is named, and nobody gets more than 20 messages a day, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #607, #608, #610",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[607,608,610],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 590,
+      "title": "Each person switches the messages on their phones on and off, in the service",
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 19:03 UTC, with one run",
+      "also": [],
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 592,
+      "title": "\"Seen\" stops a reminder that was not sent yet",
+      "kind": "waits-for",
+      "reason": "waits for ticket #610",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[610],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 593,
+      "title": "Each e-mail has a link that switches this way off, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #606, #607, #608, #610",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[606,607,608,610],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 594,
+      "title": "The page behind the link that switches e-mails off",
+      "kind": "waits-for",
+      "reason": "waits for ticket #593",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[593],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 595,
+      "title": "Settings in the web client: how Volan reminds, in the app and by e-mail",
+      "kind": "waits-for",
+      "reason": "waits for ticket #568, #589, #590, #608",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[568,589,590,608],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 596,
+      "title": "Settings in the app: how Volan reminds, on the phone and by e-mail",
+      "kind": "waits-for",
+      "reason": "waits for ticket #570, #78, #595",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[570,78,595],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 597,
+      "title": "The local cluster sends real e-mails when it has an account",
+      "kind": "waits-for",
+      "reason": "waits for ticket #607",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[607],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 598,
+      "title": "Owner: a mail account for Volan",
+      "kind": "needs-owner",
+      "reason": "needs the owner",
+      "also": [],
+      "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 599,
+      "title": "Compare the ways to send an SMS, free and paid",
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 19:03 UTC, with one run",
+      "also": [],
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 600,
+      "title": "Owner: does Volan send SMS, and what may it cost?",
+      "kind": "waits-for",
+      "reason": "waits for ticket #599",
+      "also": [
+        "needs the owner"
+      ],
+      "state": "[\"waits-for\",null,null,null,null,[599],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 603,
+      "title": "The service `notifications` exists: it answers the ways of a person, with its own database and pipeline",
+      "kind": "same-file",
+      "reason": "same file as ticket #590: `services/garage/app/src/main/java/com/volan/garage/bm/phone/boundary/PhoneBF.java`",
+      "also": [],
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/phone/boundary/PhoneBF.java\",null,590,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 604,
+      "title": "`notifications` runs in the local cluster, behind the gateway, within a measured memory limit",
+      "kind": "waits-for",
+      "reason": "waits for ticket #603",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[603],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 605,
+      "title": "Messages wait in the database, and each is sent by one copy, tried again, and ended",
+      "kind": "waits-for",
+      "reason": "waits for ticket #603",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[603],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 606,
+      "title": "The texts of a message: reminder, test and confirmation, in Bulgarian and English",
+      "kind": "waits-for",
+      "reason": "waits for ticket #603",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[603],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 607,
+      "title": "Messages leave as e-mails through any mail server, and through a played one in tests and the local cluster",
+      "kind": "waits-for",
+      "reason": "waits for ticket #604, #605, #606",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[604,605,606],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 608,
+      "title": "A person confirms their address, switches e-mail on, and sends themselves a test, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #604, #607",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[604,607],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 609,
+      "title": "The service `notifications` gets a token that opens only the events",
+      "kind": "waits-for",
+      "reason": "waits for ticket #325",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[325],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 610,
+      "title": "A reminder of the garage becomes one e-mail for whoever switched it on",
+      "kind": "waits-for",
+      "reason": "waits for ticket #608, #609, #321",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[608,609,321],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 611,
+      "title": "`notifications` tells other services whether a reminder was sent or failed",
+      "kind": "waits-for",
+      "reason": "waits for ticket #610",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[610],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 612,
+      "title": "An alarm rings when messages are not delivered, and the whole way is proved with both services",
+      "kind": "waits-for",
+      "reason": "waits for ticket #610",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[610],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 613,
+      "title": "Telegram as a way in `notifications`, switched off",
+      "kind": "waits-for",
+      "reason": "waits for ticket #607",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[607],null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 615,
+      "title": "The page of an archived car names the day without a time, and in Bulgarian with one full stop",
+      "kind": "same-file",
+      "reason": "same file as PR #561: `web/src/app/core/texts/language.ts`",
+      "also": [],
+      "state": "[\"same-file\",null,\"web/src/app/core/texts/language.ts\",561,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 620,
+      "title": "Fix SonarQube rule jssecurity:S5146: Open Redirect via unsanitized user input",
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 19:03 UTC, with one run",
+      "also": [],
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 621,
+      "title": "Fix SonarQube rule jssecurity:S6109: Prototype Pollution via unsanitized user input",
+      "kind": "same-file",
+      "reason": "same file as ticket #620: `web/localdeployment/local.mjs`",
+      "also": [],
+      "state": "[\"same-file\",null,\"web/localdeployment/local.mjs\",null,620,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 622,
+      "title": "Fix SonarQube rule javascript:S2871: Provide a compare function that depends on \"String.localeCompare\", to reliably sort",
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 19:03 UTC, with one run",
+      "also": [],
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 623,
+      "title": "Unreliable test in job web-outside (1e3f0d8bee63)",
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 19:03 UTC, with one run",
+      "also": [],
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T18:34:17.066Z"
+    }
+  ]
 }
