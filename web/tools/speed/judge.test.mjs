@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { routesOf } from '../design/report.mjs';
+import { fileURLToPath } from 'node:url';
+import { routeSources, routesOf } from '../design/report.mjs';
 import { judge, middle, numbersOf, summary } from './judge.mjs';
 import { NUMBERS, PAGES } from './limits.mjs';
 import { FLAGS } from './measure.mjs';
@@ -67,7 +67,7 @@ test('the summary names each page with its four numbers and their limits', () =>
 });
 
 test('every page has all limits, and its route exists', () => {
-  const routes = routesOf(readFileSync(new URL('../../src/app/app.routes.ts', import.meta.url), 'utf8'));
+  const routes = routesOf(routeSources(fileURLToPath(new URL('../../', import.meta.url))));
   for (const page of PAGES) {
     assert.deepEqual(Object.keys(page.limits), Object.keys(NUMBERS), page.name);
     assert.ok(routes.includes(page.route), `${page.name}: ${page.route} is no route`);

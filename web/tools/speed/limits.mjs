@@ -13,7 +13,8 @@ export const NUMBERS = {
 };
 
 /**
- * `route` is the path in app.routes.ts, `path` the address that is opened, `shows` what only this page has once its content is there.
+ * `route` is the path in features/<feature>/<feature>.routes.ts, `path` the address that is opened, `shows` what only this page
+ * has once its content is there.
  * A number in `onlyWarns` was not below its limit in ten measurements in a row, so it refuses nothing.
  * @typedef {{ name: string, route: string, path: string, shows: string, signedIn: boolean,
  *   limits: { scripts: number, largest: number, blocking: number, shift: number }, onlyWarns?: string[] }} Page
