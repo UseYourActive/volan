@@ -1,5 +1,6 @@
 // Pure helpers for the acceptance criteria of a ticket: read them, compare the proofs of a builder and the
-// verdicts of a reviewer with them, show them as a table, and tick them after the merge.
+// verdicts of a reviewer with them, show them as a table, and tick them after the merge. Also the marked places of the
+// summary and of that table in the text of a pull request.
 
 const HEADING = /^#{1,6}\s*acceptance criteria\s*$/i;
 const BOX = /^(\s*[-*]\s+\[)([ xX])(\]\s+)(.*)$/;
@@ -128,15 +129,29 @@ export function judgeReview({ result, criteria, required }) {
   return { approve: false, report: lines.join('\n') };
 }
 
-const START = '<!-- criteria -->';
-const END = '<!-- /criteria -->';
+/** A mark written inside a summary or a proof gets an invisible sign, so that it is never taken for the real one. */
+const unmarked = (text) => text.replace(/<!-- (?=\/?(?:summary|criteria) -->)/g, '<!--\u200b ');
+const marked = (name, text) => `<!-- ${name} -->\n${unmarked(text)}\n<!-- /${name} -->`;
+
+/** The text with a new content in the marked place `name`, or null without that place. Real marks start a line. */
+function replaced(body, name, text) {
+  const place = new RegExp(`^<!-- ${name} -->$[^]*?^<!-- /${name} -->`, 'm');
+  return place.test(body) ? body.replace(place, () => marked(name, text)) : null;
+}
 
 /** The PR text with the table of criteria and proofs in its marked place; added at the end the first time. */
 export function withTable(body, table) {
-  const block = `${START}\n## Acceptance criteria\n\n${table}\n${END}`;
   const text = body ?? '';
-  const from = text.indexOf(START);
-  const to = text.indexOf(END);
-  if (from >= 0 && to > from) return `${text.slice(0, from)}${block}${text.slice(to + END.length)}`;
-  return text ? `${text}\n\n${block}` : block;
+  const content = `## Acceptance criteria\n\n${table}`;
+  return replaced(text, 'criteria', content) ?? [text, marked('criteria', content)].filter(Boolean).join('\n\n');
+}
+
+/** The marked place for the summary of a new PR, with the note of the quick check if there is one. */
+export const summaryPlace = (summary, note) => marked('summary', summaryText(summary, note));
+const summaryText = (summary, note) => [summary?.trim(), note].filter(Boolean).join('\n\n');
+
+/** The PR text with a new summary and note. An empty summary, or a PR without the marks, leaves the text as it is. */
+export function withSummary(body, summary, note) {
+  const text = body ?? '';
+  return summary?.trim() ? replaced(text, 'summary', summaryText(summary, note)) ?? text : text;
 }
