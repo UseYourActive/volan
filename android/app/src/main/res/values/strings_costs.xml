@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What a car costs (costs/). The names of papers are in strings.xml -->
+    <!-- Letters as in java.time.format.DateTimeFormatter -->
+    <string name="month_pattern">LLLL yyyy</string>
+    <string name="costs_title">What the car costs</string>
+    <string name="costs_times">Which time is shown</string>
+    <string name="costs_months">Last 12 months</string>
+    <string name="costs_this_year">This year</string>
+    <string name="costs_last_year">Last year</string>
+    <string name="costs_everything">Everything</string>
+    <string name="costs_loading">Loading the costs</string>
+    <string name="costs_in_months">in the last 12 months</string>
+    <string name="costs_in_year">in %1$s</string>
+    <string name="costs_in_all">in all</string>
+    <string name="costs_per_100_km">%1$s for each 100 kilometres</string>
+    <string name="costs_over_km">Over %1$s km</string>
+    <string name="costs_no_kilometres">The cost for 100 kilometres needs two different readings of the kilometres in this time. Note them in the browser, with a fill or an expense.</string>
+    <string name="costs_no_kilometres_archived">The cost for 100 kilometres is not known: there are no two different readings of the kilometres in this time.</string>
+    <string name="costs_by_month">By month</string>
+    <string name="costs_by_kind">By kind</string>
+    <string name="costs_month_by_month">Month by month</string>
+    <string name="costs_most">Most: %1$s in %2$s</string>
+    <string name="costs_none">Nothing was paid in this time. Choose another time, or note a fill or an expense in the browser.</string>
+    <string name="costs_none_at_all">Nothing was paid yet. Note a fill or an expense in the browser, or add a paper with its price.</string>
+    <string name="costs_none_archived">This car has no costs in this time.</string>
+    <string name="costs_nothing_kept">The costs of this time could not be read, and nothing is kept on this phone yet.</string>
+    <string name="cost_fuel">Fuel</string>
+    <string name="cost_maintenance">Maintenance</string>
+    <string name="cost_repair">Repair</string>
+    <string name="cost_tyres">Tyres</string>
+    <string name="cost_parking">Parking</string>
+    <string name="cost_toll">Toll</string>
+    <string name="cost_wash">Wash</string>
+    <string name="cost_fine">Fine</string>
+    <string name="cost_other">Other</string>
+    <string name="cost_unknown">Other costs</string>
+</resources>

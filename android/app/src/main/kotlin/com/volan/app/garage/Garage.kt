@@ -3,6 +3,7 @@ package com.volan.app.garage
 import android.os.SystemClock
 import com.volan.app.api.ApiProblem
 import com.volan.app.api.Calls
+import com.volan.app.api.tried
 import com.volan.app.generated.garage.v1.apis.CarsApi
 import com.volan.app.generated.garage.v1.apis.DeadlinesApi
 import com.volan.app.generated.garage.v1.models.DeadlineReason
@@ -27,9 +28,9 @@ private const val PAGE = 20
 private const val LARGEST_PAGE = 100
 
 /** Whoever comes back to the app after this time sees it read again. */
-private val OLD = Duration.ofMinutes(5)
+internal val OLD = Duration.ofMinutes(5)
 
-private const val NO_CAR = "CAR_NOT_FOUND"
+internal const val NO_CAR = "CAR_NOT_FOUND"
 
 /**
  * A list as the page shows it.
@@ -102,7 +103,7 @@ class Garage(
     val car = shownCar.asStateFlow()
 
     init {
-        kept.onForget = ::forget
+        kept.onForget(::forget)
     }
 
     /** The page came to the screen. What was read a moment ago is not read again. */
@@ -182,6 +183,13 @@ class Garage(
     fun close() {
         readingCar?.cancel()
         shownCar.value = null
+    }
+
+    /** Another page heard from the service that the person has no such car. */
+    fun gone(carId: String) {
+        if (shownCar.value?.carId == carId) readingCar?.cancel()
+        onOpen(carId) { OpenCar(carId, reading = false, problem = ApiProblem(NO_CAR), gone = true) }
+        scope.launch { remove(carId) }
     }
 
     private fun readCar(carId: String) {
@@ -312,13 +320,6 @@ class Garage(
         }
 
     private fun ask() = service ?: calls().also { service = it }
-
-    private suspend fun <T> tried(call: suspend () -> T): Result<T> =
-        try {
-            Result.success(call())
-        } catch (e: ApiProblem) {
-            Result.failure(e)
-        }
 
     /** Nothing of the person stays, and no answer for them arrives any more. */
     private fun forget() {

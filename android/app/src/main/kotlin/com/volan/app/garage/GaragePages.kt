@@ -12,15 +12,18 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import com.volan.app.costs.Costs
+import com.volan.app.costs.CostsPages
 import com.volan.app.signin.Doing
 import com.volan.app.signin.Step
 import kotlinx.coroutines.delay
 
-/** What somebody who is signed in sees: the first page, and above it the page of the car they opened. */
+/** What somebody who is signed in sees: the first page, and above it the page of the car they opened, with its costs. */
 @Composable
 internal fun GaragePages(
     step: Step.SignedIn,
     garage: Garage,
+    costs: Costs,
     days: Days,
     onSignOut: () -> Unit,
 ) {
@@ -28,6 +31,7 @@ internal fun GaragePages(
     val car by garage.car.collectAsState()
     var today by remember { mutableStateOf(days.today()) }
     var opened by rememberSaveable { mutableStateOf<String?>(null) }
+    var costsOpen by rememberSaveable { mutableStateOf(false) }
     var allPapers by rememberSaveable { mutableStateOf(false) }
     // Here, so that the place in the list is still there after the way back from a car
     val list = rememberLazyListState()
@@ -39,6 +43,7 @@ internal fun GaragePages(
         if (signingOut) return@LaunchedEffect
         owner.repeatOnLifecycle(Lifecycle.State.STARTED) {
             garage.seen()
+            costs.seen()
             while (true) {
                 today = days.today()
                 delay(days.untilTomorrow().toMillis() + 1)
@@ -48,6 +53,10 @@ internal fun GaragePages(
     LaunchedEffect(opened, signingOut) {
         val carId = opened
         if (carId == null || signingOut) garage.close() else garage.open(carId)
+    }
+
+    LaunchedEffect(opened, costsOpen, signingOut) {
+        if (opened == null || !costsOpen || signingOut) costs.close()
     }
 
     val shown = opened
@@ -61,6 +70,14 @@ internal fun GaragePages(
             list,
         )
     } else {
-        CarPage(car?.takeIf { it.carId == shown } ?: OpenCar(shown), garage::readCarAgain) { opened = null }
+        val openCar = car?.takeIf { it.carId == shown } ?: OpenCar(shown)
+        if (costsOpen) {
+            CostsPages(openCar, costs) { gone ->
+                costsOpen = false
+                if (gone) opened = null
+            }
+        } else {
+            CarPage(openCar, garage::readCarAgain, { costsOpen = true }) { opened = null }
+        }
     }
 }

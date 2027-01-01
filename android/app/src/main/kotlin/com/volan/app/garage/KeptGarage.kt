@@ -13,6 +13,9 @@ import androidx.room3.Room
 import androidx.room3.RoomDatabase
 import androidx.room3.Transaction
 import androidx.sqlite.driver.AndroidSQLiteDriver
+import com.volan.app.costs.CostRow
+import com.volan.app.costs.CostsRow
+import com.volan.app.costs.CostsTables
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 
@@ -66,7 +69,7 @@ data class Reading(
 }
 
 @Dao
-interface GarageTables {
+interface GarageTables : CostsTables {
     @Query("SELECT * FROM car WHERE place IS NOT NULL ORDER BY place")
     suspend fun cars(): List<Car>
 
@@ -135,6 +138,8 @@ interface GarageTables {
         inUse: List<String>,
     ) {
         removeOpenedBeside(inUse)
+        removeCostsRowsBeside(inUse)
+        removeCostRowsBeside(inUse)
         removePapers()
         putPapers(papers)
         put(reading)
@@ -144,11 +149,17 @@ interface GarageTables {
     suspend fun forgetCar(carId: String) {
         removeCar(carId)
         removePapersOf(carId)
+        removeCostsRowsOf(carId)
+        removeCostRowsOf(carId)
     }
 }
 
 /** Another form of these tables needs a higher number. The old ones are then thrown away and read again. */
-@Database(entities = [Car::class, Paper::class, Reading::class], version = 2, exportSchema = false)
+@Database(
+    entities = [Car::class, Paper::class, Reading::class, CostsRow::class, CostRow::class],
+    version = 3,
+    exportSchema = false,
+)
 abstract class GarageDatabase : RoomDatabase() {
     abstract fun tables(): GarageTables
 }
@@ -163,8 +174,12 @@ class KeptGarage(
 ) {
     private var database: GarageDatabase? = null
 
-    /** Called first when everything about the person goes, so that whoever still works for them stops. */
-    var onForget: () -> Unit = {}
+    private val beforeForgetting = mutableListOf<() -> Unit>()
+
+    /** What [stop] does comes first when everything about the person goes, so that whoever still works for them stops. */
+    fun onForget(stop: () -> Unit) {
+        beforeForgetting += stop
+    }
 
     /** Null when it cannot be read or written, also after a second try with an empty file. */
     suspend fun <T> use(work: suspend GarageTables.() -> T): T? {
@@ -200,7 +215,7 @@ class KeptGarage(
 
     /** Removes the files, not only what is in them. An answer that is still on its way finds its database closed. */
     fun forget() {
-        onForget()
+        beforeForgetting.forEach { it() }
         remove()
     }
 

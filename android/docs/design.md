@@ -17,9 +17,10 @@ The [design guide of the web client](../../web/docs/design.md) holds here too: t
 | `headline-medium` for the `h1` | [`PageFrame`](../app/src/main/kotlin/com/volan/app/shared/PageFrame.kt) |
 | `app-loading`, `app-problem`, `Confirm` | [`Loading`](../app/src/main/kotlin/com/volan/app/shared/Loading.kt), [`Problem`](../app/src/main/kotlin/com/volan/app/shared/Problem.kt), [`Confirm`](../app/src/main/kotlin/com/volan/app/shared/Confirm.kt) |
 | One sentence for an empty list | [`Empty`](../app/src/main/kotlin/com/volan/app/shared/Empty.kt), with the button that fills it |
+| The bars of the costs, and the line below the chosen time | [`Bars`](../app/src/main/kotlin/com/volan/app/costs/Bars.kt), and `Times` in [`CostsPage`](../app/src/main/kotlin/com/volan/app/costs/CostsPage.kt) |
 | `border-inline-start: var(--line-of-urgent)` and the large number | `urgentMark`, `LargeNumber` and `YearAhead` of [`Urgent`](../app/src/main/kotlin/com/volan/app/shared/Urgent.kt) |
 | A row with a fine line | [`ListRow` and `Sides`](../app/src/main/kotlin/com/volan/app/shared/Rows.kt), in a `PageFrame` with `rows = true` |
-| `Language.money` | [`money`](../app/src/main/kotlin/com/volan/app/shared/Words.kt), and `untilTheEnd` for days |
+| `Language.money`, `moneyInParts`, `month` | [`money`, `moneyInParts`, `month`](../app/src/main/kotlin/com/volan/app/shared/Words.kt), and `untilTheEnd` for days |
 | The choice of the language in the page | The settings of Android: Apps → Volan → Language, from Android 13 on. Android 12 only knows the language of the phone |
 
 ## A1. The way back

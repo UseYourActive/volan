@@ -3,8 +3,13 @@ package com.volan.app
 import android.content.ComponentName
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onRoot
 import com.volan.app.theme.AppTheme
 import com.volan.app.theme.Sizes
 import org.junit.Assert.assertTrue
@@ -32,6 +37,26 @@ class PartRule(
     ) {
         val height = with(compose.density) { control.layoutInfo.height.toDp() }
         assertTrue("$name is $height high", height >= Sizes.Touch)
+    }
+
+    /** Checks everything that can be pressed and is fully on the screen, and gives its names. */
+    fun checkControls(): List<String> {
+        compose.waitForIdle()
+        val screen = compose.onRoot().fetchSemanticsNode().size
+        val nodes = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.OnClick)).fetchSemanticsNodes()
+        val room = with(compose.density) { Sizes.Touch.toPx() }
+        val whole = nodes.filter { it.positionInRoot.y >= room / 2 && it.positionInRoot.y + it.size.height <= screen.height - room / 2 }
+        return whole.map { node ->
+            val texts =
+                node.config
+                    .getOrNull(SemanticsProperties.Text)
+                    .orEmpty()
+                    .map { it.text }
+            val name = (texts + node.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty()).joinToString()
+            assertTrue("A control has no name", name.isNotBlank())
+            assertHighEnough(name, node)
+            name
+        }
     }
 
     override fun apply(
