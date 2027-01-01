@@ -37,6 +37,11 @@
       <mat-error>{{ t().fillForm.kilometresWrong }}</mat-error>
     </mat-form-field>
   </div>
+  <p role="status" [class.empty]="!(proposing() === 'asking' && slow() && waits())">
+    @if (proposing() === 'asking' && slow() && waits()) {
+      {{ t().paperForm.inspectionAsked }}
+    }
+  </p>
   @if (result() !== 'FAILED') {
     @if (proposing() === 'failed') {
       <p class="failed" role="alert">{{ t().paperForm.inspectionNotProposed }}</p>

@@ -54,7 +54,7 @@ import { Problem } from '../../shared/problem';
     }
     <div class="actions">
       <button matButton="filled" type="submit" [disabled]="working() || waiting()" disabledInteractive>
-        {{ button() }}
+        {{ waiting() ? t().paperForm.waiting : button() }}
       </button>
     </div>
   `,

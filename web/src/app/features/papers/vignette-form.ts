@@ -48,6 +48,7 @@ export class VignetteForm extends ProposingForm implements OnInit {
     firstIsOwn: false,
     lastIsOwn: false,
     priceIsOwn: false,
+    answered: '',
   });
   protected readonly filled = ['validUntil', 'price'] as const;
   protected readonly sorts = computed(() => SORTS.map((value) => ({ value, text: this.t().vignetteSorts[value] })));
@@ -94,6 +95,12 @@ export class VignetteForm extends ProposingForm implements OnInit {
       if (validFrom.value === weekend.to) return validFrom.setValue(weekend.from);
     }
     super.follow();
+  }
+
+  /** A weekend may also get another first day. */
+  protected override waits(): boolean {
+    const { firstIsOwn, sort } = this.form.controls;
+    return super.waits() || (sort.value === 'WEEKEND' && !firstIsOwn.value);
   }
 
   protected override fill(question: ProposalQuestion, proposal: PaperProposal | undefined): void {

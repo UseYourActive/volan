@@ -7,18 +7,22 @@ import { KindForm } from './kind-form';
 /** The fields that a proposal fills, each with the one that says that the person typed something else there. */
 const OWN = { validUntil: 'lastIsOwn', price: 'priceIsOwn' } as const;
 type Filled = keyof typeof OWN;
+/** An answer that comes sooner is not announced: the sentence would only make the page jump. */
+const SOON = 300;
 
 const textOf = (question: ProposalQuestion | undefined) => (question ? JSON.stringify(question) : '');
 
 /**
  * A form that asks the service what follows from the choices of the person, after every change of one. The answer fills
- * the last day, and the price of a vignette, until the person has typed something there. That is kept in the form itself,
- * so a draft knows it too.
+ * the last day, and the price of a vignette, until the person has typed something there. That, and which question is
+ * answered, is kept in the form itself, so a draft knows it too: one that was left before the answer came asks again.
  */
 @Directive()
 export abstract class ProposingForm extends KindForm {
   private readonly api = inject(Api);
   protected readonly proposing = signal<'asking' | 'failed' | undefined>(undefined);
+  /** The answer takes so long that the person has to know. */
+  protected readonly slow = signal(false);
   /** The question whose answer is on the page or on its way, and the one the form was opened with. */
   private asked = '';
   private first = '';
@@ -27,14 +31,20 @@ export abstract class ProposingForm extends KindForm {
   /** Until then nobody knows which values of a known paper were typed by hand. */
   private compared: Promise<void> = Promise.resolve();
 
+  /** With a control `answered`: the question to which the proposed values in the form belong, or nothing. */
   protected abstract readonly form: FormGroup;
   protected abstract readonly filled: readonly Filled[];
   /** Nothing when something is missing for it. */
   protected abstract question(): ProposalQuestion | undefined;
 
   protected readonly ready = async (): Promise<void> => {
-    while (this.proposing() === 'asking') await this.answered;
+    while (this.proposing() === 'asking' && this.waits()) await this.answered;
   };
+
+  /** Whether the answer still fills something. */
+  protected waits(): boolean {
+    return this.filled.some((name) => !this.isOwn(name));
+  }
 
   /** Once the form has its first values. */
   protected start(): void {
@@ -42,9 +52,13 @@ export abstract class ProposingForm extends KindForm {
     this.first = textOf(this.question());
     draft?.open(this.form);
     this.leaving.onDestroy(() => this.call?.abort());
-    if (draft && !draft.told()) this.follow();
-    else this.asked = textOf(this.question());
-    if (!draft) this.compared = this.compare(this.question());
+    if (draft) {
+      this.asked = (this.form.get('answered') as FormControl<string>).value;
+      this.follow();
+    } else {
+      this.asked = textOf(this.question());
+      this.compared = this.compare(this.question());
+    }
     this.form.valueChanges.pipe(takeUntilDestroyed(this.leaving)).subscribe(() => this.follow());
   }
 
@@ -70,10 +84,9 @@ export abstract class ProposingForm extends KindForm {
     if (question) this.answered = this.ask(question);
   }
 
-  /** Without a proposal the fields are emptied: what stood there belonged to an earlier question. */
-  protected fill(_question: ProposalQuestion, proposal: PaperProposal | undefined): void {
-    const values = this.valuesOf(proposal);
-    this.put(Object.fromEntries(this.filled.filter((name) => !this.isOwn(name)).map((name) => [name, values[name]])));
+  /** Without a proposal the fields stay empty. One with another first day is complete only when that day is taken over. */
+  protected fill(question: ProposalQuestion, proposal: PaperProposal | undefined): void {
+    this.offer(proposal, proposal?.validFrom === question.from ? textOf(question) : '');
   }
 
   /** The service wants another first day. That is the answer to the last question, so it is not asked again. */
@@ -81,7 +94,13 @@ export abstract class ProposingForm extends KindForm {
     const wasFirst = this.asked === this.first;
     this.asked = textOf({ ...question, from });
     if (wasFirst) this.first = this.asked;
-    this.put({ validFrom: from });
+    this.put({ validFrom: from, answered: this.asked });
+  }
+
+  private offer(proposal: PaperProposal | undefined, answered: string): void {
+    const values = this.valuesOf(proposal);
+    const open = this.filled.filter((name) => !this.isOwn(name));
+    this.put({ ...Object.fromEntries(open.map((name) => [name, values[name]])), answered });
   }
 
   /** What is proposed for a form that was just opened was typed by nobody. */
@@ -92,9 +111,16 @@ export abstract class ProposingForm extends KindForm {
 
   private async ask(question: ProposalQuestion): Promise<void> {
     const { signal } = (this.call = new AbortController());
-    const proposal = await this.propose(question, signal);
+    this.slow.set(false);
+    const patience = setTimeout(() => this.slow.set(true), SOON);
+    signal.addEventListener('abort', () => clearTimeout(patience));
+    const coming = this.propose(question, signal);
     await this.compared;
     if (signal.aborted) return; // another question came meanwhile, or the page is gone
+    this.offer(undefined, ''); // what stands there belongs to an earlier question
+    const proposal = await coming;
+    if (signal.aborted) return;
+    clearTimeout(patience);
     this.fill(question, proposal);
     this.proposing.set(proposal ? undefined : 'failed');
   }

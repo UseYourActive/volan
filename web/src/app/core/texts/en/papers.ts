@@ -60,6 +60,7 @@ export const texts = {
   paperForm: {
     kind: 'Kind',
     more: 'More',
+    waiting: 'Working it out',
     first: 'First day',
     firstMissing: 'Choose the first day.',
     last: 'Last day',
@@ -78,6 +79,7 @@ export const texts = {
     hour: 'Hour',
     hourHint: 'Empty: from midnight',
     weekend: (friday: string) => `A weekend vignette begins on a Friday: this one on ${friday}.`,
+    vignetteAsked: 'Working out the days and the price',
     vignetteNotProposed:
       'The last day and the price could not be worked out. Type them as they are on the vignette, and check the first day.',
     result: 'Result',
@@ -90,6 +92,7 @@ export const texts = {
     nextHint: 'The day on the protocol of the inspection counts.',
     nextHintWithoutYear: 'Add the year of the car, and this proposal is better.',
     nextHintNewCar: 'The first inspection is due three years after the first registration.',
+    inspectionAsked: 'Working out the day of the next inspection',
     inspectionNotProposed: 'The day of the next inspection could not be worked out. Type it yourself.',
     inspectionNoteHint: 'Such as what has to be repaired',
     station: 'Station',

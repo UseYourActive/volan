@@ -11,7 +11,7 @@ export const texts: Same<typeof en.texts> = {
     QUARTER: 'Тримесечие',
     YEAR: 'Година',
   },
-  inspectionResults: { PASSED: 'Минал', FAILED: 'Не е минал', NOT_YET_INSPECTED: 'Нова кола, още без преглед' },
+  inspectionResults: { PASSED: 'Минал', FAILED: 'Не е минал', NOT_YET_INSPECTED: 'Нова кола, без преглед' },
   papers: {
     title: 'Документи',
     loading: 'Документите се зареждат',
@@ -70,6 +70,7 @@ export const texts: Same<typeof en.texts> = {
   paperForm: {
     kind: 'Вид',
     more: 'Още',
+    waiting: 'Изчислява се',
     first: 'Първи ден',
     firstMissing: 'Изберете първия ден.',
     last: 'Последен ден',
@@ -88,6 +89,7 @@ export const texts: Same<typeof en.texts> = {
     hour: 'Час',
     hourHint: 'Празно: от полунощ',
     weekend: (friday) => `Уикенд винетката започва в петък: тази на ${friday}`,
+    vignetteAsked: 'Изчисляват се дните и цената',
     vignetteNotProposed:
       'Последният ден и цената не можаха да се изчислят. Напишете ги както са на винетката и проверете първия ден.',
     result: 'Резултат',
@@ -100,6 +102,7 @@ export const texts: Same<typeof en.texts> = {
     nextHint: 'Важи денят от протокола за прегледа.',
     nextHintWithoutYear: 'Добавете годината на колата и предложението ще е по-добро.',
     nextHintNewCar: 'Първият преглед е до три години след първата регистрация.',
+    inspectionAsked: 'Изчислява се денят на следващия преглед',
     inspectionNotProposed: 'Денят на следващия преглед не можа да се изчисли. Напишете го сами.',
     inspectionNoteHint: 'Например какво трябва да се поправи',
     station: 'Пункт',

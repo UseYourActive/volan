@@ -145,4 +145,46 @@ describe('the form of an inspection', () => {
     const said = { kind: 'INSPECTION', validFrom: '2026-03-10', validUntil: '2027-03-09', priceCents: 3500 };
     expect(await body()).toEqual({ ...said, note: 'Changed' });
   });
+
+  it('shows no day of the earlier result while the next one is on its way, and says so when it is slow', async () => {
+    let reply = (_answer: Response): void => undefined;
+    const { show } = garage({
+      propose: (asked) =>
+        asked.get('result') === 'PASSED'
+          ? json({ validFrom: AT, validUntil: '2028-03-09' })
+          : new Promise((done) => (reply = done)),
+    });
+    const { page, choose, settled, value } = await show(NEW);
+    await choose('PASSED');
+    await choose('NOT_YET_INSPECTED');
+    expect(value('validUntil')).toBe('');
+    await new Promise((done) => setTimeout(done, 350));
+    await settled();
+    expect(page.textContent).toContain('Working out the day of the next inspection');
+    reply(json({ validFrom: AT, validUntil: '2030-03-09' }));
+    await settled();
+    expect(page.textContent).not.toContain('Working out');
+    expect(value('validUntil')).toBe('2030-03-09');
+  });
+
+  it('does not wait for a day that was typed', async () => {
+    const { body, show } = garage({ propose: () => new Promise(() => undefined) });
+    const { choose, send, type } = await show(NEW);
+    await choose('PASSED');
+    await type('validUntil', '2028-03-08');
+    await send();
+    expect((await body())['validUntil']).toBe('2028-03-08');
+  });
+
+  it('asks again when the sign-in ran out at the proposal', async () => {
+    let signedIn = false;
+    const { show } = garage({
+      propose: () =>
+        signedIn ? json({ validFrom: AT, validUntil: '2028-03-09' }) : json({ code: 'NOT_SIGNED_IN' }, 401),
+    });
+    await (await show(NEW)).choose('PASSED');
+    signedIn = true;
+    const { chosen, value } = await show(NEW);
+    expect([chosen(), value('validUntil')]).toEqual(['PASSED', '2028-03-09']);
+  });
 });

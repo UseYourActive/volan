@@ -270,4 +270,130 @@ describe('the form of a vignette', () => {
     await choose('WEEK');
     expect([value('validUntil'), value('price')], 'the typed price stays').toEqual(['2027-03-16', '5']);
   });
+
+  describe('while an answer is on its way', () => {
+    /** Answers only what is let through. */
+    const slowly = () => {
+      const waiting: (() => void)[] = [];
+      let held = false;
+      const settings = {
+        propose: (asked: URLSearchParams) => {
+          const week = asked.get('sort') === 'WEEK';
+          const answer = json({
+            validFrom: asked.get('from'),
+            validUntil: week ? '2027-03-16' : '2027-04-09',
+            priceCents: week ? 1000 : 1990,
+          });
+          return held ? new Promise<Response>((done) => waiting.push(() => done(answer))) : answer;
+        },
+      };
+      return { settings, hold: () => (held = true), release: () => ((held = false), waiting.forEach((go) => go())) };
+    };
+    const SLOW = 350;
+    const wait = () => new Promise((done) => setTimeout(done, SLOW));
+
+    it('shows no day of the earlier question, and says so when it is slow', async () => {
+      const { settings, hold, release } = slowly();
+      const { page, choose, value, settled } = await garage(settings).show(NEW);
+      await choose('MONTH');
+      hold();
+      await choose('WEEK');
+      expect([value('validUntil'), value('price')]).toEqual(['', '']);
+      expect(page.textContent, 'a quick answer makes nothing jump').not.toContain('Working out');
+      await wait();
+      await settled();
+      expect(page.textContent).toContain('Working out the days and the price');
+      release();
+      await settled();
+      expect(page.textContent).not.toContain('Working out');
+      expect([value('validUntil'), value('price')]).toEqual(['2027-03-16', '10.00']);
+    });
+
+    it('the button says why it waits', async () => {
+      const { settings, hold, release } = slowly();
+      const { sent, show } = garage(settings);
+      const { page, choose, send, settled } = await show(NEW);
+      const button = () => page.querySelector('button[type=submit]')?.textContent.trim();
+      hold();
+      await choose('WEEK');
+      await send();
+      expect(button()).toBe('Working it out');
+      release();
+      await settled();
+      expect(button()).toBe('Add the paper');
+      expect(sent).toHaveLength(1);
+    });
+
+    it('nobody waits for it when everything it fills was typed', async () => {
+      const { settings, hold } = slowly();
+      const { body, show } = garage(settings);
+      const { choose, send, type } = await show(NEW);
+      hold();
+      await choose('WEEK');
+      await type('validUntil', '2027-03-15');
+      await type('price', '9');
+      await send();
+      expect(await body()).toMatchObject({ validUntil: '2027-03-15', priceCents: 900 });
+    });
+
+    it('a weekend still waits for its first day', async () => {
+      const { settings, hold } = slowly();
+      const { sent, show } = garage(settings);
+      const { choose, send, type } = await show(NEW);
+      hold();
+      await choose('WEEKEND');
+      await type('validUntil', '2027-03-15');
+      await type('price', '9');
+      await send();
+      expect(sent).toHaveLength(0);
+    });
+
+    it.each([
+      ['another sort before', ['MONTH', 'WEEK']],
+      ['only this sort', ['WEEK']],
+      ['the same sort before', ['WEEK', 'MONTH', 'WEEK']],
+    ])('a page that goes away then asks again when it is back, with %s', async (_name, sorts) => {
+      const { settings, hold, release } = slowly();
+      const { body, questions, show } = garage(settings);
+      const before = await show(NEW);
+      for (const sort of sorts.slice(0, -1)) await before.choose(sort);
+      hold();
+      await before.choose(sorts.at(-1)!);
+      release();
+      const asked = questions.length;
+
+      const { page, chosen, send, value } = await show(NEW);
+      expect(page.textContent).toContain('We kept what you typed.');
+      expect(chosen()).toBe('WEEK');
+      expect(questions.length).toBe(asked + 1);
+      expect([value('validUntil'), value('price')]).toEqual(['2027-03-16', '10.00']);
+      await send();
+      expect(await body()).toMatchObject({ validUntil: '2027-03-16', priceCents: 1000, vignette: { sort: 'WEEK' } });
+    });
+  });
+
+  it('asks again when the sign-in ran out at the proposal, and leaves what was typed', async () => {
+    let signedIn = true;
+    const { show } = garage({
+      propose: (asked) =>
+        signedIn
+          ? json({ validFrom: asked.get('from'), validUntil: '2027-03-16', priceCents: 1000 })
+          : json({ code: 'NOT_SIGNED_IN' }, 401),
+    });
+    const before = await show(NEW);
+    await before.type('price', '5');
+    signedIn = false;
+    await before.choose('WEEK');
+    signedIn = true;
+    const { chosen, value } = await show(NEW);
+    expect([chosen(), value('validUntil'), value('price')]).toEqual(['WEEK', '2027-03-16', '5']);
+  });
+
+  it('asks nothing again for a draft whose question was answered', async () => {
+    const { questions, show } = garage();
+    await (await show(NEW)).choose('WEEK');
+    const { value } = await show(NEW);
+    expect(value('validUntil')).toBe('2027-03-16');
+    expect(questions).toHaveLength(1);
+  });
 });

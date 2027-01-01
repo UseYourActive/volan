@@ -1,3 +1,5 @@
+@use '@angular/material' as mat;
+
 :host,
 .fields {
   display: flex;
@@ -31,4 +33,11 @@ summary {
 .actions {
   display: flex;
   justify-content: flex-end;
+}
+
+/* Lower fields, 44px as in the form of a car: with a kept draft the button stays on the screen */
+@media (width < 600px) {
+  :host {
+    @include mat.form-field-density(-3);
+  }
 }

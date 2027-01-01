@@ -51,6 +51,7 @@ export class InspectionForm extends ProposingForm implements OnInit {
     price: ['', PRICE],
     note: ['', NOTE],
     lastIsOwn: false,
+    answered: '',
   });
   protected readonly filled = ['validUntil'] as const;
   protected readonly results = computed(() =>
