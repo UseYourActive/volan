@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T03:42:06.618Z",
+  "at": "2027-01-01T03:42:53.538Z",
   "limit": null,
   "tickets": [
     {
@@ -789,16 +789,6 @@
       "also": [],
       "state": "[\"same-kind\",null,null,null,null,null,null,\"backend-developer\",null]",
       "since": "2027-01-01T02:50:10.288Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 506,
-      "title": "A check finds copies of contracts that are no longer like the original",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2027-01-01T03:39:35.595Z"
     },
     {
       "repo": "volan",
