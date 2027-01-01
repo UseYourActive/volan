@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T08:42:16.620Z",
+  "at": "2027-01-01T08:43:04.343Z",
   "limit": null,
   "tickets": [
     {
@@ -220,11 +220,11 @@
       "repo": "volan",
       "issue": 302,
       "title": "One picture of each car in the service, for its owner only",
-      "kind": "pr",
-      "reason": "PR #531 is approved and waits to be merged; 4 tickets wait for its files",
+      "kind": "next",
+      "reason": "next: backend-developer starts to solve a merge conflict",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,531,null,null,null,null,null]",
-      "since": "2027-01-01T08:29:48.364Z"
+      "state": "[\"next\",null,null,531,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2027-01-01T08:43:04.343Z"
     },
     {
       "repo": "volan",
@@ -458,23 +458,13 @@
     },
     {
       "repo": "volan",
-      "issue": 359,
-      "title": "The owner shares a car by a link that works once, and ends it, in the service",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T08:42:16.620Z"
-    },
-    {
-      "repo": "volan",
       "issue": 360,
       "title": "Somebody a car is shared with reads it, and a stranger still gets nothing",
-      "kind": "waits-for",
-      "reason": "waits for ticket #359",
+      "kind": "same-file",
+      "reason": "same file as PR #531: `services/garage/app/src/test/java/com/volan/garage/api/garage/v1/boundary/CarResourceTest.java`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[359],null,null,null]",
-      "since": "2026-12-31T17:37:09.534Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/test/java/com/volan/garage/api/garage/v1/boundary/CarResourceTest.java\",531,null,null,null,null,null]",
+      "since": "2027-01-01T08:43:04.343Z"
     },
     {
       "repo": "volan",
@@ -501,10 +491,10 @@
       "issue": 363,
       "title": "Share this car: make a link, open it, and end the sharing, in the web client",
       "kind": "waits-for",
-      "reason": "waits for ticket #359, #362",
+      "reason": "waits for ticket #362",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[359,362],null,null,null]",
-      "since": "2026-12-31T17:37:09.534Z"
+      "state": "[\"waits-for\",null,null,null,null,[362],null,null,null]",
+      "since": "2027-01-01T08:43:04.343Z"
     },
     {
       "repo": "volan",
