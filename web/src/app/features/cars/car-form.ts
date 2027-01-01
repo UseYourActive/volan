@@ -18,6 +18,7 @@ import type { Car, CarDetails, Fuel } from '../../core/api/api';
 import { Language } from '../../core/texts/language';
 import { type Draft, DraftNote } from '../../shared/draft';
 import { Problem } from '../../shared/problem';
+import { SteadyPress } from '../../shared/steady-press';
 import type { CarFields } from './car-fields';
 import { MakeAndModel } from './make-and-model';
 
@@ -52,6 +53,7 @@ const possibleYear: ValidatorFn = (field) => {
     MatSelectModule,
     Problem,
     ReactiveFormsModule,
+    SteadyPress,
   ],
   // Inside an empty field a long name covers the list of the fuels, and on a small phone it is cut off
   providers: [{ provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: { floatLabel: 'always' } }],

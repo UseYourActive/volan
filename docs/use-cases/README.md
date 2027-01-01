@@ -8,6 +8,7 @@ What a person does and gets, without a word about technology: [`<name>.md`](../b
 - [Open a car and change it](open-and-change-a-car.md)
 - [Archive a car and bring it back](archive-a-car.md)
 - [See what ends next](see-what-ends-next.md)
+- [Get reminded of a paper](get-reminded-of-a-paper.md)
 - [Renew a paper](renew-a-paper.md)
 - [Note a fill](note-a-fill.md)
 - [Note a repair](note-a-repair.md)

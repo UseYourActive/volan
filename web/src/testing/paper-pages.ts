@@ -16,12 +16,58 @@ const DAYS: Record<string, Partial<PaperProposal>> = {
   PASSED: { validUntil: '2028-03-09' },
   NOT_YET_INSPECTED: { validUntil: '2030-03-09' },
 };
+/** The last day of a time of so many months, or with `days` 0 the same day of the later month. */
+const after = (from: string, months: number, days = -1): string => {
+  const first = new Date(from);
+  return new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + months, first.getUTCDate() + days))
+    .toISOString()
+    .slice(0, 10);
+};
+const INSURERS = ['Армеец', 'Бул Инс', 'Булстрад', 'ДЗИ'];
+
+/** What the service answers for an insurance, and for a tax as long as 5 % less are possible. */
+function inParts(asked: URLSearchParams): PaperProposal {
+  const [from, parts] = [asked.get('from') ?? '', Number(asked.get('parts') ?? 1)];
+  if (asked.get('kind') === 'INSURANCE')
+    return {
+      validFrom: from,
+      validUntil: after(from, 12),
+      payments: Array.from({ length: parts }, (_, at) => after(from, (at * 12) / parts, 0)),
+    };
+  const year = from.slice(0, 4);
+  return {
+    validFrom: `${year}-01-01`,
+    validUntil: `${year}-10-31`,
+    ...(parts === 2
+      ? { payments: [`${year}-06-30`, `${year}-10-31`] }
+      : { payments: [`${year}-04-30`], discountUntil: `${year}-04-30`, discountPercent: 5 }),
+  };
+}
+
+/** Answers what the form of an insurance or a tax asks by itself; every other call goes to the `server` of the test. */
+export function besides(asked: Request[]): Request[] {
+  const others = fetch;
+  vi.stubGlobal(
+    'fetch',
+    vi.fn((input: Request): Promise<Response> => {
+      const { pathname, searchParams } = new URL(input.url);
+      if (pathname.endsWith('/insurers')) return Promise.resolve(json({ insurers: INSURERS }));
+      if (pathname.endsWith('/paper-proposal')) return Promise.resolve(json(inParts(searchParams)));
+      return others(input);
+    }),
+  );
+  return asked;
+}
+
 const DEFAULT = (asked: URLSearchParams): Answer =>
+  ['INSURANCE', 'TAX'].includes(asked.get('kind') ?? '') ? json(inParts(asked)) : byChoice(asked);
+const byChoice = (asked: URLSearchParams): Answer =>
   json({ validFrom: asked.get('from'), ...DAYS[asked.get('sort') ?? asked.get('result') ?? ''] });
 
 interface Garage {
   propose?: (asked: URLSearchParams) => Answer;
   save?: () => Response;
+  insurers?: () => Answer;
   known?: Paper;
   /** Of the car; null is not known. */
   year?: number | null;
@@ -35,6 +81,7 @@ export const saidOf = (known: Paper): Record<string, unknown> =>
 export function garage({
   propose = DEFAULT,
   save = () => json(paper(), 201),
+  insurers = () => json({ insurers: INSURERS }),
   known = paper(),
   year = 2015,
 }: Garage = {}) {
@@ -48,6 +95,7 @@ export function garage({
         sent.push(input);
         return Promise.resolve(save());
       }
+      if (pathname.endsWith('/insurers')) return Promise.resolve(insurers());
       if (pathname.endsWith('/papers')) return Promise.resolve(json({ papers: [known] }));
       if (!pathname.endsWith('/paper-proposal')) return Promise.resolve(json(car(year === null ? {} : { year })));
       questions.push(Object.fromEntries(searchParams));
@@ -87,7 +135,7 @@ export function garage({
         await settled(fixture);
       },
       choose: async (value: string) => {
-        page.querySelector<HTMLInputElement>(`input[value=${value}]`)?.click();
+        page.querySelector<HTMLInputElement>(`input[value="${value}"]`)?.click();
         await settled(fixture);
       },
       more: async () => {

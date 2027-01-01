@@ -1,5 +1,6 @@
 @use 'sass:map';
 @use 'sass:string';
+@use '@angular/cdk';
 @use '@angular/material' as mat;
 
 /* Part of the client, never asked of another server: docs/design.md, D3. A browser loads only what a page needs */
@@ -160,6 +161,11 @@ html {
       focused-arrow-color: $quiet,
     )
   );
+  @include mat.autocomplete-overrides(
+    (
+      container-elevation-shadow: none,
+    )
+  );
   @include mat.form-field-overrides(
     (
       outlined-caret-color: $quiet,
@@ -220,10 +226,12 @@ html .mat-mdc-form-field {
   --mat-mdc-form-field-floating-label-scale: 0.875;
 }
 
+/* The class "cdk-visually-hidden": words only for a screen reader */
+@include cdk.a11y-visually-hidden();
+
 /* No shadow, so a line says where the list of a choice ends */
 .mat-mdc-select-panel,
 .mat-mdc-autocomplete-panel {
-  --mat-autocomplete-container-elevation-shadow: none;
   border: var(--line);
 }
 
@@ -253,7 +261,7 @@ body::after {
   box-sizing: border-box;
   padding-bottom: var(--covered-bottom);
 
-  &:has(> .mat-mdc-select-panel-above) {
+  &:has(.mat-mdc-select-panel-above, .mat-mdc-autocomplete-panel-above) {
     padding-block: var(--covered-top) 0;
   }
 }

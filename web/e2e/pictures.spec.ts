@@ -1,6 +1,7 @@
 import { expect, type Page, type TestInfo } from '@playwright/test';
 import { measure, test } from './design';
 import { answerWith, DEADLINES, PAPERS } from './deadlines';
+import { failToRemind, remindOf, TWO } from './reminders';
 import { chooseLanguage, expectTheLook, openAccount, signIn, fieldOf } from './pages';
 
 /** The pictures a person or the designer looks at: npm run pictures, then test-results/pictures */
@@ -90,6 +91,38 @@ test('pictures of what ends next', async ({ page, devtools, allowed }, info) => 
   await page.reload();
   await expect(page.getByRole('alert')).toBeVisible();
   await take('next-failed');
+});
+
+test('pictures of reminders', async ({ page, devtools, allowed }, info) => {
+  allowed.push(/Failed to load resource/); // the refused ones
+  const take = camera(page, devtools, info);
+  await answerWith(page, PAPERS.soon);
+  await remindOf(page, TWO);
+  await signIn(page, 'Sam', '');
+  await expect(page.getByRole('heading', { name: 'Reminders' })).toBeVisible();
+  await take('reminders');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('reminders-dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await chooseLanguage(page, 'Български');
+  await take('reminders-bg');
+  await chooseLanguage(page, 'English');
+  await page.route('**/garage/v1/reminders/*/seen', (route) =>
+    route.fulfill({ status: 404, contentType: 'application/problem+json', body: '{"code":"REMINDER_NOT_FOUND"}' }),
+  );
+  const seen = page.getByRole('button', { name: /^Seen/ });
+  await seen.first().click();
+  await expect(page.getByRole('alert')).toBeVisible();
+  await take('reminders-refused');
+  await page.unroute('**/garage/v1/reminders/*/seen');
+  await page.route('**/garage/v1/reminders/*/seen', (route) => route.fulfill({ status: 204 }));
+  await seen.first().click();
+  await expect(seen).toHaveCount(1);
+  await take('reminders-seen');
+  await failToRemind(page);
+  await page.reload();
+  await expect(page.getByText('The reminders could not be read')).toBeVisible();
+  await take('reminders-failed');
 });
 
 test('pictures of the menu and of a list without cars', async ({ page, devtools }, info) => {
@@ -236,8 +269,9 @@ test('pictures of the papers of a car', async ({ page, devtools }, info) => {
   await take('papers-earlier-bg', true);
   await chooseLanguage(page, 'English');
   await page.getByRole('link', { name: 'Renew the insurance' }).click();
-  await expect(page.getByLabel('Last day')).toBeVisible();
+  await expect(page.getByText(/^It ends on/)).toBeVisible();
   await take('renew-paper');
+  await page.getByText('More', { exact: true }).click();
   await page.getByLabel('Last day').fill('2020-01-01');
   await page.getByRole('button', { name: 'Add the paper' }).click();
   await expect(page.getByText(/or a later day/)).toBeVisible();
@@ -249,6 +283,63 @@ test('pictures of the papers of a car', async ({ page, devtools }, info) => {
   await page.getByRole('button', { name: 'Delete the paper' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await take('delete-paper');
+});
+
+test('pictures of an insurance and a tax in parts', async ({ page, devtools, allowed }, info) => {
+  allowed.push(/Failed to load resource/); // the refused proposal
+  const take = camera(page, devtools, info);
+  await signIn(page, 'Ben', 'cars/new');
+  const name = `Car in parts ${info.project.name}`;
+  await page.getByLabel('Name').fill(name);
+  await page.getByRole('button', { name: 'Add the car' }).click();
+  await page.getByRole('link', { name }).click();
+  await page.getByRole('link', { name: 'Add an insurance' }).click();
+  await page.getByLabel('Insurer').pressSequentially('бул');
+  await expect(page.getByRole('listbox').getByRole('option')).toHaveCount(2);
+  await take('new-insurance-insurers');
+  await page.getByRole('option', { name: 'Бул Инс' }).click();
+  await page.getByLabel('First day').fill('2026-04-01');
+  await page.getByText('4 parts', { exact: true }).click();
+  await expect(page.getByText(/^To pay until .* 1 January 2027/)).toBeVisible();
+  await take('new-insurance');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('new-insurance-dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await chooseLanguage(page, 'Български');
+  await take('new-insurance-bg');
+  await chooseLanguage(page, 'English');
+  await page.getByText('More', { exact: true }).click();
+  await expect(page.getByLabel('Part 4, to pay until')).toBeVisible();
+  await take('new-insurance-more', true);
+  await page.getByRole('button', { name: 'Add the paper' }).click();
+  await page.getByRole('link', { name: 'Add a tax' }).click();
+  await expect(page.getByText(/^To pay until/)).toBeVisible();
+  await take('new-tax');
+  await page.getByText('In two parts', { exact: true }).click();
+  await expect(page.getByText(/^To pay until .* and/)).toBeVisible();
+  await page.getByText('More', { exact: true }).click();
+  await take('new-tax-more', true);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('new-tax-more-dark', true);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.getByRole('button', { name: 'Add the paper' }).click();
+  await expect(page.getByRole('button', { name: /^Paid: / })).toHaveCount(5);
+  await page
+    .getByRole('button', { name: /^Paid: / })
+    .first()
+    .click();
+  await expect(page.getByRole('button', { name: /^Take back: / })).toBeVisible();
+  await take('papers-parts', true);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('papers-parts-dark', true);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await chooseLanguage(page, 'Български');
+  await take('papers-parts-bg', true);
+  await chooseLanguage(page, 'English');
+  await page.route('**/paper-proposal?**', (route) => route.fulfill({ status: 503, json: {} }));
+  await page.getByRole('link', { name: 'Renew the insurance' }).click();
+  await expect(page.getByRole('alert')).toBeVisible();
+  await take('new-insurance-failed');
 });
 
 test('pictures of the form of a vignette', async ({ page, devtools, allowed }, info) => {

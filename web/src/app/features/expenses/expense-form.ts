@@ -22,6 +22,7 @@ import { todayInBulgaria } from '../../shared/day';
 import { partsOf } from '../../shared/decimal';
 import { type Draft, DraftNote } from '../../shared/draft';
 import { Problem } from '../../shared/problem';
+import { SteadyPress } from '../../shared/steady-press';
 import { isInHistory, KINDS } from './expenses-of-car';
 
 const HIGHEST_PRICE = 100_000_000;
@@ -47,6 +48,7 @@ const written: ValidatorFn = ({ value }: AbstractControl<string>) => (lineOf(val
     MatSelectModule,
     Problem,
     ReactiveFormsModule,
+    SteadyPress,
   ],
   templateUrl: './expense-form.html',
   styleUrl: './expense-form.scss',

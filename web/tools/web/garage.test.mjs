@@ -42,6 +42,45 @@ test('nobody sees what ends for another', () => {
   assert.deepEqual(as('ben', service)('GET', 'deadlines').body, { papers: [], cars: [] });
 });
 
+test('a part that is not paid is a deadline of its own, and a tax with parts has only those', () => {
+  const call = as('made-up');
+  const { carId } = call('POST', 'cars', { name: 'Family car' }).body;
+  const payments = [{ dueOn: inDays(-5), paid: true }, { dueOn: inDays(5), paid: false }];
+  const dates = { validFrom: inDays(-100), validUntil: inDays(60) };
+  call('POST', `cars/${carId}/papers`, { kind: 'INSURANCE', ...dates, insurance: { payments } });
+  call('POST', `cars/${carId}/papers`, { kind: 'TAX', ...dates, tax: { year: 2026, payments: [{ dueOn: inDays(9), paid: false }] } });
+  const { papers } = call('GET', 'deadlines').body;
+  assert.deepEqual(papers.map((p) => [p.kind, p.reason, p.daysLeft]), [['INSURANCE', 'PAYMENT', 5], ['TAX', 'PAYMENT', 9], ['INSURANCE', 'END', 60]]);
+});
+
+test('reminders: from 30 days before a deadline to 30 days after it, until each is seen or its deadline is gone', () => {
+  const service = garage();
+  const call = as('made-up', service);
+  assert.deepEqual(call('GET', 'reminders').body, { reminders: [] });
+  const { carId } = call('POST', 'cars', { name: 'Family car' }).body;
+  const add = (kind, days, more = {}) => call('POST', `cars/${carId}/papers`, { kind, validFrom: '2020-01-01', validUntil: inDays(days), ...more }).body.paperId;
+  const open = () => call('GET', 'reminders').body.reminders;
+  const shown = () => open().map((r) => [r.kind, r.reason, r.daysLeft]);
+  add('VIGNETTE', 31);
+  add('INSPECTION', -31);
+  const insurance = add('INSURANCE', 30, { insurance: { payments: [{ dueOn: inDays(-30), paid: false }] } });
+  add('TAX', 1);
+  assert.deepEqual(shown(), [['INSURANCE', 'PAYMENT', -30], ['TAX', 'END', 1], ['INSURANCE', 'END', 30]]);
+  assert.deepEqual(open(), open(), 'the same ones when they are asked for again');
+
+  const seen = `reminders/${open()[1].reminderId}/seen`;
+  assert.equal(as('ben', service)('PUT', seen).body.code, 'REMINDER_NOT_FOUND');
+  assert.equal(call('PUT', seen).status, 204);
+  assert.equal(call('PUT', seen).status, 204, 'again');
+  assert.deepEqual(shown(), [['INSURANCE', 'PAYMENT', -30], ['INSURANCE', 'END', 30]]);
+  call('PUT', `cars/${carId}/papers/${insurance}/payments/${inDays(-30)}`, { paid: true });
+  assert.deepEqual(shown(), [['INSURANCE', 'END', 30]]);
+  add('INSURANCE', 300);
+  assert.deepEqual(shown(), []);
+  assert.equal(call('GET', seen).status, 405);
+  assert.equal(call('POST', 'reminders', {}).status, 405);
+});
+
 test('a proposal has the days of its rule, and the price of a vignette', () => {
   const call = as('made-up');
   const [dated, undated] = [{ name: 'New car', year: 2025 }, { name: 'Trailer' }].map((car) => call('POST', 'cars', car).body.carId);
@@ -60,6 +99,38 @@ test('a proposal has the days of its rule, and the price of a vignette', () => {
   assert.deepEqual(inspection('PASSED'), ['2027-03-10', '2028-03-09', undefined]);
   assert.deepEqual(inspection('NOT_YET_INSPECTED'), ['2027-03-10', '2030-03-09', undefined]);
   assert.equal(ask('kind=VIGNETTE&from=2027-03-10'), 400);
+});
+
+test('the parts of an insurance and a tax have the days of their rule', () => {
+  const call = as('made-up');
+  const { carId } = call('POST', 'cars', { name: 'Family car' }).body;
+  const ask = (query) => call('GET', `cars/${carId}/paper-proposal?${query}`);
+  const days = (query) => { const { validFrom, validUntil, payments } = ask(query).body; return [validFrom, validUntil, payments]; };
+  assert.deepEqual(days('kind=INSURANCE&from=2027-04-01&parts=4'), ['2027-04-01', '2028-03-31', ['2027-04-01', '2027-07-01', '2027-10-01', '2028-01-01']]);
+  assert.deepEqual(days('kind=INSURANCE&from=2027-08-31&parts=2')[2], ['2027-08-31', '2028-02-29']);
+  assert.deepEqual(days('kind=TAX&from=2027-05-05&parts=2'), ['2027-01-01', '2027-10-31', ['2027-06-30', '2027-10-31']]);
+  const [past, coming] = ['2020', '9000'].map((year) => ask(`kind=TAX&from=${year}-01-01`).body);
+  assert.deepEqual([past.payments, past.discountUntil], [['2020-06-30'], undefined]);
+  assert.deepEqual([coming.payments, coming.discountUntil, coming.discountPercent], [['9000-04-30'], '9000-04-30', 5]);
+  for (const query of ['kind=INSURANCE&from=2027-04-01&parts=3', 'kind=TAX&from=2027-04-01&parts=4', 'kind=INSPECTION&from=2027-04-01&result=PASSED&parts=1']) assert.equal(ask(query).status, 400, query);
+  assert.ok(call('GET', 'insurers').body.insurers.includes('Бул Инс'));
+});
+
+test('one part of a paper is marked as paid and taken back', () => {
+  const call = as('made-up');
+  const { carId } = call('POST', 'cars', { name: 'Family car' }).body;
+  const said = (payments) => ({ kind: 'INSURANCE', validFrom: '2027-04-01', validUntil: '2028-03-31', insurance: { payments } });
+  const payments = ['2027-04-01', '2027-10-01'].map((dueOn) => ({ dueOn, paid: false }));
+  const { paperId } = call('POST', `cars/${carId}/papers`, said(payments)).body;
+  const mark = (dueOn, paid) => call('PUT', `cars/${carId}/papers/${paperId}/payments/${dueOn}`, { paid });
+  assert.deepEqual(mark('2027-10-01', true).body.insurance.payments.map((p) => p.paid), [false, true]);
+  assert.deepEqual(mark('2027-10-01', false).body.insurance.payments.map((p) => p.paid), [false, false]);
+  assert.equal(mark('2027-10-02', true).body.code, 'PAYMENT_NOT_FOUND');
+  assert.equal(call('PUT', `cars/${carId}/papers/unknown/payments/2027-10-01`, { paid: true }).body.code, 'PAPER_NOT_FOUND');
+  assert.equal(call('POST', `cars/${carId}/papers`, said([...payments].reverse())).status, 400);
+  assert.equal(call('POST', `cars/${carId}/papers`, said([{ dueOn: '2028-04-01', paid: false }])).body.code, 'PAYMENT_OUTSIDE_THE_PAPER');
+  call('PUT', `cars/${carId}/archive`);
+  assert.equal(mark('2027-10-01', true).body.code, 'CAR_ARCHIVED');
 });
 
 test('a paper keeps the details of its own kind, and its kind', () => {

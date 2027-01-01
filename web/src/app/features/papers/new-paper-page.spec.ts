@@ -1,10 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
-import { garage } from '../../../testing/paper-pages';
-import { car, json, paper, server, settled, surroundings } from '../../../testing/server';
+import { besides, garage } from '../../../testing/paper-pages';
+import { car, json, paper, server as answers, settled, surroundings } from '../../../testing/server';
 import { SignIn } from '../../core/sign-in/sign-in';
 import { Language } from '../../core/texts/language';
 import NewPaperPage from './new-paper-page';
+
+/** These answer what is saved, and not what the form asks by itself. */
+const server = (...all: Parameters<typeof answers>) => besides(answers(...all));
 
 describe('NewPaperPage', () => {
   const show = async (address: { kind?: string; from?: string } = { kind: 'INSURANCE' }, language = 'en') => {
@@ -20,10 +23,12 @@ describe('NewPaperPage', () => {
     await settled(fixture);
     const page = fixture.nativeElement as HTMLElement;
     document.body.append(page); // only what is in the page can have the focus
-    const [first, last, price] = page.querySelectorAll('input');
-    const note = page.querySelector('textarea');
-    if (!first || !last || !price || !note) throw new Error('a field is missing');
-    const type = (field: HTMLInputElement | HTMLTextAreaElement, text: string) => {
+    page.querySelector<HTMLElement>('details:not([open]) summary')?.click(); // jsdom opens it as a browser does
+    await settled(fixture);
+    const field = (name: string) => page.querySelector<HTMLInputElement>(`[name=${name}]`)!;
+    const [first, last] = [field('validFrom'), field('validUntil')];
+    const [price, note] = [field('price'), field('note')];
+    const type = (field: HTMLInputElement, text: string) => {
       field.value = text;
       field.dispatchEvent(new Event('input', { bubbles: true }));
     };
@@ -49,6 +54,7 @@ describe('NewPaperPage', () => {
   beforeEach(() => {
     sessionStorage.clear();
     vi.useFakeTimers({ now: new Date('2026-12-31T12:00:00'), toFake: ['Date'] });
+    server();
   });
   afterEach(() => {
     vi.useRealTimers();
@@ -68,16 +74,27 @@ describe('NewPaperPage', () => {
   });
 
   it.each([
-    ['en', ['First day', 'Last day', 'Price in euro (optional)', 'Note (optional)']],
-    ['bg', ['Първи ден', 'Последен ден', 'Цена в евро (по желание)', 'Бележка (по желание)']],
-  ])('says in the name of a field that it may stay empty: %s', async (language, names) => {
+    [
+      'en',
+      ['Insurer (optional)', 'Number of the policy (optional)', 'First day', 'Price in euro (optional)'],
+      ['Last day', 'To pay until', 'Note (optional)'],
+    ],
+    [
+      'bg',
+      ['Застраховател (по желание)', 'Номер на полицата (по желание)', 'Първи ден', 'Цена в евро (по желание)'],
+      ['Последен ден', 'За плащане до', 'Бележка (по желание)'],
+    ],
+  ])('says in the name of a field that it may stay empty: %s', async (language, names, behind) => {
     const { page } = await show(undefined, language);
-    expect([...page.querySelectorAll('mat-label')].map((label) => label.textContent.trim())).toEqual(names);
+    expect([...page.querySelectorAll('mat-label')].map((label) => label.textContent.trim())).toEqual([
+      ...names,
+      ...behind,
+    ]);
   });
 
   it('ignores a day in the address that does not exist', async () => {
-    const { page, values } = await show({ kind: 'TAX', from: '2027-02-30' });
-    expect(page.querySelector('h1')?.textContent).toBe('Add a tax');
+    const { page, values } = await show({ kind: 'INSURANCE', from: '2027-02-30' });
+    expect(page.querySelector('h1')?.textContent).toBe('Add an insurance');
     expect(values()).toEqual(['2026-12-31', '2027-12-30', '', '']);
   });
 
@@ -99,13 +116,15 @@ describe('NewPaperPage', () => {
   });
 
   it('the last day follows the first one until the person changes it', async () => {
-    const { first, last, type } = await show();
+    const { fixture, first, last, type } = await show();
     type(first, '2027-02-01');
+    await settled(fixture);
     expect(last.value).toBe('2028-01-31');
     type(first, '0002-02-01'); // in the middle of typing the year
     expect(last.value).toBe('2028-01-31');
     type(last, '2027-02-07');
     type(first, '2027-02-03');
+    await settled(fixture);
     expect(last.value).toBe('2027-02-07');
   });
 
@@ -156,6 +175,7 @@ describe('NewPaperPage', () => {
       validUntil: '2028-03-31',
       priceCents: 25050,
       note: 'Paid in\ntwo parts',
+      insurance: { payments: [{ dueOn: '2027-04-01', paid: false }] },
     });
     expect(navigate).toHaveBeenCalledWith(['/cars', car().carId], { replaceUrl: true, info: { paper: 'paperAdded' } });
   });
@@ -180,7 +200,7 @@ describe('NewPaperPage', () => {
     ['IDEMPOTENCY_KEY_REUSED', 'en', 'This was already sent with other details.'],
   ])('says in words why it was refused, and keeps what was typed: %s %s', async (code, language, text) => {
     server(json({ code }, 409));
-    const { page, note, type, send } = await show({ kind: 'TAX' }, language);
+    const { page, note, type, send } = await show(undefined, language);
     type(note, 'At the post office');
     await send();
     expect(page.querySelector('[role=alert]')?.textContent).toContain(text);

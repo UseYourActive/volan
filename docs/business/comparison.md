@@ -17,7 +17,7 @@ Read from the apps' own pages and store entries on 2026-12-31. The apps were not
 | Feature | Volan | CarApp.bg | CarDiary | Carreta | Drivvo | Waze | Google Maps | Traccar | Tesla | Rivian | myAudi |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Dates of insurance, inspection, vignette | **today** | yes | yes | yes | partly | | | | | | |
-| Reminder before they end | in work | yes | yes | yes | yes | | | | | | |
+| Reminder before they end | **today**, in the browser | yes | yes | yes | yes | | | | | | |
 | Check with the official registers | later | yes | yes | yes | | | | | | | |
 | Traffic fines | later | | | yes | | | | | | | |
 | Fuel and consumption | **today** | yes | yes | | yes | | | | | | |

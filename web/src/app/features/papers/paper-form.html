@@ -23,8 +23,20 @@
       (discarded)="discarded.emit()"
     />
   }
-  @default {
-    <app-plain-form
+  @case ('INSURANCE') {
+    <app-insurance-form
+      [carId]="carId()"
+      [paper]="paper()"
+      [draft]="draft()"
+      [button]="button()"
+      [working]="working()"
+      [problem]="problem()"
+      (send)="send.emit($event)"
+      (discarded)="discarded.emit()"
+    />
+  }
+  @case ('TAX') {
+    <app-tax-form
       [carId]="carId()"
       [paper]="paper()"
       [draft]="draft()"

@@ -2,7 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { of } from 'rxjs';
-import { car, json, nothing, paper, server, settled, surroundings } from '../../../testing/server';
+import { besides } from '../../../testing/paper-pages';
+import { car, json, nothing, paper, server as answers, settled, surroundings } from '../../../testing/server';
 import type { Paper } from '../../core/api/api';
 import { SignIn } from '../../core/sign-in/sign-in';
 import { Language } from '../../core/texts/language';
@@ -11,6 +12,9 @@ import EditPaperPage from './edit-paper-page';
 const OTHER = '6f0d6c1e-1111-4222-8333-444455556666';
 const list = (...papers: Paper[]) => json({ papers });
 const ONE = `/garage/v1/cars/${car().carId}/papers/${paper().paperId}`;
+
+/** These answer what is read and saved, and not what the form asks by itself. */
+const server = (...all: Parameters<typeof answers>) => besides(answers(...all));
 
 describe('EditPaperPage', () => {
   const show = async ({ carId = car().carId, language = 'en', answered = true } = {}) => {
@@ -24,12 +28,17 @@ describe('EditPaperPage', () => {
     fixture.autoDetectChanges();
     if (answered) await settled(fixture);
     const page = fixture.nativeElement as HTMLElement;
-    const values = () => [...page.querySelectorAll<HTMLInputElement>('input, textarea')].map((field) => field.value);
-    const type = (at: number, text: string) => {
-      const field = page.querySelectorAll<HTMLInputElement>('input, textarea')[at];
-      if (!field) throw new Error('the field is missing');
-      field.value = text;
-      field.dispatchEvent(new Event('input'));
+    if (answered) page.querySelector<HTMLElement>('details:not([open]) summary')?.click(); // jsdom opens it as a browser does
+    if (answered) await settled(fixture);
+    const NAMES = ['validFrom', 'validUntil', 'price', 'note'];
+    const field = (name = '') => page.querySelector<HTMLInputElement>(`[name=${name}]`);
+    const values = () => NAMES.map((name) => field(name)?.value);
+    const type = async (at: number, text: string) => {
+      const found = field(NAMES[at]);
+      if (!found) throw new Error('the field is missing');
+      found.value = text;
+      found.dispatchEvent(new Event('input', { bubbles: true }));
+      await settled(fixture);
     };
     const save = async () => {
       page.querySelector('form')?.dispatchEvent(new Event('submit'));
@@ -54,7 +63,7 @@ describe('EditPaperPage', () => {
     const { page, navigate, values, type, save } = await show();
     expect(page.querySelector('h1')?.textContent).toBe('Change the insurance');
     expect(values()).toEqual(['2026-04-01', '2027-03-31', '250.00', 'Paid in two parts']);
-    type(2, '');
+    await type(2, '');
     await save();
     expect(asked[1]?.method).toBe('PUT');
     expect(new URL(asked[1]?.url ?? '').pathname).toBe(ONE);
@@ -77,11 +86,11 @@ describe('EditPaperPage', () => {
     expect(await asked[1]?.json()).toMatchObject({ kind: 'TAX', tax });
   });
 
-  it('nothing moves by itself, and no draft is kept', async () => {
-    server(list(paper()), json({ code: 'NOT_SIGNED_IN' }, 401));
+  it('a last day that was typed does not move, and no draft is kept', async () => {
+    server(list(paper({ validUntil: '2026-09-30' })), json({ code: 'NOT_SIGNED_IN' }, 401));
     const { values, type, save } = await show();
-    type(0, '2026-05-01');
-    expect(values().slice(0, 2)).toEqual(['2026-05-01', '2027-03-31']);
+    await type(0, '2026-05-01');
+    expect(values().slice(0, 2)).toEqual(['2026-05-01', '2026-09-30']);
     await save();
     expect(sessionStorage).toHaveLength(0);
   });
@@ -133,7 +142,7 @@ describe('EditPaperPage', () => {
   it('a refusal is shown, keeps what was typed and can be repeated', async () => {
     server(list(paper()), json({ code: 'CAR_ARCHIVED' }, 409), json({ code: 'PAPER_NOT_FOUND' }, 404));
     const { page, values, type, save, press, says, button } = await show();
-    type(3, 'Paid at once');
+    await type(3, 'Paid at once');
     await save();
     expect(page.querySelector('[role=alert]')?.textContent).toContain('This car is archived.');
     says(true);

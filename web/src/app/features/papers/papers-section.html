@@ -25,6 +25,15 @@
               @if (paper.more) {
                 <p class="note">{{ paper.more }}</p>
               }
+              @if (paper.parts) {
+                <app-paper-parts
+                  [paper]="paper"
+                  [now]="now()"
+                  [archived]="archived()"
+                  [ticked]="paper.ticked"
+                  [mark]="mark"
+                />
+              }
             </div>
             @if (!archived()) {
               <a matButton="outlined" [routerLink]="['/cars', carId(), 'papers', 'new']" [queryParams]="paper.next">
@@ -72,6 +81,15 @@
                       }
                       @if (paper.more) {
                         <p class="note">{{ paper.more }}</p>
+                      }
+                      @if (paper.parts) {
+                        <app-paper-parts
+                          [paper]="paper"
+                          [now]="now()"
+                          [archived]="archived()"
+                          [ticked]="paper.ticked"
+                          [mark]="mark"
+                        />
                       }
                     </td>
                     <td class="number">{{ paper.price }}</td>
