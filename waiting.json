@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:21:03.750Z",
+  "at": "2027-01-01T10:21:45.301Z",
   "limit": null,
   "tickets": [
     {
@@ -648,23 +648,13 @@
     },
     {
       "repo": "volan",
-      "issue": 545,
-      "title": "The contracts check tries again when Docker Hub does not answer",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2027-01-01T10:18:23.732Z"
-    },
-    {
-      "repo": "volan",
       "issue": 549,
       "title": "The checks that need Docker wait out a short outage of the registry, and none passes without Docker",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to start",
+      "kind": "running",
+      "reason": "running: platform-engineer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2027-01-01T10:21:03.750Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
+      "since": "2027-01-01T10:21:45.301Z"
     }
   ]
 }
