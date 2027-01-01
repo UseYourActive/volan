@@ -32,9 +32,6 @@ updates: # an update we refuse goes into "ignore" here and, with its reason, int
       maven-small: { update-types: [minor, patch] }
       maven-large: { group-by: dependency-name, update-types: [major] } # one pull request for all folders, not one for each
     ignore:
-      # From 1.10 on its authors ask that agents do not use it, and agents build this repository.
-      - dependency-name: 'net.jqwik:jqwik'
-        versions: ['>=1.10']
       # jOOQ must be the version quarkus-jooq was built with, quarkus-jooq 2.2.0 is paired with jOOQ 3.20.3, and this holds for patches of 3.20 too.
       - dependency-name: 'org.jooq:*'
         versions: ['>=3.20.4']
