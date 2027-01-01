@@ -57,7 +57,7 @@ Read from the apps' own pages and store entries on 2026-12-31. The apps were not
 | Route over friends, best order | later | | | | | | | | | | |
 | Share where you are | later | | | | | yes\* | yes | partly | | | |
 | Split the cost of a drive | later | | | | | | | | | | |
-| One car, several people | later | | paid | | paid | | | | | | yes |
+| One car, several people | in work | | paid | | paid | | | | | | yes |
 
 ### The car itself
 

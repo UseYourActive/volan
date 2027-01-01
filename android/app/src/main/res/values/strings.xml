@@ -41,6 +41,11 @@
     <string name="problem_photo_not_found">This car has no photo.</string>
     <string name="problem_file_kind_not_allowed">Only whole JPEG and PNG photos can be kept, and with papers, fills and expenses also PDF files.</string>
     <string name="problem_too_many_attachments">There are already 5 files here. Delete one to add another.</string>
+    <string name="problem_already_shared">You have this car already. The link still works for somebody else.</string>
+    <string name="problem_car_is_yours">This car is yours. Send the link to the person who should get it.</string>
+    <string name="problem_share_code_not_found">This link does not work, or not any more. Ask the owner of the car for a new one.</string>
+    <string name="problem_share_not_found">This car is no longer shared this way.</string>
+    <string name="problem_too_many_shares">This car is already shared 10 times, counting links that nobody has used yet. End one to share it again.</string>
     <string name="problem_make_not_found">This make is not in the list.</string>
     <string name="problem_make_not_in_list">This make is not in the list. Write one from the list, or leave make and model empty.</string>
     <string name="problem_model_not_of_make">This model is not in the list of its make. Write one from the list, or leave the model empty.</string>
