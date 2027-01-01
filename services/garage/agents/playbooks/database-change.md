@@ -27,7 +27,7 @@ mvn -B -ntp verify -pl app -am                                # generates the cl
 
 - The same version in two pull requests. Both are green alone, and `main` is red after the second.
 - A word that PostgreSQL uses itself as a name: `user`, `order`, `key`.
-- A script "failed with lock timeout": it waited 5 seconds for a table that somebody held, and gave up so that nobody waits behind it. Nothing was changed, and the job tries again by itself. A statement of more than 5 minutes is stopped too. Both limits stand in `db-migration/callbacks/afterConnect.sql`; make the script smaller, not the limit larger.
+- A script "failed with lock timeout": it waited 5 seconds for a table that somebody held, and gave up so that nobody waits behind it. A script in a transaction, which is the usual case, changed nothing, and the job tries again by itself, up to twice; for one with `CONCURRENTLY` see the next point. A statement of more than 5 minutes is stopped too, but the time of several statements adds up while the table stays locked. Both limits stand in `db-migration/callbacks/afterConnect.sql`; make the script smaller, not the limit larger.
 - `CREATE INDEX CONCURRENTLY` that gave up leaves an index that is not valid and a failed entry in `flyway_schema_history`, so every further run is refused. The owner of the database first runs `DROP INDEX CONCURRENTLY` for it, then `flyway repair`, then the job again. It waits for every open transaction, so it goes out when few people use the service.
 - Data written by one test and read by another. The order of the tests then decides.
 

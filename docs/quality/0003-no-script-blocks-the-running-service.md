@@ -3,7 +3,7 @@ status: accepted
 date: 2026-12-31
 characteristic: reliability
 ---
-# No database script holds up the running service for more than 5 seconds
+# No database script waits more than 5 seconds for a table
 
 ## Scenario
 
@@ -13,8 +13,8 @@ characteristic: reliability
 | What happens | The script needs a table that somebody uses at this moment |
 | Which part is meant | The scripts in `db-migration/` of every service |
 | Under which conditions | The old version of the service runs and is used |
-| What the system does | The script gives up, and the questions that waited behind it are answered. A script that would hold a table for long does not reach `main` |
-| Measure | Waits at most 5 seconds for a table (`lock_timeout`); no statement runs longer than 5 minutes (`statement_timeout`) |
+| What the system does | The script gives up, and the questions that waited behind it are answered. A script with a statement that is known to hold a table for long does not reach `main` |
+| Measure | Waits at most 5 seconds each time it needs a table (`lock_timeout`); no single statement runs longer than 5 minutes (`statement_timeout`) |
 
 ## Why this number
 
@@ -34,7 +34,7 @@ Every rule that squawk has on by default, 48 of 52. `tools/checks/migrations.tes
 | --- | --- | --- |
 | Holds a table for long | an index without `CONCURRENTLY`, also dropping and rebuilding it; `CHECK`, foreign key, `UNIQUE` or primary key in one step; `SET NOT NULL`; another type for a column; a default that is computed for each row; `VACUUM FULL`; detaching a partition | Reading or writing waits until the whole table was read or written again |
 | Breaks the version that still runs | dropping or renaming a table, a column, a view or anything else; dropping a default, a constraint or `NOT NULL`; another schema; `TRUNCATE … CASCADE`; a required column without a default | During a deploy the old version still uses it |
-| Cannot be repeated or ends half done | a transaction of its own; `CONCURRENTLY` beside other statements; a statement outside a transaction that fails the second time | Flyway puts each script into a transaction |
+| Cannot be repeated or ends half done | a transaction of its own; `CONCURRENTLY` beside other statements; a statement outside a transaction that fails the second time | Flyway puts each script into a transaction, except one with `CONCURRENTLY` |
 | Hard to repair later | `CHAR`, `SERIAL`, `SMALLINT`, a time without its zone, names that are too long, a column set twice, domains with a constraint, a new value of an enum without its place | A type is cheap to choose and expensive to change |
 
 Off, in `tools/checks/squawk.toml`:
@@ -47,7 +47,9 @@ Off, in `tools/checks/squawk.toml`:
 
 **An exception** stands in the line above its statement and names the rule and the reason: `-- squawk-ignore ban-drop-table -- <reason>`. The check refuses one without a reason and one for a whole script.
 
-**What it does not see:** statements inside `DO $$ … $$` or a function, how large a table is, and a script that holds a table for long after it got it. For these the review looks, and the limit of 5 minutes holds.
+**What it does not see:** statements inside `DO $$ … $$` or a function, how large a table is, a script that holds a table for long after it got it, and a script that changes the limits for itself with `SET`. For these the review looks.
+
+**What the limits do not stop:** the 5 minutes hold for each statement, not for the script. In a transaction a table stays locked until the last statement has ended, so the time of several statements adds up, and a script can hold a table for longer than 5 minutes. So a script that changes a table in use does only that, and slow work, such as filling a column, gets a script of its own.
 
 ## Result
 
@@ -58,4 +60,8 @@ Off, in `tools/checks/squawk.toml`:
 
 ## When it is missed
 
-A script that gave up changed nothing and is tried again by the job. When it gives up every time, find who holds the table so long, or cut the script into smaller ones; the limit stays. The steps are in the [playbook](../../services/garage/agents/playbooks/database-change.md) of the service.
+A script that gave up in its transaction, which is the usual case, changed nothing, and the job tries it again, up to twice.
+
+A script with `CONCURRENTLY` runs without a transaction, and trying again does not help. An index that gave up while it was built stays behind and is not valid, and Flyway notes the script as failed and refuses every further run. Somebody has to remove the index and run `flyway repair` first.
+
+When it gives up every time, find who holds the table so long, or cut the script into smaller ones; the limit stays. The steps for both cases are in the [playbook](../../services/garage/agents/playbooks/database-change.md) of the service.
