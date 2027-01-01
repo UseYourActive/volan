@@ -126,9 +126,9 @@ test('a car is saved with the keys and names of the lists', () => {
     const { status, body: { carId, createdAt, ...car } } = call('POST', 'cars', { name: 'Old van', ...said });
     assert.equal(status, 201);
     assert.ok(createdAt);
-    assert.deepEqual(car, { name: 'Old van', ...octavia });
+    assert.deepEqual(car, { name: 'Old van', ...octavia, access: 'OWNER' });
     const { body: { carId: same, createdAt: then, ...emptied } } = call('PUT', `cars/${carId}`, { name: 'Old van' });
-    assert.deepEqual([same, then, emptied], [carId, createdAt, { name: 'Old van' }]);
+    assert.deepEqual([same, then, emptied], [carId, createdAt, { name: 'Old van', access: 'OWNER' }]);
   }
 });
 
