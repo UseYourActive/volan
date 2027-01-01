@@ -30,11 +30,11 @@ export function exceptionProblems(exceptions, guide, rules = RULES) {
 /** The addresses of the application, in the order in which the router tries them. */
 export const routesOf = (source) => [...source.matchAll(/\bpath: '([^']*)'(?![^}]*\bredirectTo\b)/g)].map((m) => m[1]);
 
-/** The common pages, and those that every feature names in its own file. */
+/** The pages that every feature names in its own file, then the common ones: the first that fits an address counts, and "**" fits all. */
 export function routeSources(folder) {
   const features = join(folder, 'src/app/features');
   const files = readdirSync(features).map((name) => join(features, name, `${name}.routes.ts`)).filter((file) => existsSync(file));
-  return [join(folder, 'src/app/app.routes.ts'), ...files].map((file) => readFileSync(file, 'utf8')).join('\n');
+  return [...files, join(folder, 'src/app/app.routes.ts')].map((file) => readFileSync(file, 'utf8')).join('\n');
 }
 
 /** A page without a picture is a page nobody measured. */

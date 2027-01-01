@@ -86,6 +86,13 @@ test('the routes are read from the application, without those that only lead on'
   assert.deepEqual(routesOf("{ path: '', pathMatch: 'full', redirectTo: 'cars' }, { path: 'cars', title: 'Cars' }"), ['cars']);
 });
 
+test('no address of a feature is counted as another page', () => {
+  const routes = routesOf(routeSources(fileURLToPath(new URL('../../', import.meta.url))));
+  const fits = (route) => new RegExp(`^${route === '**' ? '.*' : route.replace(/:\w+/g, '[^/]+')}$`);
+  for (const route of routes.filter((r) => r !== '**')) assert.equal(routes.find((r) => fits(r).test(route.replace(/:\w+/g, '7'))), route);
+  assert.equal(routes.at(-1), '**');
+});
+
 test('the summary shows hints, only counts rules that are off, and no finding can break its table', () => {
   const views = [view([finding('bounce-easing'), finding('straggler')])];
   const text = summary(views, judge(views, []), []);
