@@ -95,7 +95,7 @@ export abstract class PartsForm extends ProposingForm {
   });
 
   /** The first values of the parts of this paper. */
-  protected partsOf(payments: readonly Payment[] = [], possible: readonly string[]) {
+  protected partsOf(payments: readonly Payment[] = [], possible: readonly string[]): Partial<Values> {
     this.stored = payments;
     const parts = String(payments.length);
     const known = possible.includes(parts);
@@ -103,8 +103,12 @@ export abstract class PartsForm extends ProposingForm {
     if (!known) return { parts: this.draft() ? '1' : '' };
     return {
       parts,
-      ...Object.fromEntries(payments.map(({ dueOn }, at) => [PARTS[at], dueOn])),
-      ...Object.fromEntries(payments.map(({ paid }, at) => [PAID[at], paid])),
+      ...(Object.fromEntries(
+        payments.flatMap(({ dueOn, paid }, at) => [
+          [PARTS[at], dueOn],
+          [PAID[at], paid],
+        ]),
+      ) as Partial<Values>),
     };
   }
 
