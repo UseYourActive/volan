@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:40:02.405Z",
+  "at": "2027-01-01T10:44:38.287Z",
   "limit": null,
   "tickets": [
     {
@@ -593,10 +593,10 @@
       "issue": 444,
       "title": "The speed of our pages is measured in every pull request of the client",
       "kind": "pr",
-      "reason": "PR #459 waits for its checks",
+      "reason": "PR #459 is approved and waits to be merged; no ticket waits for its files",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,459,null,null,null,null,null]",
-      "since": "2027-01-01T10:32:15.196Z"
+      "state": "[\"pr\",\"approved\",null,459,null,null,null,null,null]",
+      "since": "2027-01-01T10:44:38.287Z"
     },
     {
       "repo": "volan",
@@ -729,6 +729,66 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[73,564],null,null,null]",
       "since": "2027-01-01T10:38:20.050Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 566,
+      "title": "Four usual times for reminders, which each person switches on and off, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #47",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[47],null,null,null]",
+      "since": "2027-01-01T10:44:38.287Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 567,
+      "title": "Other reminder times for one paper, and days of one's own, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #566, #562",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[566,562],null,null,null]",
+      "since": "2027-01-01T10:44:38.287Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 568,
+      "title": "Settings in the web client: when Volan reminds",
+      "kind": "waits-for",
+      "reason": "waits for ticket #566, #47",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[566,47],null,null,null]",
+      "since": "2027-01-01T10:44:38.287Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 569,
+      "title": "Reminder times and own days of a paper, with a calendar, in the web client",
+      "kind": "waits-for",
+      "reason": "waits for ticket #567, #568",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[567,568],null,null,null]",
+      "since": "2027-01-01T10:44:38.287Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 570,
+      "title": "Settings in the app: when Volan reminds",
+      "kind": "waits-for",
+      "reason": "waits for ticket #566, #568, #72",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[566,568,72],null,null,null]",
+      "since": "2027-01-01T10:44:38.287Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 571,
+      "title": "Reminder times and own days of a paper, with a calendar, in the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #567, #569, #570, #73",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[567,569,570,73],null,null,null]",
+      "since": "2027-01-01T10:44:38.287Z"
     }
   ]
 }
