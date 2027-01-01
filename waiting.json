@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T02:48:15.610Z",
+  "at": "2027-01-01T02:49:26.200Z",
   "limit": null,
   "tickets": [
     {
@@ -26,11 +26,13 @@
       "repo": "volan",
       "issue": 53,
       "title": "Page: what the car costs",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to solve a merge conflict",
-      "also": [],
-      "state": "[\"next\",null,null,485,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2027-01-01T02:48:15.610Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #485",
+      "also": [
+        "PR #485 is being changed"
+      ],
+      "state": "[\"running\",null,null,485,null,null,null,\"frontend-developer\",null]",
+      "since": "2027-01-01T02:49:26.200Z"
     },
     {
       "repo": "volan",
@@ -228,11 +230,13 @@
       "repo": "volan",
       "issue": 286,
       "title": "The service saves only makes and models of the list",
-      "kind": "next",
-      "reason": "next: backend-developer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,487,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2027-01-01T02:48:15.610Z"
+      "kind": "running",
+      "reason": "running: backend-developer on PR #487",
+      "also": [
+        "PR #487 is being changed"
+      ],
+      "state": "[\"running\",null,null,487,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T02:49:26.200Z"
     },
     {
       "repo": "volan",
@@ -249,12 +253,12 @@
       "issue": 292,
       "title": "An insurance and a tax know their parts and which of them are paid",
       "kind": "running",
-      "reason": "running: ui-tester on PR #488",
+      "reason": "running: code-reviewer on PR #488",
       "also": [
         "PR #488 is being changed"
       ],
-      "state": "[\"running\",null,null,488,null,null,null,\"ui-tester\",null]",
-      "since": "2027-01-01T02:45:11.938Z"
+      "state": "[\"running\",null,null,488,null,null,null,\"code-reviewer\",null]",
+      "since": "2027-01-01T02:49:26.200Z"
     },
     {
       "repo": "volan",
@@ -502,11 +506,13 @@
       "repo": "volan",
       "issue": 350,
       "title": "The service knows the parking zones of Sofia and Varna and the text of the message",
-      "kind": "next",
-      "reason": "next: backend-developer starts to solve a merge conflict",
-      "also": [],
-      "state": "[\"next\",null,null,453,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2027-01-01T02:48:15.610Z"
+      "kind": "running",
+      "reason": "running: backend-developer on PR #453",
+      "also": [
+        "PR #453 is being changed"
+      ],
+      "state": "[\"running\",null,null,453,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T02:49:26.200Z"
     },
     {
       "repo": "volan",
@@ -809,6 +815,16 @@
       "also": [],
       "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
       "since": "2027-01-01T02:41:56.911Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 499,
+      "title": "The update to blueprint 0.14.0 fails its checks",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T02:49:26.200Z"
     }
   ]
 }
