@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T11:01:50.820Z",
+  "at": "2027-01-01T11:02:42.165Z",
   "limit": null,
   "tickets": [
     {
@@ -894,11 +894,11 @@
       "repo": "volan",
       "issue": 588,
       "title": "Volan tells people through a service of its own, made from the owner's Notification-Microservice",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T10:54:55.896Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2027-01-01T11:02:42.165Z"
     },
     {
       "repo": "volan",
@@ -914,11 +914,11 @@
       "repo": "volan",
       "issue": 590,
       "title": "Each person switches the messages on their phones on and off, in the service",
-      "kind": "next",
-      "reason": "next: architect starts for its plan",
+      "kind": "running",
+      "reason": "running: architect",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"architect\",\"run\"]",
-      "since": "2027-01-01T11:01:50.820Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"architect\",null]",
+      "since": "2027-01-01T11:02:42.165Z"
     },
     {
       "repo": "volan",
@@ -994,11 +994,11 @@
       "repo": "volan",
       "issue": 599,
       "title": "Compare the ways to send an SMS, free and paid",
-      "kind": "next",
-      "reason": "next: architect starts to start",
+      "kind": "running",
+      "reason": "running: architect",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"architect\",\"run\"]",
-      "since": "2027-01-01T11:01:50.820Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"architect\",null]",
+      "since": "2027-01-01T11:02:42.165Z"
     },
     {
       "repo": "volan",
