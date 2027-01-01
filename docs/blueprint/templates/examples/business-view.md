@@ -3,11 +3,11 @@ checked: 2026-04-20
 ---
 # The business view of the shop
 
-Look again when 500 people have ordered twice, or when a rival delivers on the same day.
+Look again when 1,000 people have ordered twice, or when a rival delivers on the same day.
 
 ## The result
 
-**Everybody sells tea; nobody makes the second order easy.**
+**Everybody sells tea; only Shop B lists an easy second order, and ours is still in work.**
 
 1. "Order again" with one tap, before anything new
 2. Tell people when their tea is probably used up
@@ -43,7 +43,7 @@ Empty means that the pages we read do not mention it, not that it is missing.
 | --- | --- |
 | Shop A lists no way to order again | Shop B already has a subscription |
 
-- **Attack:** order again, where Shop A has nothing
+- **Attack:** order again, where Shop A lists nothing
 - **Defend:** a reminder instead of a subscription, because nobody has to cancel a reminder
 
 ## What it costs and what it earns

@@ -44,6 +44,6 @@
 <bpmndi:BPMNEdge id="F_r_f_a_di" bpmnElement="F_r_f"><di:waypoint x="797" y="145"/><di:waypoint x="823" y="145"/><di:waypoint x="823" y="255"/><di:waypoint x="843" y="255"/></bpmndi:BPMNEdge>
 <bpmndi:BPMNEdge id="F_f_b_a_di" bpmnElement="F_f_b"><di:waypoint x="947" y="255"/><di:waypoint x="973" y="255"/><di:waypoint x="973" y="365"/><di:waypoint x="993" y="365"/></bpmndi:BPMNEdge>
 <bpmndi:BPMNEdge id="F_b_m_a_di" bpmnElement="F_b_m"><di:waypoint x="1097" y="365"/><di:waypoint x="1123" y="365"/><di:waypoint x="1123" y="255"/><di:waypoint x="1143" y="255"/></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="F_m_e_a_di" bpmnElement="F_m_e"><di:waypoint x="1247" y="255"/><di:waypoint x="1307" y="255"/><di:waypoint x="1307" y="145"/><di:waypoint x="1327" y="145"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F_m_e_a_di" bpmnElement="F_m_e"><di:waypoint x="1247" y="255"/><di:waypoint x="1277" y="255"/><di:waypoint x="1277" y="145"/><di:waypoint x="1327" y="145"/></bpmndi:BPMNEdge>
 </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
 </bpmn:definitions>

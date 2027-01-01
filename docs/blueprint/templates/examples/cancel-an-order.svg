@@ -20,7 +20,7 @@
 <polyline points="797,145 823,145 823,255 843,255" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#end)"/>
 <polyline points="947,255 973,255 973,365 993,365" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#end)"/>
 <polyline points="1097,365 1123,365 1123,255 1143,255" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#end)"/>
-<polyline points="1247,255 1307,255 1307,145 1327,145" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#end)"/>
+<polyline points="1247,255 1277,255 1277,145 1327,145" fill="none" stroke="#22242a" stroke-width="1.6" marker-end="url(#end)"/>
 <circle cx="295" cy="145" r="18" fill="#ffffff" stroke="#22242a" stroke-width="1.8"/>
 <text x="295" y="179" text-anchor="middle">Changed their</text>
 <text x="295" y="194" text-anchor="middle">mind</text>
