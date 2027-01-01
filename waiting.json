@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:54:55.896Z",
+  "at": "2027-01-01T10:55:52.938Z",
   "limit": null,
   "tickets": [
     {
@@ -670,21 +670,11 @@
       "repo": "volan",
       "issue": 556,
       "title": "Reminders by e-mail and SMS",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T10:54:55.896Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 560,
-      "title": "Volan reminds of oil, filters and what else has to be changed",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2027-01-01T10:47:24.216Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2027-01-01T10:55:52.938Z"
     },
     {
       "repo": "volan",
