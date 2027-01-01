@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
+import { answerWith, PAPERS } from './deadlines';
 import { cutOff, looksRight, openAccount, ROOM, signIn, standsStill, tabTo, test } from './pages';
 
 /** Steps that also reach what stands behind a whole list. */
@@ -83,6 +84,24 @@ test('"Sign out" shows the whole ring, also in the panel of a phone', async ({ p
   await expect(page.getByText('There is no car in your list.')).toBeVisible();
   await openAccount(page);
   await showsTheRing(page, page.getByRole('button', { name: 'Sign out' }));
+  await looksRight(page);
+});
+
+test('the first link of both tables of "What ends next" shows the whole ring', async ({ page }) => {
+  test.slow(); // looks at two links, light and dark
+  await answerWith(page, PAPERS.ended);
+  await signIn(page, 'Sam', '');
+  for (const head of ['Paper', 'Name']) {
+    const column = page.getByRole('columnheader', { name: head, exact: true });
+    const table = page.getByRole('table').filter({ has: column });
+    await showsTheRing(page, table.getByRole('link').first());
+    // The head stands in one line with what is below it
+    const starts = await table
+      .locator('th:first-child, td:first-child')
+      .evaluateAll((all) => all.map((cell) => getComputedStyle(cell).paddingInlineStart));
+    expect(starts.length, head).toBeGreaterThan(1);
+    expect(new Set(starts).size, `${head}: ${starts.join(', ')}`).toBe(1);
+  }
   await looksRight(page);
 });
 
