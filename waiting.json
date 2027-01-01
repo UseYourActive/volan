@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T05:44:10.795Z",
+  "at": "2027-01-01T05:44:56.359Z",
   "limit": null,
   "tickets": [
     {
@@ -230,11 +230,13 @@
       "repo": "volan",
       "issue": 294,
       "title": "Forms of their own for vignette and inspection",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,489,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T05:44:10.795Z"
+      "kind": "running",
+      "reason": "running: designer on PR #489",
+      "also": [
+        "PR #489 is being changed"
+      ],
+      "state": "[\"running\",null,null,489,null,null,null,\"designer\",null]",
+      "since": "2027-01-01T05:44:56.359Z"
     },
     {
       "repo": "volan",
@@ -401,10 +403,10 @@
       "issue": 339,
       "title": "See the imports of a car and take one back, in the service",
       "kind": "same-file",
-      "reason": "same file as PR #519: `services/garage/app`",
+      "reason": "same file as PR #523: `services/garage/app`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app\",519,null,null,null,null,null]",
-      "since": "2027-01-01T05:21:51.851Z"
+      "state": "[\"same-file\",null,\"services/garage/app\",523,null,null,null,null,null]",
+      "since": "2027-01-01T05:44:56.359Z"
     },
     {
       "repo": "volan",
@@ -500,11 +502,11 @@
       "repo": "volan",
       "issue": 354,
       "title": "Parking zones of Burgas and Plovdiv, from sources of the cities",
-      "kind": "running",
-      "reason": "running: backend-developer",
+      "kind": "pr",
+      "reason": "PR #523 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T05:32:31.610Z"
+      "state": "[\"pr\",\"checks\",null,523,null,null,null,null,null]",
+      "since": "2027-01-01T05:44:56.359Z"
     },
     {
       "repo": "volan",
@@ -683,10 +685,10 @@
       "issue": 454,
       "title": "An index that gave up while it was built is cleared away and built again by the next run",
       "kind": "same-file",
-      "reason": "same file as PR #519: `services/garage/localdeployment/compose.yaml`",
+      "reason": "same file as PR #523: `services/garage/app/src/test/java/com/volan/garage`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/localdeployment/compose.yaml\",519,null,null,null,null,null]",
-      "since": "2027-01-01T05:21:51.851Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/test/java/com/volan/garage\",523,null,null,null,null,null]",
+      "since": "2027-01-01T05:44:56.359Z"
     },
     {
       "repo": "volan",
