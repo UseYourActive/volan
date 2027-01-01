@@ -50,12 +50,20 @@ public class QueueListeners {
     this.deadLetters = deadLetters;
   }
 
-  /** Call it when the service starts. */
+  /**
+   * Call it when the service starts.
+   *
+   * @throws IllegalStateException the events do not go through AWS, so nothing would ever arrive
+   */
   public void listen(
       final String name, final String queueUrl, final Consumer<EventEnvelope> handler) {
     if (!config.listen()) {
       LOG.infof("The queue %s is not read, listening is switched off", name);
       return;
+    }
+    if (config.way() != EventsConfig.Way.AWS) {
+      throw new IllegalStateException(
+          "The queue " + name + " can be read only with volan.events.way=aws (EVENTS_WAY)");
     }
     deadLetters.watch(name, queueUrl);
     threads.add(

@@ -19,6 +19,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { Language } from '../../core/texts/language';
 import { type Draft, DraftNote } from '../../shared/draft';
 import { Problem } from '../../shared/problem';
+import { SteadyPress } from '../../shared/steady-press';
 
 /**
  * What the forms of all kinds of papers share: the note about a draft, "More", the error, the button, and the way to the
@@ -28,7 +29,7 @@ import { Problem } from '../../shared/problem';
 @Component({
   // It is the form itself and not an element inside it
   selector: 'form[appPaperFrame]',
-  imports: [DraftNote, MatButtonModule, NgTemplateOutlet, Problem],
+  imports: [DraftNote, MatButtonModule, NgTemplateOutlet, Problem, SteadyPress],
   template: `
     @if (draft(); as draft) {
       <app-draft-note
@@ -53,7 +54,7 @@ import { Problem } from '../../shared/problem';
       <app-problem [error]="problem()" />
     }
     <div class="actions">
-      <button matButton="filled" type="submit" [disabled]="working() || waiting()" disabledInteractive>
+      <button appSteadyPress matButton="filled" type="submit" [disabled]="working() || waiting()" disabledInteractive>
         {{ waiting() ? t().paperForm.waiting : button() }}
       </button>
     </div>
@@ -75,6 +76,8 @@ export class PaperFrame implements OnInit {
   readonly problem = input<unknown>();
   /** The names of the fields behind "More". */
   readonly behind = input<readonly string[]>([]);
+  /** With a value in one of these, "More" is open from the beginning. Without them, with one in a field behind it. */
+  readonly opening = input<readonly string[]>();
   /** What has to be over before the fields are looked at, such as an answer that fills some of them. With false nothing is sent. */
   readonly ready = input<() => Promise<boolean>>(() => Promise.resolve(true));
   /** Every field is right. */
@@ -87,7 +90,7 @@ export class PaperFrame implements OnInit {
   protected readonly waiting = signal(false);
 
   ngOnInit(): void {
-    this.open.set(this.behind().some((name) => !!this.shown.control.get(name)?.value));
+    this.open.set((this.opening() ?? this.behind()).some((name) => !!this.shown.control.get(name)?.value));
   }
 
   protected empty(): void {

@@ -1,20 +1,21 @@
 import { ChangeDetectionStrategy, Component, computed, DOCUMENT, inject, resource, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
-import { answer, Api, type Deadline } from '../../core/api/api';
+import { answer, Api } from '../../core/api/api';
 import { Language } from '../../core/texts/language';
 import { todayInBulgaria } from '../../shared/day';
 import { Loading } from '../../shared/loading';
 import { Problem } from '../../shared/problem';
+import { Reminders } from './reminders';
+import { RemindersSection } from './reminders-section';
+import { SOON, wordsFor } from './words';
 
 const PAGE = 20;
-/** What ends in so many days, or has ended, stands out. */
-const SOON = 30;
 
-/** The start page: what ends next over all cars of the person, and which kinds of paper each car does not have. */
+/** The start page: the open reminders, what ends next over all cars of the person, and which kinds of paper each car does not have. */
 @Component({
   selector: 'app-deadlines-page',
-  imports: [Loading, MatButtonModule, Problem, RouterLink],
+  imports: [Loading, MatButtonModule, Problem, RemindersSection, RouterLink],
   templateUrl: './deadlines-page.html',
   styleUrl: './deadlines-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,6 +27,8 @@ export default class DeadlinesPage {
   private readonly document = inject(DOCUMENT);
   private readonly language = inject(Language);
   protected readonly t = this.language.texts;
+  /** Both are asked at the same time. What ends next waits for the reminders above it, or it would jump down below a finger. */
+  protected readonly waiting = inject(Reminders).isFirst;
 
   /** The service counts the days left, by the calendar in Bulgaria; so its answer is good for one day there. */
   private askedOn = '';
@@ -72,7 +75,7 @@ export default class DeadlinesPage {
         name: this.t().deadlines.of(this.t().paperKinds[paper.kind], paper.carName),
         urgent: paper.daysLeft <= SOON,
         payment: paper.reason === 'PAYMENT' ? this.t().deadlines.payment.due : '',
-        ends: this.wordsFor(paper),
+        ends: wordsFor(this.t(), paper),
         day: this.language.day(paper.dueOn),
       })),
   );
@@ -101,11 +104,5 @@ export default class DeadlinesPage {
   /** What is shown stays until the new answer is there. */
   protected askOnNewDay(): void {
     if (this.document.visibilityState === 'visible' && this.askedOn !== todayInBulgaria()) this.deadlines.reload();
-  }
-
-  private wordsFor({ daysLeft, reason }: Deadline): string {
-    const { ended, soon, later, payment } = this.t().deadlines;
-    if (daysLeft < 0) return reason === 'PAYMENT' ? payment.overdue(-daysLeft) : ended(-daysLeft);
-    return daysLeft <= SOON ? soon(daysLeft) : later(daysLeft);
   }
 }

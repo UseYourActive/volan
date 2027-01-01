@@ -13,7 +13,7 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { answer, Api, type PaperDetails } from '../../core/api/api';
 import { Language } from '../../core/texts/language';
-import { isDay, today, yearFrom } from '../../shared/day';
+import { isDay, today } from '../../shared/day';
 import { Draft } from '../../shared/draft';
 import type { Beginning } from './kind-form';
 import { PaperForm } from './paper-form';
@@ -96,9 +96,10 @@ export default class NewPaperPage {
     const [kind, from, sort, now] = [this.kind(), this.from(), this.sort(), today()];
     if (!isKind(kind)) return undefined;
     if (kind === 'INSPECTION') return { kind, validFrom: now };
+    // Also for a year that has passed: nobody is freed from its tax by that
+    if (kind === 'TAX') return { kind, tax: { year: Number((isDay(from) ? from : now).slice(0, 4)) } };
     const validFrom = isDay(from) && from > now ? from : now;
     if (kind === 'VIGNETTE') return { kind, validFrom, ...(isSort(sort) && { vignette: { sort } }) };
-    const validUntil = yearFrom(validFrom);
-    return { kind, validFrom, ...(isDay(validUntil) && { validUntil }) };
+    return { kind, validFrom };
   }
 }

@@ -6,7 +6,8 @@ CREATE TABLE t_outbox (
     occurred_at TIMESTAMPTZ NOT NULL,
     request_id  VARCHAR(64),
     payload     TEXT        NOT NULL,
-    sent_at     TIMESTAMPTZ
+    sent_at     TIMESTAMPTZ,
+    feed_number BIGINT UNIQUE
 );
 CREATE TABLE t_inbox (
     event_id   UUID PRIMARY KEY,

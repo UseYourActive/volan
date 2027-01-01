@@ -71,6 +71,8 @@ public class LocalAws implements QuarkusTestResourceLifecycleManager {
                   .endpoint(queueArn)
                   .attributes(Map.of("RawMessageDelivery", "true")));
       return Map.of(
+          "volan.events.way",
+          "aws",
           "volan.events.topic-arn",
           topicArn,
           "volan.events.region",

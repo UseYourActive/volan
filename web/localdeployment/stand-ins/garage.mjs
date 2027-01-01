@@ -1,4 +1,4 @@
-// Plays the cars, makes and models, fills, papers and their proposals, what ends next, expenses and costs of the service garage for the client: enough to work on pages without starting it. It follows the contract
+// Plays the cars, makes and models, fills, papers, their parts and proposals, insurers, what ends next, the reminders of it, expenses and costs of the service garage for the client: enough to work on pages without starting it. It follows the contract
 // api-management/used/garage-v1; whether the two really fit is tested with the real service (devtools, tools/local/cluster.mjs test).
 import { randomUUID } from 'node:crypto';
 import { details, NAMES, readCar } from './garage/cars.mjs';
@@ -9,7 +9,8 @@ import { expensesOf, someExpenses } from './garage/expenses.mjs';
 import { fillsOf, someFills } from './garage/fills.mjs';
 import { fromLists, makesOf } from './garage/makes.mjs';
 import { papersOf, somePapers } from './garage/papers.mjs';
-import { proposalOf } from './garage/proposals.mjs';
+import { insurersOf, proposalOf } from './garage/proposals.mjs';
+import { reminders } from './garage/reminders.mjs';
 
 /** What stands below /cars/{carId}/. Every feature has its own file in garage/. */
 const OF_CAR = { papers: papersOf, 'paper-proposal': proposalOf, fills: fillsOf, expenses: expensesOf, costs: costsOf };
@@ -23,20 +24,24 @@ export function garage() {
     expenses.push(...someExpenses());
   }
   const keys = new Map();
+  const remindersOf = reminders();
 
   function make(owner, said, createdAt = new Date().toISOString()) {
     return { owner, car: { carId: randomUUID(), ...said, createdAt, access: 'OWNER' }, papers: [], fills: [], expenses: [] };
   }
+
+  const inUseOf = (owner) => all.filter((c) => c.owner === owner && !c.car.archivedAt);
 
   /** @param {{ method: string, url: URL, headers: object, body: string }} call */
   return ({ method, url, headers, body }) => {
     let who;
     try { who = JSON.parse(Buffer.from(/^Bearer [^.]+\.([^.]+)\./.exec(headers.authorization)[1], 'base64url')); } catch { return problem(401, 'NOT_SIGNED_IN'); }
     if (!who.realm_access?.roles.includes('member')) return problem(403, 'NOT_ALLOWED');
-    const [, carId, part, id] = /^\/garage\/v1\/cars\/([^/]+)\/([^/]+)(?:\/([^/]+))?$/.exec(url.pathname) ?? [];
+    const [, carId, part, id, dueOn] = /^\/garage\/v1\/cars\/([^/]+)\/(papers)\/([^/]+)\/payments\/([^/]+)$/.exec(url.pathname)
+      ?? /^\/garage\/v1\/cars\/([^/]+)\/([^/]+)(?:\/([^/]+))?$/.exec(url.pathname) ?? [];
     if (Object.hasOwn(OF_CAR, part ?? '')) {
       const mine = all.find((c) => c.owner === who.sub && c.car.carId === carId);
-      return mine ? OF_CAR[part](mine, id, { method, url, headers, body }, keys) : problem(404, 'CAR_NOT_FOUND');
+      return mine ? OF_CAR[part](mine, id, { method, url, headers, body }, keys, dueOn) : problem(404, 'CAR_NOT_FOUND');
     }
     const archive = /^\/garage\/v1\/cars\/([^/]+)\/archive$/.exec(url.pathname);
     if (archive) {
@@ -62,8 +67,11 @@ export function garage() {
     }
     if (url.pathname === '/garage/v1/deadlines') {
       if (method !== 'GET') return problem(405, 'HTTP_405');
-      return ok(deadlinesOf(all.filter((c) => c.owner === who.sub && !c.car.archivedAt)));
+      return ok(deadlinesOf(inUseOf(who.sub)));
     }
+    const reminded = remindersOf(method, url.pathname, who.sub, inUseOf(who.sub));
+    if (reminded) return reminded;
+    if (url.pathname === '/garage/v1/insurers') return insurersOf(method);
     const makes = makesOf(method, url.pathname);
     if (makes) return makes;
     if (url.pathname !== '/garage/v1/cars') return problem(404, 'HTTP_404');
