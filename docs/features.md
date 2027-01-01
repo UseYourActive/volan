@@ -20,7 +20,7 @@ Everything on one page: what works today, what is being built, and what comes la
 | **Menu** | At the left of a wide window and at the bottom of a phone, in [the new look](design/README.md): the pages, the language and signing out |
 | **Everywhere** | English and Bulgarian, light and dark, phone and computer, and an icon on the home screen of a phone |
 
-**The Android app** can be [installed](how-to/install-the-app.md) from a release. From version 0.2.0 on it signs in with Google and shows [what ends next over all cars](use-cases/see-what-ends-next-in-the-app.md), the cars, and the page of each car, also without a connection: then it shows what it read last. Adding and changing something still needs the browser. The app of a release connects only to an address with `https`; for the Volan on your own computer, [use the test build](how-to/try-the-app-with-the-laptop.md).
+**The Android app** can be [installed](how-to/install-the-app.md) from a release. From version 0.2.0 on it signs in with Google and shows [what ends next over all cars](use-cases/see-what-ends-next-in-the-app.md), the cars, and the page of each car, also without a connection: then it shows what it read last. From the next release on it also shows [what a car costs](use-cases/see-what-the-car-costs-in-the-app.md). Adding and changing something still needs the browser. The app of a release connects only to an address with `https`; for the Volan on your own computer, [use the test build](how-to/try-the-app-with-the-laptop.md).
 
 ## Being built
 
@@ -30,7 +30,7 @@ Everything on one page: what works today, what is being built, and what comes la
 | Reminders before a paper ends or a part of it is due; the service makes them, the page and the phone follow | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | Photos and PDFs of papers and bills; the service can do it, the pages follow | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | Take over fuel and expenses from a spreadsheet, CarDiary or Drivvo; for fuel the service can do it, the page follows | [#99](https://github.com/UseYourActive/volan/issues/99) |
-| The rest in the Android app: adding and changing, papers, fuel and expenses of a car, and alerts on the phone | [#2](https://github.com/UseYourActive/volan/issues/2) |
+| The rest in the Android app: adding and changing, lists of the papers, fuel and expenses of a car, and alerts on the phone | [#2](https://github.com/UseYourActive/volan/issues/2) |
 | Parking by SMS with zone and plate filled in, first in Sofia, Varna and Burgas; the service can do it, the app follows | [#2](https://github.com/UseYourActive/volan/issues/2) |
 | **One car for several people:** the owner shares it with another member by a link, and decides whether they only look or also add entries. The service can make, change and end a sharing; it opens nothing to the other person yet, and the pages follow | [#357](https://github.com/UseYourActive/volan/issues/357) |
 | Deadlines in the calendar you already use | [#99](https://github.com/UseYourActive/volan/issues/99) |

@@ -20,3 +20,11 @@ class ApiProblem(
     val number: String? = null,
     val againHelps: Boolean = false,
 ) : Exception(listOfNotNull(code, number).joinToString(" "))
+
+/** The answer of a [call], or its [ApiProblem]. Everything else goes on, such as the end of a coroutine. */
+suspend fun <T> tried(call: suspend () -> T): Result<T> =
+    try {
+        Result.success(call())
+    } catch (e: ApiProblem) {
+        Result.failure(e)
+    }

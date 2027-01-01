@@ -9,6 +9,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import java.time.Instant
 import java.time.LocalDate
+import java.time.YearMonth
 import java.time.ZoneId
 
 @RunWith(RobolectricTestRunner::class)
@@ -63,6 +64,26 @@ class WordsTest {
         assertEquals(
             listOf("0,00 €", "12,50 €", "-5,00 €", "1234,50 €", "12 345,67 €"),
             AMOUNTS.map { app().money(it).replace('\u00A0', ' ') },
+        )
+    }
+
+    @Test
+    fun anAmountIsCutBeforeItsCents() {
+        phoneIn("en")
+        assertEquals("€1,234" to ".50", app().moneyInParts(123_450))
+        phoneIn("bg")
+        assertEquals("1234" to ",50 €", app().moneyInParts(123_450).let { (euros, cents) -> euros to cents.replace('\u00A0', ' ') })
+    }
+
+    @Test
+    fun aMonthItsLetterAndAWholeNumber() {
+        val march = YearMonth.of(2026, 3)
+        phoneIn("en")
+        assertEquals(listOf("March 2026", "M", "8,000"), listOf(app().month(march), app().monthLetter(march), app().wholeNumber(8000)))
+        phoneIn("bg")
+        assertEquals(
+            listOf("март 2026\u00A0г.", "М", "8000"),
+            listOf(app().month(march), app().monthLetter(march), app().wholeNumber(8000)),
         )
     }
 

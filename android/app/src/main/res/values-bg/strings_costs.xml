@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="month_pattern">LLLL yyyy\u00A0\'г.\'</string>
+    <string name="costs_title">Колко струва колата</string>
+    <string name="costs_times">Кой период се показва</string>
+    <string name="costs_months">Последните 12 месеца</string>
+    <string name="costs_this_year">Тази година</string>
+    <string name="costs_last_year">Миналата година</string>
+    <string name="costs_everything">Всичко</string>
+    <string name="costs_loading">Разходите се зареждат</string>
+    <string name="costs_in_months">за последните 12 месеца</string>
+    <string name="costs_in_year">за %1$s г.</string>
+    <string name="costs_in_all">общо</string>
+    <string name="costs_per_100_km">%1$s на 100 километра</string>
+    <string name="costs_over_km">За %1$s км</string>
+    <string name="costs_no_kilometres">За цената на 100 километра са нужни две различни показания на километража в този период. Запишете ги в браузъра при зареждане или разход.</string>
+    <string name="costs_no_kilometres_archived">Цената на 100 километра не е известна: в този период няма две различни показания на километража.</string>
+    <string name="costs_by_month">По месеци</string>
+    <string name="costs_by_kind">По вид</string>
+    <string name="costs_month_by_month">Месец по месец</string>
+    <string name="costs_most">Най-много: %1$s през %2$s</string>
+    <string name="costs_none">В този период няма платено. Изберете друг период или запишете зареждане или разход в браузъра.</string>
+    <string name="costs_none_at_all">Още няма платено. Запишете зареждане или разход в браузъра или добавете документ с цената му.</string>
+    <string name="costs_none_archived">Тази кола няма разходи в този период.</string>
+    <string name="costs_nothing_kept">Разходите за този период не можаха да бъдат прочетени, а на този телефон още няма запазени данни.</string>
+    <string name="cost_fuel">Гориво</string>
+    <string name="cost_maintenance">Обслужване</string>
+    <string name="cost_repair">Ремонт</string>
+    <string name="cost_tyres">Гуми</string>
+    <string name="cost_parking">Паркиране</string>
+    <string name="cost_toll">Пътна такса</string>
+    <string name="cost_wash">Автомивка</string>
+    <string name="cost_fine">Глоба</string>
+    <string name="cost_other">Друго</string>
+    <string name="cost_unknown">Други разходи</string>
+</resources>

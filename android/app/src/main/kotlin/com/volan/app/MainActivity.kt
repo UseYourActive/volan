@@ -24,7 +24,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val step by signIn.step.collectAsState()
             LaunchedEffect(signIn) { for (page in signIn.toOpen) browser.launch(page) }
-            AppTheme { SignInPages(step, signIn) { GaragePages(it, app.garage, app.days, signIn::signOut) } }
+            AppTheme { SignInPages(step, signIn) { GaragePages(it, app.garage, app.costs, app.days, signIn::signOut) } }
         }
     }
 }

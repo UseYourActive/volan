@@ -329,7 +329,7 @@ class GarageTest {
         val forms =
             mapOf<String, () -> Unit>(
                 "newer" to { foreign(version = 99) },
-                "same number, other tables" to { foreign(version = 2) },
+                "same number, other tables" to { foreign(version = 3) },
                 "no database" to { file.writeText("This is no database. ".repeat(500)) },
             )
         service.cars = listOf(family)

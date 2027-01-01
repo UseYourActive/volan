@@ -3,12 +3,14 @@ package com.volan.app.shared
 import android.content.Context
 import android.content.res.Configuration
 import android.icu.number.NumberFormatter
+import android.icu.text.DecimalFormatSymbols
 import android.icu.util.Currency
 import androidx.annotation.PluralsRes
 import com.volan.app.R
 import java.math.BigDecimal
 import java.time.Instant
 import java.time.LocalDate
+import java.time.YearMonth
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
@@ -17,6 +19,7 @@ import java.util.Locale
 private const val CURRENCY = "EUR"
 private const val DIGITS_OF_CENTS = 2
 private const val SHORT_MONTH = "LLL"
+private const val WHOLE_MONTH = "LLLL"
 
 /** When something ends, as people say it: "Ends today, on …", "Ends in 12 days, on …", "Ended yesterday, on …". */
 fun Context.untilTheEnd(
@@ -71,6 +74,14 @@ fun Context.dateAndTime(
 /** "Feb", for a line of months. */
 fun Context.shortMonth(day: LocalDate): String = day.format(DateTimeFormatter.ofPattern(SHORT_MONTH, languageOfTheTexts())).trimEnd('.')
 
+/** "March 2026" */
+fun Context.month(month: YearMonth): String =
+    month.format(DateTimeFormatter.ofPattern(getString(R.string.month_pattern), languageOfTheTexts()))
+
+/** "M", the first letter of the month, as it stands below a bar. */
+fun Context.monthLetter(month: YearMonth): String =
+    month.format(DateTimeFormatter.ofPattern(WHOLE_MONTH, languageOfTheTexts())).take(1).uppercase(languageOfTheTexts())
+
 private fun daysBetween(
     today: LocalDate,
     end: LocalDate,
@@ -83,6 +94,16 @@ fun Context.money(cents: Long): String =
         .unit(Currency.getInstance(CURRENCY))
         .format(BigDecimal.valueOf(cents, DIGITS_OF_CENTS))
         .toString()
+
+/** The same words as [money], cut before the cents, so that the euros can be written larger: "€1,234" and ".50". */
+fun Context.moneyInParts(cents: Long): Pair<String, String> {
+    val whole = money(cents)
+    val at = whole.lastIndexOf(DecimalFormatSymbols.getInstance(languageOfTheTexts()).decimalSeparator)
+    return whole.take(at) to whole.drop(at)
+}
+
+/** A number without decimals, with its digits in groups: "8,000". */
+fun Context.wholeNumber(number: Int): String = NumberFormatter.withLocale(languageOfTheTexts()).format(number.toLong()).toString()
 
 /** A phone in a language that the app does not have shows the English texts, so its numbers have to be English too. */
 private fun Context.languageOfTheTexts() = Locale.forLanguageTag(getString(R.string.language))

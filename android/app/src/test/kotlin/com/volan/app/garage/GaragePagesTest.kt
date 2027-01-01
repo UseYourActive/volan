@@ -2,8 +2,6 @@ package com.volan.app.garage
 
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
@@ -13,7 +11,6 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
@@ -28,7 +25,6 @@ import com.volan.app.signin.Doing
 import com.volan.app.signin.PlayedVolan.Companion.waitUntil
 import com.volan.app.signin.Step
 import com.volan.app.theme.AppTheme
-import com.volan.app.theme.Sizes
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -221,7 +217,7 @@ class GaragePagesTest {
     @Test
     fun theCarShowsWhatIsKnownAndLeavesOutTheRest() {
         val shown = mutableStateOf(OpenCar("1", family, reading = false))
-        page.show { CarPage(shown.value, { done += "again" }, { done += "back" }) }
+        page.show { CarPage(shown.value, { done += "again" }, { done += "costs" }, { done += "back" }) }
         for (text in listOf(
             "Family car",
             "Number plate",
@@ -242,15 +238,16 @@ class GaragePagesTest {
         compose.onNodeWithText("Fuel").assertDoesNotExist()
         shown.value = OpenCar("2", trailer, reading = false)
         sees("Only the name is known so far.")
+        compose.onNodeWithText("What the car costs").performClick()
         compose.onNodeWithContentDescription("Back").performClick()
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
-        assertEquals(listOf("back", "back"), done)
+        assertEquals(listOf("costs", "back", "back"), done)
     }
 
     @Test
     fun theOtherStatesOfACar() {
         val shown = mutableStateOf(OpenCar("1"))
-        page.show { CarPage(shown.value, { done += "again" }, {}) }
+        page.show { CarPage(shown.value, { done += "again" }, {}, {}) }
         sees("Car")
         sees("Loading the car")
         shown.value = OpenCar("1", reading = false, problem = problem)
@@ -264,6 +261,7 @@ class GaragePagesTest {
         sees("Archived on 28 December 2026")
         shown.value = OpenCar("1", reading = false, problem = ApiProblem("CAR_NOT_FOUND"), gone = true)
         sees("This car does not exist.")
+        compose.onNodeWithText("What the car costs").assertDoesNotExist()
         compose.onNodeWithText("Try again").assertDoesNotExist()
     }
 
@@ -273,16 +271,16 @@ class GaragePagesTest {
             Home(Part(List(9) { paper("TAX", 40L + it) }, READ, problem), Part(listOf(family, trailer), READ, problem), reading = false)
         val home = mutableStateOf<Home?>(full)
         val car = mutableStateOf<OpenCar?>(null)
-        page.show { car.value?.let { CarPage(it, {}, {}) } ?: HomePage(ANNA, home.value, TODAY, false, actions) }
+        page.show { car.value?.let { CarPage(it, {}, {}, {}) } ?: HomePage(ANNA, home.value, TODAY, false, actions) }
         // Sign out, try again, the large number, 4 papers, more papers, 2 cars; the list draws only what is on the screen
-        val names = checkControls() + scrolled("2 cars") { checkControls() }
+        val names = page.checkControls() + scrolled("2 cars") { page.checkControls() }
         for (name in listOf("Sign out", "Try again", "40 days", "Tax", "Show more papers", "Family car", "Trailer")) {
             assertTrue("$name is no control in $names", names.any { name in it })
         }
         home.value = Home(Part(emptyList(), READ), Part(listOf(family), READ), 20, reading = false, moreProblem = problem)
-        assertTrue("Try again" in checkControls().toString())
+        assertTrue("Try again" in page.checkControls().toString())
         car.value = OpenCar("1", family, reading = false, problem = problem)
-        assertEquals(listOf("Back", "Try again"), checkControls())
+        assertEquals(listOf("Back", "Try again", "What the car costs"), page.checkControls())
     }
 
     @Test
@@ -309,9 +307,10 @@ class GaragePagesTest {
     @Test
     fun turningThePhoneKeepsThePlaceInTheListAndTheOpenCar() {
         service.cars = List(60) { PlayedCar(100 + it) }
-        val garage = service.garage(KeptGarage(RuntimeEnvironment.getApplication()))
+        val kept = KeptGarage(RuntimeEnvironment.getApplication())
+        val garage = service.garage(kept)
         val turned = StateRestorationTester(compose)
-        turned.setContent { AppTheme { GaragePages(ANNA, garage, Days(service.clock)) {} } }
+        turned.setContent { AppTheme { GaragePages(ANNA, garage, service.costs(kept), Days(service.clock)) {} } }
         garage.waitForHome()
         scrollTo("Car 115")
         val before = top("Car 115")
@@ -340,10 +339,13 @@ class GaragePagesTest {
         sees("What ends next")
     }
 
-    private fun garage() =
-        service.garage(KeptGarage(RuntimeEnvironment.getApplication())).also { garage ->
-            page.show { GaragePages(ANNA, garage, Days(service.clock)) {} }
-        }
+    private fun garage(): Garage {
+        val kept = KeptGarage(RuntimeEnvironment.getApplication())
+        val garage = service.garage(kept)
+        val costs = service.costs(kept)
+        page.show { GaragePages(ANNA, garage, costs, Days(service.clock)) {} }
+        return garage
+    }
 
     private fun home(home: Home) = page.show { HomePage(ANNA, home, TODAY, false, actions) }
 
@@ -369,26 +371,6 @@ class GaragePagesTest {
             .onNodeWithText(text, useUnmergedTree = true)
             .fetchSemanticsNode()
             .positionInRoot.y
-
-    /** Checks everything that can be pressed and is fully on the screen, and gives its names. */
-    private fun checkControls(): List<String> {
-        compose.waitForIdle()
-        val screen = compose.onRoot().fetchSemanticsNode().size
-        val nodes = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.OnClick)).fetchSemanticsNodes()
-        val room = with(compose.density) { Sizes.Touch.toPx() }
-        val whole = nodes.filter { it.positionInRoot.y >= room / 2 && it.positionInRoot.y + it.size.height <= screen.height - room / 2 }
-        return whole.map { node ->
-            val texts =
-                node.config
-                    .getOrNull(SemanticsProperties.Text)
-                    .orEmpty()
-                    .map { it.text }
-            val name = (texts + node.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty()).joinToString()
-            assertTrue("A control has no name", name.isNotBlank())
-            page.assertHighEnough(name, node)
-            name
-        }
-    }
 
     private companion object {
         val ANNA = Step.SignedIn("Anna Schmidt")
