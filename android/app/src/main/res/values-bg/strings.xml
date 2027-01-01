@@ -34,7 +34,8 @@
     <string name="problem_import_check_outdated">Нещо се е променило след проверката и нищо не е запазено. Проверете записите отново.</string>
     <string name="problem_expense_not_found">Няма такъв разход.</string>
     <string name="problem_attachment_not_found">Няма такъв файл.</string>
-    <string name="problem_file_kind_not_allowed">Могат да се запазват само снимки (JPEG или PNG) и PDF файлове.</string>
+    <string name="problem_photo_not_found">Тази кола няма снимка.</string>
+    <string name="problem_file_kind_not_allowed">Могат да се запазват само цели снимки JPEG и PNG, а към документи, зареждания и разходи – и PDF файлове.</string>
     <string name="problem_too_many_attachments">Тук вече има 5 файла. Изтрийте един, за да добавите друг.</string>
     <string name="problem_make_not_found">Тази марка я няма в списъка.</string>
     <string name="problem_make_not_in_list">Тази марка я няма в списъка. Напишете марка от списъка или оставете марката и модела празни.</string>

@@ -26,7 +26,7 @@ Everything on one page: what works today, what is being built, and what comes la
 
 | What | Epic |
 | --- | --- |
-| [The new look](design/README.md) for the page of a car, with your own photo of it | [#1](https://github.com/UseYourActive/volan/issues/1) |
+| [The new look](design/README.md) for the page of a car, with your own photo of it; the service can keep the photo, the pages follow | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | Choosing make and model from lists; the service already takes only what is in them, the form still asks to type it. And short forms of their own for insurance and tax | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | Enter the parts of an insurance or a tax and mark them as paid; the service can do it, the form follows | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | Reminders before a paper ends or a part of it is due; the service makes them, the page and the phone follow | [#1](https://github.com/UseYourActive/volan/issues/1) |
