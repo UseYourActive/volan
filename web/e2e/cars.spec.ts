@@ -390,6 +390,27 @@ test('the longest name moves nothing sideways, also in Bulgarian', async ({ page
   await looksRight(page);
 });
 
+test('a make that is not in the list is named, in both languages', async ({ page, allowed }, info) => {
+  allowed.push(REFUSED);
+  const name = `Typed ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;
+  await addCar(page, name);
+  await page.getByRole('link', { name }).click();
+  await page.getByRole('link', { name: 'Change the car' }).click();
+  await page.getByLabel('Make').fill('Toyotta');
+  await page.getByRole('button', { name: 'Save the changes' }).click();
+  await expect(page.getByRole('alert')).toContainText('This make is not in the list.');
+  await expect(page.getByLabel('Make')).toHaveValue('Toyotta');
+  await looksRight(page);
+  await page.getByLabel('Make').fill('toyota');
+  await page.getByLabel('Model').fill('Golf');
+  await chooseLanguage(page, 'Български');
+  await page.getByRole('button', { name: 'Запази промените' }).click();
+  await expect(page.getByRole('alert')).toContainText('Този модел го няма в списъка на марката.');
+  await page.getByLabel('Модел').fill('corolla');
+  await page.getByRole('button', { name: 'Запази промените' }).click();
+  await expect(page.getByRole('definition')).toHaveText(['Toyota', 'Corolla']);
+});
+
 test('a refused change keeps everything typed, and can be sent again', async ({ page, allowed }, info) => {
   allowed.push(REFUSED);
   const name = `Trailer ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;
