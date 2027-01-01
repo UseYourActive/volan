@@ -1,0 +1,56 @@
+<form
+  appPaperFrame
+  [formGroup]="form"
+  [draft]="draft()"
+  [button]="button()"
+  [working]="working()"
+  [problem]="problem()"
+  [behind]="behind"
+  [opening]="opening"
+  [ready]="ready"
+  (checked)="give()"
+  (discarded)="empty()"
+>
+  <div class="pair">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ needsYear ? t().paperForm.year : t().optional(t().paperForm.year) }}</mat-label>
+      <input
+        matInput
+        name="year"
+        autocomplete="off"
+        inputmode="numeric"
+        [required]="needsYear"
+        [formControl]="form.controls.year"
+      />
+      <mat-error>{{ t().paperForm.yearWrong }}</mat-error>
+    </mat-form-field>
+    <app-price-field [control]="form.controls.price" [label]="t().paperForm.amount" />
+  </div>
+  <app-choice-field
+    field="parts"
+    [control]="form.controls.parts"
+    [label]="needsParts ? t().paperForm.paid : t().optional(t().paperForm.paid)"
+    [missing]="t().paperForm.paidMissing"
+    [choices]="choices()"
+  />
+  <div role="status" [class.empty]="!discount() && !toPay() && !(slow() && waits())">
+    @if (proposing() === 'asking' && slow() && waits()) {
+      <p>{{ t().paperForm.daysAsked }}</p>
+    }
+    @if (toPay()) {
+      <p>{{ toPay() }}</p>
+    }
+    @if (discount()) {
+      <p>{{ discount() }}</p>
+    }
+  </div>
+  @if (proposing() === 'failed') {
+    <p class="failed" role="alert">{{ t().paperForm.daysNotProposed }}</p>
+  } @else if (proposing() === 'unsure') {
+    <p class="failed" role="alert">{{ t().paperForm.daysNotCompared }}</p>
+  }
+  <ng-template #more>
+    <app-parts-field [parts]="rows()" (typed)="typed($event)" (ticked)="paidTicked()" />
+    <app-note-field [control]="form.controls.note" />
+  </ng-template>
+</form>

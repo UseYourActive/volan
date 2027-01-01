@@ -42,6 +42,7 @@ export class Language {
   private readonly days = computed(
     () => new Intl.DateTimeFormat(this.written(), { dateStyle: 'long', timeZone: 'UTC' }),
   );
+  private readonly lists = computed(() => new Intl.ListFormat(this.written(), { type: 'conjunction' }));
   private readonly months = computed(
     () => new Intl.DateTimeFormat(this.written(), { month: 'long', year: 'numeric', timeZone: 'UTC' }),
   );
@@ -89,6 +90,11 @@ export class Language {
   /** A day without a time, such as 2027-03-31. It is the same day in every time zone. */
   day(day: string): string {
     return this.days().format(new Date(day));
+  }
+
+  /** Several things in one sentence: "a, b and c". */
+  list(things: readonly string[]): string {
+    return this.lists().format(things);
   }
 
   /** The month of a day, such as March 2027. */

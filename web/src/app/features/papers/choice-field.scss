@@ -17,6 +17,10 @@ legend {
   gap: var(--space-1);
 }
 
+.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 label {
   position: relative; /* the radio button lies over the whole of it */
   display: flex;
