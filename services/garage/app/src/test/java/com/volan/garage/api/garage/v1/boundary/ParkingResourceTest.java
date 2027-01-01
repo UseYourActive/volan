@@ -55,9 +55,31 @@ class ParkingResourceTest {
   private static final String SOFIA = "https://parking.sofiatraffic.bg/";
   private static final String VARNA = "https://varnaparking.bg/";
 
-  /** The table of the ticket #350, written by hand. */
+  private static final String BURGAS_BLUE =
+      "https://www.transportburgas.bg/bg/%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0-%D0%B2-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%B8-%D0%B7%D0%BE%D0%BD%D0%B8-%D0%B3%D1%80%D0%B0%D0%B4-%D0%B1%D1%83%D1%80%D0%B3%D0%B0%D1%81";
+  private static final String BURGAS_GREEN =
+      "https://www.transportburgas.bg/bg/%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0-%D0%B2-%D0%B7%D0%B5%D0%BB%D0%B5%D0%BD%D0%B0-%D0%B7%D0%BE%D0%BD%D0%B0-%D0%B3%D1%80%D0%B0%D0%B4-%D0%B1%D1%83%D1%80%D0%B3%D0%B0%D1%81";
+
+  /** Written by hand from the pages of the operators. Burgas names no longest stay. */
   private static final List<Map<String, Object>> CITIES =
       List.of(
+          Map.of(
+              "key",
+              "burgas",
+              "nameBg",
+              "Бургас",
+              "nameEn",
+              "Burgas",
+              "zones",
+              List.of(
+                  zoneOfBurgas(
+                      "BLUE", "1356", BURGAS_BLUE, hours(MONDAY_TO_FRIDAY, "09:00", "19:00")),
+                  zoneOfBurgas(
+                      "GREEN",
+                      "1357",
+                      BURGAS_GREEN,
+                      hoursIn("05-01", "09-30", EVERY_DAY, "11:00", "20:00"),
+                      hoursIn("10-01", "04-30", MONDAY_TO_FRIDAY, "09:00", "19:00")))),
           Map.of(
               "key",
               "sofia",
@@ -128,6 +150,50 @@ class ParkingResourceTest {
         "2027-06-29");
   }
 
+  @SafeVarargs
+  private static Map<String, Object> zoneOfBurgas(
+      final String kind,
+      final String number,
+      final String source,
+      final Map<String, Object>... hours) {
+    return Map.of(
+        "kind",
+        kind,
+        "number",
+        number,
+        "minutesPerMessage",
+        60,
+        "priceCents",
+        100,
+        "freeOnHolidays",
+        true,
+        "hours",
+        List.of(hours),
+        "source",
+        source,
+        "checkedOn",
+        "2027-01-01",
+        "checkAgainFrom",
+        "2027-06-30");
+  }
+
+  private static Map<String, Object> hoursIn(
+      final String firstDay,
+      final String lastDay,
+      final List<String> days,
+      final String opensAt,
+      final String closesAt) {
+    return Map.of(
+        "days",
+        days,
+        "opensAt",
+        opensAt,
+        "closesAt",
+        closesAt,
+        "season",
+        Map.of("firstDay", firstDay, "lastDay", lastDay));
+  }
+
   private static Map<String, Object> hours(
       final List<String> days, final String opensAt, final String closesAt) {
     return Map.of("days", days, "opensAt", opensAt, "closesAt", closesAt);
@@ -154,7 +220,7 @@ class ParkingResourceTest {
 
   @ParameterizedTest
   @ValueSource(strings = {"CA 1234 AB", "са1234ав", "CA-1234-AB"})
-  void theMessageIsThePlateInLatinLettersAndTheZonesAreThoseOfTheTwoCities(final String plate) {
+  void theMessageIsThePlateInLatinLettersAndTheZonesAreThoseOfAllCities(final String plate) {
     assertThat(parkingOf(carOfAnna(plate)))
         .isEqualTo(Map.of("message", "CA1234AB", "cities", CITIES));
   }
@@ -213,7 +279,7 @@ class ParkingResourceTest {
         .statusCode(403);
   }
 
-  /** None of the first cities has a season or leaves out the longest stay; others will. */
+  /** With a made-up city, so that it holds whatever the file of the cities says. */
   @Test
   void aSeasonIsSaidAsMonthAndDayAndAMissingLongestStayIsLeftOut() {
     final var winter =
