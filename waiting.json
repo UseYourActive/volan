@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T04:51:50.248Z",
+  "at": "2027-01-01T04:52:31.735Z",
   "limit": null,
   "tickets": [
     {
@@ -228,11 +228,13 @@
       "repo": "volan",
       "issue": 294,
       "title": "Forms of their own for vignette and inspection",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to solve a merge conflict",
-      "also": [],
-      "state": "[\"next\",null,null,489,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2027-01-01T04:51:50.248Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #489",
+      "also": [
+        "PR #489 is being changed"
+      ],
+      "state": "[\"running\",null,null,489,null,null,null,\"frontend-developer\",null]",
+      "since": "2027-01-01T04:52:31.735Z"
     },
     {
       "repo": "volan",
@@ -712,7 +714,9 @@
       "title": "The documents say what the app of release 0.2.0 does, and that it needs https",
       "kind": "running",
       "reason": "running: document-writer",
-      "also": [],
+      "also": [
+        "PR #514 is being changed"
+      ],
       "state": "[\"running\",null,null,null,null,null,null,\"document-writer\",null]",
       "since": "2027-01-01T04:51:50.248Z"
     },
@@ -760,11 +764,11 @@
       "repo": "volan",
       "issue": 507,
       "title": "A pull request with an old copy of a contract is refused",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to start",
+      "kind": "running",
+      "reason": "running: platform-engineer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2027-01-01T04:51:50.248Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
+      "since": "2027-01-01T04:52:31.735Z"
     },
     {
       "repo": "volan",
