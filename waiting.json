@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:00:38.455Z",
+  "at": "2027-01-01T10:01:28.209Z",
   "limit": null,
   "tickets": [
     {
@@ -260,11 +260,11 @@
       "repo": "volan",
       "issue": 316,
       "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
-      "kind": "pr",
-      "reason": "PR #544 waits for its checks",
+      "kind": "next",
+      "reason": "next: backend-developer starts to repair failed checks",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,544,null,null,null,null,null]",
-      "since": "2027-01-01T10:00:38.455Z"
+      "state": "[\"next\",null,null,544,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2027-01-01T10:01:28.209Z"
     },
     {
       "repo": "volan",
@@ -450,11 +450,11 @@
       "repo": "volan",
       "issue": 360,
       "title": "Somebody a car is shared with reads it, and a stranger still gets nothing",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2027-01-01T10:00:38.455Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T10:01:28.209Z"
     },
     {
       "repo": "volan",
