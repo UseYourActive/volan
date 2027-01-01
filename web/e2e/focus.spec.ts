@@ -1,10 +1,8 @@
 import { expect, type Locator, type Page } from '@playwright/test';
-import { looksRight, openAccount, signIn, standsStill, tabTo, test } from './pages';
+import { cutOff, looksRight, openAccount, ROOM, signIn, standsStill, tabTo, test } from './pages';
 
 /** Steps that also reach what stands behind a whole list. */
 const PAST_THE_LIST = 40;
-/** What the ring needs around a button: its width and its distance. */
-const ROOM = 5;
 
 /** What is drawn around an element, and how much of it can be seen through it and everything it stands in. */
 const ringOf = (element: Locator) =>
@@ -20,29 +18,6 @@ const ringOf = (element: Locator) =>
     return { outlineStyle, outlineWidth, colourOfText: outlineColor === text, opacity };
   });
 const RING = { outlineStyle: 'solid', outlineWidth: '3px', colourOfText: true, opacity: 1 };
-
-/** The sides on which something that cuts off its content leaves less room than the ring needs. */
-const cutOff = (element: Locator) =>
-  element.evaluate((e, room) => {
-    const own = e.getBoundingClientRect();
-    const found: string[] = [];
-    for (let one = e.parentElement; one && one !== document.body; one = one.parentElement) {
-      const { overflowX, overflowY, clipPath } = getComputedStyle(one);
-      if (overflowX === 'visible' && overflowY === 'visible' && clipPath === 'none') continue;
-      const box = one.getBoundingClientRect();
-      const left = box.left + one.clientLeft;
-      const top = box.top + one.clientTop;
-      const free = {
-        left: own.left - left,
-        top: own.top - top,
-        right: left + one.clientWidth - own.right,
-        bottom: top + one.clientHeight - own.bottom,
-      };
-      for (const [side, px] of Object.entries(free))
-        if (px < room) found.push(`${side} of ${one.tagName} ${one.className}: ${px} px`);
-    }
-    return found;
-  }, ROOM);
 
 /** Goes there with Tab, and looks at the ring in light and in dark. Afterwards it has the focus. */
 async function showsTheRing(page: Page, control: Locator, ringed = control): Promise<void> {

@@ -40,8 +40,12 @@ dd {
 }
 
 /* The whole height of a finger */
-.expenses {
+.ways {
   margin: 0 0 var(--space-3);
+
+  p {
+    margin: 0;
+  }
 
   a {
     display: inline-flex;

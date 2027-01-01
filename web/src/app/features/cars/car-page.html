@@ -29,9 +29,14 @@
     <p>{{ t().car.onlyName }}</p>
   }
   <app-last-consumption [carId]="car.value().carId" />
-  <p class="expenses">
-    <a [routerLink]="['/cars', carId(), 'expenses']">{{ t().expenses.title }}</a>
-  </p>
+  <div class="ways">
+    <p>
+      <a [routerLink]="['/cars', carId(), 'expenses']">{{ t().expenses.title }}</a>
+    </p>
+    <p>
+      <a [routerLink]="['/cars', carId(), 'costs']">{{ t().costs.title }}</a>
+    </p>
+  </div>
   <app-papers-section [carId]="car.value().carId" [archived]="!!car.value().archivedAt" />
   @if (problem()) {
     <app-problem [error]="problem()" />

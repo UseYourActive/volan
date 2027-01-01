@@ -1,0 +1,110 @@
+<p>
+  <a [routerLink]="['/cars', carId()]">{{ t().editCar.back }}</a>
+</p>
+<h1>{{ t().costs.title }}</h1>
+@if (car.hasValue()) {
+  <p class="car">{{ car.value().name }}</p>
+}
+<nav [attr.aria-label]="t().costs.times">
+  @for (one of times; track one.time) {
+    <a
+      [routerLink]="['/cars', carId(), 'costs']"
+      [queryParams]="one.query"
+      [attr.aria-current]="one.time === chosen() ? 'page' : null"
+      >{{ t().costs.time[one.time] }}</a
+    >
+  }
+</nav>
+@if (car.isLoading() || costs.isLoading()) {
+  <app-loading [text]="t().costs.loading" />
+} @else if (failed()) {
+  <app-problem [error]="failed()" [canRepeat]="!missing()" (again)="again()" />
+} @else if (shown(); as it) {
+  <div class="halves">
+    <div class="half">
+      <p class="sum">
+        <span class="large">{{ it.sum.euros }}</span><wbr /><span class="cents">{{ it.sum.rest }}</span>
+      </p>
+      <p class="within">{{ it.within }}</p>
+      @if (it.perKilometre; as per) {
+        <p class="per-kilometre">{{ per.price }}</p>
+        <p class="over">{{ per.over }}</p>
+      } @else {
+        <p class="over">{{ it.noKilometres }}</p>
+      }
+      <section>
+        <h2>{{ t().costs.byMonth }}</h2>
+        <p class="most">{{ it.most }}</p>
+        <!-- design D2.2: the table of the months says every number of this drawing -->
+        <div class="drawing" aria-hidden="true">
+          <div class="bars" [class.many]="it.many">
+            @for (bar of it.bars; track bar.month) {
+              <div class="place">
+                @if (bar.height) {
+                  <div class="bar" [style.height.%]="bar.height"></div>
+                }
+              </div>
+            }
+          </div>
+          @if (it.many) {
+            <div class="years">
+              @for (one of it.years; track one.year) {
+                <span [style.--at]="one.at">{{ one.year }}</span>
+              }
+            </div>
+          } @else {
+            <div class="letters">
+              @for (bar of it.bars; track bar.month) {
+                <span>{{ bar.letter }}</span>
+              }
+            </div>
+          }
+        </div>
+      </section>
+    </div>
+    <div class="half tables">
+      <h2>{{ t().costs.byKind }}</h2>
+      <div class="table-frame">
+        <table [attr.aria-label]="t().costs.byKind">
+          <thead>
+            <tr>
+              <th scope="col">{{ t().costs.kind }}</th>
+              <th scope="col" class="number">{{ t().costs.amount }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of it.kinds; track row.kind) {
+              <tr>
+                <td>
+                  <a [routerLink]="row.link" [queryParams]="row.query">{{ row.name }}</a>
+                </td>
+                <td class="number">{{ row.amount }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="table-frame">
+        <table [attr.aria-label]="t().costs.byMonth">
+          <thead>
+            <tr>
+              <th scope="col">{{ t().costs.month }}</th>
+              <th scope="col" class="number">{{ t().costs.amount }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- design D5.3 exception: every month at once, because this table says the numbers of the bars to a screen reader -->
+            @for (row of it.months; track row.month) {
+              <tr>
+                <td>{{ row.name }}</td>
+                <td class="number">{{ row.amount }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+} @else {
+  <p class="empty">{{ empty() }}</p>
+}

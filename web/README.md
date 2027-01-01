@@ -1,6 +1,6 @@
 # web
 
-The web client of volan: members add, see, change and archive their cars, keep their papers and note their fills and expenses; whoever signs in lands on what ends next over all their cars. Angular, one application for all services.
+The web client of volan: members add, see, change and archive their cars, keep their papers and note their fills and expenses, and see what a car costs; whoever signs in lands on what ends next over all their cars. Angular, one application for all services.
 
 ## Run it on your computer
 
@@ -8,7 +8,7 @@ You need Node 24.15 or newer, and Docker for the real image.
 
 ```shell
 npm ci --ignore-scripts
-npm start            # http://127.0.0.1:4200/app/ with every change at once; sign-in, cars, a few makes and models, papers, what ends next, fills and expenses are played, no service is needed
+npm start            # http://127.0.0.1:4200/app/ with every change at once; sign-in, cars, a few makes and models, papers, what ends next, fills, expenses and costs are played, no service is needed
 npm run lint         # types, style of the code, and that colours and texts are where they belong
 npm test             # components
 npm run browser      # once: gets the browser of the tests

@@ -378,6 +378,77 @@ test('pictures of the expenses of a car', async ({ page, devtools, allowed }, in
   await take('expenses-empty');
 });
 
+test('pictures of what a car costs', async ({ page, devtools, allowed }, info) => {
+  allowed.push(/Failed to load resource/); // the refused answer
+  const take = camera(page, devtools, info);
+  await signIn(page, 'Anna', 'cars');
+  await page
+    .getByRole('link', { name: /^Old van/ })
+    .first()
+    .click();
+  const open = (name: string) => page.getByRole('link', { name, exact: true }).click();
+  await open('What the car costs');
+  await expect(page.getByText('in the last 12 months')).toBeVisible();
+  await take('costs', true);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('costs-dark', true);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await chooseLanguage(page, 'Български');
+  await take('costs-bg', true);
+  await chooseLanguage(page, 'English');
+
+  // Ten years with a large sum, as the service would answer
+  const byMonth = Array.from({ length: 120 }, (_, i) => ({
+    month: `${2017 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, '0')}`,
+    totalCents: i % 7 === 3 ? 0 : 4000 + ((i * 7919) % 31) * 1700,
+  }));
+  const sum = byMonth.reduce((cents, { totalCents }) => cents + totalCents, 0);
+  const costs = { from: '1977-01-01', to: '2026-12-31', totalCents: sum, byMonth };
+  await page.route('**/costs?**', (route) =>
+    route.fulfill({
+      json: {
+        ...{
+          ...costs,
+          byKind: [
+            { kind: 'FUEL', totalCents: sum - 90_000 },
+            { kind: 'INSURANCE', totalCents: 90_000 },
+          ],
+        },
+        ...{ kilometres: 189_330, centsPer100Km: Math.round((sum * 100) / 189_330) },
+      },
+    }),
+  );
+  await open('Everything');
+  await expect(page.getByText('in all')).toBeVisible();
+  await take('costs-ten-years');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('costs-ten-years-dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.unroute('**/costs?**');
+  const taxInMay = byMonth.slice(-12).map(({ month }, i) => ({ month, totalCents: i === 4 ? 4000 : 0 }));
+  await page.route('**/costs?**', (route) =>
+    route.fulfill({
+      json: { ...costs, totalCents: 4000, byKind: [{ kind: 'TAX', totalCents: 4000 }], byMonth: taxInMay },
+    }),
+  );
+  await open('Last year');
+  await expect(page.getByText('needs two different readings')).toBeVisible();
+  await take('costs-without-kilometres');
+  await page.unroute('**/costs?**');
+  await page.route('**/costs?**', (route) =>
+    route.fulfill({ status: 503, contentType: 'application/problem+json', body: '{"code":"SYSTEM_UNAVAILABLE"}' }),
+  );
+  await open('This year');
+  await expect(page.getByRole('alert')).toBeVisible();
+  await take('costs-failed');
+  await page.unroute('**/costs?**');
+  await page.goto('/app/cars');
+  await page.getByRole('link', { name: 'Trailer', exact: true }).first().click();
+  await open('What the car costs');
+  await expect(page.getByText('Nothing was paid in this time.')).toBeVisible();
+  await take('costs-empty');
+});
+
 test('pictures of an archived car', async ({ page, devtools }, info) => {
   const take = camera(page, devtools, info);
   await signIn(page, 'Ben', 'cars/new');
