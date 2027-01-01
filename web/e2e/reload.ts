@@ -3,8 +3,9 @@ import { expectSignedIn, signIn, test } from './pages';
 
 const NEW_CAR = { name: 'Add a car' };
 
-/** With the cache that brings a page back, `page.goBack()` waits for a load that never comes. */
-export const back = (page: Page) => page.evaluate(() => history.back());
+/** When a page comes back out of the cache of the browser, the load that `page.goBack()` otherwise waits for never comes. */
+const UNTIL = { waitUntil: 'commit' } as const;
+export const back = (page: Page) => page.goBack(UNTIL);
 
 /** Anna opens the form for a new car from the list, so that the list is the page before. */
 export async function fromTheListToTheForm(page: Page): Promise<void> {
@@ -42,7 +43,7 @@ export function testsOfAReload(): void {
       await expectSignedIn(page);
       await expect(page).toHaveURL('/app/cars');
 
-      await page.evaluate(() => history.forward());
+      await page.goForward(UNTIL);
       await expectTheForm(page);
     });
 
