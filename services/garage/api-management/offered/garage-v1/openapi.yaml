@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: Garage
   version: 1.0.0
-  description: The cars of a person with their fills, papers, expenses, the photos and PDFs of them, and what they cost, taking over many fills at once, what ends next over all cars, the phones that hear about them, the makes and models a car can have, and what the law says about a new paper. Every operation needs the role member and shows only what belongs to the caller; the makes, models and insurers are the same for everybody.
+  description: The cars of a person with their fills, papers, expenses, the photos and PDFs of them, and what they cost, taking over many fills at once, what ends next over all cars, the phones that hear about them, the makes and models a car can have, what the law says about a new paper, and how parking is paid by message. Every operation needs the role member and shows only what belongs to the caller; the makes, models, insurers and parking zones are the same for everybody.
 tags:
   - name: Cars
   - name: Fills
@@ -14,6 +14,7 @@ tags:
   - name: Expenses
   - name: Attachments
   - name: Costs
+  - name: Parking
   - name: Phones
   - name: AlertSettings
   - name: Makes
@@ -904,6 +905,30 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoCar' }
         '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/cars/{carId}/parking:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Parking]
+      operationId: getParking
+      summary: The text of the message that pays for parking this car, and the cities with their zones
+      description: >-
+        The cities are there each time, also when there is no message. They change only with a new version of the
+        service. Whether a zone costs something right now is not said; the signs in the street count. Also for an
+        archived car.
+      responses:
+        '200':
+          description: The message, or why there is none, and all cities
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Parking' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+        '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/phones/{phoneId}:
     parameters:
       - name: phoneId
@@ -1725,6 +1750,77 @@ components:
       properties:
         month: { type: string, description: Year and month, pattern: '^\d{4}-\d{2}$', example: 2026-05 }
         totalCents: { type: integer, format: int64, example: 20000 }
+    Parking:
+      type: object
+      description: Exactly one of message and messageMissing is there
+      required: [cities]
+      properties:
+        message:
+          type: string
+          description: The whole text to send to the number of a zone. The plate without spaces and hyphens, in Latin letters
+          pattern: '^[A-Z0-9]{4,9}$'
+          example: CA1234AB
+        messageMissing: { $ref: '#/components/schemas/ParkingMessageMissing' }
+        cities:
+          type: array
+          description: Sorted by key
+          items: { $ref: '#/components/schemas/ParkingCity' }
+    ParkingMessageMissing:
+      type: string
+      description: >-
+        Why there is no message. NO_PLATE: the car has no plate. PLATE_DOES_NOT_FIT: without spaces and hyphens it is
+        not 4 to 9 Latin letters and digits, also after the Cyrillic letters that look like Latin ones were replaced
+      enum: [NO_PLATE, PLATE_DOES_NOT_FIT]
+    ParkingCity:
+      type: object
+      required: [key, nameBg, nameEn, zones]
+      properties:
+        key: { type: string, description: Never changes, example: sofia }
+        nameBg: { type: string, example: София }
+        nameEn: { type: string, example: Sofia }
+        zones:
+          type: array
+          items: { $ref: '#/components/schemas/ParkingZone' }
+    ParkingZone:
+      type: object
+      required: [kind, number, minutesPerMessage, priceCents, freeOnHolidays, hours, source, checkedOn, checkAgainFrom]
+      properties:
+        kind: { $ref: '#/components/schemas/ParkingZoneKind' }
+        number: { type: string, description: The short number to which the message goes, pattern: '^[0-9]{4}$', example: '1302' }
+        minutesPerMessage: { type: integer, format: int32, description: How long one message pays, example: 60 }
+        priceCents: { type: integer, format: int32, description: 'What one message pays for parking, in euro cents. The operator adds the price of the message itself', example: 102 }
+        mostMinutes: { type: integer, format: int32, description: The longest stay. Absent when the city names none, example: 120 }
+        freeOnHolidays: { type: boolean, description: Whether it costs nothing on public holidays. The cities announce other free days; they are not known here }
+        hours:
+          type: array
+          description: When it costs something. On a day that is in no entry it is free
+          items: { $ref: '#/components/schemas/ParkingHours' }
+        source: { type: string, description: The page of the city or its operator that says so. Begins with https, example: 'https://parking.sofiatraffic.bg/' }
+        checkedOn: { type: string, format: date, description: When somebody last compared this with the source, example: '2026-12-31' }
+        checkAgainFrom: { type: string, format: date, description: From this day on it may be out of date and a client says so, example: '2027-06-29' }
+    ParkingZoneKind:
+      type: string
+      enum: [BLUE, GREEN]
+    ParkingHours:
+      type: object
+      required: [days, opensAt, closesAt]
+      properties:
+        days:
+          type: array
+          items: { $ref: '#/components/schemas/Weekday' }
+        opensAt: { type: string, description: 'From when it costs something, in Bulgaria', pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$', example: '08:30' }
+        closesAt: { type: string, description: 'Until when, later on the same day', pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$', example: '20:00' }
+        season: { $ref: '#/components/schemas/ParkingSeason' }
+    ParkingSeason:
+      type: object
+      description: The part of each year in which these hours hold, both days included. It can go over New Year. Absent for the whole year
+      required: [firstDay, lastDay]
+      properties:
+        firstDay: { type: string, description: Month and day, pattern: '^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$', example: '10-01' }
+        lastDay: { type: string, description: Month and day, pattern: '^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$', example: '04-30' }
+    Weekday:
+      type: string
+      enum: [MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY]
     CarPage:
       type: object
       required: [cars]

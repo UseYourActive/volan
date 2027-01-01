@@ -40,6 +40,8 @@
     <string name="problem_file_kind_not_allowed">Only photos (JPEG or PNG) and PDF files can be kept.</string>
     <string name="problem_too_many_attachments">There are already 5 files here. Delete one to add another.</string>
     <string name="problem_make_not_found">This make is not in the list.</string>
+    <string name="problem_make_not_in_list">This make is not in the list. Write one from the list, or leave make and model empty.</string>
+    <string name="problem_model_not_of_make">This model is not in the list of its make. Write one from the list, or leave the model empty.</string>
 
     <string name="today">Today</string>
     <string name="ends_today">Ends today, on %1$s</string>
