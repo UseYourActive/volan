@@ -2,6 +2,7 @@ package com.volan.garage.bm.reminder.control;
 
 import com.volan.commons.error.NotFoundException;
 import com.volan.commons.messaging.Outbox;
+import com.volan.garage.bm.alert.boundary.AlertBF;
 import com.volan.garage.bm.car.boundary.CarBF;
 import com.volan.garage.bm.car.entity.CarBE;
 import com.volan.garage.bm.paper.boundary.PaperBF;
@@ -30,6 +31,7 @@ public class ReminderChangesBA {
   private final CarBF cars;
   private final PaperBF papers;
   private final Outbox outbox;
+  private final AlertBF alerts;
   private final Clock clock;
 
   public ReminderChangesBA(
@@ -38,18 +40,21 @@ public class ReminderChangesBA {
       final CarBF cars,
       final PaperBF papers,
       final Outbox outbox,
+      final AlertBF alerts,
       final Clock clock) {
     this.access = access;
     this.steps = steps;
     this.cars = cars;
     this.papers = papers;
     this.outbox = outbox;
+    this.alerts = alerts;
     this.clock = clock;
   }
 
   /**
-   * The reminders that one paper needs now, each with its event. The car is locked and the
-   * deadlines are read again, so none is made for a part that was paid a moment ago.
+   * The reminders that one paper needs now, each with its event and a note for the phones. The car
+   * is locked and the deadlines are read again, so none is made for a part that was paid a moment
+   * ago.
    *
    * @throws com.volan.commons.error.BusinessException when the car is gone or archived meanwhile
    */
@@ -74,6 +79,7 @@ public class ReminderChangesBA {
     if (access.insert(reminder)) {
       outbox.append(
           "ReminderDue", found.carId().toString(), Payload.of(reminder.id(), ownerId, found));
+      alerts.wakePhonesOf(ownerId);
       LOG.infof("ReminderDue: reminder %s of paper %s", reminder.id(), found.paperId());
     }
   }

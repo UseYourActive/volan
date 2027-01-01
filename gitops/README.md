@@ -33,6 +33,8 @@ How a service looks in Kubernetes stands with the service, in its folder `assemb
 
 The client sends errors of browsers to a door of its own at the collector (port 4319). Everything that arrives there is called `web`, whatever it says about itself, because anybody can knock at it.
 
+`garage-firebase` with `key.json`, the key for the messages of Google, goes together with the four `FIREBASE_` settings in the overlay of `garage`: with only some of the five the service does not start. No environment has it yet.
+
 Everybody can add a secret; only the cluster can read it. An old version of a secret stays in Git for ever, encrypted. When a value has become known, change it where it is used, not only here.
 
 ## The sign-in

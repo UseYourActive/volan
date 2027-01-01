@@ -42,6 +42,13 @@
     "sql": "SELECT service_name, min(value) AS n FROM \"reminders_run_age\" GROUP BY service_name HAVING min(value) > 7200"
   },
   {
+    "name": "phones-are-not-woken",
+    "why": "For more than an hour Google took no message for a phone, although it is set up and messages wait",
+    "step": "Search the logs of the service for WakeSendingBA: \"does not let us send\" means that the key garage-firebase or the project is wrong; for \"is away\" look at status.firebase.google.com.",
+    "minutes": 10, "type": "metrics", "stream": "alerts_google_failing_age",
+    "sql": "SELECT service_name, min(value) AS n FROM \"alerts_google_failing_age\" GROUP BY service_name HAVING min(value) > 3600"
+  },
+  {
     "name": "a-service-is-silent",
     "why": "A service sent measurements in the last half an hour, but none in the last 5 minutes",
     "step": "Does it still run? Argo CD shows its pods, and the logs of the containers show the last words of a program that ended.",
