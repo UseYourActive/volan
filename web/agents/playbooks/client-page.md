@@ -4,7 +4,7 @@ Open this when a ticket adds or changes a page or a component. How it must look 
 
 ## Steps
 
-1. Look for the call in `api-management/used`. When it is missing there but offered by the service, copy the whole contract from the service (`api-management/offered`). When the service does not offer it, a ticket there comes first. Never call an address that no contract has.
+1. Look for the call in `api-management/used`. When it is missing there but offered by the service (`api-management/offered`), renew the copies with `node tools/local/repositories.mjs contracts` in the root folder instead of copying by hand. It renews only copies that exist: a contract the client does not use yet is copied once into `api-management/used/<contract>/openapi.yaml`. When the service does not offer it, a ticket there comes first. Never call an address that no contract has.
 2. `npm run gen` makes the types. A new service also gets a client in `core/api/api.ts` and a stand-in in `localdeployment/stand-ins`; the one of the garage has a file for each feature in `stand-ins/garage/`.
 3. The page lives in `src/app/features/<feature>` and is loaded by a route in `<feature>.routes.ts` there, so it costs nothing for people who never open it. Copy the nearest page that exists.
 4. Read with `resource`: its `params` is the question (the number in the address, the filter), so an answer that comes late for an old question is thrown away. Change something with an `async` method that switches the button off, catches the error and shows it.
