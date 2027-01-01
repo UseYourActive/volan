@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T11:15:41.741Z",
+  "at": "2027-01-01T11:16:27.714Z",
   "limit": null,
   "tickets": [
     {
@@ -986,11 +986,13 @@
       "repo": "volan",
       "issue": 599,
       "title": "Compare the ways to send an SMS, free and paid",
-      "kind": "next",
-      "reason": "next: architect starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,614,null,null,null,\"architect\",\"run\"]",
-      "since": "2027-01-01T11:15:41.741Z"
+      "kind": "running",
+      "reason": "running: architect on PR #614",
+      "also": [
+        "PR #614 is being changed"
+      ],
+      "state": "[\"running\",null,null,614,null,null,null,\"architect\",null]",
+      "since": "2027-01-01T11:16:27.714Z"
     },
     {
       "repo": "volan",
