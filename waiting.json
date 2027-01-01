@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T02:32:21.143Z",
+  "at": "2027-01-01T02:33:03.707Z",
   "limit": null,
   "tickets": [
     {
@@ -740,13 +740,11 @@
       "repo": "volan",
       "issue": 414,
       "title": "Buttons and checkboxes show the focus of the keyboard with a clear ring",
-      "kind": "running",
-      "reason": "running: ui-tester on PR #490",
-      "also": [
-        "PR #490 is being changed"
-      ],
-      "state": "[\"running\",null,null,490,null,null,null,\"ui-tester\",null]",
-      "since": "2027-01-01T02:25:17.969Z"
+      "kind": "pr",
+      "reason": "PR #490 is approved and waits to be merged; no ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,490,null,null,null,null,null]",
+      "since": "2027-01-01T02:33:03.707Z"
     },
     {
       "repo": "volan",
