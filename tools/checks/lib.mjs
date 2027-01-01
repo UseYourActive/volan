@@ -30,6 +30,12 @@ export function changedOrRemoved(root, base) {
   return git(root, ['diff', '--relative', '-z', '--name-only', '--no-renames', '--diff-filter=MD', `${base}...HEAD`]).split('\0').filter(Boolean);
 }
 
+/** Every file that did not exist where this branch left base, committed or not. A moved file counts as new. */
+export function added(root, base, pattern = /./) {
+  const before = new Set(git(root, ['ls-tree', '-r', '-z', '--name-only', git(root, ['merge-base', base, 'HEAD']).trim()]).split('\0'));
+  return files(root, pattern).filter((f) => !before.has(f));
+}
+
 /** The full messages of the commits that this branch adds; merges are left out. */
 export function commitMessages(root, base) {
   return git(root, ['log', '--no-merges', '-z', '--format=%h %B', `${base}..HEAD`]).split('\0').filter((m) => m.trim())
