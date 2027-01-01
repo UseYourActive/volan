@@ -15,6 +15,7 @@ export const texts: Same<typeof en.texts> = {
   papers: {
     title: 'Документи',
     next: {
+      loading: 'Проверява се какво изтича първо',
       tomorrow: 'Утре',
       soon: 'Изтича скоро',
       nothing: 'Нищо не изтича.',

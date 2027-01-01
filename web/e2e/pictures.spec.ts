@@ -330,6 +330,10 @@ test('pictures of the line of twelve months', async ({ page, devtools, allowed }
   await page.reload();
   await expect(page.getByRole('alert')).toBeVisible();
   await take('car-papers-failed', true);
+  await page.route('**/cars/*/papers?**', () => undefined); // never answered
+  await page.reload();
+  await expect(page.getByText('Looking up what ends next')).toBeVisible();
+  await take('car-papers-loading');
 });
 
 test('pictures of an insurance and a tax in parts', async ({ page, devtools, allowed }, info) => {

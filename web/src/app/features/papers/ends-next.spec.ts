@@ -114,9 +114,14 @@ describe('EndsNext', () => {
     expect((await show([], { archived: true })).said()).toEqual(['Nothing ends next.']);
   });
 
-  it('says nothing until the papers are there', async () => {
-    const { said, page } = await show(new Promise<Response>(() => undefined));
-    expect(said()).toEqual([]);
+  it.each([
+    ['en', 'Looking up what ends next'],
+    ['bg', 'Проверява се какво изтича първо'],
+  ])('until the papers are there it says only that they are on their way, in %s', async (language, words) => {
+    const { said, page } = await show(new Promise<Response>(() => undefined), { language });
+    expect(said()).toEqual([words]);
+    // A screen reader hears it from the papers below
+    expect(page.querySelector('app-loading')?.getAttribute('aria-hidden')).toBe('true');
     expect(page.querySelector('app-year-line')).toBeNull();
   });
 

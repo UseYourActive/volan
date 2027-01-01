@@ -47,7 +47,7 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | WEB-041 | Reminders that could not be read MUST NOT look like "no reminders", and what ends next MUST still be shown | `reminders`, `reminders-section` |
 | WEB-042 | "Seen" and "Paid" MUST take a reminder away without loading the page again; when the service refuses, it MUST stay and say why | `reminders`, `reminders-section` |
 | WEB-043 | Reminders MUST be read again when the page is looked at again, but at most once a minute for that reason, and after a car or a paper was changed in the client | `reminders-section` |
-| WEB-044 | The page of a car MUST begin, below its name, with the number of days to the end of the paper that ends next, or since it ended. A paper that ends within 30 days or has ended MUST be named so in a word, and only then the number has the accent. A tax whose parts are all paid is not counted | `ends-next`, `papers` |
+| WEB-044 | The page of a car MUST begin, below its name, with the number of days to the end of the paper that ends next, or since it ended. A paper that ends within 30 days or has ended MUST be named so in a word, and only then the number has the accent. A tax whose parts are all paid is not counted. While the papers load, the place of the number MUST say so, on a phone without scrolling | `ends-next`, `papers` |
 | WEB-045 | The line of twelve months MUST show every current paper that ends in this time or has ended, each with a name that can be read also when four end within one week on a phone; it MUST NOT be read by a screen reader, because the rows below say the same | `ends-next`, `papers` |
 
 Before you add one, ask: can I imagine the test? If not, the sentence is not finished.

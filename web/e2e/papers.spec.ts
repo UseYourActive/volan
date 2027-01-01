@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { chooseLanguage, expectWholeNames, looksRight, signIn, tabTo, test } from './pages';
 
 const PAPERS = '**/garage/v1/cars/*/papers**';
@@ -45,15 +45,14 @@ async function openCarWith(page: Page, ...papers: Said[]): Promise<void> {
   await expect(page.getByRole('listitem')).toHaveCount(4);
 }
 
-/** The whole button can be seen: on a phone the menu lies over the lower edge of the screen. */
-async function expectAboveTheMenu(page: Page, button: string): Promise<void> {
-  const place = page.getByRole('button', { name: button });
+/** The whole of it can be seen: on a phone the menu lies over the lower edge of the screen. */
+async function expectAboveTheMenu(place: Locator): Promise<void> {
   await expect(place).toBeInViewport({ ratio: 1 });
   const covered = await place.evaluate((element) => {
     const { left, right, bottom } = element.getBoundingClientRect();
     return !element.contains(document.elementFromPoint((left + right) / 2, bottom - 2));
   });
-  expect(covered, 'the menu covers the button').toBe(false);
+  expect(covered, 'the menu covers it').toBe(false);
 }
 
 /** With the keyboard. */
@@ -77,7 +76,7 @@ test('somebody adds, renews, corrects and deletes a paper, with the keyboard alo
   await expect(page).toHaveTitle('Add an insurance – Volan');
   await expect(page.getByLabel('First day')).toHaveValue('2026-12-31');
   await expect(page.getByText('It ends on 30 December 2027.')).toBeVisible();
-  await expectAboveTheMenu(page, 'Add the paper');
+  await expectAboveTheMenu(page.getByRole('button', { name: 'Add the paper' }));
   await looksRight(page);
 
   await expect(page.getByLabel('Kind')).toHaveCount(0);
@@ -203,6 +202,11 @@ test('papers that cannot be read are no missing papers, and the car stays', asyn
   });
   await page.reload();
   await expect(page.getByText('Loading the papers')).toBeVisible();
+  // In the place of the number, without scrolling, and a screen reader hears only that of the papers
+  await expectAboveTheMenu(page.getByText('Looking up what ends next'));
+  const heard = await page.getByRole('main').ariaSnapshot();
+  expect(heard.match(/^\s*- status.*Loading the papers/gm)).toHaveLength(1);
+  expect(heard).not.toContain('Looking up what ends next');
   await expect(page.getByText(/no papers|Not added yet/)).toHaveCount(0);
   await looksRight(page);
   arrives();
@@ -547,7 +551,7 @@ test('while a proposal is slow the form says so and shows no older day; a reload
   await expect(page.getByRole('radio', { name: 'Week', exact: true })).toBeChecked();
   await expect(page.getByLabel('Last day')).toHaveValue('2027-03-16');
   await expect(page.getByLabel('Price in euro')).toHaveValue('10.00');
-  await expectAboveTheMenu(page, 'Add the paper');
+  await expectAboveTheMenu(page.getByRole('button', { name: 'Add the paper' }));
   await page.getByRole('button', { name: 'Add the paper' }).click();
   await expect(row(page, 'Vignette')).toContainText('16 March 2027');
   await expect(row(page, 'Vignette')).toContainText('Week · €10.00');
@@ -565,7 +569,7 @@ test('when the sign-in runs out at the proposal, it is asked for again', async (
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page.getByRole('radio', { name: 'Passed' })).toBeChecked();
   await expect(page.getByLabel('Next inspection until')).toHaveValue('2028-03-09');
-  await expectAboveTheMenu(page, 'Add the paper');
+  await expectAboveTheMenu(page.getByRole('button', { name: 'Add the paper' }));
 });
 
 test('with a kept draft the button is not behind the menu, in the longest forms in Bulgarian', async ({ page }) => {
@@ -583,7 +587,7 @@ test('with a kept draft the button is not behind the menu, in the longest forms 
     await page.reload();
     await expect(page.getByText('Запазихме въведеното.')).toBeVisible();
     await expect(page.getByRole('radio', { name: choice, exact: true })).toBeChecked();
-    await expectAboveTheMenu(page, 'Добави документа');
+    await expectAboveTheMenu(page.getByRole('button', { name: 'Добави документа' }));
     await page.getByText('Още', { exact: true }).click();
     await expect(page.getByRole('textbox', { name: 'Бележка (по желание)', exact: true })).toBeVisible();
     await looksRight(page);
@@ -665,7 +669,7 @@ test('somebody adds an insurance in four parts and ticks one, with the keyboard 
   await expect(
     page.getByText('To pay until 1 April 2027, 1 July 2027, 1 October 2027 and 1 January 2028.'),
   ).toBeVisible();
-  await expectAboveTheMenu(page, 'Add the paper');
+  await expectAboveTheMenu(page.getByRole('button', { name: 'Add the paper' }));
   await looksRight(page);
   await openMore(page);
   await expect(page.getByLabel('Part 4, to pay until')).toHaveValue('2028-01-01');
@@ -728,7 +732,7 @@ test('somebody adds a tax in two parts and then the next one, with the keyboard 
   await page.keyboard.press('ControlOrMeta+a');
   await page.keyboard.type('2095'); // the played service looks at the real calendar
   await expect(page.getByText('At once it costs 5 % less until 30 April 2095.')).toBeVisible();
-  await expectAboveTheMenu(page, 'Add the paper');
+  await expectAboveTheMenu(page.getByRole('button', { name: 'Add the paper' }));
   await expectWholeNames(page);
   await looksRight(page);
   await tabTo(page, page.getByRole('radio', { name: 'At once' }));

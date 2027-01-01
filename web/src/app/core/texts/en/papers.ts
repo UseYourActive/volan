@@ -6,6 +6,7 @@ export const texts = {
     title: 'Papers',
     /** Above the papers: what ends next. The number and the words below it are those of `deadlines`. */
     next: {
+      loading: 'Looking up what ends next',
       tomorrow: 'Tomorrow',
       soon: 'Ends soon',
       nothing: 'Nothing ends next.',

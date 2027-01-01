@@ -3,13 +3,14 @@ import type { Paper } from '../../core/api/api';
 import { Language } from '../../core/texts/language';
 import { CarOutline } from '../../shared/car-outline';
 import { daysFrom, today } from '../../shared/day';
+import { Loading } from '../../shared/loading';
 import { endsSoon, isSettled, valueOf } from './papers-of-car';
 import { YearLine } from './year-line';
 
 /** The first thing on the page of a car: in how many days its next paper ends, and the next twelve months. */
 @Component({
   selector: 'app-ends-next',
-  imports: [CarOutline, YearLine],
+  imports: [CarOutline, Loading, YearLine],
   template: `
     <div class="first">
       <div class="next">
@@ -21,7 +22,10 @@ import { YearLine } from './year-line';
           }
         } @else if (papers().error()) {
           <p class="words">{{ t().papers.next.unknown }}</p>
-        } @else if (!papers().isLoading()) {
+        } @else if (papers().isLoading()) {
+          <!-- Only to be seen: a screen reader hears it from the papers below, and once is enough -->
+          <app-loading aria-hidden="true" [text]="t().papers.next.loading" />
+        } @else {
           <p class="words">{{ t().papers.next[all().length || archived() ? 'nothing' : 'noPapers'] }}</p>
         }
       </div>
