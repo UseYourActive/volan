@@ -1,5 +1,6 @@
 // Runs actionlint, with shellcheck inside, on the workflows. No check of run.mjs, but a part of its own of the quick
 // check: without Docker it cannot run, and that must not hide a broken rule. build-devtools.yml starts it too.
+// The checks that need Docker take `docker`, `fetchImage` and `listOf` from here.
 // Usage: node tools/checks/actionlint.mjs      Exit: 0 clean, 1 something found, 2 could not run, which is never a pass
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
