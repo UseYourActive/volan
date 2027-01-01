@@ -9,6 +9,7 @@ One word for one thing, in tickets, code, pages and talks. When two teams mean d
 | Model | What a make calls a car, over all its generations and bodies: A3, 3 Series, Golf | A generation (A3 8P), a body (A3 Sportback), an engine or a year |
 | Archived | The owner does not use the car any more, for example because it is sold: it is out of the list and can only be read, with its whole history. It can be brought back | Deleted, which nobody can undo |
 | Fill | What was filled into a car on one day: fuel, amount, kilometres and price. Charging an electric car is one too | The tank, or how much is in it |
+| Import | Many fills that a person took over into one car at once, from another app or a spreadsheet, after looking at what is new. All of them are saved or none | The file, which never leaves the client; typing fills one by one |
 | Consumption | What a car uses for 100 km, for each fuel by itself, measured from one full fill to the next | What the car or its maker says |
 | Paper | Something of a car that ends on a day: insurance (Гражданска отговорност), technical inspection (ГТП), vignette, tax | A photo of it, which is an attachment |
 | Deadline | The end of a current paper of a car in use, with the days left until then; negative after it. For tax it is the last day to pay | The reminder, which tells about it; the end of a paper that is history |
