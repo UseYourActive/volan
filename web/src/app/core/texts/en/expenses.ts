@@ -23,6 +23,8 @@ export const texts = {
         'Nothing is here yet. Note maintenance, a repair or tyres, and it becomes the service history of this car.',
     },
     emptyArchived: { all: 'This car has no expenses.', history: 'This car has no service history.' },
+    /** On the page of a car. */
+    last: { title: 'Last expenses', loading: 'Loading the last expenses', empty: 'No expenses noted yet' },
     expense: 'Expense',
     day: 'Day',
     workshop: 'Workshop',

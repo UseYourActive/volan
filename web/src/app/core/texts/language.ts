@@ -92,6 +92,16 @@ export class Language {
     return this.days().format(new Date(day));
   }
 
+  /** The first three letters of the month of a day. Not from `Intl`: it writes 02 for February in Bulgarian. */
+  shortMonth(day: string): string {
+    return this.month(day).slice(0, 3);
+  }
+
+  /** A day where little room is and its year is clear, such as 31 Mar. */
+  shortDay(day: string): string {
+    return `${Number(day.slice(8))} ${this.shortMonth(day)}`;
+  }
+
   /** Several things in one sentence: "a, b and c". */
   list(things: readonly string[]): string {
     return this.lists().format(things);

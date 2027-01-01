@@ -14,6 +14,19 @@ export const texts: Same<typeof en.texts> = {
   inspectionResults: { PASSED: 'Минал', FAILED: 'Не е минал', NOT_YET_INSPECTED: 'Нова кола, без преглед' },
   papers: {
     title: 'Документи',
+    next: {
+      loading: 'Проверява се какво изтича първо',
+      tomorrow: 'Утре',
+      soon: 'Изтича скоро',
+      nothing: 'Нищо не изтича.',
+      noPapers: 'Още нищо не изтича. Добавете първия документ по-долу и тук ще се броят дните му.',
+      unknown: 'Документите не можаха да се прочетат и не се знае какво изтича първо.',
+    },
+    line: {
+      names: { INSURANCE: 'Застраховка', INSPECTION: 'Преглед', VIGNETTE: 'Винетка', TAX: 'Данък' },
+      today: 'Днес',
+      ended: (date) => `изтече на ${date}`,
+    },
     loading: 'Документите се зареждат',
     empty: 'Още няма документи. Добавете този, който е у вас.',
     emptyArchived: 'Тази кола няма документи.',

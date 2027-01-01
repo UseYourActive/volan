@@ -6,7 +6,7 @@ import {
   inject,
   input,
   linkedSignal,
-  resource,
+  type ResourceRef,
   signal,
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
@@ -17,7 +17,7 @@ import { daysFrom, today } from '../../shared/day';
 import { Loading } from '../../shared/loading';
 import { Problem } from '../../shared/problem';
 import { type Mark, PaperParts } from './paper-parts';
-import { firstDayAfter, KINDS, papersOf, partsOf } from './papers-of-car';
+import { firstDayAfter, KINDS, partsOf, valueOf } from './papers-of-car';
 
 const PAGE = 20;
 const hasOpenPart = (paper: Paper) => partsOf(paper).some(({ paid }) => !paid);
@@ -45,11 +45,9 @@ export class PapersSection {
   /** Then the papers can only be read. */
   readonly archived = input(false);
 
-  protected readonly papers = resource({
-    params: () => this.carId(),
-    loader: ({ params, abortSignal }) => papersOf(this.api, params, abortSignal),
-  });
-  private readonly all = computed(() => (this.papers.hasValue() ? this.papers.value() : []));
+  /** Of this car, from `readPapers`. */
+  readonly papers = input.required<ResourceRef<Paper[] | undefined>>();
+  private readonly all = computed(() => valueOf(this.papers()) ?? []);
   protected readonly current = computed(() =>
     this.all()
       .filter((paper) => paper.current)
@@ -118,8 +116,8 @@ export class PapersSection {
         body: { paid },
       }),
     );
-    if (this.leaving.destroyed || carId !== this.carId() || !this.papers.hasValue()) return;
-    this.papers.update((all) => all?.map((one) => (one.paperId === now.paperId ? now : one)));
+    if (this.leaving.destroyed || carId !== this.carId() || !this.papers().hasValue()) return;
+    this.papers().update((all) => all?.map((one) => (one.paperId === now.paperId ? now : one)));
     const place = placeOf(paper, dueOn);
     this.ticked.update((all) => [...all.filter((one) => one !== place), ...(paid ? [place] : [])]);
   };

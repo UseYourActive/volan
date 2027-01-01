@@ -48,6 +48,8 @@ export const texts = {
     title: 'Car',
     loading: 'Loading the car',
     back: 'All cars',
+    choice: 'Your cars',
+    about: 'About the car',
     onlyName: 'Only the name is known so far. Choose "Change the car" to add the rest.',
     saved: 'The changes are saved.',
     archivedAt: (date: string) => `Archived on ${date}. Bring it back to change it.`,

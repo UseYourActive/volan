@@ -1,4 +1,4 @@
-import { dayAfter, daysFrom, isDay, today, todayInBulgaria } from './day';
+import { dayAfter, daysFrom, isDay, nextMonths, today, todayInBulgaria, yearAfter } from './day';
 
 describe('day', () => {
   afterEach(() => vi.useRealTimers());
@@ -31,5 +31,16 @@ describe('day', () => {
       vi.useFakeTimers({ now: time });
       expect(today()).toBe('2026-12-31');
     }
+  });
+
+  it('a year later is the same day, and after 29 February the 28th', () => {
+    expect(yearAfter('2026-12-31')).toBe('2027-12-31');
+    expect(yearAfter('2028-02-29')).toBe('2029-02-28');
+  });
+
+  it('the next twelve months begin after this one, also from the last day of a long month', () => {
+    const months = nextMonths('2027-01-31');
+    expect(months).toHaveLength(12);
+    expect([months[0], months[10], months[11]]).toEqual(['2027-02-01', '2027-12-01', '2028-01-01']);
   });
 });

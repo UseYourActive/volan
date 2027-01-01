@@ -397,6 +397,8 @@ test('the longest name moves nothing sideways, also in Bulgarian', async ({ page
   await looksRight(page);
   await page.getByRole('link', { name }).click();
   await page.getByRole('link', { name: 'Change the car' }).click();
+  // Until the form is there the address is still that of the car, and the reload would stay on its page
+  await expect(fieldOf(page, 'Make')).toBeVisible();
   // Such a text is not in the lists. A car from before them can have it, so the service is heard as for one of those
   const long = { make: 'm'.repeat(40), model: 'm'.repeat(40) };
   await page.route(ONE_CAR, async (route) => {

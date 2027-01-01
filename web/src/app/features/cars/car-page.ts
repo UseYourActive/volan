@@ -18,16 +18,30 @@ import { Confirm, type Question } from '../../shared/confirm';
 import { Loading } from '../../shared/loading';
 import { Problem } from '../../shared/problem';
 import { doesNotExist } from '../../shared/unknown-car';
+import { LastExpenses } from '../expenses/last-expenses';
 import { LastConsumption } from '../fuel/last-consumption';
+import { EndsNext } from '../papers/ends-next';
+import { readPapers } from '../papers/papers-of-car';
 import { PapersSection } from '../papers/papers-section';
+import { CarChoice } from './car-choice';
 import { archive, bringBack, carInAddress } from './car-in-address';
 
 type Done = 'saved' | 'archived' | 'restored' | 'paperAdded' | 'paperDeleted';
 
-/** Everything known about one car. An archived one can only be read, until it is brought back. */
+/** One car: what ends next, its papers and last expenses, then what is known about it. An archived one can only be read, until it is brought back. */
 @Component({
   selector: 'app-car-page',
-  imports: [LastConsumption, Loading, MatButtonModule, PapersSection, Problem, RouterLink],
+  imports: [
+    CarChoice,
+    EndsNext,
+    LastConsumption,
+    LastExpenses,
+    Loading,
+    MatButtonModule,
+    PapersSection,
+    Problem,
+    RouterLink,
+  ],
   templateUrl: './car-page.html',
   styleUrl: './car-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -43,6 +57,7 @@ export default class CarPage {
   readonly carId = input.required<string>();
 
   protected readonly car = carInAddress(this.carId);
+  protected readonly papers = readPapers(this.carId);
   protected readonly missing = computed(() => doesNotExist(this.car.error()));
   /** What nobody filled in is left out together with its label. */
   protected readonly facts = computed(() => {
@@ -75,6 +90,12 @@ export default class CarPage {
     };
     const done = saved ? 'saved' : paper;
     if (done) afterNextRender(() => this.done.set(done));
+  }
+
+  /** The papers were asked for at the same moment as the car, so mostly they failed with it. */
+  protected again(): void {
+    this.car.reload();
+    if (this.papers.error()) this.papers.reload();
   }
 
   protected async archiveOrBringBack({ carId, archivedAt }: Car): Promise<void> {

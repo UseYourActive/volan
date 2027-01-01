@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { chooseLanguage, expectWholeNames, looksRight, signIn, tabTo, test } from './pages';
 
 const PAPERS = '**/garage/v1/cars/*/papers**';
@@ -45,15 +45,14 @@ async function openCarWith(page: Page, ...papers: Said[]): Promise<void> {
   await expect(page.getByRole('listitem')).toHaveCount(4);
 }
 
-/** The whole button can be seen: on a phone the menu lies over the lower edge of the screen. */
-async function expectAboveTheMenu(page: Page, button: string): Promise<void> {
-  const place = page.getByRole('button', { name: button });
+/** The whole of it can be seen: on a phone the menu lies over the lower edge of the screen. */
+async function expectAboveTheMenu(place: Locator): Promise<void> {
   await expect(place).toBeInViewport({ ratio: 1 });
   const covered = await place.evaluate((element) => {
     const { left, right, bottom } = element.getBoundingClientRect();
     return !element.contains(document.elementFromPoint((left + right) / 2, bottom - 2));
   });
-  expect(covered, 'the menu covers the button').toBe(false);
+  expect(covered, 'the menu covers it').toBe(false);
 }
 
 /** With the keyboard. */
@@ -77,7 +76,7 @@ test('somebody adds, renews, corrects and deletes a paper, with the keyboard alo
   await expect(page).toHaveTitle('Add an insurance – Volan');
   await expect(page.getByLabel('First day')).toHaveValue('2026-12-31');
   await expect(page.getByText('It ends on 30 December 2027.')).toBeVisible();
-  await expectAboveTheMenu(page, 'Add the paper');
+  await expectAboveTheMenu(page.getByRole('button', { name: 'Add the paper' }));
   await looksRight(page);
 
   await expect(page.getByLabel('Kind')).toHaveCount(0);
@@ -203,6 +202,11 @@ test('papers that cannot be read are no missing papers, and the car stays', asyn
   });
   await page.reload();
   await expect(page.getByText('Loading the papers')).toBeVisible();
+  // In the place of the number, without scrolling, and a screen reader hears only that of the papers
+  await expectAboveTheMenu(page.getByText('Looking up what ends next'));
+  const heard = await page.getByRole('main').ariaSnapshot();
+  expect(heard.match(/^\s*- status.*Loading the papers/gm)).toHaveLength(1);
+  expect(heard).not.toContain('Looking up what ends next');
   await expect(page.getByText(/no papers|Not added yet/)).toHaveCount(0);
   await looksRight(page);
   arrives();
@@ -216,6 +220,82 @@ test('papers that cannot be read are no missing papers, and the car stays', asyn
   broken = false;
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(row(page, 'Insurance')).toContainText('31 March 2027');
+});
+
+/** The boxes of the names on the line of twelve months, from left to right and as drawn. */
+const namesOnTheLine = (page: Page) =>
+  page.locator('app-year-line text.name').evaluateAll((all) =>
+    all.map((text) => {
+      const { left, right, top, bottom } = text.getBoundingClientRect();
+      return { name: text.textContent.trim(), left, right, top, bottom };
+    }),
+  );
+
+/** Every name is inside the window, and none touches another one. */
+async function expectReadable(page: Page, count: number): Promise<void> {
+  const boxes = await namesOnTheLine(page);
+  expect(boxes).toHaveLength(count);
+  const width = page.viewportSize()?.width ?? 0;
+  for (const [i, one] of boxes.entries()) {
+    expect(one.left, one.name).toBeGreaterThanOrEqual(0);
+    expect(one.right, one.name).toBeLessThanOrEqual(width);
+    for (const other of boxes.slice(i + 1)) {
+      const apart =
+        one.right <= other.left || other.right <= one.left || one.bottom <= other.top || other.bottom <= one.top;
+      expect(apart, `${one.name} and ${other.name}`).toBe(true);
+    }
+  }
+}
+
+const KINDS = ['INSURANCE', 'INSPECTION', 'VIGNETTE', 'TAX'];
+const endingOn = (...days: string[]) =>
+  days.map((validUntil, i) => ({ kind: KINDS[i] ?? '', validFrom: '2026-01-01', validUntil }));
+const WEEKS = {
+  'over the change of the year': ['2026-12-31', '2027-01-02', '2027-01-05', '2027-01-06'],
+  'in the middle of the line': ['2027-06-28', '2027-07-01', '2027-07-01', '2027-07-04'],
+  'at the end of the line': ['2027-12-25', '2027-12-29', '2027-12-30', '2027-12-31'],
+  'that has passed': ['2026-12-24', '2026-12-25', '2026-12-28', '2026-12-30'],
+};
+for (const [week, days] of Object.entries(WEEKS))
+  test(`four papers within one week ${week} can all be read on the line, in Bulgarian`, async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-31T12:00:00+02:00'));
+    await openCarWith(page, ...endingOn(...days));
+    await chooseLanguage(page, 'Български');
+    await expect(page.getByRole('heading', { name: 'Документи' })).toBeVisible();
+    await expectReadable(page, 4);
+    await looksRight(page);
+    await page.setViewportSize({ width: 320, height: 700 });
+    await expectReadable(page, 4);
+    const wider = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(wider, 'the page can be moved sideways').toBeLessThanOrEqual(0);
+  });
+
+test('the page begins with what ends next, and a screen reader hears each paper once, from its row', async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date('2026-12-31T12:00:00+02:00'));
+  await openCarWith(page, ...endingOn('2027-01-12', '2027-01-12', '2028-02-01'));
+  await expect(page.getByText('12 days', { exact: true })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByText('Ends soon', { exact: true })).toBeVisible();
+  const boxes = await namesOnTheLine(page);
+  expect(boxes.map(({ name }) => name).sort()).toEqual(['Inspection 12 Jan', 'Insurance 12 Jan']);
+  expect(boxes[0]?.left).toBe(boxes[1]?.left);
+  await expectReadable(page, 2);
+  const heard = await page.getByRole('main').ariaSnapshot();
+  expect(heard.match(/12 January 2027/g)).toHaveLength(2); // the insurance and the inspection
+  expect(heard.match(/1 February 2028/g)).toHaveLength(1);
+  expect(heard).not.toMatch(/12 Jan\b/);
+});
+
+test('somebody goes from one car to another with the keyboard alone', async ({ page }) => {
+  await openCarWith(page);
+  const choice = page.getByRole('navigation', { name: 'Your cars' });
+  const other = choice.locator('a:not([aria-current])').first();
+  const name = (await other.textContent()) ?? '';
+  await tabTo(page, other);
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(name.trim());
+  await expect(choice.locator('[aria-current=page]')).toHaveText(name.trim());
 });
 
 test('an archived car shows its papers, and nothing to change them with', async ({ page }) => {
@@ -471,7 +551,7 @@ test('while a proposal is slow the form says so and shows no older day; a reload
   await expect(page.getByRole('radio', { name: 'Week', exact: true })).toBeChecked();
   await expect(page.getByLabel('Last day')).toHaveValue('2027-03-16');
   await expect(page.getByLabel('Price in euro')).toHaveValue('10.00');
-  await expectAboveTheMenu(page, 'Add the paper');
+  await expectAboveTheMenu(page.getByRole('button', { name: 'Add the paper' }));
   await page.getByRole('button', { name: 'Add the paper' }).click();
   await expect(row(page, 'Vignette')).toContainText('16 March 2027');
   await expect(row(page, 'Vignette')).toContainText('Week · €10.00');
@@ -489,7 +569,7 @@ test('when the sign-in runs out at the proposal, it is asked for again', async (
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page.getByRole('radio', { name: 'Passed' })).toBeChecked();
   await expect(page.getByLabel('Next inspection until')).toHaveValue('2028-03-09');
-  await expectAboveTheMenu(page, 'Add the paper');
+  await expectAboveTheMenu(page.getByRole('button', { name: 'Add the paper' }));
 });
 
 test('with a kept draft the button is not behind the menu, in the longest forms in Bulgarian', async ({ page }) => {
@@ -507,7 +587,7 @@ test('with a kept draft the button is not behind the menu, in the longest forms 
     await page.reload();
     await expect(page.getByText('Запазихме въведеното.')).toBeVisible();
     await expect(page.getByRole('radio', { name: choice, exact: true })).toBeChecked();
-    await expectAboveTheMenu(page, 'Добави документа');
+    await expectAboveTheMenu(page.getByRole('button', { name: 'Добави документа' }));
     await page.getByText('Още', { exact: true }).click();
     await expect(page.getByRole('textbox', { name: 'Бележка (по желание)', exact: true })).toBeVisible();
     await looksRight(page);
@@ -589,7 +669,7 @@ test('somebody adds an insurance in four parts and ticks one, with the keyboard 
   await expect(
     page.getByText('To pay until 1 April 2027, 1 July 2027, 1 October 2027 and 1 January 2028.'),
   ).toBeVisible();
-  await expectAboveTheMenu(page, 'Add the paper');
+  await expectAboveTheMenu(page.getByRole('button', { name: 'Add the paper' }));
   await looksRight(page);
   await openMore(page);
   await expect(page.getByLabel('Part 4, to pay until')).toHaveValue('2028-01-01');
@@ -652,7 +732,7 @@ test('somebody adds a tax in two parts and then the next one, with the keyboard 
   await page.keyboard.press('ControlOrMeta+a');
   await page.keyboard.type('2095'); // the played service looks at the real calendar
   await expect(page.getByText('At once it costs 5 % less until 30 April 2095.')).toBeVisible();
-  await expectAboveTheMenu(page, 'Add the paper');
+  await expectAboveTheMenu(page.getByRole('button', { name: 'Add the paper' }));
   await expectWholeNames(page);
   await looksRight(page);
   await tabTo(page, page.getByRole('radio', { name: 'At once' }));

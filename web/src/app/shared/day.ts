@@ -38,3 +38,15 @@ export function isDay(text: string | undefined): text is string {
 export const daysFrom = (now: string, day: string): number => (Date.parse(day) - Date.parse(now)) / DAY;
 
 export const dayAfter = (day: string): string => write(Date.parse(day) + DAY);
+
+/** The same day one year later; of 29 February it is the 28th. */
+export function yearAfter(day: string): string {
+  const next = `${Number(day.slice(0, 4)) + 1}${day.slice(4)}`;
+  return next.endsWith('-02-29') ? next.replace(/29$/, '28') : next;
+}
+
+/** The first day of each of the twelve months after the month of this day. */
+export function nextMonths(day: string): string[] {
+  const [year = 0, month = 0] = day.split('-').map(Number);
+  return Array.from({ length: 12 }, (_, i) => write(Date.UTC(year, month + i, 1)));
+}
