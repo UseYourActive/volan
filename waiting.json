@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T01:54:45.157Z",
+  "at": "2027-01-01T01:55:45.004Z",
   "limit": null,
   "tickets": [
     {
@@ -242,11 +242,11 @@
       "repo": "volan",
       "issue": 286,
       "title": "The service saves only makes and models of the list",
-      "kind": "running",
-      "reason": "running: backend-developer",
+      "kind": "next",
+      "reason": "next: backend-developer starts to repair failed checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T01:32:51.906Z"
+      "state": "[\"next\",null,null,487,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2027-01-01T01:55:45.004Z"
     },
     {
       "repo": "volan",
@@ -262,11 +262,11 @@
       "repo": "volan",
       "issue": 292,
       "title": "An insurance and a tax know their parts and which of them are paid",
-      "kind": "running",
-      "reason": "running: backend-developer",
+      "kind": "next",
+      "reason": "next: backend-developer starts to solve a merge conflict",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T01:32:51.906Z"
+      "state": "[\"next\",null,null,488,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2027-01-01T01:55:45.004Z"
     },
     {
       "repo": "volan",
@@ -303,10 +303,10 @@
       "issue": 302,
       "title": "One picture of each car in the service, for its owner only",
       "kind": "same-file",
-      "reason": "same file as PR #449: `services/garage/db-migration/common`",
+      "reason": "same file as PR #488: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",449,null,null,null,null,null]",
-      "since": "2027-01-01T01:47:39.534Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",488,null,null,null,null,null]",
+      "since": "2027-01-01T01:55:45.004Z"
     },
     {
       "repo": "volan",
@@ -353,10 +353,10 @@
       "issue": 316,
       "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
       "kind": "same-file",
-      "reason": "same file as PR #449: `services/garage/db-migration/common`",
+      "reason": "same file as PR #488: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",449,null,null,null,null,null]",
-      "since": "2027-01-01T01:47:39.534Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",488,null,null,null,null,null]",
+      "since": "2027-01-01T01:55:45.004Z"
     },
     {
       "repo": "volan",
@@ -573,10 +573,10 @@
       "issue": 358,
       "title": "Decide who may see and change a shared car, and how somebody gets in",
       "kind": "same-file",
-      "reason": "same file as ticket #286: `services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java`",
+      "reason": "same file as PR #487: `services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java\",null,286,null,null,null,null]",
-      "since": "2026-12-31T21:49:44.535Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java\",487,null,null,null,null,null]",
+      "since": "2027-01-01T01:55:45.004Z"
     },
     {
       "repo": "volan",
@@ -673,10 +673,10 @@
       "issue": 369,
       "title": "A car knows its ecological group, in the service",
       "kind": "same-file",
-      "reason": "same file as ticket #286: `services/garage/app/src/main/java/com/volan/garage/bm/car/entity/CarDetailsDO.java`",
+      "reason": "same file as PR #487: `services/garage/app/src/main/java/com/volan/garage/bm/car/entity/CarDetailsDO.java`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/entity/CarDetailsDO.java\",null,286,null,null,null,null]",
-      "since": "2027-01-01T00:03:56.106Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/entity/CarDetailsDO.java\",487,null,null,null,null,null]",
+      "since": "2027-01-01T01:55:45.004Z"
     },
     {
       "repo": "volan",
@@ -745,10 +745,10 @@
       "issue": 402,
       "title": "After a reload, one press of \"back\" leads to the page before",
       "kind": "pr",
-      "reason": "PR #476 is approved and waits to be merged; 1 ticket waits for its files",
+      "reason": "PR #476 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,476,null,null,null,null,null]",
-      "since": "2027-01-01T01:54:45.157Z"
+      "state": "[\"pr\",\"checks\",null,476,null,null,null,null,null]",
+      "since": "2027-01-01T01:55:45.004Z"
     },
     {
       "repo": "volan",
@@ -775,10 +775,10 @@
       "issue": 454,
       "title": "An index that gave up while it was built is cleared away and built again by the next run",
       "kind": "same-file",
-      "reason": "same file as PR #453: `services/garage/app/src/test/java/com/volan/garage`",
+      "reason": "same file as PR #488: `services/garage/db-migration`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/test/java/com/volan/garage\",453,null,null,null,null,null]",
-      "since": "2027-01-01T01:47:39.534Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration\",488,null,null,null,null,null]",
+      "since": "2027-01-01T01:55:45.004Z"
     },
     {
       "repo": "volan",
@@ -805,10 +805,10 @@
       "issue": 472,
       "title": "The documents say what the app of release 0.2.0 does, and that it needs https",
       "kind": "same-file",
-      "reason": "same file as PR #449: `android/app/src/main/res/values/strings.xml`",
+      "reason": "same file as PR #488: `android/app/src/main/res/values/strings.xml`",
       "also": [],
-      "state": "[\"same-file\",null,\"android/app/src/main/res/values/strings.xml\",449,null,null,null,null,null]",
-      "since": "2027-01-01T01:47:39.534Z"
+      "state": "[\"same-file\",null,\"android/app/src/main/res/values/strings.xml\",488,null,null,null,null,null]",
+      "since": "2027-01-01T01:55:45.004Z"
     },
     {
       "repo": "volan",
