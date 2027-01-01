@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T11:05:19.809Z",
+  "at": "2027-01-01T11:10:15.421Z",
   "limit": null,
   "tickets": [
     {
@@ -27,12 +27,12 @@
       "issue": 72,
       "title": "Add, change and archive a car in the app",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #553",
+      "reason": "running: examiner on PR #553",
       "also": [
         "PR #553 is being changed"
       ],
-      "state": "[\"running\",null,null,553,null,null,null,\"security-reviewer\",null]",
-      "since": "2027-01-01T11:04:38.648Z"
+      "state": "[\"running\",null,null,553,null,null,null,\"examiner\",null]",
+      "since": "2027-01-01T11:10:15.421Z"
     },
     {
       "repo": "volan",
@@ -1021,6 +1021,116 @@
       "also": [],
       "state": "[\"idea\",null,null,null,null,null,null,null,null]",
       "since": "2027-01-01T11:01:50.820Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 603,
+      "title": "The service `notifications` exists: it answers the ways of a person, with its own database and pipeline",
+      "kind": "same-file",
+      "reason": "same file as ticket #590: `services/garage/app/src/main/java/com/volan/garage/bm/phone/boundary/PhoneBF.java`",
+      "also": [],
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/phone/boundary/PhoneBF.java\",null,590,null,null,null,null]",
+      "since": "2027-01-01T11:10:15.421Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 604,
+      "title": "`notifications` runs in the local cluster, behind the gateway, within a measured memory limit",
+      "kind": "waits-for",
+      "reason": "waits for ticket #603",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[603],null,null,null]",
+      "since": "2027-01-01T11:10:15.421Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 605,
+      "title": "Messages wait in the database, and each is sent by one copy, tried again, and ended",
+      "kind": "waits-for",
+      "reason": "waits for ticket #603",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[603],null,null,null]",
+      "since": "2027-01-01T11:10:15.421Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 606,
+      "title": "The texts of a message: reminder, test and confirmation, in Bulgarian and English",
+      "kind": "waits-for",
+      "reason": "waits for ticket #603",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[603],null,null,null]",
+      "since": "2027-01-01T11:10:15.421Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 607,
+      "title": "Messages leave as e-mails through any mail server, and through a played one in tests and the local cluster",
+      "kind": "waits-for",
+      "reason": "waits for ticket #605, #606",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[605,606],null,null,null]",
+      "since": "2027-01-01T11:10:15.421Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 608,
+      "title": "A person confirms their address, switches e-mail on, and sends themselves a test, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #604, #607",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[604,607],null,null,null]",
+      "since": "2027-01-01T11:10:15.421Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 609,
+      "title": "The service `notifications` gets a token that opens only the events",
+      "kind": "waits-for",
+      "reason": "waits for ticket #325",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[325],null,null,null]",
+      "since": "2027-01-01T11:10:15.421Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 610,
+      "title": "A reminder of the garage becomes one e-mail for whoever switched it on",
+      "kind": "waits-for",
+      "reason": "waits for ticket #608, #609, #321",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[608,609,321],null,null,null]",
+      "since": "2027-01-01T11:10:15.421Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 611,
+      "title": "`notifications` tells other services whether a reminder was sent or failed",
+      "kind": "waits-for",
+      "reason": "waits for ticket #610",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[610],null,null,null]",
+      "since": "2027-01-01T11:10:15.421Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 612,
+      "title": "An alarm rings when messages are not delivered, and the whole way is proved with both services",
+      "kind": "waits-for",
+      "reason": "waits for ticket #610",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[610],null,null,null]",
+      "since": "2027-01-01T11:10:15.421Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 613,
+      "title": "Telegram as a way in `notifications`, switched off",
+      "kind": "waits-for",
+      "reason": "waits for ticket #607",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[607],null,null,null]",
+      "since": "2027-01-01T11:10:15.421Z"
     }
   ]
 }
