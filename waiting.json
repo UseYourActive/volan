@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T03:54:39.616Z",
+  "at": "2027-01-01T03:59:15.473Z",
   "limit": null,
   "tickets": [
     {
@@ -26,11 +26,11 @@
       "repo": "volan",
       "issue": 53,
       "title": "Page: what the car costs",
-      "kind": "pr",
-      "reason": "PR #485 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,485,null,null,null,null,null]",
-      "since": "2027-01-01T03:44:44.183Z"
+      "state": "[\"next\",null,null,485,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T03:59:15.473Z"
     },
     {
       "repo": "volan",
@@ -248,13 +248,11 @@
       "repo": "volan",
       "issue": 294,
       "title": "Forms of their own for vignette and inspection",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #489",
-      "also": [
-        "PR #489 is being changed"
-      ],
-      "state": "[\"running\",null,null,489,null,null,null,\"frontend-developer\",null]",
-      "since": "2027-01-01T03:52:21.790Z"
+      "kind": "pr",
+      "reason": "PR #489 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,489,null,null,null,null,null]",
+      "since": "2027-01-01T03:59:15.473Z"
     },
     {
       "repo": "volan",
