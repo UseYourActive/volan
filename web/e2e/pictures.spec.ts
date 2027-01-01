@@ -1,6 +1,7 @@
 import { expect, type Page, type TestInfo } from '@playwright/test';
 import { measure, test } from './design';
 import { answerWith, DEADLINES, PAPERS } from './deadlines';
+import { failToRemind, remindOf, TWO } from './reminders';
 import { chooseLanguage, expectTheLook, openAccount, signIn, fieldOf } from './pages';
 
 /** The pictures a person or the designer looks at: npm run pictures, then test-results/pictures */
@@ -90,6 +91,38 @@ test('pictures of what ends next', async ({ page, devtools, allowed }, info) => 
   await page.reload();
   await expect(page.getByRole('alert')).toBeVisible();
   await take('next-failed');
+});
+
+test('pictures of reminders', async ({ page, devtools, allowed }, info) => {
+  allowed.push(/Failed to load resource/); // the refused ones
+  const take = camera(page, devtools, info);
+  await answerWith(page, PAPERS.soon);
+  await remindOf(page, TWO);
+  await signIn(page, 'Sam', '');
+  await expect(page.getByRole('heading', { name: 'Reminders' })).toBeVisible();
+  await take('reminders');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('reminders-dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await chooseLanguage(page, 'Български');
+  await take('reminders-bg');
+  await chooseLanguage(page, 'English');
+  await page.route('**/garage/v1/reminders/*/seen', (route) =>
+    route.fulfill({ status: 404, contentType: 'application/problem+json', body: '{"code":"REMINDER_NOT_FOUND"}' }),
+  );
+  const seen = page.getByRole('button', { name: /^Seen/ });
+  await seen.first().click();
+  await expect(page.getByRole('alert')).toBeVisible();
+  await take('reminders-refused');
+  await page.unroute('**/garage/v1/reminders/*/seen');
+  await page.route('**/garage/v1/reminders/*/seen', (route) => route.fulfill({ status: 204 }));
+  await seen.first().click();
+  await expect(seen).toHaveCount(1);
+  await take('reminders-seen');
+  await failToRemind(page);
+  await page.reload();
+  await expect(page.getByText('The reminders could not be read')).toBeVisible();
+  await take('reminders-failed');
 });
 
 test('pictures of the menu and of a list without cars', async ({ page, devtools }, info) => {

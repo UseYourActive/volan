@@ -18,7 +18,7 @@ What Volan can do is kept on [one page of its own](../features.md), and the orde
 
 **Every rival is strong in one part of life with a car. Volan plans all four:** papers and costs, the road, friends and family, and the car itself. Today it does only a small piece of the first.
 
-1. **Finish the garage first.** All four apps for papers remind; Volan makes reminders, but shows them to nobody yet
+1. **Finish the garage first.** All four apps for papers remind; Volan does it only in the browser, not yet on the phone
 2. **Make moving over easy.** None of the Bulgarian apps lists an import
 3. **Then friends on the way.** No app we read lists picking up friends as one flow
 

@@ -605,16 +605,18 @@ test('somebody adds an insurance in four parts and ticks one, with the keyboard 
   const paid = (day: string) => insurance.getByRole('button', { name: `Paid: the part until ${day}` });
   await expect(insurance.getByRole('button')).toHaveCount(3);
   await looksRight(page);
-  let loads = 0;
+  const loads: string[] = [];
   page.on('request', (request) => {
-    if (request.method() === 'GET' && request.url().includes('/garage/')) loads++;
+    if (request.method() === 'GET' && request.url().includes('/garage/')) loads.push(new URL(request.url()).pathname);
   });
   await tabTo(page, paid('1 July 2027'), PAST_THE_PAGE);
   await page.keyboard.press('Enter');
   const back = insurance.getByRole('button', { name: 'Take back: the part until 1 July 2027' });
   await expect(back).toBeFocused();
-  expect(loads, 'nothing is loaded again').toBe(0);
+  // The number in the menu can be another one now; nothing of the page itself is loaded again
+  await expect.poll(() => loads).toEqual(['/garage/v1/reminders']);
   await looksRight(page);
+  expect(loads, 'also not later').toHaveLength(1);
   await expectPartsApart(page);
   await page.reload();
   await expect(insurance.getByRole('button')).toHaveCount(2);

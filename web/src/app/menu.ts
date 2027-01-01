@@ -1,5 +1,5 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { ChangeDetectionStrategy, Component, type ElementRef, inject, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, type ElementRef, inject, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterLink, RouterLinkActive } from '@angular/router';
@@ -7,6 +7,7 @@ import { filter } from 'rxjs';
 import { SignIn } from './core/sign-in/sign-in';
 import type { Texts } from './core/texts/en';
 import { Language } from './core/texts/language';
+import { Reminders } from './features/deadlines/reminders';
 import { LanguageChoice } from './language-choice';
 
 interface Entry {
@@ -14,6 +15,8 @@ interface Entry {
   name: (texts: Texts) => string;
   /** The lines of a picture of 24 by 24. */
   icon: string;
+  /** The number of open reminders stands beside it. */
+  counted?: true;
 }
 
 /** The pages of the menu, in this order. A new page adds its line here, once it exists. Its name fits a phone (D1.3). */
@@ -22,6 +25,7 @@ const PAGES: Entry[] = [
     path: '/',
     name: (t) => t.deadlines.menu,
     icon: 'M4 6H20V20H4ZM4 10.5H20M8 3.5V6M16 3.5V6M12 13V15.5L14 17',
+    counted: true,
   },
   {
     path: '/cars',
@@ -45,6 +49,8 @@ export class Menu {
   protected readonly signIn = inject(SignIn);
   protected readonly t = inject(Language).texts;
   protected readonly pages = PAGES;
+  private readonly open = inject(Reminders).open;
+  protected readonly reminders = computed(() => this.open().length);
   private readonly account = viewChild<ElementRef<HTMLElement>>('account');
 
   constructor() {
