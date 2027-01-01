@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:10:32.258Z",
+  "at": "2027-01-01T10:17:41.413Z",
   "limit": null,
   "tickets": [
     {
@@ -248,13 +248,11 @@
       "repo": "volan",
       "issue": 316,
       "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #544",
-      "also": [
-        "PR #544 is being changed"
-      ],
-      "state": "[\"running\",null,null,544,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T10:02:31.212Z"
+      "kind": "pr",
+      "reason": "PR #544 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,544,null,null,null,null,null]",
+      "since": "2027-01-01T10:17:41.413Z"
     },
     {
       "repo": "volan",
@@ -592,13 +590,11 @@
       "repo": "volan",
       "issue": 444,
       "title": "The speed of our pages is measured in every pull request of the client",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #459",
-      "also": [
-        "PR #459 is being changed"
-      ],
-      "state": "[\"running\",null,null,459,null,null,null,\"code-reviewer\",null]",
-      "since": "2027-01-01T10:04:25.373Z"
+      "kind": "pr",
+      "reason": "PR #459 is approved and waits to be merged; no ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,459,null,null,null,null,null]",
+      "since": "2027-01-01T10:17:41.413Z"
     },
     {
       "repo": "volan",
@@ -649,6 +645,16 @@
       "also": [],
       "state": "[\"same-file\",null,\"services/garage/localdeployment/compose.yaml\",544,null,null,null,null,null]",
       "since": "2027-01-01T10:00:38.455Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 545,
+      "title": "The contracts check tries again when Docker Hub does not answer",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
+      "also": [],
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2027-01-01T10:17:41.413Z"
     }
   ]
 }
