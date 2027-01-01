@@ -1,7 +1,8 @@
 // Compares the connections that all copies of a service may open, also during a deploy, with what PostgreSQL gives.
 // Looks at each service alone, and at its default data source only. Reads files only, never a cluster or a database.
 import { spawnSync } from 'node:child_process';
-import { files, lineOf, read } from './lib.mjs';
+import { existsSync } from 'node:fs';
+import { files, read } from './lib.mjs';
 
 /**
  * PostgreSQL gives 97 connections to users that are no administrators: max_connections is 100, and 3 are reserved.
@@ -12,9 +13,33 @@ const LIMIT = 60;
 const SETTINGS = 'app/src/main/resources/application.properties';
 const POOL = 'quarkus.datasource.jdbc.max-size';
 
-/** The settings as { profiles, name, value, line }, without comments. */
-const settingsIn = (text) => [...text.matchAll(/^[ \t]*(?:%\{?([\w,-]+)\}?\.)?([^\s#!%=:][^\s=:]*)[ \t]*[=: \t][ \t]*(.*)$/gm)]
-  .map((m) => ({ profiles: m[1]?.split(',') ?? [], name: m[2], value: m[3].trim(), line: lineOf(text, m.index) }));
+// Where an installation puts kubectl. The list is fixed, and /usr/local/bin is left out, for the reason in actionlint.mjs.
+export const PLACES = process.platform === 'win32'
+  ? [String.raw`C:\Program Files\Docker\Docker\resources\bin\kubectl.exe`]
+  : ['/usr/bin/kubectl', '/snap/bin/kubectl', '/opt/homebrew/bin/kubectl', '/Applications/Docker.app/Contents/Resources/bin/kubectl'];
+
+/** Starts kubectl in a folder, from the first place that has it. */
+export function kubectl(args, cwd, places = PLACES) {
+  const program = places.find((p) => existsSync(p));
+  if (!program) throw new Error(`kubectl not found as ${places.join(' or ')}`);
+  const run = spawnSync(program, args, { cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  if (run.error) throw new Error(`kubectl does not start: ${run.error.message}`);
+  return run;
+}
+
+/** One line as { profiles, name, value }. Between name and value stands "=", ":" or only a space. */
+function settingIn(line) {
+  const profile = /^%\{?([\w,-]+)\}?\./.exec(line);
+  const text = line.slice(profile?.[0].length ?? 0);
+  const end = text.search(/[=:\s]/);
+  const name = end < 0 ? text : text.slice(0, end);
+  const value = text.slice(name.length).trim().replace(/^[=:]/, '').trim();
+  return { profiles: profile?.[1].split(',') ?? [], name, value };
+}
+
+/** The settings as { profiles, name, value, line }, without comments and empty lines. */
+const settingsIn = (text) => text.split('\n').map((line, i) => ({ ...settingIn(line.trim()), line: i + 1 }))
+  .filter((s) => s.name && !/^[#!]/.test(s.name));
 
 /** The largest pool that a running copy can have. Lines only for tests and development do not count. */
 function poolIn(settings) {
@@ -27,7 +52,7 @@ function poolIn(settings) {
 
 /** What stands behind a key, without quotes; undefined when the key is not there. */
 const valueOf = (text, pattern) => pattern.exec(text)?.[1].replace(/^(["'])(.*)\1$/, '$2');
-const whole = (value) => (/^\d+$/.test(value ?? '') ? Number(value) : NaN);
+const whole = (value) => (/^\d+$/.test(value ?? '') ? Number(value) : Number.NaN);
 
 /** The copies of a Deployment and those added during a deploy, from text that kubectl has put into its usual form. */
 function copiesIn(yaml) {
@@ -65,8 +90,7 @@ export function check(root) {
   for (const overlay of overlays) {
     const folder = `assembly-kubernetes/overlays/${overlay}`;
     const say = (text) => problems.push({ file: `${folder}/kustomization.yaml`, text });
-    const built = spawnSync('kubectl', ['kustomize', folder], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-    if (built.error) throw new Error(`kubectl does not start: ${built.error.message}`);
+    const built = kubectl(['kustomize', folder], root);
     if (built.status !== 0) { say(`cannot be built: ${built.stderr.trim().split('\n').at(-1).slice(0, 300)}`); continue; }
     const { problem, name, copies, more } = copiesIn(built.stdout);
     if (problem) { say(problem); continue; }

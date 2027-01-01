@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { after, test } from 'node:test';
-import { check } from './connections.mjs';
+import { check, kubectl, PLACES } from './connections.mjs';
 
 const made = [];
 after(() => made.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
@@ -109,6 +109,22 @@ test('lines for tests do not count, and the higher value counts beside one for p
   assert.deepEqual(found(`${pool(8)}%test.quarkus.datasource.jdbc.max-size=99\n%dev.quarkus.datasource.jdbc.max-size=99\n`, yaml), []);
   assertProblems(found(`${pool(8)}%prod.quarkus.datasource.jdbc.max-size=70\n`, yaml), /may open 70 /);
   assertProblems(found(`${pool(70)}%prod.quarkus.datasource.jdbc.max-size=8\n`, yaml), /may open 70 /);
+});
+
+test('a setting is read with each way to write it', () => {
+  const yaml = deployment({ replicas: 1, strategy: rolling(0) });
+  for (const line of ['NAME=70', '  NAME = 70  ', 'NAME:70', 'NAME : 70', 'NAME 70', '%prod.NAME=70', '%{prod,test}.NAME=70']) {
+    const settings = `\n! NAME=99\nquarkus.datasource.db-kind=postgresql\n${line}\n`.replaceAll('NAME', 'quarkus.datasource.jdbc.max-size');
+    assertProblems(found(settings, yaml), /may open 70 /);
+  }
+});
+
+test('kubectl is started from its fixed places, the first that has it, and a missing one is never a pass', () => {
+  const run = kubectl(['-p', '"started"'], tmpdir(), ['/nonexistent/kubectl', process.execPath]);
+  assert.equal(run.stdout.trim(), 'started');
+  assert.throws(() => kubectl([], tmpdir(), ['/nonexistent/a', '/nonexistent/b']), /kubectl not found as \/nonexistent\/a or \/nonexistent\/b/);
+  assert.throws(() => kubectl([], tmpdir(), [tmpdir()]), /kubectl does not start/);
+  assert.deepEqual(PLACES.filter((p) => p.startsWith('/usr/local/bin/')), []);
 });
 
 test('an overlay that cannot be built is a problem', () => {
