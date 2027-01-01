@@ -38,9 +38,3 @@ export function isDay(text: string | undefined): text is string {
 export const daysFrom = (now: string, day: string): number => (Date.parse(day) - Date.parse(now)) / DAY;
 
 export const dayAfter = (day: string): string => write(Date.parse(day) + DAY);
-
-/** The last day of a year that begins on this one. */
-export function yearFrom(first: string): string {
-  const day = new Date(first);
-  return write(Date.UTC(day.getUTCFullYear() + 1, day.getUTCMonth(), day.getUTCDate() - 1));
-}
