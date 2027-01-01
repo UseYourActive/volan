@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T02:37:39.993Z",
+  "at": "2027-01-01T02:38:27.587Z",
   "limit": null,
   "tickets": [
     {
@@ -26,13 +26,11 @@
       "repo": "volan",
       "issue": 53,
       "title": "Page: what the car costs",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #485",
-      "also": [
-        "PR #485 is being changed"
-      ],
-      "state": "[\"running\",null,null,485,null,null,null,\"code-reviewer\",null]",
-      "since": "2027-01-01T02:35:28.689Z"
+      "kind": "pr",
+      "reason": "PR #485 is approved and waits to be merged; 5 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,485,null,null,null,null,null]",
+      "since": "2027-01-01T02:38:27.587Z"
     },
     {
       "repo": "volan",
@@ -230,11 +228,13 @@
       "repo": "volan",
       "issue": 286,
       "title": "The service saves only makes and models of the list",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,487,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T02:37:39.993Z"
+      "kind": "running",
+      "reason": "running: ui-tester on PR #487",
+      "also": [
+        "PR #487 is being changed"
+      ],
+      "state": "[\"running\",null,null,487,null,null,null,\"ui-tester\",null]",
+      "since": "2027-01-01T02:38:27.587Z"
     },
     {
       "repo": "volan",
@@ -250,13 +250,11 @@
       "repo": "volan",
       "issue": 292,
       "title": "An insurance and a tax know their parts and which of them are paid",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #488",
-      "also": [
-        "PR #488 is being changed"
-      ],
-      "state": "[\"running\",null,null,488,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T02:23:28.999Z"
+      "kind": "pr",
+      "reason": "PR #488 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,488,null,null,null,null,null]",
+      "since": "2027-01-01T02:38:27.587Z"
     },
     {
       "repo": "volan",
@@ -818,11 +816,11 @@
       "repo": "volan",
       "issue": 496,
       "title": "Owner: rename one commit on the branch of #444, so that its pull request can be merged",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2027-01-01T02:37:39.993Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2027-01-01T02:38:27.587Z"
     }
   ]
 }
