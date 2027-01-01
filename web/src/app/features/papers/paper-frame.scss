@@ -35,9 +35,19 @@ summary {
   justify-content: flex-end;
 }
 
-/* Lower fields, 44px as in the form of a car: with a kept draft the button stays on the screen */
+/* Lower fields, 44px as in the form of a car: a part of what keeps the button on the screen with a kept draft */
 @media (width < 600px) {
   :host {
     @include mat.form-field-density(-3);
+  }
+
+  app-draft-note:not(.quiet) {
+    margin-bottom: calc(-1 * var(--space-1));
+  }
+
+  /* Beside a closed "More", and only as wide as the button, so that "More" can still be pressed */
+  details:not([open]) + .actions {
+    align-self: flex-end;
+    margin-top: calc(-1 * (var(--touch) + var(--space-2)));
   }
 }

@@ -203,7 +203,7 @@ test('pictures of the papers of a car', async ({ page, devtools }, info) => {
   await take('delete-paper');
 });
 
-test('pictures of the forms of a vignette and an inspection', async ({ page, devtools, allowed }, info) => {
+test('pictures of the form of a vignette', async ({ page, devtools, allowed }, info) => {
   allowed.push(/Failed to load resource/); // the refused proposal
   const take = camera(page, devtools, info);
   await signIn(page, 'Anna', 'cars');
@@ -230,13 +230,30 @@ test('pictures of the forms of a vignette and an inspection', async ({ page, dev
   await chooseLanguage(page, 'Български');
   await take('new-vignette-day-bg');
   await chooseLanguage(page, 'English');
+  await page.reload(); // brings back what was chosen as after a sign-in that ran out
+  await expect(page.getByText('We kept what you typed.')).toBeVisible();
+  await take('new-vignette-kept');
+  await chooseLanguage(page, 'Български');
+  await take('new-vignette-kept-bg');
+  await chooseLanguage(page, 'English');
+  await page.route('**/paper-proposal?**', () => undefined); // never answered
+  await page.getByText('Month', { exact: true }).click();
+  await expect(page.getByText('Working out the days')).toBeVisible();
+  await take('new-vignette-slow');
+  await page.unroute('**/paper-proposal?**');
   await page.route('**/paper-proposal?**', (route) => route.fulfill({ status: 503, json: {} }));
   await page.getByText('Week', { exact: true }).click();
   await expect(page.getByRole('alert')).toBeVisible();
   await take('new-vignette-failed');
-  await page.unroute('**/paper-proposal?**');
-  await page.getByRole('link', { name: 'Back to the car' }).click();
+});
 
+test('pictures of the form of an inspection', async ({ page, devtools }, info) => {
+  const take = camera(page, devtools, info);
+  await signIn(page, 'Anna', 'cars');
+  await page
+    .getByRole('link', { name: /^Old van/ })
+    .first()
+    .click();
   await page.getByRole('link', { name: 'Renew the inspection' }).click();
   await expect(page.getByLabel('Next inspection until')).toBeVisible();
   await take('renew-inspection');
@@ -251,7 +268,11 @@ test('pictures of the forms of a vignette and an inspection', async ({ page, dev
   await take('renew-inspection-bg', true);
   await page.getByText('Нова кола', { exact: false }).click();
   await take('new-car-inspection-bg');
+  await page.reload();
+  await expect(page.getByText('Запазихме')).toBeVisible();
+  await take('new-car-inspection-kept-bg');
   await chooseLanguage(page, 'English');
+  await take('new-car-inspection-kept');
   await page.getByRole('link', { name: 'Back to the car' }).click();
   await page.getByRole('link', { name: 'Inspection', exact: true }).click();
   await expect(page.getByLabel('Station')).toHaveValue('Example Station');

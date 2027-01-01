@@ -25,6 +25,7 @@
 | 1 | The papers cannot be loaded | What did not work, and "Try again". The rest of the car is there |
 | 1 | The car is archived | Its papers, without a way to change them |
 | 3 | The new paper begins later than today | Also the line "Begins on" with the day; the paper that still counts today is under "Earlier papers" |
+| 3 | Working out the days and the price takes long | That it is being done; the days and the price of an earlier choice are gone, those they typed stay |
 | 3 | The days and the price cannot be worked out | That this did not work. They type them and go on |
 | 3 | The address names no kind, or an unknown one | The four kinds to choose from |
 | 4 | The last day is before the first one, or a value is not possible | At the field, what to choose or write. Nothing is sent |

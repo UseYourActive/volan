@@ -117,7 +117,7 @@ The letters are files of the client in [`src/fonts`](../src/fonts), with their [
 - **D7.6** A field that may stay empty says so in its name: "Number plate (optional)", never in the text below it. *Check:* send the empty form; is every field without "(optional)" refused?
 - **D7.7** A new form shows at most five fields. What is seldom needed stands behind "More", a `details` below them, which is open when something in it is filled, and opens when something in it is wrong. So far the forms of a vignette and of an inspection have it. *Check:* count; then send a wrong value from behind it.
 - **D7.8** Up to six choices that decide about other fields are buttons that are all visible, `app-choice-field`: for the keyboard a group of radio buttons, the chosen one filled with the colour of text. Longer lists are a `mat-select`. *Check:* the arrow keys move the choice.
-- **D7.9** What the application works out stands in a field that can be changed, and a value typed there is not replaced. When it cannot be worked out, a sentence says so and the field is typed by hand. *Check:* the browser test `papers`.
+- **D7.9** What the application works out stands in a field that can be changed, and a value typed there is not replaced. When it cannot be worked out, a sentence says so and the field is typed by hand. While it is worked out, the field does not show the value of an earlier choice, and a sentence says so when it takes longer than a moment. *Check:* the browser test `papers`.
 
 ## D8. Messages
 

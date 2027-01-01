@@ -44,6 +44,17 @@ async function openCarWith(page: Page, ...papers: Said[]): Promise<void> {
   await expect(page.getByRole('listitem')).toHaveCount(4);
 }
 
+/** The whole button can be seen: on a phone the menu lies over the lower edge of the screen. */
+async function expectAboveTheMenu(page: Page, button: string): Promise<void> {
+  const place = page.getByRole('button', { name: button });
+  await expect(place).toBeInViewport({ ratio: 1 });
+  const covered = await place.evaluate((element) => {
+    const { left, right, bottom } = element.getBoundingClientRect();
+    return !element.contains(document.elementFromPoint((left + right) / 2, bottom - 2));
+  });
+  expect(covered, 'the menu covers the button').toBe(false);
+}
+
 const row = (page: Page, kind: string) =>
   page.getByRole('region', { name: 'Papers' }).getByRole('listitem').filter({ hasText: kind });
 const INSURANCE = { kind: 'INSURANCE', validFrom: '2026-04-01', validUntil: '2027-03-31' };
@@ -392,6 +403,68 @@ test('a proposal that does not come is said, and the vignette is typed by hand',
   await page.getByLabel('Last day').fill('2027-03-16');
   await page.getByRole('button', { name: 'Add the paper' }).click();
   await expect(row(page, 'Vignette')).toContainText('16 March 2027');
+});
+
+test('while a proposal is slow the form says so and shows no older day; a reload asks again', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-03-10T12:00:00+02:00'));
+  await openCarWith(page);
+  await page.getByRole('link', { name: 'Add a vignette' }).click();
+  await page.getByRole('radio', { name: 'Month' }).check();
+  await expect(page.getByLabel('Last day')).toHaveValue('2027-04-09');
+  await page.route('**/paper-proposal?**', () => undefined); // never answered
+  await page.getByRole('radio', { name: 'Week', exact: true }).check();
+  await expect(page.getByText('Working out the days and the price')).toBeVisible();
+  await expect(page.getByLabel('Last day')).toHaveValue('');
+  await expect(page.getByLabel('Price in euro')).toHaveValue('');
+  await page.getByRole('button', { name: 'Add the paper' }).click();
+  await expect(page.getByRole('button', { name: 'Working it out' })).toBeDisabled();
+  await looksRight(page);
+
+  await page.unroute('**/paper-proposal?**');
+  await page.reload();
+  await expect(page.getByText('We kept what you typed. Check it and save.')).toBeVisible();
+  await expect(page.getByRole('radio', { name: 'Week', exact: true })).toBeChecked();
+  await expect(page.getByLabel('Last day')).toHaveValue('2027-03-16');
+  await expect(page.getByLabel('Price in euro')).toHaveValue('10.00');
+  await expectAboveTheMenu(page, 'Add the paper');
+  await page.getByRole('button', { name: 'Add the paper' }).click();
+  await expect(row(page, 'Vignette')).toContainText('16 March 2027');
+  await expect(row(page, 'Vignette')).toContainText('Week · €10.00');
+});
+
+test('when the sign-in runs out at the proposal, it is asked for again', async ({ page, allowed }) => {
+  allowed.push(REFUSED);
+  await page.clock.setFixedTime(new Date('2027-03-10T12:00:00+02:00'));
+  await openCarWith(page);
+  await page.getByRole('link', { name: 'Add an inspection' }).click();
+  await page.route('**/paper-proposal?**', (route) => route.fulfill(NOT_SIGNED_IN));
+  await page.getByText('Passed', { exact: true }).click(); // check() would look at it again, and the form is gone by then
+  await expect(page.getByText('You were signed out because the time was over.')).toBeVisible();
+  await page.unroute('**/paper-proposal?**');
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await expect(page.getByRole('radio', { name: 'Passed' })).toBeChecked();
+  await expect(page.getByLabel('Next inspection until')).toHaveValue('2028-03-09');
+  await expectAboveTheMenu(page, 'Add the paper');
+});
+
+test('with a kept draft the button is not behind the menu, in the longest forms in Bulgarian', async ({ page }) => {
+  await openCarWith(page);
+  const car = page.url();
+  await chooseLanguage(page, 'Български');
+  for (const [kind, choice] of [
+    ['VIGNETTE', 'Ден'],
+    ['INSPECTION', 'Нова кола, без преглед'],
+  ]) {
+    await page.goto(`${car}/papers/new?kind=${kind}`);
+    await page.getByRole('radio', { name: choice, exact: true }).check();
+    await page.reload();
+    await expect(page.getByText('Запазихме въведеното.')).toBeVisible();
+    await expect(page.getByRole('radio', { name: choice, exact: true })).toBeChecked();
+    await expectAboveTheMenu(page, 'Добави документа');
+    await page.getByText('Още', { exact: true }).click();
+    await expect(page.getByRole('textbox', { name: 'Бележка (по желание)', exact: true })).toBeVisible();
+    await looksRight(page);
+  }
 });
 
 test('a vignette is there again after the sign-in ran out, and not in the form of an inspection', async ({
