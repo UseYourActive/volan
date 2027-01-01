@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T03:53:10.872Z",
+  "at": "2027-01-01T03:54:39.616Z",
   "limit": null,
   "tickets": [
     {
@@ -238,13 +238,11 @@
       "repo": "volan",
       "issue": 292,
       "title": "An insurance and a tax know their parts and which of them are paid",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #488",
-      "also": [
-        "PR #488 is being changed"
-      ],
-      "state": "[\"running\",null,null,488,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T03:37:01.173Z"
+      "kind": "pr",
+      "reason": "PR #488 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,488,null,null,null,null,null]",
+      "since": "2027-01-01T03:54:39.616Z"
     },
     {
       "repo": "volan",
@@ -767,10 +765,10 @@
       "issue": 495,
       "title": "The browser test about a new car passes whatever other tests add at the same moment",
       "kind": "same-file",
-      "reason": "same file as PR #489: `web/localdeployment/stand-ins/garage.mjs`",
+      "reason": "same file as PR #489: `web/e2e/pages.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",489,null,null,null,null,null]",
-      "since": "2027-01-01T02:35:28.689Z"
+      "state": "[\"same-file\",null,\"web/e2e/pages.ts\",489,null,null,null,null,null]",
+      "since": "2027-01-01T03:54:39.616Z"
     },
     {
       "repo": "volan",
