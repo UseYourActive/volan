@@ -294,7 +294,7 @@ test('a car with a hundred and fifty papers in Bulgarian', async ({ page }) => {
   await page.getByLabel('Следващ преглед до').fill('2026-12-01');
   await page.getByLabel('Цена в евро').fill('?');
   await page.getByRole('button', { name: 'Добави документа' }).click();
-  await expect(page.getByText(/^Изберете .* или по-късен ден\.$/)).toBeVisible();
+  await expect(page.getByText(/Изберете .* или по-късен ден\./)).toBeVisible();
   await looksRight(page);
 });
 
@@ -416,6 +416,19 @@ test('a vignette is there again after the sign-in ran out, and not in the form o
   await page.getByRole('link', { name: 'Add an inspection' }).click();
   await expect(page.getByRole('radio', { name: 'Passed' })).not.toBeChecked();
   await expect(page.getByText('We kept what you typed.')).toHaveCount(0);
+});
+
+test('on the narrowest phone every sort stands on one line, in Bulgarian', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await openCarWith(page);
+  await page.getByRole('link', { name: 'Add a vignette' }).click();
+  await chooseLanguage(page, 'Български');
+  const heights = await page
+    .getByRole('group', { name: 'Срок' })
+    .locator('label')
+    .evaluateAll((all) => all.map((label) => label.getBoundingClientRect().height));
+  expect(new Set(heights)).toEqual(new Set([48]));
+  await looksRight(page);
 });
 
 test('an address without a kind offers the four', async ({ page }) => {

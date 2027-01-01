@@ -31,7 +31,13 @@ import { Problem } from '../../shared/problem';
   imports: [DraftNote, MatButtonModule, NgTemplateOutlet, Problem],
   template: `
     @if (draft(); as draft) {
-      <app-draft-note [draft]="draft" [form]="shown" [working]="working()" (discarded)="empty()" />
+      <app-draft-note
+        [class.quiet]="!draft.told()"
+        [draft]="draft"
+        [form]="shown"
+        [working]="working()"
+        (discarded)="empty()"
+      />
     }
     <ng-content />
     @if (more(); as more) {

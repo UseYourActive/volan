@@ -95,7 +95,7 @@ export class PriceField {
     <mat-form-field appearance="outline" subscriptSizing="dynamic">
       <mat-label>{{ t().optional(t().paperForm.note) }}</mat-label>
       <textarea matInput rows="2" name="note" autocomplete="off" [formControl]="control()"></textarea>
-      <mat-hint>{{ t().paperForm.noteHint }}</mat-hint>
+      <mat-hint>{{ hint() ?? t().paperForm.noteHint }}</mat-hint>
       <mat-error>{{ t().paperForm.noteTooLong }}</mat-error>
     </mat-form-field>
   `,
@@ -105,6 +105,7 @@ export class PriceField {
 export class NoteField {
   protected readonly t = inject(Language).texts;
   readonly control = input.required<FormControl<string>>();
+  readonly hint = input<string>();
 }
 
 /** A few choices that are all visible, as buttons of which one is chosen. For the keyboard they are one group of radio buttons. */

@@ -59,6 +59,6 @@
       <mat-error>{{ t().paperForm.stationTooLong }}</mat-error>
     </mat-form-field>
     <app-price-field [control]="form.controls.price" />
-    <app-note-field [control]="form.controls.note" />
+    <app-note-field [control]="form.controls.note" [hint]="t().paperForm.inspectionNoteHint" />
   </ng-template>
 </form>

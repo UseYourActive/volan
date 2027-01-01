@@ -9,6 +9,11 @@
   max-width: var(--reading);
 }
 
+/* A note that says nothing takes no room */
+.quiet {
+  margin-bottom: calc(-1 * var(--space-2));
+}
+
 summary {
   box-sizing: border-box;
   width: fit-content;

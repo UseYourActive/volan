@@ -91,6 +91,7 @@ export const texts = {
     nextHintWithoutYear: 'Add the year of the car, and this proposal is better.',
     nextHintNewCar: 'The first inspection is due three years after the first registration.',
     inspectionNotProposed: 'The day of the next inspection could not be worked out. Type it yourself.',
+    inspectionNoteHint: 'Such as what has to be repaired',
     station: 'Station',
     stationHint: 'Where the inspection was done',
     stationTooLong: 'Write at most 80 characters.',

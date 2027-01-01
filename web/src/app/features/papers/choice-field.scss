@@ -67,3 +67,10 @@ p {
     }
   }
 }
+
+/* Or "Тримесечие" would not stand on one line on the narrowest phones */
+@media (width < 360px) {
+  label {
+    font: var(--mat-sys-label-large);
+  }
+}

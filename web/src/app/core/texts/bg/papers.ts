@@ -101,6 +101,7 @@ export const texts: Same<typeof en.texts> = {
     nextHintWithoutYear: 'Добавете годината на колата и предложението ще е по-добро.',
     nextHintNewCar: 'Първият преглед е до три години след първата регистрация.',
     inspectionNotProposed: 'Денят на следващия преглед не можа да се изчисли. Напишете го сами.',
+    inspectionNoteHint: 'Например какво трябва да се поправи',
     station: 'Пункт',
     stationHint: 'Къде е направен прегледът',
     stationTooLong: 'Напишете най-много 80 знака.',
