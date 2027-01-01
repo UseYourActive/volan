@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:24:15.485Z",
+  "at": "2027-01-01T10:25:01.651Z",
   "limit": null,
   "tickets": [
     {
@@ -66,13 +66,11 @@
       "repo": "volan",
       "issue": 76,
       "title": "What a car costs, in the app",
-      "kind": "running",
-      "reason": "running: frontend-developer",
-      "also": [
-        "PR #550 is being changed"
-      ],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2027-01-01T10:10:32.258Z"
+      "kind": "pr",
+      "reason": "PR #550 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,550,null,null,null,null,null]",
+      "since": "2027-01-01T10:25:01.651Z"
     },
     {
       "repo": "volan",
@@ -583,10 +581,10 @@
       "issue": 389,
       "title": "Stay signed in when the connection comes back only some seconds after the page woke up",
       "kind": "same-file",
-      "reason": "same file as ticket #47: `web/src/app/core/api/api.ts`",
+      "reason": "same file as PR #551: `web/e2e/pages.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",null,47,null,null,null,null]",
-      "since": "2027-01-01T10:09:51.672Z"
+      "state": "[\"same-file\",null,\"web/e2e/pages.ts\",551,null,null,null,null,null]",
+      "since": "2027-01-01T10:25:01.651Z"
     },
     {
       "repo": "volan",
@@ -632,11 +630,11 @@
       "repo": "volan",
       "issue": 495,
       "title": "The browser test about a new car passes whatever other tests add at the same moment",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #551 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2027-01-01T10:10:32.258Z"
+      "state": "[\"pr\",\"checks\",null,551,null,null,null,null,null]",
+      "since": "2027-01-01T10:25:01.651Z"
     },
     {
       "repo": "volan",
