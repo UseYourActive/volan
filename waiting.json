@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T02:35:28.689Z",
+  "at": "2027-01-01T02:36:13.385Z",
   "limit": null,
   "tickets": [
     {
@@ -750,13 +750,11 @@
       "repo": "volan",
       "issue": 444,
       "title": "The speed of our pages is measured in every pull request of the client",
-      "kind": "running",
-      "reason": "running: debugger on PR #459",
-      "also": [
-        "PR #459 is being changed"
-      ],
-      "state": "[\"running\",null,null,459,null,null,null,\"debugger\",null]",
-      "since": "2027-01-01T02:24:28.947Z"
+      "kind": "resting",
+      "reason": "plan limit or a stop: rests until about 03:05 UTC",
+      "also": [],
+      "state": "[\"resting\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T02:36:13.385Z"
     },
     {
       "repo": "volan",
@@ -817,6 +815,16 @@
       "also": [],
       "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",489,null,null,null,null,null]",
       "since": "2027-01-01T02:35:28.689Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 496,
+      "title": "Owner: rename one commit on the branch of #444, so that its pull request can be merged",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T02:36:13.385Z"
     }
   ]
 }
