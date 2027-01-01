@@ -85,7 +85,7 @@ The agents use the subscription of the owner, first `AGENT_PLAN_TOKEN` and then,
 
 | Moment | What happens |
 | --- | --- |
-| While an agent works | Its commits are pushed every two minutes, its notes are kept on the ticket |
+| While an agent works | Its commits are pushed every two minutes, its notes are kept on the ticket. `git commit` refuses a wrong name or a secret before the commit is made, because a pushed one is not taken back |
 | A run meets the limit | It is noted for all. No agent starts; merging and checks go on |
 | After 30 minutes, or at the reset | One run tries. The others wait for it |
 | The try gets an answer | All waiting work continues from its notes and commits |
