@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:47:17.024Z",
+  "at": "2027-01-01T00:48:03.365Z",
   "limit": null,
   "tickets": [
     {
@@ -26,11 +26,11 @@
       "repo": "volan",
       "issue": 53,
       "title": "Page: what the car costs",
-      "kind": "next",
-      "reason": "next: designer starts for its mockup",
+      "kind": "running",
+      "reason": "running: designer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"designer\",\"run\"]",
-      "since": "2027-01-01T00:47:17.024Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"designer\",null]",
+      "since": "2027-01-01T00:48:03.365Z"
     },
     {
       "repo": "volan",
@@ -250,11 +250,11 @@
       "repo": "volan",
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to start",
+      "kind": "running",
+      "reason": "running: frontend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2027-01-01T00:47:17.024Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
+      "since": "2027-01-01T00:48:03.365Z"
     },
     {
       "repo": "volan",
@@ -774,11 +774,11 @@
       "repo": "volan",
       "issue": 402,
       "title": "After a reload, one press of \"back\" leads to the page before",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to start",
+      "kind": "running",
+      "reason": "running: frontend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2027-01-01T00:47:17.024Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
+      "since": "2027-01-01T00:48:03.365Z"
     },
     {
       "repo": "volan",
