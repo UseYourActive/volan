@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T02:09:14.798Z",
+  "at": "2027-01-01T02:10:03.598Z",
   "limit": null,
   "tickets": [
     {
@@ -231,10 +231,10 @@
       "issue": 137,
       "title": "Keep all copies of garage within 60 connections to PostgreSQL, with a check",
       "kind": "pr",
-      "reason": "PR #483 is approved and waits to be merged; no ticket waits for its files",
+      "reason": "PR #483 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,483,null,null,null,null,null]",
-      "since": "2027-01-01T02:00:09.462Z"
+      "state": "[\"pr\",\"checks\",null,483,null,null,null,null,null]",
+      "since": "2027-01-01T02:10:03.598Z"
     },
     {
       "repo": "volan",
@@ -272,11 +272,11 @@
       "repo": "volan",
       "issue": 294,
       "title": "Forms of their own for vignette and inspection",
-      "kind": "pr",
-      "reason": "PR #489 waits for its checks",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to solve a merge conflict",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,489,null,null,null,null,null]",
-      "since": "2027-01-01T02:00:52.883Z"
+      "state": "[\"next\",null,null,489,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2027-01-01T02:10:03.598Z"
     },
     {
       "repo": "volan",
