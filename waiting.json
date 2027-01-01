@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T04:21:07.772Z",
+  "at": "2027-01-01T04:22:13.465Z",
   "limit": null,
   "tickets": [
     {
@@ -21,16 +21,6 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[46,295],null,null,null]",
       "since": "2026-12-31T17:56:18.834Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 53,
-      "title": "Page: what the car costs",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T04:21:07.772Z"
     },
     {
       "repo": "volan",
@@ -248,13 +238,11 @@
       "repo": "volan",
       "issue": 294,
       "title": "Forms of their own for vignette and inspection",
-      "kind": "running",
-      "reason": "running: examiner on PR #489",
-      "also": [
-        "PR #489 is being changed"
-      ],
-      "state": "[\"running\",null,null,489,null,null,null,\"examiner\",null]",
-      "since": "2027-01-01T04:17:56.814Z"
+      "kind": "next",
+      "reason": "next: frontend-developer starts to solve a merge conflict",
+      "also": [],
+      "state": "[\"next\",null,null,489,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2027-01-01T04:22:13.465Z"
     },
     {
       "repo": "volan",
