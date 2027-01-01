@@ -48,6 +48,13 @@ public class PhoneChangesBA {
     LOG.infof("Phone %s was forgotten", phoneId);
   }
 
+  /** With a newer address it stays. */
+  public void forgetUnreachable(final PhoneBE phone) {
+    if (access.deleteWithAddress(phone)) {
+      LOG.infof("Phone %s was forgotten: Google does not know its address", phone.id());
+    }
+  }
+
   /** The same for a phone of somebody else: that it exists is not said. */
   private static NotFoundException notFound(final UUID phoneId) {
     return new NotFoundException(PhoneErrorCode.PHONE_NOT_FOUND, "There is no phone " + phoneId);

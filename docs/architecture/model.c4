@@ -36,7 +36,7 @@ model {
     }
     garage = service 'Garage' {
       technology 'Java, Quarkus'
-      description 'Keeps the cars of members, their fills, papers and expenses, and which phones they use; makes reminders before a paper ends'
+      description 'Keeps the cars of members, their fills, papers and expenses, and which phones they use; makes reminders before a paper ends and has phones woken for them'
       metadata { repository 'volan-garage' }
     }
     garageDb = store 'Garage database' { technology 'PostgreSQL' }
@@ -60,6 +60,10 @@ model {
     technology 'OpenID Connect'
     description 'Knows who somebody is and whether they are a member'
   }
+  messages = external 'Messages of Google' {
+    technology 'Firebase Cloud Messaging, HTTP v1'
+    description 'Wakes a phone. It learns only the address of the phone and that it is to look'
+  }
   member -> volan.web 'Sees what ends next; adds, sees, changes and archives cars'
   volan.web -> login 'Leads people to it, gets a token'
   volan.web -> volan.gateway 'Calls the services'
@@ -76,16 +80,17 @@ model {
   volan.garage -> volan.flags 'Reads its switches from a mounted file; it has none now'
   volan.garage -[event]-> volan.events 'Car added, changed, archived, brought back; a paper needs something soon'
   volan.garage -> volan.observe 'Sends logs, traces, measurements'
+  volan.garage -> messages 'Asks to wake the phones of a person; no environment has a key for it yet'
 }
 
 views {
   view index {
     title 'Who uses it, and what is around it'
-    include member, volan, login
+    include member, volan, login, messages
   }
   view services of volan {
     title 'The services'
-    include member, volan.*, login
+    include member, volan.*, login, messages
     exclude volan.web -> volan.garage
     exclude volan.android -> volan.garage
   }

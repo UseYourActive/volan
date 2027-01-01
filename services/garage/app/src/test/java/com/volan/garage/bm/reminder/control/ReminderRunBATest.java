@@ -22,15 +22,8 @@ import com.volan.garage.bm.paper.boundary.PaperBF;
 import com.volan.garage.bm.paper.entity.DeadlineDO;
 import com.volan.garage.testing.Database;
 import com.volan.garage.testing.LogLines;
+import com.volan.garage.testing.Measurements;
 import io.opentelemetry.api.metrics.Meter;
-import io.opentelemetry.sdk.common.CompletableResultCode;
-import io.opentelemetry.sdk.metrics.InstrumentType;
-import io.opentelemetry.sdk.metrics.SdkMeterProvider;
-import io.opentelemetry.sdk.metrics.data.AggregationTemporality;
-import io.opentelemetry.sdk.metrics.data.DoublePointData;
-import io.opentelemetry.sdk.metrics.data.MetricData;
-import io.opentelemetry.sdk.metrics.export.MetricExporter;
-import io.opentelemetry.sdk.metrics.export.PeriodicMetricReader;
 import io.quarkus.test.common.WithTestResource;
 import io.quarkus.test.junit.QuarkusMock;
 import io.quarkus.test.junit.QuarkusTest;
@@ -40,7 +33,6 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -413,28 +405,23 @@ class ReminderRunBATest {
     final String paper = inspection();
     runWith(7);
     final Instant good = noon(7);
-    final Measured measured = new Measured();
-    try (SdkMeterProvider provider =
-        SdkMeterProvider.builder()
-            .registerMetricReader(
-                PeriodicMetricReader.builder(measured).setInterval(Duration.ofDays(1)).build())
-            .build()) {
+    try (Measurements measured = new Measurements()) {
       final ReminderRunBA run =
-          new ReminderRunBA(cars, papers, steps, access, changes, clock, provider.get("test"));
+          new ReminderRunBA(cars, papers, steps, access, changes, clock, measured.meter());
       run.run();
-      assertThat(measured.after(run, provider)).isZero();
+      assertThat(ageAfter(run, measured)).isZero();
 
       // Another step is due, and the database refuses it
       final Instant later = good.plus(Duration.ofDays(6));
       stopTheClockAt(later);
       database.whileNoReminderCanBeMadeFor(paper, run::run);
-      assertThat(measured.after(run, provider)).isEqualTo(6 * 86_400.0);
+      assertThat(ageAfter(run, measured)).isEqualTo(6 * 86_400.0);
       stopTheClockAt(later.plusSeconds(3_600));
       database.whileNoReminderCanBeMadeFor(paper, run::run);
-      assertThat(measured.after(run, provider)).isEqualTo(6 * 86_400.0 + 3_600);
+      assertThat(ageAfter(run, measured)).isEqualTo(6 * 86_400.0 + 3_600);
 
       run.run();
-      assertThat(measured.after(run, provider)).isZero();
+      assertThat(ageAfter(run, measured)).isZero();
     }
   }
 
@@ -454,41 +441,8 @@ class ReminderRunBATest {
     assertThat(run.sinceTheLastGoodRun()).hasSeconds(7_201);
   }
 
-  /** What would be sent to OpenObserve. */
-  private static final class Measured implements MetricExporter {
-
-    private final Map<String, Double> last = new HashMap<>();
-
-    double after(final ReminderRunBA run, final SdkMeterProvider provider) {
-      last.clear();
-      run.measure();
-      assertThat(provider.forceFlush().join(10, TimeUnit.SECONDS).isSuccess()).isTrue();
-      return last.get("reminders.run.age");
-    }
-
-    @Override
-    public CompletableResultCode export(final Collection<MetricData> metrics) {
-      for (final MetricData metric : metrics) {
-        for (final DoublePointData point : metric.getDoubleGaugeData().getPoints()) {
-          last.put(metric.getName(), point.getValue());
-        }
-      }
-      return CompletableResultCode.ofSuccess();
-    }
-
-    @Override
-    public AggregationTemporality getAggregationTemporality(final InstrumentType type) {
-      return AggregationTemporality.CUMULATIVE;
-    }
-
-    @Override
-    public CompletableResultCode flush() {
-      return CompletableResultCode.ofSuccess();
-    }
-
-    @Override
-    public CompletableResultCode shutdown() {
-      return CompletableResultCode.ofSuccess();
-    }
+  private static double ageAfter(final ReminderRunBA run, final Measurements measured) {
+    run.measure();
+    return measured.now().get("reminders.run.age");
   }
 }
