@@ -1,0 +1,4 @@
+[
+  { "name": "car-import-check", "service": "garage", "methods": ["POST"], "path": "/garage/v1/cars/{carId}/import-check", "kilobytes": 1024 },
+  { "name": "car-imports", "service": "garage", "methods": ["POST"], "path": "/garage/v1/cars/{carId}/imports", "kilobytes": 1024 }
+]

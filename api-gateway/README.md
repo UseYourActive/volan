@@ -26,7 +26,7 @@ What is not listed does not exist for the outside: the answer is 404. `{carId}` 
 
 - `answerWithin`: seconds until the gateway gives up, 10 without it. More than the slowest call of the service, or people see an error while the work goes on.
 - `open`: the reason why this path needs no token. Without it every path does.
-- `kilobytes`: the largest body of this route, a whole number above the common limit in `limits` of `routes.json` and at most 10,240 (10 MB). Only for paths that take files; every other path keeps the common limit. A caller that asks first with `Expect: 100-continue`, as curl does above 1 MB, gets 417 instead of 413 when the body is between the limit of the route and 11 MB (`curl -H 'Expect:'` turns it off). Above 11 MB the answer is 413.
+- `kilobytes`: the largest body of this route, a whole number above the common limit in `limits` of `routes.json` and at most 10,240 (10 MB). Only for paths that take files or many entries at once; every other path keeps the common limit. A caller that asks first with `Expect: 100-continue`, as curl does above 1 MB, gets 417 instead of 413 when the body is between the limit of the route and 11 MB (`curl -H 'Expect:'` turns it off). Above 11 MB the answer is 413.
 - `below`: also everything under this path. Only for the files of the client, which everybody may read.
 
 ## What every call gets

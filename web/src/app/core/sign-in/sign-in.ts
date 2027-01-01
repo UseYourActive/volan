@@ -80,7 +80,8 @@ export class SignIn {
         this.manager.events.addUserLoaded((renewed) => this.renew(renewed)); // only now: the first one is no renewal
       } else if (sessionStorage.getItem(WAS_SIGNED_IN)) {
         const shownAgain = this.shownAgain(); // before leaving: signinRedirect itself ends only when the page is shown again
-        await this.signIn(here);
+        // Nobody pressed anything, so this way gets no entry of its own: "back" leads to the page before the reloaded one
+        await this.leave({ state: here, redirectMethod: 'replace' });
         // The browser is leaving; showing a page now would only flicker. After a fault nobody leaves, and the page says it
         if (this.state() !== 'failed') await shownAgain;
       }

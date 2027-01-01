@@ -63,7 +63,8 @@ public class FillResource implements FillsApi {
     fills.delete(fillId, carId, token.getSubject());
   }
 
-  private static FillDetailsDO toDetails(final FillDetails request) {
+  /** Also for the entries of an import. */
+  static FillDetailsDO toDetails(final FillDetails request) {
     final var fuel = request.getFuel();
     return new FillDetailsDO(
         request.getFilledOn(),
