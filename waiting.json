@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T06:19:54.980Z",
+  "at": "2027-01-01T06:23:26.006Z",
   "limit": null,
   "tickets": [
     {
@@ -27,10 +27,10 @@
       "issue": 56,
       "title": "Add and open attachments in the client",
       "kind": "same-file",
-      "reason": "same file as PR #489: `web/src/app/core/api/api.ts`",
+      "reason": "same file as ticket #295: `web/src/app/features/papers`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",489,null,null,null,null,null]",
-      "since": "2027-01-01T02:00:52.883Z"
+      "state": "[\"same-file\",null,\"web/src/app/features/papers\",null,295,null,null,null,null]",
+      "since": "2027-01-01T06:23:26.006Z"
     },
     {
       "repo": "volan",
@@ -218,41 +218,31 @@
       "repo": "volan",
       "issue": 287,
       "title": "Choose make and model from lists in the client",
-      "kind": "same-file",
-      "reason": "same file as PR #489: `web/src/app/shared/draft.ts`",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/shared/draft.ts\",489,null,null,null,null,null]",
-      "since": "2027-01-01T03:27:19.193Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 294,
-      "title": "Forms of their own for vignette and inspection",
-      "kind": "pr",
-      "reason": "PR #489 is approved and waits to be merged; 7 tickets wait for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,489,null,null,null,null,null]",
-      "since": "2027-01-01T05:57:57.511Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2027-01-01T06:23:26.006Z"
     },
     {
       "repo": "volan",
       "issue": 295,
       "title": "Forms of their own for insurance and tax, with their parts",
-      "kind": "waits-for",
-      "reason": "waits for ticket #294",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[294],null,null,null]",
-      "since": "2027-01-01T04:50:53.260Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2027-01-01T06:23:26.006Z"
     },
     {
       "repo": "volan",
       "issue": 300,
       "title": "The page of a car: the days until something ends, and a line of twelve months",
       "kind": "same-file",
-      "reason": "same file as PR #489: `web/src/app/features/papers/papers-section.html`",
+      "reason": "same file as ticket #295: `web/src/app/features/papers/papers-section.html`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/features/papers/papers-section.html\",489,null,null,null,null,null]",
-      "since": "2027-01-01T02:00:52.883Z"
+      "state": "[\"same-file\",null,\"web/src/app/features/papers/papers-section.html\",null,295,null,null,null,null]",
+      "since": "2027-01-01T06:23:26.006Z"
     },
     {
       "repo": "volan",
@@ -399,10 +389,10 @@
       "issue": 339,
       "title": "See the imports of a car and take one back, in the service",
       "kind": "same-file",
-      "reason": "same file as PR #523: `services/garage/app`",
+      "reason": "same file as PR #519: `services/garage/app`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app\",523,null,null,null,null,null]",
-      "since": "2027-01-01T05:44:56.359Z"
+      "state": "[\"same-file\",null,\"services/garage/app\",519,null,null,null,null,null]",
+      "since": "2027-01-01T06:23:26.006Z"
     },
     {
       "repo": "volan",
@@ -498,11 +488,11 @@
       "repo": "volan",
       "issue": 354,
       "title": "Parking zones of Burgas and Plovdiv, from sources of the cities",
-      "kind": "pr",
-      "reason": "PR #523 is approved and waits to be merged; 2 tickets wait for its files",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,523,null,null,null,null,null]",
-      "since": "2027-01-01T05:57:57.511Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T06:23:26.006Z"
     },
     {
       "repo": "volan",
@@ -661,10 +651,10 @@
       "issue": 389,
       "title": "Stay signed in when the connection comes back only some seconds after the page woke up",
       "kind": "same-file",
-      "reason": "same file as PR #489: `web/src/app/core/api/api.ts`",
+      "reason": "same file as ticket #495: `web/e2e/pages.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",489,null,null,null,null,null]",
-      "since": "2027-01-01T02:00:52.883Z"
+      "state": "[\"same-file\",null,\"web/e2e/pages.ts\",null,495,null,null,null,null]",
+      "since": "2027-01-01T06:23:26.006Z"
     },
     {
       "repo": "volan",
@@ -681,10 +671,10 @@
       "issue": 454,
       "title": "An index that gave up while it was built is cleared away and built again by the next run",
       "kind": "same-file",
-      "reason": "same file as PR #523: `services/garage/app/src/test/java/com/volan/garage`",
+      "reason": "same file as PR #519: `services/garage/localdeployment/compose.yaml`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/test/java/com/volan/garage\",523,null,null,null,null,null]",
-      "since": "2027-01-01T05:44:56.359Z"
+      "state": "[\"same-file\",null,\"services/garage/localdeployment/compose.yaml\",519,null,null,null,null,null]",
+      "since": "2027-01-01T06:23:26.006Z"
     },
     {
       "repo": "volan",
@@ -701,20 +691,20 @@
       "issue": 466,
       "title": "A slipped digit in the kilometres of a new fill is asked about, and the entry that blocks it is named",
       "kind": "same-file",
-      "reason": "same file as PR #489: `web/src/app/shared/draft.ts`",
+      "reason": "same file as ticket #287: `web/src/app/shared/draft.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/shared/draft.ts\",489,null,null,null,null,null]",
-      "since": "2027-01-01T02:00:52.883Z"
+      "state": "[\"same-file\",null,\"web/src/app/shared/draft.ts\",null,287,null,null,null,null]",
+      "since": "2027-01-01T06:23:26.006Z"
     },
     {
       "repo": "volan",
       "issue": 495,
       "title": "The browser test about a new car passes whatever other tests add at the same moment",
       "kind": "same-file",
-      "reason": "same file as PR #489: `web/e2e/pages.ts`",
+      "reason": "same file as ticket #287: `web/e2e/cars.spec.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/e2e/pages.ts\",489,null,null,null,null,null]",
-      "since": "2027-01-01T03:54:39.616Z"
+      "state": "[\"same-file\",null,\"web/e2e/cars.spec.ts\",null,287,null,null,null,null]",
+      "since": "2027-01-01T06:23:26.006Z"
     },
     {
       "repo": "volan",
@@ -730,11 +720,11 @@
       "repo": "volan",
       "issue": 509,
       "title": "The links of \"What ends next\" show the whole ring of the focus",
-      "kind": "same-file",
-      "reason": "same file as PR #489: `web/e2e/deadlines.spec.ts`",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"same-file\",null,\"web/e2e/deadlines.spec.ts\",489,null,null,null,null,null]",
-      "since": "2027-01-01T03:46:49.708Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2027-01-01T06:23:26.006Z"
     }
   ]
 }
