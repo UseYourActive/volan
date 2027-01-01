@@ -211,6 +211,34 @@ test('every picture for the home screen is there and has the size it says', asyn
   expect(png(await picture.body())).toEqual({ size: '180x180', transparent: false });
 });
 
+test('the drawing of the icon stays whole when a phone cuts a circle out of it', async ({ page }) => {
+  await page.goto('/app/');
+  const seen = await page.evaluate(async () => {
+    const picture = new Image();
+    picture.src = 'icon-maskable-512.png';
+    await picture.decode();
+    const canvas = document.createElement('canvas');
+    const size = (canvas.width = canvas.height = picture.naturalWidth);
+    const context = canvas.getContext('2d')!;
+    context.drawImage(picture, 0, 0);
+    const { data } = context.getImageData(0, 0, size, size);
+    const background = data.slice(0, 4).join();
+    let outside = 0;
+    let white = 0;
+    for (let y = 0; y < size; y++)
+      for (let x = 0; x < size; x++) {
+        const at = (y * size + x) * 4;
+        const colour = data.slice(at, at + 4).join();
+        // A phone keeps at least the circle in the middle that is 80 % as wide as the picture
+        if (Math.hypot(x + 0.5 - size / 2, y + 0.5 - size / 2) > size * 0.4) outside += +(colour !== background);
+        else white += +(colour === '255,255,255,255');
+      }
+    return { size, background, outside, white };
+  });
+  expect(seen).toMatchObject({ size: 512, background: '31,95,91,255', outside: 0 });
+  expect(seen.white, 'white places inside the circle').toBeGreaterThan(0);
+});
+
 test('the bar of the phone has the colour of the header, light and dark', async ({ page }) => {
   for (const colorScheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme });

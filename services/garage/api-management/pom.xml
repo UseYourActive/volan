@@ -46,6 +46,13 @@
             <configuration>
               <inputSpec>${project.basedir}/offered/garage-v1/openapi.yaml</inputSpec>
               <output>${project.build.directory}/generated-sources/garage-v1</output>
+              <!-- A file is the body itself. As a java.io.File each one would also be written to /tmp. -->
+              <typeMappings>
+                <typeMapping>file=InputStream</typeMapping>
+              </typeMappings>
+              <importMappings>
+                <importMapping>InputStream=java.io.InputStream</importMapping>
+              </importMappings>
               <configOptions>
                 <apiPackage>com.volan.garage.generated.contract.garage.v1</apiPackage>
                 <modelPackage>com.volan.garage.generated.contract.garage.v1.model</modelPackage>
