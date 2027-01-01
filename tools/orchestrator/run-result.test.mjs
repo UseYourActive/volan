@@ -45,6 +45,15 @@ test('builders check with the quick check, and who looks at pages starts the app
   assert.doesNotMatch(buildPrompt({ role: 'code-reviewer', reason: 'review-needed', pr: 3 }), /Start the application/);
 });
 
+test('every builder proves its sentences with the playbook before handing in, also after a review', () => {
+  const playbook = 'agents/playbooks/documents-after-a-change.md';
+  for (const reason of ['start', 'changes-requested', 'scheduled']) {
+    assert.ok(buildPrompt({ role: 'backend-developer', reason, pr: 3 }).includes(`\`.control/${playbook}\``), reason);
+  }
+  assert.ok(!buildPrompt({ role: 'examiner', reason: 'review-needed', pr: 3 }).includes(playbook));
+  assert.ok(existsSync(here(`../../${playbook}`)), 'the prompt names a file that is there');
+});
+
 test('every prompt names the repository, and that work of another one is a ticket there', () => {
   for (const role of ['backend-developer', 'code-reviewer', 'ticket-writer']) {
     const text = buildPrompt({ role, repo: 'shop-orders', reason: 'start', pr: 3 });
