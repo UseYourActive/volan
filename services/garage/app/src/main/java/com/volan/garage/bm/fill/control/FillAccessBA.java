@@ -14,17 +14,20 @@ import com.volan.garage.bm.fill.entity.FillBE;
 import com.volan.garage.bm.fill.entity.FillCostDO;
 import com.volan.garage.bm.fill.entity.FillDetailsDO;
 import com.volan.garage.bm.fill.entity.FillPlaceDO;
+import com.volan.garage.generated.db.tables.records.TFillRecord;
 import jakarta.enterprise.context.ApplicationScoped;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 import org.jooq.Condition;
 import org.jooq.DSLContext;
 import org.jooq.Field;
+import org.jooq.InsertSetMoreStep;
 import org.jooq.Record;
 
 /** The queries on t_fill. Each one asks for the car; whose that is, was checked before. */
@@ -49,6 +52,38 @@ public class FillAccessBA {
         .set(T_FILL.IDEMPOTENCY_KEY, idempotencyKey)
         .set(columns(details))
         .execute();
+  }
+
+  /**
+   * The new fills of an import in one statement, however many they are.
+   *
+   * @param fills at least one, by the idempotency key each of them gets
+   */
+  public void insertAll(
+      final UUID importId, final UUID carId, final Map<String, FillDetailsDO> fills) {
+    InsertSetMoreStep<TFillRecord> rows = null;
+    for (final var fill : fills.entrySet()) {
+      rows =
+          (rows == null ? db.insertInto(T_FILL) : rows.newRecord())
+              .set(T_FILL.FILL_ID, UUID.randomUUID())
+              .set(T_FILL.CAR_ID, carId)
+              .set(T_FILL.IDEMPOTENCY_KEY, fill.getKey())
+              .set(T_FILL.IMPORT_ID, importId)
+              .set(columns(fill.getValue()));
+    }
+    Objects.requireNonNull(rows, "An import without fills").execute();
+  }
+
+  /** All fills of the car, by their idempotency key. */
+  public Map<String, FillDetailsDO> findAllByKey(final UUID carId) {
+    return db.selectFrom(T_FILL)
+        .where(T_FILL.CAR_ID.eq(carId))
+        .fetchMap(row -> row.get(T_FILL.IDEMPOTENCY_KEY), row -> toFill(row).details());
+  }
+
+  /** How many fills of an import are still there. */
+  public int countOfImport(final UUID importId) {
+    return db.fetchCount(T_FILL, T_FILL.IMPORT_ID.eq(importId));
   }
 
   public Optional<FillBE> findByKey(final UUID carId, final String idempotencyKey) {

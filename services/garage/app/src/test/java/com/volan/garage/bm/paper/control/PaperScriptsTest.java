@@ -3,13 +3,13 @@ package com.volan.garage.bm.paper.control;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.volan.commons.test.TestIdentity;
+import com.volan.garage.testing.ScriptSettings;
 import io.quarkus.test.common.WithTestResource;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
 import java.util.List;
 import java.util.Map;
 import javax.sql.DataSource;
-import org.flywaydb.core.Flyway;
 import org.jooq.DSLContext;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -59,7 +59,7 @@ class PaperScriptsTest {
   }
 
   private void migrateTo(final String version) {
-    Flyway.configure()
+    ScriptSettings.flyway()
         .dataSource(source)
         .schemas(SCHEMA)
         .locations("filesystem:../db-migration/common")

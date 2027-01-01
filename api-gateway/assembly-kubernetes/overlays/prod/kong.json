@@ -535,6 +535,88 @@
       ]
     },
     {
+      "name": "car-import-check",
+      "url": "http://garage:80",
+      "connect_timeout": 1000,
+      "write_timeout": 10000,
+      "read_timeout": 10000,
+      "retries": 0,
+      "routes": [
+        {
+          "name": "car-import-check",
+          "methods": [
+            "POST"
+          ],
+          "paths": [
+            "~/garage/v1/cars/[^/]+/import-check$"
+          ],
+          "strip_path": false,
+          "preserve_host": false,
+          "plugins": [
+            {
+              "name": "jwt",
+              "config": {
+                "key_claim_name": "iss",
+                "claims_to_verify": [
+                  "exp"
+                ],
+                "uri_param_names": []
+              }
+            },
+            {
+              "name": "request-size-limiting",
+              "config": {
+                "allowed_payload_size": 1024,
+                "size_unit": "kilobytes",
+                "require_content_length": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "car-imports",
+      "url": "http://garage:80",
+      "connect_timeout": 1000,
+      "write_timeout": 10000,
+      "read_timeout": 10000,
+      "retries": 0,
+      "routes": [
+        {
+          "name": "car-imports",
+          "methods": [
+            "POST"
+          ],
+          "paths": [
+            "~/garage/v1/cars/[^/]+/imports$"
+          ],
+          "strip_path": false,
+          "preserve_host": false,
+          "plugins": [
+            {
+              "name": "jwt",
+              "config": {
+                "key_claim_name": "iss",
+                "claims_to_verify": [
+                  "exp"
+                ],
+                "uri_param_names": []
+              }
+            },
+            {
+              "name": "request-size-limiting",
+              "config": {
+                "allowed_payload_size": 1024,
+                "size_unit": "kilobytes",
+                "require_content_length": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "makes",
       "url": "http://garage:80",
       "connect_timeout": 1000,

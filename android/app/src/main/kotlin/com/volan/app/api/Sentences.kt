@@ -28,6 +28,7 @@ private val SENTENCES =
         "FILL_NOT_FOUND" to R.string.problem_fill_not_found,
         "FUEL_MISSING" to R.string.problem_fuel_missing,
         "ODOMETER_DOES_NOT_FIT" to R.string.problem_odometer_does_not_fit,
+        "IMPORT_CHECK_OUTDATED" to R.string.problem_import_check_outdated,
         "EXPENSE_NOT_FOUND" to R.string.problem_expense_not_found,
         "ATTACHMENT_NOT_FOUND" to R.string.problem_attachment_not_found,
         "FILE_KIND_NOT_ALLOWED" to R.string.problem_file_kind_not_allowed,
