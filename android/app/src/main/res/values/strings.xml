@@ -31,6 +31,7 @@
     <string name="problem_payment_not_found">No part is due on this day.</string>
     <string name="problem_payment_outside_the_paper">A part is due before the first day or after the last day. Choose a day between them.</string>
     <string name="problem_paper_kind_is_fixed">The kind of a paper cannot be changed. Delete the paper and add a new one.</string>
+    <string name="problem_reminder_not_found">This reminder does not exist.</string>
     <string name="problem_fill_not_found">This fill does not exist.</string>
     <string name="problem_fuel_missing">Choose the fuel.</string>
     <string name="problem_odometer_does_not_fit">This does not fit your other fills: a later day cannot have fewer kilometres. Check the kilometres and the day.</string>

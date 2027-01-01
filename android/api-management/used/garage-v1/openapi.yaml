@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: Garage
   version: 1.0.0
-  description: The cars of a person with their fills, papers, expenses, the photos and PDFs of them, and what they cost, taking over many fills at once, what ends next over all cars, the phones that hear about them, the makes and models a car can have, what the law says about a new paper, and how parking is paid by message. Every operation needs the role member and shows only what belongs to the caller; the makes, models, insurers and parking zones are the same for everybody.
+  description: The cars of a person with their fills, papers, expenses, the photos and PDFs of them, and what they cost, taking over many fills at once, what ends next over all cars, the reminders of it, the phones that hear about them, the makes and models a car can have, what the law says about a new paper, and how parking is paid by message. Every operation needs the role member and shows only what belongs to the caller; the makes, models, insurers and parking zones are the same for everybody.
 tags:
   - name: Cars
   - name: Fills
@@ -10,6 +10,7 @@ tags:
   - name: Papers
   - name: PaperProposals
   - name: Deadlines
+  - name: Reminders
   - name: Insurers
   - name: Expenses
   - name: Attachments
@@ -575,6 +576,46 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/reminders:
+    get:
+      tags: [Reminders]
+      operationId: listReminders
+      summary: The reminders that the caller has not seen, over all cars in use
+      description: >-
+        The service looks every hour for deadlines and makes a reminder 30, 7 and 1 days before each one; when it could
+        not look for some days, only the one that fits the days left. Of several reminders of the same deadline only the
+        last one counts: it is here until it is seen, and the earlier ones are not. A reminder is here only as long as
+        its deadline is there: not after the paper was renewed or deleted, the day changed, the part was paid or the car
+        archived. It is here also when its deadline is not among the first 100 that listDeadlines gives.
+      responses:
+        '200':
+          description: The reminders; without any the list is empty
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ReminderList' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/reminders/{reminderId}/seen:
+    parameters:
+      - name: reminderId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    put:
+      tags: [Reminders]
+      operationId: markReminderSeen
+      summary: Say that the caller has seen a reminder
+      description: >-
+        It is safe to repeat. It also works for a reminder that is not in the list any more, because the page of the
+        caller can be older.
+      responses:
+        '204':
+          description: The reminder is seen, also when it was before
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoReminder' }
+        '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/insurers:
     get:
       tags: [Insurers]
@@ -1114,6 +1155,11 @@ components:
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
+    NoReminder:
+      description: REMINDER_NOT_FOUND. There is no such reminder, or it belongs to somebody else; the answer does not tell which
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
   schemas:
     MakeList:
       type: object
@@ -1565,6 +1611,32 @@ components:
           format: int32
           description: From today, by the calendar in Bulgaria, to dueOn. 0 on that day, negative after it
           example: 90
+    ReminderList:
+      type: object
+      required: [reminders]
+      properties:
+        reminders:
+          type: array
+          description: At most one for each deadline, in the order of listDeadlines
+          items: { $ref: '#/components/schemas/Reminder' }
+    Reminder:
+      type: object
+      description: The deadline as it is today, in the words of Deadline
+      required: [reminderId, carId, carName, paperId, kind, validUntil, dueOn, reason, daysLeft]
+      properties:
+        reminderId: { type: string, format: uuid }
+        carId: { type: string, format: uuid }
+        carName: { type: string, example: Family car }
+        paperId: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/PaperKind' }
+        validUntil: { type: string, format: date, description: 'The last day the paper is good, for TAX the last day to pay', example: '2027-03-31' }
+        dueOn: { type: string, format: date, description: 'The day that counts: validUntil for END, that of the part for PAYMENT', example: '2027-03-31' }
+        reason: { $ref: '#/components/schemas/DeadlineReason' }
+        daysLeft:
+          type: integer
+          format: int32
+          description: From today, not from when the reminder was made, to dueOn. 0 on that day, negative after it
+          example: 7
     DeadlineReason:
       type: string
       description: END when the paper ends, for TAX the last day to pay it. PAYMENT when a part is due that is not paid

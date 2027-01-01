@@ -46,4 +46,4 @@ PAP-001 and PAP-002 of `services/garage`; WEB-002, WEB-004, WEB-016, WEB-017, WE
 ## Not part of it
 
 - [What ends next over all cars](see-what-ends-next.md)
-- Reminders before a paper ends
+- Reminders before a paper ends: the service makes them, no page shows them yet

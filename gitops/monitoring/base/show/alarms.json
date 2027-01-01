@@ -35,6 +35,13 @@
     "sql": "SELECT service_name, max(value) AS n FROM \"events_dead\" GROUP BY service_name HAVING max(value) > 0"
   },
   {
+    "name": "reminders-are-not-made",
+    "why": "The last good run that makes reminders is more than two hours ago, or the service has run that long without one",
+    "step": "Search the logs of the service for ReminderRunBA: an error names the paper that fails, or the fault that ended the whole run.",
+    "minutes": 10, "type": "metrics", "stream": "reminders_run_age",
+    "sql": "SELECT service_name, min(value) AS n FROM \"reminders_run_age\" GROUP BY service_name HAVING min(value) > 7200"
+  },
+  {
     "name": "a-service-is-silent",
     "why": "A service sent measurements in the last half an hour, but none in the last 5 minutes",
     "step": "Does it still run? Argo CD shows its pods, and the logs of the containers show the last words of a program that ended.",
