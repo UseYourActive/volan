@@ -271,6 +271,7 @@ test('pictures of the line of twelve months', async ({ page, devtools, allowed }
     .getByRole('link', { name: /^Old van/ })
     .first()
     .click();
+  await expect(page.getByRole('heading', { name: 'Papers' })).toBeVisible();
   const states = {
     none: papers(),
     week: papers('2027-01-10', '2027-01-08', '2027-01-06', '2027-01-04'),

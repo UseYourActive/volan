@@ -6,7 +6,7 @@
 
 ## Steps
 
-1. The member opens the car and chooses "Archive the car".
+1. The member opens the car and chooses "Archive the car" at the end of its page.
 2. The page asks whether to do it, and says what it means.
 3. They choose "Archive the car" once more.
 4. The page says that the car is archived, and since when. It is no longer in "Your cars".

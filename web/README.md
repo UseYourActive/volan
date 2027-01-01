@@ -25,7 +25,7 @@ With the real services: `node tools/local/cluster.mjs up` in the devtools.
 
 | Folder | |
 | --- | --- |
-| `src/app/features/<name>` | The pages of one feature. They never use another feature, with one exception: the page of a car shows the section of `papers` and the last consumption of `fuel` |
+| `src/app/features/<name>` | The pages of one feature. They never use another feature, with one exception: the page of a car shows what ends next and the section of `papers`, the last expenses of `expenses` and the last consumption of `fuel` |
 | `src/app/shared` | Parts that several features use: loading, a problem, a question before something final |
 | `src/app/core` | Once per application: settings, sign-in, calls to the services, texts, reports of errors |
 | `src/styles.scss` | The theme. Every colour and size comes from here |

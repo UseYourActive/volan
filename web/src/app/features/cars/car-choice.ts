@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { answer, Api, type Car } from '../../core/api/api';
 import { Language } from '../../core/texts/language';
 
-/** Two lines of a phone; every other car is behind "All cars". */
+/** Few, because names can be long and a phone is narrow; every other car is behind "All cars". */
 const SHOWN = 3;
 
 /**

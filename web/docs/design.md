@@ -37,7 +37,7 @@ When the window becomes wide while "Account" is open, for example because the ph
 - **D1.4** The chosen entry has a line beside or above it and `aria-current`, never only another colour. *Check:* the browser test `menu`.
 - **D1.5** Whatever is fixed to the bottom of the window, or scrolls there, adds `--bar` to `--covered-bottom`. `--bar` is zero where there is no bar. *Check:* the browser tests `menu` and `home-screen`.
 
-Without a sign-in there is no menu. The page shows the language, the name, one sentence, one button, the help [`app-home-screen-help`](../src/app/home-screen-help.ts) for putting Volan on the home screen, and the [drawn car](../src/app/car-picture.ts), which belongs to nobody. The help is absent when Volan was opened from the home screen. The sentence also says why somebody was refused or signed out. In place of a car that is not there stands its outline, [`app-car-outline`](../src/app/shared/car-outline.ts), only after the service has answered (D9.1).
+Without a sign-in there is no menu. The page shows the language, the name, one sentence, one button, the help [`app-home-screen-help`](../src/app/home-screen-help.ts) for putting Volan on the home screen, and the [drawn car](../src/app/car-picture.ts), which belongs to nobody. The help is absent when Volan was opened from the home screen. The sentence also says why somebody was refused or signed out. In place of a car that is not there stands its outline, [`app-car-outline`](../src/app/shared/car-outline.ts), only after the service has answered (D9.1). The same outline stands on the page of a car, as long as the client cannot show a photo of it.
 
 ## D2. Colours
 
