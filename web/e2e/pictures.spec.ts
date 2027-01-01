@@ -346,9 +346,10 @@ test('pictures of what a car costs', async ({ page, devtools, allowed }, info) =
   await take('costs-ten-years-dark');
   await page.emulateMedia({ colorScheme: 'light' });
   await page.unroute('**/costs?**');
+  const taxInMay = byMonth.slice(-12).map(({ month }, i) => ({ month, totalCents: i === 4 ? 4000 : 0 }));
   await page.route('**/costs?**', (route) =>
     route.fulfill({
-      json: { ...costs, totalCents: 4000, byKind: [{ kind: 'TAX', totalCents: 4000 }], byMonth: byMonth.slice(0, 1) },
+      json: { ...costs, totalCents: 4000, byKind: [{ kind: 'TAX', totalCents: 4000 }], byMonth: taxInMay },
     }),
   );
   await open('Last year');

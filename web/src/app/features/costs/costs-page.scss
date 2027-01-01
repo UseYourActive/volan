@@ -126,6 +126,7 @@ td a {
 /* Never so thin or so low that a month that cost something is not seen */
 .bar {
   width: 40%;
+  max-width: var(--space-3); /* in December everything can be one month */
   min-width: 0.125rem;
   min-height: 0.125rem;
   background: var(--mat-sys-on-surface);

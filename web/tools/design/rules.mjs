@@ -26,7 +26,7 @@ export const RULES = {
   'edge-flush-cards': ['hint', 'D4.2 allows a wide table that moves in its frame'],
   'clipped-overflow-container': ['hint', 'Angular Material cuts off its own effects on purpose'],
   'hover-layout-shift': ['hint', 'D6.4: a button stays where it is; the detector looks only at some controls'],
-  'first-viewport-column-overflow': ['hint', 'There are no columns yet; a page with a map may get some'],
+  'first-viewport-column-overflow': ['hint', 'The costs have a long table beside their drawing; the sum and the kinds stand on top'],
   'gray-on-color': ['hint', 'low-contrast already refuses what cannot be read'],
   'tight-leading': ['hint', 'The lines come from the theme; a heading is set tighter than text'],
   'heading-rhythm': ['hint', 'D4.1: what belongs together is nearer; that needs a look at the groups'],
