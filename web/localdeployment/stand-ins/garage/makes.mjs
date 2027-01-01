@@ -22,10 +22,11 @@ const find = (list, key, name) => list.find((one) => (key ? one.key === key : [o
 
 /** Answers /garage/v1/makes and /garage/v1/makes/{makeKey}/models, and undefined for every other path. */
 export function makesOf(method, path) {
-  const [, makeKey] = /^\/garage\/v1\/makes(?:\/([^/]+)\/models)?$/.exec(path) ?? [null, null];
-  if (makeKey === null) return undefined;
+  const match = /^\/garage\/v1\/makes(?:\/([^/]+)\/models)?$/.exec(path);
+  if (!match) return undefined;
   if (method !== 'GET') return problem(405, 'HTTP_405');
-  if (makeKey === undefined) return ok({ makes: MAKES.map(([make]) => make) });
+  const makeKey = match[1];
+  if (!makeKey) return ok({ makes: MAKES.map(([make]) => make) });
   const models = modelsOf(makeKey);
   return models ? ok({ models }) : problem(404, 'MAKE_NOT_FOUND');
 }
