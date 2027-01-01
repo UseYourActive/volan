@@ -82,6 +82,27 @@ class ImportsContractTest {
     assertThat(again.getCode()).isEqualTo("IMPORT_CHECK_OUTDATED");
   }
 
+  @Test
+  void theSecondOfTwoEqualEntriesIsImportedWithoutTheFirst() {
+    final ImportRequest first = new ImportRequest().addFillsItem(full(2, 10_000));
+    Imports.add(anna, car, UUID.randomUUID(), first).then().statusCode(201);
+    final ImportRequest both =
+        new ImportRequest().addFillsItem(full(2, 10_000)).addFillsItem(full(2, 10_000));
+
+    final ImportCheck check =
+        Imports.check(anna, car, both).then().statusCode(200).extract().as(ImportCheck.class);
+
+    assertThat(check.getFills())
+        .containsExactly(
+            new ImportResult().state(ImportState.ALREADY_THERE),
+            new ImportResult().state(ImportState.NEW).equalNumber(2));
+    final ImportRequest onlyNew =
+        new ImportRequest()
+            .addFillsItem(full(2, 10_000).equalNumber(check.getFills().getLast().getEqualNumber()));
+    Imports.add(anna, car, UUID.randomUUID(), onlyNew).then().statusCode(201);
+    assertThat(Fills.page(anna, car, "").getFills()).hasSize(2);
+  }
+
   private static ImportFill full(final int dayOfMay, final long km) {
     return new ImportFill()
         .filledOn(LocalDate.of(2026, 5, dayOfMay))

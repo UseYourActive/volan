@@ -181,12 +181,53 @@ class ImportResourceTest {
   @Test
   void twoEqualEntriesAreTwoFills() {
     final List<Map<String, Object>> twice = List.of(THREE.getFirst(), THREE.getFirst());
-    assertThat(checked(twice)).containsExactly(NEW, NEW);
+    assertThat(checked(twice)).containsExactly(NEW, Map.of("state", "NEW", "equalNumber", 2));
 
     imported("click-0001", twice).statusCode(201).body("entries", is(2));
 
     assertThat(database.fills()).hasSize(2);
     assertThat(checked(twice)).containsExactly(THERE, THERE);
+  }
+
+  @Test
+  void whatTheCheckCallsNewCanBeImportedWithoutTheRest() {
+    final Map<String, Object> there = THREE.getFirst();
+    note(member("anna"), car, "click-0001", there).statusCode(201);
+    final List<Map<String, Object>> file = List.of(there, there, there, THREE.get(1));
+
+    final var results = checked(file);
+    assertThat(results)
+        .containsExactly(
+            THERE,
+            Map.of("state", "NEW", "equalNumber", 2),
+            Map.of("state", "NEW", "equalNumber", 3),
+            NEW);
+    imported("click-0002", onlyNew(file, results)).statusCode(201).body("entries", is(3));
+
+    assertThat(database.fills()).hasSize(4);
+    assertThat(checked(file)).containsExactly(THERE, THERE, THERE, THERE);
+    imported("click-0003", onlyNew(file, results))
+        .statusCode(409)
+        .body("code", is("IMPORT_CHECK_OUTDATED"));
+  }
+
+  /** As the contract tells a client to do it. */
+  private static List<Map<String, Object>> onlyNew(
+      final List<Map<String, Object>> file, final List<Map<String, Object>> results) {
+    return IntStream.range(0, file.size())
+        .filter(i -> "NEW".equals(results.get(i).get("state")))
+        .mapToObj(i -> but(file.get(i), "equalNumber", results.get(i).get("equalNumber")))
+        .toList();
+  }
+
+  @Test
+  void anEqualNumberNoCheckGivesIsRefused() {
+    for (final int wrong : List.of(0, 1_001)) {
+      final var body = Map.of("fills", List.of(but(THREE.getFirst(), "equalNumber", wrong)));
+      checkBody(member("anna"), car, body).statusCode(400);
+      importBody(member("anna"), car, "click-0001", body).statusCode(400);
+    }
+    assertThat(database.fills()).isEmpty();
   }
 
   @Test

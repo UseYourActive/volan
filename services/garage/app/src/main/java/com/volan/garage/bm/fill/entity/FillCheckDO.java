@@ -20,6 +20,6 @@ public record FillCheckDO(List<FillFindingDO> findings, Map<String, FillDetailsD
   }
 
   public boolean isAllNew() {
-    return findings.stream().allMatch(FillFindingDO.NEW::equals);
+    return findings.stream().allMatch(finding -> finding.state() == EntryState.NEW);
   }
 }

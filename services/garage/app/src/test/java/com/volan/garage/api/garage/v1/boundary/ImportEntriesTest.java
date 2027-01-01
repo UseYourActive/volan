@@ -49,6 +49,7 @@ class ImportEntriesTest {
             FillEntryDO.of(new FillDetailsDO(DAY, 10_000, Fuel.LPG, 30_000, 4_200, true, false)));
     assertThat(entry(good().fuel(null).missedBefore(true)))
         .isEqualTo(FillEntryDO.of(new FillDetailsDO(DAY, 10_000, null, 30_000, 4_200, true, true)));
+    assertThat(entry(good().equalNumber(2)).equalNumber()).isEqualTo(2);
   }
 
   @ParameterizedTest

@@ -33,14 +33,18 @@ public class FillComparisonBA {
   /** By everything a fill says, so the order in which the entries were sent decides nothing. */
   private static final Comparator<Wish> OLDEST_FIRST =
       comparing(
-          Wish::details,
-          comparing(FillDetailsDO::filledOn)
-              .thenComparing(FillDetailsDO::odometerKm)
-              .thenComparing(FillDetailsDO::amountMilli)
-              .thenComparing(FillDetailsDO::fuel, nullsLast(naturalOrder()))
-              .thenComparing(FillDetailsDO::totalCents)
-              .thenComparing(FillDetailsDO::full)
-              .thenComparing(FillDetailsDO::missedBefore));
+              Wish::details,
+              comparing(FillDetailsDO::filledOn)
+                  .thenComparing(FillDetailsDO::odometerKm)
+                  .thenComparing(FillDetailsDO::amountMilli)
+                  .thenComparing(FillDetailsDO::fuel, nullsLast(naturalOrder()))
+                  .thenComparing(FillDetailsDO::totalCents)
+                  .thenComparing(FillDetailsDO::full)
+                  .thenComparing(FillDetailsDO::missedBefore))
+          .thenComparing(Wish::equalNumber, nullsLast(naturalOrder()));
+
+  /** As the contract names it. */
+  private static final String NUMBER_FIELD = "equalNumber";
 
   private final FillDayBA day;
 
@@ -62,7 +66,7 @@ public class FillComparisonBA {
       final FillEntryDO entry = entries.get(i);
       final String invalid = invalidField(entry);
       if (invalid == null) {
-        wishes.add(new Wish(i, entry.details().withFuelIfMissing(ofTheCar)));
+        wishes.add(new Wish(i, entry.details().withFuelIfMissing(ofTheCar), entry.equalNumber()));
       } else {
         findings[i] = FillFindingDO.invalid(invalid);
       }
@@ -70,7 +74,7 @@ public class FillComparisonBA {
     wishes.sort(OLDEST_FIRST);
     final Known known = new Known(there);
     for (final Wish wish : wishes) {
-      findings[wish.index()] = known.judge(wish.details());
+      findings[wish.index()] = known.judge(wish);
     }
     return new FillCheckDO(Arrays.asList(findings), known.accepted);
   }
@@ -84,8 +88,9 @@ public class FillComparisonBA {
 
   /**
    * @param index the place in the request
+   * @param equalNumber as it was sent, or null
    */
-  private record Wish(int index, FillDetailsDO details) {}
+  private record Wish(int index, FillDetailsDO details, Integer equalNumber) {}
 
   /** What makes two fills the same. Fuel and price can depend on what was chosen at the import. */
   private record Same(LocalDate filledOn, int odometerKm, int amountMilli) {
@@ -121,12 +126,18 @@ public class FillComparisonBA {
       this.readings = new Readings(there.values());
     }
 
-    FillFindingDO judge(final FillDetailsDO wanted) {
+    FillFindingDO judge(final Wish wish) {
+      final FillDetailsDO wanted = wish.details();
       final Same same = Same.of(wanted);
-      final int number = sentOfEach.merge(same, 1, Integer::sum);
+      // One that says its number keeps it, also when those before it are not sent again
+      final int number =
+          wish.equalNumber() == null ? sentOfEach.merge(same, 1, Integer::sum) : wish.equalNumber();
       final String key = same.key(number);
       if (number <= thereOfEach.getOrDefault(same, 0) || there.containsKey(key)) {
         return FillFindingDO.ALREADY_THERE;
+      }
+      if (accepted.containsKey(key)) {
+        return FillFindingDO.invalid(NUMBER_FIELD);
       }
       if (wanted.fuel() == null) {
         return FillFindingDO.FUEL_MISSING;
@@ -137,7 +148,7 @@ public class FillComparisonBA {
       }
       readings.add(wanted);
       accepted.put(key, wanted);
-      return FillFindingDO.NEW;
+      return FillFindingDO.newWith(number);
     }
   }
 

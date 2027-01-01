@@ -306,7 +306,7 @@ paths:
       tags: [Imports]
       operationId: addImport
       summary: Save many entries at once, all or none
-      description: Send exactly the entries that checkImport called NEW. They are checked again, and when one of them is not NEW any more nothing is saved.
+      description: Send exactly the entries that checkImport called NEW, each with the equalNumber of its result when it has one. They are checked again, and when one of them is not NEW any more nothing is saved.
       parameters:
         - name: Idempotency-Key
           in: header
@@ -1034,6 +1034,16 @@ components:
         totalCents: { type: integer, format: int64, description: What was paid, example: 4200 }
         full: { type: boolean, description: Whether it was filled up completely }
         missedBefore: { type: boolean, default: false, description: A fill of this fuel before this one was not noted }
+        equalNumber:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 1000
+          description: >-
+            Which one this is of several entries with the same day, kilometres and amount, as the result of checkImport
+            says it. So it is still the second one when the first is there already and is not sent. Entries without it are
+            counted from 1 in each request
+          example: 2
     ImportCheck:
       type: object
       required: [fills]
@@ -1048,8 +1058,9 @@ components:
       properties:
         state: { $ref: '#/components/schemas/ImportState' }
         code: { $ref: '#/components/schemas/ImportRefusal' }
-        field: { type: string, description: 'Only with INVALID_FIELD: the one that is missing or outside its limits; the first by name when there are several', example: amountMilli }
+        field: { type: string, description: 'Only with INVALID_FIELD: the one that is missing or outside its limits, the first by name when there are several; equalNumber when an equal entry of this request has the same', example: amountMilli }
         contradicts: { $ref: '#/components/schemas/ImportContradiction' }
+        equalNumber: { type: integer, format: int32, description: 'Only with NEW, and only from the second of several equal entries on: send it with this entry to addImport', example: 2 }
     ImportState:
       type: string
       description: >-

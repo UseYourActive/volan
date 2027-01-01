@@ -3,6 +3,7 @@ package com.volan.garage.bm.fill.control;
 import static com.volan.garage.bm.fill.entity.FillFindingDO.ALREADY_THERE;
 import static com.volan.garage.bm.fill.entity.FillFindingDO.FUEL_MISSING;
 import static com.volan.garage.bm.fill.entity.FillFindingDO.NEW;
+import static com.volan.garage.bm.fill.entity.FillFindingDO.newWith;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.volan.garage.bm.car.entity.Fuel;
@@ -107,9 +108,40 @@ class FillComparisonBATest {
   void ofEqualEntriesAsManyAreThereAsTheCarHas() {
     final FillDetailsDO same = fill("2026-05-02", 10_000);
 
-    assertThat(check(car(same), same, same).findings()).containsExactly(ALREADY_THERE, NEW);
+    assertThat(check(car(same), same, same).findings()).containsExactly(ALREADY_THERE, newWith(2));
     assertThat(check(car(same, same), same, same).findings())
         .containsExactly(ALREADY_THERE, ALREADY_THERE);
+  }
+
+  @Test
+  void anEqualEntryWithItsNumberIsNewWithoutTheOnesBeforeIt() {
+    final FillDetailsDO same = fill("2026-05-02", 10_000);
+    final List<FillEntryDO> second = List.of(FillEntryDO.of(same, 2));
+
+    final FillCheckDO check = comparison.compare(second, null, car(same));
+
+    assertThat(check.findings()).containsExactly(newWith(2));
+    assertThat(check.isAllNew()).isTrue();
+    // It is the second one, so the same file finds it again
+    assertThat(check.accepted().keySet())
+        .containsExactly("70f877854e340ccbd52e669ad4ed419028d40dd9a23e0f039fec3f3e37945e35");
+    assertThat(comparison.compare(second, null, car(same, same)).findings())
+        .containsExactly(ALREADY_THERE);
+  }
+
+  @Test
+  void twoEqualEntriesWithTheSameNumberAreNotBothSaved() {
+    final FillDetailsDO same = fill("2026-05-02", 10_000);
+
+    final FillCheckDO check =
+        comparison.compare(
+            List.of(FillEntryDO.of(same, 2), FillEntryDO.of(same), FillEntryDO.of(same, 2)),
+            null,
+            Map.of());
+
+    assertThat(check.findings())
+        .containsExactly(newWith(2), NEW, FillFindingDO.invalid("equalNumber"));
+    assertThat(check.isAllNew()).isFalse();
   }
 
   @Test
@@ -119,7 +151,7 @@ class FillComparisonBATest {
     car.replaceAll((_, _) -> fill("2026-06-01", 11_000));
 
     assertThat(check(car, same, same, same).findings())
-        .containsExactly(ALREADY_THERE, ALREADY_THERE, NEW);
+        .containsExactly(ALREADY_THERE, ALREADY_THERE, newWith(3));
   }
 
   @Test

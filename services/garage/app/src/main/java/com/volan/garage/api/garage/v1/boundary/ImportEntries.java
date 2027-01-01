@@ -30,7 +30,7 @@ final class ImportEntries {
         .sorted()
         .findFirst()
         .map(FillEntryDO::invalid)
-        .orElseGet(() -> FillEntryDO.of(FillResource.toDetails(details)));
+        .orElseGet(() -> FillEntryDO.of(FillResource.toDetails(details), fill.getEqualNumber()));
   }
 
   /** What is too large for the type is also far outside the limits, and stays so. */

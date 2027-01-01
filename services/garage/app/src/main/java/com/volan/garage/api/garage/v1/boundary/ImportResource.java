@@ -73,7 +73,8 @@ public class ImportResource implements ImportsApi {
         .state(ImportState.fromValue(finding.state().name()))
         .code(refusal == null ? null : ImportRefusal.fromValue(refusal.name()))
         .field(finding.invalidField())
-        .contradicts(toContract(finding.contradicts()));
+        .contradicts(toContract(finding.contradicts()))
+        .equalNumber(finding.equalNumber());
   }
 
   private static ImportContradiction toContract(final FillReadingDO other) {
