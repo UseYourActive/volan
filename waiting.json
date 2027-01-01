@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T02:34:43.263Z",
+  "at": "2027-01-01T02:35:28.689Z",
   "limit": null,
   "tickets": [
     {
@@ -27,12 +27,12 @@
       "issue": 53,
       "title": "Page: what the car costs",
       "kind": "running",
-      "reason": "running: designer on PR #485",
+      "reason": "running: code-reviewer on PR #485",
       "also": [
         "PR #485 is being changed"
       ],
-      "state": "[\"running\",null,null,485,null,null,null,\"designer\",null]",
-      "since": "2027-01-01T02:31:34.158Z"
+      "state": "[\"running\",null,null,485,null,null,null,\"code-reviewer\",null]",
+      "since": "2027-01-01T02:35:28.689Z"
     },
     {
       "repo": "volan",
@@ -810,13 +810,13 @@
     },
     {
       "repo": "volan",
-      "issue": 494,
-      "title": "A browser test about a new car fails when another test adds a car at the same moment",
-      "kind": "running",
-      "reason": "running: ticket-writer",
+      "issue": 495,
+      "title": "The browser test about a new car passes whatever other tests add at the same moment",
+      "kind": "same-file",
+      "reason": "same file as PR #489: `web/localdeployment/stand-ins/garage.mjs`",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2027-01-01T02:30:46.724Z"
+      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",489,null,null,null,null,null]",
+      "since": "2027-01-01T02:35:28.689Z"
     }
   ]
 }
