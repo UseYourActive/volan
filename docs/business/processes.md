@@ -11,7 +11,7 @@ Four processes in the standard notation [BPMN 2.0](https://www.omg.org/spec/BPMN
 
 ![A paper is entered, Volan shows the days left, waits until 30, 7 and 1 days before the end and sends a reminder. The owner renews it now or is reminded again.](renew-a-paper.svg)
 
-Entering, looking and [renewing](../use-cases/renew-a-paper.md) work today. **Waiting and reminding are in work;** they turn Volan from a list into a helper.
+Entering, [looking over all cars](../use-cases/see-what-ends-next.md) and [renewing](../use-cases/renew-a-paper.md) work today. **Waiting and reminding are in work;** they turn Volan from a list into a helper.
 
 [Open it large](https://github.com/UseYourActive/volan/blob/main/docs/business/renew-a-paper.svg) · [the BPMN file](https://github.com/UseYourActive/volan/blob/main/docs/business/renew-a-paper.bpmn)
 

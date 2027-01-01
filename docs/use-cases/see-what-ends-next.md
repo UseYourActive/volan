@@ -1,33 +1,35 @@
-# See what ends next, on the phone
+# See what ends next
 
 **Who:** member
-**Goal:** they know which paper of which car ends next, also where there is no connection
-**Before:** the member is signed in to the Android app
+**Goal:** to know within seconds which paper of any car has ended or ends next, without opening each car
+**Before:** the member is signed in
 
 ## Steps
 
-1. The member opens the app.
-2. "What ends next" shows the paper that ends first as one large number, and below it the others: what has ended comes first, and what ends within 30 days says "Ends soon". Papers that end later may be hidden at first: then "Show more papers" shows them.
-3. They see all their cars under "Your cars". More are read while they scroll.
-4. They tap a paper or a car, and the page of the car shows number plate, make, model, year and fuel.
-5. They pull the page down to read it again.
+1. The member signs in and is at "What ends next"; from every other page the menu and the name "Volan" lead there.
+2. A large number says how many days are left until the next paper ends, or since when it has ended, with its car and the day.
+3. Below stand the papers of all cars, what ended first on top, then what ends soonest. "Ended" or "Soon" stands beside each that has ended or ends within 30 days.
+4. Under "Your cars" each car stands with the kinds of paper that were not added yet.
+5. They choose a paper or a car, and its page opens. There they [renew the paper](renew-a-paper.md) or add the one that is missing.
+
+Both lists show 20 at first, and "Show more" shows the next ones. Archived cars and earlier papers are not there.
 
 ## When it goes wrong
 
 | At step | What happens | What the person sees |
 | --- | --- | --- |
-| 1 | There is no connection, but the app read the cars before | When they were last read, what did not work, and the cars and papers. The days left are counted from today |
-| 1 | There is no connection and nothing was read before | "Your cars could not be read, and nothing is kept on this phone yet.", and "Try again" |
-| 2 | There is no car | "There is no car in your list. Add one in the browser." |
-| 3 | The next cars cannot be read | What did not work, at the end of the list; the cars before stay |
-| 4 | The car does not exist any more | "This car does not exist.", and it leaves the list |
-| 4 | The car was archived meanwhile | On which day; it leaves the list |
+| 1 | It cannot be loaded | What did not work, and "Try again"; never that there is nothing |
+| 2 | There is no car yet | What to do first, and "Add a car" |
+| 2 | There are cars, but no papers | That there are none yet, and the cars to open |
+| 2 | Every paper ends later than in 30 days | "Nothing ends within 30 days.", and what ends then |
+| 2 | The page stayed open over night | The days of the new day, as soon as they look at it again |
+| 3 | There are more than 100 papers | The 100 that end first |
 
 ## Rules behind it
 
-AND-027 to AND-035 of `android`
+PAP-015 and PAP-016 of `services/garage`; WEB-002, WEB-003, WEB-028, WEB-029 and WEB-030 of `web`
 
 ## Not part of it
 
-- Adding or changing something in the app; until then it is done in the browser: [add a car](add-a-car.md), [renew a paper](renew-a-paper.md)
-- Signing out removes everything the phone kept, so the next person sees nothing of it
+- Reminders before a paper ends
+- Choosing which kinds a car needs
