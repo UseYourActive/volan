@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T03:35:03.293Z",
+  "at": "2027-01-01T03:35:56.986Z",
   "limit": null,
   "tickets": [
     {
@@ -240,25 +240,21 @@
       "repo": "volan",
       "issue": 292,
       "title": "An insurance and a tax know their parts and which of them are paid",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #488",
-      "also": [
-        "PR #488 is being changed"
-      ],
-      "state": "[\"running\",null,null,488,null,null,null,\"code-reviewer\",null]",
-      "since": "2027-01-01T03:34:15.489Z"
+      "kind": "next",
+      "reason": "next: backend-developer starts to solve a merge conflict",
+      "also": [],
+      "state": "[\"next\",null,null,488,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2027-01-01T03:35:56.986Z"
     },
     {
       "repo": "volan",
       "issue": 294,
       "title": "Forms of their own for vignette and inspection",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #489",
-      "also": [
-        "PR #489 is being changed"
-      ],
-      "state": "[\"running\",null,null,489,null,null,null,\"frontend-developer\",null]",
-      "since": "2027-01-01T03:31:10.947Z"
+      "kind": "pr",
+      "reason": "PR #489 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,489,null,null,null,null,null]",
+      "since": "2027-01-01T03:35:56.986Z"
     },
     {
       "repo": "volan",
