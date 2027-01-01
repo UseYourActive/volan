@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T08:16:23.666Z",
+  "at": "2027-01-01T08:18:14.963Z",
   "limit": null,
   "tickets": [
     {
@@ -218,11 +218,11 @@
       "repo": "volan",
       "issue": 302,
       "title": "One picture of each car in the service, for its owner only",
-      "kind": "pr",
-      "reason": "PR #531 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,531,null,null,null,null,null]",
-      "since": "2027-01-01T08:07:29.651Z"
+      "state": "[\"next\",null,null,531,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T08:18:14.963Z"
     },
     {
       "repo": "volan",
