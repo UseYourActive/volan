@@ -51,7 +51,7 @@ The message is `{"look":"now"}`, with priority high and kept by Google for 24 ho
 | 200 | Sent | The row goes | INFO |
 | 404 with the code `UNREGISTERED` | The address is unknown | The phone is deleted, unless it told a new address meanwhile | INFO |
 | 400 | This message was refused | Again after a pause; the others go on | WARN |
-| 401, 403, any other 404, and a refused key | Key or project is wrong. It says nothing about a phone, so none is deleted | Again after a pause; the turn ends | ERROR |
+| 401, 403, any other status that is not in this table, and a refused key | Key or project is wrong. It says nothing about a phone, so none is deleted | Again after a pause; the turn ends | ERROR |
 | 429, 5xx, no answer | Google is away | Again after a pause; the turn ends | WARN |
 
 A 400 is repeated although the [rules](../../../docs/blueprint/rules/messaging.md) say otherwise: it does no harm twice, and a mistake of ours that hits all messages would be dropped unseen otherwise. The pause is 1 minute, then twice as long each time up to an hour, or longer when Google asks for it, and up to a fifth more by chance (`WakePauseBA`). That a turn ends is our circuit breaker: while Google is away, each copy of the service asks at most once in 5 seconds, however many messages wait. After 24 hours a message is given up.
