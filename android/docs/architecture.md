@@ -45,7 +45,7 @@ Rules that hold for the next feature too:
 
 - **`null` is not empty.** A list is `null` until the service said it once; a row in the table `reading` remembers that it did. Only an empty list may say "there is none"
 - **A failure adds, it never removes.** The problem stands beside the data that was there before
-- **What depends on today is not kept.** The table has the last day of a paper, `Days` counts from it
+- **What depends on today is not kept.** The table has the last day of a paper, or of a part that is not paid, `Days` counts from it
 - **An answer belongs to its question.** A new question ends the one before, and `onOpen` changes the page only while it still shows that car
 - **The person is gone at once.** `Kept.forgetPerson` calls `KeptGarage.forget`: it stops the running questions, then closes and deletes the database. New tables go into the same database, so nobody can forget them
 - **The copy may break.** Another form needs a higher `version`; the old tables are then thrown away, because the service has everything. This holds only while the app keeps nothing that the service does not have

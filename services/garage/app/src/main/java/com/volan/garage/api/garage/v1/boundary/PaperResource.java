@@ -1,5 +1,6 @@
 package com.volan.garage.api.garage.v1.boundary;
 
+import com.volan.commons.error.InvalidFieldException;
 import com.volan.commons.web.Status;
 import com.volan.garage.bm.paper.boundary.PaperBF;
 import com.volan.garage.bm.paper.entity.InspectionDO;
@@ -10,6 +11,7 @@ import com.volan.garage.bm.paper.entity.PaperDetailsDO;
 import com.volan.garage.bm.paper.entity.PaperKind;
 import com.volan.garage.bm.paper.entity.PaperPlaceDO;
 import com.volan.garage.bm.paper.entity.PaperRequestDO;
+import com.volan.garage.bm.paper.entity.PaymentDO;
 import com.volan.garage.bm.paper.entity.TaxDO;
 import com.volan.garage.bm.paper.entity.VignetteDO;
 import com.volan.garage.bm.paper.entity.VignetteSort;
@@ -19,13 +21,17 @@ import com.volan.garage.generated.contract.garage.v1.model.InsuranceDetails;
 import com.volan.garage.generated.contract.garage.v1.model.Paper;
 import com.volan.garage.generated.contract.garage.v1.model.PaperDetails;
 import com.volan.garage.generated.contract.garage.v1.model.PaperPage;
+import com.volan.garage.generated.contract.garage.v1.model.Payment;
+import com.volan.garage.generated.contract.garage.v1.model.PaymentState;
 import com.volan.garage.generated.contract.garage.v1.model.TaxDetails;
 import com.volan.garage.generated.contract.garage.v1.model.VignetteDetails;
 import io.vertx.core.http.HttpServerResponse;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.core.HttpHeaders;
+import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
 import java.util.UUID;
 import java.util.function.Function;
 import org.eclipse.microprofile.jwt.JsonWebToken;
@@ -72,6 +78,13 @@ public class PaperResource implements PapersApi {
   }
 
   @Override
+  public Paper changePayment(
+      final UUID carId, final UUID paperId, final LocalDate dueOn, final PaymentState request) {
+    return toContract(
+        papers.changePayment(paperId, carId, token.getSubject(), dueOn, request.getPaid()));
+  }
+
+  @Override
   public void deletePaper(final UUID carId, final UUID paperId) {
     papers.delete(paperId, carId, token.getSubject());
   }
@@ -85,7 +98,9 @@ public class PaperResource implements PapersApi {
         request.getNote(),
         ifThere(
             request.getInsurance(),
-            said -> new InsuranceDO(said.getInsurer(), said.getPolicyNumber())),
+            said ->
+                new InsuranceDO(
+                    said.getInsurer(), said.getPolicyNumber(), toPayments(said.getPayments()))),
         ifThere(
             request.getInspection(),
             said ->
@@ -99,7 +114,21 @@ public class PaperResource implements PapersApi {
                 new VignetteDO(
                     VignetteSort.valueOf(said.getSort().name()),
                     ifThere(said.getStartsAt(), LocalTime::parse))),
-        ifThere(request.getTax(), said -> new TaxDO(said.getYear())));
+        ifThere(
+            request.getTax(), said -> new TaxDO(said.getYear(), toPayments(said.getPayments()))));
+  }
+
+  /**
+   * The contract lets null in, for the list and in it, and for the list it means the same as none.
+   */
+  private static List<PaymentDO> toPayments(final List<Payment> said) {
+    if (said == null) {
+      return List.of();
+    }
+    if (said.contains(null)) {
+      throw new InvalidFieldException("payments", "must not contain null");
+    }
+    return said.stream().map(part -> new PaymentDO(part.getDueOn(), part.getPaid())).toList();
   }
 
   private static <T, R> R ifThere(final T said, final Function<T, R> translate) {
@@ -120,14 +149,28 @@ public class PaperResource implements PapersApi {
         .insurance(ifThere(details.insurance(), PaperResource::toContract))
         .inspection(ifThere(details.inspection(), PaperResource::toContract))
         .vignette(ifThere(details.vignette(), PaperResource::toContract))
-        .tax(ifThere(details.tax(), tax -> new TaxDetails().year(tax.year())))
+        .tax(ifThere(details.tax(), PaperResource::toContract))
         .current(marked.current());
   }
 
   private static InsuranceDetails toContract(final InsuranceDO insurance) {
     return new InsuranceDetails()
         .insurer(insurance.insurer())
-        .policyNumber(insurance.policyNumber());
+        .policyNumber(insurance.policyNumber())
+        .payments(toContract(insurance.payments()));
+  }
+
+  private static TaxDetails toContract(final TaxDO tax) {
+    return new TaxDetails().year(tax.year()).payments(toContract(tax.payments()));
+  }
+
+  /** Null, which leaves it out, when there is none. */
+  private static List<Payment> toContract(final List<PaymentDO> payments) {
+    return payments.isEmpty()
+        ? null
+        : payments.stream()
+            .map(part -> new Payment().dueOn(part.dueOn()).paid(part.paid()))
+            .toList();
   }
 
   private static InspectionDetails toContract(final InspectionDO inspection) {

@@ -26,6 +26,7 @@ mvn -B -ntp verify -pl app -am                                # generates the cl
 ## Known mistakes
 
 - The same version in two pull requests. Both are green alone, and `main` is red after the second.
+- A version below the last one on `main`, after a merge of `main`: a database that already ran the higher script does not run the lower one. Nothing in the quick check says so. Give your own script, which is not on `main` yet, the next number.
 - A word that PostgreSQL uses itself as a name: `user`, `order`, `key`.
 - A script "failed with lock timeout": it waited 5 seconds for a table that somebody held, and gave up so that nobody waits behind it. A script in a transaction, which is the usual case, changed nothing, and the job tries again by itself, up to twice; for one with `CONCURRENTLY` see the next point. A statement of more than 5 minutes is stopped too, but the time of several statements adds up while the table stays locked. Both limits stand in `db-migration/callbacks/afterConnect.sql`; make the script smaller, not the limit larger.
 - `CREATE INDEX CONCURRENTLY` that gave up leaves an index that is not valid and a failed entry in `flyway_schema_history`, so every further run is refused. The owner of the database first runs `DROP INDEX CONCURRENTLY` for it, then `flyway repair`, then the job again. It waits for every open transaction, so it goes out when few people use the service.

@@ -6,6 +6,8 @@ export const texts = {
     loading: 'Loading what ends next',
     noCars: 'There is no car in your list. Add one and then its papers, and you see here what ends next.',
     noPapers: 'There are no papers yet. Open a car and add the one you have at hand.',
+    /** There are papers, but none of them has to be thought of, such as a tax that is paid. */
+    nothingDue: 'Nothing ends and no payment is due.',
     nothingSoon: 'Nothing ends within 30 days.',
     ends: 'Ends',
     of: (kind: string, car: string) => `${kind}, ${car}`,
@@ -42,5 +44,22 @@ export const texts = {
       return days === 1 ? 'Soon, tomorrow' : `Soon, in ${days} days`;
     },
     later: (days: number) => `In ${days} days`,
+    /** A part of an insurance or a tax that is not paid; no other kind has any. */
+    payment: {
+      due: 'Payment due',
+      overdue: (days: number) => (days === 1 ? 'Overdue since yesterday' : `Overdue for ${days} days`),
+      until: {
+        INSURANCE: 'until a payment for the insurance is due',
+        TAX: 'until a payment for the tax is due',
+      },
+      lastDay: {
+        INSURANCE: 'a payment for the insurance is due',
+        TAX: 'a payment for the tax is due',
+      },
+      since: {
+        INSURANCE: 'since a payment for the insurance was due',
+        TAX: 'since a payment for the tax was due',
+      },
+    },
   },
 };
