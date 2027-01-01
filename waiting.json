@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T03:20:48.391Z",
+  "at": "2027-01-01T03:22:55.300Z",
   "limit": null,
   "tickets": [
     {
@@ -248,11 +248,11 @@
       "repo": "volan",
       "issue": 292,
       "title": "An insurance and a tax know their parts and which of them are paid",
-      "kind": "pr",
-      "reason": "PR #488 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,488,null,null,null,null,null]",
-      "since": "2027-01-01T03:10:42.500Z"
+      "state": "[\"next\",null,null,488,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T03:22:55.300Z"
     },
     {
       "repo": "volan",
