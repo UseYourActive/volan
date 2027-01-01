@@ -27,6 +27,7 @@
     <string name="problem_payment_not_found">Няма вноска с този срок.</string>
     <string name="problem_payment_outside_the_paper">Срокът на една вноска е преди първия или след последния ден. Изберете ден между тях.</string>
     <string name="problem_paper_kind_is_fixed">Видът на документа не може да се промени. Изтрийте го и добавете нов.</string>
+    <string name="problem_reminder_not_found">Няма такова напомняне.</string>
     <string name="problem_fill_not_found">Няма такова зареждане.</string>
     <string name="problem_fuel_missing">Изберете горивото.</string>
     <string name="problem_odometer_does_not_fit">Това не съвпада с другите зареждания: по-късен ден не може да има по-малко километри. Проверете километрите и деня.</string>

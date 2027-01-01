@@ -11,7 +11,7 @@ A car has one owner, and everybody else gets 404. In a family one person looks a
 What limits the choice, read in the code on 2027-01-01:
 
 - Garage knows a person only by the claim `sub`. The access token carries no name and no address, and only `invite.mjs` reads the list of invited people in Keycloak.
-- Every question about a car goes through `CarBF`, and each of its queries asks for the owner. Papers, fills, expenses, attachments and imports ask `CarBF.get` or `CarBF.getForChange`, and costs ask papers, fills and expenses.
+- Every question about a car goes through `CarBF`, and each of its queries asks for the owner; the only exception came with #46, for the run that makes reminders, and no request reaches it. Papers, fills, expenses, attachments and imports ask `CarBF.get` or `CarBF.getForChange`, and costs ask papers, fills and expenses.
 
 ## What matters
 

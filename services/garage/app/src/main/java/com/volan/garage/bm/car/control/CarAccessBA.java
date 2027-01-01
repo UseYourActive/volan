@@ -21,7 +21,10 @@ import org.jooq.DSLContext;
 import org.jooq.Field;
 import org.jooq.Record;
 
-/** The queries on t_car. Each one asks for the owner, so nobody gets the car of another person. */
+/**
+ * The queries on t_car. Each one asks for the owner, so nobody gets the car of another person. The
+ * only exception is {@link #findPageOfEverybody}, which no request may reach.
+ */
 @ApplicationScoped
 public class CarAccessBA {
 
@@ -80,10 +83,24 @@ public class CarAccessBA {
   /** Newest first. One row more than asked for tells whether there is a next page. */
   public CarPageDO findPage(
       final String ownerId, final boolean archived, final Long after, final int size) {
+    return findPage(
+        T_CAR
+            .OWNER_ID
+            .eq(ownerId)
+            .and(archived ? T_CAR.ARCHIVED_AT.isNotNull() : T_CAR.ARCHIVED_AT.isNull()),
+        after,
+        size);
+  }
+
+  /** The cars in use of all people, newest first. Only for what the service does by itself. */
+  public CarPageDO findPageOfEverybody(final Long after, final int size) {
+    return findPage(T_CAR.ARCHIVED_AT.isNull(), after, size);
+  }
+
+  private CarPageDO findPage(final Condition which, final Long after, final int size) {
     final var rows =
         db.selectFrom(T_CAR)
-            .where(T_CAR.OWNER_ID.eq(ownerId))
-            .and(archived ? T_CAR.ARCHIVED_AT.isNotNull() : T_CAR.ARCHIVED_AT.isNull())
+            .where(which)
             .and(after == null ? noCondition() : T_CAR.POSITION.lt(after))
             .orderBy(T_CAR.POSITION.desc())
             .limit(size + 1)
