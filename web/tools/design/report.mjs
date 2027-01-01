@@ -30,6 +30,13 @@ export function exceptionProblems(exceptions, guide, rules = RULES) {
 /** The addresses of the application, in the order in which the router tries them. */
 export const routesOf = (source) => [...source.matchAll(/\bpath: '([^']*)'(?![^}]*\bredirectTo\b)/g)].map((m) => m[1]);
 
+/** The pages that every feature names in its own file, then the common ones: the first that fits an address counts, and "**" fits all. */
+export function routeSources(folder) {
+  const features = join(folder, 'src/app/features');
+  const files = readdirSync(features).map((name) => join(features, name, `${name}.routes.ts`)).filter((file) => existsSync(file));
+  return [...files, join(folder, 'src/app/app.routes.ts')].map((file) => readFileSync(file, 'utf8')).join('\n');
+}
+
 /** A page without a picture is a page nobody measured. */
 export function notMeasured(views, routes) {
   const patterns = routes.map((route) => [route, new RegExp(`^${route === '**' ? '.*' : route.replace(/:\w+/g, '[^/]+')}$`)]);
@@ -104,7 +111,7 @@ function main([folder = join(root, 'test-results/browser/design'), file = join(r
   const read = (path) => readFileSync(join(root, path), 'utf8');
   const views = viewsIn(folder);
   const judged = judge(views);
-  const refused = refusals(judged, [...exceptionProblems(EXCEPTIONS, read('docs/design.md')), ...lookedAway(views), ...notMeasured(views, routesOf(read('src/app/app.routes.ts')))]);
+  const refused = refusals(judged, [...exceptionProblems(EXCEPTIONS, read('docs/design.md')), ...lookedAway(views), ...notMeasured(views, routesOf(routeSources(root)))]);
   const text = summary(views, judged, refused);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, text);
