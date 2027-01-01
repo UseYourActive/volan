@@ -34,20 +34,20 @@ import com.volan.app.shared.MainButton
 import com.volan.app.shared.PageFrame
 import com.volan.app.shared.Problem
 import com.volan.app.shared.SecondButton
-import com.volan.app.shared.SmallButton
 import com.volan.app.shared.fieldColours
 import com.volan.app.theme.Sizes
 
-/** The way into Volan: which server, signing in, and being signed in. */
+/** The way into Volan: which server, and signing in. Then [signedIn] draws what the person came for. */
 @Composable
 internal fun SignInPages(
     step: Step,
     signIn: SignIn,
+    signedIn: @Composable (Step.SignedIn) -> Unit,
 ) {
     when (step) {
         is Step.ChooseServer -> ServerPage(step, signIn::connect, signIn::keepServer)
         is Step.SignedOut -> WelcomePage(step, signIn::signIn, signIn::chooseServer)
-        is Step.SignedIn -> SignedInPage(step, signIn::renew, signIn::signOut)
+        is Step.SignedIn -> signedIn(step)
     }
 }
 
@@ -117,22 +117,6 @@ internal fun WelcomePage(
         item {
             SecondButton(stringResource(R.string.signin_other_server), onOtherServer, enabled = step.doing == null)
         }
-    }
-}
-
-/** Small until the page with the cars takes its place. */
-@Composable
-internal fun SignedInPage(
-    step: Step.SignedIn,
-    onAgain: () -> Unit,
-    onSignOut: () -> Unit,
-) {
-    PageFrame(stringResource(R.string.signedin_title), above = stringResource(R.string.app_name)) {
-        if (step.name != null) item { Text(step.name) }
-        problem(step.problem, onAgain)
-        if (step.doing == Doing.SIGNING_IN) doing(step.doing)
-        item { SmallButton(stringResource(R.string.signout_button), onSignOut, enabled = step.doing == null) }
-        if (step.doing == Doing.SIGNING_OUT) doing(step.doing)
     }
 }
 

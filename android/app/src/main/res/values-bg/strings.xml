@@ -34,15 +34,79 @@
     <string name="problem_too_many_attachments">Тук вече има 5 файла. Изтрийте един, за да добавите друг.</string>
     <string name="problem_make_not_found">Тази марка я няма в списъка.</string>
 
-    <string name="ends_today">изтича днес</string>
+    <string name="today">Днес</string>
+    <string name="ends_today">Изтича днес, на %1$s</string>
+    <string name="ends_tomorrow">Изтича утре, на %1$s</string>
+    <string name="ended_yesterday">Изтече вчера, на %1$s</string>
     <plurals name="ends_in_days">
-        <item quantity="one">изтича след %d ден</item>
-        <item quantity="other">изтича след %d дни</item>
+        <item quantity="one">Изтича след %1$d ден, на %2$s</item>
+        <item quantity="other">Изтича след %1$d дни, на %2$s</item>
     </plurals>
     <plurals name="ended_days_ago">
-        <item quantity="one">изтече преди %d ден</item>
-        <item quantity="other">изтече преди %d дни</item>
+        <item quantity="one">Изтече преди %1$d ден, на %2$s</item>
+        <item quantity="other">Изтече преди %1$d дни, на %2$s</item>
     </plurals>
+    <plurals name="days">
+        <item quantity="one">%1$d ден</item>
+        <item quantity="other">%1$d дни</item>
+    </plurals>
+    <plurals name="days_ago">
+        <item quantity="one">преди %1$d ден</item>
+        <item quantity="other">преди %1$d дни</item>
+    </plurals>
+    <string name="date_pattern">d MMMM yyyy \'г.\'</string>
+    <string name="date_and_time_pattern">d MMMM yyyy \'г.\' \'в\' HH:mm</string>
+    <string name="read_again">Прочети отново</string>
+    <string name="reading_again">Чете се отново</string>
+    <string name="last_read">Последно прочетено на %1$s</string>
+
+    <string name="home_title">Какво изтича скоро</string>
+    <string name="home_loading">Колите се зареждат</string>
+    <string name="home_nothing_kept">Колите ви не можаха да бъдат прочетени, а на този телефон още няма запазени данни.</string>
+    <string name="home_no_cars">Няма коли в списъка ви. Добавете кола в браузъра.</string>
+    <string name="home_no_papers">Още няма документи. Добавете ги в браузъра и тук ще виждате какво изтича скоро.</string>
+    <string name="paper_of_car">%1$s, %2$s</string>
+    <string name="paper_ended_on">Изтече на %1$s</string>
+    <string name="paper_ends_soon_on">Изтича скоро, на %1$s</string>
+    <string name="paper_ends_on">Изтича на %1$s</string>
+    <string name="paper_ended">Изтекъл срок</string>
+    <string name="paper_ends_soon">Изтича скоро</string>
+    <string name="paper_insurance">Застраховка</string>
+    <string name="paper_inspection">Технически преглед</string>
+    <string name="paper_vignette">Винетка</string>
+    <string name="paper_tax">Данък</string>
+    <string name="paper_unknown">Документ</string>
+    <plurals name="papers_shown">
+        <item quantity="one">%1$d от %2$d документ</item>
+        <item quantity="other">%1$d от %2$d документа</item>
+    </plurals>
+    <string name="papers_more">Покажи още документи</string>
+    <string name="cars_title">Вашите коли</string>
+    <string name="cars_loading_more">Зареждат се още коли</string>
+    <plurals name="cars_shown">
+        <item quantity="one">Показана е %1$d кола</item>
+        <item quantity="other">Показани са %1$d коли</item>
+    </plurals>
+    <plurals name="cars_all">
+        <item quantity="one">%1$d кола</item>
+        <item quantity="other">%1$d коли</item>
+    </plurals>
+
+    <string name="car_title">Кола</string>
+    <string name="car_loading">Колата се зарежда</string>
+    <string name="car_no_plate">Без номер</string>
+    <string name="car_plate">Регистрационен номер</string>
+    <string name="car_make">Марка</string>
+    <string name="car_model">Модел</string>
+    <string name="car_year">Година</string>
+    <string name="car_fuel">Гориво</string>
+    <string name="fuel_petrol">Бензин</string>
+    <string name="fuel_diesel">Дизел</string>
+    <string name="fuel_lpg">Газ (LPG)</string>
+    <string name="fuel_cng">Метан (CNG)</string>
+    <string name="fuel_electric">Ток</string>
+    <string name="car_only_name">Засега е известно само името.</string>
+    <string name="car_archived">Архивирана на %1$s</string>
 
     <string name="signin_server_title">Вашият сървър</string>
     <string name="signin_server_help">Въведете адреса, на който отваряте Volan в браузъра.</string>
@@ -68,7 +132,6 @@
     <string name="signin_ended">Времето изтече и излязохте от профила си. Влезте, за да продължите.</string>
     <string name="signin_server">Сървър: %1$s</string>
     <string name="signin_other_server">Използвай друг сървър</string>
-    <string name="signedin_title">Влезли сте</string>
     <string name="signout_button">Изход</string>
     <string name="signout_running">Излизане от профила</string>
     <string name="signout_done">Излязохте от профила си.</string>

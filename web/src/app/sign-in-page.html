@@ -1,0 +1,30 @@
+<div class="words">
+  <h1>{{ t().app.name }}</h1>
+  <p role="status">{{ why() }}</p>
+  @if (otherAccount()) {
+    <button
+      matButton="filled"
+      type="button"
+      [disabled]="signIn.leaving()"
+      disabledInteractive
+      (click)="signIn.chooseAnother()"
+    >
+      {{ t().app.chooseAnother }}
+    </button>
+  } @else {
+    <button
+      matButton="filled"
+      type="button"
+      [disabled]="signIn.leaving()"
+      disabledInteractive
+      (click)="signIn.signIn()"
+    >
+      {{ signInText() }}
+    </button>
+  }
+  @if (signIn.leaving()) {
+    <app-loading class="opening" [text]="t().app.openingSignIn" />
+  }
+  <app-home-screen-help class="home-screen" />
+</div>
+<app-car-picture class="picture" />

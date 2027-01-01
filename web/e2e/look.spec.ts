@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
-import { looksRight, signIn, test } from './pages';
+import { chooseLanguage, looksRight, signIn, test } from './pages';
 
 /** The letters the browser really draws a text with, not those that a style asks for. */
 async function lettersOf(page: Page, text: Locator): Promise<string[]> {
@@ -29,7 +29,7 @@ test('Bulgarian words and the euro are drawn in Sofia Sans, which only the clien
       asked.push(request.url());
   });
   await signIn(page, 'Anna');
-  await page.getByLabel('Language').selectOption('Български');
+  await chooseLanguage(page, 'Български');
   await page
     .getByRole('link', { name: /^Old van/ })
     .first()

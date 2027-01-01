@@ -1,0 +1,167 @@
+header {
+  background: var(--mat-sys-surface);
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  font: var(--mat-sys-title-large);
+  color: inherit;
+  text-decoration: none;
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--touch);
+  font: var(--mat-sys-label-large);
+  color: var(--mat-sys-on-surface-variant);
+  text-decoration: none;
+  background: none;
+  border: 0 solid transparent;
+
+  &.here,
+  &:hover {
+    color: var(--mat-sys-on-surface);
+  }
+
+  /* A line, so that nobody needs the colour */
+  &.here {
+    border-color: currentColor;
+  }
+}
+
+svg {
+  flex: none;
+  width: var(--space-3);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.account {
+  flex-direction: column;
+  align-items: start;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  color: inherit;
+  background: var(--mat-sys-surface);
+}
+
+.person {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Its words stand below the other ones, not its invisible edge */
+.leave {
+  margin-inline-start: calc(-1.5 * var(--space-1));
+}
+
+@media (width >= 840px) {
+  :host {
+    flex: none;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    box-sizing: border-box;
+    width: calc(var(--menu) + var(--covered-left));
+    height: 100dvh;
+    padding: calc(var(--space-2) + var(--covered-top)) var(--space-3) calc(var(--space-3) + var(--covered-bottom))
+      calc(var(--space-3) + var(--covered-left));
+    overflow-y: auto;
+    border-inline-end: var(--line);
+  }
+
+  .bar {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .entry {
+    gap: var(--space-1);
+    /* The line stands in the space beside the words, which stay below the name */
+    margin-inline-start: calc(-1 * var(--space-2));
+    padding-inline-start: calc(var(--space-2) - var(--line-of-chosen));
+    border-inline-start-width: var(--line-of-chosen);
+  }
+
+  .more {
+    display: none;
+  }
+
+  .account {
+    position: static;
+    display: flex;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+  }
+}
+
+@media (width < 840px) {
+  header {
+    padding: calc(var(--space-1) + var(--covered-top)) calc(var(--space-3) + var(--covered-right)) 0
+      calc(var(--space-3) + var(--covered-left));
+  }
+
+  .bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 2;
+    display: flex;
+    box-sizing: border-box;
+    height: calc(var(--bar) + var(--covered-bottom));
+    padding: 0 var(--covered-right) var(--covered-bottom) var(--covered-left);
+    background: var(--mat-sys-surface);
+    border-top: var(--line);
+  }
+
+  nav {
+    display: contents;
+  }
+
+  .entry {
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 0;
+    text-align: center;
+    border-top-width: var(--line-of-chosen);
+
+    /* Inside the bar, or the edge of the window cuts it off, and apart from the line of the chosen entry */
+    &:focus-visible {
+      outline-offset: calc(-2 * var(--line-of-chosen));
+    }
+  }
+
+  .account {
+    position: fixed;
+    inset: auto calc(var(--space-1) + var(--covered-right)) calc(var(--bar) + var(--covered-bottom) + var(--space-1))
+      auto;
+    max-width: calc(100vw - var(--space-2));
+    margin: 0;
+    padding: var(--space-2);
+    border: var(--line-of-control);
+    border-radius: var(--round);
+
+    &:popover-open {
+      display: flex;
+    }
+  }
+}

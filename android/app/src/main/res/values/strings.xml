@@ -38,15 +38,81 @@
     <string name="problem_too_many_attachments">There are already 5 files here. Delete one to add another.</string>
     <string name="problem_make_not_found">This make is not in the list.</string>
 
-    <string name="ends_today">ends today</string>
+    <string name="today">Today</string>
+    <string name="ends_today">Ends today, on %1$s</string>
+    <string name="ends_tomorrow">Ends tomorrow, on %1$s</string>
+    <string name="ended_yesterday">Ended yesterday, on %1$s</string>
     <plurals name="ends_in_days">
-        <item quantity="one">ends in %d day</item>
-        <item quantity="other">ends in %d days</item>
+        <item quantity="one">Ends in %1$d day, on %2$s</item>
+        <item quantity="other">Ends in %1$d days, on %2$s</item>
     </plurals>
     <plurals name="ended_days_ago">
-        <item quantity="one">ended %d day ago</item>
-        <item quantity="other">ended %d days ago</item>
+        <item quantity="one">Ended %1$d day ago, on %2$s</item>
+        <item quantity="other">Ended %1$d days ago, on %2$s</item>
     </plurals>
+    <plurals name="days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="days_ago">
+        <item quantity="one">%1$d day ago</item>
+        <item quantity="other">%1$d days ago</item>
+    </plurals>
+    <!-- Letters as in java.time.format.DateTimeFormatter -->
+    <string name="date_pattern">d MMMM yyyy</string>
+    <string name="date_and_time_pattern">d MMMM yyyy \'at\' HH:mm</string>
+    <string name="read_again">Read again</string>
+    <string name="reading_again">Reading again</string>
+    <string name="last_read">Last read on %1$s</string>
+
+    <!-- The cars and what ends next (garage/) -->
+    <string name="home_title">What ends next</string>
+    <string name="home_loading">Loading your cars</string>
+    <string name="home_nothing_kept">Your cars could not be read, and nothing is kept on this phone yet.</string>
+    <string name="home_no_cars">There is no car in your list. Add one in the browser.</string>
+    <string name="home_no_papers">There are no papers yet. Add them in the browser, and you see here what ends next.</string>
+    <string name="paper_of_car">%1$s, %2$s</string>
+    <string name="paper_ended_on">Ended, on %1$s</string>
+    <string name="paper_ends_soon_on">Ends soon, on %1$s</string>
+    <string name="paper_ends_on">Ends on %1$s</string>
+    <string name="paper_ended">Ended</string>
+    <string name="paper_ends_soon">Ends soon</string>
+    <string name="paper_insurance">Insurance</string>
+    <string name="paper_inspection">Inspection</string>
+    <string name="paper_vignette">Vignette</string>
+    <string name="paper_tax">Tax</string>
+    <string name="paper_unknown">Paper</string>
+    <plurals name="papers_shown">
+        <item quantity="one">%1$d of %2$d paper</item>
+        <item quantity="other">%1$d of %2$d papers</item>
+    </plurals>
+    <string name="papers_more">Show more papers</string>
+    <string name="cars_title">Your cars</string>
+    <string name="cars_loading_more">Loading more cars</string>
+    <plurals name="cars_shown">
+        <item quantity="one">%1$d car shown</item>
+        <item quantity="other">%1$d cars shown</item>
+    </plurals>
+    <plurals name="cars_all">
+        <item quantity="one">%1$d car</item>
+        <item quantity="other">%1$d cars</item>
+    </plurals>
+
+    <string name="car_title">Car</string>
+    <string name="car_loading">Loading the car</string>
+    <string name="car_no_plate">No plate</string>
+    <string name="car_plate">Number plate</string>
+    <string name="car_make">Make</string>
+    <string name="car_model">Model</string>
+    <string name="car_year">Year</string>
+    <string name="car_fuel">Fuel</string>
+    <string name="fuel_petrol">Petrol</string>
+    <string name="fuel_diesel">Diesel</string>
+    <string name="fuel_lpg">LPG</string>
+    <string name="fuel_cng">CNG</string>
+    <string name="fuel_electric">Electric</string>
+    <string name="car_only_name">Only the name is known so far.</string>
+    <string name="car_archived">Archived on %1$s</string>
 
     <!-- Signing in (signin/) -->
     <!-- What the app proposes as address. Only the test build has one (src/debug) -->
@@ -75,7 +141,6 @@
     <string name="signin_ended">You were signed out because the time was over. Sign in to go on.</string>
     <string name="signin_server">Server: %1$s</string>
     <string name="signin_other_server">Use another server</string>
-    <string name="signedin_title">You are signed in</string>
     <string name="signout_button">Sign out</string>
     <string name="signout_running">Signing out</string>
     <string name="signout_done">You are signed out.</string>

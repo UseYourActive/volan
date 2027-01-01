@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.kover)
+    alias(libs.plugins.ksp)
     alias(libs.plugins.openapi.generator)
 }
 
@@ -92,6 +93,11 @@ configurations.matching { it.name == "androidLintTool" }.configureEach {
     resolutionStrategy.force(libs.bouncycastle.pkix, libs.bouncycastle.prov, libs.bouncycastle.util, libs.guava)
 }
 
+// The same for what writes the code of the database: Room 3.0.3 brings Guava 33.2.1 (CVE-2026-102554). It is not in the app either.
+configurations.matching { it.name.endsWith("_kspClasspath") || it.name.endsWith("KotlinProcessorClasspath") }.configureEach {
+    resolutionStrategy.force(libs.guava)
+}
+
 // The calls and data of the service, made from its contract in every build. They never get into Git.
 val garageContract = rootProject.layout.projectDirectory.file("api-management/used/garage-v1/openapi.yaml")
 val garageCalls =
@@ -140,7 +146,10 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.coroutines.core)
     implementation(libs.okhttp)
+    implementation(libs.room.runtime)
     implementation(libs.serialization.json)
+
+    ksp(libs.room.compiler)
 
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.compose.ui.test.junit4)

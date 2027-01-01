@@ -36,6 +36,8 @@ In the pipeline the pictures are at the bottom of the page of the run, as `pictu
 - A list written with `for` instead of `items`: every entry is drawn, also the invisible ones.
 - What somebody typed kept with `remember`: it is gone when the field scrolls out of sight or the phone is turned. Keep it with `rememberSaveable` outside of the entries of `PageFrame`.
 - The language of the phone used for a number: a phone in a third language shows English texts, so its numbers have to be English too. `Words.kt` does that.
+- The height of a control tested with `touchBoundsInRoot`: Compose enlarges it to 48 dp, so the test is green for a row of 24 dp. Use `PartRule.assertHighEnough`.
+- A late answer tested with `waitUntil { true }`: it returns before the main thread worked, so the answer never arrives. Use `PlayedVolan.letAnswersArrive`.
 
 ## Check
 
