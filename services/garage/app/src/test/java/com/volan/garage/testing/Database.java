@@ -14,6 +14,7 @@ import org.jooq.DSLContext;
 import org.jooq.ExecuteContext;
 import org.jooq.ExecuteListener;
 import org.jooq.ExecuteListenerProvider;
+import org.jooq.impl.DSL;
 import org.jooq.impl.DefaultExecuteListenerProvider;
 
 /** Lets tests start fresh and look at what was written. */
@@ -33,7 +34,7 @@ public class Database {
   }
 
   public int count(final String table) {
-    return db.fetchCount(org.jooq.impl.DSL.table(org.jooq.impl.DSL.name(table)));
+    return db.fetchCount(DSL.table(DSL.name(table)));
   }
 
   /** A car as the service wrote it before it knew make, model, year and fuel. */
@@ -334,9 +335,9 @@ public class Database {
   /** The database refuses the reminders of this paper meanwhile, and those of no other. */
   public void whileNoReminderCanBeMadeFor(final String paperId, final Runnable work) {
     db.execute(
-        "ALTER TABLE t_reminder ADD CONSTRAINT no_reminder_can_be_made CHECK (paper_id <> '"
-            + UUID.fromString(paperId)
-            + "') NOT VALID");
+        "ALTER TABLE t_reminder ADD CONSTRAINT no_reminder_can_be_made CHECK (paper_id <> {0})"
+            + " NOT VALID",
+        DSL.inline(UUID.fromString(paperId)));
     try {
       work.run();
     } finally {
