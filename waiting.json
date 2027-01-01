@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T05:18:08.186Z",
+  "at": "2027-01-01T05:19:12.044Z",
   "limit": null,
   "tickets": [
     {
@@ -712,13 +712,11 @@
       "repo": "volan",
       "issue": 479,
       "title": "Improvements of the blueprint to look at (0.14.0)",
-      "kind": "running",
-      "reason": "running: examiner on PR #518",
-      "also": [
-        "PR #518 is being changed"
-      ],
-      "state": "[\"running\",null,null,518,null,null,null,\"examiner\",null]",
-      "since": "2027-01-01T05:18:08.186Z"
+      "kind": "pr",
+      "reason": "PR #518 is approved and waits to be merged; no ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,518,null,null,null,null,null]",
+      "since": "2027-01-01T05:19:12.044Z"
     },
     {
       "repo": "volan",
