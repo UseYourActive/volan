@@ -41,7 +41,7 @@ enum class Look(
 class Pictures(
     private val look: Look,
     private val height: Int = 844,
-    private val part: PartRule =
+    val part: PartRule =
         PartRule {
             RuntimeEnvironment.setQualifiers("+${look.language}-w390dp-h${height}dp-${if (look.night) "night" else "notnight"}-xhdpi")
             RuntimeEnvironment.setFontScale(look.letters)
@@ -58,23 +58,33 @@ class Pictures(
         content: @Composable () -> Unit,
     ) = ofPage(name) { Surface(Modifier.fillMaxSize()) { Box(Modifier.padding(Sizes.Space2)) { content() } } }
 
+    /** @param before what a person does before the picture, such as opening a list */
     @OptIn(ExperimentalRoborazziApi::class)
     fun ofPage(
         name: String,
+        before: () -> Unit = {},
         content: @Composable () -> Unit,
     ) {
         part.show(content)
+        before()
         part.compose.waitForIdle()
         captureScreenRoboImage("build/pictures/$name-${look.name.lowercase().replace('_', '-')}.png")
         assertEquals("These texts are cut off", emptyList<String>(), textsCutOff())
+        assertEquals("A Bulgarian date ends with a full stop, so none follows it", emptyList<String>(), texts().filter { ".." in it })
     }
 
     /** The texts on the screen that a person cannot read to their end. */
-    fun textsCutOff(): List<String> {
+    fun textsCutOff() = nodes().filter(::isCutOff).map(::textOf)
+
+    private fun texts() = nodes().map(::textOf)
+
+    private fun textOf(node: SemanticsNode) = layoutOf(node).layoutInput.text.text
+
+    private fun nodes(): List<SemanticsNode> {
         val texts = part.compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true)
         val nodes = texts.fetchSemanticsNodes()
         assertTrue("No text in the picture, or this check no longer finds them", nodes.isNotEmpty())
-        return nodes.filter(::isCutOff).map { layoutOf(it).layoutInput.text.text }
+        return nodes
     }
 
     /** Cut off by its own size, or by what it stands in. `hasVisualOverflow` cannot be used: it is also true for a short line. */

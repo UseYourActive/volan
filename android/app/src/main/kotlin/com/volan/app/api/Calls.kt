@@ -23,9 +23,10 @@ private val PATIENCE = Duration.ofSeconds(15)
 private const val HTTP_TOO_MANY_REQUESTS = 429
 private const val HTTP_SERVER_FAULT = 500
 
-/** What a code and a number look like. Anything else is a text of the server and goes no further. */
+/** What a code, a number and the name of a field look like. Anything else is a text of the server and goes no further. */
 private val CODE = Regex("[A-Z][A-Z0-9_]{0,63}")
 private val NUMBER = Regex("[A-Za-z0-9._-]{1,64}")
+private val FIELD = Regex("[a-z][A-Za-z0-9]{0,39}")
 
 /** The generated code has one reader for the whole app, and it can be set only before the first call. */
 private val json by lazy {
@@ -108,6 +109,7 @@ class Calls(
             code = said?.code.fitting(CODE) ?: codeOf(status),
             number = said?.requestId.fitting(NUMBER) ?: number.fitting(NUMBER),
             againHelps = status == HTTP_TOO_MANY_REQUESTS || status >= HTTP_SERVER_FAULT,
+            fields = said?.errors.orEmpty().mapNotNull { it.`field`.fitting(FIELD) },
         )
     }
 

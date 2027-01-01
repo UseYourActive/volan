@@ -1,6 +1,6 @@
 # android
 
-The Android app of Volan, in Kotlin with Jetpack Compose. People connect it to their Volan, sign in, and see what ends next and their cars, also without a connection. It runs from Android 12 on and does not need the services of Google.
+The Android app of Volan, in Kotlin with Jetpack Compose. People connect it to their Volan, sign in, see what ends next and their cars, also without a connection, and add, change and archive cars. It runs from Android 12 on and does not need the services of Google.
 
 ## Build it
 

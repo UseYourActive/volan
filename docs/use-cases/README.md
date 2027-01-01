@@ -3,6 +3,7 @@
 What a person does and gets, without a word about technology: [`<name>.md`](../blueprint/templates/use-case.md).
 
 - [See what ends next, on the phone](see-what-ends-next-in-the-app.md)
+- [Add, change and archive a car, on the phone](keep-the-cars-on-the-phone.md)
 - [Add a car](add-a-car.md)
 - [Open a car and change it](open-and-change-a-car.md)
 - [Archive a car and bring it back](archive-a-car.md)

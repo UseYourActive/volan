@@ -2,8 +2,10 @@ package com.volan.app.garage
 
 import com.volan.app.Look
 import com.volan.app.Pictures
+import com.volan.app.R
 import com.volan.app.api.ApiProblem
 import com.volan.app.api.OwnCode
+import com.volan.app.shared.Sending
 import com.volan.app.signin.Doing
 import com.volan.app.signin.Step
 import org.junit.Rule
@@ -101,6 +103,46 @@ class GaragePicturesTest(
 
     @Test
     fun carGone() = car("page-car-gone", OpenCar("1", reading = false, problem = ApiProblem("CAR_NOT_FOUND"), gone = true))
+
+    @Test
+    fun homeAdded() =
+        picture.ofPage("page-home-added") {
+            val home = Home(Part(papers.take(1), READ), Part(cars, READ), reading = false)
+            HomePage(Step.SignedIn(PERSON), home, TODAY, false, HomeActions(), added = van.name)
+        }
+
+    @Test
+    fun carChanged() =
+        picture.ofPage("page-car-changed") { CarPage(OpenCar("1", family, reading = false), {}, {}, told = R.string.car_changed) }
+
+    @Test
+    fun carArchived() =
+        picture.ofPage("page-car-archived") {
+            CarPage(OpenCar("2", van, ARCHIVED, reading = false), {}, {}, told = R.string.car_archive_done)
+        }
+
+    @Test
+    fun carNotArchived() =
+        picture.ofPage("page-car-not-archived") {
+            CarPage(OpenCar("1", family, reading = false), {}, {}, sending = Sending.State("1", problem = fault))
+        }
+
+    @Test
+    fun archived() = archived("page-archived", Home(cars = Part(listOf(van, trailer), READ), reading = false))
+
+    @Test
+    fun archivedNone() = archived("page-archived-none", Home(cars = Part(emptyList(), READ), reading = false))
+
+    @Test
+    fun archivedFailed() = archived("page-archived-failed", Home(cars = Part(problem = fault), reading = false))
+
+    @Test
+    fun archivedLoading() = archived("page-archived-loading", Home())
+
+    private fun archived(
+        name: String,
+        home: Home,
+    ) = picture.ofPage(name) { ArchivedPage(home, HomeActions(), {}) }
 
     private fun home(
         name: String,

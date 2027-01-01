@@ -45,12 +45,17 @@ private const val CLIENT = "android"
 private val PATIENCE_CONNECT = Duration.ofSeconds(5)
 private val PATIENCE_READ = Duration.ofSeconds(10)
 
-/** What the sign-in gives. Only [refresh] is ever stored. */
+/**
+ * What the sign-in gives. Of the tokens only [refresh] is ever stored.
+ *
+ * @param person the number of the person at the sign-in (`sub`). It stays the same, a [name] may change or belong to two people
+ */
 class Tokens(
     val access: String,
     val refresh: String?,
     val id: String?,
     val name: String?,
+    val person: String?,
     val lasts: Duration,
 )
 
@@ -192,18 +197,15 @@ class Provider(
     }
 
     private fun tokensIn(answer: TokenResponse): Tokens? {
-        val said =
-            AuthState()
-                .apply { update(answer, null) }
-                .parsedIdToken
-                ?.additionalClaims
-                .orEmpty()
+        val idToken = AuthState().apply { update(answer, null) }.parsedIdToken
+        val said = idToken?.additionalClaims.orEmpty()
         val until = answer.accessTokenExpirationTime
         return Tokens(
             access = answer.accessToken ?: return null,
             refresh = answer.refreshToken,
             id = answer.idToken,
             name = (said["name"] ?: said["preferred_username"]) as? String,
+            person = idToken?.subject,
             lasts = if (until == null) Duration.ZERO else Duration.ofMillis(until - System.currentTimeMillis()),
         )
     }

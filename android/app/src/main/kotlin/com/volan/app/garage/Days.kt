@@ -5,6 +5,7 @@ import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import java.time.ZoneOffset
 
 /** Papers end by the calendar of Bulgaria, wherever the phone is. */
 private val CALENDAR = ZoneId.of("Europe/Sofia")
@@ -17,6 +18,9 @@ class Days(
     private val clock: Clock = Clock.systemUTC(),
 ) {
     fun today(): LocalDate = dayOf(clock.instant())
+
+    /** The newest year a car can have: next year, in UTC like the service, so that both change at the same moment. */
+    fun lastYearOfACar(): Int = clock.instant().atZone(ZoneOffset.UTC).year + 1
 
     /** On the day of the change to summer time it is an hour less. */
     fun untilTomorrow(): Duration = Duration.between(clock.instant(), today().plusDays(1).atStartOfDay(CALENDAR).toInstant())

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adding, changing and archiving a car (garage/). The same words as in the web client, where it has them -->
+<resources>
+    <string name="cars_add">Добави кола</string>
+    <string name="car_add">Добави колата</string>
+    <string name="car_adding">Колата се добавя</string>
+    <string name="car_change">Промени колата</string>
+    <string name="car_save">Запази промените</string>
+    <string name="car_saving">Промените се запазват</string>
+    <string name="car_name">Име</string>
+    <string name="car_name_example">Както я наричате, например Семейната кола</string>
+    <string name="car_name_missing">Напишете име на колата.</string>
+    <string name="car_name_long">Напишете по-кратко име, най-много 60 знака.</string>
+    <string name="car_make_example">Например Toyota</string>
+    <string name="car_model_example">Например Corolla</string>
+    <string name="car_make_first">Първо изберете марка</string>
+    <string name="car_plate_example">Например СВ 1234 АВ</string>
+    <string name="car_plate_long">Напишете най-много 12 знака.</string>
+    <string name="car_year_example">Например 2015</string>
+    <string name="car_year_wrong">Напишете година от %1$d до %2$d.</string>
+    <string name="car_fuel_none">Не е посочено</string>
+    <string name="car_added">Колата „%1$s“ е добавена.</string>
+    <string name="car_changed">Промените са запазени.</string>
+    <string name="car_archive">Архивирай колата</string>
+    <string name="car_archive_title">Да бъде ли архивирана колата?</string>
+    <string name="car_archive_text">Тя ще излезе от списъка ви и няма да може да се променя. Всичко за нея се пази и можете да я върнете по всяко време.</string>
+    <string name="car_archive_no">Остави я в списъка</string>
+    <string name="car_archive_done">Колата е архивирана. Ще я намерите в „Архивирани коли“.</string>
+    <!-- Without a second full stop: a Bulgarian date ends with "г." -->
+    <string name="car_archived">Архивирана на %1$s Върнете я, за да я промените.</string>
+    <string name="car_restore">Върни колата</string>
+    <string name="car_restored">Колата отново е в списъка ви.</string>
+    <string name="cars_archived">Архивирани коли</string>
+    <string name="cars_archived_none">Нямате архивирани коли.</string>
+</resources>
