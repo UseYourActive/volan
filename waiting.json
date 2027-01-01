@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T05:00:31.815Z",
+  "at": "2027-01-01T05:03:12.171Z",
   "limit": null,
   "tickets": [
     {
@@ -228,13 +228,11 @@
       "repo": "volan",
       "issue": 294,
       "title": "Forms of their own for vignette and inspection",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #489",
-      "also": [
-        "PR #489 is being changed"
-      ],
-      "state": "[\"running\",null,null,489,null,null,null,\"frontend-developer\",null]",
-      "since": "2027-01-01T04:52:31.735Z"
+      "kind": "pr",
+      "reason": "PR #489 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,489,null,null,null,null,null]",
+      "since": "2027-01-01T05:03:12.171Z"
     },
     {
       "repo": "volan",
@@ -742,13 +740,11 @@
       "repo": "volan",
       "issue": 499,
       "title": "The update to blueprint 0.14.0 fails its checks",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #515",
-      "also": [
-        "PR #515 is being changed"
-      ],
-      "state": "[\"running\",null,null,515,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T05:00:31.815Z"
+      "kind": "pr",
+      "reason": "PR #515 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,515,null,null,null,null,null]",
+      "since": "2027-01-01T05:03:12.171Z"
     },
     {
       "repo": "volan",
