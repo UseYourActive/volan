@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:28:25.280Z",
+  "at": "2027-01-01T10:29:22.820Z",
   "limit": null,
   "tickets": [
     {
@@ -652,11 +652,13 @@
       "repo": "volan",
       "issue": 549,
       "title": "The checks that need Docker wait out a short outage of the registry, and none passes without Docker",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,552,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2027-01-01T10:28:25.280Z"
+      "kind": "running",
+      "reason": "running: platform-engineer on PR #552",
+      "also": [
+        "PR #552 is being changed"
+      ],
+      "state": "[\"running\",null,null,552,null,null,null,\"platform-engineer\",null]",
+      "since": "2027-01-01T10:29:22.820Z"
     }
   ]
 }
