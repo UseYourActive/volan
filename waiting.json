@@ -1,16 +1,18 @@
 {
-  "at": "2027-01-01T05:28:12.769Z",
+  "at": "2027-01-01T05:30:40.143Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 46,
       "title": "Reminders before a paper ends",
-      "kind": "pr",
-      "reason": "PR #519 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,519,null,null,null,null,null]",
-      "since": "2027-01-01T05:21:51.851Z"
+      "kind": "running",
+      "reason": "running: domain-specialist on PR #519",
+      "also": [
+        "PR #519 is being changed"
+      ],
+      "state": "[\"running\",null,null,519,null,null,null,\"domain-specialist\",null]",
+      "since": "2027-01-01T05:30:40.143Z"
     },
     {
       "repo": "volan",
@@ -500,11 +502,11 @@
       "repo": "volan",
       "issue": 354,
       "title": "Parking zones of Burgas and Plovdiv, from sources of the cities",
-      "kind": "same-kind",
-      "reason": "no files named, and a backend-developer is already at work",
+      "kind": "next",
+      "reason": "next: backend-developer starts to start",
       "also": [],
-      "state": "[\"same-kind\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T04:51:50.248Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2027-01-01T05:30:40.143Z"
     },
     {
       "repo": "volan",
@@ -707,16 +709,6 @@
       "also": [],
       "state": "[\"same-file\",null,\"web/src/app/shared/draft.ts\",489,null,null,null,null,null]",
       "since": "2027-01-01T02:00:52.883Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 479,
-      "title": "Improvements of the blueprint to look at (0.14.0)",
-      "kind": "pr",
-      "reason": "PR #518 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,518,null,null,null,null,null]",
-      "since": "2027-01-01T05:28:12.769Z"
     },
     {
       "repo": "volan",
