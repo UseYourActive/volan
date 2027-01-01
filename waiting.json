@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:11:35.400Z",
+  "at": "2027-01-01T00:12:27.586Z",
   "limit": null,
   "tickets": [
     {
@@ -838,11 +838,13 @@
       "repo": "volan",
       "issue": 443,
       "title": "A database script that could block the running service is refused",
-      "kind": "next",
-      "reason": "next: platform-engineer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,451,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2027-01-01T00:11:35.400Z"
+      "kind": "running",
+      "reason": "running: platform-engineer on PR #451",
+      "also": [
+        "PR #451 is being changed"
+      ],
+      "state": "[\"running\",null,null,451,null,null,null,\"platform-engineer\",null]",
+      "since": "2027-01-01T00:12:27.586Z"
     },
     {
       "repo": "volan",
