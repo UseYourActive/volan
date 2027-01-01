@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T02:19:07.312Z",
+  "at": "2027-01-01T02:19:52.123Z",
   "limit": null,
   "tickets": [
     {
@@ -251,12 +251,12 @@
       "issue": 292,
       "title": "An insurance and a tax know their parts and which of them are paid",
       "kind": "running",
-      "reason": "running: ui-tester on PR #488",
+      "reason": "running: code-reviewer on PR #488",
       "also": [
         "PR #488 is being changed"
       ],
-      "state": "[\"running\",null,null,488,null,null,null,\"ui-tester\",null]",
-      "since": "2027-01-01T02:15:33.613Z"
+      "state": "[\"running\",null,null,488,null,null,null,\"code-reviewer\",null]",
+      "since": "2027-01-01T02:19:52.123Z"
     },
     {
       "repo": "volan",
@@ -513,12 +513,12 @@
       "issue": 350,
       "title": "The service knows the parking zones of Sofia and Varna and the text of the message",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #453",
+      "reason": "running: examiner on PR #453",
       "also": [
         "PR #453 is being changed"
       ],
-      "state": "[\"running\",null,null,453,null,null,null,\"security-reviewer\",null]",
-      "since": "2027-01-01T02:18:05.766Z"
+      "state": "[\"running\",null,null,453,null,null,null,\"examiner\",null]",
+      "since": "2027-01-01T02:19:52.123Z"
     },
     {
       "repo": "volan",
