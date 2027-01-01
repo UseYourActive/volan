@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:51:10.553Z",
+  "at": "2027-01-01T10:53:20.897Z",
   "limit": null,
   "tickets": [
     {
@@ -7,12 +7,12 @@
       "issue": 47,
       "title": "Show reminders in the client",
       "kind": "running",
-      "reason": "running: designer on PR #558",
+      "reason": "running: ui-tester on PR #558",
       "also": [
         "PR #558 is being changed"
       ],
-      "state": "[\"running\",null,null,558,null,null,null,\"designer\",null]",
-      "since": "2027-01-01T10:50:21.124Z"
+      "state": "[\"running\",null,null,558,null,null,null,\"ui-tester\",null]",
+      "since": "2027-01-01T10:53:20.897Z"
     },
     {
       "repo": "volan",
