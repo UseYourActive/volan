@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T03:34:15.489Z",
+  "at": "2027-01-01T03:35:03.293Z",
   "limit": null,
   "tickets": [
     {
@@ -546,11 +546,13 @@
       "repo": "volan",
       "issue": 358,
       "title": "Decide who may see and change a shared car, and how somebody gets in",
-      "kind": "next",
-      "reason": "next: examiner starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,505,null,null,null,\"examiner\",\"run\"]",
-      "since": "2027-01-01T03:34:15.489Z"
+      "kind": "running",
+      "reason": "running: examiner on PR #505",
+      "also": [
+        "PR #505 is being changed"
+      ],
+      "state": "[\"running\",null,null,505,null,null,null,\"examiner\",null]",
+      "since": "2027-01-01T03:35:03.293Z"
     },
     {
       "repo": "volan",
