@@ -25,7 +25,7 @@
 
 ## Rules behind it
 
-AND-027 to AND-035 of `android`
+AND-027 to AND-035 and AND-037 of `android`
 
 ## Not part of it
 
