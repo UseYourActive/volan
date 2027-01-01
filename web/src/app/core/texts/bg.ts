@@ -5,6 +5,7 @@ import * as draft from './bg/draft';
 import * as expenses from './bg/expenses';
 import * as fuel from './bg/fuel';
 import * as help from './bg/help';
+import * as imports from './bg/imports';
 import * as papers from './bg/papers';
 import type { Texts } from './en';
 
@@ -16,6 +17,7 @@ export const bg: Texts = {
   ...expenses.texts,
   ...fuel.texts,
   ...help.texts,
+  ...imports.texts,
   ...papers.texts,
   problem: {
     ...app.problem,
@@ -24,6 +26,7 @@ export const bg: Texts = {
       ...cars.codes,
       ...expenses.codes,
       ...fuel.codes,
+      ...imports.codes,
       ...papers.codes,
     },
   },

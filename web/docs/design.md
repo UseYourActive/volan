@@ -106,6 +106,7 @@ The letters are files of the client in [`src/fonts`](../src/fonts), with their [
 - **D6.2** A button says what happens: "Archive the car", never "OK" or "Yes". *Check:* cover the text above it; is it still clear?
 - **D6.3** What cannot be undone asks first (`Confirm`). The question says what is lost, and the button repeats the action. *Check:* click it.
 - **D6.4** While it works, the button is switched off and stays where it is. *Check:* a slow answer in the browser test.
+- **D6.5** Every button, link and checkbox shows the focus of the keyboard with the ring of the theme: 3 px wide, 2 px away, in the colour of text. An entry of the bar on a phone has it inside. Whatever cuts off its content, such as the panel "Account", leaves 5 px around them. The fields of Material to type or choose in have a thicker border of their own instead. *Check:* the browser test `focus`; for a new control, press Tab until it has the focus.
 
 ## D7. Forms
 

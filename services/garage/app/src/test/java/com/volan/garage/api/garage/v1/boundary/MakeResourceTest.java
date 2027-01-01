@@ -8,6 +8,7 @@ import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
 
 import com.volan.commons.test.TestIdentity;
+import com.volan.garage.testing.ScriptSettings;
 import io.quarkus.test.common.WithTestResource;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
@@ -103,7 +104,7 @@ class MakeResourceTest {
   }
 
   private Flyway scriptsUntil(final String version) {
-    return Flyway.configure()
+    return ScriptSettings.flyway()
         .dataSource(dataSource)
         .schemas("had_cars")
         .locations("filesystem:../db-migration/common")
