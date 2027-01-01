@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T03:30:11.009Z",
+  "at": "2027-01-01T03:31:10.947Z",
   "limit": null,
   "tickets": [
     {
@@ -252,11 +252,13 @@
       "repo": "volan",
       "issue": 294,
       "title": "Forms of their own for vignette and inspection",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to solve a merge conflict",
-      "also": [],
-      "state": "[\"next\",null,null,489,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2027-01-01T03:30:11.009Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #489",
+      "also": [
+        "PR #489 is being changed"
+      ],
+      "state": "[\"running\",null,null,489,null,null,null,\"frontend-developer\",null]",
+      "since": "2027-01-01T03:31:10.947Z"
     },
     {
       "repo": "volan",
@@ -544,11 +546,11 @@
       "repo": "volan",
       "issue": 358,
       "title": "Decide who may see and change a shared car, and how somebody gets in",
-      "kind": "running",
-      "reason": "running: architect",
+      "kind": "pr",
+      "reason": "PR #505 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"architect\",null]",
-      "since": "2027-01-01T03:27:19.193Z"
+      "state": "[\"pr\",\"checks\",null,505,null,null,null,null,null]",
+      "since": "2027-01-01T03:31:10.947Z"
     },
     {
       "repo": "volan",
@@ -645,10 +647,10 @@
       "issue": 369,
       "title": "A car knows its ecological group, in the service",
       "kind": "same-file",
-      "reason": "same file as ticket #358: `services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java`",
+      "reason": "same file as ticket #302: `services/garage/app/src/main/java/com/volan/garage/api/garage/v1/boundary/CarResource.java`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java\",null,358,null,null,null,null]",
-      "since": "2027-01-01T03:26:00.057Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/api/garage/v1/boundary/CarResource.java\",null,302,null,null,null,null]",
+      "since": "2027-01-01T03:31:10.947Z"
     },
     {
       "repo": "volan",
