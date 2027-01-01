@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:55:52.938Z",
+  "at": "2027-01-01T10:56:37.450Z",
   "limit": null,
   "tickets": [
     {
@@ -670,11 +670,11 @@
       "repo": "volan",
       "issue": 556,
       "title": "Reminders by e-mail and SMS",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2027-01-01T10:55:52.938Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2027-01-01T10:56:37.450Z"
     },
     {
       "repo": "volan",
