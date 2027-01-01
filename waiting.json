@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T16:50:41.429Z",
+  "at": "2027-01-01T16:51:25.078Z",
   "limit": {
     "since": "2027-01-01T11:28:35.703Z",
     "nextTry": "2027-01-01T16:54:04.984Z",
@@ -1116,11 +1116,11 @@
       "repo": "volan",
       "issue": 623,
       "title": "Unreliable test in job web-outside (1e3f0d8bee63)",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 16:54 UTC, with one run",
       "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T16:50:41.429Z"
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T16:51:25.078Z"
     }
   ]
 }
