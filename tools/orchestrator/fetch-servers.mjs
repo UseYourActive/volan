@@ -1,10 +1,11 @@
 // Before an agent run: fetches the program of a tool that is one file (`file` in agents/mcp.json: its address and SHA-256)
 // and puts its path where the arguments say {file}. A tool whose file does not come, or is another one, is taken out of
 // the list with a warning: the run goes on without it.
-// Usage: node fetch-servers.mjs <the server file of the run, from roles.mjs>
+// Usage: node fetch-servers.mjs < servers.json > ready.json     reads what roles.mjs prints; warnings go to the other output
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 import { SERVERS } from './roles.mjs';
@@ -52,8 +53,8 @@ export async function fetchServers(servers, folder, { known = SERVERS, fetcher =
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const config = process.argv[2];
-  const { servers, warnings } = await fetchServers(JSON.parse(readFileSync(config, 'utf8')).mcpServers, dirname(config));
-  for (const warning of warnings) console.log(`::warning::${warning}`);
-  writeFileSync(config, JSON.stringify({ mcpServers: servers }));
+  const { mcpServers } = JSON.parse(readFileSync(0, 'utf8'));
+  const { servers, warnings } = await fetchServers(mcpServers, mkdtempSync(join(tmpdir(), 'servers-')));
+  for (const warning of warnings) console.error(`::warning::${warning}`);
+  console.log(JSON.stringify({ mcpServers: servers }));
 }

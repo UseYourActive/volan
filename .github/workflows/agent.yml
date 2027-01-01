@@ -129,7 +129,9 @@ jobs:
             docker pull -q "$image" || echo "::warning::$image could not be fetched"
           done
       - name: Tools that come as a file
-        run: node .control/tools/orchestrator/fetch-servers.mjs "$RUNNER_TEMP/mcp.json"
+        run: |
+          node .control/tools/orchestrator/fetch-servers.mjs < "$RUNNER_TEMP/mcp.json" > "$RUNNER_TEMP/mcp-ready.json"
+          mv "$RUNNER_TEMP/mcp-ready.json" "$RUNNER_TEMP/mcp.json"
       - name: Tell the agent about checks that fail while it works
         if: inputs.reason == 'checks-failed' && inputs.pr != ''
         env:

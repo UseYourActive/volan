@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -49,4 +50,11 @@ test('a download that hangs or is refused again and again ends in time', async (
     assert.deepEqual(ready, { other });
     assert.equal(warnings.length, 1);
   }
+});
+
+test('the workflow gives the servers in and gets only the list back; one without a file stays as it is', () => {
+  const input = JSON.stringify({ mcpServers: { other } });
+  const { status, stdout } = spawnSync(process.execPath, ['tools/orchestrator/fetch-servers.mjs'], { input, encoding: 'utf8' });
+  assert.equal(status, 0);
+  assert.deepEqual(JSON.parse(stdout), { mcpServers: { other } });
 });
