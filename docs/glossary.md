@@ -20,7 +20,7 @@ One word for one thing, in tickets, code, pages and talks. When two teams mean d
 | Expense | What was spent on a car on one day besides fuel and papers: a repair, tyres, parking, a fine | A fill or a paper, which have their price themselves |
 | Attachment | A photo or a PDF of one paper, fill or expense, kept as it came. Only the owner of the car gets it, and it is deleted with its entry | The paper itself, with its days and its price; the photo of the car |
 | Service history | The expenses of a car for maintenance, repair and tyres: what was done, when and by whom | All its expenses; the reminders of the next service |
-| Cost per kilometre | What all papers, fills and expenses of a time cost, for the kilometres between the smallest and the largest reading of fills, expenses and inspections that were done in it; shown for 100 km. A paper counts with its full price on the day it begins | The consumption, which is fuel and not money; the loss of value, which nobody counts here |
+| Cost per kilometre | What all papers, fills and expenses of a time cost, for the kilometres between the smallest and the largest reading of fills, expenses and inspections that were done in it; the service gives it for 100 km, the client shows it for one. A paper counts with its full price on the day it begins | The consumption, which is fuel and not money; the loss of value, which nobody counts here |
 | Reminder | The message before a paper ends | An alert, which is about something that happens now |
 | Trip | From starting to drive until parking | A route, which is a plan |
 | Device | What reports positions: a phone or a tracker | The car |

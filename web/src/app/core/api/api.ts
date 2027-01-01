@@ -5,6 +5,8 @@ import { SignIn } from '../sign-in/sign-in';
 
 export type Car = components['schemas']['Car'];
 export type CarDetails = components['schemas']['CarDetails'];
+export type CostKind = components['schemas']['CostKind'];
+export type Costs = components['schemas']['Costs'];
 export type Deadline = components['schemas']['Deadline'];
 export type Deadlines = components['schemas']['Deadlines'];
 export type Expense = components['schemas']['Expense'];

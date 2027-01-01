@@ -36,4 +36,4 @@ FUE-001 and FUE-002 of `services/garage`; WEB-002, WEB-004, WEB-016, WEB-020 and
 ## Not part of it
 
 - Diagrams, and reading the receipt from a photo
-- What the car costs altogether
+- [What the car costs](see-what-the-car-costs.md) altogether
