@@ -15,6 +15,7 @@ One word for one thing, in tickets, code, pages and talks. When two teams mean d
 | Sort of a vignette | For how long it was bought: a day, a weekend, a week, a month, a quarter or a year | The kind of a paper, which says that it is a vignette |
 | Proposal | The days and the price that the rules in force give a new paper, before it is saved. The person can change them | A paper, or advice which insurer to choose |
 | Expense | What was spent on a car on one day besides fuel and papers: a repair, tyres, parking, a fine | A fill or a paper, which have their price themselves |
+| Attachment | A photo or a PDF of one paper, fill or expense, kept as it came. Only the owner of the car gets it, and it is deleted with its entry | The paper itself, with its days and its price; the photo of the car |
 | Service history | The expenses of a car for maintenance, repair and tyres: what was done, when and by whom | All its expenses; the reminders of the next service |
 | Cost per kilometre | What all papers, fills and expenses of a time cost, for the kilometres between the smallest and the largest reading of fills, expenses and inspections that were done in it; the service gives it for 100 km, the client shows it for one. A paper counts with its full price on the day it begins | The consumption, which is fuel and not money; the loss of value, which nobody counts here |
 | Reminder | The message before a paper ends | An alert, which is about something that happens now |

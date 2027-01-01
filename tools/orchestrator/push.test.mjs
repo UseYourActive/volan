@@ -5,6 +5,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
+import { problemsOf } from '../checks/commits.mjs';
 
 const SCRIPT = resolve('tools/orchestrator/push.sh');
 const skip = process.platform === 'win32' && 'flock is not part of Git for Windows; the script runs on Linux only';
@@ -67,4 +68,29 @@ test('an agent run pushes only through push.sh', () => {
     assert.doesNotMatch(text.replace(/^\s*#.*$/gm, ''), /git push/);
     assert.match(text, /push\.sh/);
   }
+});
+
+test('an agent run switches the hooks of main on before the model starts', () => {
+  const steps = readFileSync('.github/workflows/agent.yml', 'utf8').split(/^ {6}- /m);
+  const at = (pattern) => steps.findIndex((step) => pattern.test(step.replace(/^\s*#.*$/gm, '')));
+  const hooks = at(/^ +git config core\.hooksPath "\$PWD\/\.control\/\.githooks"$/m);
+  assert.ok(hooks > 0, 'no step sets core.hooksPath');
+  assert.ok(hooks < at(/uses: \.\/\.control\/\.github\/actions\/agent$/m), 'the model starts first');
+  for (const hook of ['commit-msg', 'pre-commit']) assert.ok(existsSync(`.githooks/${hook}`), hook);
+});
+
+/** The commits of a workflow: the message, or null when it cannot be read from the line, and whether the hooks are left out. */
+const commitsIn = (workflow) => workflow.split('\n').filter((line) => !/^\s*#/.test(line) && /\bgit\b.*\scommit\s/.test(line))
+  .map((line) => ({ message: /\s-\w*m "([^"$]+)"/.exec(line)?.[1] ?? null, free: /\s--no-verify\s/.test(line) }));
+
+test('the work that the pipeline saves has a name that the check accepts, and no hook can stop it', () => {
+  const right = (workflow) => {
+    const found = commitsIn(workflow);
+    return found.length > 0 && found.every(({ message, free }) => free && message !== null && !problemsOf(message).length);
+  };
+  const workflow = readFileSync('.github/workflows/agent.yml', 'utf8');
+  assert.deepEqual(commitsIn(workflow), [{ message: 'chore: save unfinished work', free: true }]);
+  assert.ok(right(workflow));
+  assert.ok(!right(workflow.replace('chore: save unfinished work', 'wip: save unfinished work')));
+  assert.ok(!right(workflow.replace('commit --no-verify', 'commit')));
 });
