@@ -59,7 +59,7 @@ flowchart TD
 
 **The places for agents** (`AGENTS_PARALLEL`) are shared by all repositories. Work that has begun goes before new tickets, then priority counts, then the repository with fewer agents at work.
 
-**Every criterion needs a proof** that another agent can repeat: a test, a command with its output, or a screenshot. Without it the run counts as unfinished. The code reviewer checks each proof itself.
+**Every criterion needs a proof** that another agent can repeat: a test, a command with its output, or a screenshot. Without it the run counts as unfinished. The code reviewer checks each proof itself. Each finished run of a builder renews the summary and the proofs in the text of its pull request; the builder is asked to describe the whole work there, not only its last run.
 
 **Which reviews a pull request needs** follows from its files and the kind of its repository (`reviews` in `settings.json`). A later review starts with the points of the earlier one, then reads what changed.
 
@@ -85,7 +85,7 @@ The agents use the subscription of the owner, first `AGENT_PLAN_TOKEN` and then,
 
 | Moment | What happens |
 | --- | --- |
-| While an agent works | Its commits are pushed every two minutes, its notes are kept on the ticket |
+| While an agent works | Its commits are pushed every two minutes, its notes are kept on the ticket. `git commit` refuses a wrong name or a secret before the commit is made, because a pushed one is not taken back |
 | A run meets the limit | It is noted for all. No agent starts; merging and checks go on |
 | After 30 minutes, or at the reset | One run tries. The others wait for it |
 | The try gets an answer | All waiting work continues from its notes and commits |
@@ -200,8 +200,11 @@ Roles are in `agents/roles/`, one file each; tools they may use are named there 
 | `devtools` | Why a page is slow or keeps memory | UI tester |
 | `likec4` | The model of the architecture | Architect, writers of documents |
 | `playwright` | Uses the pages in a browser | UI tester, designer |
+| `quarkus` (a trial) | Searches the documents of our Quarkus version, gives rules for its extensions, starts a service and reads its log | Backend developer |
 | `sonarqube` | What SonarQube found; only when the project has a token for it | Backend and frontend developer, debugger |
 
 `devtools` sends no usage statistics and no addresses of pages to Google. A new tool also goes into both lists of `.github/workflows/agent.yml`; a test compares them.
+
+`quarkus` is tried until the day in [open question Q5](open-questions.md). `"trials": { "quarkus": false }` in `settings.json` takes it away at the next run. Its program is fetched before the model starts and must have the SHA-256 in `agents/mcp.json`; its search also fetches an image of 316 MB while the model already works, so it answers about half a minute later. When something of this fails, the run goes on without it. Only its tools that search, start, stop and read are allowed; those made to write into a project are refused. One exception stays: `quarkus_start` writes an `AGENTS.md` into a folder that has none, and the role deletes it again. The server learns our version from the property `quarkus.platform.version` in `commons/parent/pom.xml`. Under another name it would list no rules for our extensions and search the documents of its own default version without a warning; a test holds the name.
 
 A change here affects every repository at once, so it goes through a pull request like any other, with the tests in `tools/`.

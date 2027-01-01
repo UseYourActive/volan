@@ -13,7 +13,7 @@ import { saveRecord, updateFile } from './run-store.mjs';
 import { headTree, quickCheckDecision, readRecord } from './quick-check.mjs';
 import { judgeDesign, mockupComment, planComment, rulesOf } from './design.mjs';
 import { judgedNow, KEEPER, NEWS_PATH } from './blueprint.mjs';
-import { criteriaOf, judgeBuild, judgeReview, proofTable, verdictTable, withTable } from './criteria.mjs';
+import { criteriaOf, judgeBuild, judgeReview, proofTable, summaryPlace, verdictTable, withSummary, withTable } from './criteria.mjs';
 
 const MARK = '<!-- agent-progress -->';
 const env = process.env;
@@ -40,12 +40,18 @@ const rest = () => issue && setLabels(issue, { add: [LABEL.waiting], remove: [LA
 /** The acceptance criteria of the ticket as it is now; none without a ticket. */
 const ticketCriteria = async () => (issue ? criteriaOf((await api(`/{repo}/issues/${issue}`)).body) : []);
 
-/** The PR shows the criteria with their proofs; a later run of the builder replaces the table. */
-async function openPr(criteria, note) {
+/**
+ * The PR shows the summary and the criteria with their proofs. A later finished run replaces both in their marked
+ * places (criteria.mjs); unfinished work changes nothing in the text of an open PR.
+ */
+async function openPr({ criteria, note, finished }) {
   const table = (text) => (criteria.length ? withTable(text, proofTable(criteria, result.criteria)) : text);
   const open = await api(`/{repo}/pulls?state=open&head=${repo().split('/')[0]}:${encodeURIComponent(branch)}`);
   if (open.length) {
-    if (criteria.length) await api(`/{repo}/pulls/${open[0].number}`, { method: 'PATCH', body: { body: table(open[0].body) } });
+    const { number } = open[0];
+    const body = open[0].body ?? '';
+    const text = finished ? table(withSummary(body, result.summary, note)) : body;
+    if (text !== body) await api(`/{repo}/pulls/${number}`, { method: 'PATCH', body: { body: text } });
     return undefined;
   }
   const compare = await api(`/{repo}/compare/main...${encodeURIComponent(branch)}`, { allow: [404] });
@@ -54,7 +60,7 @@ async function openPr(criteria, note) {
     method: 'POST',
     body: {
       title: result.title, head: branch, base: 'main',
-      body: table(`${result.summary}\n\n${note ? `${note}\n\n` : ''}${issue ? `Closes #${issue}\n\n` : ''}Built by \`${role}\` ([run](${runUrl})).`),
+      body: table(`${summaryPlace(result.summary, note)}\n\n${issue ? `Closes #${issue}\n\n` : ''}Built by \`${role}\` ([run](${runUrl})).`),
     },
   });
 }
@@ -217,8 +223,9 @@ if (isBlocked) {
     }
   }
   // A blocked without proof is unfinished work, also when the result says done (blockedOf()).
-  const next = afterBuild({ result: result && { ...result, done: finished && !blockedReport }, changed: env.CHANGED === 'true', pr });
-  if (next.openPr) await openPr(criteria, finished ? quick.note : null);
+  const done = finished && !blockedReport;
+  const next = afterBuild({ result: result && { ...result, done }, changed: env.CHANGED === 'true', pr });
+  if (next.openPr) await openPr({ criteria, note: finished ? quick.note : null, finished: done });
   // Judged once: also what stays in the project is not looked at again
   if (role === KEEPER && !pr && result?.done && (finished || env.CHANGED !== 'true')) await updateFile(NEWS_PATH, judgedNow, 'chore(runs): the news for the blueprint are judged');
   if (next.rest) await rest();

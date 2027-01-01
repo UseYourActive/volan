@@ -100,6 +100,8 @@ jobs:
         run: |
           git config user.name "$BOT"
           git config user.email "$BOT_ID+$BOT@users.noreply.github.com"
+          # So `git commit` refuses a secret or a wrong name, before checkpoint.sh can push it. The hooks are those of main.
+          git config core.hooksPath "$PWD/.control/.githooks"
           bash .control/tools/orchestrator/branch.sh
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "started=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
@@ -128,6 +130,10 @@ jobs:
           for image in $(jq -r '.mcpServers[] | select(.command == "docker") | .args[-1]' "$RUNNER_TEMP/mcp.json"); do
             docker pull -q "$image" || echo "::warning::$image could not be fetched"
           done
+      - name: Tools that come as a file
+        run: |
+          node .control/tools/orchestrator/fetch-servers.mjs < "$RUNNER_TEMP/mcp.json" > "$RUNNER_TEMP/mcp-ready.json"
+          mv "$RUNNER_TEMP/mcp-ready.json" "$RUNNER_TEMP/mcp.json"
       - name: Tell the agent about checks that fail while it works
         if: inputs.reason == 'checks-failed' && inputs.pr != ''
         env:
@@ -169,8 +175,8 @@ jobs:
           bot-name: ${{ steps.app.outputs.app-slug }}[bot]
           allowed-bots: ${{ steps.app.outputs.app-slug }}[bot]
           prompt: ${{ steps.prepare.outputs.prompt }}
-          tools: Bash,Read,Grep,Glob,Edit,Write,WebFetch,WebSearch,mcp__angular,mcp__context7,mcp__devtools,mcp__likec4,mcp__playwright,mcp__sonarqube
-          forbidden: ${{ inputs.role == 'ticket-writer' && 'NotebookEdit' || 'Bash(gh issue create:*)' }}
+          tools: Bash,Read,Grep,Glob,Edit,Write,WebFetch,WebSearch,mcp__angular,mcp__context7,mcp__devtools,mcp__likec4,mcp__playwright,mcp__quarkus__quarkus_list,mcp__quarkus__quarkus_logs,mcp__quarkus__quarkus_restart,mcp__quarkus__quarkus_searchDocs,mcp__quarkus__quarkus_skills,mcp__quarkus__quarkus_start,mcp__quarkus__quarkus_status,mcp__quarkus__quarkus_stop,mcp__sonarqube
+          forbidden: ${{ inputs.role == 'ticket-writer' && 'NotebookEdit' || 'Bash(gh issue create:*)' }},mcp__quarkus__quarkus_callTool,mcp__quarkus__quarkus_create,mcp__quarkus__quarkus_saveSkill,mcp__quarkus__quarkus_update,mcp__quarkus__quarkus_updateSkill
           mcp-config: ${{ runner.temp }}/mcp.json
           schema: ${{ steps.prepare.outputs.schema }}
           model: ${{ vars.AGENT_MODEL }}
@@ -207,8 +213,8 @@ jobs:
           bot-name: ${{ steps.app.outputs.app-slug }}[bot]
           allowed-bots: ${{ steps.app.outputs.app-slug }}[bot]
           prompt: ${{ steps.prepare.outputs.prompt }}
-          tools: Bash,Read,Grep,Glob,Edit,Write,WebFetch,WebSearch,mcp__angular,mcp__context7,mcp__devtools,mcp__likec4,mcp__playwright,mcp__sonarqube
-          forbidden: ${{ inputs.role == 'ticket-writer' && 'NotebookEdit' || 'Bash(gh issue create:*)' }}
+          tools: Bash,Read,Grep,Glob,Edit,Write,WebFetch,WebSearch,mcp__angular,mcp__context7,mcp__devtools,mcp__likec4,mcp__playwright,mcp__quarkus__quarkus_list,mcp__quarkus__quarkus_logs,mcp__quarkus__quarkus_restart,mcp__quarkus__quarkus_searchDocs,mcp__quarkus__quarkus_skills,mcp__quarkus__quarkus_start,mcp__quarkus__quarkus_status,mcp__quarkus__quarkus_stop,mcp__sonarqube
+          forbidden: ${{ inputs.role == 'ticket-writer' && 'NotebookEdit' || 'Bash(gh issue create:*)' }},mcp__quarkus__quarkus_callTool,mcp__quarkus__quarkus_create,mcp__quarkus__quarkus_saveSkill,mcp__quarkus__quarkus_update,mcp__quarkus__quarkus_updateSkill
           mcp-config: ${{ runner.temp }}/mcp.json
           schema: ${{ steps.prepare.outputs.schema }}
           model: ${{ vars.AGENT_MODEL }}
@@ -247,7 +253,8 @@ jobs:
         run: |
           git rm -rq --cached --ignore-unmatch .agent .control .run # notes of the run, committed by mistake
           git add -A
-          git diff --cached --quiet || git commit -qm "wip: save unfinished work"
+          # Without the hooks: a refused commit would end this step before the push, and the work would be lost
+          git diff --cached --quiet || git commit --no-verify -qm "chore: save unfinished work"
           if [ "$(git rev-parse HEAD)" != "$START" ]; then
             bash .control/tools/orchestrator/push.sh # waits for a push of checkpoint.sh that is on its way
             echo "changed=true" >> "$GITHUB_OUTPUT"

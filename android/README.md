@@ -60,6 +60,7 @@ When it fails, it prints why the app fell over. The whole log of the phone is `b
 | `tools/emulator.mjs`, `tools/emulator.json` | Starts the emulator; which image, and how long it may take |
 | `tools/played-volan.mjs` | Plays a server and its sign-in for the test on the emulator, or for you |
 | `tools/update.mjs` | Tries on the emulator that a release installs over the one before |
+| `tools/android-cli.mjs` | Looks things up with the command line of Google, in one fixed version; [when to use it](AGENTS.md#look-things-up) |
 | `../tools/ci/sign-app.mjs` | Signs the app of a release and attaches it |
 | `gradle/libs.versions.toml` | Every library and tool with its version |
 | `app/gradle.lockfile` | Every version the module `app` uses, also what a library brings along; not what the plugins of Gradle bring. Generated, and read by Trivy |
