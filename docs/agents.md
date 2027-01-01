@@ -59,7 +59,7 @@ flowchart TD
 
 **The places for agents** (`AGENTS_PARALLEL`) are shared by all repositories. Work that has begun goes before new tickets, then priority counts, then the repository with fewer agents at work.
 
-**Every criterion needs a proof** that another agent can repeat: a test, a command with its output, or a screenshot. Without it the run counts as unfinished. The code reviewer checks each proof itself.
+**Every criterion needs a proof** that another agent can repeat: a test, a command with its output, or a screenshot. Without it the run counts as unfinished. The code reviewer checks each proof itself. Each finished run of a builder renews the summary and the proofs in the text of its pull request; the builder is asked to describe the whole work there, not only its last run.
 
 **Which reviews a pull request needs** follows from its files and the kind of its repository (`reviews` in `settings.json`). A later review starts with the points of the earlier one, then reads what changed.
 
