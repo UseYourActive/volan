@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:24:55.678Z",
+  "at": "2027-01-01T00:25:51.146Z",
   "limit": null,
   "tickets": [
     {
@@ -470,13 +470,11 @@
       "repo": "volan",
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
-      "kind": "running",
-      "reason": "running: ui-tester on PR #449",
-      "also": [
-        "PR #449 is being changed"
-      ],
-      "state": "[\"running\",null,null,449,null,null,null,\"ui-tester\",null]",
-      "since": "2027-01-01T00:11:35.400Z"
+      "kind": "next",
+      "reason": "next: backend-developer starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,449,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2027-01-01T00:25:51.146Z"
     },
     {
       "repo": "volan",
@@ -784,11 +782,13 @@
       "repo": "volan",
       "issue": 403,
       "title": "Signing out of the app ends its lasting session at Keycloak, also for a copied token",
-      "kind": "next",
-      "reason": "next: frontend-developer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,455,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2027-01-01T00:24:55.678Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #455",
+      "also": [
+        "PR #455 is being changed"
+      ],
+      "state": "[\"running\",null,null,455,null,null,null,\"frontend-developer\",null]",
+      "since": "2027-01-01T00:25:51.146Z"
     },
     {
       "repo": "volan",
