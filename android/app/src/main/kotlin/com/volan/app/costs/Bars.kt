@@ -18,6 +18,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import com.volan.app.shared.monthLetter
 import com.volan.app.theme.Sizes
 import java.time.YearMonth
+import kotlin.math.round
 
 /** Up to here every month has room for its letter. */
 private const val A_YEAR = 12
@@ -82,11 +83,14 @@ internal fun Bars(
         // The oldest month is always at the left, for the bars and for what stands below them
         Canvas(Modifier.fillMaxWidth().height(Sizes.Chart + Sizes.Space1 + letters)) {
             val floor = Sizes.Chart.toPx()
-            val bar = if (many) place else (place * SHARE).coerceAtMost(Sizes.Space3.toPx())
+            val bar = (place * SHARE).coerceAtMost(Sizes.Space3.toPx())
             months.forEachIndexed { i, month ->
                 if (month.cents <= 0) return@forEachIndexed
                 val height = (floor * month.cents / most).coerceAtLeast(Sizes.Line.toPx())
-                drawRect(ink, Offset(i * place + (place - bar) / 2, floor - height), Size(bar, height))
+                // Without gaps the edges are whole dots of the screen: between two halves of a dot a line would be seen
+                val start = if (many) round(i * place) else i * place + (place - bar) / 2
+                val end = if (many) round((i + 1) * place) else start + bar
+                drawRect(ink, Offset(start, floor - height), Size(end - start, height))
             }
             drawLine(line, Offset(0f, floor), Offset(size.width, floor))
             for (text in below) drawText(text.text, quiet, Offset(text.start, floor + Sizes.Space1.toPx()))

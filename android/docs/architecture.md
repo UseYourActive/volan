@@ -1,6 +1,6 @@
 # Architecture
 
-One Gradle project of its own with one module, `app`. People sign in and see what ends next and their cars, from the service `garage` or, without a connection, from the phone.
+One Gradle project of its own with one module, `app`. People sign in and see what ends next, their cars and what each of them costs, from the service `garage` or, without a connection, from the phone.
 
 | Question | Answer |
 | --- | --- |
@@ -31,7 +31,7 @@ One Gradle project of its own with one module, `app`. People sign in and see wha
 
 ## The pattern of a feature
 
-`garage/` is the example. A feature is a folder with these parts, and each knows only the ones below it:
+`garage/` is the example. A feature is a folder with these parts, and each knows only the ones below it. `costs/` is the second: the same parts, in `Costs`, `CostsPage` and `CostsPages`, opened from the page of the car:
 
 | Part | In `garage/` | What it does |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ Rules that hold for the next feature too:
 - **A failure adds, it never removes.** The problem stands beside the data that was there before
 - **What depends on today is not kept.** The table has the last day of a paper, or of a part that is not paid, `Days` counts from it
 - **An answer belongs to its question.** A new question ends the one before, and `onOpen` changes the page only while it still shows that car
-- **The person is gone at once.** `Kept.forgetPerson` calls `KeptGarage.forget`: it stops the running questions, then closes and deletes the database. New tables go into the same database, so nobody can forget them
+- **The person is gone at once.** `Kept.forgetPerson` calls `KeptGarage.forget`: it stops the running questions, then closes and deletes the database. New tables go into the same database, so nobody can forget them; a state that asks the service hands `KeptGarage.onForget` what stops it. What belongs to a car is also removed in `forgetCar` and `replacePapers`
 - **The copy may break.** Another form needs a higher `version`; the old tables are then thrown away, because the service has everything. This holds only while the app keeps nothing that the service does not have
 
 Rules live in the services, never in the app ([decision](../../docs/decisions/0002-android-app-and-web-app.md)).

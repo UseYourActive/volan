@@ -111,7 +111,7 @@ class GaragePicturesTest(
     private fun car(
         name: String,
         shown: OpenCar,
-    ) = picture.ofPage(name) { CarPage(shown, {}, {}) }
+    ) = picture.ofPage(name) { CarPage(shown, {}, {}, {}) }
 
     private fun car(
         number: Int,

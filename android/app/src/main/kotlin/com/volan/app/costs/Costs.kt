@@ -145,7 +145,8 @@ class Costs(
                         val said = answer.kept(time)
                         answers = answers.orEmpty() + (time to said)
                         shownCosts.value = OpenCosts(carId, time, said, reading = false)
-                        kept.use { putCosts(carId, time, said) }
+                        // By itself: whoever chooses the next time at once ends this coroutine, and the answer would not be kept
+                        scope.launch { kept.use { putCosts(carId, time, said) } }
                     }.onFailure { problem ->
                         problem as ApiProblem
                         if (problem.code in NOT_THEIRS) {

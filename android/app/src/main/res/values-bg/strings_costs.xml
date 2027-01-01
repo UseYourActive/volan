@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="month_pattern">LLLL yyyy \'г.\'</string>
+    <string name="month_pattern">LLLL yyyy\u00A0\'г.\'</string>
     <string name="costs_title">Колко струва колата</string>
     <string name="costs_times">Кой период се показва</string>
     <string name="costs_months">Последните 12 месеца</string>

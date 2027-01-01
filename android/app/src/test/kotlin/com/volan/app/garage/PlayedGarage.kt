@@ -1,6 +1,7 @@
 package com.volan.app.garage
 
 import com.volan.app.api.Calls
+import com.volan.app.costs.Costs
 import com.volan.app.signin.PlayedVolan.Companion.waitUntil
 import mockwebserver3.Dispatcher
 import mockwebserver3.MockResponse
@@ -42,6 +43,12 @@ class PlayedGarage : ExternalResource() {
 
     @Volatile
     var papers = listOf<PlayedPaper>()
+
+    /** What the cars cost between two days, as the body of the answer. */
+    @Volatile
+    var costs: (from: String, to: String) -> String = { from, to ->
+        """{"from":"$from","to":"$to","totalCents":0,"byKind":[],"byMonth":[]}"""
+    }
 
     /** The status with which a path that contains the key fails. */
     val failing = ConcurrentHashMap<String, Int>()
@@ -87,11 +94,19 @@ class PlayedGarage : ExternalResource() {
 
     fun garage(kept: KeptGarage) = Garage(kept, { Calls("http://127.0.0.1:${server.port}") { "token" } }, clock) { sinceStart }
 
+    fun costs(
+        kept: KeptGarage,
+        onGone: (String) -> Unit = {},
+    ) = Costs(kept, { Calls("http://127.0.0.1:${server.port}") { "token" } }, onGone, clock) { sinceStart }
+
     private fun answerTo(request: RecordedRequest): MockResponse {
         failing.entries
             .find {
                 it.key in request.target
-            }?.let { return json("""{"title":"No","status":${it.value},"code":"UNEXPECTED"}""", it.value) }
+            }?.let {
+                val code = if (it.value == 403) "NOT_ALLOWED" else "UNEXPECTED"
+                return json("""{"title":"No","status":${it.value},"code":"$code"}""", it.value)
+            }
         val path = request.url.encodedPath
         return when {
             path == "/garage/v1/cars" -> {
@@ -113,6 +128,10 @@ class PlayedGarage : ExternalResource() {
                     }
                 val inUse = cars.joinToString { """{"carId":"${idOf(it.number)}","name":"${it.name}","missing":[]}""" }
                 json("""{"papers":[${entries.joinToString()}],"cars":[$inUse]}""")
+            }
+
+            path.endsWith("/costs") && cars.any { idOf(it.number) in path } -> {
+                json(costs(request.url.queryParameter("from")!!, request.url.queryParameter("to")!!))
             }
 
             else -> {
