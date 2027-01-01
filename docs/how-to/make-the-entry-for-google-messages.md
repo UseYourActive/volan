@@ -12,7 +12,7 @@ checked: 2026-12-31
 5. Google now offers `google-services.json` and code for Gradle. **Volan needs neither:** the app gets these values from its server. Press "Next" until "Continue to console"
 6. Do steps 4 and 5 again with `com.volan.app` and the nickname `Volan`
 
-The key with which the server sends messages comes later; [ticket #83](https://github.com/UseYourActive/volan/issues/83) describes it.
+The key with which the server sends messages comes later; [ticket #83](https://github.com/UseYourActive/volan/issues/83) describes it. Where the values go on your computer: [send messages from the local cluster](send-messages-from-the-local-cluster.md).
 
 **It worked when:** the page of the project says "2 apps", with these two package names.
 

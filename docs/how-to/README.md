@@ -4,6 +4,7 @@ One task, step by step, safe to follow at night: [`<name>.md`](../blueprint/temp
 
 - [Invite somebody](invite-somebody.md)
 - [Run Volan with the real sign-in](run-with-the-real-sign-in.md)
+- [Send messages of Google from the local cluster](send-messages-from-the-local-cluster.md)
 - [Install the app](install-the-app.md)
 - [Try the app with the laptop](try-the-app-with-the-laptop.md)
 - [Put Volan on the home screen](put-volan-on-the-home-screen.md)

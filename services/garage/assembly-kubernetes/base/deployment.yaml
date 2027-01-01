@@ -58,9 +58,13 @@ spec:
           volumeMounts:
             - { name: tmp, mountPath: /tmp }
             - { name: flags, mountPath: /etc/flags, readOnly: true }
+            - { name: firebase, mountPath: /etc/firebase, readOnly: true }
       volumes:
         - name: tmp
           emptyDir: {}
         # From the repository feature-flags. Without it the service starts and uses the safe values in its code.
         - name: flags
           configMap: { name: garage-flags, optional: true }
+        # The key for the messages of Google. It goes together with the four FIREBASE_ settings; without all five nothing is sent.
+        - name: firebase
+          secret: { secretName: garage-firebase, optional: true }
