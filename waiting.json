@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T01:30:02.736Z",
+  "at": "2027-01-01T01:32:51.906Z",
   "limit": null,
   "tickets": [
     {
@@ -26,11 +26,11 @@
       "repo": "volan",
       "issue": 53,
       "title": "Page: what the car costs",
-      "kind": "same-file",
-      "reason": "same file as PR #473: `web/src/app/app.routes.ts`",
+      "kind": "running",
+      "reason": "running: frontend-developer",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/app.routes.ts\",473,null,null,null,null,null]",
-      "since": "2027-01-01T00:51:20.182Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
+      "since": "2027-01-01T01:32:51.906Z"
     },
     {
       "repo": "volan",
@@ -258,11 +258,11 @@
       "repo": "volan",
       "issue": 286,
       "title": "The service saves only makes and models of the list",
-      "kind": "same-file",
-      "reason": "same file as PR #473: `web/localdeployment/stand-ins/garage.mjs`",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",473,null,null,null,null,null]",
-      "since": "2027-01-01T00:50:33.798Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T01:32:51.906Z"
     },
     {
       "repo": "volan",
@@ -278,21 +278,21 @@
       "repo": "volan",
       "issue": 292,
       "title": "An insurance and a tax know their parts and which of them are paid",
-      "kind": "same-file",
-      "reason": "same file as PR #473: `web/src/app/core/texts/bg.ts`",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/texts/bg.ts\",473,null,null,null,null,null]",
-      "since": "2027-01-01T00:50:33.798Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T01:32:51.906Z"
     },
     {
       "repo": "volan",
       "issue": 294,
       "title": "Forms of their own for vignette and inspection",
-      "kind": "same-file",
-      "reason": "same file as PR #473: `web/localdeployment/stand-ins/garage.mjs`",
+      "kind": "running",
+      "reason": "running: frontend-developer",
       "also": [],
-      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",473,null,null,null,null,null]",
-      "since": "2027-01-01T00:50:33.798Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
+      "since": "2027-01-01T01:32:51.906Z"
     },
     {
       "repo": "volan",
@@ -458,11 +458,11 @@
       "repo": "volan",
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
-      "kind": "pr",
-      "reason": "PR #449 is approved and waits to be merged; 4 tickets wait for its files",
+      "kind": "next",
+      "reason": "next: backend-developer starts to solve a merge conflict",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,449,null,null,null,null,null]",
-      "since": "2027-01-01T01:30:02.736Z"
+      "state": "[\"next\",null,null,449,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2027-01-01T01:32:51.906Z"
     },
     {
       "repo": "volan",
@@ -835,10 +835,10 @@
       "issue": 466,
       "title": "A slipped digit in the kilometres of a new fill is asked about, and the entry that blocks it is named",
       "kind": "same-file",
-      "reason": "same file as PR #473: `web/src/app/core/texts/en.ts`",
+      "reason": "same file as ticket #294: `web/src/app/shared/draft.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/texts/en.ts\",473,null,null,null,null,null]",
-      "since": "2027-01-01T00:50:33.798Z"
+      "state": "[\"same-file\",null,\"web/src/app/shared/draft.ts\",null,294,null,null,null,null]",
+      "since": "2027-01-01T01:32:51.906Z"
     },
     {
       "repo": "volan",
