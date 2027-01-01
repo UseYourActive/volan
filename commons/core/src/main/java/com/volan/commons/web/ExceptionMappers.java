@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.exc.ValueInstantiationException;
 import com.volan.commons.error.BusinessException;
 import com.volan.commons.error.ConflictException;
 import com.volan.commons.error.InvalidFieldException;
+import com.volan.commons.error.NotAllowedException;
 import com.volan.commons.error.NotFoundException;
 import com.volan.commons.error.Problem;
 import com.volan.commons.error.SystemUnavailableException;
@@ -59,6 +60,7 @@ public final class ExceptionMappers {
       LOG.infof("Refused with %s: %s", e.code().name(), e.getMessage());
       final int status =
           switch (e) {
+            case final NotAllowedException _ -> Response.Status.FORBIDDEN.getStatusCode();
             case final NotFoundException _ -> Response.Status.NOT_FOUND.getStatusCode();
             case final ConflictException _ -> Response.Status.CONFLICT.getStatusCode();
             case final TooLargeException _ -> TOO_LARGE;

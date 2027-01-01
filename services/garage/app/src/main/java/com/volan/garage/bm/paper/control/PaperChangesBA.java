@@ -18,9 +18,9 @@ import java.util.UUID;
 import org.jboss.logging.Logger;
 
 /**
- * Every change of a paper, each in one transaction. It begins with {@link CarBF#getForChange},
- * which lets changes of the same car wait for each other: so a look for the key is enough. The log
- * gets numbers only, never what the owner wrote.
+ * Every change of a paper, each in one transaction. It begins with {@link
+ * CarBF#getForChangeByOwner}, which lets changes of the same car wait for each other: so a look for
+ * the key is enough. The log gets numbers only, never what the owner wrote.
  */
 @ApplicationScoped
 @Transactional
@@ -52,7 +52,7 @@ public class PaperChangesBA {
 
   /** A repeated click gets the first paper. */
   public MarkedPaperDO add(final PaperRequestDO request) {
-    final UUID carId = cars.getForChange(request.carId(), request.ownerId()).id();
+    final UUID carId = cars.getForChangeByOwner(request.carId(), request.ownerId()).id();
     check(request.details());
     final Optional<PaperBE> earlier = access.findByKey(carId, request.idempotencyKey());
     if (earlier.isPresent()) {
@@ -74,7 +74,7 @@ public class PaperChangesBA {
 
   public MarkedPaperDO change(
       final UUID paperId, final UUID carId, final String ownerId, final PaperDetailsDO wanted) {
-    cars.getForChange(carId, ownerId);
+    cars.getForChangeByOwner(carId, ownerId);
     check(wanted);
     final PaperBE paper = access.find(paperId, carId).orElseThrow(() -> notFound(paperId));
     if (paper.details().kind() != wanted.kind()) {
@@ -93,7 +93,7 @@ public class PaperChangesBA {
       final String ownerId,
       final LocalDate dueOn,
       final boolean paid) {
-    cars.getForChange(carId, ownerId);
+    cars.getForChangeByOwner(carId, ownerId);
     final PaperBE paper = access.find(paperId, carId).orElseThrow(() -> notFound(paperId));
     final PaymentDO payment =
         paper.details().payments().stream()
@@ -111,7 +111,7 @@ public class PaperChangesBA {
   }
 
   public void delete(final UUID paperId, final UUID carId, final String ownerId) {
-    cars.getForChange(carId, ownerId);
+    cars.getForChangeByOwner(carId, ownerId);
     if (!access.delete(paperId, carId)) {
       throw notFound(paperId);
     }

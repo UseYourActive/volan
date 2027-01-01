@@ -24,6 +24,7 @@
     <string name="problem_idempotency_key_reused">This car was already sent with other details. Look at your cars before you add it again.</string>
     <string name="problem_car_archived">This car is archived. Bring it back to change it.</string>
     <string name="problem_car_not_found">This car does not exist.</string>
+    <string name="problem_car_not_yours">Only the owner of the car can change this.</string>
     <string name="problem_phone_not_found">This phone is not registered for alerts.</string>
     <string name="problem_paper_not_found">This paper does not exist.</string>
     <string name="problem_paper_ends_before_it_begins">The last day is before the first day. Choose a later last day.</string>

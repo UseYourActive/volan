@@ -29,8 +29,8 @@ public class CostBF {
    * @param to null for today
    */
   public CostsDO get(
-      final UUID carId, final String ownerId, final LocalDate from, final LocalDate to) {
+      final UUID carId, final String personId, final LocalDate from, final LocalDate to) {
     final CostPeriodDO period = periods.of(from, to);
-    return calculation.calculate(period, parts.find(carId, ownerId, period));
+    return calculation.calculate(period, parts.find(carId, personId, period));
   }
 }

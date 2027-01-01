@@ -20,6 +20,7 @@ private val SENTENCES =
         "IDEMPOTENCY_KEY_REUSED" to R.string.problem_idempotency_key_reused,
         "CAR_ARCHIVED" to R.string.problem_car_archived,
         "CAR_NOT_FOUND" to R.string.problem_car_not_found,
+        "CAR_NOT_YOURS" to R.string.problem_car_not_yours,
         "PHONE_NOT_FOUND" to R.string.problem_phone_not_found,
         "PAPER_NOT_FOUND" to R.string.problem_paper_not_found,
         "PAPER_ENDS_BEFORE_IT_BEGINS" to R.string.problem_paper_ends_before_it_begins,

@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.stream.Stream;
 
-/** Asks everybody who knows a price. Each of them checks whose the car is. */
+/** Asks everybody who knows a price. Each of them checks who may read the car. */
 @ApplicationScoped
 public class CostPartsBA {
 
@@ -29,13 +29,13 @@ public class CostPartsBA {
     this.expenses = expenses;
   }
 
-  public List<CostPartDO> find(final UUID carId, final String ownerId, final CostPeriodDO period) {
+  public List<CostPartDO> find(final UUID carId, final String personId, final CostPeriodDO period) {
     final LocalDate from = period.from();
     final LocalDate to = period.to();
     return Stream.of(
-            papers.costs(carId, ownerId, from, to).stream().map(CostPartsBA::ofPapers),
-            fills.costs(carId, ownerId, from, to).stream().map(CostPartsBA::ofFills),
-            expenses.costs(carId, ownerId, from, to).stream().map(CostPartsBA::ofExpenses))
+            papers.costs(carId, personId, from, to).stream().map(CostPartsBA::ofPapers),
+            fills.costs(carId, personId, from, to).stream().map(CostPartsBA::ofFills),
+            expenses.costs(carId, personId, from, to).stream().map(CostPartsBA::ofExpenses))
         .flatMap(parts -> parts)
         .toList();
   }

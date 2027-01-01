@@ -29,6 +29,7 @@ class WebTest {
   @ParameterizedTest
   @CsvSource({
     "business, 422, EXAMPLE",
+    "notAllowed, 403, EXAMPLE",
     "notFound, 404, EXAMPLE",
     "conflict, 409, EXAMPLE",
     "field, 400, INVALID_REQUEST",

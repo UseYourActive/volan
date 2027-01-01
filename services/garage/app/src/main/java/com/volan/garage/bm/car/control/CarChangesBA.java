@@ -1,6 +1,7 @@
 package com.volan.garage.bm.car.control;
 
 import com.volan.commons.error.ConflictException;
+import com.volan.commons.error.NotAllowedException;
 import com.volan.commons.error.NotFoundException;
 import com.volan.commons.messaging.Outbox;
 import com.volan.garage.bm.car.entity.CarBE;
@@ -71,9 +72,9 @@ public class CarChangesBA {
   }
 
   /** The same content again changes nothing, so the others hear nothing. */
-  public CarBE change(final UUID carId, final String ownerId, final CarDetailsDO details) {
+  public CarBE change(final UUID carId, final String personId, final CarDetailsDO details) {
     year.check(details);
-    final CarBE car = make.listed(getForChange(carId, ownerId));
+    final CarBE car = make.listed(getForChangeByOwner(carId, personId));
     final CarDetailsDO accepted = make.accepted(details, car.details());
     if (accepted.equals(car.details())) {
       return car;
@@ -86,16 +87,24 @@ public class CarChangesBA {
 
   /** The car cannot be archived by somebody else until the transaction ends. */
   public CarBE getForChange(final UUID carId, final String ownerId) {
-    final CarBE car = lock(carId, ownerId);
+    return inUse(lock(carId, ownerId));
+  }
+
+  /** The same, but whoever may read the car hears that it is not theirs to change. */
+  public CarBE getForChangeByOwner(final UUID carId, final String personId) {
+    return inUse(lockByOwner(carId, personId));
+  }
+
+  private static CarBE inUse(final CarBE car) {
     if (car.isArchived()) {
-      throw new ConflictException(CarErrorCode.CAR_ARCHIVED, "This car is archived: " + carId);
+      throw new ConflictException(CarErrorCode.CAR_ARCHIVED, "This car is archived: " + car.id());
     }
     return car;
   }
 
   /** Again keeps the first moment, and the others hear nothing. */
-  public CarBE archive(final UUID carId, final String ownerId) {
-    final CarBE car = lock(carId, ownerId);
+  public CarBE archive(final UUID carId, final String personId) {
+    final CarBE car = lockByOwner(carId, personId);
     if (car.isArchived()) {
       return make.listed(car);
     }
@@ -106,8 +115,8 @@ public class CarChangesBA {
   }
 
   /** For a car in use nothing happens, and the others hear nothing. */
-  public void restore(final UUID carId, final String ownerId) {
-    final CarBE car = lock(carId, ownerId);
+  public void restore(final UUID carId, final String personId) {
+    final CarBE car = lockByOwner(carId, personId);
     if (car.isArchived()) {
       final CarBE restored = car.restored();
       access.update(restored);
@@ -118,6 +127,18 @@ public class CarChangesBA {
   /** Also an archived one. Nobody else can change the car until the transaction ends. */
   public CarBE lock(final UUID carId, final String ownerId) {
     return access.findForChange(carId, ownerId).orElseThrow(() -> notFound(carId));
+  }
+
+  /** Nobody waits for the lock of a car that is not theirs. */
+  private CarBE lockByOwner(final UUID carId, final String personId) {
+    return access
+        .findForChange(carId, personId)
+        .orElseThrow(
+            () ->
+                access.findReadable(carId, personId).isPresent()
+                    ? new NotAllowedException(
+                        CarErrorCode.CAR_NOT_YOURS, "Only its owner changes this: " + carId)
+                    : notFound(carId));
   }
 
   /** The same, whoever owns it. */

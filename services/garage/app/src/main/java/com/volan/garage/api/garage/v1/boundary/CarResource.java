@@ -5,10 +5,13 @@ import com.volan.garage.bm.car.boundary.CarBF;
 import com.volan.garage.bm.car.entity.CarBE;
 import com.volan.garage.bm.car.entity.CarDetailsDO;
 import com.volan.garage.bm.car.entity.CarRequestDO;
+import com.volan.garage.bm.car.entity.CarRight;
 import com.volan.garage.bm.car.entity.Fuel;
+import com.volan.garage.bm.car.entity.ReadableCarDO;
 import com.volan.garage.bm.photo.boundary.PhotoBF;
 import com.volan.garage.generated.contract.garage.v1.CarsApi;
 import com.volan.garage.generated.contract.garage.v1.model.Car;
+import com.volan.garage.generated.contract.garage.v1.model.CarAccess;
 import com.volan.garage.generated.contract.garage.v1.model.CarDetails;
 import com.volan.garage.generated.contract.garage.v1.model.CarPage;
 import io.vertx.core.http.HttpServerResponse;
@@ -51,39 +54,39 @@ public class CarResource implements CarsApi {
   @Override
   @Status(201)
   public Car addCar(final String idempotencyKey, final CarDetails request) {
-    final var car = cars.add(new CarRequestDO(ownerId(), idempotencyKey, toDetails(request)));
+    final var car = cars.add(new CarRequestDO(personId(), idempotencyKey, toDetails(request)));
     response.putHeader(HttpHeaders.LOCATION, PATH + "/" + car.id());
-    return toContract(car);
+    return toContract(ownersView(car));
   }
 
   @Override
   public CarPage listCars(final Boolean archived, final Long after, final Integer size) {
-    final var page = cars.list(ownerId(), archived, after, size);
+    final var page = cars.list(personId(), archived, after, size);
     return new CarPage().cars(toContract(page.cars())).nextAfter(page.nextAfter());
   }
 
   @Override
   public Car getCar(final UUID carId) {
-    return toContract(cars.open(carId, ownerId()));
+    return toContract(cars.open(carId, personId()));
   }
 
   @Override
   public Car changeCar(final UUID carId, final CarDetails request) {
-    return toContract(cars.change(carId, ownerId(), toDetails(request)));
+    return toContract(ownersView(cars.change(carId, personId(), toDetails(request))));
   }
 
   @Override
   public Car archiveCar(final UUID carId) {
-    return toContract(cars.archive(carId, ownerId()));
+    return toContract(ownersView(cars.archive(carId, personId())));
   }
 
   @Override
   public void restoreCar(final UUID carId) {
-    cars.restore(carId, ownerId());
+    cars.restore(carId, personId());
   }
 
   /** Not the name of the principal: that can be a mail address, which can change. */
-  private String ownerId() {
+  private String personId() {
     return token.getSubject();
   }
 
@@ -100,16 +103,22 @@ public class CarResource implements CarsApi {
         fuel == null ? null : Fuel.valueOf(fuel.name()));
   }
 
-  private Car toContract(final CarBE car) {
+  /** Only the owner adds, changes and archives a car. */
+  private static ReadableCarDO ownersView(final CarBE car) {
+    return new ReadableCarDO(car, CarRight.OWNER);
+  }
+
+  private Car toContract(final ReadableCarDO car) {
     return toContract(List.of(car)).getFirst();
   }
 
-  private List<Car> toContract(final List<CarBE> found) {
-    final var photoIds = photos.idsOf(found.stream().map(CarBE::id).toList());
-    return found.stream().map(car -> toContract(car, photoIds.get(car.id()))).toList();
+  private List<Car> toContract(final List<ReadableCarDO> found) {
+    final var photoIds = photos.idsOf(found.stream().map(one -> one.car().id()).toList());
+    return found.stream().map(one -> toContract(one, photoIds.get(one.car().id()))).toList();
   }
 
-  private static Car toContract(final CarBE car, final UUID photoId) {
+  private static Car toContract(final ReadableCarDO readable, final UUID photoId) {
+    final var car = readable.car();
     final var details = car.details();
     final var fuel = details.fuel();
     final var archivedAt = car.archivedAt();
@@ -128,6 +137,7 @@ public class CarResource implements CarsApi {
                 : com.volan.garage.generated.contract.garage.v1.model.Fuel.fromValue(fuel.name()))
         .createdAt(car.createdAt().atOffset(ZoneOffset.UTC))
         .archivedAt(archivedAt == null ? null : archivedAt.atOffset(ZoneOffset.UTC))
-        .photoId(photoId);
+        .photoId(photoId)
+        .access(CarAccess.fromValue(readable.right().name()));
   }
 }

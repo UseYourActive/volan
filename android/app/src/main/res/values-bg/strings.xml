@@ -20,6 +20,7 @@
     <string name="problem_idempotency_key_reused">Тази кола вече е изпратена с други данни. Вижте колите си, преди да я добавите отново.</string>
     <string name="problem_car_archived">Тази кола е архивирана. Върнете я, за да я промените.</string>
     <string name="problem_car_not_found">Няма такава кола.</string>
+    <string name="problem_car_not_yours">Само собственикът на колата може да промени това.</string>
     <string name="problem_phone_not_found">Този телефон не е регистриран за известия.</string>
     <string name="problem_paper_not_found">Няма такъв документ.</string>
     <string name="problem_paper_ends_before_it_begins">Последният ден е преди първия. Изберете по-късен последен ден.</string>
