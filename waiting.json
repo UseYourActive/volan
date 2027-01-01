@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T03:23:42.358Z",
+  "at": "2027-01-01T03:26:00.057Z",
   "limit": null,
   "tickets": [
     {
@@ -228,11 +228,11 @@
       "repo": "volan",
       "issue": 286,
       "title": "The service saves only makes and models of the list",
-      "kind": "pr",
-      "reason": "PR #487 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,487,null,null,null,null,null]",
-      "since": "2027-01-01T03:13:19.463Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T03:26:00.057Z"
     },
     {
       "repo": "volan",
@@ -249,12 +249,12 @@
       "issue": 292,
       "title": "An insurance and a tax know their parts and which of them are paid",
       "kind": "running",
-      "reason": "running: designer on PR #488",
+      "reason": "running: ui-tester on PR #488",
       "also": [
         "PR #488 is being changed"
       ],
-      "state": "[\"running\",null,null,488,null,null,null,\"designer\",null]",
-      "since": "2027-01-01T03:23:42.358Z"
+      "state": "[\"running\",null,null,488,null,null,null,\"ui-tester\",null]",
+      "since": "2027-01-01T03:26:00.057Z"
     },
     {
       "repo": "volan",
@@ -552,11 +552,11 @@
       "repo": "volan",
       "issue": 358,
       "title": "Decide who may see and change a shared car, and how somebody gets in",
-      "kind": "same-file",
-      "reason": "same file as PR #487: `services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java`",
+      "kind": "next",
+      "reason": "next: architect starts to start",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java\",487,null,null,null,null,null]",
-      "since": "2027-01-01T01:55:45.004Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"architect\",\"run\"]",
+      "since": "2027-01-01T03:26:00.057Z"
     },
     {
       "repo": "volan",
@@ -653,10 +653,10 @@
       "issue": 369,
       "title": "A car knows its ecological group, in the service",
       "kind": "same-file",
-      "reason": "same file as PR #487: `services/garage/app/src/main/java/com/volan/garage/bm/car/entity/CarDetailsDO.java`",
+      "reason": "same file as ticket #358: `services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/entity/CarDetailsDO.java\",487,null,null,null,null,null]",
-      "since": "2027-01-01T01:55:45.004Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java\",null,358,null,null,null,null]",
+      "since": "2027-01-01T03:26:00.057Z"
     },
     {
       "repo": "volan",
