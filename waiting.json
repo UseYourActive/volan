@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:14:30.372Z",
+  "at": "2027-01-01T00:15:29.045Z",
   "limit": null,
   "tickets": [
     {
@@ -260,13 +260,13 @@
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [
         "blocked: waits for the ticket writer to correct it"
       ],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2027-01-01T00:14:30.372Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2027-01-01T00:15:29.045Z"
     },
     {
       "repo": "volan",
@@ -828,13 +828,11 @@
       "repo": "volan",
       "issue": 442,
       "title": "Trial: agents for the app look things up with the Android command line",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #450",
-      "also": [
-        "PR #450 is being changed"
-      ],
-      "state": "[\"running\",null,null,450,null,null,null,\"code-reviewer\",null]",
-      "since": "2027-01-01T00:07:07.371Z"
+      "kind": "next",
+      "reason": "next: platform-engineer starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,450,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2027-01-01T00:15:29.045Z"
     },
     {
       "repo": "volan",
