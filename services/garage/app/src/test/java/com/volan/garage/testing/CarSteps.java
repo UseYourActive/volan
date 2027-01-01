@@ -10,6 +10,7 @@ import io.restassured.specification.RequestSpecification;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 
 /** What people do with their cars in the tests, in their words. */
 public final class CarSteps {
@@ -61,6 +62,22 @@ public final class CarSteps {
         .statusCode(201)
         .extract()
         .path("carId");
+  }
+
+  /** What the answer about a car says of its make and model, and nothing that is absent. */
+  public static Map<String, Object> makeAndModel(final ValidatableResponse answer) {
+    final Map<String, Object> shown =
+        new HashMap<>(answer.extract().<Map<String, Object>>path("$"));
+    shown.keySet().retainAll(Set.of("makeKey", "make", "modelKey", "model"));
+    return shown;
+  }
+
+  /** The answer about a car as the client sends it back. */
+  public static Map<String, Object> detailsIn(final ValidatableResponse answer) {
+    final Map<String, Object> shown =
+        new HashMap<>(answer.extract().<Map<String, Object>>path("$"));
+    shown.keySet().removeAll(Set.of("carId", "createdAt", "archivedAt"));
+    return shown;
   }
 
   public static ValidatableResponse open(final RequestSpecification who, final Object carId) {
