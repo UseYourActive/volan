@@ -123,7 +123,15 @@ test('a checkbox shows the focus of the keyboard with a ring that can be seen', 
   await expect(full).toBeVisible();
   await expect(page.getByText(/^Last noted:/)).toBeVisible();
   // The checkbox itself is invisible; the ring is around the box that is drawn in its place
-  await showsTheRing(page, full, page.locator('.mdc-checkbox').filter({ has: full }));
+  const box = page.locator('.mdc-checkbox').filter({ has: full }).locator('.mdc-checkbox__background');
+  await showsTheRing(page, full, box);
+  const words = await page.getByText('Filled up completely').evaluate((label) => {
+    const range = document.createRange();
+    range.selectNodeContents(label);
+    return range.getBoundingClientRect().left;
+  });
+  const drawn = (await box.boundingBox()) ?? { x: NaN, width: NaN };
+  expect(words - drawn.x - drawn.width, 'the ring touches the words').toBeGreaterThan(ROOM);
   await looksRight(page);
 });
 
