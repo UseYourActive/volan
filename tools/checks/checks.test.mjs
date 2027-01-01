@@ -12,6 +12,7 @@ import * as held from './held.mjs';
 import * as lessons from './lessons.mjs';
 import * as links from './links.mjs';
 import * as migrations from './migrations.mjs';
+import * as processes from './processes.mjs';
 import * as secrets from './secrets.mjs';
 import * as startFile from './start-file.mjs';
 import * as workflows from './workflows.mjs';
@@ -75,6 +76,37 @@ test('documents: complete, numbered, no gaps', () => {
 });
 
 const sql = '-- orders need a table\nCREATE TABLE IF NOT EXISTS t_order (id BIGINT NOT NULL);\n';
+// A small process: start, a decision with two ways, two steps, end. Each change below breaks one rule.
+const sending = (change = (s) => s) => {
+  const nodes = [['s', 'startEvent', 'Order wanted', 36], ['q', 'exclusiveGateway', 'In stock?', 50], ['a', 'task', 'Pack &amp; send', 100], ['b', 'userTask', 'Ask the maker', 100], ['e', 'endEvent', 'Done', 36]];
+  const ways = [['s', 'q'], ['q', 'a', 'Yes'], ['q', 'b', 'No'], ['a', 'e'], ['b', 'e']];
+  return change(['<definitions xmlns:bpmn="x"><bpmn:process id="p">',
+    ...nodes.map(([id, type, name]) => '<bpmn:' + type + ' id="' + id + '" name="' + name + '" />'),
+    ...ways.map(([from, to, name]) => '<bpmn:sequenceFlow id="' + from + to + '"' + (name ? ' name="' + name + '"' : '') + ' sourceRef="' + from + '" targetRef="' + to + '" />'),
+    '</bpmn:process><bpmndi:BPMNDiagram><bpmndi:BPMNPlane>',
+    ...nodes.map(([id, , , size], i) => '<bpmndi:BPMNShape id="' + id + '_di" bpmnElement="' + id + '"><dc:Bounds x="' + i * 150 + '" y="0" width="' + size + '" height="' + Math.min(size, 60) + '" /></bpmndi:BPMNShape>'),
+    ...ways.map(([from, to]) => '<bpmndi:BPMNEdge id="' + from + to + '_di" bpmnElement="' + from + to + '"><di:waypoint x="0" y="0" /><di:waypoint x="150" y="0" /></bpmndi:BPMNEdge>'),
+    '</bpmndi:BPMNPlane></bpmndi:BPMNDiagram></definitions>'].join('\n') + '\n');
+};
+test('processes: complete, drawn from the newest file, and on a page', () => {
+  const shop = (xml, svg = processes.draw(xml, 'send it'), page = '![How it is sent](send-it.svg)\n') => ({ 'docs/business/send-it.bpmn': xml, 'docs/business/send-it.svg': svg, 'docs/business/a.md': page });
+  clean(processes.check, shop(sending()));
+  assert.match(processes.draw(sending(), 'x'), /Pack &amp; send/);
+  assert.ok(processes.check(repo({ 'docs/a.md': '' })).skipped);
+  broken(processes.check, shop(sending(), 'old'), /picture is missing or old/);
+  broken(processes.check, shop(sending(), undefined, '`![x](send-it.svg)`'), /no page/);
+  const wrong = (change, ...expected) => broken(processes.check, shop(sending(change), ''), ...expected);
+  wrong((s) => s.replace(' name="Yes"', ''), /"In stock\?".*"Pack & send" without a word/);
+  wrong((s) => s.replace('name="Ask the maker"', ''), /has no name/);
+  wrong((s) => s.replace('name="Ask the maker"', 'name="Ask the maker whether there is still something of it on the way to us or not"'), /does not fit/);
+  wrong((s) => s.replace(/<bpmn:sequenceFlow id="be".*\n/, '').replace(/<bpmndi:BPMNEdge id="be_di".*\n/, ''), /"Ask the maker" leads nowhere/);
+  wrong((s) => s.replace(/<bpmndi:BPMNShape id="b_di".*\n/, ''), /has no place/);
+  wrong((s) => s.replaceAll('targetRef="b"', 'targetRef="z"'), /joined to z/, /"Ask the maker" is never reached/);
+  wrong((s) => s.replaceAll('userTask', 'choreographyTask'), /cannot be drawn/);
+  wrong((s) => s.replaceAll('bpmn:startEvent', 'bpmn:task'), /has no start/, /"Order wanted" is never reached/, /"Order wanted" does not fit/);
+  wrong(() => '<definitions/>\n', /has no steps/);
+});
+
 test('migrations: name, reason, guard, version, NOT NULL', () => {
   clean(migrations.check, { 'db-migration/common/V001.00__order.sql': sql, 'db-migration/common/V002.00__name.sql': "-- customers have names\nALTER TABLE t_order ADD COLUMN IF NOT EXISTS name TEXT NOT NULL DEFAULT '';\n" });
   broken(migrations.check, {
