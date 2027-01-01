@@ -1,0 +1,36 @@
+{
+  "role": "architect",
+  "repo": "volan",
+  "issue": 599,
+  "pr": null,
+  "reason": "start",
+  "mode": "build",
+  "runId": 53129167310,
+  "attempt": 1,
+  "key": "plan",
+  "startedAt": "2027-01-01T11:02:16.000Z",
+  "finishedAt": "2027-01-01T11:10:28.879Z",
+  "durationMs": 492879,
+  "turns": 55,
+  "modelMs": 460619,
+  "tokens": {
+    "input": 38,
+    "output": 32031,
+    "cacheRead": 2116830,
+    "cacheWrite": 188071,
+    "total": 2336970
+  },
+  "costUsd": 2.810666500000001,
+  "model": "claude-opus-5-6",
+  "phasesMs": {
+    "preparation": 13000,
+    "reading": 730624,
+    "changing": 60745,
+    "checking": 16161,
+    "handingIn": 17218
+  },
+  "failedCommands": 0,
+  "repeatedCommands": 0,
+  "timelineEstimated": false,
+  "result": "done"
+}
