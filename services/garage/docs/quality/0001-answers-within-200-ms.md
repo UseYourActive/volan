@@ -29,6 +29,7 @@ Above about 300 ms people press the button twice.
 | Date | Value | Conditions |
 | --- | --- | --- |
 | 2026-12-31 | 4 ms, no error | Cars. Three runs: 6, 4 and 4 ms, each 3,260 requests. Everything of `local.mjs` and the load test on one machine with 4 processors, at most about 5,000 stored cars, all of one member |
+| 2027-01-01 | 4 ms, no error; with a pool of 16 also 4 ms, no error | Cars of `CarLoadTest`. One copy, pool of 8 connections. Three runs: 6, 4 and 3 ms; with 16 before, on the same machine: 7, 4 and 4 ms. Each run 3,260 requests, each size of the pool began without stored cars. Everything of `local.mjs` and the load test on one machine of GitHub with 4 processors (AMD EPYC 9V74) and 16 GB of memory |
 
 ## When it is missed
 
