@@ -4,6 +4,7 @@ import static com.volan.garage.testing.CarSteps.member;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.volan.commons.test.TestIdentity;
+import com.volan.garage.testing.GoogleStandIn;
 import io.quarkus.test.common.WithTestResource;
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.junit.QuarkusTestProfile;
@@ -24,7 +25,8 @@ class AlertSettingsWithGoogleTest {
           "FIREBASE_PROJECT_ID", "made-up-project",
           "FIREBASE_APPLICATION_ID", "made-up-application",
           "FIREBASE_API_KEY", "made-up-value",
-          "FIREBASE_SENDER_ID", "made-up-sender");
+          "FIREBASE_SENDER_ID", "made-up-sender",
+          "FIREBASE_KEY_FILE", GoogleStandIn.keyFile("https://tokens.example").toString());
     }
   }
 

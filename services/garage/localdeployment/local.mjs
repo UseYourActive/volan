@@ -93,6 +93,7 @@ async function up() {
   if (!existsSync(join(here, '..', 'app', 'target', 'quarkus-app', 'quarkus-run.jar'))) throw new Error('Build the service first: mvn package');
   if (spawnSync('docker', ['info'], { stdio: 'ignore' }).status !== 0) throw new Error('Docker does not answer. Is it running?');
   makeKey();
+  mkdirSync(join(here, '.local', 'firebase'), { recursive: true }); // otherwise Docker makes it, for root
   compose('up', '--detach', '--build', 'postgres', 'aws', 'others');
   await makeQueues();
   compose('up', '--detach', '--build', '--wait', 'app');

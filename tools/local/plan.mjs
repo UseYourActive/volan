@@ -124,6 +124,34 @@ export function googleOf(text) {
   return { id: values.clientId.trim(), secret: values.clientSecret.trim() };
 }
 
+/** What garage needs to send messages through Google, by the names in the file and those of its settings. */
+const FIREBASE = { projectId: 'FIREBASE_PROJECT_ID', applicationId: 'FIREBASE_APPLICATION_ID', apiKey: 'FIREBASE_API_KEY', senderId: 'FIREBASE_SENDER_ID' };
+/**
+ * The values of .local/firebase.json. The messages never repeat the text: it holds a key.
+ * @returns {{ settings: Record<string, string>, key: string, secret: string }} `key` is the file of Google as text, `secret` the
+ * part of it that nobody may see
+ */
+export function firebaseOf(text) {
+  let values;
+  try { values = JSON.parse(text); } catch { throw new Error('.local/firebase.json is not JSON. Its form stands in docs/how-to/send-messages-from-the-local-cluster.md'); }
+  const filled = (value) => typeof value === 'string' && /^[^\s]+$/.test(value.trim());
+  for (const name of Object.keys(FIREBASE)) if (!filled(values?.[name])) throw new Error(`.local/firebase.json has no "${name}"`);
+  const { key } = values;
+  for (const name of ['project_id', 'client_email', 'token_uri', 'private_key']) if (typeof key?.[name] !== 'string' || !key[name].trim()) throw new Error(`.local/firebase.json has no "${name}" in "key"`);
+  if (key.project_id !== values.projectId.trim()) throw new Error('.local/firebase.json: "key" belongs to another project than "projectId"');
+  return { settings: Object.fromEntries(Object.entries(FIREBASE).map(([name, setting]) => [setting, values[name].trim()])), key: JSON.stringify(key), secret: key.private_key };
+}
+
+/**
+ * The settings of a service with the public values of Google. The mark changes with the key, so that the pods start again
+ * and read it; it does not tell the key.
+ */
+export function withFirebase(text, firebase) {
+  if (!firebase || !/^FIREBASE_PROJECT_ID=/m.test(text)) return text;
+  const mark = createHash('sha256').update(firebase.key).digest('hex').slice(0, 12);
+  return `${lines(text, firebase.settings).trimEnd()}\nFIREBASE_KEY_MARK=${mark}\n`;
+}
+
 /** The name of the played provider where Google has its client id. */
 const PLAYED = 'played';
 /**

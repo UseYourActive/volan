@@ -1,6 +1,6 @@
 # garage
 
-Part of volan. It keeps the cars of people with their fills, papers and expenses, tells what ends next over all cars, makes reminders of it, adds up what a car costs, takes over many fills at once, proposes the days and the price of a new paper, says how parking is paid by message, keeps with whom a car is shared, and keeps which phones they use.
+Part of volan. It keeps the cars of people with their fills, papers and expenses, tells what ends next over all cars, makes reminders of it and has phones woken for them through Google, adds up what a car costs, takes over many fills at once, proposes the days and the price of a new paper, says how parking is paid by message, keeps with whom a car is shared, and keeps which phones they use.
 
 ## Run it on your computer
 

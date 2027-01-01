@@ -5,8 +5,11 @@ import static com.volan.garage.generated.db.tables.TPhone.T_PHONE;
 import com.volan.garage.bm.phone.entity.PhoneBE;
 import jakarta.enterprise.context.ApplicationScoped;
 import java.time.ZoneOffset;
+import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import org.jooq.DSLContext;
+import org.jooq.Record;
 
 /** The queries on t_phone. */
 @ApplicationScoped
@@ -83,5 +86,38 @@ public class PhoneAccessBA {
             .and(T_PHONE.OWNER_ID.eq(ownerId))
             .execute()
         == 1;
+  }
+
+  /**
+   * @return false when the phone is gone or has another address by now
+   */
+  public boolean deleteWithAddress(final PhoneBE phone) {
+    return db.deleteFrom(T_PHONE)
+            .where(T_PHONE.PHONE_ID.eq(phone.id()))
+            .and(T_PHONE.ADDRESS.eq(phone.address()))
+            .execute()
+        == 1;
+  }
+
+  public List<PhoneBE> listOf(final String ownerId) {
+    return db.selectFrom(T_PHONE)
+        .where(T_PHONE.OWNER_ID.eq(ownerId))
+        .orderBy(T_PHONE.PHONE_ID)
+        .fetch(PhoneAccessBA::toPhone);
+  }
+
+  public Optional<PhoneBE> find(final UUID phoneId, final String ownerId) {
+    return db.selectFrom(T_PHONE)
+        .where(T_PHONE.PHONE_ID.eq(phoneId))
+        .and(T_PHONE.OWNER_ID.eq(ownerId))
+        .fetchOptional(PhoneAccessBA::toPhone);
+  }
+
+  private static PhoneBE toPhone(final Record row) {
+    return new PhoneBE(
+        row.get(T_PHONE.PHONE_ID),
+        row.get(T_PHONE.OWNER_ID),
+        row.get(T_PHONE.ADDRESS),
+        row.get(T_PHONE.SEEN_AT).toInstant());
   }
 }
