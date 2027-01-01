@@ -59,8 +59,8 @@ export class PapersSection {
             daysFrom(this.now(), paper.validFrom) > 0
               ? this.t().papers.begins(this.language.day(paper.validFrom))
               : undefined,
-          more: [this.priceOf(paper), paper.note].filter(Boolean).join(' · '),
-          next: { kind: paper.kind, from: dayAfter(paper.validUntil) },
+          more: [this.detailsOf(paper), this.priceOf(paper), paper.note].filter(Boolean).join(' · '),
+          next: { kind: paper.kind, from: dayAfter(paper.validUntil), sort: paper.vignette?.sort },
         };
       }),
   );
@@ -79,6 +79,7 @@ export class PapersSection {
           this.language.day(paper.validFrom),
           this.language.day(paper.validUntil),
         ),
+        more: [this.detailsOf(paper), paper.note].filter(Boolean).join(' · '),
         price: this.priceOf(paper),
       })),
   );
@@ -87,6 +88,16 @@ export class PapersSection {
 
   protected showMore(): void {
     this.limit.update((limit) => limit + PAGE);
+  }
+
+  /** The sort of a vignette, or the result and the kilometres of an inspection. Older papers have none of it. */
+  private detailsOf({ inspection, vignette }: Paper): string {
+    const { inspectionResults, vignetteSorts } = this.t();
+    if (vignette) return vignetteSorts[vignette.sort];
+    if (!inspection) return '';
+    const { result, odometerKm } = inspection;
+    const kilometres = typeof odometerKm === 'number' ? this.language.kilometres(odometerKm) : '';
+    return [inspectionResults[result], kilometres].filter(Boolean).join(' · ');
   }
 
   /** A free one costs 0; without a price nothing is said. */

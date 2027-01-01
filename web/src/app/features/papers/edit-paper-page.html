@@ -1,13 +1,14 @@
 <p>
   <a [routerLink]="['/cars', carId()]">{{ t().editCar.back }}</a>
 </p>
-<h1>{{ t().editPaper.title }}</h1>
+<h1>{{ paper.hasValue() ? t().editPaper.titles[paper.value().kind] : t().editPaper.title }}</h1>
 @if (paper.isLoading()) {
   <app-loading [text]="t().editPaper.loading" />
 } @else if (paper.error()) {
   <app-problem [error]="paper.error()" [canRepeat]="!missing()" (again)="paper.reload()" />
 } @else if (paper.hasValue()) {
   <app-paper-form
+    [carId]="carId()"
     [paper]="paper.value()"
     [button]="working() === 'saving' ? t().editPaper.saving : t().editPaper.save"
     [working]="!!working()"

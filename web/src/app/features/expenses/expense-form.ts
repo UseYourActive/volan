@@ -17,7 +17,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import type { Expense, ExpenseDetails, ExpenseKind } from '../../core/api/api';
 import { Language } from '../../core/texts/language';
-import { kilometresOf, needed, possibleDay, readable, within } from '../../shared/checks';
+import { kilometresOf, lineOf, needed, orEmpty, possibleDay, readable, within } from '../../shared/checks';
 import { todayInBulgaria } from '../../shared/day';
 import { partsOf } from '../../shared/decimal';
 import { type Draft, DraftNote } from '../../shared/draft';
@@ -28,8 +28,6 @@ const HIGHEST_PRICE = 100_000_000;
 const LONGEST = { title: 100, workshop: 80, note: 1000 };
 
 const centsOf = (text: string) => within(partsOf(text, 2), 0, HIGHEST_PRICE);
-/** One line without what no key types: a copied text can bring a tab or a sign that the service refuses. */
-const lineOf = (text: string) => text.replace(/\p{Cc}/gu, ' ').trim();
 const linesOf = (text: string) => text.replace(/[^\P{Cc}\t\n\r]/gu, ' ').trim();
 
 const atMost =
@@ -37,10 +35,6 @@ const atMost =
   ({ value }: AbstractControl<string>) =>
     value.trim().length > most ? { long: true } : null;
 const written: ValidatorFn = ({ value }: AbstractControl<string>) => (lineOf(value) ? null : { missing: true });
-const orEmpty =
-  (rule: ValidatorFn): ValidatorFn =>
-  (field: AbstractControl<string>) =>
-    field.value.trim() ? rule(field) : null;
 
 /** What a person says about an expense, new or known. The page around it sends it and says what became of it. */
 @Component({

@@ -1,4 +1,11 @@
-import { answer, type Api, type Paper, type PaperKind } from '../../core/api/api';
+import {
+  answer,
+  type Api,
+  type InspectionResult,
+  type Paper,
+  type PaperKind,
+  type VignetteSort,
+} from '../../core/api/api';
 import { refuseWhatIsNoCar } from '../../shared/unknown-car';
 
 export const NO_PAPER = 'PAPER_NOT_FOUND';
@@ -8,6 +15,11 @@ const PAGE = 100;
 /** In the order they are offered. */
 export const KINDS: readonly PaperKind[] = ['INSURANCE', 'INSPECTION', 'VIGNETTE', 'TAX'];
 export const isKind = (text: string | undefined): text is PaperKind => KINDS.some((kind) => kind === text);
+
+/** In the order they are offered: the shortest first. */
+export const SORTS: readonly VignetteSort[] = ['DAY', 'WEEKEND', 'WEEK', 'MONTH', 'QUARTER', 'YEAR'];
+export const isSort = (text: string | undefined): text is VignetteSort => SORTS.some((sort) => sort === text);
+export const RESULTS: readonly InspectionResult[] = ['PASSED', 'FAILED', 'NOT_YET_INSPECTED'];
 
 /**
  * Every paper of the car, what ends last first. All pages, because they are sorted over all kinds: a kind that is not on

@@ -164,6 +164,7 @@ test('a paper that was just added is there', async ({ page }) => {
   await page.getByRole('button', { name: 'Add the car' }).click();
   await page.getByRole('link', { name }).click();
   await page.getByRole('link', { name: 'Add a vignette' }).click();
+  await page.getByRole('radio', { name: 'Week', exact: true }).check();
   // So long ago that it stands above the papers of other tests
   await page.getByLabel('First day').fill('2001-01-01');
   await page.getByLabel('Last day').fill('2001-01-07');

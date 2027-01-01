@@ -83,6 +83,11 @@ export class Draft {
     form.valueChanges.pipe(takeUntilDestroyed(this.leaving)).subscribe(() => this.changed(form));
   }
 
+  /** These values come next and are not typed by the person: a form that has only them is still as it was opened. */
+  proposed(values: Values): void {
+    this.first = { ...this.first, ...values };
+  }
+
   /**
    * The key to send this content with: one key for one content. When an answer is lost and the person sends the same
    * again, the server recognises it and adds nothing twice; a changed form is something else.

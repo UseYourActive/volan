@@ -70,8 +70,8 @@
                       } @else {
                         <a class="row" [routerLink]="['/cars', carId(), 'papers', paper.paperId]">{{ paper.name }}</a>
                       }
-                      @if (paper.note) {
-                        <p class="note">{{ paper.note }}</p>
+                      @if (paper.more) {
+                        <p class="note">{{ paper.more }}</p>
                       }
                     </td>
                     <td class="number">{{ paper.price }}</td>
