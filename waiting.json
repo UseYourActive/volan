@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:50:33.798Z",
+  "at": "2027-01-01T00:51:20.182Z",
   "limit": null,
   "tickets": [
     {
@@ -26,11 +26,11 @@
       "repo": "volan",
       "issue": 53,
       "title": "Page: what the car costs",
-      "kind": "running",
-      "reason": "running: designer",
+      "kind": "same-file",
+      "reason": "same file as PR #473: `web/src/app/app.routes.ts`",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"designer\",null]",
-      "since": "2027-01-01T00:48:03.365Z"
+      "state": "[\"same-file\",null,\"web/src/app/app.routes.ts\",473,null,null,null,null,null]",
+      "since": "2027-01-01T00:51:20.182Z"
     },
     {
       "repo": "volan",
@@ -793,10 +793,10 @@
       "issue": 414,
       "title": "Buttons and checkboxes show the focus of the keyboard with a clear ring",
       "kind": "same-file",
-      "reason": "same file as ticket #53: `web/src/styles.scss`",
+      "reason": "same file as ticket #402: `web/e2e/pages.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/styles.scss\",null,53,null,null,null,null]",
-      "since": "2027-01-01T00:47:17.024Z"
+      "state": "[\"same-file\",null,\"web/e2e/pages.ts\",null,402,null,null,null,null]",
+      "since": "2027-01-01T00:51:20.182Z"
     },
     {
       "repo": "volan",
@@ -812,13 +812,11 @@
       "repo": "volan",
       "issue": 442,
       "title": "Trial: agents for the app look things up with the Android command line",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #450",
-      "also": [
-        "PR #450 is being changed"
-      ],
-      "state": "[\"running\",null,null,450,null,null,null,\"security-reviewer\",null]",
-      "since": "2027-01-01T00:49:45.391Z"
+      "kind": "pr",
+      "reason": "PR #450 is approved and waits to be merged; no ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,450,null,null,null,null,null]",
+      "since": "2027-01-01T00:51:20.182Z"
     },
     {
       "repo": "volan",
