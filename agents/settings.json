@@ -3,6 +3,7 @@
   "pulseMinutes": 5,
   "pipeline": { "file": "checks.yml", "name": "Checks" },
   "optionalChecks": [],
+  "trials": { "quarkus": true },
   "budgets": {
     "default": { "ci-ok": 8 },
     "library": { "ci-ok": 12 },

@@ -69,7 +69,8 @@ test('every role can be loaded, and names only tools that are defined', () => {
   const yaml = readFileSync('.github/workflows/agent.yml', 'utf8');
   const lists = [...yaml.matchAll(/^ +tools: (.+)$/gm)].map((m) => m[1].split(','));
   assert.equal(lists.length, 2, 'agent.yml lists the tools once for each plan');
-  for (const server of Object.keys(SERVERS)) for (const list of lists) assert.ok(list.includes(`mcp__${server}`), `${server} is not allowed everywhere in agent.yml`);
+  const whole = Object.keys(SERVERS).filter((server) => server !== 'quarkus'); // its tools are allowed one by one, see below
+  for (const server of whole) for (const list of lists) assert.ok(list.includes(`mcp__${server}`), `${server} is not allowed everywhere in agent.yml`);
 });
 
 test('the browser that measures tells nobody outside what it measured, and stays at its version', () => {
@@ -93,6 +94,29 @@ test('only the role that needs it gets the tools of Angular or the browser that 
   assert.deepEqual(rolesWith('devtools'), ['ui-tester']);
 });
 
+test('of the Quarkus tools only those that search, start, stop and read are allowed, and those that write are refused', () => {
+  const yaml = readFileSync('.github/workflows/agent.yml', 'utf8');
+  const listsOf = (key) => [...yaml.matchAll(new RegExp(`^ +${key}: (.+)$`, 'gm'))].map((m) => m[1].split(',').filter((t) => t.includes('quarkus')));
+  const named = (...tools) => tools.map((t) => `mcp__quarkus__quarkus_${t}`);
+  const allowed = named('list', 'logs', 'restart', 'searchDocs', 'skills', 'start', 'status', 'stop');
+  assert.deepEqual(listsOf('tools'), [allowed, allowed]);
+  const refused = named('callTool', 'create', 'saveSkill', 'update', 'updateSkill');
+  assert.deepEqual(listsOf('forbidden'), [refused, refused]);
+});
+
+test('the Quarkus server is at a fixed version, only for the backend developer, and a switch takes it away', () => {
+  const { file, args, env } = SERVERS.quarkus;
+  assert.match(file.url, /^https:\/\/repo1\.maven\.org\/.+\/(\d+\.\d+\.\d+)\/quarkus-agent-mcp-\1-runner\.jar$/);
+  assert.match(file.sha256, /^[0-9a-f]{64}$/);
+  assert.match(env.AGENT_MCP_DOC_SEARCH_IMAGE, /@sha256:[0-9a-f]{64}$/);
+  const key = { SONARQUBE_TOKEN: 'x' };
+  const names = (role, on) => Object.keys(serversOf(role, key, { quarkus: on }).mcpServers);
+  assert.deepEqual(ROLES.filter((role) => names(role, true).includes('quarkus')), ['backend-developer']);
+  assert.deepEqual(serversOf('backend-developer', key, { quarkus: true }).mcpServers.quarkus, { command: 'java', args, env });
+  assert.deepEqual(names('backend-developer', false), ['context7', 'sonarqube']);
+  for (const name of Object.keys(SETTINGS.trials)) assert.ok(SERVERS[name], `settings.json tries ${name}, which agents/mcp.json does not have`);
+});
+
 test('the workflow learns the repositories from one place and refuses others', () => {
   const run = (...args) => spawnSync(process.execPath, ['tools/orchestrator/settings.mjs', ...args], { encoding: 'utf8' });
   assert.deepEqual(run('names').stdout.trim().split('\n'), REPOSITORIES.map((r) => r.name));
@@ -110,7 +134,7 @@ test('every document a role names by its path in this repository exists', () => 
 });
 
 test('a tool that needs a key is left out while the project has none', () => {
-  assert.deepEqual(Object.keys(serversOf('backend-developer', {}).mcpServers), ['context7']);
+  assert.deepEqual(Object.keys(serversOf('backend-developer', {}, { quarkus: false }).mcpServers), ['context7']);
   const { sonarqube } = serversOf('backend-developer', { SONARQUBE_TOKEN: 'x' }).mcpServers;
   assert.equal(sonarqube.command, 'docker');
   assert.equal('needs' in sonarqube, false);
