@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T03:37:43.019Z",
+  "at": "2027-01-01T03:39:35.595Z",
   "limit": null,
   "tickets": [
     {
@@ -492,13 +492,11 @@
       "repo": "volan",
       "issue": 350,
       "title": "The service knows the parking zones of Sofia and Varna and the text of the message",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #453",
-      "also": [
-        "PR #453 is being changed"
-      ],
-      "state": "[\"running\",null,null,453,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T03:28:22.439Z"
+      "kind": "pr",
+      "reason": "PR #453 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,453,null,null,null,null,null]",
+      "since": "2027-01-01T03:39:35.595Z"
     },
     {
       "repo": "volan",
@@ -542,23 +540,13 @@
     },
     {
       "repo": "volan",
-      "issue": 358,
-      "title": "Decide who may see and change a shared car, and how somebody gets in",
-      "kind": "pr",
-      "reason": "PR #505 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,505,null,null,null,null,null]",
-      "since": "2027-01-01T03:37:43.019Z"
-    },
-    {
-      "repo": "volan",
       "issue": 359,
       "title": "The owner shares a car by a link that works once, and ends it, in the service",
-      "kind": "waits-for",
-      "reason": "waits for ticket #358",
+      "kind": "same-file",
+      "reason": "same file as ticket #302: `services/garage/db-migration/common/V006.00__phones.sql`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[358],null,null,null]",
-      "since": "2026-12-31T17:37:09.534Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common/V006.00__phones.sql\",null,302,null,null,null,null]",
+      "since": "2027-01-01T03:39:35.595Z"
     },
     {
       "repo": "volan",
@@ -801,6 +789,16 @@
       "also": [],
       "state": "[\"same-kind\",null,null,null,null,null,null,\"backend-developer\",null]",
       "since": "2027-01-01T02:50:10.288Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 506,
+      "title": "A check finds copies of contracts that are no longer like the original",
+      "kind": "running",
+      "reason": "running: ticket-writer",
+      "also": [],
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2027-01-01T03:39:35.595Z"
     }
   ]
 }
