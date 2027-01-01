@@ -54,7 +54,13 @@ The message is `{"look":"now"}`, with priority high and kept by Google for 24 ho
 | 401, 403, any other status that is not in this table, and a refused key | Key or project is wrong. It says nothing about a phone, so none is deleted | Again after a pause; the turn ends | ERROR |
 | 429, 5xx, no answer | Google is away | Again after a pause; the turn ends | WARN |
 
-A 400 is repeated although the [rules](../../../docs/blueprint/rules/messaging.md) say otherwise: it does no harm twice, and a mistake of ours that hits all messages would be dropped unseen otherwise. The pause is 1 minute, then twice as long each time up to an hour, or longer when Google asks for it, and up to a fifth more by chance (`WakePauseBA`). That a turn ends is our circuit breaker: while Google is away, each copy of the service asks at most once in 5 seconds, however many messages wait. After 24 hours a message is given up.
+In three places this differs from the [rules for outside systems](../../../docs/blueprint/rules/messaging.md):
+
+- **A 400 is repeated.** It does no harm twice, and a mistake of ours that hits all messages would be dropped unseen otherwise
+- **401 and 403 are repeated.** The message itself is good, so it still goes out when the key or the project is corrected within 24 hours
+- **That Google is away is a WARN, not an ERROR.** The service goes on by itself when Google is back, and the alarm below rings when that takes more than an hour
+
+The pause is 1 minute, then twice as long each time up to an hour, or longer when Google asks for it, and up to a fifth more by chance (`WakePauseBA`). That a turn ends is our circuit breaker: while Google is away, each copy of the service asks at most once in 5 seconds, however many messages wait. After 24 hours a message is given up, also when Google is not set up any more.
 
 `alerts.google.sent` and `alerts.google.refused` count the answers, the second one by their meaning; `alerts.google.last.good` is the moment of the last good one since the start, in seconds since 1970. `alerts.google.failing.age` measures the seconds since the first failure after which nothing was sent, as long as a message that failed still waits. Each message that goes through sets it to 0 (`t_wake.failing_since`), so a phone that fails alone does not count while others are reached at least once an hour. The alarm `phones-are-not-woken` rings above an hour.
 

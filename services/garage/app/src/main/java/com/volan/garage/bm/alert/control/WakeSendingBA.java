@@ -61,10 +61,11 @@ public class WakeSendingBA {
 
   @Scheduled(every = "5s", concurrentExecution = Scheduled.ConcurrentExecution.SKIP)
   public void sendWaiting() {
+    // Also without the settings: what waited when they were taken away says whose phone it is
+    changes.giveUpOld();
     if (settings.settings().isEmpty()) {
       return;
     }
-    changes.giveUpOld();
     boolean goesOn = true;
     while (goesOn) {
       final Optional<WakeBE> next = changes.takeNext();

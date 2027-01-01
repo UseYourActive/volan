@@ -11,6 +11,7 @@ flowchart LR
   garage --> flags[Feature flags]
   web & garage --> login[Sign-in]
   garage -. events .-> queue[[Events]]
+  garage -- look --> google[Messages of Google]
   garage & gateway & web --> observe[OpenObserve]
   android[Android app] -- where is the sign-in --> gateway
   android --> login
