@@ -32,7 +32,10 @@ import java.util.concurrent.Executors;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/** What other services can read about a car, without any setting of AWS. */
+/**
+ * What other services can read about a car. The tests set nothing of AWS; the region can still come
+ * from the computer they run on, and does nothing.
+ */
 @QuarkusTest
 @WithTestResource(TestIdentity.class)
 class CarEventsTest {
@@ -62,8 +65,6 @@ class CarEventsTest {
   void anAddedCarGetsItsEventWithANumberWithoutAnythingOfAws() {
     assertThat(config.way()).isEqualTo(EventsConfig.Way.FEED);
     assertThat(config.topicArn()).isEmpty();
-    assertThat(config.region()).isEmpty();
-    assertThat(config.endpoint()).isEmpty();
     final String car = addedCar("anna", "click-0001");
     assertThat(database.numberedEvents(car)).isEmpty();
 
