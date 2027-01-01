@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:42:23.505Z",
+  "at": "2027-01-01T00:43:19.072Z",
   "limit": null,
   "tickets": [
     {
@@ -260,13 +260,11 @@
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #461",
-      "also": [
-        "PR #461 is being changed"
-      ],
-      "state": "[\"running\",null,null,461,null,null,null,\"code-reviewer\",null]",
-      "since": "2027-01-01T00:42:23.505Z"
+      "kind": "pr",
+      "reason": "PR #461 is approved and waits to be merged; no ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,461,null,null,null,null,null]",
+      "since": "2027-01-01T00:43:19.072Z"
     },
     {
       "repo": "volan",
@@ -552,11 +550,13 @@
       "repo": "volan",
       "issue": 350,
       "title": "The service knows the parking zones of Sofia and Varna and the text of the message",
-      "kind": "next",
-      "reason": "next: backend-developer starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,453,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2027-01-01T00:42:23.505Z"
+      "kind": "running",
+      "reason": "running: backend-developer on PR #453",
+      "also": [
+        "PR #453 is being changed"
+      ],
+      "state": "[\"running\",null,null,453,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T00:43:19.072Z"
     },
     {
       "repo": "volan",
@@ -838,11 +838,13 @@
       "repo": "volan",
       "issue": 444,
       "title": "The speed of our pages is measured in every pull request of the client",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,459,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2027-01-01T00:42:23.505Z"
+      "kind": "running",
+      "reason": "running: platform-engineer on PR #459",
+      "also": [
+        "PR #459 is being changed"
+      ],
+      "state": "[\"running\",null,null,459,null,null,null,\"platform-engineer\",null]",
+      "since": "2027-01-01T00:43:19.072Z"
     },
     {
       "repo": "volan",
@@ -878,11 +880,11 @@
       "repo": "volan",
       "issue": 465,
       "title": "A later run of the builder also corrects the text of an open pull request",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T00:42:23.505Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2027-01-01T00:43:19.072Z"
     },
     {
       "repo": "volan",
