@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:26:41.658Z",
+  "at": "2027-01-01T00:27:34.161Z",
   "limit": null,
   "tickets": [
     {
@@ -260,11 +260,11 @@
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
-      "kind": "running",
-      "reason": "running: backend-developer",
+      "kind": "pr",
+      "reason": "PR #461 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T00:18:36.764Z"
+      "state": "[\"pr\",\"checks\",null,461,null,null,null,null,null]",
+      "since": "2027-01-01T00:27:34.161Z"
     },
     {
       "repo": "volan",
@@ -818,13 +818,11 @@
       "repo": "volan",
       "issue": 441,
       "title": "Trial: the backend developer works with the Quarkus agent server",
-      "kind": "running",
-      "reason": "running: examiner on PR #457",
-      "also": [
-        "PR #457 is being changed"
-      ],
-      "state": "[\"running\",null,null,457,null,null,null,\"examiner\",null]",
-      "since": "2027-01-01T00:22:27.396Z"
+      "kind": "next",
+      "reason": "next: platform-engineer starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,457,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2027-01-01T00:27:34.161Z"
     },
     {
       "repo": "volan",
