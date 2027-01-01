@@ -91,6 +91,7 @@ for (const language of ['English', 'Български'])
       '/app/cars/archived',
       '/app/cars/new',
       '/app/cars/one',
+      '/app/cars/one/costs',
       '/app/cars/one/edit',
       '/app/cars/one/expenses',
       '/app/cars/one/expenses/new',

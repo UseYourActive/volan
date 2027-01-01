@@ -34,5 +34,9 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | WEB-028 | The first page after signing in MUST show the papers of all cars, what ends soonest first, and MUST say in a word, not by colour alone, what has ended and what ends within 30 days | `deadlines`, `deadlines-page`, `frame` |
 | WEB-029 | A car MUST be named with the kinds of which it has no paper, and somebody without cars MUST read what to do first | `deadlines`, `deadlines-page` |
 | WEB-030 | The days left on the page of what ends next MUST be those of the service, and MUST be asked for again when the page is looked at on a new day | `deadlines-page` |
+| WEB-031 | What a car costs MUST be shown with the sum, the kinds, the months and the cost for each kilometre of the service, and the client MUST NOT add up anything for it | `costs-page` |
+| WEB-032 | Without two different readings of the kilometres the page MUST say what is missing for the cost for each kilometre, never with 0 | `costs`, `costs-page` |
+| WEB-033 | Every number the bars of the months show MUST stand in a table that a screen reader reads, and the bars of ten years MUST fit on a phone without moving sideways | `costs`, `costs-page` |
+| WEB-034 | The chosen time of the costs MUST be in the address, and a late answer for another time MUST NOT be shown | `costs`, `costs-page` |
 
 Before you add one, ask: can I imagine the test? If not, the sentence is not finished.

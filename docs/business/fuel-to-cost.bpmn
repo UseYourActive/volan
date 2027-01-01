@@ -41,7 +41,7 @@
 <bpmndi:BPMNShape id="t_b_di" bpmnElement="t_b" bioc:fill="#F7D9D0" bioc:stroke="#8F2409" color:background-color="#F7D9D0" color:border-color="#8F2409"><dc:Bounds x="693" y="111" width="104" height="68"/></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="v_b_di" bpmnElement="v_b" bioc:fill="#F7D9D0" bioc:stroke="#8F2409" color:background-color="#F7D9D0" color:border-color="#8F2409"><dc:Bounds x="993" y="441" width="104" height="68"/></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="w_b_di" bpmnElement="w_b" bioc:fill="#F7D9D0" bioc:stroke="#8F2409" color:background-color="#F7D9D0" color:border-color="#8F2409"><dc:Bounds x="1143" y="441" width="104" height="68"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="x_b_di" bpmnElement="x_b" bioc:fill="#FFFFFF" bioc:stroke="#111315" color:background-color="#FFFFFF" color:border-color="#111315"><dc:Bounds x="1293" y="441" width="104" height="68"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="x_b_di" bpmnElement="x_b" bioc:fill="#F7D9D0" bioc:stroke="#8F2409" color:background-color="#F7D9D0" color:border-color="#8F2409"><dc:Bounds x="1293" y="441" width="104" height="68"/></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="e_b_di" bpmnElement="e_b"><dc:Bounds x="1477" y="457" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1445" y="498" width="100" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
 <bpmndi:BPMNEdge id="F_s_q_b_di" bpmnElement="F_s_q_b"><di:waypoint x="313" y="145"/><di:waypoint x="420" y="145"/></bpmndi:BPMNEdge>
 <bpmndi:BPMNEdge id="F_q_t_b_di" bpmnElement="F_q_t_b"><di:waypoint x="470" y="145"/><di:waypoint x="693" y="145"/><bpmndi:BPMNLabel><dc:Bounds x="475" y="127" width="16" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>

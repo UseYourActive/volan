@@ -19,7 +19,7 @@ Entering, [looking over all cars](../use-cases/see-what-ends-next.md) and [renew
 
 ![With a receipt the driver takes a photo, the phone reads it and the driver confirms. Without one the driver types. Volan saves the fill, works out the consumption and the cost.](fuel-to-cost.svg)
 
-[Typing a fill](../use-cases/note-a-fill.md) and the consumption work today. The cost for each kilometre is in work. The way through the camera comes later, and the driver always confirms what the phone has read.
+[Typing a fill](../use-cases/note-a-fill.md), the consumption and [the cost for each kilometre](../use-cases/see-what-the-car-costs.md) work today. The way through the camera comes later, and the driver always confirms what the phone has read.
 
 [Open it large](https://github.com/UseYourActive/volan/blob/main/docs/business/fuel-to-cost.svg) · [the BPMN file](https://github.com/UseYourActive/volan/blob/main/docs/business/fuel-to-cost.bpmn)
 
