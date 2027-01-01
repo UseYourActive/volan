@@ -1,15 +1,21 @@
 package com.volan.garage.bm.paper.control;
 
 import static com.volan.garage.generated.db.tables.TPaper.T_PAPER;
+import static com.volan.garage.generated.db.tables.TPaperPayment.T_PAPER_PAYMENT;
 import static org.jooq.impl.DSL.any;
 import static org.jooq.impl.DSL.coalesce;
+import static org.jooq.impl.DSL.exists;
 import static org.jooq.impl.DSL.max;
 import static org.jooq.impl.DSL.min;
 import static org.jooq.impl.DSL.month;
+import static org.jooq.impl.DSL.partitionBy;
+import static org.jooq.impl.DSL.row;
+import static org.jooq.impl.DSL.rowNumber;
+import static org.jooq.impl.DSL.select;
+import static org.jooq.impl.DSL.selectOne;
 import static org.jooq.impl.DSL.sum;
 import static org.jooq.impl.DSL.year;
 
-import com.volan.garage.bm.paper.entity.CurrentPaperDO;
 import com.volan.garage.bm.paper.entity.InspectionDO;
 import com.volan.garage.bm.paper.entity.InspectionResult;
 import com.volan.garage.bm.paper.entity.InsuranceDO;
@@ -17,7 +23,9 @@ import com.volan.garage.bm.paper.entity.PaperBE;
 import com.volan.garage.bm.paper.entity.PaperCostDO;
 import com.volan.garage.bm.paper.entity.PaperDetailsDO;
 import com.volan.garage.bm.paper.entity.PaperKind;
+import com.volan.garage.bm.paper.entity.PaperPartsDO;
 import com.volan.garage.bm.paper.entity.PaperPlaceDO;
+import com.volan.garage.bm.paper.entity.PaymentDO;
 import com.volan.garage.bm.paper.entity.TaxDO;
 import com.volan.garage.bm.paper.entity.VignetteDO;
 import com.volan.garage.bm.paper.entity.VignetteSort;
@@ -36,7 +44,10 @@ import org.jooq.DSLContext;
 import org.jooq.Field;
 import org.jooq.Record;
 
-/** The queries on t_paper. Each one asks for the car or cars; whose that is, was checked before. */
+/**
+ * The queries on t_paper and the parts in t_paper_payment. Each one on t_paper asks for the car or
+ * cars; whose that is, was checked before.
+ */
 @ApplicationScoped
 public class PaperAccessBA {
 
@@ -58,58 +69,134 @@ public class PaperAccessBA {
         .set(T_PAPER.IDEMPOTENCY_KEY, idempotencyKey)
         .set(columns(details))
         .execute();
+    insertPayments(paperId, details);
+  }
+
+  private void insertPayments(final UUID paperId, final PaperDetailsDO details) {
+    if (details.payments().isEmpty()) {
+      return;
+    }
+    db.insertInto(
+            T_PAPER_PAYMENT, T_PAPER_PAYMENT.PAPER_ID, T_PAPER_PAYMENT.DUE_ON, T_PAPER_PAYMENT.PAID)
+        .valuesOfRows(
+            details.payments().stream()
+                .map(part -> row(paperId, part.dueOn(), part.paid()))
+                .toList())
+        .execute();
   }
 
   public Optional<PaperBE> findByKey(final UUID carId, final String idempotencyKey) {
-    return db.selectFrom(T_PAPER)
-        .where(T_PAPER.CAR_ID.eq(carId))
-        .and(T_PAPER.IDEMPOTENCY_KEY.eq(idempotencyKey))
-        .fetchOptional(PaperAccessBA::toPaper);
+    return fetch(T_PAPER.CAR_ID.eq(carId).and(T_PAPER.IDEMPOTENCY_KEY.eq(idempotencyKey))).stream()
+        .findFirst();
   }
 
   /**
    * @return empty when this car has no such paper
    */
   public Optional<PaperBE> find(final UUID paperId, final UUID carId) {
-    return db.selectFrom(T_PAPER).where(isOf(paperId, carId)).fetchOptional(PaperAccessBA::toPaper);
+    return fetch(isOf(paperId, carId)).stream().findFirst();
   }
 
   /**
-   * The one that ends last first. All of them in one query, because which one is current depends on
-   * the others; a car gets a few in a year.
+   * The one that ends last first. All of them at once, because which one is current depends on the
+   * others; a car gets a few in a year.
    */
   public List<PaperBE> findAll(final UUID carId) {
+    return fetch(T_PAPER.CAR_ID.eq(carId));
+  }
+
+  /** Two queries, however many papers there are: one for them and one for all their parts. */
+  private List<PaperBE> fetch(final Condition which) {
+    final Map<UUID, List<PaymentDO>> payments =
+        db.select(T_PAPER_PAYMENT.PAPER_ID, T_PAPER_PAYMENT.DUE_ON, T_PAPER_PAYMENT.PAID)
+            .from(T_PAPER_PAYMENT)
+            .join(T_PAPER)
+            .on(T_PAPER.PAPER_ID.eq(T_PAPER_PAYMENT.PAPER_ID))
+            .where(which)
+            .orderBy(T_PAPER_PAYMENT.DUE_ON)
+            .fetchGroups(T_PAPER_PAYMENT.PAPER_ID, PaperAccessBA::toPayment);
     return db.selectFrom(T_PAPER)
-        .where(T_PAPER.CAR_ID.eq(carId))
+        .where(which)
         .orderBy(T_PAPER.VALID_UNTIL.desc(), T_PAPER.POSITION.desc())
-        .fetch(PaperAccessBA::toPaper);
+        .fetch(row -> toPaper(row, payments.getOrDefault(row.get(T_PAPER.PAPER_ID), List.of())));
+  }
+
+  private static PaymentDO toPayment(final Record row) {
+    return new PaymentDO(row.get(T_PAPER_PAYMENT.DUE_ON), row.get(T_PAPER_PAYMENT.PAID));
   }
 
   /**
-   * Of each kind of each car the one that {@link PaperCurrentBA} calls current, found by the
-   * database, because over all cars and years the history is long.
+   * The papers that can have a deadline, with all their parts: of each kind of each car the one
+   * that {@link PaperCurrentBA} calls current, and every other one with a part that is not paid.
+   * The database finds them, because over all cars and years the history is long.
    */
-  public List<CurrentPaperDO> findCurrent(final List<UUID> carIds) {
-    return db.select(
-            T_PAPER.CAR_ID, T_PAPER.PAPER_ID, T_PAPER.KIND, T_PAPER.VALID_UNTIL, T_PAPER.POSITION)
-        .distinctOn(T_PAPER.CAR_ID, T_PAPER.KIND)
-        .from(T_PAPER)
-        .where(T_PAPER.CAR_ID.eq(any(carIds.toArray(UUID[]::new))))
-        .orderBy(T_PAPER.CAR_ID, T_PAPER.KIND, T_PAPER.VALID_UNTIL.desc(), T_PAPER.POSITION.desc())
-        .fetch(
-            row ->
-                new CurrentPaperDO(
-                    row.get(T_PAPER.CAR_ID),
-                    row.get(T_PAPER.PAPER_ID),
-                    PaperKind.valueOf(row.get(T_PAPER.KIND)),
-                    new PaperPlaceDO(row.get(T_PAPER.VALID_UNTIL), row.get(T_PAPER.POSITION))));
+  public List<PaperPartsDO> findWithDeadlines(final List<UUID> carIds) {
+    final Field<Boolean> current =
+        rowNumber()
+            .over(
+                partitionBy(T_PAPER.CAR_ID, T_PAPER.KIND)
+                    .orderBy(T_PAPER.VALID_UNTIL.desc(), T_PAPER.POSITION.desc()))
+            .eq(1)
+            .as("current_one");
+    final var papers =
+        select(
+                T_PAPER.CAR_ID,
+                T_PAPER.PAPER_ID,
+                T_PAPER.KIND,
+                T_PAPER.VALID_UNTIL,
+                T_PAPER.POSITION,
+                current)
+            .from(T_PAPER)
+            .where(T_PAPER.CAR_ID.eq(any(carIds.toArray(UUID[]::new))))
+            .asTable("papers");
+    final Field<UUID> paperId = papers.field(T_PAPER.PAPER_ID);
+    final var open = T_PAPER_PAYMENT.as("open");
+    return db
+        .select(papers.fields())
+        .select(T_PAPER_PAYMENT.DUE_ON, T_PAPER_PAYMENT.PAID)
+        .from(papers)
+        .leftJoin(T_PAPER_PAYMENT)
+        .on(T_PAPER_PAYMENT.PAPER_ID.eq(paperId))
+        .where(papers.field(current))
+        .or(exists(selectOne().from(open).where(open.PAPER_ID.eq(paperId)).andNot(open.PAID)))
+        .fetchGroups(paperId)
+        .values()
+        .stream()
+        .map(
+            rows -> {
+              final Record paper = rows.getFirst();
+              return new PaperPartsDO(
+                  paper.get(T_PAPER.CAR_ID),
+                  paper.get(T_PAPER.PAPER_ID),
+                  PaperKind.valueOf(paper.get(T_PAPER.KIND)),
+                  new PaperPlaceDO(paper.get(T_PAPER.VALID_UNTIL), paper.get(T_PAPER.POSITION)),
+                  paper.get(current),
+                  rows.stream()
+                      .filter(row -> row.get(T_PAPER_PAYMENT.DUE_ON) != null)
+                      .map(PaperAccessBA::toPayment)
+                      .toList());
+            })
+        .toList();
   }
 
   public void update(final UUID paperId, final UUID carId, final PaperDetailsDO details) {
     db.update(T_PAPER).set(columns(details)).where(isOf(paperId, carId)).execute();
+    db.deleteFrom(T_PAPER_PAYMENT).where(T_PAPER_PAYMENT.PAPER_ID.eq(paperId)).execute();
+    insertPayments(paperId, details);
+  }
+
+  /** That the paper belongs to the car and has this part, was checked before. */
+  public void updatePayment(final UUID paperId, final LocalDate dueOn, final boolean paid) {
+    db.update(T_PAPER_PAYMENT)
+        .set(T_PAPER_PAYMENT.PAID, paid)
+        .where(T_PAPER_PAYMENT.PAPER_ID.eq(paperId))
+        .and(T_PAPER_PAYMENT.DUE_ON.eq(dueOn))
+        .execute();
   }
 
   /**
+   * Its parts go with it.
+   *
    * @return false when this car has no such paper
    */
   public boolean delete(final UUID paperId, final UUID carId) {
@@ -179,7 +266,7 @@ public class PaperAccessBA {
     return said == null ? null : part.apply(said);
   }
 
-  private static PaperBE toPaper(final Record row) {
+  private static PaperBE toPaper(final Record row, final List<PaymentDO> payments) {
     final PaperKind kind = PaperKind.valueOf(row.get(T_PAPER.KIND));
     return new PaperBE(
         row.get(T_PAPER.PAPER_ID),
@@ -192,7 +279,8 @@ public class PaperAccessBA {
             row.get(T_PAPER.NOTE),
             // Without anything in it the details make it null.
             kind == PaperKind.INSURANCE
-                ? new InsuranceDO(row.get(T_PAPER.INSURER), row.get(T_PAPER.POLICY_NUMBER))
+                ? new InsuranceDO(
+                    row.get(T_PAPER.INSURER), row.get(T_PAPER.POLICY_NUMBER), payments)
                 : null,
             from(
                 row.get(T_PAPER.INSPECTION_RESULT),
@@ -204,6 +292,6 @@ public class PaperAccessBA {
             from(
                 row.get(T_PAPER.VIGNETTE_SORT),
                 sort -> new VignetteDO(VignetteSort.valueOf(sort), row.get(T_PAPER.STARTS_AT))),
-            from(row.get(T_PAPER.TAX_YEAR), TaxDO::new)));
+            from(row.get(T_PAPER.TAX_YEAR), year -> new TaxDO(year, payments))));
   }
 }

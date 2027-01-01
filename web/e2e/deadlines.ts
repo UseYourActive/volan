@@ -16,16 +16,27 @@ const paper = (of: typeof VAN, kind: Paper['kind'], validUntil: string, daysLeft
   paperId: crypto.randomUUID(),
   kind,
   validUntil,
+  dueOn: validUntil,
+  reason: 'END',
   daysLeft,
 });
+/** A part of it that is not paid. */
+const part = (of: Paper, dueOn: string, daysLeft: number): Paper => ({ ...of, dueOn, reason: 'PAYMENT', daysLeft });
 const LATER = [paper(VAN, 'INSURANCE', '2027-03-31', 90), paper(VAN, 'TAX', '2027-06-30', 181)];
 const SOON = [paper(FAMILY, 'VIGNETTE', '2027-01-12', 12), ...LATER];
 
+const INSURANCE = paper(VAN, 'INSURANCE', '2027-03-31', 90);
 /** What the service says on 31 December 2026, by what is most urgent. */
 export const PAPERS = {
   ended: [paper(FAMILY, 'INSPECTION', '2026-12-28', -3), ...SOON],
   soon: SOON,
   later: LATER,
+  /** One of last year's tax was missed, one of the insurance is due soon; the insurance itself ends later. */
+  parts: [
+    part(paper(FAMILY, 'TAX', '2026-12-31', 0), '2026-10-31', -61),
+    part(INSURANCE, '2027-01-10', 10),
+    INSURANCE,
+  ],
   none: [],
 } satisfies Record<string, Paper[]>;
 

@@ -59,7 +59,7 @@ public class PaperBF {
   /** What ends next over all cars in use of a person, and what these have no paper of. */
   public DeadlinesDO deadlines(final String ownerId) {
     final List<CarBE> inUse = cars.listInUse(ownerId);
-    return deadlines.of(inUse, access.findCurrent(inUse.stream().map(CarBE::id).toList()));
+    return deadlines.of(inUse, access.findWithDeadlines(inUse.stream().map(CarBE::id).toList()));
   }
 
   public MarkedPaperDO add(final PaperRequestDO request) {
@@ -69,6 +69,15 @@ public class PaperBF {
   public MarkedPaperDO change(
       final UUID paperId, final UUID carId, final String ownerId, final PaperDetailsDO details) {
     return changes.change(paperId, carId, ownerId, details);
+  }
+
+  public MarkedPaperDO changePayment(
+      final UUID paperId,
+      final UUID carId,
+      final String ownerId,
+      final LocalDate dueOn,
+      final boolean paid) {
+    return changes.changePayment(paperId, carId, ownerId, dueOn, paid);
   }
 
   public void delete(final UUID paperId, final UUID carId, final String ownerId) {

@@ -15,6 +15,7 @@ import com.volan.garage.bm.paper.entity.VignetteDO;
 import com.volan.garage.bm.paper.entity.VignetteSort;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
@@ -76,10 +77,10 @@ class PaperKindBATest {
         DAY,
         null,
         null,
-        said == PaperKind.INSURANCE ? new InsuranceDO(null, null) : null,
+        said == PaperKind.INSURANCE ? new InsuranceDO(null, null, List.of()) : null,
         said == PaperKind.INSPECTION ? new InspectionDO(InspectionResult.PASSED, null, null) : null,
         said == PaperKind.VIGNETTE ? new VignetteDO(VignetteSort.DAY, null) : null,
-        said == PaperKind.TAX ? new TaxDO(2026) : null);
+        said == PaperKind.TAX ? new TaxDO(2026, List.of()) : null);
   }
 
   private static PaperDetailsDO vignette(final VignetteDO vignette) {

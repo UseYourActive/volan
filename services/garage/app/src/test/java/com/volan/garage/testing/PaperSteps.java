@@ -5,6 +5,7 @@ import static com.volan.garage.testing.CarSteps.CARS;
 import io.restassured.http.ContentType;
 import io.restassured.response.ValidatableResponse;
 import io.restassured.specification.RequestSpecification;
+import java.util.List;
 import java.util.Map;
 
 /** What people do with the papers of their cars in the tests, in their words. */
@@ -20,6 +21,27 @@ public final class PaperSteps {
   public static Map<String, Object> paper(
       final String kind, final String from, final String until) {
     return Map.of("kind", kind, "validFrom", from, "validUntil", until);
+  }
+
+  /** One part, as the contract writes it. */
+  public static Map<String, Object> part(final String dueOn, final boolean paid) {
+    return Map.of("dueOn", dueOn, "paid", paid);
+  }
+
+  @SafeVarargs
+  public static Map<String, Object> insuranceInParts(final Map<String, Object>... parts) {
+    return FillSteps.but(
+        paper("INSURANCE", "2026-04-01", "2027-03-31"),
+        "insurance",
+        Map.of("payments", List.of(parts)));
+  }
+
+  @SafeVarargs
+  public static Map<String, Object> taxInParts(final int year, final Map<String, Object>... parts) {
+    return FillSteps.but(
+        paper("TAX", year + "-01-01", year + "-12-31"),
+        "tax",
+        Map.of("year", year, "payments", List.of(parts)));
   }
 
   /** Everything that only this kind has, by the name of its object in the contract. */
@@ -58,6 +80,18 @@ public final class PaperSteps {
     return who.contentType(ContentType.JSON)
         .body(paper)
         .put(papersOf(carId) + "/" + paperId)
+        .then();
+  }
+
+  public static ValidatableResponse markPart(
+      final RequestSpecification who,
+      final Object carId,
+      final Object paperId,
+      final String dueOn,
+      final boolean paid) {
+    return who.contentType(ContentType.JSON)
+        .body(Map.of("paid", paid))
+        .put(papersOf(carId) + "/" + paperId + "/payments/" + dueOn)
         .then();
   }
 

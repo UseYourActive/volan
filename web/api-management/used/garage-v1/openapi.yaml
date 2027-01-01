@@ -380,6 +380,50 @@ paths:
         '404': { $ref: '#/components/responses/NoPaper' }
         '409': { $ref: '#/components/responses/ArchivedCar' }
         '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/cars/{carId}/papers/{paperId}/payments/{dueOn}:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+      - name: paperId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+      - name: dueOn
+        in: path
+        required: true
+        description: The day on which the part is due
+        schema: { type: string, format: date }
+        example: '2026-10-01'
+    put:
+      tags: [Papers]
+      operationId: changePayment
+      summary: Say whether one part of an insurance or a tax is paid
+      description: Everything else of the paper stays as it is. It is safe to repeat.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PaymentState' }
+      responses:
+        '200':
+          description: The paper as it is now, also when nothing differed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Paper' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404':
+          description: >-
+            CAR_NOT_FOUND or PAPER_NOT_FOUND when there is no such car or no such paper of this car, or it belongs to
+            somebody else; the answer does not tell which. PAYMENT_NOT_FOUND when no part of the paper is due on this day
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '409': { $ref: '#/components/responses/ArchivedCar' }
+        '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/cars/{carId}/paper-proposal:
     parameters:
       - name: carId
@@ -442,11 +486,13 @@ paths:
       operationId: listDeadlines
       summary: What ends next, over all cars in use of the caller
       description: >-
-        The current papers of all cars, the one that ends soonest first, so those that have ended are on top. For each
-        car also the kinds of which it has no paper. Archived cars and papers that are history are not in it.
+        The days on which a current paper ends or a part has to be paid, the soonest first, so those that have passed are
+        on top. A part that is not paid is in it also when its paper is history. A tax with payments is in it only with
+        those that are not paid, so not at all when all are. For each car also the kinds of which it has no paper.
+        Archived cars are not in it.
       responses:
         '200':
-          description: The papers and the cars; without any the lists are empty
+          description: The deadlines and the cars; without any the lists are empty
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Deadlines' }
@@ -764,7 +810,8 @@ components:
       description: >-
         PAPER_ENDS_BEFORE_IT_BEGINS when validUntil is before validFrom; the same day is accepted.
         FAILED_INSPECTION_ENDS_THE_SAME_DAY when an inspection with the result FAILED has another validUntil than
-        validFrom. PAPER_KIND_IS_FIXED when a change names another kind than the paper has; a wrong paper is deleted
+        validFrom. PAYMENT_OUTSIDE_THE_PAPER when a part is due before validFrom or after validUntil.
+        PAPER_KIND_IS_FIXED when a change names another kind than the paper has; a wrong paper is deleted
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
@@ -949,6 +996,18 @@ components:
       type: string
       description: INSURANCE is the one the law asks for, INSPECTION the technical one
       enum: [INSURANCE, INSPECTION, VIGNETTE, TAX]
+    Payment:
+      type: object
+      description: A part of the price that is paid on its own day. How much it is, is not kept
+      required: [dueOn, paid]
+      properties:
+        dueOn: { type: string, format: date, description: 'The last day to pay it, from validFrom to validUntil', example: '2026-10-01' }
+        paid: { type: boolean }
+    PaymentState:
+      type: object
+      required: [paid]
+      properties:
+        paid: { type: boolean, description: 'true when it was paid, false takes that back' }
     InsuranceDetails:
       type: object
       description: Only for the kind INSURANCE. Without anything in it, it is absent in the answer
@@ -965,6 +1024,13 @@ components:
           maxLength: 40
           pattern: '^[^\x00-\x1F\x7F]*$'
           example: EXAMPLE-0001
+        payments:
+          type: array
+          description: >-
+            The parts it is paid in, sorted by their day, each day only once; otherwise refused with 400. Without any it
+            is absent in the answer
+          maxItems: 4
+          items: { $ref: '#/components/schemas/Payment' }
     InspectionResult:
       type: string
       description: >-
@@ -1011,6 +1077,13 @@ components:
       required: [year]
       properties:
         year: { type: integer, format: int32, description: The year it is for, minimum: 1900, maximum: 9999, example: 2026 }
+        payments:
+          type: array
+          description: >-
+            The parts it is paid in, sorted by their day, each day only once; otherwise refused with 400. Without any it
+            is absent in the answer
+          maxItems: 2
+          items: { $ref: '#/components/schemas/Payment' }
     PaperDetails:
       type: object
       description: >-
@@ -1086,7 +1159,9 @@ components:
       properties:
         papers:
           type: array
-          description: The one that ends soonest first, on the same day the one added first. With more than 100 only the first 100
+          description: >-
+            One entry for each deadline, so a paper can be there more than once. The soonest first; on the same day the
+            paper added first, and of one paper the part before the end. With more than 100 only the first 100
           maxItems: 100
           items: { $ref: '#/components/schemas/Deadline' }
         cars:
@@ -1095,18 +1170,24 @@ components:
           items: { $ref: '#/components/schemas/CarWithMissingPapers' }
     Deadline:
       type: object
-      required: [carId, carName, paperId, kind, validUntil, daysLeft]
+      required: [carId, carName, paperId, kind, validUntil, dueOn, reason, daysLeft]
       properties:
         carId: { type: string, format: uuid }
         carName: { type: string, example: Family car }
         paperId: { type: string, format: uuid }
         kind: { $ref: '#/components/schemas/PaperKind' }
         validUntil: { type: string, format: date, description: 'The last day it is good, for TAX the last day to pay', example: '2027-03-31' }
+        dueOn: { type: string, format: date, description: 'The day that counts: validUntil for END, that of the part for PAYMENT', example: '2027-03-31' }
+        reason: { $ref: '#/components/schemas/DeadlineReason' }
         daysLeft:
           type: integer
           format: int32
-          description: From today, by the calendar in Bulgaria, to validUntil. 0 on the last day, negative after it
+          description: From today, by the calendar in Bulgaria, to dueOn. 0 on that day, negative after it
           example: 90
+    DeadlineReason:
+      type: string
+      description: END when the paper ends, for TAX the last day to pay it. PAYMENT when a part is due that is not paid
+      enum: [PAYMENT, END]
     CarWithMissingPapers:
       type: object
       required: [carId, name, missing]

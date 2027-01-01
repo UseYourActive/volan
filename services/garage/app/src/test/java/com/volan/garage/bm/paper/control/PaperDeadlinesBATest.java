@@ -4,12 +4,15 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.volan.garage.bm.car.entity.CarBE;
 import com.volan.garage.bm.car.entity.CarDetailsDO;
-import com.volan.garage.bm.paper.entity.CurrentPaperDO;
 import com.volan.garage.bm.paper.entity.DeadlineDO;
+import com.volan.garage.bm.paper.entity.DeadlineReason;
 import com.volan.garage.bm.paper.entity.DeadlinesDO;
 import com.volan.garage.bm.paper.entity.MissingPapersDO;
+import com.volan.garage.bm.paper.entity.PaperDeadlineDO;
 import com.volan.garage.bm.paper.entity.PaperKind;
+import com.volan.garage.bm.paper.entity.PaperPartsDO;
 import com.volan.garage.bm.paper.entity.PaperPlaceDO;
+import com.volan.garage.bm.paper.entity.PaymentDO;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -21,6 +24,7 @@ import java.util.stream.LongStream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.EnumSource;
 
 class PaperDeadlinesBATest {
 
@@ -36,14 +40,102 @@ class PaperDeadlinesBATest {
         null);
   }
 
-  private static CurrentPaperDO paper(
+  private static PaperPartsDO paper(
       final CarBE car, final PaperKind kind, final String until, final long position) {
-    return new CurrentPaperDO(
-        car.id(), UUID.randomUUID(), kind, new PaperPlaceDO(LocalDate.parse(until), position));
+    return new PaperPartsDO(
+        car.id(),
+        UUID.randomUUID(),
+        kind,
+        new PaperPlaceDO(LocalDate.parse(until), position),
+        true,
+        List.of());
+  }
+
+  private static final LocalDate LAST_DAY = LocalDate.of(2027, 3, 31);
+  private static final PaymentDO PAID = new PaymentDO(LocalDate.of(2026, 4, 1), true);
+  private static final PaymentDO OPEN = new PaymentDO(LocalDate.of(2026, 10, 1), false);
+  private static final PaymentDO OPEN_LATER = new PaymentDO(LocalDate.of(2027, 1, 1), false);
+  private static final PaperDeadlineDO END = new PaperDeadlineDO(LAST_DAY, DeadlineReason.END);
+
+  private static List<PaperDeadlineDO> deadlinesOf(
+      final PaperKind kind, final boolean current, final PaymentDO... payments) {
+    return PaperDeadlinesBA.ofPaper(
+        new PaperPartsDO(
+            CAR.id(),
+            UUID.randomUUID(),
+            kind,
+            new PaperPlaceDO(LAST_DAY, 1),
+            current,
+            List.of(payments)));
+  }
+
+  private static PaperDeadlineDO due(final PaymentDO payment) {
+    return new PaperDeadlineDO(payment.dueOn(), DeadlineReason.PAYMENT);
+  }
+
+  @ParameterizedTest
+  @EnumSource
+  void withoutPartsOnlyTheEndOfACurrentPaperCounts(final PaperKind kind) {
+    assertThat(deadlinesOf(kind, true)).containsExactly(END);
+    assertThat(deadlinesOf(kind, false)).isEmpty();
+  }
+
+  @Test
+  void anInsuranceHasItsEndAndEachPartThatIsNotPaid() {
+    assertThat(deadlinesOf(PaperKind.INSURANCE, true, PAID, OPEN, OPEN_LATER))
+        .containsExactlyInAnyOrder(due(OPEN), due(OPEN_LATER), END);
+    assertThat(deadlinesOf(PaperKind.INSURANCE, true, PAID)).containsExactly(END);
+  }
+
+  @Test
+  void aTaxWithPartsHasOnlyThoseThatAreNotPaid() {
+    assertThat(deadlinesOf(PaperKind.TAX, true, OPEN, OPEN_LATER))
+        .containsExactlyInAnyOrder(due(OPEN), due(OPEN_LATER));
+    assertThat(deadlinesOf(PaperKind.TAX, true, PAID, OPEN)).containsExactly(due(OPEN));
+    assertThat(deadlinesOf(PaperKind.TAX, true, PAID)).isEmpty();
+  }
+
+  @ParameterizedTest
+  @EnumSource(names = {"INSURANCE", "TAX"})
+  void aPartThatIsNotPaidCountsAlsoWhenThePaperIsHistory(final PaperKind kind) {
+    assertThat(deadlinesOf(kind, false, PAID, OPEN)).containsExactly(due(OPEN));
+    assertThat(deadlinesOf(kind, false, PAID)).isEmpty();
+  }
+
+  @Test
+  void onTheSameDayAPartComesBeforeTheEndOfItsPaper() {
+    final PaperPartsDO paper =
+        new PaperPartsDO(
+            CAR.id(),
+            UUID.randomUUID(),
+            PaperKind.INSURANCE,
+            new PaperPlaceDO(LAST_DAY, 1),
+            true,
+            List.of(new PaymentDO(LAST_DAY, false)));
+
+    assertThat(at(NOON, List.of(CAR), List.of(paper)).papers())
+        .extracting(found -> found.deadline().reason())
+        .containsExactly(DeadlineReason.PAYMENT, DeadlineReason.END);
+  }
+
+  @Test
+  void aTaxWhosePartsAreAllPaidIsNotMissing() {
+    final PaperPartsDO paper =
+        new PaperPartsDO(
+            CAR.id(),
+            UUID.randomUUID(),
+            PaperKind.TAX,
+            new PaperPlaceDO(LAST_DAY, 1),
+            true,
+            List.of(PAID));
+
+    final DeadlinesDO found = at(NOON, List.of(CAR), List.of(paper));
+    assertThat(found.papers()).isEmpty();
+    assertThat(found.cars().getFirst().missing()).doesNotContain(PaperKind.TAX);
   }
 
   private static DeadlinesDO at(
-      final Instant now, final List<CarBE> cars, final List<CurrentPaperDO> papers) {
+      final Instant now, final List<CarBE> cars, final List<PaperPartsDO> papers) {
     return new PaperDeadlinesBA(Clock.fixed(now, ZoneOffset.UTC), () -> ZoneId.of("Europe/Sofia"))
         .of(cars, papers);
   }
@@ -78,9 +170,9 @@ class PaperDeadlinesBATest {
 
   @Test
   void onTheSameDayTheOneAddedFirstIsFirst() {
-    final CurrentPaperDO later = paper(CAR, PaperKind.TAX, "2027-01-02", 1);
-    final CurrentPaperDO second = paper(CAR, PaperKind.VIGNETTE, "2027-01-01", 3);
-    final CurrentPaperDO first = paper(CAR, PaperKind.INSURANCE, "2027-01-01", 2);
+    final PaperPartsDO later = paper(CAR, PaperKind.TAX, "2027-01-02", 1);
+    final PaperPartsDO second = paper(CAR, PaperKind.VIGNETTE, "2027-01-01", 3);
+    final PaperPartsDO first = paper(CAR, PaperKind.INSURANCE, "2027-01-01", 2);
 
     assertThat(at(NOON, List.of(CAR), List.of(later, second, first)).papers())
         .extracting(DeadlineDO::paperId)
@@ -90,7 +182,7 @@ class PaperDeadlinesBATest {
   @Test
   void aHundredPapersAreTheMostAndTheyAreThoseThatEndSoonest() {
     final List<CarBE> cars = LongStream.rangeClosed(1, 101).mapToObj(i -> car("Car " + i)).toList();
-    final List<CurrentPaperDO> papers =
+    final List<PaperPartsDO> papers =
         LongStream.rangeClosed(1, 101)
             .mapToObj(
                 i ->
@@ -114,7 +206,7 @@ class PaperDeadlinesBATest {
   void eachCarNamesTheKindsWithoutAnyPaper() {
     final CarBE complete = car("Complete");
     final CarBE empty = car("Empty");
-    final List<CurrentPaperDO> papers =
+    final List<PaperPartsDO> papers =
         List.of(
             paper(complete, PaperKind.TAX, "2027-01-01", 1),
             paper(complete, PaperKind.VIGNETTE, "2027-01-01", 2),

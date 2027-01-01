@@ -25,7 +25,8 @@ public class Database {
   }
 
   public void clean() {
-    db.execute("TRUNCATE t_outbox, t_inbox, t_car, t_fill, t_paper, t_expense, t_phone");
+    db.execute(
+        "TRUNCATE t_outbox, t_inbox, t_car, t_fill, t_paper, t_paper_payment, t_expense, t_phone");
   }
 
   public int count(final String table) {
@@ -55,6 +56,11 @@ public class Database {
   /** Every column of every paper, to see that nothing changed. */
   public List<Map<String, Object>> papers() {
     return db.fetch("SELECT * FROM t_paper ORDER BY position").intoMaps();
+  }
+
+  /** Every part of every paper, to see that nothing changed. */
+  public List<Map<String, Object>> payments() {
+    return db.fetch("SELECT * FROM t_paper_payment ORDER BY paper_id, due_on").intoMaps();
   }
 
   /** A paper as the service wrote it before each kind had details of its own. */

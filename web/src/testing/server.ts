@@ -25,12 +25,15 @@ export const paper = (changes: Partial<Paper> = {}): Paper => ({
   ...changes,
 });
 
+/** The end of a paper, when the changes say nothing else. */
 export const deadline = (changes: Partial<Deadline> = {}): Deadline => ({
   carId: car().carId,
   carName: 'Family car',
   paperId: paper().paperId,
   kind: 'INSURANCE',
   validUntil: '2027-03-31',
+  dueOn: changes.validUntil ?? '2027-03-31',
+  reason: 'END',
   daysLeft: 90,
   ...changes,
 });

@@ -9,8 +9,10 @@ import com.volan.garage.bm.paper.entity.PaperBE;
 import com.volan.garage.bm.paper.entity.PaperDetailsDO;
 import com.volan.garage.bm.paper.entity.PaperErrorCode;
 import com.volan.garage.bm.paper.entity.PaperRequestDO;
+import com.volan.garage.bm.paper.entity.PaymentDO;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
+import java.time.LocalDate;
 import java.util.Optional;
 import java.util.UUID;
 import org.jboss.logging.Logger;
@@ -31,18 +33,21 @@ public class PaperChangesBA {
   private final PaperReadingBA reading;
   private final PaperKindBA kinds;
   private final PaperDaysBA days;
+  private final PaperPaymentsBA payments;
 
   public PaperChangesBA(
       final CarBF cars,
       final PaperAccessBA access,
       final PaperReadingBA reading,
       final PaperKindBA kinds,
-      final PaperDaysBA days) {
+      final PaperDaysBA days,
+      final PaperPaymentsBA payments) {
     this.cars = cars;
     this.access = access;
     this.reading = reading;
     this.kinds = kinds;
     this.days = days;
+    this.payments = payments;
   }
 
   /** A repeated click gets the first paper. */
@@ -81,6 +86,30 @@ public class PaperChangesBA {
     return reading.get(paperId, carId);
   }
 
+  /** Writes nothing when the part is already as wanted. */
+  public MarkedPaperDO changePayment(
+      final UUID paperId,
+      final UUID carId,
+      final String ownerId,
+      final LocalDate dueOn,
+      final boolean paid) {
+    cars.getForChange(carId, ownerId);
+    final PaperBE paper = access.find(paperId, carId).orElseThrow(() -> notFound(paperId));
+    final PaymentDO payment =
+        paper.details().payments().stream()
+            .filter(part -> part.dueOn().equals(dueOn))
+            .findFirst()
+            .orElseThrow(
+                () ->
+                    new NotFoundException(
+                        PaperErrorCode.PAYMENT_NOT_FOUND, "No part is due on " + dueOn));
+    if (payment.paid() != paid) {
+      access.updatePayment(paperId, dueOn, paid);
+      LOG.infof("A part of paper %s of car %s was changed", paperId, carId);
+    }
+    return reading.get(paperId, carId);
+  }
+
   public void delete(final UUID paperId, final UUID carId, final String ownerId) {
     cars.getForChange(carId, ownerId);
     if (!access.delete(paperId, carId)) {
@@ -92,6 +121,7 @@ public class PaperChangesBA {
   private void check(final PaperDetailsDO details) {
     kinds.check(details);
     days.check(details);
+    payments.check(details);
   }
 
   /** The same for a paper of another car: that it exists is not said. */

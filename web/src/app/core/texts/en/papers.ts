@@ -69,5 +69,7 @@ export const codes = {
   PAPER_ENDS_BEFORE_IT_BEGINS: 'The last day is before the first day. Choose a later last day.',
   FAILED_INSPECTION_ENDS_THE_SAME_DAY:
     'A failed inspection ends on the day it was done. Choose the same day as the last day.',
+  PAYMENT_NOT_FOUND: 'No part is due on this day.',
+  PAYMENT_OUTSIDE_THE_PAPER: 'A part is due before the first day or after the last day. Choose a day between them.',
   PAPER_KIND_IS_FIXED: 'The kind of a paper cannot be changed. Delete the paper and add a new one.',
 };
