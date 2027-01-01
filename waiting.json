@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T03:05:06.379Z",
+  "at": "2027-01-01T03:06:31.988Z",
   "limit": null,
   "tickets": [
     {
@@ -26,11 +26,13 @@
       "repo": "volan",
       "issue": 53,
       "title": "Page: what the car costs",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,485,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T03:05:06.379Z"
+      "kind": "running",
+      "reason": "running: designer on PR #485",
+      "also": [
+        "PR #485 is being changed"
+      ],
+      "state": "[\"running\",null,null,485,null,null,null,\"designer\",null]",
+      "since": "2027-01-01T03:06:31.988Z"
     },
     {
       "repo": "volan",
@@ -228,11 +230,11 @@
       "repo": "volan",
       "issue": 286,
       "title": "The service saves only makes and models of the list",
-      "kind": "pr",
-      "reason": "PR #487 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,487,null,null,null,null,null]",
-      "since": "2027-01-01T03:00:14.413Z"
+      "state": "[\"next\",null,null,487,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T03:06:31.988Z"
     },
     {
       "repo": "volan",
@@ -500,11 +502,11 @@
       "repo": "volan",
       "issue": 350,
       "title": "The service knows the parking zones of Sofia and Varna and the text of the message",
-      "kind": "pr",
-      "reason": "PR #453 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,453,null,null,null,null,null]",
-      "since": "2027-01-01T02:58:30.463Z"
+      "state": "[\"next\",null,null,453,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T03:06:31.988Z"
     },
     {
       "repo": "volan",
