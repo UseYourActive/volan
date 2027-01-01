@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:44:38.287Z",
+  "at": "2027-01-01T10:45:19.109Z",
   "limit": null,
   "tickets": [
     {
@@ -27,12 +27,12 @@
       "issue": 72,
       "title": "Add, change and archive a car in the app",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #553",
+      "reason": "running: examiner on PR #553",
       "also": [
         "PR #553 is being changed"
       ],
-      "state": "[\"running\",null,null,553,null,null,null,\"security-reviewer\",null]",
-      "since": "2027-01-01T10:40:02.405Z"
+      "state": "[\"running\",null,null,553,null,null,null,\"examiner\",null]",
+      "since": "2027-01-01T10:45:19.109Z"
     },
     {
       "repo": "volan",
@@ -181,10 +181,10 @@
       "issue": 108,
       "title": "A calendar file with the deadlines of a car, in the service",
       "kind": "waits-for",
-      "reason": "waits for ticket #47",
+      "reason": "waits for ticket #47, #567",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[47],null,null,null]",
-      "since": "2026-12-31T01:35:03.214Z"
+      "state": "[\"waits-for\",null,null,null,null,[47,567],null,null,null]",
+      "since": "2027-01-01T10:45:19.109Z"
     },
     {
       "repo": "volan",
@@ -659,16 +659,6 @@
       "also": [],
       "state": "[\"pr\",\"approved\",null,552,null,null,null,null,null]",
       "since": "2027-01-01T10:36:36.636Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 555,
-      "title": "Everybody chooses when a paper reminds, also on a day of their own",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2027-01-01T10:40:02.405Z"
     },
     {
       "repo": "volan",
