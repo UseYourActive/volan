@@ -146,7 +146,7 @@ flowchart LR
   Update -- both changed them --> Join{Can be joined} -- yes --> PR
   Join -- no --> Ticket[Ticket for a builder]
   PR -- red --> Ticket
-  Lesson[New lesson, or a better shared file] --> Keeper{Blueprint keeper}
+  Lesson[New lesson, a better shared file, or a new tool, check or playbook] --> Keeper{Blueprint keeper}
   Keeper -- helps others --> Back[Pull request in the blueprint] -- reviewed, green --> Release
   Keeper -- only ours --> Stays[Stays here]
 ```

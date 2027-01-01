@@ -1,7 +1,7 @@
 // The sync with the blueprint (docs/agents.md, "In step with the blueprint"), once a day from the pulse.
 //   blueprint -> project   a newer release becomes a pull request in each repository, merged when its checks are green.
 //                          What cannot be joined, and improvements of code that is the project's, become a ticket.
-//   project -> blueprint   lessons and changes to files of the blueprint, merged here, go to the role blueprint-keeper once.
+//   project -> blueprint   lessons, changes to files of the blueprint and new tools, checks and playbooks, merged here, go to the role blueprint-keeper once.
 // Which files change, and how, is decided by tools/update.mjs of the blueprint; here is only what concerns GitHub.
 // Usage: GH_TOKEN=... BLUEPRINT_TOKEN=... GITHUB_REPOSITORY=owner/devtools node tools/orchestrator/blueprint.mjs [--dry-run]
 import { execFileSync } from 'node:child_process';
@@ -35,9 +35,20 @@ export const fresh = (news, judged = {}) => news.filter((n) => judged[keyOf(n)] 
 export const judgedNow = (record) => (record?.waiting?.length
   ? { ...record, judged: { ...record.judged, ...Object.fromEntries(record.waiting.map((n) => [keyOf(n), n.hash])) }, waiting: [] } : record);
 
+/** What one run of the keeper can judge with care, in characters; the rest comes with the next run. */
+export const PORTION = 120_000;
+/** Lessons and changes first, then the new files. A piece that is too large alone still gets a run of its own. */
+export function portion(waiting, room = PORTION) {
+  const sorted = [...waiting.filter((n) => !n.added), ...waiting.filter((n) => n.added)];
+  let left = room;
+  const fits = sorted.filter((n) => { const size = n.diff?.length ?? 0; if (size > left) return false; left -= size; return true; });
+  return fits.length ? fits : sorted.slice(0, 1);
+}
+
 /** What waits, as the keeper reads it. */
 export const newsText = (waiting) => ['# News of the project', ...waiting.map((n) => `## ${n.repo}: ${n.path}\n\n${n.lesson ? 'A lesson of the project.'
-  : `A file of the blueprint, changed by the project.${n.source ? ` In the blueprint it is \`${n.source}\`.` : ''}`}\n\n${fenced(n.diff, n.lesson ? 'markdown' : 'diff')}`)].join('\n\n');
+  : n.added ? 'A new file of the project, which the blueprint does not have.'
+  : `A file of the blueprint, changed by the project.${n.source ? ` In the blueprint it is \`${n.source}\`.` : ''}`}\n\n${fenced(n.diff, n.lesson ? 'markdown' : n.added ? n.path.split('.').at(-1) : 'diff')}`)].join('\n\n');
 
 function fenced(text, language) {
   const longest = Math.max(2, ...[...text.matchAll(/`{3,}/g)].map((m) => m[0].length));
@@ -171,9 +182,10 @@ async function updateOne({ name, blueprint, folder }) {
 /** Hands what is new to the keeper, one run at a time, and only while the plan has capacity. */
 async function sendBack(news) {
   const stored = (await readFile(NEWS_PATH))?.record ?? {};
-  const waiting = fresh(news, stored.judged);
-  if (!waiting.length) return console.log('Nothing new for the blueprint');
-  console.log(`New for the blueprint:\n${waiting.map((n) => `  ${keyOf(n)}`).join('\n')}`);
+  const unjudged = fresh(news, stored.judged);
+  if (!unjudged.length) return console.log('Nothing new for the blueprint');
+  const waiting = portion(unjudged);
+  console.log(`New for the blueprint, ${waiting.length} of ${unjudged.length} now:\n${waiting.map((n) => `  ${keyOf(n)}`).join('\n')}`);
   const runs = (await api('/{home}/actions/workflows/agent.yml/runs?per_page=100')).workflow_runs;
   if (runs.some((r) => r.status !== 'completed' && parseRun(r.display_title).role === KEEPER)) return console.log('The keeper is at work');
   const pulls = await inRepo(BLUEPRINT.name, () => all('/{repo}/pulls?state=open'));
