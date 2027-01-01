@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T07:07:23.675Z",
+  "at": "2027-01-01T07:09:04.119Z",
   "limit": null,
   "tickets": [
     {
@@ -106,11 +106,11 @@
       "repo": "volan",
       "issue": 81,
       "title": "The service wakes phones through Google",
-      "kind": "pr",
-      "reason": "PR #532 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,532,null,null,null,null,null]",
-      "since": "2027-01-01T07:02:02.192Z"
+      "state": "[\"next\",null,null,532,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T07:09:04.119Z"
     },
     {
       "repo": "volan",
