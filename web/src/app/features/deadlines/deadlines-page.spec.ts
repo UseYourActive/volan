@@ -163,6 +163,41 @@ describe('DeadlinesPage', () => {
     }
   });
 
+  it('an insurance with an open part is there twice, and the part says that a payment is due', async () => {
+    const part = deadline({ reason: 'PAYMENT', dueOn: '2027-01-10', daysLeft: 10 });
+    server(reply([part, deadline(), deadline({ paperId: id(1), kind: 'TAX' })]));
+    const { rows, said } = await show();
+    expect(rows('Paper').slice(0, 2)).toEqual([
+      ['Insurance, Family car', 'Payment due Soon, in 10 days 10 January 2027'],
+      ['Insurance, Family car', 'In 90 days 31 March 2027'],
+    ]);
+    expect(said()).toContain('10 days until a payment for the insurance is due Family car · 10 January 2027');
+    expect(said(), 'papers and not rows').toContain('2 papers');
+  });
+
+  it.each([
+    ['en', -61, 'Payment due Overdue for 61 days', '61 days since a payment for the tax was due'],
+    ['en', -1, 'Payment due Overdue since yesterday', '1 day since a payment for the tax was due'],
+    ['en', 0, 'Payment due Soon, today', 'Today a payment for the tax is due'],
+    ['en', 31, 'Payment due In 31 days', '31 days until a payment for the tax is due'],
+    ['bg', -61, 'Дължима вноска Просрочена от 61 дни', '61 дни откакто изтече срокът за вноска от данъка'],
+    ['bg', -1, 'Дължима вноска Просрочена от вчера', '1 ден откакто изтече срокът за вноска от данъка'],
+    ['bg', 0, 'Дължима вноска Скоро, днес', 'Днес е срокът за вноска от данъка'],
+    ['bg', 31, 'Дължима вноска След 31 дни', '31 дни до срока за вноска от данъка'],
+  ])('%s: a part of a tax, %i days left', async (language, daysLeft, words, large) => {
+    server(reply([deadline({ kind: 'TAX', reason: 'PAYMENT', daysLeft })]));
+    const { rows, said } = await show({ language });
+    expect(rows(language === 'en' ? 'Paper' : 'Документ')[0]?.[1]).toContain(words);
+    expect(said()).toContain(large);
+  });
+
+  it('a car whose only paper is a tax that is paid: never that there are no papers', async () => {
+    server(reply([], cars(['INSURANCE', 'INSPECTION', 'VIGNETTE'])));
+    const { said } = await show();
+    expect(said()).toContain('Nothing ends and no payment is due.');
+    expect(said()).not.toContain('There are no papers yet');
+  });
+
   it('while the answer is coming it says so, and never that there is nothing', async () => {
     let answer = (_answer: Response): void => undefined;
     server(new Promise<Response>((done) => (answer = done)));

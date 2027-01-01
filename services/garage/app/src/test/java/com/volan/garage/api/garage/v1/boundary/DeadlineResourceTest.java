@@ -6,15 +6,22 @@ import static com.volan.garage.testing.CarSteps.archive;
 import static com.volan.garage.testing.CarSteps.member;
 import static com.volan.garage.testing.CarSteps.restore;
 import static com.volan.garage.testing.DeadlineSteps.askDeadlines;
+import static com.volan.garage.testing.FillSteps.but;
 import static com.volan.garage.testing.PaperSteps.addPaper;
 import static com.volan.garage.testing.PaperSteps.deletePaper;
+import static com.volan.garage.testing.PaperSteps.insuranceInParts;
+import static com.volan.garage.testing.PaperSteps.markPart;
 import static com.volan.garage.testing.PaperSteps.paper;
+import static com.volan.garage.testing.PaperSteps.part;
+import static com.volan.garage.testing.PaperSteps.taxInParts;
 import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.empty;
+import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.not;
 
 import com.volan.commons.test.TestIdentity;
 import com.volan.garage.testing.Database;
@@ -119,6 +126,8 @@ class DeadlineResourceTest {
         "paperId", paperId,
         "kind", kind,
         "validUntil", validUntil,
+        "dueOn", validUntil,
+        "reason", "END",
         "daysLeft", daysLeft);
   }
 
@@ -202,19 +211,83 @@ class DeadlineResourceTest {
     deadlines("anna").body("cars[0].missing", empty());
   }
 
+  private static String added(final String car, final Map<String, Object> paper) {
+    return addPaper(member("anna"), car, UUID.randomUUID().toString(), paper)
+        .statusCode(201)
+        .extract()
+        .path("paperId");
+  }
+
+  @Test
+  void anInsuranceWithAnOpenPartIsThereTwiceTheSoonestFirst() {
+    final String car = newCar("anna", "Family car");
+    final String insurance =
+        added(car, insuranceInParts(part("2026-04-01", true), part("2027-01-10", false)));
+    final String vignette = newPaper("anna", car, "VIGNETTE", "2027-02-01");
+
+    deadlines("anna")
+        .body("papers.paperId", contains(insurance, vignette, insurance))
+        .body("papers.reason", contains("PAYMENT", "END", "END"))
+        .body("papers.dueOn", contains("2027-01-10", "2027-02-01", "2027-03-31"))
+        .body("papers.daysLeft", contains(10, 32, 90))
+        .body("papers.validUntil", contains("2027-03-31", "2027-02-01", "2027-03-31"));
+
+    markPart(member("anna"), car, insurance, "2027-01-10", true).statusCode(200);
+    deadlines("anna").body("papers.reason", contains("END", "END"));
+  }
+
+  @Test
+  void aTaxIsGoneWhenAllItsPartsArePaidAndIsNotMissing() {
+    final String car = newCar("anna", "Family car");
+    final String tax =
+        added(car, taxInParts(2027, part("2027-06-30", false), part("2027-10-31", false)));
+    deadlines("anna")
+        .body("papers.dueOn", contains("2027-06-30", "2027-10-31"))
+        .body("papers.reason", contains("PAYMENT", "PAYMENT"));
+
+    markPart(member("anna"), car, tax, "2027-06-30", true).statusCode(200);
+    deadlines("anna").body("papers.dueOn", contains("2027-10-31"));
+    markPart(member("anna"), car, tax, "2027-10-31", true).statusCode(200);
+
+    deadlines("anna")
+        .body("papers", empty())
+        .body("cars[0].missing", contains("INSURANCE", "INSPECTION", "VIGNETTE"));
+  }
+
+  @Test
+  void anOpenPartOfLastYearsTaxStaysAfterTheNewTax() {
+    final String car = newCar("anna", "Family car");
+    final String old =
+        added(car, taxInParts(2026, part("2026-06-30", true), part("2026-10-31", false)));
+    final String paid = added(car, taxInParts(2025, part("2025-06-30", true)));
+    final String now = added(car, taxInParts(2027, part("2027-06-30", false)));
+
+    deadlines("anna")
+        .body("papers.paperId", contains(old, now))
+        .body("papers.paperId", not(hasItem(paid)))
+        .body("papers.dueOn", contains("2026-10-31", "2027-06-30"))
+        .body("papers.daysLeft", contains(-61, 181));
+  }
+
   @Test
   void twentyCarsWithEightyPapersNeedAtMostThreeQueries() {
     final LocalDate first = LocalDate.of(2027, 1, 1);
     for (int i = 0; i < 20; i++) {
       final String car = newCar("anna", "Car " + i);
       for (final String kind : KINDS) {
-        newPaper("anna", car, kind, first.plusDays(i).toString());
+        final String until = first.plusDays(i).toString();
+        final Map<String, Object> paper = paper(kind, "2020-01-01", until);
+        added(
+            car,
+            kind.equals("INSURANCE")
+                ? but(paper, "insurance", Map.of("payments", List.of(part(until, false))))
+                : paper);
       }
     }
 
     final Database.Work work =
         database.watch(
-            () -> deadlines("anna").body("papers", hasSize(80)).body("cars", hasSize(20)));
+            () -> deadlines("anna").body("papers", hasSize(100)).body("cars", hasSize(20)));
 
     assertThat(work.queries()).isBetween(1, 3);
   }

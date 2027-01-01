@@ -34,16 +34,21 @@ data class Car(
     val place: Int? = null,
 )
 
-/** A paper that ends. The days left are never kept, because they are wrong a day later. */
-@Entity(tableName = "paper")
+/**
+ * A deadline of a paper: its end, or a part of its price that is not paid. So a paper can be there more than once. The days left
+ * are never kept, because they are wrong a day later.
+ */
+@Entity(tableName = "paper", primaryKeys = ["paperId", "dueOn", "payment"])
 data class Paper(
-    @PrimaryKey val paperId: String,
+    val paperId: String,
     val carId: String,
     val carName: String,
     val kind: String,
-    /** The last day it is good, as days since 1970. */
-    val validUntil: Long,
+    /** The last day it is good, or the last one to pay the part, as days since 1970. */
+    val dueOn: Long,
     val place: Int = 0,
+    /** Whether a part has to be paid. */
+    val payment: Boolean = false,
 )
 
 /** That a list was read, and when. Without this row nobody knows whether an empty list means "none". */
@@ -143,7 +148,7 @@ interface GarageTables {
 }
 
 /** Another form of these tables needs a higher number. The old ones are then thrown away and read again. */
-@Database(entities = [Car::class, Paper::class, Reading::class], version = 1, exportSchema = false)
+@Database(entities = [Car::class, Paper::class, Reading::class], version = 2, exportSchema = false)
 abstract class GarageDatabase : RoomDatabase() {
     abstract fun tables(): GarageTables
 }

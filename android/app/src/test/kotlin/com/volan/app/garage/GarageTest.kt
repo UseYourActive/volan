@@ -77,6 +77,18 @@ class GarageTest {
     }
 
     @Test
+    fun aPaperWithAPartThatIsNotPaidIsKeptTwice() {
+        val part = LocalDate.of(2027, 1, 2)
+        val end = LocalDate.of(2027, 3, 31)
+        service.papers = listOf(PlayedPaper(family, "INSURANCE", end, parts = listOf(part)))
+        started().waitForHome()
+        service.switchOff()
+        val kept = started().waitForHome().papers.all!!
+        assertEquals(listOf(part to true, end to false), kept.map { it.lastDay to it.payment })
+        assertEquals(1, kept.map { it.paperId }.toSet().size)
+    }
+
+    @Test
     fun withoutKeptDataAFailureIsNotAnEmptyList() {
         service.switchOff()
         val home = started().waitForHome()
@@ -317,7 +329,7 @@ class GarageTest {
         val forms =
             mapOf<String, () -> Unit>(
                 "newer" to { foreign(version = 99) },
-                "same number, other tables" to { foreign(version = 1) },
+                "same number, other tables" to { foreign(version = 2) },
                 "no database" to { file.writeText("This is no database. ".repeat(500)) },
             )
         service.cars = listOf(family)

@@ -1,12 +1,18 @@
 package com.volan.garage.bm.paper.entity;
 
-import java.time.LocalDate;
 import java.util.UUID;
 
 /**
- * The end of a paper that counts.
+ * A deadline of a paper, with the car it belongs to.
  *
- * @param daysLeft 0 on the last day, negative after it
+ * @param place its end and when it was added
+ * @param daysLeft 0 on the day of the deadline, negative after it
  */
 public record DeadlineDO(
-    UUID carId, String carName, UUID paperId, PaperKind kind, LocalDate validUntil, int daysLeft) {}
+    UUID carId,
+    String carName,
+    UUID paperId,
+    PaperKind kind,
+    PaperPlaceDO place,
+    PaperDeadlineDO deadline,
+    int daysLeft) {}

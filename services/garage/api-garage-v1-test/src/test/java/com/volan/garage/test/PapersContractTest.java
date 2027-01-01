@@ -10,12 +10,14 @@ import com.volan.garage.generated.contract.garage.v1.model.Paper;
 import com.volan.garage.generated.contract.garage.v1.model.PaperDetails;
 import com.volan.garage.generated.contract.garage.v1.model.PaperKind;
 import com.volan.garage.generated.contract.garage.v1.model.PaperPage;
+import com.volan.garage.generated.contract.garage.v1.model.Payment;
 import com.volan.garage.generated.contract.garage.v1.model.Problem;
 import com.volan.garage.generated.contract.garage.v1.model.TaxDetails;
 import com.volan.garage.generated.contract.garage.v1.model.VignetteDetails;
 import com.volan.garage.generated.contract.garage.v1.model.VignetteSort;
 import io.restassured.response.Response;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -108,6 +110,36 @@ class PapersContractTest {
   }
 
   @Test
+  void aPartIsMarkedAsPaid() {
+    final LocalDate first = LocalDate.of(2026, 4, 1);
+    final LocalDate second = LocalDate.of(2026, 10, 1);
+    final InsuranceDetails insurance =
+        new InsuranceDetails()
+            .payments(
+                List.of(
+                    new Payment().dueOn(first).paid(true),
+                    new Payment().dueOn(second).paid(false)));
+    final Paper paper = added(insuranceUntil(2027).insurance(insurance));
+    assertThat(paper.getInsurance()).isEqualTo(insurance);
+
+    final Paper marked =
+        Papers.markPart(anna, car, paper.getPaperId(), second, true)
+            .then()
+            .statusCode(200)
+            .extract()
+            .as(Paper.class);
+
+    assertThat(marked.getInsurance().getPayments()).extracting(Payment::getPaid).containsOnly(true);
+    assertThat(Papers.page(anna, car, "").getPapers()).containsExactly(marked);
+    assertProblem(
+        Papers.markPart(anna, car, paper.getPaperId(), first.plusDays(1), true),
+        404,
+        "PAYMENT_NOT_FOUND");
+    assertProblem(
+        Papers.markPart(boris, car, paper.getPaperId(), second, false), 404, "CAR_NOT_FOUND");
+  }
+
+  @Test
   void everyRefusalHasTheSameForm() {
     final PaperDetails wanted = insuranceUntil(2027);
     final UUID paper = added(wanted).getPaperId();
@@ -119,6 +151,15 @@ class PapersContractTest {
     assertProblem(Papers.delete(anna, car, UUID.randomUUID()), 404, "PAPER_NOT_FOUND");
     assertProblem(refused(insuranceUntil(2026)), 422, "PAPER_ENDS_BEFORE_IT_BEGINS");
     assertProblem(refused(insuranceUntil(2027).priceCents(-1)), 400, "INVALID_REQUEST");
+    assertProblem(
+        refused(
+            insuranceUntil(2027)
+                .insurance(
+                    new InsuranceDetails()
+                        .addPaymentsItem(
+                            new Payment().dueOn(LocalDate.of(2027, 4, 1)).paid(false)))),
+        422,
+        "PAYMENT_OUTSIDE_THE_PAPER");
     assertProblem(
         refused(insuranceUntil(2027).tax(new TaxDetails().year(2026))), 400, "INVALID_REQUEST");
     assertProblem(

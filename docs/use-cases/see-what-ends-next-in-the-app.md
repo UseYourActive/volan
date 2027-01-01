@@ -7,7 +7,7 @@
 ## Steps
 
 1. The member opens the app.
-2. "What ends next" shows the paper that ends first as one large number, and below it the others: what has ended comes first, and what ends within 30 days says "Ends soon". Papers that end later may be hidden at first: then "Show more papers" shows them.
+2. "What ends next" shows the paper that ends first as one large number, and below it the others: what has ended comes first, and what ends within 30 days says "Ends soon". A part of an insurance or a tax that is not paid stands there too, with "Payment due" and its day. Papers that end later may be hidden at first: then "Show more papers" shows them.
 3. They see all their cars under "Your cars". More are read while they scroll.
 4. They tap a paper or a car, and the page of the car shows number plate, make, model, year and fuel.
 5. They pull the page down to read it again.
@@ -25,7 +25,7 @@
 
 ## Rules behind it
 
-AND-027 to AND-035 of `android`
+AND-027 to AND-035 and AND-037 of `android`
 
 ## Not part of it
 
