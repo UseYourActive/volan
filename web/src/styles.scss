@@ -165,6 +165,8 @@ html {
       outlined-caret-color: $quiet,
       outlined-focus-label-text-color: $quiet,
       outlined-focus-outline-color: $quiet,
+      /* A field that is off says what it is for, and the keyboard reaches it: its name stays readable */
+        outlined-disabled-label-text-color: var(--mat-sys-on-surface-variant),
     )
   );
 
@@ -219,7 +221,9 @@ html .mat-mdc-form-field {
 }
 
 /* No shadow, so a line says where the list of a choice ends */
-.mat-mdc-select-panel {
+.mat-mdc-select-panel,
+.mat-mdc-autocomplete-panel {
+  --mat-autocomplete-container-elevation-shadow: none;
   border: var(--line);
 }
 
