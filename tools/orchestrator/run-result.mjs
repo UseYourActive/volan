@@ -80,6 +80,11 @@ const laterReview = (role, since) => [
   'An earlier approval is no proof. Any problem you confirm still rejects, also in a file that did not change since.',
 ];
 
+/** For a builder whose pull request is open: finish.mjs puts the new summary in the marked place of the old one; a text without the marks keeps its own. */
+const LATER_SUMMARY = 'Your pull request is open, and with `done: true` your `summary` replaces the one in its text. So `summary` must describe the whole pull request as it is now, not only this run: '
+  + 'start from the text in `.agent/context.md` and correct it. Leave out the table of the criteria, `Closes`, `Built by` and a note about the quick check; they are added for you. '
+  + 'A repair of the text alone needs an empty commit (`git commit --allow-empty`), because reviews belong to a commit.';
+
 /**
  * @param {object} run role, reason and PR of the run; `since` is the commit of the last review of the PR by this role;
  *   `whole`: the repository holds the whole project; `ticket` is false for a run without a ticket (the daily and weekly roles), which has no criteria to prove
@@ -127,6 +132,7 @@ export function buildPrompt({ role, repo, reason, pr, since, ticket = true, whol
       'Never create tickets yourself: GitHub drops their labels, so nobody would work on them. Return work that belongs into another ticket in `followUps`, with `repository` when it belongs into another one.',
       BLOCKED_RULE,
     );
+    if (pr) lines.push(LATER_SUMMARY);
   }
   if (mode === 'build') {
     lines.push('Before you hand in, also after a review, follow `.control/agents/playbooks/documents-after-a-change.md`: correct what your change made false, and prove each sentence you wrote. '
@@ -168,7 +174,7 @@ export const SCHEMAS = {
     properties: {
       done: { type: 'boolean' },
       title: { type: 'string', description: 'PR title as a Conventional Commit' },
-      summary: { type: 'string', description: 'What changed and why, in Markdown; also every test, check or validation that protects less than before' },
+      summary: { type: 'string', description: 'What the whole pull request changes and why, as it is now and not only this run, in Markdown; also every test, check or validation that protects less than before' },
       criteria: {
         type: 'array',
         description: 'Every acceptance criterion of the ticket, word for word, with its proof',

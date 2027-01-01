@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { exceptionProblems, judge, lookedAway, notMeasured, refusals, routesOf, summary } from './report.mjs';
+import { exceptionProblems, judge, lookedAway, notMeasured, refusals, routeSources, routesOf, summary } from './report.mjs';
 import { EXCEPTIONS, RULES } from './rules.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
@@ -80,10 +80,17 @@ test('a page that was not measured at both widths, in light and in dark, refuses
 });
 
 test('the routes are read from the application, without those that only lead on', () => {
-  const routes = routesOf(read('src/app/app.routes.ts'));
+  const routes = routesOf(routeSources(fileURLToPath(new URL('../../', import.meta.url))));
   assert.ok(routes.includes('cars') && routes.includes('cars/:carId/papers/:paperId') && routes.includes('**'), routes.join(' '));
   assert.ok(routes.includes(''), 'the start page is a page of its own');
   assert.deepEqual(routesOf("{ path: '', pathMatch: 'full', redirectTo: 'cars' }, { path: 'cars', title: 'Cars' }"), ['cars']);
+});
+
+test('no address of a feature is counted as another page', () => {
+  const routes = routesOf(routeSources(fileURLToPath(new URL('../../', import.meta.url))));
+  const fits = (route) => new RegExp(`^${route === '**' ? '.*' : route.replace(/:\w+/g, '[^/]+')}$`);
+  for (const route of routes.filter((r) => r !== '**')) assert.equal(routes.find((r) => fits(r).test(route.replace(/:\w+/g, '7'))), route);
+  assert.equal(routes.at(-1), '**');
 });
 
 test('the summary shows hints, only counts rules that are off, and no finding can break its table', () => {

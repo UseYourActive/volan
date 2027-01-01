@@ -39,5 +39,6 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | AND-033 | A list of 200 cars MUST draw only the visible ones and read 20 at a time on scrolling | `GaragePagesTest.of200CarsOnlyTheVisibleOnesAreDrawnAndTheRestIsReadOnScrolling` |
 | AND-034 | A database of another form MUST NOT stop the app: it is thrown away and read again | `GarageTest.aFileOfAnotherFormIsThrownAwayAndReadAgain` |
 | AND-035 | Every control of the pages with the cars MUST have a name for a screen reader and be at least 48 dp high | `GaragePagesTest.everyControlHasANameAndIsHighEnough` |
+| AND-036 | Signing out MUST give the refresh token back to the sign-in, and MUST NOT say that the person is signed out everywhere when that failed | `SignInTest.signingOutGivesTheNewestRefreshTokenBackBeforeTheBrowserOpens`, `SignInTest.signingOutDuringARefreshGivesBackTheTokenOfItsAnswer`, `SignInTest.signingOutWithARefusedRevocationIsOnlyHere`, `SignInTest.signingOutWithoutAnAnswerInTimeIsOnlyHere` |
 
 Before you add one, ask: can I imagine the test? If not, the sentence is not finished.

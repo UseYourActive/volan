@@ -59,7 +59,7 @@ flowchart TD
 
 **The places for agents** (`AGENTS_PARALLEL`) are shared by all repositories. Work that has begun goes before new tickets, then priority counts, then the repository with fewer agents at work.
 
-**Every criterion needs a proof** that another agent can repeat: a test, a command with its output, or a screenshot. Without it the run counts as unfinished. The code reviewer checks each proof itself.
+**Every criterion needs a proof** that another agent can repeat: a test, a command with its output, or a screenshot. Without it the run counts as unfinished. The code reviewer checks each proof itself. Each finished run of a builder renews the summary and the proofs in the text of its pull request; the builder is asked to describe the whole work there, not only its last run.
 
 **Which reviews a pull request needs** follows from its files and the kind of its repository (`reviews` in `settings.json`). A later review starts with the points of the earlier one, then reads what changed.
 
@@ -85,7 +85,7 @@ The agents use the subscription of the owner, first `AGENT_PLAN_TOKEN` and then,
 
 | Moment | What happens |
 | --- | --- |
-| While an agent works | Its commits are pushed every two minutes, its notes are kept on the ticket |
+| While an agent works | Its commits are pushed every two minutes, its notes are kept on the ticket. `git commit` refuses a wrong name or a secret before the commit is made, because a pushed one is not taken back |
 | A run meets the limit | It is noted for all. No agent starts; merging and checks go on |
 | After 30 minutes, or at the reset | One run tries. The others wait for it |
 | The try gets an answer | All waiting work continues from its notes and commits |

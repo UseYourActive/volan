@@ -32,6 +32,8 @@ class WebTest {
     "notFound, 404, EXAMPLE",
     "conflict, 409, EXAMPLE",
     "field, 400, INVALID_REQUEST",
+    "tooLarge, 413, TOO_LARGE",
+    "tooLargeForTheFramework, 413, TOO_LARGE",
     "system, 503, SYSTEM_UNAVAILABLE",
     "bug, 500, UNEXPECTED"
   })
