@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T01:32:51.906Z",
+  "at": "2027-01-01T01:34:03.200Z",
   "limit": null,
   "tickets": [
     {
@@ -458,11 +458,13 @@
       "repo": "volan",
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
-      "kind": "next",
-      "reason": "next: backend-developer starts to solve a merge conflict",
-      "also": [],
-      "state": "[\"next\",null,null,449,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2027-01-01T01:32:51.906Z"
+      "kind": "running",
+      "reason": "running: backend-developer on PR #449",
+      "also": [
+        "PR #449 is being changed"
+      ],
+      "state": "[\"running\",null,null,449,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T01:34:03.200Z"
     },
     {
       "repo": "volan",
@@ -792,13 +794,11 @@
       "repo": "volan",
       "issue": 444,
       "title": "The speed of our pages is measured in every pull request of the client",
-      "kind": "running",
-      "reason": "running: platform-engineer on PR #459",
-      "also": [
-        "PR #459 is being changed"
-      ],
-      "state": "[\"running\",null,null,459,null,null,null,\"platform-engineer\",null]",
-      "since": "2027-01-01T00:43:19.072Z"
+      "kind": "resting",
+      "reason": "plan limit or a stop: rests until about 02:02 UTC",
+      "also": [],
+      "state": "[\"resting\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T01:34:03.200Z"
     },
     {
       "repo": "volan",
