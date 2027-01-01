@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T04:17:56.814Z",
+  "at": "2027-01-01T04:21:07.772Z",
   "limit": null,
   "tickets": [
     {
@@ -26,11 +26,11 @@
       "repo": "volan",
       "issue": 53,
       "title": "Page: what the car costs",
-      "kind": "pr",
-      "reason": "PR #485 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,485,null,null,null,null,null]",
-      "since": "2027-01-01T04:05:09.228Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T04:21:07.772Z"
     },
     {
       "repo": "volan",
