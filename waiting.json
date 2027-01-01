@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T07:26:15.220Z",
+  "at": "2027-01-01T07:29:19.482Z",
   "limit": null,
   "tickets": [
     {
@@ -106,11 +106,11 @@
       "repo": "volan",
       "issue": 81,
       "title": "The service wakes phones through Google",
-      "kind": "pr",
-      "reason": "PR #532 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,532,null,null,null,null,null]",
-      "since": "2027-01-01T07:25:04.011Z"
+      "state": "[\"next\",null,null,532,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T07:29:19.482Z"
     },
     {
       "repo": "volan",
@@ -218,13 +218,11 @@
       "repo": "volan",
       "issue": 295,
       "title": "Forms of their own for insurance and tax, with their parts",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #530",
-      "also": [
-        "PR #530 is being changed"
-      ],
-      "state": "[\"running\",null,null,530,null,null,null,\"frontend-developer\",null]",
-      "since": "2027-01-01T07:12:59.342Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [],
+      "state": "[\"next\",null,null,530,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T07:29:19.482Z"
     },
     {
       "repo": "volan",
