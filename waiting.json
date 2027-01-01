@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T23:59:43.400Z",
+  "at": "2027-01-01T00:00:51.423Z",
   "limit": null,
   "tickets": [
     {
@@ -816,11 +816,11 @@
       "repo": "volan",
       "issue": 441,
       "title": "Trial: the backend developer works with the Quarkus agent server",
-      "kind": "next",
-      "reason": "next: platform-engineer starts to start",
+      "kind": "running",
+      "reason": "running: platform-engineer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2026-12-31T23:59:43.400Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
+      "since": "2027-01-01T00:00:51.423Z"
     },
     {
       "repo": "volan",
@@ -864,13 +864,13 @@
     },
     {
       "repo": "volan",
-      "issue": 452,
-      "title": "An index that gave up while it was built can be repaired without access to the database by hand",
-      "kind": "running",
-      "reason": "running: ticket-writer",
+      "issue": 454,
+      "title": "An index that gave up while it was built is cleared away and built again by the next run",
+      "kind": "waits-for",
+      "reason": "waits for ticket #443",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2026-12-31T23:57:08.460Z"
+      "state": "[\"waits-for\",null,null,null,null,[443],null,null,null]",
+      "since": "2027-01-01T00:00:51.423Z"
     }
   ]
 }
