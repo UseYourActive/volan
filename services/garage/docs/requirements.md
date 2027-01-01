@@ -61,6 +61,7 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | PRK-003 | A short number MUST belong to one parking zone only, and a file of the cities with an unknown or missing value MUST NOT be read | `ParkingCitiesBATest.eachNumberHasFourDigitsAndBelongsToOneZone`, `ParkingFileBATest` |
 | PRK-004 | A member MUST NOT learn from the answer about parking whether the car of another person exists | `ParkingResourceTest.aStrangerCannotTellTheCarFromOneThatDoesNotExist` |
 | PRK-005 | The plate and the message made from it MUST NOT be in the log when somebody asks about parking, also not after a fault | `ParkingResourceTest.plateAndMessageAreNeverInTheLogAlsoNotAfterAFault` |
+| PRK-006 | When the hours of a parking zone differ within the year, each day of the year MUST be in exactly one of its seasons | `ParkingCitiesBATest.eachDayOfTheYearIsInExactlyOneSeasonOfAZone` |
 | MAK-001 | The key of a make or model MUST NOT be changed, removed or used for something else, also when its name is corrected | `MakeBFTest.everyKeyOfTheFirstListIsStillThere` |
 | MAK-002 | Two makes, or two models of one make, MUST NOT have the same name or search name when capitals, marks on letters, spaces and hyphens do not count | `MakeBFTest.noTwoMakesAndNoTwoModelsOfAMakeAreCalledTheSame`, `NameComparisonBATest` |
 | ALR-001 | Without the settings of Google the service MUST start and say that Google is not set up | `AlertSettingsResourceTest.withoutTheSettingsTheServiceRunsAndSaysThatGoogleIsNotSetUp` |
