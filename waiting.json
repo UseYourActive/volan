@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T05:07:06.142Z",
+  "at": "2027-01-01T05:08:26.404Z",
   "limit": null,
   "tickets": [
     {
@@ -752,11 +752,11 @@
       "repo": "volan",
       "issue": 507,
       "title": "A pull request with an old copy of a contract is refused",
-      "kind": "pr",
-      "reason": "PR #516 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,516,null,null,null,null,null]",
-      "since": "2027-01-01T04:55:44.690Z"
+      "state": "[\"next\",null,null,516,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T05:08:26.404Z"
     },
     {
       "repo": "volan",
