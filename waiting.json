@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:43:19.072Z",
+  "at": "2027-01-01T00:44:34.489Z",
   "limit": null,
   "tickets": [
     {
@@ -470,11 +470,11 @@
       "repo": "volan",
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
-      "kind": "pr",
-      "reason": "PR #449 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,449,null,null,null,null,null]",
-      "since": "2027-01-01T00:42:23.505Z"
+      "state": "[\"next\",null,null,449,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T00:44:34.489Z"
     },
     {
       "repo": "volan",
@@ -553,7 +553,7 @@
       "kind": "running",
       "reason": "running: backend-developer on PR #453",
       "also": [
-        "PR #453 is being changed"
+        "plan limit or a stop: rests until about 01:13 UTC"
       ],
       "state": "[\"running\",null,null,453,null,null,null,\"backend-developer\",null]",
       "since": "2027-01-01T00:43:19.072Z"
@@ -880,11 +880,11 @@
       "repo": "volan",
       "issue": 465,
       "title": "A later run of the builder also corrects the text of an open pull request",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2027-01-01T00:43:19.072Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2027-01-01T00:44:34.489Z"
     },
     {
       "repo": "volan",
@@ -895,6 +895,16 @@
       "also": [],
       "state": "[\"same-file\",null,\"web/src/app/core/texts/en.ts\",449,null,null,null,null,null]",
       "since": "2027-01-01T00:42:23.505Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 468,
+      "title": "The page of features describes the app of version 0.2.0",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T00:44:34.489Z"
     }
   ]
 }
