@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T01:05:54.841Z",
+  "at": "2027-01-01T01:06:36.883Z",
   "limit": null,
   "tickets": [
     {
@@ -856,13 +856,11 @@
       "repo": "volan",
       "issue": 470,
       "title": "A later run of the builder renews the summary in the text of its pull request",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #477",
-      "also": [
-        "PR #477 is being changed"
-      ],
-      "state": "[\"running\",null,null,477,null,null,null,\"security-reviewer\",null]",
-      "since": "2027-01-01T01:05:10.995Z"
+      "kind": "pr",
+      "reason": "PR #477 is approved and waits to be merged; no ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,477,null,null,null,null,null]",
+      "since": "2027-01-01T01:06:36.883Z"
     },
     {
       "repo": "volan",
