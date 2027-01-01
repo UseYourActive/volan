@@ -1,16 +1,16 @@
 {
-  "at": "2027-01-01T05:50:06.054Z",
+  "at": "2027-01-01T05:51:44.304Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 46,
       "title": "Reminders before a paper ends",
-      "kind": "pr",
-      "reason": "PR #519 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,519,null,null,null,null,null]",
-      "since": "2027-01-01T05:49:21.405Z"
+      "state": "[\"next\",null,null,519,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T05:51:44.304Z"
     },
     {
       "repo": "volan",
