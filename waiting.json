@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T02:23:28.999Z",
+  "at": "2027-01-01T02:24:28.947Z",
   "limit": null,
   "tickets": [
     {
@@ -750,11 +750,13 @@
       "repo": "volan",
       "issue": 444,
       "title": "The speed of our pages is measured in every pull request of the client",
-      "kind": "next",
-      "reason": "next: debugger starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,459,null,null,null,\"debugger\",\"run\"]",
-      "since": "2027-01-01T02:23:28.999Z"
+      "kind": "running",
+      "reason": "running: debugger on PR #459",
+      "also": [
+        "PR #459 is being changed"
+      ],
+      "state": "[\"running\",null,null,459,null,null,null,\"debugger\",null]",
+      "since": "2027-01-01T02:24:28.947Z"
     },
     {
       "repo": "volan",
