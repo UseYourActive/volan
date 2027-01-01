@@ -222,6 +222,28 @@ describe('the form of a tax', () => {
     expect(await body()).toMatchObject({ validFrom: '2026-01-01', validUntil: '2026-04-30' });
   });
 
+  it.each([
+    ['another year', '2027-10-31', 'year', '2026', '2026-04-30', '2026-10-31'],
+    ['another number of parts', '2028-02-10', 'parts', '2', '2027-04-30', '2027-10-31'],
+  ])('when the stored days cannot be compared, %s has its own last day', async (_, last, name, other, typed, end) => {
+    const known = paper({
+      kind: 'TAX',
+      validFrom: '2027-01-01',
+      validUntil: last,
+      tax: { year: 2027, payments: [part(last === '2027-10-31' ? '2027-04-30' : last)] },
+    });
+    const stored = (asked: URLSearchParams) => asked.get('from') === '2027-01-01' && asked.get('parts') === '1';
+    const { body, show } = garage({ known, propose: (asked) => (stored(asked) ? failed() : inMay(asked)) });
+    const { page, choose, more, send, type } = await show();
+    await (name === 'year' ? type(name, other) : choose(other));
+    expect(page.querySelector('[role=alert]')).not.toBeNull();
+    await more();
+    await type('part1', typed);
+    if (name === 'parts') await type('part2', '2027-09-30');
+    await send();
+    expect(await body()).toMatchObject({ validFrom: `${end.slice(0, 4)}-01-01`, validUntil: end });
+  });
+
   it('without a proposal the days are typed by hand', async () => {
     const { body, show } = garage({ propose: failed });
     const { page, field, send, type } = await show(NEW);

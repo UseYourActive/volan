@@ -37,7 +37,7 @@
 | 6 | The service refuses the tick | Why. The part stays open |
 | 6 | The day of a part of an insurance has passed, and the insurance itself has not ended | That the insurer may end it, from 15 days after that day when the policy says so, and that the policy counts |
 | 6 | A renewed paper still has a part that is not paid | "Earlier papers" is open from the beginning, with the part and "Paid" |
-| 7 | They change the sort, the hour, the result, the year, the number of parts or the first day, and Volan cannot find out whether the stored days and the price were typed by hand | The stored values, with a sentence that asks to check them. Only the last day of a tax does not come back for another year: it follows from the days of the parts. Nothing is saved before this sentence is there |
+| 7 | They change the sort, the hour, the result, the year, the number of parts or the first day, and Volan cannot find out whether the stored days and the price were typed by hand | The stored values, with a sentence that asks to check them. Only the last day of a tax, which has no field, does not come back for another year or another number of parts when a new one is proposed: that one counts, or the day of a part that is later. For another year without a proposal it follows from the days of the parts. Nothing is saved before this sentence is there |
 
 ## Rules behind it
 

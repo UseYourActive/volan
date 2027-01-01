@@ -107,12 +107,11 @@ export class TaxForm extends PartsForm implements OnInit {
     if (!this.question()) this.lastDayIs(this.hasKnownYear() ? this.known.last : '');
   }
 
-  /** The last day is no field, so nobody would see one that stayed from another year. */
+  /** The last day is no field, so nobody would see a stored one that comes back although another is proposed. */
   protected override fill(question: ProposalQuestion, proposal: PaperProposal | undefined): void {
     super.fill(question, proposal);
-    if (!this.hasKnownYear()) {
-      if (!proposal) this.lastDayIs('');
-    } else if (!question.parts) this.lastDayIs(this.known.last);
+    if (!this.hasKnownYear() || (proposal && question.parts)) this.lastDayIs(proposal?.validUntil ?? '');
+    else if (!question.parts) this.lastDayIs(this.known.last);
   }
 
   private hasKnownYear(): boolean {
