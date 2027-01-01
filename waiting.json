@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T05:13:14.405Z",
+  "at": "2027-01-01T05:14:00.223Z",
   "limit": null,
   "tickets": [
     {
@@ -712,11 +712,11 @@
       "repo": "volan",
       "issue": 479,
       "title": "Improvements of the blueprint to look at (0.14.0)",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2027-01-01T05:13:14.405Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T05:14:00.223Z"
     },
     {
       "repo": "volan",
@@ -743,10 +743,10 @@
       "issue": 507,
       "title": "A pull request with an old copy of a contract is refused",
       "kind": "pr",
-      "reason": "PR #516 is approved and waits to be merged; no ticket waits for its files",
+      "reason": "PR #516 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,516,null,null,null,null,null]",
-      "since": "2027-01-01T05:11:00.470Z"
+      "state": "[\"pr\",\"checks\",null,516,null,null,null,null,null]",
+      "since": "2027-01-01T05:14:00.223Z"
     },
     {
       "repo": "volan",
