@@ -34,7 +34,7 @@ Everything on one page: what works today, what is being built, and what comes la
 | Take over fuel and expenses from a spreadsheet, CarDiary or Drivvo; for fuel the service can do it, the page follows | [#99](https://github.com/UseYourActive/volan/issues/99) |
 | The rest in the Android app: adding and changing, papers, fuel and expenses of a car, and alerts on the phone | [#2](https://github.com/UseYourActive/volan/issues/2) |
 | Parking by SMS with zone and plate filled in, first in Sofia, Varna and Burgas; the service can do it, the app follows | [#2](https://github.com/UseYourActive/volan/issues/2) |
-| **One car for several people:** the owner shares it with another member by a link, and decides whether they only look or also add entries. The service can make, change and end a sharing; it opens nothing to the other person yet, and the pages follow | [#357](https://github.com/UseYourActive/volan/issues/357) |
+| **One car for several people:** the owner shares it with another member by a link, and decides whether they only look or also add entries. The service can make, change and end a sharing, and lets the other person read the car, its papers, fuel, expenses and costs; adding entries and the pages follow | [#357](https://github.com/UseYourActive/volan/issues/357) |
 | Deadlines in the calendar you already use | [#99](https://github.com/UseYourActive/volan/issues/99) |
 
 ## Later

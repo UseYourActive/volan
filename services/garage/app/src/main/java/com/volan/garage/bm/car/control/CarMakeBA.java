@@ -24,7 +24,7 @@ public class CarMakeBA {
     this.makes = makes;
   }
 
-  /** As the owner sees it. Nothing is written, so an entry that comes later is found too. */
+  /** As people see it. Nothing is written, so an entry that comes later is found too. */
   public CarBE listed(final CarBE saved) {
     return listed(List.of(saved)).getFirst();
   }

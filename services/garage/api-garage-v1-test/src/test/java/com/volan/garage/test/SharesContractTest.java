@@ -71,17 +71,16 @@ class SharesContractTest {
   void aSharedCarIsReadButNotChanged() {
     Shares.takeOver(member(ben), Shares.added(anna, car, "Ben").getCode()).then().statusCode(201);
 
-    final Car shared =
-        member(ben).get(Cars.CARS + "/" + car).then().statusCode(200).extract().as(Car.class);
+    final Car shared = Cars.open(ben, car).then().statusCode(200).extract().as(Car.class);
     assertThat(shared.getCarId()).isEqualTo(car);
     assertThat(shared.getAccess()).isEqualTo(CarAccess.READ);
     for (final String part : List.of("/papers", "/fills", "/expenses", "/costs")) {
-      member(ben).get(Cars.CARS + "/" + car + part).then().statusCode(200);
+      member(ben).get(Cars.PATH + "/" + car + part).then().statusCode(200);
     }
     assertProblem(Cars.archive(ben, car), 403, "CAR_NOT_YOURS");
 
     Shares.leave(member(ben), car).then().statusCode(204);
-    assertProblem(member(ben).get(Cars.CARS + "/" + car), 404, "CAR_NOT_FOUND");
+    assertProblem(Cars.open(ben, car), 404, "CAR_NOT_FOUND");
   }
 
   @Test

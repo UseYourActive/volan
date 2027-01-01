@@ -13,8 +13,8 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * The only door to sharings: with whom the owner of a car shares it. It opens nothing yet: no other
- * feature asks it.
+ * The only door to sharings: with whom the owner of a car shares it. What a sharing opens, the door
+ * to cars knows by the view v_car_reader.
  */
 @ApplicationScoped
 public class ShareBF {

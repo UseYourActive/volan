@@ -1559,7 +1559,7 @@ components:
         fuel: { $ref: '#/components/schemas/Fuel' }
         createdAt: { type: string, format: date-time }
         archivedAt: { type: string, format: date-time, description: Absent while the car is in use }
-        photoId: { type: string, format: uuid, description: 'Absent when the car has no picture. Each stored picture has a new one, so the same photoId means the same picture' }
+        photoId: { type: string, format: uuid, description: 'Absent when the car has no picture. Each stored picture has a new one, so the same photoId means the same picture. A shared car has it too, but so far only the owner gets the picture' }
         access: { $ref: '#/components/schemas/CarAccess' }
     CarAccess:
       type: string
