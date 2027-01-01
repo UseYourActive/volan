@@ -75,17 +75,8 @@ public class AttachmentResource implements AttachmentsApi {
   @Override
   public InputStream getAttachmentContent(final UUID carId, final UUID attachmentId) {
     return new FileAnswer(
-        attachments.open(attachmentId, carId, token.getSubject(), this::whenAnswered));
-  }
-
-  /**
-   * Vert.x never calls a handler that comes after the connection was closed, so look afterwards.
-   */
-  private void whenAnswered(final Runnable work) {
-    context.addEndHandler(_ -> work.run());
-    if (context.response().closed()) {
-      work.run();
-    }
+        attachments.open(
+            attachmentId, carId, token.getSubject(), FileAnswer.whenAnswered(context)));
   }
 
   @Override
