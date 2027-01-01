@@ -41,7 +41,7 @@ enum class Look(
 class Pictures(
     private val look: Look,
     private val height: Int = 844,
-    private val part: PartRule =
+    val part: PartRule =
         PartRule {
             RuntimeEnvironment.setQualifiers("+${look.language}-w390dp-h${height}dp-${if (look.night) "night" else "notnight"}-xhdpi")
             RuntimeEnvironment.setFontScale(look.letters)
@@ -58,12 +58,15 @@ class Pictures(
         content: @Composable () -> Unit,
     ) = ofPage(name) { Surface(Modifier.fillMaxSize()) { Box(Modifier.padding(Sizes.Space2)) { content() } } }
 
+    /** @param before what a person does before the picture, such as opening a list */
     @OptIn(ExperimentalRoborazziApi::class)
     fun ofPage(
         name: String,
+        before: () -> Unit = {},
         content: @Composable () -> Unit,
     ) {
         part.show(content)
+        before()
         part.compose.waitForIdle()
         captureScreenRoboImage("build/pictures/$name-${look.name.lowercase().replace('_', '-')}.png")
         assertEquals("These texts are cut off", emptyList<String>(), textsCutOff())

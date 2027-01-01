@@ -156,7 +156,7 @@ class GaragePagesTest {
         home.value = Home()
         sees("Loading your cars")
         home.value = Home(Part(emptyList(), READ), Part(emptyList(), READ), reading = false)
-        sees("There is no car in your list. Add one in the browser.")
+        sees("There is no car in your list. Add one.")
         compose.onNodeWithText("Your cars").assertDoesNotExist()
         home.value = Home(Part(emptyList(), READ), Part(listOf(family, trailer), READ), reading = false)
         sees("Nothing ends and no payment is due. Add papers in the browser, and you see here what ends next.")
@@ -241,7 +241,7 @@ class GaragePagesTest {
         compose.onNodeWithText("Make").assertDoesNotExist()
         compose.onNodeWithText("Fuel").assertDoesNotExist()
         shown.value = OpenCar("2", trailer, reading = false)
-        sees("Only the name is known so far.")
+        sees("Only the name is known so far. Choose \"Change the car\" to add the rest.")
         compose.onNodeWithContentDescription("Back").performClick()
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
         assertEquals(listOf("back", "back"), done)
@@ -261,7 +261,7 @@ class GaragePagesTest {
         compose.onNodeWithText("Try again").performClick()
         assertEquals(listOf("again"), done)
         shown.value = OpenCar("1", family, archivedAt = READ, reading = false)
-        sees("Archived on 28 December 2026")
+        sees("Archived on 28 December 2026. Bring it back to change it.")
         shown.value = OpenCar("1", reading = false, problem = ApiProblem("CAR_NOT_FOUND"), gone = true)
         sees("This car does not exist.")
         compose.onNodeWithText("Try again").assertDoesNotExist()
@@ -282,7 +282,7 @@ class GaragePagesTest {
         home.value = Home(Part(emptyList(), READ), Part(listOf(family), READ), 20, reading = false, moreProblem = problem)
         assertTrue("Try again" in checkControls().toString())
         car.value = OpenCar("1", family, reading = false, problem = problem)
-        assertEquals(listOf("Back", "Try again"), checkControls())
+        assertEquals(listOf("Back", "Try again", "Change the car", "Archive the car"), checkControls())
     }
 
     @Test
@@ -311,7 +311,7 @@ class GaragePagesTest {
         service.cars = List(60) { PlayedCar(100 + it) }
         val garage = service.garage(KeptGarage(RuntimeEnvironment.getApplication()))
         val turned = StateRestorationTester(compose)
-        turned.setContent { AppTheme { GaragePages(ANNA, garage, Days(service.clock)) {} } }
+        turned.setContent { AppTheme { GaragePages(ANNA, garage, Days(service.clock), {}) } }
         garage.waitForHome()
         scrollTo("Car 115")
         val before = top("Car 115")
@@ -342,7 +342,7 @@ class GaragePagesTest {
 
     private fun garage() =
         service.garage(KeptGarage(RuntimeEnvironment.getApplication())).also { garage ->
-            page.show { GaragePages(ANNA, garage, Days(service.clock)) {} }
+            page.show { GaragePages(ANNA, garage, Days(service.clock), {}) }
         }
 
     private fun home(home: Home) = page.show { HomePage(ANNA, home, TODAY, false, actions) }
