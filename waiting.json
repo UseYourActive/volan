@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:18:23.732Z",
+  "at": "2027-01-01T10:21:03.750Z",
   "limit": null,
   "tickets": [
     {
@@ -655,6 +655,16 @@
       "also": [],
       "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
       "since": "2027-01-01T10:18:23.732Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 549,
+      "title": "The checks that need Docker wait out a short outage of the registry, and none passes without Docker",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to start",
+      "also": [],
+      "state": "[\"next\",null,null,null,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2027-01-01T10:21:03.750Z"
     }
   ]
 }
