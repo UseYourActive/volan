@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T07:33:22.244Z",
+  "at": "2027-01-01T07:34:07.017Z",
   "limit": null,
   "tickets": [
     {
@@ -211,12 +211,12 @@
       "issue": 287,
       "title": "Choose make and model from lists in the client",
       "kind": "running",
-      "reason": "running: designer on PR #529",
+      "reason": "running: ui-tester on PR #529",
       "also": [
         "PR #529 is being changed"
       ],
-      "state": "[\"running\",null,null,529,null,null,null,\"designer\",null]",
-      "since": "2027-01-01T07:31:46.813Z"
+      "state": "[\"running\",null,null,529,null,null,null,\"ui-tester\",null]",
+      "since": "2027-01-01T07:34:07.017Z"
     },
     {
       "repo": "volan",
@@ -703,16 +703,6 @@
       "also": [],
       "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
       "since": "2027-01-01T02:41:56.911Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 509,
-      "title": "The links of \"What ends next\" show the whole ring of the focus",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T07:33:22.244Z"
     }
   ]
 }
