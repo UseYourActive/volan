@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T08:37:50.915Z",
+  "at": "2027-01-01T08:42:16.620Z",
   "limit": null,
   "tickets": [
     {
@@ -271,10 +271,10 @@
       "issue": 316,
       "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
       "kind": "same-file",
-      "reason": "same file as PR #536: `services/garage/db-migration/common`",
+      "reason": "same file as PR #531: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",536,null,null,null,null,null]",
-      "since": "2027-01-01T07:17:05.291Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",531,null,null,null,null,null]",
+      "since": "2027-01-01T08:42:16.620Z"
     },
     {
       "repo": "volan",
@@ -361,10 +361,10 @@
       "issue": 339,
       "title": "See the imports of a car and take one back, in the service",
       "kind": "same-file",
-      "reason": "same file as PR #536: `services/garage/app`",
+      "reason": "same file as PR #531: `services/garage/app`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app\",536,null,null,null,null,null]",
-      "since": "2027-01-01T07:17:05.291Z"
+      "state": "[\"same-file\",null,\"services/garage/app\",531,null,null,null,null,null]",
+      "since": "2027-01-01T08:42:16.620Z"
     },
     {
       "repo": "volan",
@@ -460,11 +460,11 @@
       "repo": "volan",
       "issue": 359,
       "title": "The owner shares a car by a link that works once, and ends it, in the service",
-      "kind": "pr",
-      "reason": "PR #536 waits for its checks",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,536,null,null,null,null,null]",
-      "since": "2027-01-01T08:28:07.820Z"
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T08:42:16.620Z"
     },
     {
       "repo": "volan",
@@ -551,10 +551,10 @@
       "issue": 369,
       "title": "A car knows its ecological group, in the service",
       "kind": "same-file",
-      "reason": "same file as PR #536: `services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java`",
+      "reason": "same file as PR #531: `services/garage/app/src/main/java/com/volan/garage/api/garage/v1/boundary/CarResource.java`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java\",536,null,null,null,null,null]",
-      "since": "2027-01-01T07:17:05.291Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/api/garage/v1/boundary/CarResource.java\",531,null,null,null,null,null]",
+      "since": "2027-01-01T08:42:16.620Z"
     },
     {
       "repo": "volan",
@@ -633,10 +633,10 @@
       "issue": 454,
       "title": "An index that gave up while it was built is cleared away and built again by the next run",
       "kind": "same-file",
-      "reason": "same file as PR #536: `services/garage/db-migration`",
+      "reason": "same file as PR #531: `services/garage/db-migration`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration\",536,null,null,null,null,null]",
-      "since": "2027-01-01T07:17:05.291Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration\",531,null,null,null,null,null]",
+      "since": "2027-01-01T08:42:16.620Z"
     },
     {
       "repo": "volan",
