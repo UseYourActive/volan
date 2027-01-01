@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T01:15:00.855Z",
+  "at": "2027-01-01T01:16:21.844Z",
   "limit": null,
   "tickets": [
     {
@@ -249,12 +249,12 @@
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
       "kind": "running",
-      "reason": "running: designer on PR #475",
+      "reason": "running: code-reviewer on PR #475",
       "also": [
         "PR #475 is being changed"
       ],
-      "state": "[\"running\",null,null,475,null,null,null,\"designer\",null]",
-      "since": "2027-01-01T01:12:28.266Z"
+      "state": "[\"running\",null,null,475,null,null,null,\"code-reviewer\",null]",
+      "since": "2027-01-01T01:16:21.844Z"
     },
     {
       "repo": "volan",
