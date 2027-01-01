@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T02:45:11.938Z",
+  "at": "2027-01-01T02:47:11.485Z",
   "limit": null,
   "tickets": [
     {
@@ -432,43 +432,33 @@
     },
     {
       "repo": "volan",
-      "issue": 338,
-      "title": "The service checks and saves many fills of a car at once, without doubles",
-      "kind": "pr",
-      "reason": "PR #449 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,449,null,null,null,null,null]",
-      "since": "2027-01-01T02:32:21.143Z"
-    },
-    {
-      "repo": "volan",
       "issue": 339,
       "title": "See the imports of a car and take one back, in the service",
-      "kind": "waits-for",
-      "reason": "waits for ticket #338",
+      "kind": "same-file",
+      "reason": "same file as PR #488: `services/garage/app`",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[338],null,null,null]",
-      "since": "2026-12-31T17:12:44.803Z"
+      "state": "[\"same-file\",null,\"services/garage/app\",488,null,null,null,null,null]",
+      "since": "2027-01-01T02:47:11.485Z"
     },
     {
       "repo": "volan",
       "issue": 340,
       "title": "The service also takes over expenses, service history and papers",
       "kind": "waits-for",
-      "reason": "waits for ticket #338, #339",
+      "reason": "waits for ticket #339",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[338,339],null,null,null]",
-      "since": "2026-12-31T17:12:44.803Z"
+      "state": "[\"waits-for\",null,null,null,null,[339],null,null,null]",
+      "since": "2027-01-01T02:47:11.485Z"
     },
     {
       "repo": "volan",
       "issue": 342,
       "title": "Take over fuel from a CSV file: choose columns, look, confirm",
       "kind": "waits-for",
-      "reason": "waits for ticket #338, #339",
+      "reason": "waits for ticket #339",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[338,339],null,null,null]",
-      "since": "2026-12-31T19:18:23.089Z"
+      "state": "[\"waits-for\",null,null,null,null,[339],null,null,null]",
+      "since": "2027-01-01T02:47:11.485Z"
     },
     {
       "repo": "volan",
