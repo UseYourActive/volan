@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:02:38.569Z",
+  "at": "2027-01-01T00:03:56.106Z",
   "limit": null,
   "tickets": [
     {
@@ -38,7 +38,9 @@
       "title": "Attachments: keep a photo or PDF of a paper or bill",
       "kind": "running",
       "reason": "running: backend-developer",
-      "also": [],
+      "also": [
+        "PR #456 is being changed"
+      ],
       "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
       "since": "2026-12-31T23:34:11.462Z"
     },
@@ -258,11 +260,11 @@
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
-      "kind": "same-file",
-      "reason": "same file as ticket #55: `services/garage/app/pom.xml`",
+      "kind": "next",
+      "reason": "next: backend-developer starts to start",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/pom.xml\",null,55,null,null,null,null]",
-      "since": "2026-12-31T22:53:19.047Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2027-01-01T00:03:56.106Z"
     },
     {
       "repo": "volan",
@@ -379,10 +381,10 @@
       "issue": 316,
       "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
       "kind": "same-file",
-      "reason": "same file as PR #449: `services/garage/db-migration/common`",
+      "reason": "same file as PR #456: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",449,null,null,null,null,null]",
-      "since": "2026-12-31T23:53:52.842Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",456,null,null,null,null,null]",
+      "since": "2027-01-01T00:03:56.106Z"
     },
     {
       "repo": "volan",
@@ -703,10 +705,10 @@
       "issue": 369,
       "title": "A car knows its ecological group, in the service",
       "kind": "same-file",
-      "reason": "same file as ticket #55: `services/garage/db-migration/common/V004.00__details_of_a_car.sql`",
+      "reason": "same file as ticket #286: `services/garage/app/src/main/java/com/volan/garage/bm/car/entity/CarDetailsDO.java`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common/V004.00__details_of_a_car.sql\",null,55,null,null,null,null]",
-      "since": "2026-12-31T23:26:32.634Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/entity/CarDetailsDO.java\",null,286,null,null,null,null]",
+      "since": "2027-01-01T00:03:56.106Z"
     },
     {
       "repo": "volan",
@@ -765,10 +767,10 @@
       "issue": 389,
       "title": "Stay signed in when the connection comes back only some seconds after the page woke up",
       "kind": "same-file",
-      "reason": "same file as PR #427: `web/src/app/core/api/api.ts`",
+      "reason": "same file as PR #455: `web/localdeployment/stand-ins/login.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",427,null,null,null,null,null]",
-      "since": "2026-12-31T23:39:30.074Z"
+      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/login.mjs\",455,null,null,null,null,null]",
+      "since": "2027-01-01T00:03:56.106Z"
     },
     {
       "repo": "volan",
@@ -786,7 +788,9 @@
       "title": "Signing out of the app ends its lasting session at Keycloak, also for a copied token",
       "kind": "running",
       "reason": "running: frontend-developer",
-      "also": [],
+      "also": [
+        "PR #455 is being changed"
+      ],
       "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
       "since": "2026-12-31T23:41:00.177Z"
     },
@@ -794,13 +798,11 @@
       "repo": "volan",
       "issue": 412,
       "title": "Page: what ends next, over all cars",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #427",
-      "also": [
-        "PR #427 is being changed"
-      ],
-      "state": "[\"running\",null,null,427,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T23:48:14.060Z"
+      "kind": "pr",
+      "reason": "PR #427 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,427,null,null,null,null,null]",
+      "since": "2027-01-01T00:03:56.106Z"
     },
     {
       "repo": "volan",
@@ -826,21 +828,23 @@
       "repo": "volan",
       "issue": 442,
       "title": "Trial: agents for the app look things up with the Android command line",
-      "kind": "pr",
-      "reason": "PR #450 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,450,null,null,null,null,null]",
-      "since": "2026-12-31T23:54:53.417Z"
+      "state": "[\"next\",null,null,450,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T00:03:56.106Z"
     },
     {
       "repo": "volan",
       "issue": 443,
       "title": "A database script that could block the running service is refused",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,451,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T00:02:38.569Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #451",
+      "also": [
+        "PR #451 is being changed"
+      ],
+      "state": "[\"running\",null,null,451,null,null,null,\"security-reviewer\",null]",
+      "since": "2027-01-01T00:03:56.106Z"
     },
     {
       "repo": "volan",
