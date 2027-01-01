@@ -30,7 +30,9 @@ class CarsContractTest {
       new CarDetails()
           .name("Old van")
           .plate("TEST 002")
+          .makeKey("toyota")
           .make("Toyota")
+          .modelKey("corolla")
           .model("Corolla")
           .year(2015)
           .fuel(Fuel.DIESEL);
@@ -49,6 +51,35 @@ class CarsContractTest {
     assertThat(car.getArchivedAt()).isNull();
     assertThat(detailsOf(car)).isEqualTo(VAN);
     assertThat(Cars.get(anna, car.getCarId())).isEqualTo(car);
+  }
+
+  @Test
+  void aCarIsAddedWithTheKeysOfTheListsAlone() {
+    final CarDetails asked = new CarDetails().name("Old van").makeKey("audi").modelKey("a3");
+
+    final Car car =
+        Cars.add(anna, UUID.randomUUID(), asked).then().statusCode(201).extract().as(Car.class);
+
+    assertThat(detailsOf(car))
+        .isEqualTo(
+            new CarDetails()
+                .name("Old van")
+                .makeKey("audi")
+                .make("Audi")
+                .modelKey("a3")
+                .model("A3"));
+  }
+
+  @Test
+  void whatIsNotInTheListsIsRefused() {
+    final UUID car = Cars.added(anna).getCarId();
+    final CarDetails noMake = new CarDetails().name("Old van").make("Toyotta");
+    final CarDetails noModel = new CarDetails().name("Old van").makeKey("audi").modelKey("golf");
+
+    assertProblem(Cars.add(anna, UUID.randomUUID(), noMake), 422, "MAKE_NOT_IN_LIST");
+    assertProblem(Cars.change(anna, car, noMake), 422, "MAKE_NOT_IN_LIST");
+    assertProblem(Cars.add(anna, UUID.randomUUID(), noModel), 422, "MODEL_NOT_OF_MAKE");
+    assertProblem(Cars.change(anna, car, noModel), 422, "MODEL_NOT_OF_MAKE");
   }
 
   @Test
@@ -121,7 +152,9 @@ class CarsContractTest {
     for (final NewCar wanted : TestData.random().cars(20, 5)) {
       final Car car = Cars.add(anna, wanted).then().statusCode(201).extract().as(Car.class);
 
-      assertThat(detailsOf(car))
+      assertThat(car.getMakeKey() == null).isEqualTo(wanted.make() == null);
+      assertThat(car.getModelKey() == null).isEqualTo(wanted.model() == null);
+      assertThat(detailsOf(car).makeKey(null).modelKey(null))
           .as("%s", wanted)
           .isEqualTo(
               new CarDetails()
@@ -197,7 +230,9 @@ class CarsContractTest {
     return new CarDetails()
         .name(car.getName())
         .plate(car.getPlate())
+        .makeKey(car.getMakeKey())
         .make(car.getMake())
+        .modelKey(car.getModelKey())
         .model(car.getModel())
         .year(car.getYear())
         .fuel(car.getFuel());

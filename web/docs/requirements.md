@@ -5,7 +5,7 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | Id | Rule | Test |
 | --- | --- | --- |
 | WEB-001 | A member MUST be able to add, change and archive a car with a phone and with a desktop | `journey` |
-| WEB-002 | Everything MUST work with the keyboard and pass the automatic accessibility check, light and dark | `cars` |
+| WEB-002 | Everything MUST work with the keyboard and pass the automatic accessibility check, light and dark | `cars`, `focus` |
 | WEB-003 | A failure MUST NOT look like an empty list | `cars-page` |
 | WEB-004 | A text of a server MUST NOT reach the page as it is | `cars` |
 | WEB-005 | A second click after a lost answer to "add a car" MUST send the same key, so that the service recognises the car | `cars` |

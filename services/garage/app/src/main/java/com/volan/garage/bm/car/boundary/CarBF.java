@@ -2,6 +2,7 @@ package com.volan.garage.bm.car.boundary;
 
 import com.volan.garage.bm.car.control.CarAccessBA;
 import com.volan.garage.bm.car.control.CarChangesBA;
+import com.volan.garage.bm.car.control.CarMakeBA;
 import com.volan.garage.bm.car.entity.CarBE;
 import com.volan.garage.bm.car.entity.CarDetailsDO;
 import com.volan.garage.bm.car.entity.CarPageDO;
@@ -16,10 +17,12 @@ public class CarBF {
 
   private final CarChangesBA changes;
   private final CarAccessBA access;
+  private final CarMakeBA make;
 
-  public CarBF(final CarChangesBA changes, final CarAccessBA access) {
+  public CarBF(final CarChangesBA changes, final CarAccessBA access, final CarMakeBA make) {
     this.changes = changes;
     this.access = access;
+    this.make = make;
   }
 
   public CarBE add(final CarRequestDO request) {
@@ -30,6 +33,15 @@ public class CarBF {
     return changes.change(carId, ownerId, details);
   }
 
+  /** With make and model as the lists have them now. */
+  public CarBE open(final UUID carId, final String ownerId) {
+    return make.listed(get(carId, ownerId));
+  }
+
+  /**
+   * For features that need the car and not what it is called: make and model are as they were
+   * saved, like in every method for other features, which spares looking into the lists.
+   */
   public CarBE get(final UUID carId, final String ownerId) {
     return access.find(carId, ownerId).orElseThrow(() -> CarChangesBA.notFound(carId));
   }
@@ -54,11 +66,14 @@ public class CarBF {
   }
 
   /**
+   * With make and model as the lists have them now.
+   *
    * @param archived only the archived ones, or only those in use
    */
   public CarPageDO list(
       final String ownerId, final boolean archived, final Long after, final int size) {
-    return access.findPage(ownerId, archived, after, size);
+    final CarPageDO saved = access.findPage(ownerId, archived, after, size);
+    return new CarPageDO(make.listed(saved.cars()), saved.nextAfter());
   }
 
   /**

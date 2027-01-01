@@ -21,10 +21,20 @@ ON CONFLICT DO NOTHING;
 -- [jooq ignore stop]
 ```
 
-A wrong name or a further search name is an `UPDATE` of the row with this key; the key stays, also when it no longer looks like the name.
+A wrong name or a further search name is an `UPDATE` of the row with this key; the key stays, also when it no longer looks like the name. Keep the old name as a search name, unless another entry is called so: cars without a key are found only by what their owner typed.
+
+A script that corrects a name also writes the new name into the cars that were saved with the old one:
+
+```sql
+UPDATE t_model SET name = 'New', search_names = '{"Old"}' WHERE make_key = 'skoda' AND model_key = 'example';
+UPDATE t_car SET model = 'New' WHERE make_key = 'skoda' AND model_key = 'example' AND model = 'Old';
+```
+
+For a make it is `t_make`, and in `t_car` the column `make` where `make_key` and the old `make` fit. Without the second statement the cars show the new name only as long as no other entry is called by the old one, also as a search name: the service looks for the saved text first and for the key only after that. Keep the old name in the condition: a car can have this key beside a text that the version before the keys wrote. `search_names` replaces the whole list, so write the ones that are there too.
 
 ## Known mistakes
 
+- Correcting a name only in the list. When another entry later gets the old name, the cars that were saved with it are shown as that other entry, and the next change that sends this answer along saves its key.
 - Without the two comments for jOOQ the build stops: its reader does not understand `ON CONFLICT` here, and it needs only the tables.
 - A key that exists already: `ON CONFLICT DO NOTHING` then adds nothing and says nothing. Step 7 finds it.
 - Two names that differ only in capitals, marks, spaces or hyphens, also in search names. `MakeBFTest` refuses them.
