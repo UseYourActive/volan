@@ -66,11 +66,14 @@ class Provider(
     private val context: Context,
     patience: Duration = Duration.ofSeconds(15),
 ) {
+    // One limit for the whole call, as in Calls. The three others would end it after 10 seconds of silence
     private val revoking =
         OkHttpClient
             .Builder()
             .callTimeout(patience)
-            .readTimeout(Duration.ZERO) // only the limit of the whole call counts
+            .connectTimeout(Duration.ZERO)
+            .readTimeout(Duration.ZERO)
+            .writeTimeout(Duration.ZERO)
             .followRedirects(false) // the token goes to no other address
             .build()
 
