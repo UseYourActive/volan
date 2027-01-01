@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:59:16.632Z",
+  "at": "2027-01-01T11:00:08.133Z",
   "limit": null,
   "tickets": [
     {
@@ -253,10 +253,10 @@
       "issue": 316,
       "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
       "kind": "pr",
-      "reason": "PR #544 waits for its checks",
+      "reason": "PR #544 is approved and waits to be merged; 3 tickets wait for its files",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,544,null,null,null,null,null]",
-      "since": "2027-01-01T10:51:10.553Z"
+      "state": "[\"pr\",\"approved\",null,544,null,null,null,null,null]",
+      "since": "2027-01-01T11:00:08.133Z"
     },
     {
       "repo": "volan",
