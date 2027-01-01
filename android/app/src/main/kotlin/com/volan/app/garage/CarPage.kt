@@ -2,6 +2,7 @@ package com.volan.app.garage
 
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -17,8 +18,10 @@ import com.volan.app.shared.FineLine
 import com.volan.app.shared.ListRow
 import com.volan.app.shared.Loading
 import com.volan.app.shared.PageFrame
+import com.volan.app.shared.SecondButton
 import com.volan.app.shared.Sides
 import com.volan.app.shared.date
+import com.volan.app.theme.Sizes
 import java.time.Instant
 
 /** One car with everything that is known about it. What is not known is left out together with its name. */
@@ -26,6 +29,7 @@ import java.time.Instant
 internal fun CarPage(
     shown: OpenCar,
     onAgain: () -> Unit,
+    onCosts: () -> Unit,
     onBack: () -> Unit,
 ) {
     val car = shown.car
@@ -50,6 +54,7 @@ internal fun CarPage(
             items(values) { (name, value) -> ValueRow(name, value) }
             item { FineLine() }
         }
+        item { SecondButton(stringResource(R.string.costs_title), onCosts, Modifier.padding(top = Sizes.Space2)) }
     }
 }
 

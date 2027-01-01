@@ -3,6 +3,7 @@ package com.volan.app
 import android.app.Application
 import android.security.NetworkSecurityPolicy
 import com.volan.app.api.Calls
+import com.volan.app.costs.Costs
 import com.volan.app.garage.Days
 import com.volan.app.garage.Garage
 import com.volan.app.garage.KeptGarage
@@ -24,5 +25,6 @@ class VolanApp : Application() {
 
     /** Only used while somebody is signed in, and then the address is known. */
     val garage by lazy { Garage(keptGarage, { Calls(kept.address.orEmpty(), signIn::token) }) }
+    val costs by lazy { Costs(keptGarage, { Calls(kept.address.orEmpty(), signIn::token) }, garage::gone) }
     val days = Days()
 }

@@ -17,6 +17,12 @@ object Sizes {
     val Mark = 3.dp
     val Dot = 10.dp
 
+    /** The line below what is chosen, and the least height of a bar that stands for something. */
+    val Line = 2.dp
+
+    /** The height of a drawing with bars. */
+    val Chart = 192.dp
+
     /** The widest a line of text gets, for a phone that lies on its side. */
     val Reading = 640.dp
 

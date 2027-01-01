@@ -22,6 +22,7 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.TextUnit
 import com.volan.app.R
 import com.volan.app.theme.Sizes
 import java.time.LocalDate
@@ -32,16 +33,22 @@ private const val MONTHS = 12L
 /** Every month, or every second, and so on: the first that leaves room between the names. */
 private val STEPS = listOf(1, 2, 3, 4, 6)
 
-/** The one large number of a page. It has the accent only when it is [urgent]: ended, or about to end. */
+/**
+ * The one large number of a page. It has the accent only when it is [urgent]: ended, or about to end.
+ *
+ * @param size only for a number that would not fit in its usual one
+ */
 @Composable
 fun LargeNumber(
     text: String,
     urgent: Boolean,
     modifier: Modifier = Modifier,
+    size: TextUnit = TextUnit.Unspecified,
 ) = Text(
     text,
     modifier,
     color = if (urgent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+    fontSize = size,
     style = MaterialTheme.typography.displayLarge,
 )
 
