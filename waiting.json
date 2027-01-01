@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T01:11:43.030Z",
+  "at": "2027-01-01T01:12:28.266Z",
   "limit": null,
   "tickets": [
     {
@@ -248,11 +248,13 @@
       "repo": "volan",
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,475,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T01:11:43.030Z"
+      "kind": "running",
+      "reason": "running: designer on PR #475",
+      "also": [
+        "PR #475 is being changed"
+      ],
+      "state": "[\"running\",null,null,475,null,null,null,\"designer\",null]",
+      "since": "2027-01-01T01:12:28.266Z"
     },
     {
       "repo": "volan",
@@ -458,13 +460,11 @@
       "repo": "volan",
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #449",
-      "also": [
-        "PR #449 is being changed"
-      ],
-      "state": "[\"running\",null,null,449,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T00:57:59.259Z"
+      "kind": "pr",
+      "reason": "PR #449 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,449,null,null,null,null,null]",
+      "since": "2027-01-01T01:12:28.266Z"
     },
     {
       "repo": "volan",
