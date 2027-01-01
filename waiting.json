@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T02:22:40.827Z",
+  "at": "2027-01-01T02:23:28.999Z",
   "limit": null,
   "tickets": [
     {
@@ -252,11 +252,13 @@
       "repo": "volan",
       "issue": 292,
       "title": "An insurance and a tax know their parts and which of them are paid",
-      "kind": "next",
-      "reason": "next: backend-developer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,488,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2027-01-01T02:22:40.827Z"
+      "kind": "running",
+      "reason": "running: backend-developer on PR #488",
+      "also": [
+        "PR #488 is being changed"
+      ],
+      "state": "[\"running\",null,null,488,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T02:23:28.999Z"
     },
     {
       "repo": "volan",
@@ -513,12 +515,12 @@
       "issue": 350,
       "title": "The service knows the parking zones of Sofia and Varna and the text of the message",
       "kind": "running",
-      "reason": "running: examiner on PR #453",
+      "reason": "running: code-reviewer on PR #453",
       "also": [
         "PR #453 is being changed"
       ],
-      "state": "[\"running\",null,null,453,null,null,null,\"examiner\",null]",
-      "since": "2027-01-01T02:19:52.123Z"
+      "state": "[\"running\",null,null,453,null,null,null,\"code-reviewer\",null]",
+      "since": "2027-01-01T02:23:28.999Z"
     },
     {
       "repo": "volan",
@@ -748,11 +750,11 @@
       "repo": "volan",
       "issue": 444,
       "title": "The speed of our pages is measured in every pull request of the client",
-      "kind": "pr",
-      "reason": "PR #459 waits for its checks",
+      "kind": "next",
+      "reason": "next: debugger starts to repair failed checks",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,459,null,null,null,null,null]",
-      "since": "2027-01-01T02:22:40.827Z"
+      "state": "[\"next\",null,null,459,null,null,null,\"debugger\",\"run\"]",
+      "since": "2027-01-01T02:23:28.999Z"
     },
     {
       "repo": "volan",
