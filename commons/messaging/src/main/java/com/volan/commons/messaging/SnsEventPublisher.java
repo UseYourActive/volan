@@ -29,7 +29,7 @@ class SnsEventPublisher implements EventPublisher {
       sns.publish(
           request ->
               request
-                  .topicArn(config.topicArn())
+                  .topicArn(config.topicArn().orElseThrow())
                   .message(message)
                   .messageGroupId(event.key())
                   .messageDeduplicationId(event.id().toString())
