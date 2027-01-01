@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T01:18:55.912Z",
+  "at": "2027-01-01T01:19:40.811Z",
   "limit": null,
   "tickets": [
     {
@@ -248,13 +248,11 @@
       "repo": "volan",
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #475",
-      "also": [
-        "PR #475 is being changed"
-      ],
-      "state": "[\"running\",null,null,475,null,null,null,\"code-reviewer\",null]",
-      "since": "2027-01-01T01:16:21.844Z"
+      "kind": "pr",
+      "reason": "PR #475 is approved and waits to be merged; no ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,475,null,null,null,null,null]",
+      "since": "2027-01-01T01:19:40.811Z"
     },
     {
       "repo": "volan",
@@ -878,11 +876,11 @@
       "repo": "volan",
       "issue": 479,
       "title": "Improvements of the blueprint to look at (0.14.0)",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
+      "kind": "same-kind",
+      "reason": "no files named, and a backend-developer is already at work",
       "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T01:18:55.912Z"
+      "state": "[\"same-kind\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T01:19:40.811Z"
     }
   ]
 }
