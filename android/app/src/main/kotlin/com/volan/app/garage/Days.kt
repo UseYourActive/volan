@@ -23,9 +23,9 @@ class Days(
 }
 
 /** Zero on the last day, and less after it. */
-fun Paper.daysLeft(today: LocalDate): Int = (validUntil - today.toEpochDay()).toInt()
+fun Paper.daysLeft(today: LocalDate): Int = (dueOn - today.toEpochDay()).toInt()
 
-val Paper.lastDay: LocalDate get() = LocalDate.ofEpochDay(validUntil)
+val Paper.lastDay: LocalDate get() = LocalDate.ofEpochDay(dueOn)
 
 /** The day of a [moment] in the same calendar. */
 fun dayOf(moment: Instant): LocalDate = moment.atZone(CALENDAR).toLocalDate()

@@ -31,7 +31,7 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | WEB-025 | A month whose expenses are not all shown yet MUST say so and MUST NOT show a sum | `expenses-page` |
 | WEB-026 | Somebody MUST stay signed in when the access token ends, as long as the sign-in still knows them | `renewal`, `sign-in` |
 | WEB-027 | The pages, the language, the name of the person and signing out MUST be reachable from every page for somebody who is signed in, at the left of a wide window and at the bottom of a phone, and the end of every page MUST be free of the menu | `menu` |
-| WEB-028 | The first page after signing in MUST show the papers of all cars, what ends soonest first, and MUST say in a word, not by colour alone, what has ended and what ends within 30 days | `deadlines`, `deadlines-page`, `frame` |
+| WEB-028 | The first page after signing in MUST show the papers of all cars, what ends soonest first, and MUST say in a word, not by colour alone, what has ended, what ends within 30 days and for which part a payment is due | `deadlines`, `deadlines-page`, `frame` |
 | WEB-029 | A car MUST be named with the kinds of which it has no paper, and somebody without cars MUST read what to do first | `deadlines`, `deadlines-page` |
 | WEB-030 | The days left on the page of what ends next MUST be those of the service, and MUST be asked for again when the page is looked at on a new day | `deadlines-page` |
 

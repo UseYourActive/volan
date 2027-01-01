@@ -11,7 +11,8 @@ One word for one thing, in tickets, code, pages and talks. When two teams mean d
 | Fill | What was filled into a car on one day: fuel, amount, kilometres and price. Charging an electric car is one too | The tank, or how much is in it |
 | Consumption | What a car uses for 100 km, for each fuel by itself, measured from one full fill to the next | What the car or its maker says |
 | Paper | Something of a car that ends on a day: insurance (Гражданска отговорност), technical inspection (ГТП), vignette, tax | A photo of it, which is an attachment |
-| Deadline | The end of a current paper of a car in use, with the days left until then; negative after it. For tax it is the last day to pay | The reminder, which tells about it; the end of a paper that is history |
+| Part of a paper | One of up to four payments for an insurance or two for a tax: the day on which it is due, and whether it is paid. It has no amount | The price, which is that of the whole paper |
+| Deadline | A day on which something has to be done about a paper of a car in use, with the days left until then; negative after it. It is the end of a current paper, or the day of a part that is not paid. For a tax without parts the end is the last day to pay; a tax with parts has only those | The reminder, which tells about it; the end of a paper that is history |
 | Sort of a vignette | For how long it was bought: a day, a weekend, a week, a month, a quarter or a year | The kind of a paper, which says that it is a vignette |
 | Proposal | The days and the price that the rules in force give a new paper, before it is saved. The person can change them | A paper, or advice which insurer to choose |
 | Expense | What was spent on a car on one day besides fuel and papers: a repair, tyres, parking, a fine | A fill or a paper, which have their price themselves |

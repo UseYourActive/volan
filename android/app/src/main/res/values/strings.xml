@@ -28,6 +28,8 @@
     <string name="problem_paper_not_found">This paper does not exist.</string>
     <string name="problem_paper_ends_before_it_begins">The last day is before the first day. Choose a later last day.</string>
     <string name="problem_failed_inspection_ends_the_same_day">A failed inspection ends on the day it was done. Choose the same day as the last day.</string>
+    <string name="problem_payment_not_found">No part is due on this day.</string>
+    <string name="problem_payment_outside_the_paper">A part is due before the first day or after the last day. Choose a day between them.</string>
     <string name="problem_paper_kind_is_fixed">The kind of a paper cannot be changed. Delete the paper and add a new one.</string>
     <string name="problem_fill_not_found">This fill does not exist.</string>
     <string name="problem_fuel_missing">Choose the fuel.</string>
@@ -67,13 +69,17 @@
     <string name="home_loading">Loading your cars</string>
     <string name="home_nothing_kept">Your cars could not be read, and nothing is kept on this phone yet.</string>
     <string name="home_no_cars">There is no car in your list. Add one in the browser.</string>
-    <string name="home_no_papers">There are no papers yet. Add them in the browser, and you see here what ends next.</string>
+    <string name="home_no_papers">Nothing ends and no payment is due. Add papers in the browser, and you see here what ends next.</string>
     <string name="paper_of_car">%1$s, %2$s</string>
     <string name="paper_ended_on">Ended, on %1$s</string>
     <string name="paper_ends_soon_on">Ends soon, on %1$s</string>
     <string name="paper_ends_on">Ends on %1$s</string>
     <string name="paper_ended">Ended</string>
     <string name="paper_ends_soon">Ends soon</string>
+    <string name="payment_due_on">Payment due on %1$s</string>
+    <string name="payment_was_due_on">Payment was due on %1$s</string>
+    <string name="payment_due_soon">Due soon</string>
+    <string name="payment_overdue">Overdue</string>
     <string name="paper_insurance">Insurance</string>
     <string name="paper_inspection">Inspection</string>
     <string name="paper_vignette">Vignette</string>

@@ -24,6 +24,8 @@ private val SENTENCES =
         "PAPER_NOT_FOUND" to R.string.problem_paper_not_found,
         "PAPER_ENDS_BEFORE_IT_BEGINS" to R.string.problem_paper_ends_before_it_begins,
         "FAILED_INSPECTION_ENDS_THE_SAME_DAY" to R.string.problem_failed_inspection_ends_the_same_day,
+        "PAYMENT_NOT_FOUND" to R.string.problem_payment_not_found,
+        "PAYMENT_OUTSIDE_THE_PAPER" to R.string.problem_payment_outside_the_paper,
         "PAPER_KIND_IS_FIXED" to R.string.problem_paper_kind_is_fixed,
         "FILL_NOT_FOUND" to R.string.problem_fill_not_found,
         "FUEL_MISSING" to R.string.problem_fuel_missing,

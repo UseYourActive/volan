@@ -32,11 +32,7 @@ export const PAPERS = {
   soon: SOON,
   later: LATER,
   /** One of last year's tax was missed, one of the insurance is due soon; the insurance itself ends later. */
-  parts: [
-    part(paper(FAMILY, 'TAX', '2026-12-31', 0), '2026-10-31', -61),
-    part(INSURANCE, '2027-01-10', 10),
-    INSURANCE,
-  ],
+  parts: [part(paper(FAMILY, 'TAX', '2026-12-31', 0), '2026-10-31', -61), part(INSURANCE, '2027-01-10', 10), INSURANCE],
   none: [],
 } satisfies Record<string, Paper[]>;
 

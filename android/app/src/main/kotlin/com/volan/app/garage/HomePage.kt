@@ -180,7 +180,7 @@ private fun LazyListScope.papersOf(
         item { Empty(stringResource(R.string.home_no_papers)) }
         return
     }
-    val sorted = all.sortedBy { it.validUntil }
+    val sorted = all.sortedBy { it.dueOn }
     val urgent = sorted.count { it.daysLeft(today) <= SOON_DAYS }
     val shown = if (showAll) sorted else sorted.take(maxOf(urgent, FIRST_PAPERS))
     item { FirstPaper(sorted.first(), today) { actions.open(sorted.first().carId) } }
@@ -192,7 +192,7 @@ private fun LazyListScope.papersOf(
             Modifier.padding(vertical = Sizes.Space2),
         )
     }
-    items(shown.drop(1), key = { it.paperId }) { PaperRow(it, today) { actions.open(it.carId) } }
+    items(shown.drop(1), key = { "${it.paperId} ${it.dueOn} ${it.payment}" }) { PaperRow(it, today) { actions.open(it.carId) } }
     item { FineLine() }
     if (shown.size < sorted.size) {
         item {
@@ -216,6 +216,7 @@ private fun FirstPaper(
     val left = paper.daysLeft(today)
     val sentence =
         when {
+            paper.payment -> paymentSentence(left)
             left < 0 -> R.string.paper_ended_on
             left <= SOON_DAYS -> R.string.paper_ends_soon_on
             else -> R.string.paper_ends_on
@@ -236,8 +237,8 @@ private fun PaperRow(
     val left = paper.daysLeft(today)
     val word =
         when {
-            left < 0 -> R.string.paper_ended
-            left <= SOON_DAYS -> R.string.paper_ends_soon
+            left < 0 -> if (paper.payment) R.string.payment_overdue else R.string.paper_ended
+            left <= SOON_DAYS -> if (paper.payment) R.string.payment_due_soon else R.string.paper_ends_soon
             else -> null
         }
     ListRow(Modifier.clickable(onClick = onOpen).urgentMark(word != null).padding(start = Sizes.Space2)) {
@@ -247,7 +248,9 @@ private fun PaperRow(
             }
             Text(paper.carName)
             Text(
-                LocalContext.current.untilTheEnd(paper.lastDay, today),
+                LocalContext.current.run {
+                    if (paper.payment) stringResource(paymentSentence(left), date(paper.lastDay)) else untilTheEnd(paper.lastDay, today)
+                },
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodyMedium,
             )
@@ -290,6 +293,9 @@ private fun LazyListScope.carsOf(
         }
     }
 }
+
+@StringRes
+private fun paymentSentence(left: Int) = if (left < 0) R.string.payment_was_due_on else R.string.payment_due_on
 
 /** The kinds of the contract; one that the service adds later has no word yet. */
 @StringRes
