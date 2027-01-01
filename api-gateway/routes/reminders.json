@@ -1,0 +1,4 @@
+[
+  { "name": "reminders", "service": "garage", "methods": ["GET"], "path": "/garage/v1/reminders" },
+  { "name": "reminder-seen", "service": "garage", "methods": ["PUT"], "path": "/garage/v1/reminders/{reminderId}/seen" }
+]
