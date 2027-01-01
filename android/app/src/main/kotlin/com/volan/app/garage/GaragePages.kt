@@ -42,7 +42,7 @@ internal fun GaragePages(
     person: String? = null,
     features: List<CarFeature> = CAR_FEATURES,
 ) {
-    remember(place, person, garage.session) { place.openFor(person, garage.session) }
+    remember(place, person, garage.session) { place.apply { openFor(person, garage.session) } }
     val home by garage.home.collectAsState()
     val car by garage.car.collectAsState()
     var today by remember { mutableStateOf(days.today()) }
