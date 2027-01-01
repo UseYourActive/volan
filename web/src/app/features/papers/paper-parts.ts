@@ -50,8 +50,9 @@ export type Mark = (paper: Paper, dueOn: string, paid: boolean) => Promise<void>
       gap: 0 var(--space-2);
     }
 
-    /* Below its own day a button that does not fit beside it has no distance, so the next part needs one */
-    .part + .part {
+    /* Below its own day a button that does not fit beside it has no distance, so what follows needs one */
+    .part + .part,
+    .part ~ p:not(:empty) {
       margin-top: var(--space-1);
     }
   `,
