@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T01:09:56.968Z",
+  "at": "2027-01-01T01:11:43.030Z",
   "limit": null,
   "tickets": [
     {
@@ -248,11 +248,11 @@
       "repo": "volan",
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
-      "kind": "pr",
-      "reason": "PR #475 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,475,null,null,null,null,null]",
-      "since": "2027-01-01T00:57:59.259Z"
+      "state": "[\"next\",null,null,475,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T01:11:43.030Z"
     },
     {
       "repo": "volan",
