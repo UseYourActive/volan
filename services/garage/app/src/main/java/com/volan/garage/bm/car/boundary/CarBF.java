@@ -82,4 +82,13 @@ public class CarBF {
   public List<CarBE> listInUse(final String ownerId) {
     return access.findInUse(ownerId);
   }
+
+  /**
+   * The cars in use of all people, newest first. Only for work that the service does by itself,
+   * such as making reminders: never call it for a request, which may see only the cars of its
+   * caller.
+   */
+  public CarPageDO listInUseOfEverybody(final Long after, final int size) {
+    return access.findPageOfEverybody(after, size);
+  }
 }
