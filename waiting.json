@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T11:19:51.003Z",
+  "at": "2027-01-01T11:20:51.859Z",
   "limit": null,
   "tickets": [
     {
@@ -16,13 +16,11 @@
       "repo": "volan",
       "issue": 72,
       "title": "Add, change and archive a car in the app",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #553",
-      "also": [
-        "PR #553 is being changed"
-      ],
-      "state": "[\"running\",null,null,553,null,null,null,\"frontend-developer\",null]",
-      "since": "2027-01-01T11:12:02.201Z"
+      "kind": "next",
+      "reason": "next: frontend-developer starts to solve a merge conflict",
+      "also": [],
+      "state": "[\"next\",null,null,553,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2027-01-01T11:20:51.859Z"
     },
     {
       "repo": "volan",
@@ -58,11 +56,13 @@
       "repo": "volan",
       "issue": 76,
       "title": "What a car costs, in the app",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to solve a merge conflict",
-      "also": [],
-      "state": "[\"next\",null,null,550,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2027-01-01T11:19:51.003Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #550",
+      "also": [
+        "PR #550 is being changed"
+      ],
+      "state": "[\"running\",null,null,550,null,null,null,\"frontend-developer\",null]",
+      "since": "2027-01-01T11:20:51.859Z"
     },
     {
       "repo": "volan",
