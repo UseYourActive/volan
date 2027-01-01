@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T11:00:08.133Z",
+  "at": "2027-01-01T11:00:55.238Z",
   "limit": null,
   "tickets": [
     {
@@ -200,13 +200,11 @@
       "repo": "volan",
       "issue": 300,
       "title": "The page of a car: the days until something ends, and a line of twelve months",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #561",
-      "also": [
-        "PR #561 is being changed"
-      ],
-      "state": "[\"running\",null,null,561,null,null,null,\"frontend-developer\",null]",
-      "since": "2027-01-01T10:51:10.553Z"
+      "kind": "pr",
+      "reason": "PR #561 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,561,null,null,null,null,null]",
+      "since": "2027-01-01T11:00:55.238Z"
     },
     {
       "repo": "volan",
@@ -913,6 +911,118 @@
       "also": [],
       "state": "[\"idea\",null,null,null,null,null,null,null,null]",
       "since": "2027-01-01T10:54:55.896Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 589,
+      "title": "A way that fails is named, and nobody gets more than 20 messages a day, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #588",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[588],null,null,null]",
+      "since": "2027-01-01T11:00:55.238Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 590,
+      "title": "Each person switches the messages on their phones on and off, in the service",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
+      "also": [],
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T11:00:55.238Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 592,
+      "title": "\"Seen\" stops a reminder that was not sent yet",
+      "kind": "waits-for",
+      "reason": "waits for ticket #588",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[588],null,null,null]",
+      "since": "2027-01-01T11:00:55.238Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 593,
+      "title": "Each e-mail has a link that switches this way off, in the service",
+      "kind": "waits-for",
+      "reason": "waits for ticket #588",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[588],null,null,null]",
+      "since": "2027-01-01T11:00:55.238Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 594,
+      "title": "The page behind the link that switches e-mails off",
+      "kind": "waits-for",
+      "reason": "waits for ticket #593",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[593],null,null,null]",
+      "since": "2027-01-01T11:00:55.238Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 595,
+      "title": "Settings in the web client: how Volan reminds, in the app and by e-mail",
+      "kind": "waits-for",
+      "reason": "waits for ticket #568, #588, #589, #590",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[568,588,589,590],null,null,null]",
+      "since": "2027-01-01T11:00:55.238Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 596,
+      "title": "Settings in the app: how Volan reminds, on the phone and by e-mail",
+      "kind": "waits-for",
+      "reason": "waits for ticket #570, #78, #595",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[570,78,595],null,null,null]",
+      "since": "2027-01-01T11:00:55.238Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 597,
+      "title": "The local cluster sends real e-mails when it has an account",
+      "kind": "waits-for",
+      "reason": "waits for ticket #588",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[588],null,null,null]",
+      "since": "2027-01-01T11:00:55.238Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 598,
+      "title": "Owner: a mail account for Volan",
+      "kind": "needs-owner",
+      "reason": "needs the owner",
+      "also": [],
+      "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T11:00:55.238Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 599,
+      "title": "Compare the ways to send an SMS, free and paid",
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
+      "also": [],
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T11:00:55.238Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 600,
+      "title": "Owner: does Volan send SMS, and what may it cost?",
+      "kind": "waits-for",
+      "reason": "waits for ticket #599",
+      "also": [
+        "needs the owner"
+      ],
+      "state": "[\"waits-for\",null,null,null,null,[599],null,null,null]",
+      "since": "2027-01-01T11:00:55.238Z"
     }
   ]
 }
