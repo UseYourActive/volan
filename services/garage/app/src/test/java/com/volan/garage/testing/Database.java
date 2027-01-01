@@ -30,7 +30,7 @@ public class Database {
   public void clean() {
     db.execute(
         "TRUNCATE t_outbox, t_inbox, t_car, t_import, t_fill, t_paper, t_paper_payment, t_expense,"
-            + " t_attachment, t_phone, t_reminder, t_wake, t_car_share");
+            + " t_attachment, t_car_photo, t_phone, t_reminder, t_wake, t_car_share");
   }
 
   public int count(final String table) {
@@ -234,6 +234,51 @@ public class Database {
             + " VALUES (gen_random_uuid(), ?, ?, ?, 'click-0001', 'PDF', 5, 'made-up', now(),"
             + " '%PDF-')",
         carId, paperId, expenseId);
+  }
+
+  /** Every column of every picture, the content as its hash, to see that nothing changed. */
+  public List<Map<String, Object>> photos() {
+    return db.fetch(
+            "SELECT car_id, photo_id, kind, md5(content) AS content FROM t_car_photo"
+                + " ORDER BY car_id")
+        .intoMaps();
+  }
+
+  /** The bytes of the picture as they are in the table. */
+  public byte[] photoOf(final UUID carId) {
+    return db.fetchOne("SELECT content FROM t_car_photo WHERE car_id = ?", carId)
+        .get(0, byte[].class);
+  }
+
+  /** So many cars of one person, each with a small picture; written directly. */
+  public void insertCarsWithAPhoto(final String ownerId, final int howMany) {
+    db.execute(
+        "INSERT INTO t_car (car_id, owner_id, idempotency_key, name, created_at)"
+            + " SELECT gen_random_uuid(), ?, 'many-' || i, 'Made-up car', now()"
+            + " FROM generate_series(1, ?) i",
+        ownerId,
+        howMany);
+    db.execute(
+        "INSERT INTO t_car_photo (car_id, photo_id, kind, content)"
+            + " SELECT car_id, gen_random_uuid(), 'PNG', 'made-up' FROM t_car WHERE owner_id = ?",
+        ownerId);
+  }
+
+  /** What the service never does itself. */
+  public void deleteCar(final UUID carId) {
+    db.execute("DELETE FROM t_car WHERE car_id = ?", carId);
+  }
+
+  /** The database refuses every picture meanwhile, and its message shows the whole row. */
+  public void whileNoPhotoCanBeSaved(final Runnable work) {
+    db.execute(
+        "ALTER TABLE t_car_photo ADD CONSTRAINT no_photo_can_be_saved CHECK (kind IS NULL)"
+            + " NOT VALID");
+    try {
+      work.run();
+    } finally {
+      db.execute("ALTER TABLE t_car_photo DROP CONSTRAINT no_photo_can_be_saved");
+    }
   }
 
   /**

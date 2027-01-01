@@ -2,9 +2,10 @@ openapi: 3.0.3
 info:
   title: Garage
   version: 1.0.0
-  description: The cars of a person with their fills, papers, expenses, the photos and PDFs of them, and what they cost, taking over many fills at once, what ends next over all cars, the reminders of it, the phones that hear about them, sharing a car with another member by a code that works once, the makes and models a car can have, what the law says about a new paper, and how parking is paid by message. Every operation needs the role member and shows only what belongs to the caller, also when a car is shared with them; the makes, models, insurers and parking zones are the same for everybody.
+  description: The cars of a person with a picture of each, their fills, papers, expenses, the photos and PDFs of them, and what they cost, taking over many fills at once, what ends next over all cars, the reminders of it, the phones that hear about them, sharing a car with another member by a code that works once, the makes and models a car can have, what the law says about a new paper, and how parking is paid by message. Every operation needs the role member and shows only what belongs to the caller, also when a car is shared with them; the makes, models, insurers and parking zones are the same for everybody.
 tags:
   - name: Cars
+  - name: CarPhotos
   - name: Fills
   - name: Imports
   - name: Papers
@@ -164,6 +165,90 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoCar' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/cars/{carId}/photo:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [CarPhotos]
+      operationId: getCarPhoto
+      summary: The picture of a car
+      description: Also for an archived car. The Content-Type is always the one of the picture, whatever Accept prefers.
+      responses:
+        '200':
+          description: The picture. Its Content-Disposition is attachment, and nobody may keep a copy on the way (Cache-Control)
+          headers:
+            Content-Disposition:
+              description: attachment, with the name photo.jpg or photo.png
+              schema: { type: string }
+            X-Content-Type-Options:
+              description: Always nosniff
+              schema: { type: string }
+            Cache-Control:
+              description: Always private, no-store
+              schema: { type: string }
+          content:
+            image/jpeg:
+              schema: { type: string, format: binary }
+            image/png:
+              schema: { type: string, format: binary }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoPhoto' }
+        '503': { $ref: '#/components/responses/BusyOrAway' }
+    put:
+      tags: [CarPhotos]
+      operationId: putCarPhoto
+      summary: Store the picture of a car, in place of the one it has
+      description: |
+        The body is the file itself: a JPEG or a PNG of at most 3 MB (3,145,728 bytes). Its first bytes decide what it is,
+        never the Content-Type. A PNG can have a transparent background. The pixels are not touched, but what does not
+        belong to the picture is removed: of a JPEG the segments APP1 to APP15, except a colour profile (ICC), the
+        comments, and what follows its end; of a PNG everything except IHDR, PLTE, IDAT, IEND, tRNS, gAMA, cHRM, sRGB and
+        iCCP. So a photo that is only turned by its EXIF data has to be turned before it is sent. A repeat stores the
+        picture again, with a new photoId.
+      requestBody:
+        required: true
+        content:
+          '*/*':
+            schema: { type: string, format: binary }
+      responses:
+        '200':
+          description: The picture is stored
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CarPhoto' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+        '409': { $ref: '#/components/responses/ArchivedCar' }
+        '413':
+          description: TOO_LARGE. The file has more than 3,145,728 bytes. Far above that the answer can come without a body
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '422':
+          description: FILE_KIND_NOT_ALLOWED. The file is no JPEG and no PNG, or it is cut off or broken
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '503': { $ref: '#/components/responses/BusyOrAway' }
+    delete:
+      tags: [CarPhotos]
+      operationId: deleteCarPhoto
+      summary: Delete the picture of a car for good
+      description: It is safe to repeat, also when there is no picture.
+      responses:
+        '204':
+          description: The car has no picture
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+        '409': { $ref: '#/components/responses/ArchivedCar' }
         '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/cars/{carId}/fills:
     parameters:
@@ -1279,7 +1364,7 @@ components:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
     ArchivedCar:
-      description: CAR_ARCHIVED. The car is archived, so its fills, papers, expenses and attachments stay as they are
+      description: CAR_ARCHIVED. The car is archived, so its picture, fills, papers, expenses and attachments stay as they are
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
@@ -1311,6 +1396,11 @@ components:
           schema: { $ref: '#/components/schemas/Problem' }
     NoCarOrEntry:
       description: CAR_NOT_FOUND, or PAPER_NOT_FOUND, FILL_NOT_FOUND or EXPENSE_NOT_FOUND when this car has no such entry. Somebody else's look the same
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    NoPhoto:
+      description: CAR_NOT_FOUND, or PHOTO_NOT_FOUND when this car of the caller has no picture. A car of somebody else looks like one that does not exist
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
@@ -1462,6 +1552,12 @@ components:
         fuel: { $ref: '#/components/schemas/Fuel' }
         createdAt: { type: string, format: date-time }
         archivedAt: { type: string, format: date-time, description: Absent while the car is in use }
+        photoId: { type: string, format: uuid, description: 'Absent when the car has no picture. Each stored picture has a new one, so the same photoId means the same picture' }
+    CarPhoto:
+      type: object
+      required: [photoId]
+      properties:
+        photoId: { type: string, format: uuid, description: The one that the car shows from now on }
     FillDetails:
       type: object
       description: What the owner says about a fill, when it is noted and when it is changed. Without fuel it is the one of the car

@@ -34,6 +34,7 @@ private val SENTENCES =
         "IMPORT_CHECK_OUTDATED" to R.string.problem_import_check_outdated,
         "EXPENSE_NOT_FOUND" to R.string.problem_expense_not_found,
         "ATTACHMENT_NOT_FOUND" to R.string.problem_attachment_not_found,
+        "PHOTO_NOT_FOUND" to R.string.problem_photo_not_found,
         "FILE_KIND_NOT_ALLOWED" to R.string.problem_file_kind_not_allowed,
         "TOO_MANY_ATTACHMENTS" to R.string.problem_too_many_attachments,
         "ALREADY_SHARED" to R.string.problem_already_shared,

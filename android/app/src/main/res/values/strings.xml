@@ -38,7 +38,8 @@
     <string name="problem_import_check_outdated">Something changed since the check, so nothing was saved. Check the entries again.</string>
     <string name="problem_expense_not_found">This expense does not exist.</string>
     <string name="problem_attachment_not_found">This file does not exist.</string>
-    <string name="problem_file_kind_not_allowed">Only photos (JPEG or PNG) and PDF files can be kept.</string>
+    <string name="problem_photo_not_found">This car has no photo.</string>
+    <string name="problem_file_kind_not_allowed">Only whole JPEG and PNG photos can be kept, and with papers, fills and expenses also PDF files.</string>
     <string name="problem_too_many_attachments">There are already 5 files here. Delete one to add another.</string>
     <string name="problem_already_shared">You have this car already. The link still works for somebody else.</string>
     <string name="problem_car_is_yours">This car is yours. Send the link to the person who should get it.</string>

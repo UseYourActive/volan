@@ -23,7 +23,7 @@ flowchart LR
 | Web client | How something is shown | What somebody is allowed to do |
 | Android app | How something is shown on the phone. So far it shows what ends next and the cars, also without a connection: it keeps a copy of what it read last | What somebody is allowed to do |
 | API gateway | Which path is open, whether a token is real | Whose car it is |
-| Garage (`garage`) | Everything about a car, its fills, papers and expenses with photos and PDFs of them, what it costs, when a reminder of a paper is made and which one is open, what the rules in force say about a new paper, how parking is paid by message, with whom a car is shared, and which phones a person uses and when they are woken | Who is invited |
+| Garage (`garage`) | Everything about a car and its picture, its fills, papers and expenses with photos and PDFs of them, what it costs, when a reminder of a paper is made and which one is open, what the rules in force say about a new paper, how parking is paid by message, with whom a car is shared, and which phones a person uses and when they are woken | Who is invited |
 | Feature flags | Whether a feature is on. No feature has a switch now | What the feature does |
 
 A service owns its data. Another one gets it through the contract or an event, never from the database.
