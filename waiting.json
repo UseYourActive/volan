@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T09:43:29.134Z",
+  "at": "2027-01-01T09:45:33.807Z",
   "limit": null,
   "tickets": [
     {
@@ -602,11 +602,11 @@
       "repo": "volan",
       "issue": 444,
       "title": "The speed of our pages is measured in every pull request of the client",
-      "kind": "waits-for",
-      "reason": "waits for ticket #497",
+      "kind": "pr",
+      "reason": "PR #459 waits for its checks",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[497],null,null,null]",
-      "since": "2027-01-01T02:41:56.911Z"
+      "state": "[\"pr\",\"checks\",null,459,null,null,null,null,null]",
+      "since": "2027-01-01T09:45:33.807Z"
     },
     {
       "repo": "volan",
@@ -647,16 +647,6 @@
       "also": [],
       "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",530,null,null,null,null,null]",
       "since": "2027-01-01T06:55:07.690Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 497,
-      "title": "Owner: rename one commit on the branch of #444, so that #459 can be merged",
-      "kind": "needs-owner",
-      "reason": "needs the owner",
-      "also": [],
-      "state": "[\"needs-owner\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T02:41:56.911Z"
     },
     {
       "repo": "volan",
