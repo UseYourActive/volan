@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T04:55:44.690Z",
+  "at": "2027-01-01T04:57:09.420Z",
   "limit": null,
   "tickets": [
     {
@@ -712,13 +712,11 @@
       "repo": "volan",
       "issue": 472,
       "title": "The documents say what the app of release 0.2.0 does, and that it needs https",
-      "kind": "running",
-      "reason": "running: examiner on PR #514",
-      "also": [
-        "PR #514 is being changed"
-      ],
-      "state": "[\"running\",null,null,514,null,null,null,\"examiner\",null]",
-      "since": "2027-01-01T04:55:44.690Z"
+      "kind": "not-ready",
+      "reason": "not ready: no `agent:ready` label",
+      "also": [],
+      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T04:57:09.420Z"
     },
     {
       "repo": "volan",
@@ -754,11 +752,11 @@
       "repo": "volan",
       "issue": 499,
       "title": "The update to blueprint 0.14.0 fails its checks",
-      "kind": "pr",
-      "reason": "PR #515 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,515,null,null,null,null,null]",
-      "since": "2027-01-01T04:55:02.300Z"
+      "state": "[\"next\",null,null,515,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T04:57:09.420Z"
     },
     {
       "repo": "volan",
