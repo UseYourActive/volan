@@ -12,6 +12,8 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | CAR-006 | A member MUST be able to archive their car and bring it back; an archived car MUST be only in the list of archived cars, and doing either again MUST change nothing and tell nobody | `CarResourceTest.archivingAndBringingBackTwiceIsLikeOnce` |
 | CAR-007 | An archived car MUST NOT be changed until it is brought back | `CarResourceTest.anArchivedCarIsNotChanged` |
 | CAR-008 | 95 of 100 requests about cars SHOULD be answered within 200 ms | `CarLoadTest` |
+| CAR-009 | A car MUST be saved only with a make of the list and a model of that make, or without them; the names are those of the list. The only exception is CAR-010 | `CarMakeBATest`, `CarResourceTest.aMakeThatIsNotInTheListIsRefused`, `CarResourceTest.aModelThatIsNotOneOfTheMakeIsRefused`, `CarResourceTest.aTypedNameIsSavedAsTheListWritesIt` |
+| CAR-010 | A make or model that was typed before there were lists and is not in them MUST stay until its owner replaces or empties it, the model also only until the make changes; after that it MUST NOT come back | `CarMakeBATest`, `CarResourceTest.anOldMakeThatIsNotInTheListStaysUntilItsOwnerReplacesIt`, `CarResourceTest.anOldTextThatWasEmptiedDoesNotComeBack`, `CarResourceTest.anOldModelThatIsNotInTheListStaysOnlyWithTheSameMake` |
 | PHN-001 | A phone told again MUST stay one phone, with the newest address | `PhoneResourceTest.aNewAddressReplacesTheOldOne` |
 | PHN-002 | A person MUST have at most 10 phones; one more pushes out the one not seen longest | `PhoneResourceTest.theEleventhPhonePushesOutTheOneNotSeenLongest` |
 | PHN-003 | A member MUST NOT learn anything about the phone of another person, nor change it by its id | `PhoneResourceTest.aForeignPhoneLooksLikeNoPhoneAndStaysAsItIs` |
@@ -66,7 +68,7 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | What | Why it is kept | Until when |
 | --- | --- | --- |
 | Name and number plate of a car | Its owner recognises it by them in the list. The plate may be left out | Until the owner of the server deletes the car; a better way is [question Q4](../../../docs/open-questions.md) |
-| Make, model, year and fuel of a car | A workshop asks for them, and the fuel decides the unit of a fill. All may be left out | As long as the car |
+| Make, model, year and fuel of a car | A workshop asks for them, and the fuel decides the unit of a fill. All may be left out. Make and model are kept as names of the list with their keys; what was typed before there were lists can say anything and stays until its owner replaces it | As long as the car |
 | The fills of a car: day, kilometres, fuel, amount and what was paid. Never where | Its owner sees what the car uses and what it costs | Until the owner deletes the fill, or as long as the car |
 | When something was imported into a car, what kind, and a hash of what was sent, from which nobody can read the entries. Never the file | A repeated click is one import, and it is known which fills came together | As long as the car |
 | The papers of a car: kind, first and last day, and what it cost. The price may be left out | Its owner sees what ends and when and what the car costs, and later is reminded | Until the owner deletes the paper, or as long as the car |

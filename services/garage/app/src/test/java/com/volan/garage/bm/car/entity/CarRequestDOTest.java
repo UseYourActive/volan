@@ -11,7 +11,8 @@ import org.junit.jupiter.params.provider.CsvSource;
 class CarRequestDOTest {
 
   private static final CarDetailsDO FULL =
-      new CarDetailsDO("Family car", "TEST 001", "Toyota", "Corolla", 2015, Fuel.PETROL);
+      new CarDetailsDO(
+          "Family car", "TEST 001", "toyota", "Toyota", "corolla", "Corolla", 2015, Fuel.PETROL);
 
   @Test
   void theSameContentIsTheSameCar() {
@@ -47,7 +48,8 @@ class CarRequestDOTest {
       final String model,
       final Integer year,
       final String fuel) {
-    final var details = new CarDetailsDO(name, plate, make, model, year, Fuel.valueOf(fuel));
+    final var details =
+        new CarDetailsDO(name, plate, "toyota", make, "corolla", model, year, Fuel.valueOf(fuel));
     return new CarRequestDO("anna", "click-0001", details)
         .asksFor(new CarBE(UUID.randomUUID(), "anna", FULL, Instant.EPOCH, null));
   }
