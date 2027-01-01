@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T06:50:31.561Z",
+  "at": "2027-01-01T06:51:14.254Z",
   "limit": null,
   "tickets": [
     {
@@ -17,10 +17,10 @@
       "issue": 56,
       "title": "Add and open attachments in the client",
       "kind": "same-file",
-      "reason": "same file as ticket #295: `web/src/app/features/papers`",
+      "reason": "same file as PR #529: `web/e2e/frame.spec.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/features/papers\",null,295,null,null,null,null]",
-      "since": "2027-01-01T06:23:26.006Z"
+      "state": "[\"same-file\",null,\"web/e2e/frame.spec.ts\",529,null,null,null,null,null]",
+      "since": "2027-01-01T06:51:14.254Z"
     },
     {
       "repo": "volan",
@@ -208,11 +208,11 @@
       "repo": "volan",
       "issue": 287,
       "title": "Choose make and model from lists in the client",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "pr",
+      "reason": "PR #529 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2027-01-01T06:24:09.333Z"
+      "state": "[\"pr\",\"checks\",null,529,null,null,null,null,null]",
+      "since": "2027-01-01T06:51:14.254Z"
     },
     {
       "repo": "volan",
@@ -631,10 +631,10 @@
       "issue": 389,
       "title": "Stay signed in when the connection comes back only some seconds after the page woke up",
       "kind": "same-file",
-      "reason": "same file as ticket #495: `web/e2e/pages.ts`",
+      "reason": "same file as PR #529: `web/e2e/renewal.spec.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/e2e/pages.ts\",null,495,null,null,null,null]",
-      "since": "2027-01-01T06:23:26.006Z"
+      "state": "[\"same-file\",null,\"web/e2e/renewal.spec.ts\",529,null,null,null,null,null]",
+      "since": "2027-01-01T06:51:14.254Z"
     },
     {
       "repo": "volan",
@@ -671,20 +671,20 @@
       "issue": 466,
       "title": "A slipped digit in the kilometres of a new fill is asked about, and the entry that blocks it is named",
       "kind": "same-file",
-      "reason": "same file as ticket #287: `web/src/app/shared/draft.ts`",
+      "reason": "same file as PR #529: `web/e2e/pictures.spec.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/shared/draft.ts\",null,287,null,null,null,null]",
-      "since": "2027-01-01T06:23:26.006Z"
+      "state": "[\"same-file\",null,\"web/e2e/pictures.spec.ts\",529,null,null,null,null,null]",
+      "since": "2027-01-01T06:51:14.254Z"
     },
     {
       "repo": "volan",
       "issue": 495,
       "title": "The browser test about a new car passes whatever other tests add at the same moment",
       "kind": "same-file",
-      "reason": "same file as ticket #287: `web/e2e/cars.spec.ts`",
+      "reason": "same file as PR #529: `web/e2e/cars.spec.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/e2e/cars.spec.ts\",null,287,null,null,null,null]",
-      "since": "2027-01-01T06:23:26.006Z"
+      "state": "[\"same-file\",null,\"web/e2e/cars.spec.ts\",529,null,null,null,null,null]",
+      "since": "2027-01-01T06:51:14.254Z"
     },
     {
       "repo": "volan",
@@ -700,11 +700,13 @@
       "repo": "volan",
       "issue": 509,
       "title": "The links of \"What ends next\" show the whole ring of the focus",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,528,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T06:50:31.561Z"
+      "kind": "running",
+      "reason": "running: designer on PR #528",
+      "also": [
+        "PR #528 is being changed"
+      ],
+      "state": "[\"running\",null,null,528,null,null,null,\"designer\",null]",
+      "since": "2027-01-01T06:51:14.254Z"
     }
   ]
 }
