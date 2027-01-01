@@ -1,18 +1,16 @@
 {
-  "at": "2027-01-01T05:47:15.365Z",
+  "at": "2027-01-01T05:49:21.405Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 46,
       "title": "Reminders before a paper ends",
-      "kind": "running",
-      "reason": "running: domain-specialist on PR #519",
-      "also": [
-        "PR #519 is being changed"
-      ],
-      "state": "[\"running\",null,null,519,null,null,null,\"domain-specialist\",null]",
-      "since": "2027-01-01T05:30:40.143Z"
+      "kind": "pr",
+      "reason": "PR #519 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,519,null,null,null,null,null]",
+      "since": "2027-01-01T05:49:21.405Z"
     },
     {
       "repo": "volan",
