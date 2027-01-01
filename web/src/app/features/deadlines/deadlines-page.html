@@ -1,0 +1,82 @@
+<h1>{{ t().deadlines.title }}</h1>
+@if (deadlines.hasValue()) {
+  @if (!hasCars()) {
+    <p class="sentence">{{ t().deadlines.noCars }}</p>
+    <a matButton="filled" routerLink="/cars/new">{{ t().cars.create }}</a>
+  } @else {
+    @if (first(); as first) {
+      @if (!first.urgent) {
+        <p class="sentence">{{ t().deadlines.nothingSoon }}</p>
+      }
+      <p class="next">
+        <span class="large" [class.soon]="first.urgent">{{ first.number }}</span>{{ ' '
+        }}<span class="words">{{ first.words }}</span>
+      </p>
+      <p class="where">{{ first.where }}</p>
+      <div class="table-frame">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{{ t().papers.paper }}</th>
+              <th scope="col">{{ t().deadlines.ends }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (paper of shownPapers(); track paper.paperId) {
+              <tr>
+                <td>
+                  <a [routerLink]="['/cars', paper.carId]">{{ paper.name }}</a>
+                </td>
+                <td class="value">
+                  <div class="ends" [class.urgent]="paper.urgent">
+                    <p>{{ paper.ends }}</p>
+                    <p>{{ paper.day }}</p>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <p role="status">{{ t().papers.shown(shownPapers().length) }}</p>
+      @if (morePapers()) {
+        <button matButton="outlined" type="button" (click)="showMorePapers()">{{ t().papers.more }}</button>
+      }
+    } @else {
+      <p class="sentence">{{ t().deadlines.noPapers }}</p>
+    }
+    <section aria-labelledby="cars">
+      <h2 id="cars">{{ t().cars.title }}</h2>
+      <div class="table-frame">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{{ t().cars.name }}</th>
+              <th scope="col">{{ t().deadlines.missing }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (car of shownCars(); track car.carId) {
+              <tr>
+                <td>
+                  <a [routerLink]="['/cars', car.carId]">{{ car.name }}</a>
+                </td>
+                <td class="value" [class.none]="!car.missing">
+                  {{ car.missing || t().deadlines.nothingMissing }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <p role="status">{{ t().cars.shown(shownCars().length) }}</p>
+      @if (moreCars()) {
+        <button matButton="outlined" type="button" (click)="showMoreCars()">{{ t().cars.more }}</button>
+      }
+    </section>
+  }
+} @else if (deadlines.isLoading()) {
+  <app-loading [text]="t().deadlines.loading" />
+} @else {
+  <app-problem [error]="deadlines.error()" canRepeat (again)="deadlines.reload()" />
+}

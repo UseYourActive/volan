@@ -48,12 +48,9 @@ test('Bulgarian words and the euro are drawn in Sofia Sans, which only the clien
   const euro = page.getByRole('table').getByText('€').first();
   expect(await lettersOf(page, euro)).toEqual(['Sofia Sans']);
 
-  // The letters of the one large number; no page has one yet
-  const faces = await page.evaluate(async () => {
-    const loaded = await document.fonts.load('600 64px "Sofia Sans Semi Condensed"', '12 дни');
-    return loaded.map((face) => face.status);
-  });
-  expect(faces).toEqual(['loaded', 'loaded']);
+  // The one large number has letters of its own
+  await page.getByRole('link', { name: 'Volan' }).click();
+  expect(await lettersOf(page, page.getByText('3 дни', { exact: true }))).toEqual(['Sofia Sans Semi Condensed']);
 
   expect(asked.length).toBeGreaterThanOrEqual(4);
   expect(asked.filter((url) => new URL(url).origin !== new URL(baseURL ?? '').origin)).toEqual([]);

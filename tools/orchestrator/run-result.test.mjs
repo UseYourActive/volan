@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { test } from 'node:test';
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { decide, LABEL } from './decide.mjs';
@@ -43,6 +43,15 @@ test('builders check with the quick check, and who looks at pages starts the app
     assert.doesNotMatch(text, /quick\.mjs/);
   }
   assert.doesNotMatch(buildPrompt({ role: 'code-reviewer', reason: 'review-needed', pr: 3 }), /Start the application/);
+});
+
+test('every builder proves its sentences with the playbook before handing in, also after a review', () => {
+  const playbook = 'agents/playbooks/documents-after-a-change.md';
+  for (const reason of ['start', 'changes-requested', 'scheduled']) {
+    assert.ok(buildPrompt({ role: 'backend-developer', reason, pr: 3 }).includes(`\`.control/${playbook}\``), reason);
+  }
+  assert.ok(!buildPrompt({ role: 'examiner', reason: 'review-needed', pr: 3 }).includes(playbook));
+  assert.ok(existsSync(here(`../../${playbook}`)), 'the prompt names a file that is there');
 });
 
 test('every prompt names the repository, and that work of another one is a ticket there', () => {

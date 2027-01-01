@@ -19,6 +19,11 @@ interface Entry {
 /** The pages of the menu, in this order. A new page adds its line here, once it exists. Its name fits a phone (D1.3). */
 const PAGES: Entry[] = [
   {
+    path: '/',
+    name: (t) => t.deadlines.menu,
+    icon: 'M4 6H20V20H4ZM4 10.5H20M8 3.5V6M16 3.5V6M12 13V15.5L14 17',
+  },
+  {
     path: '/cars',
     name: (t) => t.cars.title,
     icon: 'M4 18V12.5L6.2 6.5H17.8L20 12.5V18ZM4 12.5H20M6 18V20M18 18V20M7 15.3H8.5M15.5 15.3H17',

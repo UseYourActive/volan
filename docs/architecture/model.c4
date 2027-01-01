@@ -60,7 +60,7 @@ model {
     technology 'OpenID Connect'
     description 'Knows who somebody is and whether they are a member'
   }
-  member -> volan.web 'Adds, sees, changes and archives cars'
+  member -> volan.web 'Sees what ends next; adds, sees, changes and archives cars'
   volan.web -> login 'Leads people to it, gets a token'
   volan.web -> volan.gateway 'Calls the services'
   volan.web -> volan.garage 'Uses the contract garage-v1, through the gateway'

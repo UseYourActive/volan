@@ -1,9 +1,15 @@
 <header>
-  <a class="name" routerLink="/cars">{{ t().app.name }}</a>
+  <a class="name" routerLink="/">{{ t().app.name }}</a>
   <div class="bar">
     <nav [attr.aria-label]="t().app.menu">
       @for (page of pages; track page.path) {
-        <a class="entry" [routerLink]="page.path" routerLinkActive="here" ariaCurrentWhenActive="page">
+        <a
+          class="entry"
+          [routerLink]="page.path"
+          routerLinkActive="here"
+          [routerLinkActiveOptions]="{ exact: page.path === '/' }"
+          ariaCurrentWhenActive="page"
+        >
           <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="page.icon" /></svg>
           {{ page.name(t()) }}
         </a>

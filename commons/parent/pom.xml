@@ -12,7 +12,8 @@
     <maven.compiler.parameters>true</maven.compiler.parameters>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <commons.version>0.1.0</commons.version>
-    <quarkus.version>3.40.2.1</quarkus.version>
+    <!-- The agent server of Quarkus reads our version from the property with exactly this name. -->
+    <quarkus.platform.version>3.40.2.1</quarkus.platform.version>
     <quarkus-jooq.version>2.2.0</quarkus-jooq.version>
     <!-- The version quarkus-jooq was built with. Both move together. -->
     <jooq.version>3.20.3</jooq.version>
@@ -23,8 +24,6 @@
     <assertj.version>3.27.7</assertj.version>
     <wiremock.version>3.13.3</wiremock.version>
     <openapi-generator.version>7.29.0</openapi-generator.version>
-    <!-- Not 1.10 or newer: from there on its authors ask that agents do not use it. -->
-    <jqwik.version>1.9.3</jqwik.version>
     <jacoco.version>0.8.16</jacoco.version>
     <!-- Share of the lines and branches that tests run. A repository may set them higher; lowering needs a person. -->
     <coverage.line.minimum>0.80</coverage.line.minimum>
@@ -38,7 +37,7 @@
       <dependency>
         <groupId>io.quarkus.platform</groupId>
         <artifactId>quarkus-bom</artifactId>
-        <version>${quarkus.version}</version>
+        <version>${quarkus.platform.version}</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -99,11 +98,6 @@
         <groupId>com.tngtech.archunit</groupId>
         <artifactId>archunit</artifactId>
         <version>${archunit.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>net.jqwik</groupId>
-        <artifactId>jqwik</artifactId>
-        <version>${jqwik.version}</version>
       </dependency>
       <dependency>
         <groupId>org.assertj</groupId>
@@ -240,7 +234,7 @@
         <plugin>
           <groupId>io.quarkus.platform</groupId>
           <artifactId>quarkus-maven-plugin</artifactId>
-          <version>${quarkus.version}</version>
+          <version>${quarkus.platform.version}</version>
           <extensions>true</extensions>
           <executions>
             <execution>
