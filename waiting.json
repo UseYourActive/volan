@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T11:20:51.859Z",
+  "at": "2027-01-01T11:22:02.234Z",
   "limit": null,
   "tickets": [
     {
@@ -16,11 +16,13 @@
       "repo": "volan",
       "issue": 72,
       "title": "Add, change and archive a car in the app",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to solve a merge conflict",
-      "also": [],
-      "state": "[\"next\",null,null,553,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2027-01-01T11:20:51.859Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #553",
+      "also": [
+        "PR #553 is being changed"
+      ],
+      "state": "[\"running\",null,null,553,null,null,null,\"frontend-developer\",null]",
+      "since": "2027-01-01T11:22:02.234Z"
     },
     {
       "repo": "volan",
@@ -190,13 +192,11 @@
       "repo": "volan",
       "issue": 300,
       "title": "The page of a car: the days until something ends, and a line of twelve months",
-      "kind": "running",
-      "reason": "running: ui-tester on PR #561",
-      "also": [
-        "PR #561 is being changed"
-      ],
-      "state": "[\"running\",null,null,561,null,null,null,\"ui-tester\",null]",
-      "since": "2027-01-01T11:18:51.042Z"
+      "kind": "next",
+      "reason": "next: frontend-developer starts to solve a merge conflict",
+      "also": [],
+      "state": "[\"next\",null,null,561,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2027-01-01T11:22:02.234Z"
     },
     {
       "repo": "volan",
@@ -422,13 +422,11 @@
       "repo": "volan",
       "issue": 360,
       "title": "Somebody a car is shared with reads it, and a stranger still gets nothing",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #559",
-      "also": [
-        "PR #559 is being changed"
-      ],
-      "state": "[\"running\",null,null,559,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T11:05:19.809Z"
+      "kind": "next",
+      "reason": "next: backend-developer starts to solve a merge conflict",
+      "also": [],
+      "state": "[\"next\",null,null,559,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2027-01-01T11:22:02.234Z"
     },
     {
       "repo": "volan",
