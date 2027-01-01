@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T02:10:03.598Z",
+  "at": "2027-01-01T02:11:15.057Z",
   "limit": null,
   "tickets": [
     {
@@ -27,12 +27,12 @@
       "issue": 53,
       "title": "Page: what the car costs",
       "kind": "running",
-      "reason": "running: designer on PR #485",
+      "reason": "running: ui-tester on PR #485",
       "also": [
         "PR #485 is being changed"
       ],
-      "state": "[\"running\",null,null,485,null,null,null,\"designer\",null]",
-      "since": "2027-01-01T02:09:14.798Z"
+      "state": "[\"running\",null,null,485,null,null,null,\"ui-tester\",null]",
+      "since": "2027-01-01T02:11:15.057Z"
     },
     {
       "repo": "volan",
@@ -260,23 +260,23 @@
       "repo": "volan",
       "issue": 292,
       "title": "An insurance and a tax know their parts and which of them are paid",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #488",
-      "also": [
-        "PR #488 is being changed"
-      ],
-      "state": "[\"running\",null,null,488,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T01:56:42.428Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [],
+      "state": "[\"next\",null,null,488,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T02:11:15.057Z"
     },
     {
       "repo": "volan",
       "issue": 294,
       "title": "Forms of their own for vignette and inspection",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to solve a merge conflict",
-      "also": [],
-      "state": "[\"next\",null,null,489,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2027-01-01T02:10:03.598Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #489",
+      "also": [
+        "PR #489 is being changed"
+      ],
+      "state": "[\"running\",null,null,489,null,null,null,\"frontend-developer\",null]",
+      "since": "2027-01-01T02:11:15.057Z"
     },
     {
       "repo": "volan",
