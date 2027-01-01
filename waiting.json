@@ -1,16 +1,16 @@
 {
-  "at": "2027-01-01T10:48:08.548Z",
+  "at": "2027-01-01T10:49:28.471Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 47,
       "title": "Show reminders in the client",
-      "kind": "pr",
-      "reason": "PR #558 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,558,null,null,null,null,null]",
-      "since": "2027-01-01T10:33:37.500Z"
+      "state": "[\"next\",null,null,558,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T10:49:28.471Z"
     },
     {
       "repo": "volan",
