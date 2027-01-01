@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T04:52:31.735Z",
+  "at": "2027-01-01T04:53:13.940Z",
   "limit": null,
   "tickets": [
     {
@@ -712,13 +712,11 @@
       "repo": "volan",
       "issue": 472,
       "title": "The documents say what the app of release 0.2.0 does, and that it needs https",
-      "kind": "running",
-      "reason": "running: document-writer",
-      "also": [
-        "PR #514 is being changed"
-      ],
-      "state": "[\"running\",null,null,null,null,null,null,\"document-writer\",null]",
-      "since": "2027-01-01T04:51:50.248Z"
+      "kind": "pr",
+      "reason": "PR #514 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,514,null,null,null,null,null]",
+      "since": "2027-01-01T04:53:13.940Z"
     },
     {
       "repo": "volan",
