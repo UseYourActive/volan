@@ -99,6 +99,32 @@ export async function tabTo(page: Page, wanted: Locator, steps = 15): Promise<vo
   await expect(wanted).toBeFocused();
 }
 
+/** What the ring needs around a control: its width and its distance. */
+export const ROOM = 5;
+
+/** The sides on which something that cuts off its content leaves less room than the ring needs. */
+export const cutOff = (element: Locator) =>
+  element.evaluate((e, room) => {
+    const own = e.getBoundingClientRect();
+    const found: string[] = [];
+    for (let one = e.parentElement; one && one !== document.body; one = one.parentElement) {
+      const { overflowX, overflowY, clipPath } = getComputedStyle(one);
+      if (overflowX === 'visible' && overflowY === 'visible' && clipPath === 'none') continue;
+      const box = one.getBoundingClientRect();
+      const left = box.left + one.clientLeft;
+      const top = box.top + one.clientTop;
+      const free = {
+        left: own.left - left,
+        top: own.top - top,
+        right: left + one.clientWidth - own.right,
+        bottom: top + one.clientHeight - own.bottom,
+      };
+      for (const [side, px] of Object.entries(free))
+        if (px < room) found.push(`${side} of ${one.tagName} ${one.className}: ${px} px`);
+    }
+    return found;
+  }, ROOM);
+
 /** Waits until nothing fades or moves any more: in the middle of a fade every colour is a wrong one. */
 export async function standsStill(page: Page): Promise<void> {
   await page.evaluate(async () => {

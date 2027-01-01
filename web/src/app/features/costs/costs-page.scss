@@ -84,8 +84,9 @@ section {
   margin-top: var(--space-4);
 }
 
+/* The frame cuts off what stands over its edge: beside the link of a kind there is room for the ring of the focus */
 .table-frame :is(th, td):first-child {
-  padding-inline-start: 0;
+  padding-inline-start: var(--space-1);
 }
 
 .table-frame :is(th, td):last-child {

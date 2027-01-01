@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { chooseLanguage, looksRight, signIn, tabTo, test } from './pages';
+import { chooseLanguage, cutOff, looksRight, signIn, tabTo, test } from './pages';
 
 const COSTS = '**/garage/v1/cars/*/costs?**';
 /** A browser reports every refused answer, and these tests ask for them. */
@@ -82,6 +82,7 @@ test('the costs of a year are read and another time is chosen, with the keyboard
   await looksRight(page);
 
   await tabTo(page, link(page, 'Tyres'), PAST_THE_PAGE);
+  expect(await cutOff(link(page, 'Tyres')), 'the ring of the focus is cut off').toEqual([]);
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Expenses and service history' })).toBeVisible();
   expect(new URL(page.url()).search).toBe('?show=history');
