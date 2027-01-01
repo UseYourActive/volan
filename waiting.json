@@ -1,26 +1,16 @@
 {
-  "at": "2027-01-01T06:24:09.333Z",
+  "at": "2027-01-01T06:35:30.559Z",
   "limit": null,
   "tickets": [
-    {
-      "repo": "volan",
-      "issue": 46,
-      "title": "Reminders before a paper ends",
-      "kind": "pr",
-      "reason": "PR #519 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,519,null,null,null,null,null]",
-      "since": "2027-01-01T06:24:09.333Z"
-    },
     {
       "repo": "volan",
       "issue": 47,
       "title": "Show reminders in the client",
       "kind": "waits-for",
-      "reason": "waits for ticket #46, #295",
+      "reason": "waits for ticket #295",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[46,295],null,null,null]",
-      "since": "2026-12-31T17:56:18.834Z"
+      "state": "[\"waits-for\",null,null,null,null,[295],null,null,null]",
+      "since": "2027-01-01T06:35:30.559Z"
     },
     {
       "repo": "volan",
@@ -97,10 +87,10 @@
       "issue": 78,
       "title": "Reminders reach the phone without the services of Google",
       "kind": "waits-for",
-      "reason": "waits for ticket #73, #46",
+      "reason": "waits for ticket #73",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[73,46],null,null,null]",
-      "since": "2026-12-31T17:56:18.834Z"
+      "state": "[\"waits-for\",null,null,null,null,[73],null,null,null]",
+      "since": "2027-01-01T06:35:30.559Z"
     },
     {
       "repo": "volan",
@@ -116,11 +106,11 @@
       "repo": "volan",
       "issue": 81,
       "title": "The service wakes phones through Google",
-      "kind": "waits-for",
-      "reason": "waits for ticket #46",
+      "kind": "next",
+      "reason": "next: backend-developer starts to start",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[46],null,null,null]",
-      "since": "2026-12-31T17:56:18.834Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2027-01-01T06:35:30.559Z"
     },
     {
       "repo": "volan",
@@ -248,11 +238,11 @@
       "repo": "volan",
       "issue": 302,
       "title": "One picture of each car in the service, for its owner only",
-      "kind": "same-file",
-      "reason": "same file as PR #519: `services/garage/app/src/main/java/com/volan/garage/bm/car/boundary/CarBF.java`",
+      "kind": "next",
+      "reason": "next: backend-developer starts to start",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/boundary/CarBF.java\",519,null,null,null,null,null]",
-      "since": "2027-01-01T05:21:51.851Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2027-01-01T06:35:30.559Z"
     },
     {
       "repo": "volan",
@@ -299,10 +289,10 @@
       "issue": 316,
       "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
       "kind": "same-file",
-      "reason": "same file as PR #519: `services/garage/db-migration/common`",
+      "reason": "same file as ticket #302: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",519,null,null,null,null,null]",
-      "since": "2027-01-01T05:21:51.851Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",null,302,null,null,null,null]",
+      "since": "2027-01-01T06:35:30.559Z"
     },
     {
       "repo": "volan",
@@ -389,10 +379,10 @@
       "issue": 339,
       "title": "See the imports of a car and take one back, in the service",
       "kind": "same-file",
-      "reason": "same file as PR #519: `services/garage/app`",
+      "reason": "same file as ticket #302: `services/garage/app`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app\",519,null,null,null,null,null]",
-      "since": "2027-01-01T06:23:26.006Z"
+      "state": "[\"same-file\",null,\"services/garage/app\",null,302,null,null,null,null]",
+      "since": "2027-01-01T06:35:30.559Z"
     },
     {
       "repo": "volan",
@@ -539,10 +529,10 @@
       "issue": 364,
       "title": "What ends next and reminders also reach people a car is shared with, in the service",
       "kind": "waits-for",
-      "reason": "waits for ticket #360, #46, #81",
+      "reason": "waits for ticket #360, #81",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[360,46,81],null,null,null]",
-      "since": "2026-12-31T17:56:18.834Z"
+      "state": "[\"waits-for\",null,null,null,null,[360,81],null,null,null]",
+      "since": "2027-01-01T06:35:30.559Z"
     },
     {
       "repo": "volan",
@@ -579,10 +569,10 @@
       "issue": 369,
       "title": "A car knows its ecological group, in the service",
       "kind": "same-file",
-      "reason": "same file as PR #519: `services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java`",
+      "reason": "same file as ticket #302: `services/garage/app/src/main/java/com/volan/garage/api/garage/v1/boundary/CarResource.java`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java\",519,null,null,null,null,null]",
-      "since": "2027-01-01T05:21:51.851Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/api/garage/v1/boundary/CarResource.java\",null,302,null,null,null,null]",
+      "since": "2027-01-01T06:35:30.559Z"
     },
     {
       "repo": "volan",
@@ -661,10 +651,10 @@
       "issue": 454,
       "title": "An index that gave up while it was built is cleared away and built again by the next run",
       "kind": "same-file",
-      "reason": "same file as PR #519: `services/garage/localdeployment/compose.yaml`",
+      "reason": "same file as ticket #302: `services/garage/db-migration`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/localdeployment/compose.yaml\",519,null,null,null,null,null]",
-      "since": "2027-01-01T06:23:26.006Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration\",null,302,null,null,null,null]",
+      "since": "2027-01-01T06:35:30.559Z"
     },
     {
       "repo": "volan",
