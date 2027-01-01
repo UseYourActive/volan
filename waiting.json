@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T11:18:51.042Z",
+  "at": "2027-01-01T11:19:51.003Z",
   "limit": null,
   "tickets": [
     {
@@ -58,11 +58,11 @@
       "repo": "volan",
       "issue": 76,
       "title": "What a car costs, in the app",
-      "kind": "pr",
-      "reason": "PR #550 is approved and waits to be merged; no ticket waits for its files",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to solve a merge conflict",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,550,null,null,null,null,null]",
-      "since": "2027-01-01T10:40:02.405Z"
+      "state": "[\"next\",null,null,550,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2027-01-01T11:19:51.003Z"
     },
     {
       "repo": "volan",
@@ -666,11 +666,11 @@
       "repo": "volan",
       "issue": 566,
       "title": "Four usual times for reminders, which each person switches on and off, in the service",
-      "kind": "next",
-      "reason": "next: architect starts for its plan",
+      "kind": "running",
+      "reason": "running: architect",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"architect\",\"run\"]",
-      "since": "2027-01-01T11:18:51.042Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"architect\",null]",
+      "since": "2027-01-01T11:19:51.003Z"
     },
     {
       "repo": "volan",
@@ -946,13 +946,11 @@
       "repo": "volan",
       "issue": 599,
       "title": "Compare the ways to send an SMS, free and paid",
-      "kind": "running",
-      "reason": "running: architect on PR #614",
-      "also": [
-        "PR #614 is being changed"
-      ],
-      "state": "[\"running\",null,null,614,null,null,null,\"architect\",null]",
-      "since": "2027-01-01T11:16:27.714Z"
+      "kind": "pr",
+      "reason": "PR #614 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,614,null,null,null,null,null]",
+      "since": "2027-01-01T11:19:51.003Z"
     },
     {
       "repo": "volan",
