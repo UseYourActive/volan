@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T01:08:09.421Z",
+  "at": "2027-01-01T01:09:56.968Z",
   "limit": null,
   "tickets": [
     {
@@ -773,10 +773,10 @@
       "issue": 403,
       "title": "Signing out of the app ends its lasting session at Keycloak, also for a copied token",
       "kind": "pr",
-      "reason": "PR #455 is approved and waits to be merged; 1 ticket waits for its files",
+      "reason": "PR #455 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,455,null,null,null,null,null]",
-      "since": "2027-01-01T00:49:45.391Z"
+      "state": "[\"pr\",\"checks\",null,455,null,null,null,null,null]",
+      "since": "2027-01-01T01:09:56.968Z"
     },
     {
       "repo": "volan",
