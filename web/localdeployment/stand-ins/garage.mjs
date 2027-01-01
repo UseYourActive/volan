@@ -1,4 +1,4 @@
-// Plays the cars, makes and models, fills, papers, what ends next, expenses and costs of the service garage for the client: enough to work on pages without starting it. It follows the contract
+// Plays the cars, makes and models, fills, papers and their proposals, what ends next, expenses and costs of the service garage for the client: enough to work on pages without starting it. It follows the contract
 // api-management/used/garage-v1; whether the two really fit is tested with the real service (devtools, tools/local/cluster.mjs test).
 import { randomUUID } from 'node:crypto';
 import { details, NAMES, readCar } from './garage/cars.mjs';
@@ -9,9 +9,10 @@ import { expensesOf, someExpenses } from './garage/expenses.mjs';
 import { fillsOf, someFills } from './garage/fills.mjs';
 import { fromLists, makesOf } from './garage/makes.mjs';
 import { papersOf, somePapers } from './garage/papers.mjs';
+import { proposalOf } from './garage/proposals.mjs';
 
 /** What stands below /cars/{carId}/. Every feature has its own file in garage/. */
-const OF_CAR = { papers: papersOf, fills: fillsOf, expenses: expensesOf, costs: costsOf };
+const OF_CAR = { papers: papersOf, 'paper-proposal': proposalOf, fills: fillsOf, expenses: expensesOf, costs: costsOf };
 
 /** Anna has more cars than fit on a page; the others start with none. */
 export function garage() {

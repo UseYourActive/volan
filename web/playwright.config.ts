@@ -10,6 +10,8 @@ export default defineConfig({
   outputDir: 'test-results/browser',
   timeout: 30_000,
   fullyParallel: true,
+  // The machine of the checks has nothing else to do. With half of its cores, as usual, the job reached its time limit
+  workers: process.env['CI'] ? '100%' : '50%',
   forbidOnly: !!process.env['CI'],
   retries: 0, // a test that passes the second time is a fault that was not looked at
   reporter: [['list'], ['junit', { outputFile: 'test-results/browser.xml' }], ['html', { open: 'never' }]],

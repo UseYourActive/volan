@@ -1,0 +1,53 @@
+@use '@angular/material' as mat;
+
+:host,
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+:host {
+  max-width: var(--reading);
+}
+
+/* A note that says nothing takes no room */
+.quiet {
+  margin-bottom: calc(-1 * var(--space-2));
+}
+
+summary {
+  box-sizing: border-box;
+  width: fit-content;
+  min-height: var(--touch);
+  padding: var(--space-1) 0;
+  line-height: var(--space-3);
+  cursor: pointer;
+}
+
+/* The name of a field stands on its border, so it needs a little room above */
+.fields {
+  padding-top: var(--space-1);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Lower fields, 44px as in the form of a car: a part of what keeps the button on the screen with a kept draft */
+@media (width < 600px) {
+  :host {
+    @include mat.form-field-density(-3);
+  }
+
+  app-draft-note:not(.quiet) {
+    margin-bottom: calc(-1 * var(--space-1));
+  }
+
+  /* Beside a closed "More", and only as wide as the button, so that "More" can still be pressed */
+  details:not([open]) + .actions {
+    align-self: flex-end;
+    margin-top: calc(-1 * (var(--touch) + var(--space-2)));
+  }
+}

@@ -37,6 +37,7 @@ It should feel like the instruments of a well-made car: much quiet space, one nu
 | Dates such as 02/27/2026 | As `Language` writes them |
 | An insurance from 4 March to 4 March | To 3 March, one year less a day |
 | All four forms for papers on one page | Only the chosen one, on the whole page |
+| The last day of a paper as a large number | A field, because the person can change it |
 | A light patch below the car in dark mode | A dark shadow or none |
 | Text below 14 px | At least 14 px |
 | The lower half of the page empty, for costs and papers | A larger chart, more rows |
