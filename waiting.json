@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T04:05:56.096Z",
+  "at": "2027-01-01T04:11:32.744Z",
   "limit": null,
   "tickets": [
     {
@@ -239,22 +239,22 @@
       "issue": 292,
       "title": "An insurance and a tax know their parts and which of them are paid",
       "kind": "running",
-      "reason": "running: ui-tester on PR #488",
+      "reason": "running: code-reviewer on PR #488",
       "also": [
         "PR #488 is being changed"
       ],
-      "state": "[\"running\",null,null,488,null,null,null,\"ui-tester\",null]",
-      "since": "2027-01-01T04:05:56.096Z"
+      "state": "[\"running\",null,null,488,null,null,null,\"code-reviewer\",null]",
+      "since": "2027-01-01T04:11:32.744Z"
     },
     {
       "repo": "volan",
       "issue": 294,
       "title": "Forms of their own for vignette and inspection",
-      "kind": "pr",
-      "reason": "PR #489 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,489,null,null,null,null,null]",
-      "since": "2027-01-01T03:59:15.473Z"
+      "state": "[\"next\",null,null,489,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T04:11:32.744Z"
     },
     {
       "repo": "volan",
