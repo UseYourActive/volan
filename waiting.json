@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:36:36.636Z",
+  "at": "2027-01-01T10:38:20.050Z",
   "limit": null,
   "tickets": [
     {
@@ -26,11 +26,11 @@
       "repo": "volan",
       "issue": 72,
       "title": "Add, change and archive a car in the app",
-      "kind": "pr",
-      "reason": "PR #553 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,553,null,null,null,null,null]",
-      "since": "2027-01-01T10:31:29.491Z"
+      "state": "[\"next\",null,null,553,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T10:38:20.050Z"
     },
     {
       "repo": "volan",
@@ -67,12 +67,12 @@
       "issue": 76,
       "title": "What a car costs, in the app",
       "kind": "running",
-      "reason": "running: examiner on PR #550",
+      "reason": "running: code-reviewer on PR #550",
       "also": [
         "PR #550 is being changed"
       ],
-      "state": "[\"running\",null,null,550,null,null,null,\"examiner\",null]",
-      "since": "2027-01-01T10:36:36.636Z"
+      "state": "[\"running\",null,null,550,null,null,null,\"code-reviewer\",null]",
+      "since": "2027-01-01T10:38:20.050Z"
     },
     {
       "repo": "volan",
@@ -697,6 +697,46 @@
       "also": [],
       "state": "[\"idea\",null,null,null,null,null,null,null,null]",
       "since": "2027-01-01T10:34:38.531Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 562,
+      "title": "Каско beside the liability insurance, in the service",
+      "kind": "same-file",
+      "reason": "same file as PR #559: `services/garage/app/src/main/java/com/volan/garage/bm/paper/control/PaperChangesBA.java`",
+      "also": [],
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/paper/control/PaperChangesBA.java\",559,null,null,null,null,null]",
+      "since": "2027-01-01T10:38:20.050Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 563,
+      "title": "Гражданска отговорност and Каско have their own names in the web client and the app",
+      "kind": "waits-for",
+      "reason": "waits for ticket #562, #47, #76, #300",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[562,47,76,300],null,null,null]",
+      "since": "2027-01-01T10:38:20.050Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 564,
+      "title": "Add, renew and change a Каско in the web client",
+      "kind": "waits-for",
+      "reason": "waits for ticket #563",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[563],null,null,null]",
+      "since": "2027-01-01T10:38:20.050Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 565,
+      "title": "Каско in the app, with the telephone for a damage",
+      "kind": "waits-for",
+      "reason": "waits for ticket #73, #564",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[73,564],null,null,null]",
+      "since": "2027-01-01T10:38:20.050Z"
     }
   ]
 }
