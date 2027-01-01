@@ -31,6 +31,8 @@ class PlayedGarage : ExternalResource() {
         val car: PlayedCar,
         val kind: String,
         val until: LocalDate,
+        /** The days of the parts that are not paid. */
+        val parts: List<LocalDate> = emptyList(),
     )
 
     private val server = MockWebServer()
@@ -101,10 +103,13 @@ class PlayedGarage : ExternalResource() {
 
             path == "/garage/v1/deadlines" -> {
                 val entries =
-                    papers.mapIndexed { i, paper ->
-                        // The days left are wrong on purpose: the app counts them itself
-                        """{"carId":"${idOf(paper.car.number)}","carName":"${paper.car.name}","paperId":"${idOf(1000 + i)}",""" +
-                            """"kind":"${paper.kind}","validUntil":"${paper.until}","daysLeft":77}"""
+                    papers.flatMapIndexed { i, paper ->
+                        val deadlines = paper.parts.map { it to "PAYMENT" } + (paper.until to "END")
+                        deadlines.map { (dueOn, reason) ->
+                            // The days left are wrong on purpose: the app counts them itself
+                            """{"carId":"${idOf(paper.car.number)}","carName":"${paper.car.name}","paperId":"${idOf(1000 + i)}",""" +
+                                """"kind":"${paper.kind}","validUntil":"${paper.until}","dueOn":"$dueOn","reason":"$reason","daysLeft":77}"""
+                        }
                     }
                 val inUse = cars.joinToString { """{"carId":"${idOf(it.number)}","name":"${it.name}","missing":[]}""" }
                 json("""{"papers":[${entries.joinToString()}],"cars":[$inUse]}""")

@@ -3,6 +3,7 @@ package com.volan.garage.bm.paper.entity;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.time.LocalDate;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -19,7 +20,8 @@ class PaperDetailsDOTest {
     final String kept = "Made  up";
 
     assertThat(insured(PaperKind.INSURANCE, typed, null).note()).isEqualTo(kept);
-    assertThat(new InsuranceDO(typed, typed)).isEqualTo(new InsuranceDO(kept, kept));
+    assertThat(new InsuranceDO(typed, typed, List.of()))
+        .isEqualTo(new InsuranceDO(kept, kept, List.of()));
     assertThat(new InspectionDO(InspectionResult.PASSED, null, typed).station()).isEqualTo(kept);
   }
 
@@ -37,7 +39,7 @@ class PaperDetailsDOTest {
   @CsvSource({"Made-up insurer,", ", MADE-UP-1", "Made-up insurer, MADE-UP-1"})
   void anInsuranceThatSaysSomethingStays(final String insurer, final String policyNumber) {
     assertThat(insured(PaperKind.INSURANCE, insurer, policyNumber).insurance())
-        .isEqualTo(new InsuranceDO(insurer, policyNumber));
+        .isEqualTo(new InsuranceDO(insurer, policyNumber, List.of()));
   }
 
   @Test
@@ -49,6 +51,14 @@ class PaperDetailsDOTest {
   private static PaperDetailsDO insured(
       final PaperKind kind, final String insurer, final String policyNumber) {
     return new PaperDetailsDO(
-        kind, DAY, DAY, null, insurer, new InsuranceDO(insurer, policyNumber), null, null, null);
+        kind,
+        DAY,
+        DAY,
+        null,
+        insurer,
+        new InsuranceDO(insurer, policyNumber, List.of()),
+        null,
+        null,
+        null);
   }
 }

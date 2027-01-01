@@ -5,6 +5,7 @@ import com.volan.app.api.ApiProblem
 import com.volan.app.api.Calls
 import com.volan.app.generated.garage.v1.apis.CarsApi
 import com.volan.app.generated.garage.v1.apis.DeadlinesApi
+import com.volan.app.generated.garage.v1.models.DeadlineReason
 import com.volan.app.generated.garage.v1.models.Deadlines
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -299,7 +300,15 @@ class Garage(
 
     private fun papersOf(deadlines: Deadlines) =
         deadlines.papers.mapIndexed { i, paper ->
-            Paper(paper.paperId.toString(), paper.carId.toString(), paper.carName, paper.kind.value, paper.validUntil.toEpochDay(), i)
+            Paper(
+                paper.paperId.toString(),
+                paper.carId.toString(),
+                paper.carName,
+                paper.kind.value,
+                paper.dueOn.toEpochDay(),
+                i,
+                payment = paper.reason == DeadlineReason.PAYMENT,
+            )
         }
 
     private fun ask() = service ?: calls().also { service = it }

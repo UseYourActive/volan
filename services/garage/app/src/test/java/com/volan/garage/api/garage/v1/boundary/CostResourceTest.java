@@ -10,7 +10,9 @@ import static com.volan.garage.testing.FillSteps.but;
 import static com.volan.garage.testing.FillSteps.full;
 import static com.volan.garage.testing.FillSteps.note;
 import static com.volan.garage.testing.PaperSteps.addPaper;
+import static com.volan.garage.testing.PaperSteps.insuranceInParts;
 import static com.volan.garage.testing.PaperSteps.paper;
+import static com.volan.garage.testing.PaperSteps.part;
 import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.contains;
@@ -195,6 +197,17 @@ class CostResourceTest {
     costs("?from=2025-12-31&to=2026-12-31")
         .body("totalCents", is(30_000))
         .body("byMonth[0].totalCents", is(30_000));
+  }
+
+  @Test
+  void aPaperPaidInPartsStillCountsInFullOnTheDayItBegins() {
+    final Map<String, Object> insurance =
+        insuranceInParts(part("2026-04-01", true), part("2027-01-01", false));
+    addPaper(member("anna"), car, "click-0001", but(insurance, "priceCents", 30_000))
+        .statusCode(201);
+
+    costs("?from=2026-04-01&to=2026-04-01").body("totalCents", is(30_000));
+    costs("?from=2026-04-02&to=2027-03-31").body("totalCents", is(0));
   }
 
   @Test
