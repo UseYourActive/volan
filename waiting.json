@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T03:43:41.898Z",
+  "at": "2027-01-01T03:44:44.183Z",
   "limit": null,
   "tickets": [
     {
@@ -26,13 +26,11 @@
       "repo": "volan",
       "issue": 53,
       "title": "Page: what the car costs",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #485",
-      "also": [
-        "PR #485 is being changed"
-      ],
-      "state": "[\"running\",null,null,485,null,null,null,\"frontend-developer\",null]",
-      "since": "2027-01-01T03:28:22.439Z"
+      "kind": "pr",
+      "reason": "PR #485 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,485,null,null,null,null,null]",
+      "since": "2027-01-01T03:44:44.183Z"
     },
     {
       "repo": "volan",
@@ -804,11 +802,11 @@
       "repo": "volan",
       "issue": 508,
       "title": "The table of \"What ends next\" leaves room for the ring of the focus",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2027-01-01T03:43:41.898Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2027-01-01T03:44:44.183Z"
     }
   ]
 }
