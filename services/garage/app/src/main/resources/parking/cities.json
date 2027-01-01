@@ -1,0 +1,85 @@
+[
+  {
+    "key": "sofia",
+    "nameBg": "София",
+    "nameEn": "Sofia",
+    "zones": [
+      {
+        "kind": "BLUE",
+        "number": "1302",
+        "minutesPerMessage": 60,
+        "priceCents": 102,
+        "mostMinutes": 120,
+        "freeOnHolidays": true,
+        "hours": [
+          {
+            "days": ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"],
+            "opensAt": "08:30",
+            "closesAt": "20:00"
+          }
+        ],
+        "source": "https://parking.sofiatraffic.bg/",
+        "checkedOn": "2026-12-31"
+      },
+      {
+        "kind": "GREEN",
+        "number": "1303",
+        "minutesPerMessage": 60,
+        "priceCents": 51,
+        "mostMinutes": 240,
+        "freeOnHolidays": true,
+        "hours": [
+          {
+            "days": ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"],
+            "opensAt": "08:30",
+            "closesAt": "19:30"
+          },
+          { "days": ["SATURDAY"], "opensAt": "10:00", "closesAt": "18:00" }
+        ],
+        "source": "https://parking.sofiatraffic.bg/",
+        "checkedOn": "2026-12-31"
+      }
+    ]
+  },
+  {
+    "key": "varna",
+    "nameBg": "Варна",
+    "nameEn": "Varna",
+    "zones": [
+      {
+        "kind": "BLUE",
+        "number": "1352",
+        "minutesPerMessage": 60,
+        "priceCents": 51,
+        "mostMinutes": 180,
+        "freeOnHolidays": true,
+        "hours": [
+          {
+            "days": ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"],
+            "opensAt": "09:00",
+            "closesAt": "20:00"
+          }
+        ],
+        "source": "https://varnaparking.bg/",
+        "checkedOn": "2026-12-31"
+      },
+      {
+        "kind": "GREEN",
+        "number": "1353",
+        "minutesPerMessage": 60,
+        "priceCents": 51,
+        "mostMinutes": 300,
+        "freeOnHolidays": true,
+        "hours": [
+          {
+            "days": ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"],
+            "opensAt": "09:00",
+            "closesAt": "19:00"
+          }
+        ],
+        "source": "https://varnaparking.bg/",
+        "checkedOn": "2026-12-31"
+      }
+    ]
+  }
+]

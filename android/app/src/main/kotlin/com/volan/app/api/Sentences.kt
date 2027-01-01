@@ -36,6 +36,8 @@ private val SENTENCES =
         "FILE_KIND_NOT_ALLOWED" to R.string.problem_file_kind_not_allowed,
         "TOO_MANY_ATTACHMENTS" to R.string.problem_too_many_attachments,
         "MAKE_NOT_FOUND" to R.string.problem_make_not_found,
+        "MAKE_NOT_IN_LIST" to R.string.problem_make_not_in_list,
+        "MODEL_NOT_OF_MAKE" to R.string.problem_model_not_of_make,
     )
 
 /** The only place that turns a code into words. */
