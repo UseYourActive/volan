@@ -1,46 +1,46 @@
 {
-  "at": "2027-01-01T10:08:20.423Z",
+  "at": "2027-01-01T10:09:51.672Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 47,
       "title": "Show reminders in the client",
-      "kind": "waits-for",
-      "reason": "waits for ticket #295",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[295],null,null,null]",
-      "since": "2027-01-01T06:35:30.559Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2027-01-01T10:09:51.672Z"
     },
     {
       "repo": "volan",
       "issue": 56,
       "title": "Add and open attachments in the client",
       "kind": "same-file",
-      "reason": "same file as PR #530: `web/src/app/core/api/api.ts`",
+      "reason": "same file as ticket #47: `web/src/app/core/api/api.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",530,null,null,null,null,null]",
-      "since": "2027-01-01T06:55:07.690Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",null,47,null,null,null,null]",
+      "since": "2027-01-01T10:09:51.672Z"
     },
     {
       "repo": "volan",
       "issue": 72,
       "title": "Add, change and archive a car in the app",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to start",
+      "kind": "running",
+      "reason": "running: frontend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2027-01-01T10:08:20.423Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
+      "since": "2027-01-01T10:09:51.672Z"
     },
     {
       "repo": "volan",
       "issue": 73,
       "title": "Papers of a car in the app",
       "kind": "waits-for",
-      "reason": "waits for ticket #72, #295",
+      "reason": "waits for ticket #72",
       "also": [],
-      "state": "[\"waits-for\",null,null,null,null,[72,295],null,null,null]",
-      "since": "2026-12-31T19:18:23.089Z"
+      "state": "[\"waits-for\",null,null,null,null,[72],null,null,null]",
+      "since": "2027-01-01T10:09:51.672Z"
     },
     {
       "repo": "volan",
@@ -66,11 +66,11 @@
       "repo": "volan",
       "issue": 76,
       "title": "What a car costs, in the app",
-      "kind": "running",
-      "reason": "running: designer",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"designer\",null]",
-      "since": "2027-01-01T10:05:06.069Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2027-01-01T10:09:51.672Z"
     },
     {
       "repo": "volan",
@@ -196,25 +196,13 @@
     },
     {
       "repo": "volan",
-      "issue": 295,
-      "title": "Forms of their own for insurance and tax, with their parts",
-      "kind": "running",
-      "reason": "running: ui-tester on PR #530",
-      "also": [
-        "PR #530 is being changed"
-      ],
-      "state": "[\"running\",null,null,530,null,null,null,\"ui-tester\",null]",
-      "since": "2027-01-01T10:03:34.193Z"
-    },
-    {
-      "repo": "volan",
       "issue": 300,
       "title": "The page of a car: the days until something ends, and a line of twelve months",
-      "kind": "same-file",
-      "reason": "same file as PR #530: `web/src/app/features/papers/papers-section.html`",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/features/papers/papers-section.html\",530,null,null,null,null,null]",
-      "since": "2027-01-01T06:55:07.690Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2027-01-01T10:09:51.672Z"
     },
     {
       "repo": "volan",
@@ -595,10 +583,10 @@
       "issue": 389,
       "title": "Stay signed in when the connection comes back only some seconds after the page woke up",
       "kind": "same-file",
-      "reason": "same file as PR #530: `web/src/app/core/api/api.ts`",
+      "reason": "same file as ticket #47: `web/src/app/core/api/api.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",530,null,null,null,null,null]",
-      "since": "2027-01-01T06:55:07.690Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",null,47,null,null,null,null]",
+      "since": "2027-01-01T10:09:51.672Z"
     },
     {
       "repo": "volan",
@@ -637,20 +625,20 @@
       "issue": 466,
       "title": "A slipped digit in the kilometres of a new fill is asked about, and the entry that blocks it is named",
       "kind": "same-file",
-      "reason": "same file as PR #530: `web/src/app/features/fuel/fill-form.ts`",
+      "reason": "same file as ticket #300: `web/src/app/shared/day.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/features/fuel/fill-form.ts\",530,null,null,null,null,null]",
-      "since": "2027-01-01T09:03:13.997Z"
+      "state": "[\"same-file\",null,\"web/src/app/shared/day.ts\",null,300,null,null,null,null]",
+      "since": "2027-01-01T10:09:51.672Z"
     },
     {
       "repo": "volan",
       "issue": 495,
       "title": "The browser test about a new car passes whatever other tests add at the same moment",
-      "kind": "same-file",
-      "reason": "same file as PR #530: `web/localdeployment/stand-ins/garage.mjs`",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",530,null,null,null,null,null]",
-      "since": "2027-01-01T06:55:07.690Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2027-01-01T10:09:51.672Z"
     },
     {
       "repo": "volan",
