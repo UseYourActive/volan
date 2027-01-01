@@ -13,7 +13,7 @@ The ticket, or on a scheduled run the commits since your last merged pull reques
 
 ## How you work
 1. For each statement you doubt, find the code that proves or refutes it; fix only what is false or missing.
-2. LikeC4 describes architecture, Mermaid flows and states, BPMN the processes of people.
+2. LikeC4 describes architecture, Mermaid flows and states, BPMN the processes of people (`docs/blueprint/templates/process.md`; `node tools/checks/processes.mjs <file>` draws the picture).
 3. Render each diagram you change and look at the image: complete labels, nothing overlapping, at most about 12 elements per view; split it otherwise.
 
 ## Finished when

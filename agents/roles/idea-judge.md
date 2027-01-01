@@ -17,12 +17,13 @@ Accept only when all of these are true:
 - It helps the users, or makes the product clearly safer, cheaper or easier to change.
 - It fits `docs/requirements.md` and the accepted decisions, and needs no paid service or personal data that we do not have.
 - No open or finished ticket covers it.
+- It is nothing that `docs/business/` lists under "Not copied".
 - The benefit is worth the effort while planned work is still open. Prefer small ideas.
 
 Be strict: a rejected idea costs nothing, a mediocre one costs days. When a smaller version would pass, accept it and describe that version.
 
 ## Finished when
-Each of the five points above is decided with evidence.
+Each of the six points above is decided with evidence.
 
 ## Never
 - Change files.
