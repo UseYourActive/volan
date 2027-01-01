@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { alarm, dashboard, has, sqlOf, template } from './show.mjs';
@@ -19,6 +20,21 @@ test('every alarm says why it rings and what to look at first', () => {
     assert.match(a.sql, /^SELECT service_name, .* AS n /, `${a.name}: the ticket needs service_name and n`);
     assert.equal(alarm(a).context_attributes.step, a.step);
   }
+});
+
+test('missing reminders ring after two hours, and not while one copy of the service makes them', () => {
+  const { sql, stream } = read('alarms.json').find((a) => a.name === 'reminders-are-not-made');
+  // OpenObserve reads another dialect, but this question is plain SQL
+  const db = new DatabaseSync(':memory:');
+  db.exec(`CREATE TABLE "${stream}" (service_name TEXT, value REAL)`);
+  const ringsFor = (...values) => {
+    db.exec(`DELETE FROM "${stream}"`);
+    for (const value of values) db.prepare(`INSERT INTO "${stream}" VALUES ('garage', ?)`).run(value);
+    return db.prepare(sql).all().map((row) => ({ ...row }));
+  };
+  assert.deepEqual(ringsFor(7100, 7200), []);
+  assert.deepEqual(ringsFor(7201, 7231), [{ service_name: 'garage', n: 7201 }]);
+  assert.deepEqual(ringsFor(9000, 12), []); // the other copy, or the first value after the laptop slept
 });
 
 test('the message has the form that the workflow "Alarm" takes', () => {
