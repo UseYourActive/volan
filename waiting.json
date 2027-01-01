@@ -1,9 +1,9 @@
 {
-  "at": "2027-01-01T11:29:51.548Z",
+  "at": "2027-01-01T11:31:55.785Z",
   "limit": {
     "since": "2027-01-01T11:28:35.703Z",
-    "nextTry": "2027-01-01T11:58:50.587Z",
-    "text": "The plan has no capacity since 2027-01-01 11:28 UTC. Next try: about 2027-01-01 11:58 UTC, with one run. The plan names 2027-01-03 21:00 UTC as its reset."
+    "nextTry": "2027-01-01T12:01:07.699Z",
+    "text": "The plan has no capacity since 2027-01-01 11:28 UTC. Next try: about 2027-01-01 12:01 UTC, with one run. The plan names 2027-01-03 21:00 UTC as its reset."
   },
   "tickets": [
     {
@@ -20,11 +20,14 @@
       "repo": "volan",
       "issue": 72,
       "title": "Add, change and archive a car in the app",
-      "kind": "pr",
-      "reason": "PR #553 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,553,null,null,null,null,null]",
-      "since": "2027-01-01T11:29:04.128Z"
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 12:01 UTC, with one run",
+      "also": [
+        "the plan has no capacity: the next try is about 12:01 UTC, with one run",
+        "the plan has no capacity: the next try is about 12:01 UTC, with one run"
+      ],
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T11:31:55.785Z"
     },
     {
       "repo": "volan",
@@ -61,10 +64,10 @@
       "issue": 76,
       "title": "What a car costs, in the app",
       "kind": "limit",
-      "reason": "the plan has no capacity: the next try is about 11:58 UTC, with one run",
+      "reason": "the plan has no capacity: the next try is about 12:01 UTC, with one run",
       "also": [
-        "the plan has no capacity: the next try is about 11:58 UTC, with one run",
-        "the plan has no capacity: the next try is about 11:58 UTC, with one run"
+        "the plan has no capacity: the next try is about 12:01 UTC, with one run",
+        "the plan has no capacity: the next try is about 12:01 UTC, with one run"
       ],
       "state": "[\"limit\",null,null,null,null,null,null,null,null]",
       "since": "2027-01-01T11:29:04.128Z"
@@ -672,7 +675,7 @@
       "issue": 566,
       "title": "Four usual times for reminders, which each person switches on and off, in the service",
       "kind": "limit",
-      "reason": "the plan has no capacity: the next try is about 11:58 UTC, with one run",
+      "reason": "the plan has no capacity: the next try is about 12:01 UTC, with one run",
       "also": [],
       "state": "[\"limit\",null,null,null,null,null,null,null,null]",
       "since": "2027-01-01T11:29:51.548Z"
@@ -871,11 +874,11 @@
       "repo": "volan",
       "issue": 590,
       "title": "Each person switches the messages on their phones on and off, in the service",
-      "kind": "running",
-      "reason": "running: backend-developer",
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 12:01 UTC, with one run",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T11:05:19.809Z"
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T11:31:55.785Z"
     },
     {
       "repo": "volan",
@@ -951,11 +954,11 @@
       "repo": "volan",
       "issue": 599,
       "title": "Compare the ways to send an SMS, free and paid",
-      "kind": "pr",
-      "reason": "PR #614 waits for its checks",
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 12:01 UTC, with one run",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,614,null,null,null,null,null]",
-      "since": "2027-01-01T11:19:51.003Z"
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T11:31:55.785Z"
     },
     {
       "repo": "volan",
