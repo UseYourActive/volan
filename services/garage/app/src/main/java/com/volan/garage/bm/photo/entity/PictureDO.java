@@ -3,7 +3,7 @@ package com.volan.garage.bm.photo.entity;
 import com.volan.garage.bm.attachment.entity.FileKind;
 import java.util.Arrays;
 
-/** A picture without hidden data. Two are equal when their bytes are. */
+/** A picture without hidden data. Two are equal when their kind and their bytes are. */
 public record PictureDO(FileKind kind, byte[] content) {
 
   @Override
