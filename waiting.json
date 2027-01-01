@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T02:21:49.800Z",
+  "at": "2027-01-01T02:22:40.827Z",
   "limit": null,
   "tickets": [
     {
@@ -252,13 +252,11 @@
       "repo": "volan",
       "issue": 292,
       "title": "An insurance and a tax know their parts and which of them are paid",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #488",
-      "also": [
-        "PR #488 is being changed"
-      ],
-      "state": "[\"running\",null,null,488,null,null,null,\"code-reviewer\",null]",
-      "since": "2027-01-01T02:19:52.123Z"
+      "kind": "next",
+      "reason": "next: backend-developer starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,488,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2027-01-01T02:22:40.827Z"
     },
     {
       "repo": "volan",
@@ -750,13 +748,11 @@
       "repo": "volan",
       "issue": 444,
       "title": "The speed of our pages is measured in every pull request of the client",
-      "kind": "running",
-      "reason": "running: platform-engineer on PR #459",
-      "also": [
-        "PR #459 is being changed"
-      ],
-      "state": "[\"running\",null,null,459,null,null,null,\"platform-engineer\",null]",
-      "since": "2027-01-01T02:04:21.514Z"
+      "kind": "pr",
+      "reason": "PR #459 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,459,null,null,null,null,null]",
+      "since": "2027-01-01T02:22:40.827Z"
     },
     {
       "repo": "volan",
