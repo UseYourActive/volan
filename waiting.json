@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:47:24.216Z",
+  "at": "2027-01-01T10:48:08.548Z",
   "limit": null,
   "tickets": [
     {
@@ -26,11 +26,13 @@
       "repo": "volan",
       "issue": 72,
       "title": "Add, change and archive a car in the app",
-      "kind": "next",
-      "reason": "next: frontend-developer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,553,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2027-01-01T10:47:24.216Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #553",
+      "also": [
+        "PR #553 is being changed"
+      ],
+      "state": "[\"running\",null,null,553,null,null,null,\"frontend-developer\",null]",
+      "since": "2027-01-01T10:48:08.548Z"
     },
     {
       "repo": "volan",
@@ -438,11 +440,13 @@
       "repo": "volan",
       "issue": 360,
       "title": "Somebody a car is shared with reads it, and a stranger still gets nothing",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,559,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T10:47:24.216Z"
+      "kind": "running",
+      "reason": "running: ui-tester on PR #559",
+      "also": [
+        "PR #559 is being changed"
+      ],
+      "state": "[\"running\",null,null,559,null,null,null,\"ui-tester\",null]",
+      "since": "2027-01-01T10:48:08.548Z"
     },
     {
       "repo": "volan",
