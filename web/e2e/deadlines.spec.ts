@@ -62,6 +62,25 @@ test('something soon: it stands out by a word', async ({ page }) => {
   await looksRight(page);
 });
 
+test('parts that are not paid: "payment due" in both languages, also beside the end of the same paper', async ({
+  page,
+}) => {
+  test.slow(); // looks at two languages, light and dark
+  await answerWith(page, PAPERS.parts);
+  await signIn(page, 'Sam', '');
+  await expect(rows(page, 'Paper')).toHaveText([
+    /Tax, Family car\s*Payment due\s*Overdue for 61 days\s*31 October 2026/,
+    new RegExp(`Insurance, ${LONGEST}\\s*Payment due\\s*Soon, in 10 days\\s*10 January 2027`),
+    new RegExp(`Insurance, ${LONGEST}\\s*In 90 days\\s*31 March 2027`),
+  ]);
+  await expect(page.getByText('61 days since a payment for the tax was due')).toBeInViewport({ ratio: 1 });
+  await expect(page.getByText('2 papers')).toBeVisible();
+  await looksRight(page);
+  await chooseLanguage(page, 'Български');
+  await expect(rows(page, 'Документ').nth(1)).toContainText(/Дължима вноска\s*Скоро, след 10 дни/);
+  await looksRight(page);
+});
+
 test('nothing soon: says so, and what ends then', async ({ page }) => {
   await answerWith(page, PAPERS.later);
   await signIn(page, 'Sam', '');

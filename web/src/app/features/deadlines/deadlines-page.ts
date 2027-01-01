@@ -39,18 +39,23 @@ export default class DeadlinesPage {
   private readonly cars = computed(() => (this.deadlines.hasValue() ? this.deadlines.value().cars : []));
   protected readonly hasCars = computed(() => this.cars().length > 0);
 
-  /** The one large number: the first paper of the answer ends soonest, or ended first. */
+  /** Of papers there can be some without any deadline, such as a tax whose parts are all paid. */
+  protected readonly hasPapers = computed(() =>
+    this.cars().some(({ missing }) => missing.length < Object.keys(this.t().paperKinds).length),
+  );
+
+  /** The one large number: the first deadline of the answer is the soonest, or passed first. */
   protected readonly first = computed(() => {
     const [paper] = this.papers();
     if (!paper) return undefined;
-    const { number, until, lastDay, since } = this.t().deadlines;
-    const { daysLeft, kind } = paper;
-    const words = daysLeft === 0 ? lastDay : daysLeft > 0 ? until : since;
+    const { number, payment, ...end } = this.t().deadlines;
+    const { daysLeft, kind, reason } = paper;
+    const when = daysLeft === 0 ? 'lastDay' : daysLeft > 0 ? 'until' : 'since';
     return {
       urgent: daysLeft <= SOON,
       number: number(daysLeft),
-      words: words[kind],
-      where: `${paper.carName} · ${this.language.day(paper.validUntil)}`,
+      words: reason === 'PAYMENT' ? payment[when][kind === 'TAX' ? 'TAX' : 'INSURANCE'] : end[when][kind],
+      where: `${paper.carName} · ${this.language.day(paper.dueOn)}`,
     };
   });
 
@@ -60,14 +65,18 @@ export default class DeadlinesPage {
     this.papers()
       .slice(0, this.papersLimit())
       .map((paper) => ({
+        // A paper can be there more than once
+        key: `${paper.paperId} ${paper.reason} ${paper.dueOn}`,
         paperId: paper.paperId,
         carId: paper.carId,
         name: this.t().deadlines.of(this.t().paperKinds[paper.kind], paper.carName),
         urgent: paper.daysLeft <= SOON,
+        payment: paper.reason === 'PAYMENT' ? this.t().deadlines.payment.due : '',
         ends: this.wordsFor(paper),
-        day: this.language.day(paper.validUntil),
+        day: this.language.day(paper.dueOn),
       })),
   );
+  protected readonly countOfPapers = computed(() => new Set(this.shownPapers().map(({ paperId }) => paperId)).size);
 
   private readonly carsLimit = signal(PAGE);
   protected readonly moreCars = computed(() => this.cars().length > this.carsLimit());
@@ -94,9 +103,9 @@ export default class DeadlinesPage {
     if (this.document.visibilityState === 'visible' && this.askedOn !== todayInBulgaria()) this.deadlines.reload();
   }
 
-  private wordsFor({ daysLeft }: Deadline): string {
-    const { ended, soon, later } = this.t().deadlines;
-    if (daysLeft < 0) return ended(-daysLeft);
+  private wordsFor({ daysLeft, reason }: Deadline): string {
+    const { ended, soon, later, payment } = this.t().deadlines;
+    if (daysLeft < 0) return reason === 'PAYMENT' ? payment.overdue(-daysLeft) : ended(-daysLeft);
     return daysLeft <= SOON ? soon(daysLeft) : later(daysLeft);
   }
 }

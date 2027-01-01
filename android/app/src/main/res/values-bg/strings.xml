@@ -24,6 +24,8 @@
     <string name="problem_paper_not_found">Няма такъв документ.</string>
     <string name="problem_paper_ends_before_it_begins">Последният ден е преди първия. Изберете по-късен последен ден.</string>
     <string name="problem_failed_inspection_ends_the_same_day">Неуспешният преглед важи само за деня, в който е направен. Изберете същия последен ден.</string>
+    <string name="problem_payment_not_found">Няма вноска с този срок.</string>
+    <string name="problem_payment_outside_the_paper">Срокът на една вноска е преди първия или след последния ден. Изберете ден между тях.</string>
     <string name="problem_paper_kind_is_fixed">Видът на документа не може да се промени. Изтрийте го и добавете нов.</string>
     <string name="problem_fill_not_found">Няма такова зареждане.</string>
     <string name="problem_fuel_missing">Изберете горивото.</string>
@@ -34,6 +36,8 @@
     <string name="problem_file_kind_not_allowed">Могат да се запазват само снимки (JPEG или PNG) и PDF файлове.</string>
     <string name="problem_too_many_attachments">Тук вече има 5 файла. Изтрийте един, за да добавите друг.</string>
     <string name="problem_make_not_found">Тази марка я няма в списъка.</string>
+    <string name="problem_make_not_in_list">Тази марка я няма в списъка. Напишете марка от списъка или оставете марката и модела празни.</string>
+    <string name="problem_model_not_of_make">Този модел го няма в списъка на марката. Напишете модел от списъка или оставете модела празен.</string>
 
     <string name="today">Днес</string>
     <string name="ends_today">Изтича днес, на %1$s</string>
@@ -65,13 +69,17 @@
     <string name="home_loading">Колите се зареждат</string>
     <string name="home_nothing_kept">Колите ви не можаха да бъдат прочетени, а на този телефон още няма запазени данни.</string>
     <string name="home_no_cars">Няма коли в списъка ви. Добавете кола в браузъра.</string>
-    <string name="home_no_papers">Още няма документи. Добавете ги в браузъра и тук ще виждате какво изтича скоро.</string>
+    <string name="home_no_papers">Нищо не изтича и няма дължима вноска. Добавете документи в браузъра и тук ще виждате какво изтича скоро.</string>
     <string name="paper_of_car">%1$s, %2$s</string>
     <string name="paper_ended_on">Изтече на %1$s</string>
     <string name="paper_ends_soon_on">Изтича скоро, на %1$s</string>
     <string name="paper_ends_on">Изтича на %1$s</string>
     <string name="paper_ended">Изтекъл срок</string>
     <string name="paper_ends_soon">Изтича скоро</string>
+    <string name="payment_due_on">Дължима вноска до %1$s</string>
+    <string name="payment_was_due_on">Срокът за вноската изтече на %1$s</string>
+    <string name="payment_due_soon">Вноска скоро</string>
+    <string name="payment_overdue">Просрочена вноска</string>
     <string name="paper_insurance">Застраховка</string>
     <string name="paper_inspection">Технически преглед</string>
     <string name="paper_vignette">Винетка</string>

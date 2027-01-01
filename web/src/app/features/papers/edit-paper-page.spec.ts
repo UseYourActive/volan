@@ -68,12 +68,13 @@ describe('EditPaperPage', () => {
   });
 
   it('keeps the details that the form does not show', async () => {
-    const known = paper({ kind: 'TAX', tax: { year: 2026 } });
+    const tax = { year: 2026, payments: [{ dueOn: '2026-10-31', paid: false }] };
+    const known = paper({ kind: 'TAX', tax });
     const asked = server(list(known), json(known));
     const { page, save } = await show();
     expect(page.querySelector('h1')?.textContent).toBe('Change the tax');
     await save();
-    expect(await asked[1]?.json()).toMatchObject({ kind: 'TAX', tax: { year: 2026 } });
+    expect(await asked[1]?.json()).toMatchObject({ kind: 'TAX', tax });
   });
 
   it('nothing moves by itself, and no draft is kept', async () => {
