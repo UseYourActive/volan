@@ -76,7 +76,7 @@ public final class CarSteps {
   public static Map<String, Object> detailsIn(final ValidatableResponse answer) {
     final Map<String, Object> shown =
         new HashMap<>(answer.extract().<Map<String, Object>>path("$"));
-    shown.keySet().removeAll(Set.of("carId", "createdAt", "archivedAt"));
+    shown.keySet().removeAll(Set.of("carId", "createdAt", "archivedAt", "photoId"));
     return shown;
   }
 
