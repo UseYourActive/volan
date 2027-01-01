@@ -30,6 +30,9 @@ private val SENTENCES =
         "ODOMETER_DOES_NOT_FIT" to R.string.problem_odometer_does_not_fit,
         "IMPORT_CHECK_OUTDATED" to R.string.problem_import_check_outdated,
         "EXPENSE_NOT_FOUND" to R.string.problem_expense_not_found,
+        "ATTACHMENT_NOT_FOUND" to R.string.problem_attachment_not_found,
+        "FILE_KIND_NOT_ALLOWED" to R.string.problem_file_kind_not_allowed,
+        "TOO_MANY_ATTACHMENTS" to R.string.problem_too_many_attachments,
         "MAKE_NOT_FOUND" to R.string.problem_make_not_found,
     )
 

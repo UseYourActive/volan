@@ -1,0 +1,6 @@
+#!/bin/sh
+# No commit gets a name that the check "commits" refuses. Switched on by: git config core.hooksPath .githooks
+# Git names a merge itself, and the check leaves merges out.
+git rev-parse -q --verify MERGE_HEAD > /dev/null && exit 0
+# From the place of this file: an agent run uses the hooks of main on a branch that may not have the script yet.
+exec node "$(dirname "$0")/../tools/checks/commit-message.mjs" "$1"

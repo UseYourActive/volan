@@ -90,4 +90,15 @@ public class FillBF {
   public int countOfImport(final UUID importId) {
     return access.countOfImport(importId);
   }
+
+  /**
+   * For features that keep something of a fill.
+   *
+   * @throws com.volan.commons.error.NotFoundException when the car of this person has no such fill
+   */
+  public void checkExists(final UUID fillId, final UUID carId, final String ownerId) {
+    if (access.find(fillId, cars.get(carId, ownerId).id()).isEmpty()) {
+      throw FillChangesBA.notFound(fillId);
+    }
+  }
 }

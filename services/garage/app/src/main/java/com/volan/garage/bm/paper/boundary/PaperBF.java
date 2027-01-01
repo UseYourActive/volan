@@ -74,4 +74,15 @@ public class PaperBF {
   public void delete(final UUID paperId, final UUID carId, final String ownerId) {
     changes.delete(paperId, carId, ownerId);
   }
+
+  /**
+   * For features that keep something of a paper.
+   *
+   * @throws com.volan.commons.error.NotFoundException when the car of this person has no such paper
+   */
+  public void checkExists(final UUID paperId, final UUID carId, final String ownerId) {
+    if (access.find(paperId, cars.get(carId, ownerId).id()).isEmpty()) {
+      throw PaperChangesBA.notFound(paperId);
+    }
+  }
 }

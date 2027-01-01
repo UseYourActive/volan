@@ -36,4 +36,4 @@ The speed target: put a token into the variable `TEST_TOKEN`, then `mvn -f load-
 - [How it is built](docs/architecture.md)
 - [What it must do](docs/requirements.md)
 - [The rules behind the days and prices of papers](docs/paper-rules.md)
-- Why it is built this way: [events](docs/decisions/0001-events-are-saved-with-the-data.md), [tables](docs/decisions/0002-tables-change-in-a-job-before-the-deploy.md), [makes and models](docs/decisions/0003-makes-and-models-come-from-wikidata.md), and [what holds for the whole project](../../docs/decisions/README.md)
+- Why it is built this way: [events](docs/decisions/0001-events-are-saved-with-the-data.md), [tables](docs/decisions/0002-tables-change-in-a-job-before-the-deploy.md), [makes and models](docs/decisions/0003-makes-and-models-come-from-wikidata.md), [files](docs/decisions/0004-files-are-in-the-database.md), and [what holds for the whole project](../../docs/decisions/README.md)
