@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T01:19:40.811Z",
+  "at": "2027-01-01T01:22:20.623Z",
   "limit": null,
   "tickets": [
     {
@@ -458,11 +458,11 @@
       "repo": "volan",
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
-      "kind": "pr",
-      "reason": "PR #449 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,449,null,null,null,null,null]",
-      "since": "2027-01-01T01:12:28.266Z"
+      "state": "[\"next\",null,null,449,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T01:22:20.623Z"
     },
     {
       "repo": "volan",
@@ -538,13 +538,11 @@
       "repo": "volan",
       "issue": 350,
       "title": "The service knows the parking zones of Sofia and Varna and the text of the message",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #453",
-      "also": [
-        "PR #453 is being changed"
-      ],
-      "state": "[\"running\",null,null,453,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T01:15:00.855Z"
+      "kind": "next",
+      "reason": "next: backend-developer starts to repair failed checks",
+      "also": [],
+      "state": "[\"next\",null,null,453,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2027-01-01T01:22:20.623Z"
     },
     {
       "repo": "volan",
