@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { FEATURES } from './en';
 import { firstLanguage, Language } from './language';
 
 describe('Language', () => {
@@ -19,6 +20,12 @@ describe('Language', () => {
       throw new DOMException('denied', 'SecurityError');
     });
     expect(firstLanguage()).toBe('bg');
+  });
+
+  it('has every text and every code of the service in one feature only', () => {
+    const texts = Object.values(FEATURES).flatMap((feature) => Object.keys(feature.texts));
+    const codes = Object.values(FEATURES).flatMap((feature) => ('codes' in feature ? Object.keys(feature.codes) : []));
+    for (const keys of [texts, codes]) expect(keys.filter((key, i) => keys.indexOf(key) !== i)).toEqual([]);
   });
 
   it('remembers a choice, and ignores what is no language', () => {

@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  checkProofs, checkVerdicts, criteriaChanged, criteriaOf, judgeBuild, judgeReview, proofReport, proofTable, tickCriteria,
-  verdictTable, withTable,
+  checkProofs, checkVerdicts, criteriaChanged, criteriaOf, judgeBuild, judgeReview, proofReport, proofTable, summaryPlace, tickCriteria,
+  verdictTable, withSummary, withTable,
 } from './criteria.mjs';
 
 const ticket = [
@@ -142,4 +142,30 @@ test('the PR text gets the table once, and a new table replaces the old one', ()
   const second = withTable(`${first}\n\nBuilt by x`, '| b |');
   assert.equal(second, 'Summary\n\nCloses #1\n\n<!-- criteria -->\n## Acceptance criteria\n\n| b |\n<!-- /criteria -->\n\nBuilt by x');
   assert.equal(withTable(null, '| c |'), '<!-- criteria -->\n## Acceptance criteria\n\n| c |\n<!-- /criteria -->');
+});
+
+test('the PR text gets the summary in its marked place, and a new one replaces it with its note', () => {
+  const first = `${summaryPlace('Old', 'Old note')}\n\nCloses #1\n\nBuilt by x`;
+  assert.equal(first, '<!-- summary -->\nOld\n\nOld note\n<!-- /summary -->\n\nCloses #1\n\nBuilt by x');
+  assert.equal(withSummary(first, 'New, for $& and $1', null), '<!-- summary -->\nNew, for $& and $1\n<!-- /summary -->\n\nCloses #1\n\nBuilt by x');
+  const edited = first.replaceAll('\n', '\r\n'); // GitHub stores a text edited in the browser like this
+  assert.equal(withSummary(edited, 'New', null), '<!-- summary -->\nNew\n<!-- /summary -->\r\n\r\nCloses #1\r\n\r\nBuilt by x');
+});
+
+test('an empty summary, or a PR without the marks, keeps the text', () => {
+  const first = `${summaryPlace('Old')}\n\nCloses #1`;
+  for (const empty of ['', ' \n ', undefined]) assert.equal(withSummary(first, empty, 'A note'), first);
+  const before = 'Old, about `<!-- summary -->` and `<!-- /summary -->`\n\nCloses #1';
+  assert.equal(withSummary(before, 'New'), before);
+  assert.equal(withSummary(null, 'New'), '');
+  assert.match(withTable(before, '| a |'), /^Old, about [^]*\| a \|\n<!-- \/criteria -->$/);
+});
+
+test('marks inside a summary and a proof leave one summary and one table after the next run', () => {
+  const marks = ['<!-- summary -->', '<!-- /summary -->', '<!-- criteria -->', '<!-- /criteria -->'];
+  const nasty = `first\n${marks.join('\n')}\n${marks.toReversed().join('\n')}\nfirst`;
+  const first = withTable(`${summaryPlace(nasty)}\n\nCloses #1`, proofTable(['One'], [{ criterion: 'One', proof: nasty }]));
+  for (const mark of marks) assert.equal(first.split(mark).length, 2, mark);
+  const second = withTable(withSummary(first, 'second'), '| second |');
+  assert.equal(second, '<!-- summary -->\nsecond\n<!-- /summary -->\n\nCloses #1\n\n<!-- criteria -->\n## Acceptance criteria\n\n| second |\n<!-- /criteria -->');
 });
