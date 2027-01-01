@@ -146,6 +146,28 @@ describe('SignIn', () => {
     expect(location.pathname).toBe('/cars/new');
   });
 
+  it('a reload takes the place of the page in the history and comes back to the whole address', async () => {
+    const asked = vi.spyOn(UserManager.prototype, 'signinRedirect').mockRejectedValue(new Error('away'));
+    sessionStorage.setItem('was-signed-in', 'yes');
+    at('/cars/new?x=1');
+    await TestBed.inject(SignIn).start();
+    expect(asked).toHaveBeenCalledExactlyOnceWith({
+      state: '/cars/new?x=1',
+      redirectMethod: 'replace',
+      ui_locales: 'en',
+    });
+  });
+
+  it.each<[string, (signIn: SignIn) => Promise<void>]>([
+    ['signing in', (signIn) => signIn.signIn()],
+    ['choosing another account', (signIn) => signIn.chooseAnother()],
+  ])('%s by button adds to the history, so that "back" leads to the welcome page', async (_, leave) => {
+    const asked = vi.spyOn(UserManager.prototype, 'signinRedirect').mockResolvedValue();
+    await leave(TestBed.inject(SignIn));
+    expect(asked).toHaveBeenCalledOnce();
+    expect(asked.mock.calls[0]?.[0]).not.toHaveProperty('redirectMethod');
+  });
+
   it('a reload that leaves shows no page, until the browser brings it back', async () => {
     vi.spyOn(UserManager.prototype, 'signinRedirect').mockResolvedValue();
     sessionStorage.setItem('was-signed-in', 'yes');
