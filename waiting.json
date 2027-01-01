@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:22:27.396Z",
+  "at": "2027-01-01T00:23:19.773Z",
   "limit": null,
   "tickets": [
     {
@@ -854,11 +854,11 @@
       "repo": "volan",
       "issue": 444,
       "title": "The speed of our pages is measured in every pull request of the client",
-      "kind": "running",
-      "reason": "running: platform-engineer",
+      "kind": "pr",
+      "reason": "PR #459 waits for its checks",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
-      "since": "2026-12-31T23:42:01.416Z"
+      "state": "[\"pr\",\"checks\",null,459,null,null,null,null,null]",
+      "since": "2027-01-01T00:23:19.773Z"
     },
     {
       "repo": "volan",
@@ -879,6 +879,16 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[443],null,null,null]",
       "since": "2027-01-01T00:00:51.423Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 460,
+      "title": "The page of one car jumps while it loads on a fast connection",
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
+      "also": [],
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2027-01-01T00:23:19.773Z"
     }
   ]
 }
