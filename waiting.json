@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:23:19.773Z",
+  "at": "2027-01-01T00:24:06.765Z",
   "limit": null,
   "tickets": [
     {
@@ -842,13 +842,11 @@
       "repo": "volan",
       "issue": 443,
       "title": "A database script that could block the running service is refused",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #451",
-      "also": [
-        "PR #451 is being changed"
-      ],
-      "state": "[\"running\",null,null,451,null,null,null,\"security-reviewer\",null]",
-      "since": "2027-01-01T00:22:27.396Z"
+      "kind": "pr",
+      "reason": "PR #451 is approved and waits to be merged; 2 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,451,null,null,null,null,null]",
+      "since": "2027-01-01T00:24:06.765Z"
     },
     {
       "repo": "volan",
@@ -884,11 +882,11 @@
       "repo": "volan",
       "issue": 460,
       "title": "The page of one car jumps while it loads on a fast connection",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2027-01-01T00:23:19.773Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2027-01-01T00:24:06.765Z"
     }
   ]
 }
