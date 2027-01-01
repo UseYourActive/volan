@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T11:34:11.935Z",
+  "at": "2027-01-01T11:35:09.483Z",
   "limit": {
     "since": "2027-01-01T11:28:35.703Z",
     "nextTry": "2027-01-01T12:03:25.347Z",
@@ -572,11 +572,11 @@
       "repo": "volan",
       "issue": 389,
       "title": "Stay signed in when the connection comes back only some seconds after the page woke up",
-      "kind": "same-file",
-      "reason": "same file as PR #551: `web/e2e/pages.ts`",
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 12:03 UTC, with one run",
       "also": [],
-      "state": "[\"same-file\",null,\"web/e2e/pages.ts\",551,null,null,null,null,null]",
-      "since": "2027-01-01T11:18:51.042Z"
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T11:35:09.483Z"
     },
     {
       "repo": "volan",
@@ -607,16 +607,6 @@
       "also": [],
       "state": "[\"same-file\",null,\"web/src/app/shared/day.ts\",561,null,null,null,null,null]",
       "since": "2027-01-01T10:36:36.636Z"
-    },
-    {
-      "repo": "volan",
-      "issue": 495,
-      "title": "The browser test about a new car passes whatever other tests add at the same moment",
-      "kind": "pr",
-      "reason": "PR #551 is approved and waits to be merged; 1 ticket waits for its files",
-      "also": [],
-      "state": "[\"pr\",\"approved\",null,551,null,null,null,null,null]",
-      "since": "2027-01-01T11:04:38.648Z"
     },
     {
       "repo": "volan",
