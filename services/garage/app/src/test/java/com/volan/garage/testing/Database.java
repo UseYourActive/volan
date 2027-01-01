@@ -7,6 +7,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.jooq.DSLContext;
 import org.jooq.ExecuteContext;
@@ -25,7 +26,8 @@ public class Database {
   }
 
   public void clean() {
-    db.execute("TRUNCATE t_outbox, t_inbox, t_car, t_fill, t_paper, t_expense, t_phone");
+    db.execute(
+        "TRUNCATE t_outbox, t_inbox, t_car, t_fill, t_paper, t_expense, t_attachment, t_phone");
   }
 
   public int count(final String table) {
@@ -157,12 +159,59 @@ public class Database {
         carId, howMany);
   }
 
-  /** What the service asked the database for. */
-  public record Work(int queries, int rows) {}
+  /** Every column of every attachment, the content as its hash, to see that nothing changed. */
+  public List<Map<String, Object>> attachments() {
+    return db.fetch(
+            "SELECT attachment_id, position, car_id, paper_id, fill_id, expense_id,"
+                + " idempotency_key, kind, name, size_bytes, content_sha256, added_at,"
+                + " md5(content) AS content FROM t_attachment ORDER BY position")
+        .intoMaps();
+  }
+
+  /** So many attachments with the same small content; written directly, 5 for each expense. */
+  public void insertAttachments(final UUID carId, final int howMany) {
+    insertFillsAndExpenses(carId, howMany / 5);
+    db.execute(
+        "INSERT INTO t_attachment (attachment_id, car_id, expense_id, idempotency_key, kind,"
+            + " size_bytes, content_sha256, added_at, content)"
+            + " SELECT gen_random_uuid(), car_id, expense_id, 'many-' || expense_id || i, 'PDF', 5,"
+            + " 'made-up', now(), '%PDF-' FROM t_expense, generate_series(1, 5) i"
+            + " WHERE car_id = ?",
+        carId);
+  }
+
+  /** The database refuses every attachment meanwhile, and its message shows the whole row. */
+  public void whileNoAttachmentCanBeSaved(final Runnable work) {
+    db.execute(
+        "ALTER TABLE t_attachment ADD CONSTRAINT no_attachment_can_be_saved CHECK (kind IS NULL)"
+            + " NOT VALID");
+    try {
+      work.run();
+    } finally {
+      db.execute("ALTER TABLE t_attachment DROP CONSTRAINT no_attachment_can_be_saved");
+    }
+  }
+
+  /** An attachment of a paper and an expense at once, which the service never writes. */
+  public void insertAttachmentOfTwo(final UUID carId, final UUID paperId, final UUID expenseId) {
+    db.execute(
+        "INSERT INTO t_attachment (attachment_id, car_id, paper_id, expense_id, idempotency_key,"
+            + " kind, size_bytes, content_sha256, added_at, content)"
+            + " VALUES (gen_random_uuid(), ?, ?, ?, 'click-0001', 'PDF', 5, 'made-up', now(),"
+            + " '%PDF-')",
+        carId, paperId, expenseId);
+  }
+
+  /**
+   * What the service asked the database for.
+   *
+   * @param statements the text of each query, without its values
+   */
+  public record Work(int queries, int rows, List<String> statements) {}
 
   /** Counts every query of the service meanwhile, and every row that came back. */
   public Work watch(final Runnable work) {
-    final AtomicInteger queries = new AtomicInteger();
+    final List<String> statements = new CopyOnWriteArrayList<>();
     final AtomicInteger rows = new AtomicInteger();
     final ExecuteListenerProvider[] before = db.configuration().executeListenerProviders();
     final ExecuteListenerProvider[] all = Arrays.copyOf(before, before.length + 1);
@@ -171,7 +220,7 @@ public class Database {
             new ExecuteListener() {
               @Override
               public void executeStart(final ExecuteContext context) {
-                queries.incrementAndGet();
+                statements.add(context.sql());
               }
 
               @Override
@@ -185,7 +234,7 @@ public class Database {
     } finally {
       db.configuration().set(before);
     }
-    return new Work(queries.get(), rows.get());
+    return new Work(statements.size(), rows.get(), List.copyOf(statements));
   }
 
   /** A row of t_phone. */
