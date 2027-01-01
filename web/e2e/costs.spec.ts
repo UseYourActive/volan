@@ -54,6 +54,8 @@ const chosen = (page: Page) =>
 const table = (page: Page, name: string) => page.getByRole('table', { name, exact: true });
 /** Without the line of the heads. */
 const rows = (page: Page, name: string) => table(page, name).locator('tbody').getByRole('row');
+/** The large number; the tables can have the same amount. */
+const sum = (page: Page, amount: string) => page.locator('p').filter({ hasText: amount }).and(text(page, amount));
 const text = (page: Page, words: string) => page.getByText(words, { exact: true });
 
 test('the costs of a year are read and another time is chosen, with the keyboard alone', async ({ page }) => {
@@ -61,7 +63,7 @@ test('the costs of a year are read and another time is chosen, with the keyboard
   await openCostsOf(page, ...TWO_YEARS);
   await expect(page).toHaveTitle('What the car costs – Volan');
   await expect(text(page, 'in the last 12 months')).toBeVisible();
-  await expect(text(page, '€150.00')).toBeVisible();
+  await expect(sum(page, '€150.00')).toBeVisible();
   await expect(text(page, '€0.15 for each kilometre')).toBeVisible();
   await expect(text(page, 'Over 1,000 km')).toBeVisible();
   await expect(rows(page, 'By kind')).toHaveText([/Repair\s*€100.00/, /Parking\s*€50.00/]);
@@ -73,7 +75,7 @@ test('the costs of a year are read and another time is chosen, with the keyboard
   await page.keyboard.press('Enter');
   await expect(text(page, 'in 2025')).toBeVisible();
   await expect(link(page, 'Last year'), 'the choice keeps the focus').toBeFocused();
-  await expect(text(page, '€99.00')).toBeVisible();
+  await expect(sum(page, '€99.00')).toBeVisible();
   await expect(page.getByText('needs two different readings of the kilometres')).toBeVisible();
   await expect(page.getByText('for each kilometre', { exact: false })).toHaveCount(1);
   await expect(page.getByText(/€0\.00 for|Over 0/)).toHaveCount(0);
@@ -89,28 +91,28 @@ test('the address keeps the time: after a reload, and with the back button', asy
   await openCostsOf(page, ...TWO_YEARS);
   await expect(chosen(page)).toHaveText('Last 12 months');
   await link(page, 'Last year').click();
-  await expect(text(page, '€99.00')).toBeVisible();
+  await expect(sum(page, '€99.00')).toBeVisible();
   expect(new URL(page.url()).search).toBe('?time=last-year');
   await link(page, 'Everything').click();
-  await expect(text(page, '€249.00')).toBeVisible();
+  await expect(sum(page, '€249.00')).toBeVisible();
   await page.goBack();
   await expect(chosen(page)).toHaveText('Last year');
-  await expect(text(page, '€99.00')).toBeVisible();
+  await expect(sum(page, '€99.00')).toBeVisible();
   await page.goBack();
   await expect(chosen(page)).toHaveText('Last 12 months');
-  await expect(text(page, '€150.00')).toBeVisible();
+  await expect(sum(page, '€150.00')).toBeVisible();
   await page.goForward();
-  await expect(text(page, '€99.00')).toBeVisible();
+  await expect(sum(page, '€99.00')).toBeVisible();
 
   await page.reload();
   await expect(chosen(page)).toHaveText('Last year');
-  await expect(text(page, '€99.00')).toBeVisible();
+  await expect(sum(page, '€99.00')).toBeVisible();
   await expect(text(page, 'in 2025')).toBeVisible();
 });
 
 test('a slow answer for the time before does not replace the new one', async ({ page }) => {
   await openCostsOf(page, ...TWO_YEARS);
-  await expect(text(page, '€150.00')).toBeVisible();
+  await expect(sum(page, '€150.00')).toBeVisible();
   let arrives = (): void => undefined;
   const coming = new Promise<void>((done) => (arrives = done));
   const answered: string[] = [];
@@ -123,12 +125,12 @@ test('a slow answer for the time before does not replace the new one', async ({ 
   await expect(page.getByText('Loading the costs')).toBeVisible();
   await looksRight(page);
   await link(page, 'Last year').click();
-  await expect(text(page, '€99.00')).toBeVisible();
+  await expect(sum(page, '€99.00')).toBeVisible();
   arrives();
   await expect.poll(() => answered.length).toBe(2);
   await expect(chosen(page)).toHaveText('Last year');
-  await expect(text(page, '€99.00')).toBeVisible();
-  await expect(text(page, '€150.00')).toHaveCount(0);
+  await expect(sum(page, '€99.00')).toBeVisible();
+  await expect(sum(page, '€150.00')).toHaveCount(0);
 });
 
 test('ten years of everything stay readable, and a screen reader gets every number of the bars', async ({ page }) => {
@@ -212,7 +214,7 @@ test('the costs of an archived car can still be read', async ({ page }) => {
   await page.getByRole('dialog').getByRole('button', { name: 'Archive the car' }).click();
   await expect(page.getByText('The car is archived.')).toBeVisible();
   await link(page, 'What the car costs').click();
-  await expect(text(page, '€150.00')).toBeVisible();
+  await expect(sum(page, '€150.00')).toBeVisible();
   await link(page, 'Last year').click();
   await expect(page.getByText('The cost for each kilometre is not known')).toBeVisible();
   await looksRight(page);
