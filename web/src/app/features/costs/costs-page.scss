@@ -1,0 +1,179 @@
+h1 {
+  margin-bottom: var(--space-1);
+}
+
+/* The name can be one word of 60 letters */
+.car {
+  margin: 0 0 var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  margin-bottom: var(--space-3);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-width: var(--touch);
+    min-height: var(--touch);
+    text-decoration: none;
+  }
+
+  /* A line, so that nobody needs the colour */
+  [aria-current] {
+    text-decoration: underline;
+    text-underline-offset: var(--space-1);
+  }
+}
+
+.empty,
+.over {
+  max-width: var(--reading);
+}
+
+/* One amount, the cents smaller. Only one that is wider than the page goes on in a second line */
+.sum {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.large {
+  font: var(--mat-sys-display-large);
+}
+
+.cents {
+  font: var(--mat-sys-title-large);
+  white-space: nowrap;
+}
+
+.within {
+  margin: var(--space-1) 0 var(--space-3);
+  font: var(--mat-sys-title-large);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.per-kilometre {
+  margin: 0;
+  font: var(--mat-sys-title-large);
+}
+
+.over,
+.most {
+  margin: 0;
+}
+
+h2 {
+  font: var(--mat-sys-title-large);
+  margin: 0 0 var(--space-1);
+}
+
+section {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: var(--line);
+}
+
+.tables {
+  margin-top: var(--space-4);
+}
+
+.table-frame + .table-frame {
+  margin-top: var(--space-4);
+}
+
+.table-frame :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+
+.table-frame :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+/* The whole height of a finger */
+td a {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--touch);
+  min-height: var(--touch);
+}
+
+.drawing {
+  margin-top: var(--space-3);
+}
+
+/* Every month has the same share of the width, however many there are: nothing scrolls */
+.bars {
+  display: flex;
+  height: 12rem;
+  border-bottom: var(--line);
+}
+
+.place,
+.letters span {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.place {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+}
+
+/* Never so thin or so low that a month that cost something is not seen */
+.bar {
+  width: 40%;
+  min-width: 0.125rem;
+  min-height: 0.125rem;
+  background: var(--mat-sys-on-surface);
+}
+
+/* Without gaps: a part of a dot of the screen cannot be drawn */
+.many .bar {
+  width: 100%;
+}
+
+.letters,
+.years {
+  margin-top: var(--space-1);
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.letters {
+  display: flex;
+  text-align: center;
+}
+
+/* Each year begins below its January, and the last one ends with the bars */
+.years {
+  position: relative;
+  height: var(--mat-sys-body-small-line-height);
+
+  span {
+    position: absolute;
+    inset-inline-start: min(var(--at), 100% - 2.5em);
+  }
+}
+
+/* Later than the menu changes its place: beside each other at 840, the sum would not fit into its half */
+@media (width >= 1100px) {
+  .halves {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .half {
+    min-width: 0;
+    padding-inline-end: calc(var(--space-4) / 2);
+  }
+
+  .tables {
+    margin-top: 0;
+    padding-inline: calc(var(--space-4) / 2) 0;
+    border-inline-start: var(--line);
+  }
+}

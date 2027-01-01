@@ -1,5 +1,6 @@
 import * as app from './en/app';
 import * as cars from './en/cars';
+import * as costs from './en/costs';
 import * as deadlines from './en/deadlines';
 import * as draft from './en/draft';
 import * as expenses from './en/expenses';
@@ -9,12 +10,13 @@ import * as papers from './en/papers';
 import type { Same } from './same';
 
 /** Every feature with its own file of texts. No two of them may have the same key: the later one would win in silence. */
-export const FEATURES = { app, cars, deadlines, draft, expenses, fuel, help, papers };
+export const FEATURES = { app, cars, costs, deadlines, draft, expenses, fuel, help, papers };
 
 /** Every text a person can read. The other languages have the same keys, or the build fails. */
 export const en = {
   ...app.texts,
   ...cars.texts,
+  ...costs.texts,
   ...deadlines.texts,
   ...draft.texts,
   ...expenses.texts,
