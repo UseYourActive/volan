@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:31:29.491Z",
+  "at": "2027-01-01T10:32:15.196Z",
   "limit": null,
   "tickets": [
     {
@@ -66,11 +66,13 @@
       "repo": "volan",
       "issue": 76,
       "title": "What a car costs, in the app",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,550,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T10:31:29.491Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #550",
+      "also": [
+        "PR #550 is being changed"
+      ],
+      "state": "[\"running\",null,null,550,null,null,null,\"security-reviewer\",null]",
+      "since": "2027-01-01T10:32:15.196Z"
     },
     {
       "repo": "volan",
@@ -593,10 +595,10 @@
       "issue": 444,
       "title": "The speed of our pages is measured in every pull request of the client",
       "kind": "pr",
-      "reason": "PR #459 is approved and waits to be merged; no ticket waits for its files",
+      "reason": "PR #459 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,459,null,null,null,null,null]",
-      "since": "2027-01-01T10:31:29.491Z"
+      "state": "[\"pr\",\"checks\",null,459,null,null,null,null,null]",
+      "since": "2027-01-01T10:32:15.196Z"
     },
     {
       "repo": "volan",
@@ -662,11 +664,11 @@
       "repo": "volan",
       "issue": 554,
       "title": "Каско as a paper of its own",
-      "kind": "next",
-      "reason": "next: ticket-writer starts for the ticket writer",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
-      "since": "2027-01-01T10:31:29.491Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2027-01-01T10:32:15.196Z"
     },
     {
       "repo": "volan",
