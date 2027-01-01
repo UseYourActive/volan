@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T08:12:24.956Z",
+  "at": "2027-01-01T08:13:08.919Z",
   "limit": null,
   "tickets": [
     {
@@ -461,10 +461,10 @@
       "issue": 359,
       "title": "The owner shares a car by a link that works once, and ends it, in the service",
       "kind": "pr",
-      "reason": "PR #536 is approved and waits to be merged; 4 tickets wait for its files",
+      "reason": "PR #536 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,536,null,null,null,null,null]",
-      "since": "2027-01-01T08:12:24.956Z"
+      "state": "[\"pr\",\"checks\",null,536,null,null,null,null,null]",
+      "since": "2027-01-01T08:13:08.919Z"
     },
     {
       "repo": "volan",
