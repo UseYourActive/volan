@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T16:39:30.674Z",
+  "at": "2027-01-01T16:49:51.346Z",
   "limit": {
     "since": "2027-01-01T11:28:35.703Z",
     "nextTry": "2027-01-01T16:54:04.984Z",
@@ -1081,6 +1081,36 @@
       "also": [],
       "state": "[\"same-file\",null,\"web/src/app/core/texts/language.ts\",561,null,null,null,null,null]",
       "since": "2027-01-01T11:15:41.741Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 620,
+      "title": "Fix SonarQube rule jssecurity:S5146: Open Redirect via unsanitized user input",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T16:49:51.346Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 621,
+      "title": "Fix SonarQube rule jssecurity:S6109: Prototype Pollution via unsanitized user input",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T16:49:51.346Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 622,
+      "title": "Fix SonarQube rule javascript:S2871: Provide a compare function that depends on \"String.localeCompare\", to reliably sort",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T16:49:51.346Z"
     }
   ]
 }
