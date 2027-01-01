@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:51:20.182Z",
+  "at": "2027-01-01T00:55:47.317Z",
   "limit": null,
   "tickets": [
     {
@@ -36,11 +36,11 @@
       "repo": "volan",
       "issue": 55,
       "title": "Attachments: keep a photo or PDF of a paper or bill",
-      "kind": "pr",
-      "reason": "PR #456 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,456,null,null,null,null,null]",
-      "since": "2027-01-01T00:50:33.798Z"
+      "state": "[\"next\",null,null,456,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T00:55:47.317Z"
     },
     {
       "repo": "volan",
