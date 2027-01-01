@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T02:06:05.969Z",
+  "at": "2027-01-01T02:07:47.966Z",
   "limit": null,
   "tickets": [
     {
@@ -26,11 +26,11 @@
       "repo": "volan",
       "issue": 53,
       "title": "Page: what the car costs",
-      "kind": "pr",
-      "reason": "PR #485 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,485,null,null,null,null,null]",
-      "since": "2027-01-01T02:02:47.480Z"
+      "state": "[\"next\",null,null,485,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T02:07:47.966Z"
     },
     {
       "repo": "volan",
@@ -440,11 +440,11 @@
       "repo": "volan",
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
-      "kind": "pr",
-      "reason": "PR #449 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,449,null,null,null,null,null]",
-      "since": "2027-01-01T01:51:50.973Z"
+      "state": "[\"next\",null,null,449,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T02:07:47.966Z"
     },
     {
       "repo": "volan",
@@ -754,13 +754,11 @@
       "repo": "volan",
       "issue": 414,
       "title": "Buttons and checkboxes show the focus of the keyboard with a clear ring",
-      "kind": "running",
-      "reason": "running: frontend-developer",
-      "also": [
-        "PR #490 is being changed"
-      ],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2027-01-01T01:50:15.354Z"
+      "kind": "pr",
+      "reason": "PR #490 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,490,null,null,null,null,null]",
+      "since": "2027-01-01T02:07:47.966Z"
     },
     {
       "repo": "volan",
