@@ -1,0 +1,30 @@
+{
+  "role": "platform-engineer",
+  "repo": "volan",
+  "issue": 444,
+  "pr": 459,
+  "reason": "checks-failed",
+  "mode": "build",
+  "runId": 53063933424,
+  "attempt": 1,
+  "key": "plan",
+  "startedAt": "2027-01-01T00:42:34.000Z",
+  "finishedAt": "2027-01-01T01:32:44.179Z",
+  "durationMs": 3010179,
+  "turns": null,
+  "modelMs": null,
+  "tokens": null,
+  "costUsd": null,
+  "model": null,
+  "phasesMs": {
+    "preparation": 7000,
+    "reading": null,
+    "changing": null,
+    "checking": null,
+    "handingIn": null
+  },
+  "failedCommands": 0,
+  "repeatedCommands": 0,
+  "timelineEstimated": true,
+  "result": "crashed"
+}
