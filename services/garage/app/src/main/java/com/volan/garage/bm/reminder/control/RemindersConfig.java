@@ -1,12 +1,16 @@
 package com.volan.garage.bm.reminder.control;
 
 import io.smallrye.config.ConfigMapping;
+import java.time.ZoneId;
 import java.util.List;
 
-/** {@link ReminderStepBA} checks it. */
+/** {@link ReminderStepBA} checks the days. */
 @ConfigMapping(prefix = "reminders")
 public interface RemindersConfig {
 
-  /** So many days before a deadline a reminder is made, in any order. */
+  /** The times that are offered: so many days before a deadline, in any order. */
   List<Integer> days();
+
+  /** Whose calendar says on which day a time was switched on. */
+  ZoneId timeZone();
 }

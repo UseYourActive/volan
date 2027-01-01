@@ -16,6 +16,7 @@ import jakarta.transaction.Transactional;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import org.jboss.logging.Logger;
 
@@ -27,7 +28,7 @@ public class ReminderChangesBA {
   private static final Logger LOG = Logger.getLogger(ReminderChangesBA.class);
 
   private final ReminderAccessBA access;
-  private final ReminderStepBA steps;
+  private final DueRemindersBA due;
   private final CarBF cars;
   private final PaperBF papers;
   private final Outbox outbox;
@@ -36,14 +37,14 @@ public class ReminderChangesBA {
 
   public ReminderChangesBA(
       final ReminderAccessBA access,
-      final ReminderStepBA steps,
+      final DueRemindersBA due,
       final CarBF cars,
       final PaperBF papers,
       final Outbox outbox,
       final AlertBF alerts,
       final Clock clock) {
     this.access = access;
-    this.steps = steps;
+    this.due = due;
     this.cars = cars;
     this.papers = papers;
     this.outbox = outbox;
@@ -53,17 +54,20 @@ public class ReminderChangesBA {
 
   /**
    * The reminders that one paper needs now, each with its event and a note for the phones. The car
-   * is locked and the deadlines are read again, so none is made for a part that was paid a moment
-   * ago.
+   * is locked first, and only then the deadlines, the choice of its owner and the reminders made
+   * before are read again. So none is made for a part that was paid a moment ago, and of several
+   * copies of the service the second sees what the first has made.
    *
    * @throws com.volan.commons.error.BusinessException when the car is gone or archived meanwhile
    */
   public void make(final UUID paperId, final UUID carId, final String ownerId) {
     final CarBE car = cars.getForChange(carId, ownerId);
-    papers.deadlinesOf(List.of(car)).stream()
-        .filter(found -> found.paperId().equals(paperId))
-        .forEach(
-            found -> steps.stepFor(found.daysLeft()).ifPresent(step -> make(found, step, ownerId)));
+    final List<DeadlineDO> deadlines =
+        papers.deadlinesOf(List.of(car)).stream()
+            .filter(found -> found.paperId().equals(paperId))
+            .toList();
+    due.of(deadlines, Map.of(carId, ownerId))
+        .forEach(needed -> make(needed.deadline(), needed.step(), ownerId));
   }
 
   private void make(final DeadlineDO found, final int step, final String ownerId) {

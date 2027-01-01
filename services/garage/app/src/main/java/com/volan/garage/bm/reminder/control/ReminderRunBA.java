@@ -6,8 +6,7 @@ import com.volan.garage.bm.car.entity.CarBE;
 import com.volan.garage.bm.car.entity.CarPageDO;
 import com.volan.garage.bm.paper.boundary.PaperBF;
 import com.volan.garage.bm.paper.entity.DeadlineDO;
-import com.volan.garage.bm.paper.entity.PaperDeadlineDO;
-import com.volan.garage.bm.reminder.entity.ReminderBE;
+import com.volan.garage.bm.reminder.entity.DueReminderDO;
 import io.opentelemetry.api.metrics.DoubleGauge;
 import io.opentelemetry.api.metrics.Meter;
 import io.quarkus.scheduler.Scheduled;
@@ -34,8 +33,7 @@ public class ReminderRunBA {
 
   private final CarBF cars;
   private final PaperBF papers;
-  private final ReminderStepBA steps;
-  private final ReminderAccessBA access;
+  private final DueRemindersBA due;
   private final ReminderChangesBA changes;
   private final Clock clock;
   private final DoubleGauge age;
@@ -46,15 +44,13 @@ public class ReminderRunBA {
   public ReminderRunBA(
       final CarBF cars,
       final PaperBF papers,
-      final ReminderStepBA steps,
-      final ReminderAccessBA access,
+      final DueRemindersBA due,
       final ReminderChangesBA changes,
       final Clock clock,
       final Meter meter) {
     this.cars = cars;
     this.papers = papers;
-    this.steps = steps;
-    this.access = access;
+    this.due = due;
     this.changes = changes;
     this.clock = clock;
     this.age = meter.gaugeBuilder("reminders.run.age").setUnit("s").build();
@@ -63,13 +59,6 @@ public class ReminderRunBA {
 
   /** One paper, with the car that leads to it. */
   private record Paper(UUID paperId, UUID carId) {}
-
-  /** One step of one deadline, as the unique key of the table has it. */
-  private record Step(UUID paperId, PaperDeadlineDO deadline, int step) {
-    private static Step of(final ReminderBE made) {
-      return new Step(made.paperId(), made.deadline(), made.step());
-    }
-  }
 
   @Scheduled(every = "1h", concurrentExecution = Scheduled.ConcurrentExecution.SKIP)
   public void run() {
@@ -105,27 +94,18 @@ public class ReminderRunBA {
     final Map<UUID, String> owners =
         page.stream().collect(Collectors.toMap(CarBE::id, CarBE::ownerId));
     return (int)
-        withSomethingToMake(papers.deadlinesOf(page)).stream()
+        withSomethingToMake(papers.deadlinesOf(page), owners).stream()
             .filter(paper -> !make(paper, owners.get(paper.carId())))
             .count();
   }
 
   /** It only saves work, so that an hour without anything new needs no lock. */
-  private Set<Paper> withSomethingToMake(final List<DeadlineDO> deadlines) {
-    final Map<Step, Paper> due =
-        deadlines.stream()
-            .filter(found -> steps.stepFor(found.daysLeft()).isPresent())
-            .collect(
-                Collectors.toMap(
-                    found ->
-                        new Step(
-                            found.paperId(),
-                            found.deadline(),
-                            steps.stepFor(found.daysLeft()).getAsInt()),
-                    found -> new Paper(found.paperId(), found.carId())));
-    final Set<UUID> paperIds = due.keySet().stream().map(Step::paperId).collect(Collectors.toSet());
-    access.findOf(paperIds).stream().map(Step::of).forEach(due::remove);
-    return Set.copyOf(due.values());
+  private Set<Paper> withSomethingToMake(
+      final List<DeadlineDO> deadlines, final Map<UUID, String> owners) {
+    return due.of(deadlines, owners).stream()
+        .map(DueReminderDO::deadline)
+        .map(found -> new Paper(found.paperId(), found.carId()))
+        .collect(Collectors.toSet());
   }
 
   /**

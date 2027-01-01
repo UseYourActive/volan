@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: Garage
   version: 1.0.0
-  description: The cars of a person with a picture of each, their fills, papers, expenses, the photos and PDFs of them, and what they cost, taking over many fills at once, what ends next over all cars, the reminders of it, the phones that hear about them, sharing a car with another member by a code that works once, the makes and models a car can have, what the law says about a new paper, and how parking is paid by message. Every operation needs the role member and shows only what belongs to the caller, also when a car is shared with them; the makes, models, insurers and parking zones are the same for everybody.
+  description: The cars of a person with a picture of each, their fills, papers, expenses, the photos and PDFs of them, and what they cost, taking over many fills at once, what ends next over all cars, the reminders of it and how early they come, the phones that hear about them, sharing a car with another member by a code that works once, the makes and models a car can have, what the law says about a new paper, and how parking is paid by message. Every operation needs the role member and shows only what belongs to the caller, also when a car is shared with them; the makes, models, insurers and parking zones are the same for everybody.
 tags:
   - name: Cars
   - name: CarPhotos
@@ -12,6 +12,7 @@ tags:
   - name: PaperProposals
   - name: Deadlines
   - name: Reminders
+  - name: ReminderTimes
   - name: Insurers
   - name: Expenses
   - name: Attachments
@@ -668,8 +669,9 @@ paths:
       operationId: listReminders
       summary: The reminders that the caller has not seen, over all cars in use
       description: >-
-        The service looks every hour for deadlines and makes a reminder 30, 7 and 1 days before each one; when it could
-        not look for some days, only the one that fits the days left. Of several reminders of the same deadline only the
+        The service looks every hour for deadlines and makes a reminder at each of the times before it that are on for
+        the caller, which are 30, 14, 7 and 1 days for whoever never chose; see getReminderTimes. When it could not look
+        for some days, it makes only the one that fits the days left. Of several reminders of the same deadline only the
         last one counts: it is here until it is seen, and the earlier ones are not. A reminder is here only as long as
         its deadline is there: not after the paper was renewed or deleted, the day changed, the part was paid or the car
         archived. It is here also when its deadline is not among the first 100 that listDeadlines gives.
@@ -701,6 +703,45 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/NoReminder' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/reminder-times:
+    get:
+      tags: [ReminderTimes]
+      operationId: getReminderTimes
+      summary: How many days before a deadline the caller is reminded
+      description: For whoever never chose, every time that is offered is on.
+      responses:
+        '200':
+          description: The times that are offered, and those that are on
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ReminderTimes' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    put:
+      tags: [ReminderTimes]
+      operationId: changeReminderTimes
+      summary: Choose how many days before a deadline the caller is reminded
+      description: >-
+        It replaces the whole choice and holds for the papers of all cars of the caller. It is safe to repeat. It changes
+        only reminders that are not made yet: one that was made stays in listReminders although its time is off. A
+        deadline that was announced is announced again only for a shorter time before it, and not for one whose day had
+        passed when it was switched on.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReminderTimesChoice' }
+      responses:
+        '200':
+          description: The times as they are now
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ReminderTimes' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/insurers:
     get:
@@ -1911,6 +1952,31 @@ components:
           format: int32
           description: From today, not from when the reminder was made, to dueOn. 0 on that day, negative after it
           example: 7
+    ReminderTimes:
+      type: object
+      required: [offered, daysBefore]
+      properties:
+        offered:
+          type: array
+          description: All times that can be chosen, in days before a deadline, the largest first
+          items: { type: integer, format: int32 }
+          example: [30, 14, 7, 1]
+        daysBefore:
+          type: array
+          description: Those that are on for the caller, the largest first. Empty when the caller is not reminded
+          items: { type: integer, format: int32 }
+          example: [30, 7]
+    ReminderTimesChoice:
+      type: object
+      required: [daysBefore]
+      properties:
+        daysBefore:
+          type: array
+          description: >-
+            The times that are on from now on, in any order; all others are off. Each is one of offered and stands here
+            once. Empty for no reminder at all
+          items: { type: integer, format: int32 }
+          example: [30, 7]
     DeadlineReason:
       type: string
       description: END when the paper ends, for TAX the last day to pay it. PAYMENT when a part is due that is not paid
