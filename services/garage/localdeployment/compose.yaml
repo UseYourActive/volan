@@ -46,6 +46,7 @@ services:
       DB_NAME: garagedb
       DB_USER: garage_app
       DB_PASSWORD: local
+      EVENTS_WAY: aws
       AWS_REGION: eu-central-1
       AWS_ENDPOINT: http://aws:4566
       AWS_ACCESS_KEY_ID: local
