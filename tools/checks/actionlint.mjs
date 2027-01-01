@@ -49,7 +49,9 @@ const LAST_START = 90;
 // Words of a registry that is overloaded or out of reach for a moment
 const SHORT_OUTAGE = /\b(?:429|500|502|503|504)\b|toomanyrequests|time(?:d )?out|deadline exceeded|connection (?:reset|refused)|no such host|\bEOF\b/i;
 // These stay as they are, whatever else the message says: Docker itself does not answer, or the registry has no such image
-const LASTING = /connect to the docker (?:api|daemon)|error during connect|pull access denied|not found\s*$/i;
+const LASTING = /connect to the docker (?:api|daemon)|error during connect|pull access denied/i;
+// Only at the end of the message
+const NOT_FOUND = /not found\s*$/i;
 
 /** The real time. Pausing blocks, because the checks are synchronous. */
 const TIME = {
@@ -87,7 +89,7 @@ function pull(image, start, time) {
     const tooSlow = run.error?.code === 'ETIMEDOUT';
     const reason = tooSlow ? `docker pull did not end within ${ONE_TRY} seconds` : reasonOf(run);
     const said = run.stderr ?? '';
-    const again = tooSlow || (!run.error && SHORT_OUTAGE.test(said) && !LASTING.test(said));
+    const again = tooSlow || (!run.error && SHORT_OUTAGE.test(said) && !LASTING.test(said) && !NOT_FOUND.test(said));
     const pause = PAUSES[tries - 1];
     if (!again || pause === undefined || time.now() + pause - first > LAST_START) {
       return tries === 1 ? reason : `${image} could not be fetched in ${tries} tries: ${reason}`;
