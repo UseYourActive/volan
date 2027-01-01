@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T11:22:52.162Z",
+  "at": "2027-01-01T11:23:38.309Z",
   "limit": null,
   "tickets": [
     {
@@ -668,11 +668,11 @@
       "repo": "volan",
       "issue": 566,
       "title": "Four usual times for reminders, which each person switches on and off, in the service",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2027-01-01T11:22:52.162Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T11:23:38.309Z"
     },
     {
       "repo": "volan",
