@@ -19,7 +19,9 @@ The web client keeps its tokens [only in memory](../../../web/docs/decisions/000
 - Of the tokens only the refresh token is stored. It MUST be encrypted (AES-GCM) with a key that was made in the Android Keystore and never leaves it
 - The access token and the ID token MUST stay in memory
 - Everything about the person stands in two places of the app: the file `person` with the refresh token and the name, and the database `garage` with the cars and papers that were read last. Only the refresh token is encrypted by the app. Signing out removes both before the browser opens
-- The protocol is done by the library AppAuth 0.11.1. Our own part is `SignInAnswerActivity`: the library ends a running sign-in for any answer, also one that another app sent, and takes a refusal without looking at its `state`
+- The protocol is done by the library AppAuth 0.11.1. Two parts are our own:
+  - `SignInAnswerActivity`: the library ends a running sign-in for any answer, also one that another app sent, and takes a refusal without looking at its `state`
+  - `Provider.revoke`: the library has no request for giving a token back (RFC 7009)
 
 An app differs from a page here: other apps cannot read its files, no foreign script runs in it, and nothing of it gets into a [backup](../../app/src/main/res/xml/data_extraction_rules.xml).
 
@@ -31,7 +33,7 @@ An app differs from a page here: other apps cannot read its files, no foreign sc
 
 ## Price
 
-Whoever takes over the running app or the whole phone can use the token, and signing out in the app [does not stop a copy of it](../../../docs/debt/0002-signing-out-of-the-app-leaves-its-session.md). With Keycloak a copy works until `invite.mjs remove`, until nobody used it for 60 days, where each use starts them again, or until a token that was already used is used again. AppAuth has had no new version since 2021; it is small, and we would have to look after a fault in it ourselves.
+Whoever takes over the running app or the whole phone can use the token. With Keycloak a copy works until the person signs out in the app with a connection, until `invite.mjs remove`, until nobody used it for 60 days, where each use starts them again, or until a token that was already used is used again. AppAuth has had no new version since 2021; it is small, and we would have to look after a fault in it ourselves.
 
 ## Look again when
 

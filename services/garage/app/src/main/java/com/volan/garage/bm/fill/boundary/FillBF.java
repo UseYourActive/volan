@@ -60,4 +60,15 @@ public class FillBF {
   public void delete(final UUID fillId, final UUID carId, final String ownerId) {
     changes.delete(fillId, carId, ownerId);
   }
+
+  /**
+   * For features that keep something of a fill.
+   *
+   * @throws com.volan.commons.error.NotFoundException when the car of this person has no such fill
+   */
+  public void checkExists(final UUID fillId, final UUID carId, final String ownerId) {
+    if (access.find(fillId, cars.get(carId, ownerId).id()).isEmpty()) {
+      throw FillChangesBA.notFound(fillId);
+    }
+  }
 }

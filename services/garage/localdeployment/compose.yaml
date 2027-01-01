@@ -36,6 +36,9 @@ services:
   app:
     build: { context: .., dockerfile: app/Dockerfile }
     image: garage-app:local
+    # As much as the pod has, so that the tests notice when it is not enough.
+    mem_limit: 512m
+    memswap_limit: 512m
     environment:
       TOKEN_ISSUER: https://local-identity
       TOKEN_KEYS_URL: http://others:8080/keys

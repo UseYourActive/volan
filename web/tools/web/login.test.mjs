@@ -38,6 +38,11 @@ const redeem = (code, ask = {}) => token({ grant_type: 'authorization_code', cod
 const refresh = (refreshToken, ask = {}) => token({ grant_type: 'refresh_token', refresh_token: refreshToken, ...ask });
 const signIn = async (ask) => (await redeem(codeOf(await authorize(ask)))).body;
 
+async function revoke(refreshToken, ask = {}) {
+  const answer = await fetch(`${address}/revoke`, { method: 'POST', body: new URLSearchParams({ client_id: 'volan-app', token: refreshToken, ...ask }) });
+  return { status: answer.status, text: await answer.text() };
+}
+
 function assertRefused({ status, body }) {
   assert.equal(status, 400);
   assert.deepEqual(body, { error: 'invalid_grant' });
@@ -156,6 +161,26 @@ test('an ID token that this sign-in did not sign ends nothing', async () => {
   assert.equal((await refresh(mine.refresh_token)).status, 200);
 });
 
+test('a refresh token that is given back ends its session, also a used one, and no other session of the person', async () => {
+  const other = await signIn();
+  for (const which of ['newest', 'used']) {
+    const first = await signIn();
+    const { body: next } = await refresh(first.refresh_token);
+    const given = which === 'newest' ? next : first;
+    assert.deepEqual(await revoke(given.refresh_token), { status: 200, text: '' }, which);
+    assertRefused(await refresh(next.refresh_token));
+    assert.deepEqual(await revoke(given.refresh_token), { status: 200, text: '{"error":"invalid_token"}' }, `${which}, a second time`);
+  }
+  assert.equal((await refresh(other.refresh_token)).status, 200);
+});
+
+test('giving back an unknown token answers 200, one of another client 400, and neither ends anything', async () => {
+  const { refresh_token: mine } = await signIn();
+  assert.deepEqual(await revoke('made-up'), { status: 200, text: '{"error":"invalid_token"}' });
+  assert.equal((await revoke(mine, { client_id: 'another' })).status, 400);
+  assert.equal((await refresh(mine)).status, 200);
+});
+
 test('without offline_access there is a refresh token too, and the ID token says exactly this', async () => {
   for (const scope of ['openid profile', 'openid profile offline_access']) {
     const body = await signIn({ scope });
@@ -199,4 +224,5 @@ test('its settings name what it can do', async () => {
   assert.deepEqual(settings.grant_types_supported, ['authorization_code', 'refresh_token']);
   assert.ok(settings.scopes_supported.includes('offline_access'));
   assert.equal(settings.end_session_endpoint, 'http://127.0.0.1/sign-out');
+  assert.equal(settings.revocation_endpoint, 'http://127.0.0.1/revoke');
 });

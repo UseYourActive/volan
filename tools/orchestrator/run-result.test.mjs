@@ -130,6 +130,15 @@ test('builders and the code reviewer are asked for a proof or a verdict per crit
   assert.doesNotMatch(buildPrompt({ role: 'security-reviewer', reason: 'review-needed', pr: 2 }), /confirm or reject/);
 });
 
+test('only a builder with a pull request learns that its summary describes the whole of it', () => {
+  const whole = /`summary` must describe the whole pull request as it is now/;
+  const commit = /repair of the text alone needs an empty commit \(`git commit --allow-empty`\)/;
+  const later = [{ role: 'backend-developer', reason: 'changes-requested', pr: 3 }, { role: 'debugger', reason: 'checks-failed', pr: '3' }, { role: 'improver', reason: 'resume', pr: 3, ticket: false }];
+  for (const run of later) for (const text of [whole, commit]) assert.match(buildPrompt(run), text);
+  const others = [{ role: 'backend-developer', reason: 'start' }, { role: 'improver', reason: 'scheduled', pr: '', ticket: false }, ...REVIEWERS.map((role) => ({ role, reason: 'review-needed', pr: 3 }))];
+  for (const run of others) for (const text of [whole, commit]) assert.doesNotMatch(buildPrompt(run), text, run.role);
+});
+
 test('a run without a ticket is not asked for the criteria of one', () => {
   const text = buildPrompt({ role: 'improver', reason: 'scheduled', ticket: false });
   assert.match(text, /This run has no ticket/);

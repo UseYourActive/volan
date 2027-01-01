@@ -1,0 +1,55 @@
+import { randomUUID } from 'node:crypto';
+import { day, isDay, ok, problem } from './common.mjs';
+
+export const KINDS = ['INSURANCE', 'INSPECTION', 'VIGNETTE', 'TAX'];
+
+/** Of the old vans: one paper has ended, one ends later, two kinds have none, and there are earlier ones. */
+export const somePapers = () => [
+  { kind: 'INSURANCE', validFrom: day(-1005), validUntil: day(-641) },
+  { kind: 'INSPECTION', validFrom: day(-733), validUntil: day(-369), priceCents: 3500 },
+  { kind: 'INSURANCE', validFrom: day(-640), validUntil: day(-276), priceCents: 24000, note: 'Paid at once' },
+  { kind: 'INSPECTION', validFrom: day(-368), validUntil: day(-3), priceCents: 4000 },
+  { kind: 'INSURANCE', validFrom: day(-275), validUntil: day(90), priceCents: 25000, note: 'Paid in two parts' },
+].map((said) => ({ paperId: randomUUID(), ...said }));
+
+/** What a person says about a paper as the service keeps it, or the code it refuses it with. */
+function readPaper(body) {
+  const { kind, validFrom, validUntil, priceCents, note = '' } = JSON.parse(body);
+  if (!KINDS.includes(kind) || !isDay(validFrom) || !isDay(validUntil) || note.length > 200) return 'INVALID_REQUEST';
+  if (priceCents !== undefined && !(Number.isInteger(priceCents) && priceCents >= 0 && priceCents <= 10_000_000)) return 'INVALID_REQUEST';
+  if (validUntil < validFrom) return 'PAPER_ENDS_BEFORE_IT_BEGINS';
+  return { kind, validFrom, validUntil, ...(priceCents !== undefined && { priceCents }), ...(note.trim() && { note: note.trim() }) };
+}
+
+/** The papers of one car. In `papers` they stand in the order they were added. */
+export function papersOf({ car, papers }, paperId, { method, url, headers, body }, keys) {
+  const sorted = papers.map((paper, i) => ({ paper, place: `${paper.validUntil}_${String(i + 1).padStart(6, '0')}` })).sort((a, b) => (a.place < b.place ? 1 : -1));
+  const shown = (paper) => ({ ...paper, current: sorted.find((p) => p.paper.kind === paper.kind)?.paper.paperId === paper.paperId });
+  if (method === 'GET' && !paperId) {
+    const after = url.searchParams.get('after');
+    const size = Number(url.searchParams.get('size') ?? 20);
+    const rest = sorted.filter((p) => !after || p.place < after);
+    return ok({ papers: rest.slice(0, size).map((p) => shown(p.paper)), ...(rest.length > size && { nextAfter: rest[size - 1].place }) });
+  }
+  if (!(paperId ? ['PUT', 'DELETE'] : ['POST']).includes(method)) return problem(405, 'HTTP_405');
+  const said = method === 'DELETE' ? undefined : readPaper(body);
+  if (said === 'INVALID_REQUEST' || (method === 'POST' && !headers['idempotency-key'])) return problem(400, 'INVALID_REQUEST');
+  const at = papers.findIndex((p) => p.paperId === paperId);
+  if (paperId && at < 0) return problem(404, 'PAPER_NOT_FOUND');
+  const key = `${car.carId} ${headers['idempotency-key']}`;
+  const before = method === 'POST' && keys.get(key);
+  if (before) return JSON.stringify(said) === before.said ? ok(shown(before.paper), 201) : problem(409, 'IDEMPOTENCY_KEY_REUSED');
+  if (car.archivedAt) return problem(409, 'CAR_ARCHIVED');
+  if (typeof said === 'string') return problem(422, said);
+  if (method === 'DELETE') papers.splice(at, 1);
+  if (method === 'DELETE') return { status: 204, body: undefined };
+  const paper = { paperId: paperId ?? randomUUID(), ...said };
+  if (paperId) papers[at] = paper;
+  else {
+    papers.push(paper);
+    keys.set(key, { paper, said: JSON.stringify(said) });
+  }
+  // Asked again, because which one is current can have changed
+  const now = papers.filter((p) => p.kind === paper.kind).reduce((last, p) => (p.validUntil >= last.validUntil ? p : last));
+  return ok({ ...paper, current: now === paper }, method === 'POST' ? 201 : 200);
+}

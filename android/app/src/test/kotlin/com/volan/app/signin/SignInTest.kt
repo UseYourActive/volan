@@ -15,6 +15,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
+import kotlinx.coroutines.runBlocking
 import mockwebserver3.MockResponse
 import mockwebserver3.SocketEffect
 import net.openid.appauth.AuthorizationException.AuthorizationRequestErrors
@@ -34,7 +35,9 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.io.File
 import java.time.Duration
+import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -388,7 +391,98 @@ class SignInTest {
         volan.token = { volan.json("""{"error":"invalid_grant"}""", 400) }
         again.signOut()
         waitUntil("signed out") { again.step.value == Step.SignedOut(volan.address, SignedOutWhy.SIGNED_OUT) }
+        assertTrue("There was nothing to give back", volan.revoked.isEmpty())
+        assertTrue("The browser was opened", again.toOpen.isEmpty)
         assertNothingOfThePersonIsLeft()
+    }
+
+    @Test
+    fun signingOutGivesTheNewestRefreshTokenBackBeforeTheBrowserOpens() {
+        for (answer in listOf(MockResponse(200), volan.json("""{"error":"invalid_token"}"""))) {
+            volan.revoked.clear()
+            val signIn = signedIn()
+            time += Duration.ofHours(1)
+            assertTrue(tokenOf(signIn).isSuccess) // so that the stored token is not the first one
+            val newest = volan.kept.refreshToken!!
+            val mayCome = CountDownLatch(1)
+            volan.revoke = { answer.also { mayCome.await() } }
+            signIn.signOut()
+            waitUntil("the token is given back") { volan.revoked.isNotEmpty() }
+            PlayedVolan.letAnswersArrive()
+            assertTrue("The browser did not wait", signIn.toOpen.isEmpty)
+            mayCome.countDown()
+            val request = signOutRequest(signIn)
+            assertEquals(listOf(mapOf("client_id" to "android", "token" to newest)), volan.revoked.toList())
+            assertNothingOfThePersonIsLeft()
+            signIn.answered(
+                EndSessionResponse
+                    .Builder(request)
+                    .setState(request.state)
+                    .build()
+                    .toIntent(),
+            )
+            assertEquals(Step.SignedOut(volan.address, SignedOutWhy.SIGNED_OUT), signIn.step.value)
+        }
+    }
+
+    @Test
+    fun signingOutDuringARefreshGivesBackTheTokenOfItsAnswer() {
+        val signIn = signedIn()
+        time += Duration.ofHours(1)
+        val token = volan.token
+        val mayCome = CountDownLatch(1)
+        volan.token = { token(it).also { mayCome.await() } }
+        val call = CoroutineScope(Dispatchers.Main.immediate).async { runCatching { signIn.token() } }
+        waitUntil("the refresh is running") { volan.asked.size == 2 }
+        signIn.signOut()
+        PlayedVolan.letAnswersArrive()
+        assertTrue("The refresh was not waited for", volan.revoked.isEmpty())
+        mayCome.countDown()
+        signOutRequest(signIn)
+        assertEquals(listOf("$REFRESH-2"), volan.revoked.map { it["token"] })
+        waitUntil("the call is over") { call.isCompleted }
+        assertNothingOfThePersonIsLeft()
+    }
+
+    @Test
+    fun signingOutWithoutAConnectionToTheRevocationIsOnlyHere() =
+        assertOnlyHere { volan.revoke = { MockResponse.Builder().onResponseStart(SocketEffect.CloseSocket()).build() } }
+
+    @Test
+    fun signingOutWithoutAnAnswerInTimeIsOnlyHere() =
+        assertOnlyHere(Provider(volan.context, patience = Duration.ofMillis(500))) {
+            volan.revoke = { MockResponse.Builder().headersDelay(5, TimeUnit.SECONDS).build() }
+        }
+
+    @Test
+    fun signingOutWithARefusedRevocationIsOnlyHere() =
+        assertOnlyHere { volan.revoke = { volan.json("""{"error":"invalid_request"}""", 400) } }
+
+    @Test
+    fun signingOutWithAFaultOfTheServerIsOnlyHereAndAsksOnce() =
+        assertOnlyHere {
+            // With this header the library would send the call again by itself
+            volan.revoke = {
+                MockResponse
+                    .Builder()
+                    .code(503)
+                    .addHeader("Retry-After", "0")
+                    .build()
+            }
+        }
+
+    @Test
+    fun signingOutWhereNoTokenIsTakenBackIsOnlyHere() = assertOnlyHere(asked = 0) { volan.metadata = { volan.addresses(revoke = false) } }
+
+    @Test
+    fun theSignInHasFifteenSecondsToTakeATokenBack() {
+        val seconds = ConcurrentLinkedQueue(listOf(12L, 17L))
+        volan.revoke = { MockResponse.Builder().headersDelay(seconds.remove(), TimeUnit.SECONDS).build() }
+        runBlocking(Dispatchers.Default) {
+            val place = Servers { true }.find(volan.address)
+            val answers = List(2) { async { Provider(volan.context).revoke(place, REFRESH) } }.map { it.await() }
+            assertEquals("One came in time and one too late", setOf(true, false), answers.toSet())
+        }
     }
 
     @Test
@@ -423,11 +517,29 @@ class SignInTest {
         assertNotEquals(first, stored())
     }
 
-    private fun ready(browser: Boolean = true): SignIn {
+    /** @param asked how often the token is given back, although that does not work */
+    private fun assertOnlyHere(
+        provider: Provider = Provider(volan.context),
+        asked: Int = 1,
+        breakIt: () -> Unit,
+    ) {
+        val signIn = signedIn(provider)
+        breakIt()
+        signIn.signOut()
+        waitUntil("signed out") { signIn.step.value == Step.SignedOut(volan.address, SignedOutWhy.ONLY_HERE) }
+        assertTrue("The browser was opened", signIn.toOpen.isEmpty)
+        assertEquals(asked, volan.revoked.size)
+        assertNothingOfThePersonIsLeft()
+    }
+
+    private fun ready(
+        browser: Boolean = true,
+        provider: Provider = Provider(volan.context),
+    ): SignIn {
         if (browser) volan.installBrowser()
         volan.kept.address = null
         volan.kept.forgetPerson()
-        val signIn = volan.signIn { time }
+        val signIn = volan.signIn(provider) { time }
         signIn.connect(volan.address)
         waitUntil("the server is found") { signIn.step.value == Step.SignedOut(volan.address) }
         return signIn
@@ -442,8 +554,8 @@ class SignInTest {
         assertEquals(listOf("garage"), volan.context.databaseList().filter { it == "garage" })
     }
 
-    private fun signedIn(): SignIn {
-        val signIn = ready()
+    private fun signedIn(provider: Provider = Provider(volan.context)): SignIn {
+        val signIn = ready(provider = provider)
         signIn.signIn(another = false)
         val request = request(signIn)
         volan.token = { volan.tokens(nonce = request.nonce) }

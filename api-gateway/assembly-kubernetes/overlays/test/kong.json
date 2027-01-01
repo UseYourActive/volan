@@ -123,6 +123,114 @@
       ]
     },
     {
+      "name": "car-attachments-upload",
+      "url": "http://garage:80",
+      "connect_timeout": 1000,
+      "write_timeout": 10000,
+      "read_timeout": 30000,
+      "retries": 0,
+      "routes": [
+        {
+          "name": "car-attachments-upload",
+          "methods": [
+            "POST"
+          ],
+          "paths": [
+            "~/garage/v1/cars/[^/]+/attachments$"
+          ],
+          "strip_path": false,
+          "preserve_host": false,
+          "plugins": [
+            {
+              "name": "jwt",
+              "config": {
+                "key_claim_name": "iss",
+                "claims_to_verify": [
+                  "exp"
+                ],
+                "uri_param_names": []
+              }
+            },
+            {
+              "name": "request-size-limiting",
+              "config": {
+                "allowed_payload_size": 10240,
+                "size_unit": "kilobytes",
+                "require_content_length": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "car-attachments",
+      "url": "http://garage:80",
+      "connect_timeout": 1000,
+      "write_timeout": 10000,
+      "read_timeout": 10000,
+      "retries": 1,
+      "routes": [
+        {
+          "name": "car-attachments",
+          "methods": [
+            "GET"
+          ],
+          "paths": [
+            "~/garage/v1/cars/[^/]+/attachments$"
+          ],
+          "strip_path": false,
+          "preserve_host": false,
+          "plugins": [
+            {
+              "name": "jwt",
+              "config": {
+                "key_claim_name": "iss",
+                "claims_to_verify": [
+                  "exp"
+                ],
+                "uri_param_names": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "car-attachment",
+      "url": "http://garage:80",
+      "connect_timeout": 1000,
+      "write_timeout": 10000,
+      "read_timeout": 30000,
+      "retries": 0,
+      "routes": [
+        {
+          "name": "car-attachment",
+          "methods": [
+            "GET",
+            "DELETE"
+          ],
+          "paths": [
+            "~/garage/v1/cars/[^/]+/attachments/[^/]+$"
+          ],
+          "strip_path": false,
+          "preserve_host": false,
+          "plugins": [
+            {
+              "name": "jwt",
+              "config": {
+                "key_claim_name": "iss",
+                "claims_to_verify": [
+                  "exp"
+                ],
+                "uri_param_names": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "cars",
       "url": "http://garage:80",
       "connect_timeout": 1000,

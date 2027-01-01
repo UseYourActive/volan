@@ -156,7 +156,11 @@ class SignIn(
         }
     }
 
-    /** Ends the session at the server, for which the browser opens for a moment. On the phone everything is gone before that. */
+    /**
+     * Gives the refresh token back, which ends the lasting session of the app, also for a copy of the token. Then the browser opens
+     * for a moment and ends its own session. On the phone everything is gone before that. When the token could not be given back,
+     * the browser stays closed: its good answer would say that the person is signed out everywhere.
+     */
     fun signOut() {
         val step = shown.value as? Step.SignedIn ?: return
         val server = kept.address
@@ -169,7 +173,10 @@ class SignIn(
                 // An answer that is on its way would otherwise be stored after everything was removed
                 val id = refreshing?.takeIf { it.isActive }?.await()?.id ?: fresh?.tokens?.id ?: refresh().id
                 // Asked again, so that nobody without a connection is sent to a page that does not open
-                if (id != null) opened = provider.toSignOut(servers.find(server), id)
+                val place = servers.find(server)
+                // Read only now: the refresh above may have stored a newer one
+                val ended = kept.refreshToken?.let { provider.revoke(place, it) } ?: false
+                if (ended && id != null) opened = provider.toSignOut(place, id)
             } catch (_: ApiProblem) {
                 opened = null
             } catch (_: WrongAddress) {
