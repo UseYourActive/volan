@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T03:08:03.548Z",
+  "at": "2027-01-01T03:09:28.433Z",
   "limit": null,
   "tickets": [
     {
@@ -505,12 +505,12 @@
       "issue": 350,
       "title": "The service knows the parking zones of Sofia and Varna and the text of the message",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #453",
+      "reason": "running: examiner on PR #453",
       "also": [
         "PR #453 is being changed"
       ],
-      "state": "[\"running\",null,null,453,null,null,null,\"security-reviewer\",null]",
-      "since": "2027-01-01T03:07:19.371Z"
+      "state": "[\"running\",null,null,453,null,null,null,\"examiner\",null]",
+      "since": "2027-01-01T03:09:28.433Z"
     },
     {
       "repo": "volan",
