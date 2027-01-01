@@ -16,13 +16,13 @@ One file per lesson in `lessons/<group>/`. The file names say what happened, so 
 | `data` | Imports, rules taken from the real world |
 | `scripts` | Shell, PowerShell, Windows, images |
 
-**When to add one:** something failed in a way that could happen again, or cost more than an hour. First look for a lesson that already tells it.
+**When to add one:** something failed in a way that could happen again, or cost more than an hour. Or something **worked** so well that the next one should do it the same way: another order of the code, a tool, a way to test. Say what it replaced and what got better, with a number where there is one. First look for a lesson that already tells it.
 
 ```markdown
 ---
 date: 2026-12-30
 ---
-# What went wrong, in one line
+# What went wrong, or what worked better, in one line
 
 What happened, and the cause.
 **Rule:** what to do from now on.
