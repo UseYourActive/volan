@@ -1,0 +1,36 @@
+{
+  "role": "code-reviewer",
+  "repo": "ai-friendly-blueprint",
+  "issue": null,
+  "pr": 15,
+  "reason": "review-needed",
+  "mode": "review",
+  "runId": 53123639395,
+  "attempt": 1,
+  "key": "plan",
+  "startedAt": "2027-01-01T10:09:28.000Z",
+  "finishedAt": "2027-01-01T10:13:30.031Z",
+  "durationMs": 242031,
+  "turns": 26,
+  "modelMs": 222563,
+  "tokens": {
+    "input": 20,
+    "output": 8485,
+    "cacheRead": 700115,
+    "cacheWrite": 86128,
+    "total": 794748
+  },
+  "costUsd": 0.9990231999999999,
+  "model": "claude-opus-5-6",
+  "phasesMs": {
+    "preparation": 6000,
+    "reading": 134153,
+    "changing": 1282,
+    "checking": 231422,
+    "handingIn": 7207
+  },
+  "failedCommands": 0,
+  "repeatedCommands": 0,
+  "timelineEstimated": false,
+  "result": "approved"
+}
