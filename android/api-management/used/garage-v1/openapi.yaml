@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: Garage
   version: 1.0.0
-  description: The cars of a person with their fills, papers, expenses, the photos and PDFs of them, and what they cost, taking over many fills at once, what ends next over all cars, the reminders of it, the phones that hear about them, the makes and models a car can have, what the law says about a new paper, and how parking is paid by message. Every operation needs the role member and shows only what belongs to the caller; the makes, models, insurers and parking zones are the same for everybody.
+  description: The cars of a person with their fills, papers, expenses, the photos and PDFs of them, and what they cost, taking over many fills at once, what ends next over all cars, the reminders of it, the phones that hear about them, sharing a car with another member by a code that works once, the makes and models a car can have, what the law says about a new paper, and how parking is paid by message. Every operation needs the role member and shows only what belongs to the caller, also when a car is shared with them; the makes, models, insurers and parking zones are the same for everybody.
 tags:
   - name: Cars
   - name: Fills
@@ -18,6 +18,7 @@ tags:
   - name: Parking
   - name: Phones
   - name: AlertSettings
+  - name: Shares
   - name: Makes
 security:
   - token: []
@@ -1023,6 +1024,183 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/cars/{carId}/shares:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Shares]
+      operationId: listShares
+      summary: Who has a car of the caller, and which codes wait for somebody
+      description: >-
+        The one made first is first. Only for the owner, also for an archived car. A code that ran out, one that was
+        taken back and a sharing that ended are not here. The code itself is never shown again.
+      responses:
+        '200':
+          description: All of them; a car has at most 10
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ShareList' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      tags: [Shares]
+      operationId: addShare
+      summary: Make a code with which one other member gets the car
+      description: >-
+        The code works once and for 7 days. Only this answer has it, so the client shows it at once; the service keeps
+        nothing from which it could be read.
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: >-
+            Made by the client for each click. A repeat with the same key is refused with IDEMPOTENCY_KEY_REUSED,
+            because the code is no longer known. The key is forgotten with a code that nobody used: when it is taken
+            back, or when it ran out and another one is made
+          schema: { type: string, minLength: 8, maxLength: 64 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ShareDetails' }
+      responses:
+        '201':
+          description: The code waits for somebody
+          headers:
+            Location:
+              description: The address of the sharing, where it is changed and ended
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NewShare' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+        '409':
+          description: CAR_ARCHIVED, IDEMPOTENCY_KEY_REUSED, or TOO_MANY_SHARES when 10 codes that wait and people who have the car are there already
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/cars/{carId}/shares/{shareId}:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+      - name: shareId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    put:
+      tags: [Shares]
+      operationId: changeShare
+      summary: Replace the name and the right of a sharing
+      description: It is safe to repeat. Also for a code that nobody used yet.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ShareDetails' }
+      responses:
+        '200':
+          description: The sharing as it is now, also when nothing differed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Share' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404':
+          description: >-
+            CAR_NOT_FOUND as everywhere, or SHARE_NOT_FOUND when listShares of this car does not have it, for example
+            because it ended
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '409':
+          description: CAR_ARCHIVED. The car is archived, so names and rights stay as they are
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      tags: [Shares]
+      operationId: endShare
+      summary: End a sharing, or take back a code that nobody used
+      description: It is safe to repeat, and works for an archived car too. The same person can get the car again with a new code.
+      responses:
+        '204':
+          description: The sharing has ended or the code does not work, also when the car had no such sharing
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCar' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/shared-cars:
+    post:
+      tags: [Shares]
+      operationId: takeOverCar
+      summary: Get the car of another member with a code from its owner
+      description: >-
+        Also an archived car. So far only the owner sees that the caller has it: no other operation shows a shared car
+        to the caller yet.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ShareCode' }
+      responses:
+        '201':
+          description: The caller has the car, and the code does not work any more
+          headers:
+            Location:
+              description: The address where the caller leaves the car
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SharedCar' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404':
+          description: SHARE_CODE_NOT_FOUND. The code is unknown, was used or taken back, or is 7 days old; the answer does not tell which
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '409':
+          description: CAR_IS_YOURS when the caller owns the car, ALREADY_SHARED when they have it already. The code still works for another member
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/shared-cars/{carId}:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    delete:
+      tags: [Shares]
+      operationId: leaveCar
+      summary: Leave a car that somebody shares with the caller
+      description: Also an archived car. Its owner can share it with the caller again.
+      responses:
+        '204':
+          description: The caller does not have the car any more
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404':
+          description: CAR_NOT_FOUND. The car is not shared with the caller, or not any more; whether it exists is not said
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/makes:
     get:
       tags: [Makes]
@@ -1904,6 +2082,57 @@ components:
           description: Absent on the last page
           type: integer
           format: int64
+    ShareRight:
+      type: string
+      description: READ only looks, ADD may also note fills and expenses. Saved and shown, but no operation asks for it yet
+      enum: [READ, ADD]
+    ShareDetails:
+      type: object
+      description: What the owner says about a sharing, when it is made and when it is changed
+      required: [name, right]
+      properties:
+        name:
+          type: string
+          description: What the owner calls the person on this car. Not only spaces, and no control characters
+          minLength: 1
+          maxLength: 60
+          pattern: '^(?=.*\S)[^\x00-\x1F\x7F]*$'
+          example: Mum
+        right: { $ref: '#/components/schemas/ShareRight' }
+    Share:
+      type: object
+      description: A code that waits for somebody, with codeValidUntil, or a person who has the car, with sharedSince. Never both
+      required: [shareId, name, right]
+      properties:
+        shareId: { type: string, format: uuid }
+        name: { type: string, description: What the owner calls the person, example: Mum }
+        right: { $ref: '#/components/schemas/ShareRight' }
+        codeValidUntil: { type: string, format: date-time, description: From this moment on the code does not work. Absent when it was used }
+        sharedSince: { type: string, format: date-time, description: When the person took the car over. Absent while the code waits }
+    ShareList:
+      type: object
+      required: [shares]
+      properties:
+        shares:
+          type: array
+          maxItems: 10
+          items: { $ref: '#/components/schemas/Share' }
+    NewShare:
+      type: object
+      required: [share, code]
+      properties:
+        share: { $ref: '#/components/schemas/Share' }
+        code: { type: string, description: 'Whoever has it gets the car: it belongs into no log and no address that is sent to a server', example: made-up-code-that-the-owner-sends-to-Mum-00 }
+    ShareCode:
+      type: object
+      required: [code]
+      properties:
+        code: { type: string, description: As addShare answered it, minLength: 1, maxLength: 100, example: made-up-code-that-the-owner-sends-to-Mum-00 }
+    SharedCar:
+      type: object
+      required: [carId]
+      properties:
+        carId: { type: string, format: uuid }
     PhoneRegistration:
       type: object
       required: [address]

@@ -1,5 +1,6 @@
 package com.volan.garage.bm.car.boundary;
 
+import com.volan.commons.error.NotFoundException;
 import com.volan.garage.bm.car.control.CarAccessBA;
 import com.volan.garage.bm.car.control.CarChangesBA;
 import com.volan.garage.bm.car.control.CarMakeBA;
@@ -58,11 +59,33 @@ public class CarBF {
    * For features that change something of a car, such as its papers. Called in their transaction,
    * it keeps the car from being archived until that ends.
    *
-   * @throws com.volan.commons.error.NotFoundException when this person has no such car
+   * @throws NotFoundException when this person has no such car
    * @throws com.volan.commons.error.ConflictException when it is archived
    */
   public CarBE getForChange(final UUID carId, final String ownerId) {
     return changes.getForChange(carId, ownerId);
+  }
+
+  /**
+   * Like {@link #getForChange}, but an archived car is not refused: for what has to work for it
+   * too, such as ending a sharing.
+   */
+  public CarBE getAndLock(final UUID carId, final String ownerId) {
+    return changes.lock(carId, ownerId);
+  }
+
+  /**
+   * The car of anybody, also an archived one, locked until the transaction of the caller ends. Only
+   * for sharing a car, which first checks that the person has a code for it or has the car; nothing
+   * of the car but its id may be answered.
+   */
+  public CarBE lockForSharing(final UUID carId) {
+    return changes.lockOfAnybody(carId);
+  }
+
+  /** The answer for a car that does not exist, also for one that the caller may not know of. */
+  public static NotFoundException notFound(final UUID carId) {
+    return CarChangesBA.notFound(carId);
   }
 
   /**

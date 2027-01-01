@@ -115,8 +115,14 @@ public class CarChangesBA {
     }
   }
 
-  private CarBE lock(final UUID carId, final String ownerId) {
+  /** Also an archived one. Nobody else can change the car until the transaction ends. */
+  public CarBE lock(final UUID carId, final String ownerId) {
     return access.findForChange(carId, ownerId).orElseThrow(() -> notFound(carId));
+  }
+
+  /** The same, whoever owns it. */
+  public CarBE lockOfAnybody(final UUID carId) {
+    return access.findOfAnybodyForChange(carId).orElseThrow(() -> notFound(carId));
   }
 
   /** As exact as the database, so the first answer and later ones are the same. */
