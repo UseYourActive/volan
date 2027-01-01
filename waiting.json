@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T01:53:57.734Z",
+  "at": "2027-01-01T01:54:45.157Z",
   "limit": null,
   "tickets": [
     {
@@ -744,13 +744,11 @@
       "repo": "volan",
       "issue": 402,
       "title": "After a reload, one press of \"back\" leads to the page before",
-      "kind": "running",
-      "reason": "running: ui-tester on PR #476",
-      "also": [
-        "PR #476 is being changed"
-      ],
-      "state": "[\"running\",null,null,476,null,null,null,\"ui-tester\",null]",
-      "since": "2027-01-01T01:37:35.704Z"
+      "kind": "pr",
+      "reason": "PR #476 is approved and waits to be merged; 1 ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,476,null,null,null,null,null]",
+      "since": "2027-01-01T01:54:45.157Z"
     },
     {
       "repo": "volan",
