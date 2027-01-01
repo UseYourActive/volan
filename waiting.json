@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T09:42:29.483Z",
+  "at": "2027-01-01T09:43:29.134Z",
   "limit": null,
   "tickets": [
     {
@@ -662,11 +662,11 @@
       "repo": "volan",
       "issue": 543,
       "title": "Improvements of the blueprint to look at (0.16.0)",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
+      "kind": "same-file",
+      "reason": "same file as ticket #316: `services/garage/localdeployment/compose.yaml`",
       "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T09:42:29.483Z"
+      "state": "[\"same-file\",null,\"services/garage/localdeployment/compose.yaml\",null,316,null,null,null,null]",
+      "since": "2027-01-01T09:43:29.134Z"
     }
   ]
 }
