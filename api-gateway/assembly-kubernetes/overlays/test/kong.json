@@ -850,6 +850,39 @@
       ]
     },
     {
+      "name": "car-parking",
+      "url": "http://garage:80",
+      "connect_timeout": 1000,
+      "write_timeout": 10000,
+      "read_timeout": 10000,
+      "retries": 1,
+      "routes": [
+        {
+          "name": "car-parking",
+          "methods": [
+            "GET"
+          ],
+          "paths": [
+            "~/garage/v1/cars/[^/]+/parking$"
+          ],
+          "strip_path": false,
+          "preserve_host": false,
+          "plugins": [
+            {
+              "name": "jwt",
+              "config": {
+                "key_claim_name": "iss",
+                "claims_to_verify": [
+                  "exp"
+                ],
+                "uri_param_names": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "phone",
       "url": "http://garage:80",
       "connect_timeout": 1000,
