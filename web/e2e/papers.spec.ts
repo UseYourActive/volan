@@ -507,6 +507,8 @@ test('a vignette is there again after the sign-in ran out, and not in the form o
   await openCarWith(page);
   await page.getByRole('link', { name: 'Add a vignette' }).click();
   await page.getByRole('radio', { name: 'Month' }).check();
+  // An answer that arrives while the price is being typed would leave "19.905" in the field
+  await expect(page.getByLabel('Price in euro')).toHaveValue('19.90');
   await page.getByLabel('Price in euro').fill('5');
   await page.route(PAPERS, (route) =>
     route.request().method() === 'POST' ? route.fulfill(NOT_SIGNED_IN) : route.continue(),
