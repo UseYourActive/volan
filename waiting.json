@@ -1,16 +1,16 @@
 {
-  "at": "2027-01-01T04:55:02.300Z",
+  "at": "2027-01-01T04:55:44.690Z",
   "limit": null,
   "tickets": [
     {
       "repo": "volan",
       "issue": 46,
       "title": "Reminders before a paper ends",
-      "kind": "next",
-      "reason": "next: domain-specialist starts to start",
+      "kind": "running",
+      "reason": "running: domain-specialist",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"domain-specialist\",\"run\"]",
-      "since": "2027-01-01T04:55:02.300Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"domain-specialist\",null]",
+      "since": "2027-01-01T04:55:44.690Z"
     },
     {
       "repo": "volan",
@@ -712,11 +712,13 @@
       "repo": "volan",
       "issue": 472,
       "title": "The documents say what the app of release 0.2.0 does, and that it needs https",
-      "kind": "next",
-      "reason": "next: examiner starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,514,null,null,null,\"examiner\",\"run\"]",
-      "since": "2027-01-01T04:55:02.300Z"
+      "kind": "running",
+      "reason": "running: examiner on PR #514",
+      "also": [
+        "PR #514 is being changed"
+      ],
+      "state": "[\"running\",null,null,514,null,null,null,\"examiner\",null]",
+      "since": "2027-01-01T04:55:44.690Z"
     },
     {
       "repo": "volan",
@@ -762,13 +764,11 @@
       "repo": "volan",
       "issue": 507,
       "title": "A pull request with an old copy of a contract is refused",
-      "kind": "running",
-      "reason": "running: platform-engineer",
-      "also": [
-        "PR #516 is being changed"
-      ],
-      "state": "[\"running\",null,null,null,null,null,null,\"platform-engineer\",null]",
-      "since": "2027-01-01T04:52:31.735Z"
+      "kind": "pr",
+      "reason": "PR #516 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,516,null,null,null,null,null]",
+      "since": "2027-01-01T04:55:44.690Z"
     },
     {
       "repo": "volan",
