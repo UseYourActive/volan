@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T03:44:44.183Z",
+  "at": "2027-01-01T03:46:49.708Z",
   "limit": null,
   "tickets": [
     {
@@ -800,13 +800,13 @@
     },
     {
       "repo": "volan",
-      "issue": 508,
-      "title": "The table of \"What ends next\" leaves room for the ring of the focus",
-      "kind": "running",
-      "reason": "running: ticket-writer",
+      "issue": 509,
+      "title": "The links of \"What ends next\" show the whole ring of the focus",
+      "kind": "same-file",
+      "reason": "same file as PR #489: `web/e2e/deadlines.spec.ts`",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2027-01-01T03:44:44.183Z"
+      "state": "[\"same-file\",null,\"web/e2e/deadlines.spec.ts\",489,null,null,null,null,null]",
+      "since": "2027-01-01T03:46:49.708Z"
     }
   ]
 }
