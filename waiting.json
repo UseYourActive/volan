@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T06:23:26.006Z",
+  "at": "2027-01-01T06:24:09.333Z",
   "limit": null,
   "tickets": [
     {
@@ -7,10 +7,10 @@
       "issue": 46,
       "title": "Reminders before a paper ends",
       "kind": "pr",
-      "reason": "PR #519 is approved and waits to be merged; 5 tickets wait for its files",
+      "reason": "PR #519 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,519,null,null,null,null,null]",
-      "since": "2027-01-01T06:19:54.980Z"
+      "state": "[\"pr\",\"checks\",null,519,null,null,null,null,null]",
+      "since": "2027-01-01T06:24:09.333Z"
     },
     {
       "repo": "volan",
@@ -218,21 +218,21 @@
       "repo": "volan",
       "issue": 287,
       "title": "Choose make and model from lists in the client",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to start",
+      "kind": "running",
+      "reason": "running: frontend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2027-01-01T06:23:26.006Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
+      "since": "2027-01-01T06:24:09.333Z"
     },
     {
       "repo": "volan",
       "issue": 295,
       "title": "Forms of their own for insurance and tax, with their parts",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to start",
+      "kind": "running",
+      "reason": "running: frontend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2027-01-01T06:23:26.006Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
+      "since": "2027-01-01T06:24:09.333Z"
     },
     {
       "repo": "volan",
@@ -486,16 +486,6 @@
     },
     {
       "repo": "volan",
-      "issue": 354,
-      "title": "Parking zones of Burgas and Plovdiv, from sources of the cities",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
-      "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T06:23:26.006Z"
-    },
-    {
-      "repo": "volan",
       "issue": 359,
       "title": "The owner shares a car by a link that works once, and ends it, in the service",
       "kind": "same-file",
@@ -720,11 +710,11 @@
       "repo": "volan",
       "issue": 509,
       "title": "The links of \"What ends next\" show the whole ring of the focus",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to start",
+      "kind": "running",
+      "reason": "running: frontend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2027-01-01T06:23:26.006Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
+      "since": "2027-01-01T06:24:09.333Z"
     }
   ]
 }
