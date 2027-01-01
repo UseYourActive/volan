@@ -29,7 +29,7 @@ Everything on one page: what works today, what is being built, and what comes la
 | Make and model from lists, and short forms of their own for insurance and tax | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | Reminders before a paper ends | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | What the car costs in all and for each kilometre, also from the kilometres of an inspection; the service can do it, the page follows | [#1](https://github.com/UseYourActive/volan/issues/1) |
-| Photos and PDFs of papers and bills | [#1](https://github.com/UseYourActive/volan/issues/1) |
+| Photos and PDFs of papers and bills; the service can do it, the pages follow | [#1](https://github.com/UseYourActive/volan/issues/1) |
 | The rest in the Android app: adding and changing, papers, fuel and expenses of a car, and alerts on the phone | [#2](https://github.com/UseYourActive/volan/issues/2) |
 | Take over fuel and expenses from a spreadsheet, CarDiary or Drivvo | [#99](https://github.com/UseYourActive/volan/issues/99) |
 | Parking by SMS with zone and plate filled in | [#2](https://github.com/UseYourActive/volan/issues/2) |

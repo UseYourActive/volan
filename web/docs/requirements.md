@@ -34,6 +34,7 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | WEB-028 | The first page after signing in MUST show the papers of all cars, what ends soonest first, and MUST say in a word, not by colour alone, what has ended and what ends within 30 days | `deadlines`, `deadlines-page`, `frame` |
 | WEB-029 | A car MUST be named with the kinds of which it has no paper, and somebody without cars MUST read what to do first | `deadlines`, `deadlines-page` |
 | WEB-030 | The days left on the page of what ends next MUST be those of the service, and MUST be asked for again when the page is looked at on a new day | `deadlines-page` |
-| WEB-031 | The forms of a vignette and of an inspection MUST show at most five fields before "More" and none for the kind, MUST fill what follows from a choice only where the person has typed nothing else, and MUST work without a proposal | `vignette-form`, `inspection-form`, `papers` |
+| WEB-031 | After a reload, one press of "back" MUST lead to the page before, however often the page was reloaded | `back`, `reload`, `sign-in` |
+| WEB-032 | The forms of a vignette and of an inspection MUST show at most five fields before "More" and none for the kind, MUST fill what follows from a choice only where the person has typed nothing else, and MUST work without a proposal | `vignette-form`, `inspection-form`, `papers` |
 
 Before you add one, ask: can I imagine the test? If not, the sentence is not finished.

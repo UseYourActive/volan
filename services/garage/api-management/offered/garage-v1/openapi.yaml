@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: Garage
   version: 1.0.0
-  description: The cars of a person with their fills, papers, expenses and what they cost, what ends next over all cars, the phones that hear about them, the makes and models a car can have, and what the law says about a new paper. Every operation needs the role member and shows only what belongs to the caller; the makes, models and insurers are the same for everybody.
+  description: The cars of a person with their fills, papers, expenses, the photos and PDFs of them, and what they cost, what ends next over all cars, the phones that hear about them, the makes and models a car can have, and what the law says about a new paper. Every operation needs the role member and shows only what belongs to the caller; the makes, models and insurers are the same for everybody.
 tags:
   - name: Cars
   - name: Fills
@@ -11,6 +11,7 @@ tags:
   - name: Deadlines
   - name: Insurers
   - name: Expenses
+  - name: Attachments
   - name: Costs
   - name: Phones
   - name: AlertSettings
@@ -585,6 +586,169 @@ paths:
         '404': { $ref: '#/components/responses/NoExpense' }
         '409': { $ref: '#/components/responses/ArchivedCar' }
         '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/cars/{carId}/attachments:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Attachments]
+      operationId: listAttachments
+      summary: The attachments of a car without their content, newest first
+      description: All of the car, or only those of one paper, fill or expense. Also for an archived car.
+      parameters:
+        - name: paperId
+          in: query
+          description: Only the attachments of this paper. At most one of paperId, fillId and expenseId
+          schema: { type: string, pattern: '^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$' }
+        - name: fillId
+          in: query
+          description: Only the attachments of this fill. At most one of paperId, fillId and expenseId
+          schema: { type: string, pattern: '^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$' }
+        - name: expenseId
+          in: query
+          description: Only the attachments of this expense. At most one of paperId, fillId and expenseId
+          schema: { type: string, pattern: '^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$' }
+        - name: after
+          in: query
+          description: The nextAfter of the page before
+          schema: { type: integer, format: int64, minimum: 1 }
+        - name: size
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          description: One page
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AttachmentPage' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCarOrEntry' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      tags: [Attachments]
+      operationId: addAttachment
+      summary: Keep a photo or a PDF of a paper, a fill or an expense
+      description: |
+        The body is the file itself: a JPEG, a PNG or a PDF of at most 10 MB (10,485,760 bytes). Its first bytes decide
+        what it is, never its name or the Content-Type. It is kept as it came, also a position inside a photo. Exactly
+        one of paperId, fillId and expenseId is needed.
+      parameters:
+        - name: paperId
+          in: query
+          description: The paper that the file belongs to
+          schema: { type: string, pattern: '^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$' }
+        - name: fillId
+          in: query
+          description: The fill that the file belongs to
+          schema: { type: string, pattern: '^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$' }
+        - name: expenseId
+          in: query
+          description: The expense that the file belongs to
+          schema: { type: string, pattern: '^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$' }
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: Made by the client for each click. A repeat with the same key returns the first attachment; with another file, name or entry it is refused with IDEMPOTENCY_KEY_REUSED.
+          schema: { type: string, minLength: 8, maxLength: 64 }
+        - name: Attachment-Name
+          in: header
+          description: |
+            What the file is called: UTF-8, percent-encoded as encodeURIComponent does it, and at most 100 characters
+            before that. It is a header because addresses are logged. A path before the name, control characters and
+            characters that change the direction of the text are removed. Without a name the attachment is called by its
+            kind and day.
+          schema: { type: string, maxLength: 1200, pattern: '^[ -~]*$' }
+      requestBody:
+        required: true
+        content:
+          '*/*':
+            schema: { type: string, format: binary }
+      responses:
+        '201':
+          description: The attachment was added, or had been added with this key before
+          headers:
+            Location:
+              description: The address of the content
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Attachment' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoCarOrEntry' }
+        '409':
+          description: CAR_ARCHIVED, IDEMPOTENCY_KEY_REUSED, or TOO_MANY_ATTACHMENTS when the entry has 5 already
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '413':
+          description: TOO_LARGE. The file has more than 10,485,760 bytes. Far above that the answer can come without a body
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '422':
+          description: FILE_KIND_NOT_ALLOWED. The first bytes are not those of a JPEG, a PNG or a PDF
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '503': { $ref: '#/components/responses/BusyOrAway' }
+  /garage/v1/cars/{carId}/attachments/{attachmentId}:
+    parameters:
+      - name: carId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+      - name: attachmentId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [Attachments]
+      operationId: getAttachmentContent
+      summary: The file, byte for byte as it came
+      description: Also for an archived car. The Content-Type is always the one of the file, whatever Accept prefers.
+      responses:
+        '200':
+          description: The file. It is to be saved and not shown (Content-Disposition), and nobody may keep a copy on the way (Cache-Control)
+          headers:
+            Content-Disposition:
+              description: attachment, with the name in filename* and a form of it with only simple characters in filename
+              schema: { type: string }
+            X-Content-Type-Options:
+              description: Always nosniff
+              schema: { type: string }
+            Cache-Control:
+              description: Always private, no-store
+              schema: { type: string }
+          content:
+            image/jpeg:
+              schema: { type: string, format: binary }
+            image/png:
+              schema: { type: string, format: binary }
+            application/pdf:
+              schema: { type: string, format: binary }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoAttachment' }
+        '503': { $ref: '#/components/responses/BusyOrAway' }
+    delete:
+      tags: [Attachments]
+      operationId: deleteAttachment
+      summary: Delete an attachment for good
+      description: Deleting its paper, fill or expense deletes it too.
+      responses:
+        '204':
+          description: The attachment is deleted
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/NoAttachment' }
+        '409': { $ref: '#/components/responses/ArchivedCar' }
+        '503': { $ref: '#/components/responses/Problem' }
   /garage/v1/cars/{carId}/costs:
     parameters:
       - name: carId
@@ -744,7 +908,7 @@ components:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
     ArchivedCar:
-      description: CAR_ARCHIVED. The car is archived, so its fills, papers and expenses stay as they are
+      description: CAR_ARCHIVED. The car is archived, so its fills, papers, expenses and attachments stay as they are
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
@@ -770,6 +934,25 @@ components:
           schema: { $ref: '#/components/schemas/Problem' }
     NoExpense:
       description: CAR_NOT_FOUND or EXPENSE_NOT_FOUND. There is no such car or no such expense of this car, or it belongs to somebody else; the answer does not tell which
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    NoCarOrEntry:
+      description: CAR_NOT_FOUND, or PAPER_NOT_FOUND, FILL_NOT_FOUND or EXPENSE_NOT_FOUND when this car has no such entry. Somebody else's look the same
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    NoAttachment:
+      description: CAR_NOT_FOUND, or ATTACHMENT_NOT_FOUND when this car has no such attachment. Somebody else's look the same
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    BusyOrAway:
+      description: SYSTEM_UNAVAILABLE. A system is away, or too many files are on their way at the moment. Try again after Retry-After
+      headers:
+        Retry-After:
+          description: Seconds to wait
+          schema: { type: integer }
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
@@ -1213,6 +1396,36 @@ components:
           type: array
           items: { $ref: '#/components/schemas/Expense' }
         nextAfter: { type: string, description: Absent on the last page. Its form can change; only send it back }
+    AttachmentKind:
+      type: string
+      enum: [JPEG, PNG, PDF]
+    Attachment:
+      type: object
+      required: [attachmentId, kind, name, sizeBytes, addedAt]
+      description: A file of one paper, fill or expense; exactly one of paperId, fillId and expenseId is there
+      properties:
+        attachmentId: { type: string, format: uuid }
+        paperId: { type: string, format: uuid }
+        fillId: { type: string, format: uuid }
+        expenseId: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/AttachmentKind' }
+        name:
+          type: string
+          description: As it was sent, without a path; without one the kind and the day, such as pdf-2026-12-31.pdf
+          maxLength: 100
+        sizeBytes: { type: integer, minimum: 1, maximum: 10485760 }
+        addedAt: { type: string, format: date-time }
+    AttachmentPage:
+      type: object
+      required: [attachments]
+      properties:
+        attachments:
+          type: array
+          items: { $ref: '#/components/schemas/Attachment' }
+        nextAfter:
+          type: integer
+          format: int64
+          description: Where the next page starts; absent on the last page
     CostKind:
       type: string
       description: The kinds of papers and of expenses, and FUEL for all fills

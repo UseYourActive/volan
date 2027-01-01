@@ -9,6 +9,7 @@ import com.volan.commons.error.InvalidFieldException;
 import com.volan.commons.error.NotFoundException;
 import com.volan.commons.error.Problem;
 import com.volan.commons.error.SystemUnavailableException;
+import com.volan.commons.error.TooLargeException;
 import io.quarkus.security.AuthenticationFailedException;
 import io.quarkus.security.ForbiddenException;
 import io.quarkus.security.UnauthorizedException;
@@ -32,6 +33,7 @@ public final class ExceptionMappers {
 
   private static final String BREAKS_THE_CONTRACT = "The request breaks the contract.";
   private static final int UNPROCESSABLE = 422;
+  private static final int TOO_LARGE = Response.Status.REQUEST_ENTITY_TOO_LARGE.getStatusCode();
   private static final int RETRY_AFTER_SECONDS = 10;
 
   private ExceptionMappers() {}
@@ -59,6 +61,7 @@ public final class ExceptionMappers {
           switch (e) {
             case final NotFoundException _ -> Response.Status.NOT_FOUND.getStatusCode();
             case final ConflictException _ -> Response.Status.CONFLICT.getStatusCode();
+            case final TooLargeException _ -> TOO_LARGE;
             default -> UNPROCESSABLE;
           };
       return problem(status, e.code().name(), e.getMessage()).build();
@@ -176,7 +179,9 @@ public final class ExceptionMappers {
       if (e.getCause() instanceof final ValueInstantiationException unknownWord) {
         return unfitting(unknownWord);
       }
-      return problem(status, "HTTP_" + status, "The request cannot be handled.").build();
+      // The same word, whether the framework or a rule of ours stops reading.
+      final String code = status == TOO_LARGE ? "TOO_LARGE" : "HTTP_" + status;
+      return problem(status, code, "The request cannot be handled.").build();
     }
   }
 

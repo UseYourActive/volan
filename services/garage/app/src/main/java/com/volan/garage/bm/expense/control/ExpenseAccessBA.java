@@ -54,6 +54,12 @@ public class ExpenseAccessBA {
         .fetchSingle(ExpenseAccessBA::toExpense);
   }
 
+  public Optional<ExpenseBE> find(final UUID expenseId, final UUID carId) {
+    return db.selectFrom(T_EXPENSE)
+        .where(isOf(expenseId, carId))
+        .fetchOptional(ExpenseAccessBA::toExpense);
+  }
+
   public Optional<ExpenseBE> findByKey(final UUID carId, final String idempotencyKey) {
     return db.selectFrom(T_EXPENSE)
         .where(T_EXPENSE.CAR_ID.eq(carId))

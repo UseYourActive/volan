@@ -34,7 +34,7 @@
 
 ## Rules behind it
 
-PAP-001 and PAP-002 of `services/garage`; WEB-002, WEB-004, WEB-016, WEB-017, WEB-018, WEB-019 and WEB-031 of `web`
+PAP-001 and PAP-002 of `services/garage`; WEB-002, WEB-004, WEB-016, WEB-017, WEB-018, WEB-019 and WEB-032 of `web`
 
 ## Not part of it
 

@@ -76,7 +76,7 @@ public class ExpenseChangesBA {
   }
 
   /** The same for an expense of another car: that it exists is not said. */
-  private static NotFoundException notFound(final UUID expenseId) {
+  public static NotFoundException notFound(final UUID expenseId) {
     return new NotFoundException(
         ExpenseErrorCode.EXPENSE_NOT_FOUND, "There is no expense " + expenseId);
   }
