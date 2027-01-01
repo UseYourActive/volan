@@ -130,9 +130,10 @@ export class VignetteForm extends ProposingForm implements OnInit {
     super.empty();
   }
 
-  protected readonly readyToSend = async (): Promise<void> => {
-    await this.ready();
+  protected readonly readyToSend = async (): Promise<boolean> => {
+    const ready = await this.ready();
     this.moveFirstDay(); // Enter sends the form while the field still has the focus
+    return ready;
   };
 
   protected give(): void {

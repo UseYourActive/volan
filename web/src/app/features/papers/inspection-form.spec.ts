@@ -128,6 +128,37 @@ describe('the form of an inspection', () => {
     expect(value('validUntil'), 'the day of the protocol stays').toBe('2028-03-01');
   });
 
+  describe('when the comparison of a known one with its proposal', () => {
+    const known = paper({
+      kind: 'INSPECTION',
+      validFrom: AT,
+      validUntil: '2028-03-09',
+      inspection: { result: 'PASSED' },
+    });
+    const failed = () => json({ code: 'SYSTEM_UNAVAILABLE' }, 503);
+    const ordinary = (asked: URLSearchParams) =>
+      json({ validFrom: AT, validUntil: asked.get('result') === 'PASSED' ? '2028-03-09' : '2030-03-09' });
+
+    it('fails once, a change compares again and gets the day of the new result', async () => {
+      let asked = 0;
+      const { body, show } = garage({ known, propose: (query) => (asked++ ? ordinary(query) : failed()) });
+      const { choose, send } = await show();
+      await choose('NOT_YET_INSPECTED');
+      await send();
+      expect(await body()).toMatchObject({ validUntil: '2030-03-09', inspection: { result: 'NOT_YET_INSPECTED' } });
+    });
+
+    it('fails again, the stored day stays and the person reads that it is to be checked', async () => {
+      const { page, choose, value } = await garage({
+        known,
+        propose: (query) => (query.get('result') === 'PASSED' ? failed() : ordinary(query)),
+      }).show();
+      await choose('NOT_YET_INSPECTED');
+      expect(value('validUntil')).toBe('2028-03-09');
+      expect(page.querySelector('[role=alert]')?.textContent).toContain('It is as it was saved: check it.');
+    });
+  });
+
   it('a failed one that is corrected gets a proposal', async () => {
     const known = paper({ kind: 'INSPECTION', validFrom: AT, validUntil: AT, inspection: { result: 'FAILED' } });
     const { choose, value } = await garage({ known }).show();

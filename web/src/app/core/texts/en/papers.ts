@@ -82,6 +82,8 @@ export const texts = {
     vignetteAsked: 'Working out the days and the price',
     vignetteNotProposed:
       'The last day and the price could not be worked out. Type them as they are on the vignette, and check the first day.',
+    vignetteNotCompared:
+      'We could not check whether the last day and the price fit your change. They are as they were saved: check them.',
     result: 'Result',
     resultMissing: 'Choose the result of the inspection.',
     inspected: 'Day of the inspection',
@@ -94,6 +96,8 @@ export const texts = {
     nextHintNewCar: 'The first inspection is due three years after the first registration.',
     inspectionAsked: 'Working out the day of the next inspection',
     inspectionNotProposed: 'The day of the next inspection could not be worked out. Type it yourself.',
+    inspectionNotCompared:
+      'We could not check whether the day of the next inspection fits your change. It is as it was saved: check it.',
     inspectionNoteHint: 'Such as what has to be repaired',
     station: 'Station',
     stationHint: 'Where the inspection was done',

@@ -45,6 +45,8 @@
   @if (result() !== 'FAILED') {
     @if (proposing() === 'failed') {
       <p class="failed" role="alert">{{ t().paperForm.inspectionNotProposed }}</p>
+    } @else if (proposing() === 'unsure') {
+      <p class="failed" role="alert">{{ t().paperForm.inspectionNotCompared }}</p>
     }
     <app-day-field
       field="validUntil"

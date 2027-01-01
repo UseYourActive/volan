@@ -405,6 +405,37 @@ test('a proposal that does not come is said, and the vignette is typed by hand',
   await expect(row(page, 'Vignette')).toContainText('16 March 2027');
 });
 
+test('a known vignette is not saved with the days of its old sort when the first proposal fails', async ({
+  page,
+  allowed,
+}) => {
+  allowed.push(REFUSED);
+  await page.clock.setFixedTime(new Date('2027-03-10T12:00:00+02:00'));
+  const month = { validFrom: '2027-03-10', validUntil: '2027-04-09', priceCents: 1990, vignette: { sort: 'MONTH' } };
+  await openCarWith(page, { kind: 'VIGNETTE', ...month });
+  let fails = true;
+  await page.route('**/paper-proposal?**', (route) =>
+    fails
+      ? route.fulfill({ status: 503, contentType: 'application/problem+json', body: '{"code":"SYSTEM_UNAVAILABLE"}' })
+      : route.continue(),
+  );
+  const compared = page.waitForResponse('**/paper-proposal?**');
+  await row(page, 'Vignette').getByRole('link', { name: 'Vignette', exact: true }).click();
+  await compared;
+  await page.getByRole('radio', { name: 'Week', exact: true }).check();
+  await expect(page.getByRole('alert')).toContainText('They are as they were saved: check them.');
+  await expect(page.getByLabel('Last day')).toHaveValue('2027-04-09');
+  await looksRight(page);
+
+  fails = false;
+  await page.getByRole('radio', { name: 'Month' }).check();
+  await page.getByRole('radio', { name: 'Week', exact: true }).check();
+  await expect(page.getByLabel('Last day')).toHaveValue('2027-03-16');
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Save the changes' }).click();
+  await expect(row(page, 'Vignette')).toContainText('Week · €10.00');
+});
+
 test('while a proposal is slow the form says so and shows no older day; a reload asks again', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2027-03-10T12:00:00+02:00'));
   await openCarWith(page);

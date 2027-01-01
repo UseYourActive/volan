@@ -75,8 +75,8 @@ export class PaperFrame implements OnInit {
   readonly problem = input<unknown>();
   /** The names of the fields behind "More". */
   readonly behind = input<readonly string[]>([]);
-  /** What has to be over before the fields are looked at, such as an answer that fills some of them. */
-  readonly ready = input<() => Promise<void>>(() => Promise.resolve());
+  /** What has to be over before the fields are looked at, such as an answer that fills some of them. With false nothing is sent. */
+  readonly ready = input<() => Promise<boolean>>(() => Promise.resolve(true));
   /** Every field is right. */
   readonly checked = output();
   /** The person discarded what was typed. */
@@ -98,9 +98,9 @@ export class PaperFrame implements OnInit {
   protected async check(): Promise<void> {
     if (this.working() || this.waiting()) return;
     this.waiting.set(true);
-    await this.ready()();
+    const ready = await this.ready()();
     this.waiting.set(false);
-    if (this.leaving.destroyed) return;
+    if (!ready || this.leaving.destroyed) return;
     const { control } = this.shown;
     if (control.valid) return this.checked.emit();
     control.markAllAsTouched();

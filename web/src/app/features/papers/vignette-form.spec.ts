@@ -228,6 +228,95 @@ describe('the form of a vignette', () => {
     expect([value('validUntil'), value('price')]).toEqual(['2027-03-16', '10.00']);
   });
 
+  describe('when the comparison of a known one with its proposal', () => {
+    const ordinary = (asked: URLSearchParams) =>
+      json({
+        validFrom: asked.get('from'),
+        ...(asked.get('sort') === 'WEEK'
+          ? { validUntil: '2027-03-16', priceCents: 1000 }
+          : { validUntil: '2027-04-09', priceCents: 1990 }),
+      });
+    const values = ['validUntil', 'price'];
+
+    it('fails once, a change compares again and gets the values of the new sort', async () => {
+      let asked = 0;
+      const { body, show } = garage({ known: stored, propose: (query) => (asked++ ? ordinary(query) : failed()) });
+      const { page, choose, send, value } = await show();
+      expect(page.querySelector('[role=alert]')).toBeNull();
+      await choose('WEEK');
+      expect(values.map(value)).toEqual(['2027-03-16', '10.00']);
+      await send();
+      expect(await body()).toMatchObject({ validUntil: '2027-03-16', priceCents: 1000, vignette: { sort: 'WEEK' } });
+    });
+
+    it('fails once, values that the person typed are still known as theirs', async () => {
+      let asked = 0;
+      const { page, choose, value } = await garage({
+        known: { ...stored, priceCents: 1534 },
+        propose: (query) => (asked++ ? ordinary(query) : failed()),
+      }).show();
+      await choose('WEEK');
+      expect(values.map(value)).toEqual(['2027-03-16', '15.34']);
+      expect(page.querySelector('[role=alert]')).toBeNull();
+    });
+
+    it('fails again and again, the stored values stay and the person reads that they are to be checked', async () => {
+      let works = false;
+      const { page, choose, value } = await garage({
+        known: stored,
+        propose: (query) => (works || query.get('sort') === 'WEEK' ? ordinary(query) : failed()),
+      }).show();
+      await choose('WEEK');
+      expect(values.map(value)).toEqual(['2027-04-09', '19.90']);
+      expect(page.querySelector('[role=alert]')?.textContent).toContain('They are as they were saved: check them.');
+      works = true;
+      await choose('MONTH');
+      await choose('WEEK');
+      expect(values.map(value)).toEqual(['2027-03-16', '10.00']);
+      expect(page.querySelector('[role=alert]')).toBeNull();
+    });
+
+    it('fails while the button waits, nothing is sent before the person has read it', async () => {
+      const replies: (() => void)[] = [];
+      const { body, sent, show } = garage({
+        known: stored,
+        propose: () => new Promise((done) => replies.push(() => done(failed()))),
+      });
+      const { page, choose, send, settled } = await show();
+      await choose('WEEK');
+      await send();
+      replies.forEach((reply) => reply());
+      await settled();
+      expect(sent).toHaveLength(0);
+      expect(page.querySelector('[role=alert]')?.textContent).toContain('check them');
+      await send();
+      expect(await body()).toMatchObject({ validUntil: '2027-04-09', vignette: { sort: 'WEEK' } });
+    });
+
+    it.each([
+      ['the proposed values', 1990, '10.00'],
+      ['a typed price', 1534, '15.34'],
+    ])('is slow, no older value stands beside the new sort, with %s', async (_name, priceCents, price) => {
+      const replies: (() => void)[] = [];
+      const { choose, settled, value } = await garage({
+        known: { ...stored, priceCents },
+        propose: (query) => new Promise((done) => replies.push(() => done(ordinary(query)))),
+      }).show();
+      await choose('WEEK');
+      expect(values.map(value)).toEqual(['', '']);
+      expect(replies, 'the first comparison is still on its way').toHaveLength(2);
+      replies.forEach((reply) => reply());
+      await settled();
+      expect(values.map(value)).toEqual(['2027-03-16', price]);
+    });
+
+    it('fails, one that is not changed is saved as it is stored', async () => {
+      const { body, show } = garage({ known: stored, propose: failed });
+      await (await show()).send();
+      expect(await body()).toEqual(saidOf(stored));
+    });
+  });
+
   it('one without a sort can be opened, changed and saved', async () => {
     const { body, questions, show } = garage({ known: { ...stored, vignette: undefined } });
     const { choose, labels, send, type, value } = await show();

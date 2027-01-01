@@ -20,7 +20,7 @@ const textOf = (question: ProposalQuestion | undefined) => (question ? JSON.stri
 @Directive()
 export abstract class ProposingForm extends KindForm {
   private readonly api = inject(Api);
-  protected readonly proposing = signal<'asking' | 'failed' | undefined>(undefined);
+  protected readonly proposing = signal<'asking' | 'failed' | 'unsure' | undefined>(undefined);
   /** The answer takes so long that the person has to know. */
   protected readonly slow = signal(false);
   /** The question whose answer is on the page or on its way, and the one the form was opened with. */
@@ -28,8 +28,10 @@ export abstract class ProposingForm extends KindForm {
   private first = '';
   private call?: AbortController;
   private answered: Promise<void> = Promise.resolve();
-  /** Until then nobody knows which values of a known paper were typed by hand. */
-  private compared: Promise<void> = Promise.resolve();
+  /** A known paper as it was opened, as long as nobody knows which of its values were typed by hand. */
+  private opened?: { question: ProposalQuestion; values: Record<Filled, string> };
+  /** On its way to find that out. */
+  private comparing?: Promise<void>;
 
   /** With a control `answered`: the question to which the proposed values in the form belong, or nothing. */
   protected abstract readonly form: FormGroup;
@@ -37,13 +39,19 @@ export abstract class ProposingForm extends KindForm {
   /** Nothing when something is missing for it. */
   protected abstract question(): ProposalQuestion | undefined;
 
-  protected readonly ready = async (): Promise<void> => {
-    while (this.proposing() === 'asking' && this.waits()) await this.answered;
+  /** No, when stored values came back while the person waited: they have to see first that these are to be checked. */
+  protected readonly ready = async (): Promise<boolean> => {
+    let waited = false;
+    while (this.proposing() === 'asking' && this.waits()) {
+      waited = true;
+      await this.answered;
+    }
+    return !(waited && this.proposing() === 'unsure');
   };
 
   /** Whether the answer still fills something. */
   protected waits(): boolean {
-    return this.filled.some((name) => !this.isOwn(name));
+    return this.toFill().length > 0;
   }
 
   /** Once the form has its first values. */
@@ -56,8 +64,7 @@ export abstract class ProposingForm extends KindForm {
       this.asked = (this.form.get('answered') as FormControl<string>).value;
       this.follow();
     } else {
-      this.asked = textOf(this.question());
-      this.compared = this.compare(this.question());
+      this.open();
     }
     this.form.valueChanges.pipe(takeUntilDestroyed(this.leaving)).subscribe(() => this.follow());
   }
@@ -84,9 +91,15 @@ export abstract class ProposingForm extends KindForm {
     if (question) this.answered = this.ask(question);
   }
 
-  /** Without a proposal the fields stay empty. One with another first day is complete only when that day is taken over. */
+  /**
+   * Without a proposal the fields stay empty, but what may have been typed by hand comes back. One with another first
+   * day is complete only when that day is taken over.
+   */
   protected fill(question: ProposalQuestion, proposal: PaperProposal | undefined): void {
-    this.offer(proposal, proposal?.validFrom === question.from ? textOf(question) : '');
+    this.offer(
+      this.opened?.values ?? this.valuesOf(proposal),
+      proposal?.validFrom === question.from ? textOf(question) : '',
+    );
   }
 
   /** The service wants another first day. That is the answer to the last question, so it is not asked again. */
@@ -97,10 +110,8 @@ export abstract class ProposingForm extends KindForm {
     this.put({ validFrom: from, answered: this.asked });
   }
 
-  private offer(proposal: PaperProposal | undefined, answered: string): void {
-    const values = this.valuesOf(proposal);
-    const open = this.filled.filter((name) => !this.isOwn(name));
-    this.put({ ...Object.fromEntries(open.map((name) => [name, values[name]])), answered });
+  private offer(values: Record<Filled, string>, answered: string): void {
+    this.put({ ...Object.fromEntries(this.toFill().map((name) => [name, values[name]])), answered });
   }
 
   /** What is proposed for a form that was just opened was typed by nobody. */
@@ -115,20 +126,40 @@ export abstract class ProposingForm extends KindForm {
     const patience = setTimeout(() => this.slow.set(true), SOON);
     signal.addEventListener('abort', () => clearTimeout(patience));
     const coming = this.propose(question, signal);
-    await this.compared;
-    if (signal.aborted) return; // another question came meanwhile, or the page is gone
-    this.offer(undefined, ''); // what stands there belongs to an earlier question
+    this.offer(this.valuesOf(undefined), ''); // what stands there belongs to an earlier question
+    if (this.opened) await (this.comparing ??= this.compare(this.opened));
     const proposal = await coming;
-    if (signal.aborted) return;
+    if (signal.aborted) return; // another question came meanwhile, or the page is gone
     clearTimeout(patience);
     this.fill(question, proposal);
-    this.proposing.set(proposal ? undefined : 'failed');
+    if (this.opened && this.toFill().length) this.proposing.set('unsure');
+    else this.proposing.set(proposal ? undefined : 'failed');
   }
 
-  /** In a known paper, what differs from the proposal was typed by the person. Nothing is changed. */
-  private async compare(question: ProposalQuestion | undefined): Promise<void> {
-    const values = this.valuesOf(question && (await this.propose(question)));
-    for (const name of this.filled) if (this.form.get(name)?.value !== values[name]) this.typed(name);
+  /** A known paper is not changed by that. What stands in one for which nothing can be asked was typed by the person. */
+  private open(): void {
+    const question = this.question();
+    const { validUntil = '', price = '' } = this.form.getRawValue() as Partial<Record<Filled, string>>;
+    const values = { validUntil, price };
+    this.asked = textOf(question);
+    if (question) {
+      this.opened = { question, values };
+      this.comparing = this.compare(this.opened);
+    } else this.filled.filter((name) => values[name]).forEach((name) => this.typed(name));
+  }
+
+  /**
+   * In a known paper, what differs from its own proposal was typed by the person, and comes back when another question
+   * has emptied it meanwhile. Without an answer nobody knows, and the next question compares again.
+   */
+  private async compare({ question, values }: NonNullable<typeof this.opened>): Promise<void> {
+    const proposal = await this.propose(question);
+    this.comparing = undefined;
+    if (!proposal) return;
+    this.opened = undefined;
+    const proposed = this.valuesOf(proposal);
+    for (const name of this.toFill().filter((name) => values[name] !== proposed[name]))
+      this.form.patchValue({ [name]: values[name], [OWN[name]]: true });
   }
 
   /** Nothing when it did not work: the person can type everything. */
@@ -143,6 +174,11 @@ export abstract class ProposingForm extends KindForm {
 
   private valuesOf(proposal: PaperProposal | undefined): Record<Filled, string> {
     return { validUntil: proposal?.validUntil ?? '', price: this.priceToType(proposal?.priceCents) };
+  }
+
+  /** What the person has not typed. */
+  private toFill(): Filled[] {
+    return this.filled.filter((name) => !this.isOwn(name));
   }
 
   private isOwn(name: Filled): boolean {

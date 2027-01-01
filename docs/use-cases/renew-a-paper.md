@@ -32,6 +32,7 @@
 | 4 | The connection is lost | What did not work. Everything typed is still there, and pressing again does not add a second paper |
 | 4 | The sign-in ran out | After signing in the form is there again with everything typed |
 | 4 | The car was archived meanwhile | That it is archived. "Back to the car" leads to "Bring back" |
+| 6 | They change the sort, the result or the first day, and Volan cannot find out whether the stored last day and price were typed by hand | The stored values, with a sentence that asks to check them. Nothing is saved before this sentence is there |
 
 ## Rules behind it
 

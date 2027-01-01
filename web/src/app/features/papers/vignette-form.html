@@ -46,6 +46,8 @@
   </p>
   @if (proposing() === 'failed') {
     <p class="failed" role="alert">{{ t().paperForm.vignetteNotProposed }}</p>
+  } @else if (proposing() === 'unsure') {
+    <p class="failed" role="alert">{{ t().paperForm.vignetteNotCompared }}</p>
   }
   <div class="pair">
     <app-day-field
