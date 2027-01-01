@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T05:32:31.610Z",
+  "at": "2027-01-01T05:44:10.795Z",
   "limit": null,
   "tickets": [
     {
@@ -230,13 +230,11 @@
       "repo": "volan",
       "issue": 294,
       "title": "Forms of their own for vignette and inspection",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #489",
-      "also": [
-        "PR #489 is being changed"
-      ],
-      "state": "[\"running\",null,null,489,null,null,null,\"frontend-developer\",null]",
-      "since": "2027-01-01T05:13:14.405Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [],
+      "state": "[\"next\",null,null,489,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T05:44:10.795Z"
     },
     {
       "repo": "volan",
