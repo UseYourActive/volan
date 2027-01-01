@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:07:53.520Z",
+  "at": "2027-01-01T00:10:33.341Z",
   "limit": null,
   "tickets": [
     {
@@ -470,13 +470,11 @@
       "repo": "volan",
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #449",
-      "also": [
-        "PR #449 is being changed"
-      ],
-      "state": "[\"running\",null,null,449,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T23:54:53.417Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [],
+      "state": "[\"next\",null,null,449,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T00:10:33.341Z"
     },
     {
       "repo": "volan",
@@ -816,11 +814,11 @@
       "repo": "volan",
       "issue": 441,
       "title": "Trial: the backend developer works with the Quarkus agent server",
-      "kind": "pr",
-      "reason": "PR #457 waits for its checks",
+      "kind": "next",
+      "reason": "next: platform-engineer starts to repair failed checks",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,457,null,null,null,null,null]",
-      "since": "2027-01-01T00:07:53.520Z"
+      "state": "[\"next\",null,null,457,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2027-01-01T00:10:33.341Z"
     },
     {
       "repo": "volan",
