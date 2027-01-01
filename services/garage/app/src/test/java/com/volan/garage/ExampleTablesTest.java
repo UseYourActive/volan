@@ -3,12 +3,12 @@ package com.volan.garage;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.volan.commons.test.TestIdentity;
+import com.volan.garage.testing.ScriptSettings;
 import io.quarkus.test.common.WithTestResource;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
 import java.util.List;
 import javax.sql.DataSource;
-import org.flywaydb.core.Flyway;
 import org.jooq.DSLContext;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -59,7 +59,7 @@ class ExampleTablesTest {
   }
 
   private void migrateTo(final String version, final String locations) {
-    Flyway.configure()
+    ScriptSettings.flyway()
         .dataSource(source)
         .schemas(SCHEMA)
         .locations(locations.split(","))

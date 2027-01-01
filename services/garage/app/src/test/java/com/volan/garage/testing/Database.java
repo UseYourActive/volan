@@ -27,7 +27,7 @@ public class Database {
 
   public void clean() {
     db.execute(
-        "TRUNCATE t_outbox, t_inbox, t_car, t_fill, t_paper, t_paper_payment, t_expense,"
+        "TRUNCATE t_outbox, t_inbox, t_car, t_import, t_fill, t_paper, t_paper_payment, t_expense,"
             + " t_attachment, t_phone");
   }
 
