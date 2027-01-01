@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T09:03:13.997Z",
+  "at": "2027-01-01T09:05:28.736Z",
   "limit": null,
   "tickets": [
     {
@@ -221,12 +221,12 @@
       "issue": 302,
       "title": "One picture of each car in the service, for its owner only",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #531",
+      "reason": "running: examiner on PR #531",
       "also": [
         "PR #531 is being changed"
       ],
-      "state": "[\"running\",null,null,531,null,null,null,\"security-reviewer\",null]",
-      "since": "2027-01-01T09:02:19.204Z"
+      "state": "[\"running\",null,null,531,null,null,null,\"examiner\",null]",
+      "since": "2027-01-01T09:05:28.736Z"
     },
     {
       "repo": "volan",
