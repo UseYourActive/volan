@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T05:52:27.291Z",
+  "at": "2027-01-01T05:53:48.427Z",
   "limit": null,
   "tickets": [
     {
@@ -502,11 +502,11 @@
       "repo": "volan",
       "issue": 354,
       "title": "Parking zones of Burgas and Plovdiv, from sources of the cities",
-      "kind": "pr",
-      "reason": "PR #523 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,523,null,null,null,null,null]",
-      "since": "2027-01-01T05:44:56.359Z"
+      "state": "[\"next\",null,null,523,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T05:53:48.427Z"
     },
     {
       "repo": "volan",
