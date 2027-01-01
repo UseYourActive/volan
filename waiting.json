@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T05:03:12.171Z",
+  "at": "2027-01-01T05:06:24.702Z",
   "limit": null,
   "tickets": [
     {
@@ -740,11 +740,11 @@
       "repo": "volan",
       "issue": 499,
       "title": "The update to blueprint 0.14.0 fails its checks",
-      "kind": "pr",
-      "reason": "PR #515 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,515,null,null,null,null,null]",
-      "since": "2027-01-01T05:03:12.171Z"
+      "state": "[\"next\",null,null,515,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T05:06:24.702Z"
     },
     {
       "repo": "volan",
