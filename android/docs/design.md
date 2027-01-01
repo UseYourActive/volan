@@ -13,7 +13,9 @@ The [design guide of the web client](../../web/docs/design.md) holds here too: t
 | `--touch`: 40 px | `Sizes.Touch`: 48 dp, as Android asks. The buttons of Material keep it by themselves |
 | `var(--mat-sys-title-small)` | `MaterialTheme.typography.titleSmall`, from [`Type`](../app/src/main/kotlin/com/volan/app/theme/Type.kt). `displayLarge`, the one large number, is always 64 sp |
 | `matButton="filled"`, `"outlined"`, `matButton` | `MainButton`, `SecondButton`, `SmallButton` of [`Buttons`](../app/src/main/kotlin/com/volan/app/shared/Buttons.kt). Those of Material would have the accent and round ends; `SourcesTest` refuses them |
-| A form field | `OutlinedTextField` with `colors = fieldColours()` and `shape = MaterialTheme.shapes.small` |
+| A form field | `TextField` of [`Fields`](../app/src/main/kotlin/com/volan/app/shared/Fields.kt), with a `FieldLook` for its name, example and what is wrong |
+| `Draft` | [`Draft`](../app/src/main/kotlin/com/volan/app/shared/Draft.kt) in a [`Place`](../app/src/main/kotlin/com/volan/app/shared/Place.kt), also for something that exists |
+| `app-list-field`, `mat-select`, the `details` "More" | `ListField`, `ChoiceField` and `More` of [`Fields`](../app/src/main/kotlin/com/volan/app/shared/Fields.kt). An open list stands below its field and moves the next ones down |
 | `headline-medium` for the `h1` | [`PageFrame`](../app/src/main/kotlin/com/volan/app/shared/PageFrame.kt) |
 | `app-loading`, `app-problem`, `Confirm` | [`Loading`](../app/src/main/kotlin/com/volan/app/shared/Loading.kt), [`Problem`](../app/src/main/kotlin/com/volan/app/shared/Problem.kt), [`Confirm`](../app/src/main/kotlin/com/volan/app/shared/Confirm.kt) |
 | One sentence for an empty list | [`Empty`](../app/src/main/kotlin/com/volan/app/shared/Empty.kt), with the button that fills it |

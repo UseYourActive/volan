@@ -1,6 +1,6 @@
 # Architecture
 
-One Gradle project of its own with one module, `app`. People sign in and see what ends next and their cars, from the service `garage` or, without a connection, from the phone.
+One Gradle project of its own with one module, `app`. People sign in, see what ends next and their cars, from the service `garage` or, without a connection, from the phone, and add, change and archive cars.
 
 | Question | Answer |
 | --- | --- |
@@ -8,10 +8,10 @@ One Gradle project of its own with one module, `app`. People sign in and see wha
 | Where the look comes from | `theme/` has the colours and sizes, `shared/` the parts of every page; [the design guide](design.md) says how to use them. The colours are written down here once more. `ThemeTest` compares them with `web/src/theme-colours.json`, which the web client makes from its theme, and the pipeline runs it when that list changes |
 | How the app gets data | `./gradlew` makes calls and data classes from `api-management/used/garage-v1/openapi.yaml`, a copy of the offered contract, into `app/build/generated` (OpenAPI Generator, `generateGarageCalls` in `app/build.gradle.kts`); they never get into Git. `api/Calls.kt` is the only way to a service: `calls.ask(::CarsApi) { listCars() }`. The address and the token are handed in, and a call ends after 15 seconds |
 | How somebody signs in | `signin/`. `Servers` reads `/app/config.json` of the server and finds its sign-in; `Provider` speaks OpenID Connect with the library AppAuth; `SignIn` is the only place with the tokens and says which `Step` the page shows. `SignIn.token()` is what `Calls` gets as its token. Signing out first gives the refresh token back, which AppAuth cannot do, so `Provider.revoke` does it; only after a 200 the browser opens. The browser comes back to `<applicationId>:/signed-in`, where `SignInAnswerActivity` lets only the answer through that the app waits for |
-| What stays on the phone | The address of the server; the refresh token, [encrypted](decisions/0001-the-refresh-token-is-stored-encrypted.md), and the name of the person, not encrypted, both written by `Kept`; and what was read last, in the database `garage` (Room), not encrypted by the app, written by `KeptGarage`. Whatever a page keeps about the person has to go in `Kept.forgetPerson` |
+| What stays on the phone | The address of the server; the refresh token, [encrypted](decisions/0001-the-refresh-token-is-stored-encrypted.md), the name of the person and their number at the sign-in, not encrypted, all written by `Kept`; and what was read last, in the database `garage` (Room), not encrypted by the app, written by `KeptGarage`. Whatever a page keeps about the person has to go in `Kept.forgetPerson`. What somebody typed is in no file of the app: `shared/Place.kt` gives it to Android as the saved state of the page |
 | Which build may call `http` | Only the network setting of the build says it (`src/debug`, `src/shrunk`); the page asks Android for it and has no rule of its own |
-| What a failed call looks like | Always an `ApiProblem`: a code, the number of the request, and whether trying again helps. `api/Sentences.kt` turns the code into a sentence; `shared/Problem.kt` shows it. The problem has no cause and holds no text of the server, because it can end in the log of the phone. The exceptions of the generated code do hold one, so nobody logs them |
-| How a lost answer does no harm | A form keeps one `NewEntry` while it is open, and every try sends its key as `Idempotency-Key`. The app never repeats a refused call by itself: OkHttp would do it after a 408 that asks for no wait and after a 503 with `Retry-After: 0`, and `Calls.kt` stops both |
+| What a failed call looks like | Always an `ApiProblem`: a code, the number of the request, whether trying again helps, and the names of the refused fields. `api/Sentences.kt` turns the code into a sentence; `shared/Problem.kt` shows it. The problem has no cause and holds no text of the server, because it can end in the log of the phone. The exceptions of the generated code do hold one, so nobody logs them |
+| How a lost answer does no harm | A `Draft` has one key for one content: the same content again sends the same `Idempotency-Key`, a changed one another. The app never repeats a refused call by itself: OkHttp would do it after a 408 that asks for no wait and after a 503 with `Retry-After: 0`, and `Calls.kt` stops both |
 | What happens when the service knows more than the app | A new field is ignored. A new word of a list is read as `unknown_default_open_api`. Never send that back: the service refuses it |
 | Which languages | English in `res/values`, Bulgarian in `res/values-bg`; lint stops at a missing translation. The Android plugin makes the list for the settings of Android from these folders. A phone in a third language gets English, also in numbers and money |
 | How a page is looked at without a phone | `PicturesTest` draws every part and page with Robolectric and Roborazzi, in five looks. It fails only for a text that is cut off; the rest is looked at. The pipeline keeps the pictures as `pictures-android-…` for 7 days |
@@ -35,9 +35,9 @@ One Gradle project of its own with one module, `app`. People sign in and see wha
 
 | Part | In `garage/` | What it does |
 | --- | --- | --- |
-| Page | `HomePage`, `CarPage` | A function that gets everything it shows and what a person can do. It has no call and no clock, so a test and a picture need no server |
-| Way between them | `GaragePages` | Which page is open, the place in the list, and which day it is. This survives turning the phone |
-| State | `Garage` | One object for the process. `home` and `car` say what to show: the data, when it was read, whether it is being read, and why it failed. It reads the phone first, then the service |
+| Page | `HomePage`, `CarPage`, `CarFormPage`, `ArchivedPage` | A function that gets everything it shows and what a person can do. It has no call and no clock, so a test and a picture need no server |
+| Way between them | `GaragePages` | Which page is open, what is typed there (`Place`), the place in the list, and which day it is. This survives turning the phone |
+| State | `Garage` | One object for the process. `home` and `car` say what to show: the data, when it was read, whether it is being read, and why it failed. It reads the phone first, then the service. `CarChanges` sends what a person wants changed, `CarLists` has the makes and models |
 | Kept data | `KeptGarage` | The tables, a copy of the last answers |
 | Call | `Calls` | The only way to the service |
 
@@ -47,6 +47,8 @@ Rules that hold for the next feature too:
 - **A failure adds, it never removes.** The problem stands beside the data that was there before
 - **What depends on today is not kept.** The table has the last day of a paper, or of a part that is not paid, `Days` counts from it
 - **An answer belongs to its question.** A new question ends the one before, and `onOpen` changes the page only while it still shows that car
+- **What is typed lives apart from what was read.** A `Draft` holds only the changed fields. When the service says something newer, the other fields follow it, because saving replaces everything
+- **A page of the car grows from other folders.** `CarFeature` is the entry of a feature and its page. Each feature has a file of its own, such as `papers/PapersOfCar.kt`, which is null until the feature is built; `CAR_FEATURES` already names all five
 - **The person is gone at once.** `Kept.forgetPerson` calls `KeptGarage.forget`: it stops the running questions, then closes and deletes the database. New tables go into the same database, so nobody can forget them
 - **The copy may break.** Another form needs a higher `version`; the old tables are then thrown away, because the service has everything. This holds only while the app keeps nothing that the service does not have
 

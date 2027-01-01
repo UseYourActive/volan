@@ -75,8 +75,12 @@ class CarFormPicturesTest(
         }
     }
 
+    /** Only as many as fit: a longer list scrolls, and its last visible row is then cut off on purpose. */
     @Test
-    fun makes() = form("page-car-form-makes", Draft(typed = mapOf("name" to "Van"))) { press(R.string.car_make, optional = true) }
+    fun makes() =
+        form("page-car-form-makes", Draft(typed = mapOf("name" to "Van")), lists.copy(makes = Choices(makes.take(3)))) {
+            press(R.string.car_make, optional = true)
+        }
 
     @Test
     fun chosenModel() =

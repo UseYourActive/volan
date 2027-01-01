@@ -18,7 +18,7 @@ The web client keeps its tokens [only in memory](../../../web/docs/decisions/000
 
 - Of the tokens only the refresh token is stored. It MUST be encrypted (AES-GCM) with a key that was made in the Android Keystore and never leaves it
 - The access token and the ID token MUST stay in memory
-- Everything about the person stands in two places of the app: the file `person` with the refresh token and the name, and the database `garage` with the cars and papers that were read last. Only the refresh token is encrypted by the app. Signing out removes both before the browser opens
+- Everything about the person stands in two places of the app: the file `person` with the refresh token, the name and the number of the person at the sign-in, and the database `garage` with the cars and papers that were read last. Only the refresh token is encrypted by the app. Signing out removes both before the browser opens
 - The protocol is done by the library AppAuth 0.11.1. Two parts are our own:
   - `SignInAnswerActivity`: the library ends a running sign-in for any answer, also one that another app sent, and takes a refusal without looking at its `state`
   - `Provider.revoke`: the library has no request for giving a token back (RFC 7009)

@@ -18,10 +18,10 @@
 | --- | --- | --- |
 | 1 | There is no connection, but the app read the cars before | When they were last read, what did not work, and the cars and papers. The days left are counted from today |
 | 1 | There is no connection and nothing was read before | "Your cars could not be read, and nothing is kept on this phone yet.", and "Try again" |
-| 2 | There is no car | "There is no car in your list. Add one in the browser." |
+| 2 | There is no car | "There is no car in your list. Add one.", and the button "Add a car" |
 | 3 | The next cars cannot be read | What did not work, at the end of the list; the cars before stay |
 | 4 | The car does not exist any more | "This car does not exist.", and it leaves the list |
-| 4 | The car was archived meanwhile | On which day; it leaves the list |
+| 4 | The car was archived meanwhile | On which day, and "Bring back"; it leaves the list |
 
 ## Rules behind it
 
@@ -29,5 +29,6 @@ AND-027 to AND-035 and AND-037 of `android`
 
 ## Not part of it
 
-- Adding or changing something in the app; until then it is done in the browser: [add a car](add-a-car.md), [renew a paper](renew-a-paper.md)
+- [Adding, changing and archiving a car](keep-the-cars-on-the-phone.md)
+- Papers in the app; until then they are added and renewed in the browser: [renew a paper](renew-a-paper.md)
 - Signing out removes everything the phone kept, so the next person sees nothing of it

@@ -309,17 +309,5 @@ private fun fuels() =
     listOf(Entry("", stringResource(R.string.car_fuel_none))) +
         Fuel.entries.mapNotNull { fuel -> fuelWord(fuel.value)?.let { Entry(fuel.value, stringResource(it)) } }
 
-/** The fields that the service refused. Empty when the problem belongs above the form. */
-private fun ApiProblem.refused(): List<CarField> =
-    when (code) {
-        "MAKE_NOT_IN_LIST" -> listOf(CarField.MAKE)
-
-        // not shown: a code
-        "MODEL_NOT_OF_MAKE" -> listOf(CarField.MODEL)
-
-        // not shown: a code
-        else -> CarField.entries.filter { field -> fields.any { it.removeSuffix("Key") == field.key } } // not shown: a part of a name
-    }
-
 @StringRes
 private fun ApiProblem.sentenceFor(field: CarField) = if (field == CarField.YEAR) R.string.car_year_wrong else sentence

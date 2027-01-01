@@ -26,7 +26,7 @@ model {
     android = client 'Android app' {
       style { shape mobile }
       technology 'Kotlin, Jetpack Compose'
-      description 'The app for the phone. So far it shows what ends next and the cars, and keeps a copy of them on the phone'
+      description 'The app for the phone. So far it shows what ends next, adds, changes and archives cars, and keeps a copy of what it read on the phone'
       metadata { repository 'volan-android' }
     }
     gateway = service 'API gateway' {

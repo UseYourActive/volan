@@ -2,6 +2,7 @@ package com.volan.app.garage
 
 import androidx.annotation.StringRes
 import com.volan.app.R
+import com.volan.app.api.ApiProblem
 import com.volan.app.generated.garage.v1.models.CarDetails
 import com.volan.app.generated.garage.v1.models.Fuel
 import com.volan.app.shared.Draft
@@ -218,3 +219,11 @@ internal class CarTyped(
         MODEL_OF to of,
     )
 }
+
+/** The fields that the service refused. Empty when the problem belongs above the form. */
+internal fun ApiProblem.refused(): List<CarField> =
+    when (code) {
+        "MAKE_NOT_IN_LIST" -> listOf(CarField.MAKE)
+        "MODEL_NOT_OF_MAKE" -> listOf(CarField.MODEL)
+        else -> CarField.entries.filter { field -> fields.any { it.removeSuffix("Key") == field.key } }
+    }

@@ -8,12 +8,32 @@ Open this when a ticket adds or changes a page or a shared part. How it must loo
 2. Write the page as a function that gets everything it shows and a function for everything a person does. Then a test and a picture need no server.
 3. Build it inside [`PageFrame`](../../app/src/main/kotlin/com/volan/app/shared/PageFrame.kt). Give it `onBack` when a page lies above it. The entries of a list go in with `items`.
 4. Draw the three states with [`Loading`](../../app/src/main/kotlin/com/volan/app/shared/Loading.kt), [`Empty`](../../app/src/main/kotlin/com/volan/app/shared/Empty.kt) and [`Problem`](../../app/src/main/kotlin/com/volan/app/shared/Problem.kt), then the page itself. Before something is lost, ask with [`Confirm`](../../app/src/main/kotlin/com/volan/app/shared/Confirm.kt).
-5. Data comes only through [`Calls`](../../app/src/main/kotlin/com/volan/app/api/Calls.kt). When the contract in `api-management/used` is older than the one the service offers, renew it with `node tools/local/repositories.mjs contracts` in the root folder, never by hand. A failed call is an `ApiProblem`: show its `sentence`, its `number`, and "Try again" only when `againHelps`. Whoever adds something keeps one `NewEntry` while the form is open, also when the phone is turned.
-6. Every text goes into [`values/strings.xml`](../../app/src/main/res/values/strings.xml) and [`values-bg/strings.xml`](../../app/src/main/res/values-bg/strings.xml). A number of things is a `plurals`. Days and money come from [`Words.kt`](../../app/src/main/kotlin/com/volan/app/shared/Words.kt).
+5. Data comes only through [`Calls`](../../app/src/main/kotlin/com/volan/app/api/Calls.kt). When the contract in `api-management/used` is older than the one the service offers, renew it with `node tools/local/repositories.mjs contracts` in the root folder, never by hand. A failed call is an `ApiProblem`: show its `sentence`, its `number`, and "Try again" only when `againHelps`.
+6. Every text goes into a file of the feature in both languages, such as [`values/strings_cars.xml`](../../app/src/main/res/values/strings_cars.xml) and [`values-bg/strings_cars.xml`](../../app/src/main/res/values-bg/strings_cars.xml), so that tickets built side by side do not meet in one file. A number of things is a `plurals`. Days and money come from [`Words.kt`](../../app/src/main/kotlin/com/volan/app/shared/Words.kt).
 7. Colours are `MaterialTheme.colorScheme`, sizes are [`Sizes`](../../app/src/main/kotlin/com/volan/app/theme/Sizes.kt). A new pair of text and background goes into `PAIRS` of [`ThemeTest`](../../app/src/test/kotlin/com/volan/app/theme/ThemeTest.kt).
 8. Test what a person sees and does, each state too. [`PartsTest`](../../app/src/test/kotlin/com/volan/app/shared/PartsTest.kt) is the example.
 9. Add each state to [`PicturesTest`](../../app/src/test/kotlin/com/volan/app/PicturesTest.kt) with `picture.ofPage`, with real words and the longest name you know.
 10. Make the pictures and **look at them**: first light, then the large letters, then Bulgarian and dark.
+
+## A form
+
+[`CarFormPage`](../../app/src/main/kotlin/com/volan/app/garage/CarFormPage.kt) is the example, [`CarFormTest`](../../app/src/test/kotlin/com/volan/app/garage/CarFormTest.kt) its tests.
+
+1. What is typed is a [`Draft`](../../app/src/main/kotlin/com/volan/app/shared/Draft.kt) in the [`Place`](../../app/src/main/kotlin/com/volan/app/shared/Place.kt): texts by the names of the contract. It survives turning the phone, the end of the process and of the sign-in. Show "We kept what you typed" when `kept` and `changed` are true.
+2. Put the fields of [`Fields.kt`](../../app/src/main/kotlin/com/volan/app/shared/Fields.kt) into **one** `item` of `PageFrame`: then a wrong field that is out of sight can get the cursor.
+3. The rules stand in a class without Compose, as [`CarTyped`](../../app/src/main/kotlin/com/volan/app/garage/CarTyped.kt): the sentence for each wrong field, and what is sent. What the form does not show but the contract has is sent back as it was read, because a `PUT` empties what is left out.
+4. The button can always be pressed. It explains every wrong field and goes to the first one. Only while it is saved it is off, with another text.
+5. Send through [`Sending`](../../app/src/main/kotlin/com/volan/app/shared/Sending.kt), which goes on while the phone is turned. Something new gets its key from `Draft.sending`.
+6. Show a refusal at its field (`ApiProblem.fields`, or its code), otherwise above the form, and scroll there. Without a connection say so as soon as the form opens.
+7. Before something existing is changed, read it again and put it into `Draft.before`.
+8. Going back asks with `Confirm` when `changed` is true.
+
+## A feature on the page of a car
+
+1. Everything goes into the folder of the feature: pages, state, its `strings_….xml`, tests and pictures.
+2. Make the value in `<folder>/…OfCar.kt`, such as [`papersOfCar`](../../app/src/main/kotlin/com/volan/app/papers/PapersOfCar.kt), a [`CarFeature`](../../app/src/main/kotlin/com/volan/app/garage/CarFeature.kt): `Entry` is what the page of the car shows, `Page` opens above it. `CAR_FEATURES` already names it; no other file changes.
+3. What has to live longer than the page, such as what was read, comes from `car.own(key) { calls, scope -> … }`. It is gone when the person signs out.
+4. A feature that has no such file yet gets one, and a word in `CAR_FEATURES`.
 
 ## Commands
 
