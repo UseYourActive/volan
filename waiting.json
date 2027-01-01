@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:49:02.333Z",
+  "at": "2027-01-01T00:49:45.391Z",
   "limit": null,
   "tickets": [
     {
@@ -784,13 +784,11 @@
       "repo": "volan",
       "issue": 403,
       "title": "Signing out of the app ends its lasting session at Keycloak, also for a copied token",
-      "kind": "running",
-      "reason": "running: examiner on PR #455",
-      "also": [
-        "PR #455 is being changed"
-      ],
-      "state": "[\"running\",null,null,455,null,null,null,\"examiner\",null]",
-      "since": "2027-01-01T00:45:51.611Z"
+      "kind": "pr",
+      "reason": "PR #455 is approved and waits to be merged; 1 ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,455,null,null,null,null,null]",
+      "since": "2027-01-01T00:49:45.391Z"
     },
     {
       "repo": "volan",
@@ -816,11 +814,13 @@
       "repo": "volan",
       "issue": 442,
       "title": "Trial: agents for the app look things up with the Android command line",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,450,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T00:49:02.333Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #450",
+      "also": [
+        "PR #450 is being changed"
+      ],
+      "state": "[\"running\",null,null,450,null,null,null,\"security-reviewer\",null]",
+      "since": "2027-01-01T00:49:45.391Z"
     },
     {
       "repo": "volan",
@@ -876,16 +876,6 @@
     },
     {
       "repo": "volan",
-      "issue": 468,
-      "title": "The page of features describes the app of version 0.2.0",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2027-01-01T00:47:17.024Z"
-    },
-    {
-      "repo": "volan",
       "issue": 470,
       "title": "A later run of the builder renews the summary in the text of its pull request",
       "kind": "same-file",
@@ -893,6 +883,16 @@
       "also": [],
       "state": "[\"same-file\",null,\"tools/orchestrator/run-result.mjs\",463,null,null,null,null,null]",
       "since": "2027-01-01T00:45:51.611Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 472,
+      "title": "The documents say what the app of release 0.2.0 does, and that it needs https",
+      "kind": "waits-for",
+      "reason": "waits for ticket #467",
+      "also": [],
+      "state": "[\"waits-for\",null,null,null,null,[467],null,null,null]",
+      "since": "2027-01-01T00:49:45.391Z"
     }
   ]
 }
