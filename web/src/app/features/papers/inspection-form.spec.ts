@@ -1,4 +1,4 @@
-import { garage } from '../../../testing/paper-pages';
+import { garage, saidOf } from '../../../testing/paper-pages';
 import { json, paper } from '../../../testing/server';
 
 const AT = '2027-03-10';
@@ -71,7 +71,7 @@ describe('the form of an inspection', () => {
 
   it.each([
     [2015, false],
-    [undefined, true],
+    [null, true],
   ])('says that the protocol counts, and with the year %s whether the year would help', async (year, helps) => {
     const { page } = await garage({ year }).show(NEW);
     expect(page.textContent).toContain('The day on the protocol of the inspection counts.');
@@ -123,8 +123,7 @@ describe('the form of an inspection', () => {
     expect(page.querySelector('h1')?.textContent).toBe('Change the inspection');
     expect(labels()).toContain('Station (optional)');
     await send();
-    const { paperId: _id, current: _current, ...said } = known;
-    expect(await body()).toEqual(said);
+    expect(await body()).toEqual(saidOf(known));
     await type('validFrom', '2027-03-11');
     expect(value('validUntil'), 'the day of the protocol stays').toBe('2028-03-01');
   });

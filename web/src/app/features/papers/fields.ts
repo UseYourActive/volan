@@ -35,7 +35,7 @@ const STYLES = `
         type="date"
         min="1900-01-01"
         max="9999-12-31"
-        [attr.name]="name()"
+        [name]="field()"
         [formControl]="control()"
       />
       @if (hint(); as hint) {
@@ -59,7 +59,8 @@ export class DayField {
   protected readonly language = inject(Language);
   protected readonly t = this.language.texts;
   readonly control = input.required<FormControl<string>>();
-  readonly name = input.required<string>();
+  /** The name of the control in its form. */
+  readonly field = input.required<string>();
   readonly label = input.required<string>();
   readonly missing = input.required<string>();
   readonly hint = input<string>();
@@ -111,18 +112,25 @@ export class NoteField {
   selector: 'app-choice-field',
   imports: [ReactiveFormsModule],
   template: `
-    <fieldset [attr.aria-describedby]="wrong() ? name() + '-wrong' : null">
+    <fieldset [attr.aria-describedby]="wrong() ? field() + '-wrong' : null">
       <legend>{{ label() }}</legend>
       <div class="choices" [class.three]="choices().length === 3">
         @for (choice of choices(); track choice.value) {
           <label>
-            <input type="radio" [name]="name()" [attr.name]="name()" [value]="choice.value" [formControl]="control()" />
+            <input
+              type="radio"
+              [name]="field()"
+              [attr.name]="field()"
+              [value]="choice.value"
+              [attr.value]="choice.value"
+              [formControl]="control()"
+            />
             {{ choice.text }}
           </label>
         }
       </div>
       @if (wrong()) {
-        <p [id]="name() + '-wrong'" role="alert">{{ missing() }}</p>
+        <p [id]="field() + '-wrong'" role="alert">{{ missing() }}</p>
       }
     </fieldset>
   `,
@@ -133,7 +141,8 @@ export class ChoiceField implements OnInit {
   private readonly changes = inject(ChangeDetectorRef);
   private readonly leaving = inject(DestroyRef);
   readonly control = input.required<FormControl<string>>();
-  readonly name = input.required<string>();
+  /** The name of the control in its form. */
+  readonly field = input.required<string>();
   readonly label = input.required<string>();
   readonly missing = input.required<string>();
   readonly choices = input.required<readonly { value: string; text: string }[]>();

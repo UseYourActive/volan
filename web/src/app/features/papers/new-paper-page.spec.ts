@@ -25,7 +25,7 @@ describe('NewPaperPage', () => {
     if (!first || !last || !price || !note) throw new Error('a field is missing');
     const type = (field: HTMLInputElement | HTMLTextAreaElement, text: string) => {
       field.value = text;
-      field.dispatchEvent(new Event('input'));
+      field.dispatchEvent(new Event('input', { bubbles: true }));
     };
     const send = async () => {
       page.querySelector('form')?.dispatchEvent(new Event('submit'));

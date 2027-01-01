@@ -203,6 +203,64 @@ test('pictures of the papers of a car', async ({ page, devtools }, info) => {
   await take('delete-paper');
 });
 
+test('pictures of the forms of a vignette and an inspection', async ({ page, devtools, allowed }, info) => {
+  allowed.push(/Failed to load resource/); // the refused proposal
+  const take = camera(page, devtools, info);
+  await signIn(page, 'Anna', 'cars');
+  await page
+    .getByRole('link', { name: /^Old van/ })
+    .first()
+    .click();
+  await page.getByRole('link', { name: 'Add a vignette' }).click();
+  await expect(page.getByLabel('Last day')).toBeVisible();
+  await take('new-vignette');
+  await page.getByRole('button', { name: 'Add the paper' }).click();
+  await expect(page.getByText('Choose for how long')).toBeVisible();
+  await take('new-vignette-wrong');
+  await page.getByLabel('First day').fill('2027-03-10');
+  await page.getByText('Weekend', { exact: true }).click();
+  await expect(page.getByLabel('Last day')).toHaveValue('2027-03-14');
+  await take('new-vignette-weekend');
+  await page.getByText('Day', { exact: true }).click();
+  await expect(page.getByLabel('Last day')).toHaveValue('2027-03-10');
+  await take('new-vignette-day');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('new-vignette-day-dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await chooseLanguage(page, 'Български');
+  await take('new-vignette-day-bg');
+  await chooseLanguage(page, 'English');
+  await page.route('**/paper-proposal?**', (route) => route.fulfill({ status: 503, json: {} }));
+  await page.getByText('Week', { exact: true }).click();
+  await expect(page.getByRole('alert')).toBeVisible();
+  await take('new-vignette-failed');
+  await page.unroute('**/paper-proposal?**');
+  await page.getByRole('link', { name: 'Back to the car' }).click();
+
+  await page.getByRole('link', { name: 'Renew the inspection' }).click();
+  await expect(page.getByLabel('Next inspection until')).toBeVisible();
+  await take('renew-inspection');
+  await page.getByText('Passed', { exact: true }).click();
+  await expect(page.getByLabel('Next inspection until')).not.toHaveValue('');
+  await page.getByText('More', { exact: true }).click();
+  await take('renew-inspection-more', true);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('renew-inspection-more-dark', true);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await chooseLanguage(page, 'Български');
+  await take('renew-inspection-bg', true);
+  await page.getByText('Нова кола', { exact: false }).click();
+  await take('new-car-inspection-bg');
+  await chooseLanguage(page, 'English');
+  await page.getByRole('link', { name: 'Back to the car' }).click();
+  await page.getByRole('link', { name: 'Inspection', exact: true }).click();
+  await expect(page.getByLabel('Station')).toHaveValue('Example Station');
+  await take('edit-inspection', true);
+  await page.goto(page.url().replace(/papers\/.*$/, 'papers/new'));
+  await expect(page.getByText('Choose what kind of paper')).toBeVisible();
+  await take('new-paper-kinds');
+});
+
 test('pictures of the fills of a car', async ({ page, devtools, allowed }, info) => {
   allowed.push(/Failed to load resource/); // the refused kilometres
   const take = camera(page, devtools, info);

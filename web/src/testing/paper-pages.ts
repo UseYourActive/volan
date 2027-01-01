@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { car, json, paper, settled, surroundings } from './server';
-import type { PaperProposal } from '../app/core/api/api';
+import type { Paper, PaperProposal } from '../app/core/api/api';
 import { SignIn } from '../app/core/sign-in/sign-in';
 import { Language } from '../app/core/texts/language';
 import EditPaperPage from '../app/features/papers/edit-paper-page';
@@ -19,13 +19,25 @@ const DAYS: Record<string, Partial<PaperProposal>> = {
 const DEFAULT = (asked: URLSearchParams): Answer =>
   json({ validFrom: asked.get('from'), ...DAYS[asked.get('sort') ?? asked.get('result') ?? ''] });
 
+interface Garage {
+  propose?: (asked: URLSearchParams) => Answer;
+  save?: () => Response;
+  known?: Paper;
+  /** Of the car; null is not known. */
+  year?: number | null;
+}
+
+/** What a person said about a paper, without what the service added. */
+export const saidOf = (known: Paper): Record<string, unknown> =>
+  Object.fromEntries(Object.entries(known).filter(([name]) => name !== 'paperId' && name !== 'current'));
+
 /** Both pages with a garage that answers by address, because a form asks for proposals whenever something changes. */
 export function garage({
   propose = DEFAULT,
   save = () => json(paper(), 201),
   known = paper(),
-  year = 2015 as number | undefined,
-} = {}) {
+  year = 2015,
+}: Garage = {}) {
   const questions: Record<string, string>[] = [];
   const sent: Request[] = [];
   vi.stubGlobal(
@@ -37,7 +49,7 @@ export function garage({
         return Promise.resolve(save());
       }
       if (pathname.endsWith('/papers')) return Promise.resolve(json({ papers: [known] }));
-      if (!pathname.endsWith('/paper-proposal')) return Promise.resolve(json(car({ year })));
+      if (!pathname.endsWith('/paper-proposal')) return Promise.resolve(json(car(year === null ? {} : { year })));
       questions.push(Object.fromEntries(searchParams));
       return Promise.resolve(propose(searchParams));
     }),

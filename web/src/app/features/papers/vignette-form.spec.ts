@@ -1,4 +1,4 @@
-import { garage } from '../../../testing/paper-pages';
+import { garage, saidOf } from '../../../testing/paper-pages';
 import { json, paper } from '../../../testing/server';
 
 const AT = '2027-03-10'; // a Wednesday
@@ -101,7 +101,7 @@ describe('the form of a vignette', () => {
   it('moves a typed Wednesday only when its field is left, and never again after that', async () => {
     const { show } = garage({
       propose: (asked) =>
-        json({ validFrom: asked.get('from')! > AT ? '2027-03-19' : '2027-03-12', validUntil: '2027-03-21' }),
+        json({ validFrom: asked.get('from')! > '2027-03-12' ? '2027-03-19' : '2027-03-12', validUntil: '2027-03-21' }),
     });
     const { choose, field, type, value, settled } = await show({ ...NEW, from: '2027-03-12' });
     await choose('WEEKEND');
@@ -183,13 +183,14 @@ describe('the form of a vignette', () => {
 
   it('"More" opens when something in it is wrong', async () => {
     const { sent, show } = garage();
-    const { page, choose, field, more, send, type } = await show(NEW);
+    const { page, choose, field, more, send, settled, type } = await show(NEW);
     await choose('WEEK');
     await more();
     await type('note', 'n'.repeat(201));
     const details = page.querySelector('details')!;
     details.open = false;
     details.dispatchEvent(new Event('toggle'));
+    await settled();
     await send();
     expect(sent).toHaveLength(0);
     expect(details.open).toBe(true);
@@ -216,8 +217,7 @@ describe('the form of a vignette', () => {
     const { page, choose, send, value } = await show();
     expect(page.querySelector('details')?.open, 'the note is filled').toBe(true);
     await send();
-    const { paperId: _id, current: _current, ...said } = known;
-    expect(await body()).toEqual(said);
+    expect(await body()).toEqual(saidOf(known));
     await choose('WEEK');
     expect([value('validUntil'), value('price')], 'typed by the person, so they stay').toEqual(['2027-04-08', '15.34']);
   });
@@ -229,8 +229,7 @@ describe('the form of a vignette', () => {
   });
 
   it('one without a sort can be opened, changed and saved', async () => {
-    const { vignette: _vignette, ...old } = stored;
-    const { body, questions, show } = garage({ known: old });
+    const { body, questions, show } = garage({ known: { ...stored, vignette: undefined } });
     const { choose, labels, send, type, value } = await show();
     expect(labels()[0]).toBe('Sort (optional)');
     expect([value('validFrom'), value('validUntil'), value('price')]).toEqual([AT, '2027-04-09', '19.90']);
