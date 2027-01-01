@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:00:51.423Z",
+  "at": "2027-01-01T00:02:38.569Z",
   "limit": null,
   "tickets": [
     {
@@ -836,11 +836,11 @@
       "repo": "volan",
       "issue": 443,
       "title": "A database script that could block the running service is refused",
-      "kind": "pr",
-      "reason": "PR #451 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,451,null,null,null,null,null]",
-      "since": "2026-12-31T23:57:08.460Z"
+      "state": "[\"next\",null,null,451,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T00:02:38.569Z"
     },
     {
       "repo": "volan",
