@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fullName, inRepo, repo, repoName } from './gh.mjs';
 import { serversOf, SERVERS, ROLES } from './roles.mjs';
-import { builderOf, byPart, EPICS_IN, kindOf, partsOf, pathIn, REPOSITORIES, requiredReviews, SETTINGS } from './settings.mjs';
+import { builderOf, byPart, EPICS_IN, kindOf, PARTS, partsOf, pathIn, REPOSITORIES, requiredReviews, SETTINGS } from './settings.mjs';
 import { closedTickets, share } from './share.mjs';
 
 const action = (role, issue, reason = 'start') => ({ type: 'run', role, issue, pr: null, reason });
@@ -115,6 +115,19 @@ test('the Quarkus server is at a fixed version, only for the backend developer, 
   assert.deepEqual(serversOf('backend-developer', key, { quarkus: true }).mcpServers.quarkus, { command: 'java', args, env });
   assert.deepEqual(names('backend-developer', false), ['context7', 'sonarqube']);
   for (const name of Object.keys(SETTINGS.trials)) assert.ok(SERVERS[name], `settings.json tries ${name}, which agents/mcp.json does not have`);
+});
+
+test('the Quarkus server finds our version under the one name it knows', () => {
+  const pom = readFileSync('commons/parent/pom.xml', 'utf8');
+  assert.match(pom, /<quarkus\.platform\.version>\d+(\.\d+)+<\/quarkus\.platform\.version>/);
+  assert.equal(pom.match(/<version>\$\{quarkus\.platform\.version\}<\/version>/g)?.length, 2, 'the BOM and the plugin use the same number');
+});
+
+test('the daily look for long-term versions finds the version of everything it names', () => {
+  for (const { name, where } of SETTINGS.longTerm) for (const { file, pattern } of where) {
+    const files = PARTS.map((part) => pathIn(part, file)).filter((path) => existsSync(path));
+    assert.ok(files.some((path) => new RegExp(pattern).test(readFileSync(path, 'utf8'))), `${name}: no ${file} has a version that fits ${pattern}`);
+  }
 });
 
 test('the workflow learns the repositories from one place and refuses others', () => {

@@ -23,7 +23,7 @@
   },
   "longTerm": [
     { "name": "Java", "product": "eclipse-temurin", "where": [{ "file": "parent/pom.xml", "pattern": "<maven.compiler.release>(\\d+)<" }] },
-    { "name": "Quarkus", "product": "quarkus-framework", "where": [{ "file": "parent/pom.xml", "pattern": "<quarkus.version>([\\d.]+)<" }] },
+    { "name": "Quarkus", "product": "quarkus-framework", "where": [{ "file": "parent/pom.xml", "pattern": "<quarkus.platform.version>([\\d.]+)<" }] },
     { "name": "Angular", "product": "angular", "everyVersion": true, "where": [{ "file": "package.json", "pattern": "\"@angular/core\": \"[\\^~]?([\\d.]+)" }] },
     { "name": "Terraform", "product": "terraform", "everyVersion": true, "where": [{ "file": "tools/iac/terraform.mjs", "pattern": "hashicorp/terraform:([\\d.]+)@" }] },
     { "name": "Argo CD", "product": "argo-cd", "everyVersion": true, "where": [{ "file": "bootstrap/argocd/base/kustomization.yaml", "pattern": "argo-cd/v([\\d.]+)/" }] }
