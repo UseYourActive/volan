@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T11:00:55.238Z",
+  "at": "2027-01-01T11:01:50.820Z",
   "limit": null,
   "tickets": [
     {
@@ -26,13 +26,11 @@
       "repo": "volan",
       "issue": 72,
       "title": "Add, change and archive a car in the app",
-      "kind": "running",
-      "reason": "running: frontend-developer on PR #553",
-      "also": [
-        "PR #553 is being changed"
-      ],
-      "state": "[\"running\",null,null,553,null,null,null,\"frontend-developer\",null]",
-      "since": "2027-01-01T10:48:08.548Z"
+      "kind": "pr",
+      "reason": "PR #553 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,553,null,null,null,null,null]",
+      "since": "2027-01-01T11:01:50.820Z"
     },
     {
       "repo": "volan",
@@ -664,16 +662,6 @@
     },
     {
       "repo": "volan",
-      "issue": 556,
-      "title": "Reminders by e-mail and SMS",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2027-01-01T10:56:37.450Z"
-    },
-    {
-      "repo": "volan",
       "issue": 562,
       "title": "Каско beside the liability insurance, in the service",
       "kind": "same-file",
@@ -926,11 +914,11 @@
       "repo": "volan",
       "issue": 590,
       "title": "Each person switches the messages on their phones on and off, in the service",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
+      "kind": "next",
+      "reason": "next: architect starts for its plan",
       "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T11:00:55.238Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"architect\",\"run\"]",
+      "since": "2027-01-01T11:01:50.820Z"
     },
     {
       "repo": "volan",
@@ -1006,11 +994,11 @@
       "repo": "volan",
       "issue": 599,
       "title": "Compare the ways to send an SMS, free and paid",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
+      "kind": "next",
+      "reason": "next: architect starts to start",
       "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T11:00:55.238Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"architect\",\"run\"]",
+      "since": "2027-01-01T11:01:50.820Z"
     },
     {
       "repo": "volan",
@@ -1023,6 +1011,16 @@
       ],
       "state": "[\"waits-for\",null,null,null,null,[599],null,null,null]",
       "since": "2027-01-01T11:00:55.238Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 602,
+      "title": "The web client writes two full stops after the Bulgarian date of an archived car",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T11:01:50.820Z"
     }
   ]
 }
