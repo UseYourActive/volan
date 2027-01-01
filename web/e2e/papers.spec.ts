@@ -411,7 +411,8 @@ test('while a proposal is slow the form says so and shows no older day; a reload
   await page.getByRole('link', { name: 'Add a vignette' }).click();
   await page.getByRole('radio', { name: 'Month' }).check();
   await expect(page.getByLabel('Last day')).toHaveValue('2027-04-09');
-  await page.route('**/paper-proposal?**', () => undefined); // never answered
+  let answers = false;
+  await page.route('**/paper-proposal?**', (route) => (answers ? route.continue() : undefined));
   await page.getByRole('radio', { name: 'Week', exact: true }).check();
   await expect(page.getByText('Working out the days and the price')).toBeVisible();
   await expect(page.getByLabel('Last day')).toHaveValue('');
@@ -420,7 +421,7 @@ test('while a proposal is slow the form says so and shows no older day; a reload
   await expect(page.getByRole('button', { name: 'Working it out' })).toBeDisabled();
   await looksRight(page);
 
-  await page.unroute('**/paper-proposal?**');
+  answers = true; // from now on: unroute() would let the first one go too, and the press that waits for it would save
   await page.reload();
   await expect(page.getByText('We kept what you typed. Check it and save.')).toBeVisible();
   await expect(page.getByRole('radio', { name: 'Week', exact: true })).toBeChecked();
