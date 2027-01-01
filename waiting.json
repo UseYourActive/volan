@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:12:27.586Z",
+  "at": "2027-01-01T00:14:30.372Z",
   "limit": null,
   "tickets": [
     {
@@ -260,11 +260,13 @@
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
-      "kind": "running",
-      "reason": "running: backend-developer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T00:04:47.260Z"
+      "kind": "next",
+      "reason": "next: ticket-writer starts for the ticket writer",
+      "also": [
+        "blocked: waits for the ticket writer to correct it"
+      ],
+      "state": "[\"next\",null,null,null,null,null,null,\"ticket-writer\",\"run\"]",
+      "since": "2027-01-01T00:14:30.372Z"
     },
     {
       "repo": "volan",
