@@ -60,10 +60,13 @@ The build has a limit of its own for the first scripts and styles, before compre
 | 2026-12-31 | Signing in | 177.4 kB | 3.06 to 3.07 s | 57 to 61 ms | 0.000 | Ten measurements of `main` in a row on a machine of GitHub, lowest to highest |
 | 2026-12-31 | The cars | 177.4 kB | 4.94 to 4.96 s | 45 to 51 ms | 0.000 | The same |
 | 2026-12-31 | One car | 213.3 kB | 6.14 to 6.16 s | 46 to 51 ms | 0.019 | The same |
-| 2027-01-01 | What ends next | 178.6 kB | 5.04 s | 50 ms | 0.000 | One measurement of the unfinished page of #412, put together with `main` by hand |
 | 2027-01-01 | Signing in | 177.4 kB | 3.12 to 3.15 s | 90 to 97 ms | 0.000 | Ten measurements in a row on another machine of GitHub, now with 11 s of quiet; none of the 90 loads lacks a number |
 | 2027-01-01 | The cars | 177.4 kB | 5.06 to 5.08 s | 72 to 84 ms | 0.000 | The same |
 | 2027-01-01 | One car | 213.3 kB | 6.26 to 6.29 s | 77 to 90 ms | 0.019 | The same |
+| 2027-01-01 | What ends next | 178.7 kB | 5.09 to 5.17 s | 65 to 99 ms | 0.000 | Ten measurements in a row of this page alone, after #427 and the car as icon were in `main`; 11 s of quiet |
+| 2027-01-01 | Signing in | 178.5 kB | 3.14 s | 93 ms | 0.000 | One measurement of all four pages, just before those ten |
+| 2027-01-01 | The cars | 178.5 kB | 5.07 s | 61 ms | 0.000 | The same |
+| 2027-01-01 | One car | 214.4 kB | 6.33 s | 92 ms | 0.019 | The same |
 
 Tried by hand: 300 KB of script added to the list of cars, which the page for signing in loads too, gave 409.7 kB on both. Both were refused with the page and the number. A tab that had lost its sign-in was refused because the page for signing in was shown.
 
