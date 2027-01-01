@@ -1,0 +1,100 @@
+import type { Same } from '../same';
+import type * as en from '../en/fuel';
+
+export const texts: Same<typeof en.texts> = {
+  fuel: {
+    title: 'Гориво и разход',
+    note: 'Запиши зареждане',
+    back: 'Обратно към зарежданията',
+    loading: 'Зарежданията се отварят',
+    empty: 'Още няма зареждания. Запишете следващото на колонката.',
+    emptyArchived: 'Тази кола няма зареждания.',
+    shown: (count) => (count === 1 ? '1 зареждане' : `${count} зареждания`),
+    more: 'Покажи още',
+    day: 'Ден',
+    kilometres: 'Километри',
+    amount: 'Количество',
+    price: 'Цена',
+    consumption: 'Разход',
+    kilometresOf: (km) => `${km} км`,
+    without: {
+      notFull: 'Не е заредено догоре',
+      missed: 'Липсва предишно зареждане',
+      noKilometres: 'Няма километри между тях',
+      firstTank: 'Първо пълно зареждане',
+      firstCharge: 'Първо пълно зареждане',
+      unknown: 'Не може да се изчисли',
+    },
+    added: 'Зареждането е записано.',
+    changed: 'Промените са запазени.',
+    deleted: 'Зареждането е изтрито.',
+    lastLoading: 'Разходът се изчислява',
+    last: (consumption, day) => `Последно ${consumption}, на ${day}`,
+    noFills: 'Още няма записани зареждания',
+    noConsumption: 'Още няма разход',
+  },
+  fuelUnits: {
+    LITRE: {
+      field: 'Литри',
+      amount: (amount) => `${amount} л`,
+      consumption: (amount) => `${amount} л/100 км`,
+      check: (price) => `Проверка: ${price} за литър`,
+    },
+    KILOGRAM: {
+      field: 'Килограми',
+      amount: (amount) => `${amount} кг`,
+      consumption: (amount) => `${amount} кг/100 км`,
+      check: (price) => `Проверка: ${price} за килограм`,
+    },
+    KWH: {
+      field: 'kWh',
+      amount: (amount) => `${amount} kWh`,
+      consumption: (amount) => `${amount} kWh/100 км`,
+      check: (price) => `Проверка: ${price} за kWh`,
+    },
+  },
+  newFill: {
+    title: 'Запиши зареждане',
+    loading: 'Последното зареждане се отваря',
+    add: 'Запиши зареждането',
+    adding: 'Зареждането се записва',
+  },
+  editFill: {
+    title: 'Промени зареждане',
+    loading: 'Зареждането се отваря',
+    save: 'Запази промените',
+    saving: 'Промените се запазват',
+    delete: 'Изтрий зареждането',
+    deleteTitle: 'Да бъде ли изтрито зареждането?',
+    deleteText: (day, kilometres) =>
+      `${day}, ${kilometres}. Изтрива се завинаги и не може да се върне. Разходът на следващите зареждания може да се промени.`,
+    keep: 'Остави го',
+  },
+  fillForm: {
+    kilometres: 'Километри',
+    kilometresHint: 'Както на таблото, например 84650',
+    kilometresLast: (kilometres) => `Последно записани: ${kilometres}`,
+    kilometresWrong: 'Напишете цели километри от 0 до 2\u00a0000\u00a0000, например 84650.',
+    fuel: 'Гориво',
+    fuelMissing: 'Изберете горивото.',
+    amount: 'Количество',
+    amountHint: 'Например 45,5',
+    amountWrong: 'Напишете количество от 0,001 до 1000, с най-много три знака след запетаята, например 45,5.',
+    price: 'Цена в евро',
+    priceHint: 'Например 62,40',
+    priceWrong: 'Напишете колко платихте, от 0 до 100\u00a0000, например 62,40.',
+    day: 'Ден',
+    dayMissing: 'Изберете деня.',
+    dayTooLate: 'Изберете днешния или по-ранен ден.',
+    yearWrong: 'Напишете година от 1900 до 9999.',
+    full: 'Заредено догоре',
+    missedBefore: 'Пропуснах да запиша предишно зареждане',
+  },
+};
+
+export const codes: Same<typeof en.codes> = {
+  FILL_NOT_FOUND: 'Няма такова зареждане.',
+  FUEL_MISSING: 'Изберете горивото.',
+  ODOMETER_DOES_NOT_FIT:
+    'Това не съвпада с другите зареждания: по-късен ден не може да има по-малко километри. Проверете километрите и деня.',
+};

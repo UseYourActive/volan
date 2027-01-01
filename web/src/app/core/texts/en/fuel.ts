@@ -1,0 +1,100 @@
+export const texts = {
+  fuel: {
+    title: 'Fuel and consumption',
+    note: 'Note a fill',
+    back: 'Back to the fills',
+    loading: 'Loading the fills',
+    empty: 'There are no fills yet. Note the next one at the pump.',
+    emptyArchived: 'This car has no fills.',
+    shown: (count: number) => (count === 1 ? '1 fill' : `${count} fills`),
+    more: 'Show more',
+    day: 'Day',
+    kilometres: 'Kilometres',
+    amount: 'Amount',
+    price: 'Price',
+    consumption: 'Consumption',
+    kilometresOf: (km: string) => `${km} km`,
+    /** Why a fill has no consumption. */
+    without: {
+      notFull: 'Not filled up',
+      missed: 'A fill before is missing',
+      noKilometres: 'No kilometres in between',
+      firstTank: 'First full tank',
+      firstCharge: 'First full charge',
+      unknown: 'Cannot be calculated',
+    },
+    added: 'The fill was noted.',
+    changed: 'The changes are saved.',
+    deleted: 'The fill was deleted.',
+    lastLoading: 'Loading the consumption',
+    last: (consumption: string, day: string) => `Last ${consumption}, on ${day}`,
+    noFills: 'No fills noted yet',
+    noConsumption: 'No consumption yet',
+  },
+  /** What is filled in, by its unit. */
+  fuelUnits: {
+    LITRE: {
+      field: 'Litres',
+      amount: (amount: string) => `${amount} l`,
+      consumption: (amount: string) => `${amount} l/100 km`,
+      check: (price: string) => `Check: ${price} per litre`,
+    },
+    KILOGRAM: {
+      field: 'Kilograms',
+      amount: (amount: string) => `${amount} kg`,
+      consumption: (amount: string) => `${amount} kg/100 km`,
+      check: (price: string) => `Check: ${price} per kilogram`,
+    },
+    KWH: {
+      field: 'kWh',
+      amount: (amount: string) => `${amount} kWh`,
+      consumption: (amount: string) => `${amount} kWh/100 km`,
+      check: (price: string) => `Check: ${price} per kWh`,
+    },
+  },
+  newFill: {
+    title: 'Note a fill',
+    loading: 'Loading the last fill',
+    add: 'Note the fill',
+    adding: 'Noting the fill',
+  },
+  editFill: {
+    title: 'Change a fill',
+    loading: 'Loading the fill',
+    save: 'Save the changes',
+    saving: 'Saving the changes',
+    delete: 'Delete the fill',
+    deleteTitle: 'Delete this fill?',
+    deleteText: (day: string, kilometres: string) =>
+      `${day}, ${kilometres}. It is deleted for good and cannot be brought back. The consumption of later fills can change.`,
+    keep: 'Keep it',
+  },
+  fillForm: {
+    kilometres: 'Kilometres',
+    kilometresHint: 'As on the dashboard, such as 84650',
+    kilometresLast: (kilometres: string) => `Last noted: ${kilometres}`,
+    kilometresWrong: 'Write whole kilometres from 0 to 2,000,000, such as 84650.',
+    fuel: 'Fuel',
+    fuelMissing: 'Choose the fuel.',
+    amount: 'Amount',
+    amountHint: 'Such as 45.5',
+    amountWrong: 'Write an amount from 0.001 to 1,000, with at most three decimals, such as 45.5.',
+    price: 'Price in euro',
+    priceHint: 'Such as 62.40',
+    priceWrong: 'Write what you paid, from 0 to 100,000, such as 62.40.',
+    day: 'Day',
+    dayMissing: 'Choose the day.',
+    dayTooLate: 'Choose today or an earlier day.',
+    yearWrong: 'Write a year from 1900 to 9999.',
+    full: 'Filled up completely',
+    missedBefore: 'I forgot to note a fill before this one',
+  },
+};
+
+/** What a person reads for a code of the contract. */
+export const codes = {
+  FILL_NOT_FOUND: 'This fill does not exist.',
+  FUEL_MISSING: 'Choose the fuel.',
+  ODOMETER_DOES_NOT_FIT:
+    'This does not fit your other fills: a later day cannot have fewer kilometres. Check the kilometres and the day.',
+};
