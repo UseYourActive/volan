@@ -109,7 +109,8 @@ public class MakeLookupBA {
 
     /**
      * What a row says. Here the name comes first: the version before the keys writes it and leaves
-     * the key as it was. The key finds an entry whose name was corrected.
+     * the key as it was. The key finds an entry whose name was corrected, unless another entry has
+     * the old name now: so the script that corrects it also changes t_car.
      */
     T findSaved(final String name, final String key) {
       if (name == null) {

@@ -827,6 +827,35 @@ class CarResourceTest {
                 .isEqualTo(Map.of("makeKey", "audi", "make", "Example")));
   }
 
+  /** The second step is the one of the playbook car-list. */
+  @Test
+  void aCarKeepsItsModelWhenAnotherOneGetsTheOldName() {
+    final String car =
+        add(member("anna"), "click-0001", van("makeKey", "toyota", "modelKey", "corolla"))
+            .extract()
+            .path("carId");
+
+    database.whileTheModelIsCalled(
+        "toyota",
+        "corolla",
+        "New",
+        () ->
+            database.whileThereIsAModel(
+                "toyota",
+                "example",
+                "Corolla",
+                () -> {
+                  assertThat(makeAndModel(open(member("anna"), car)))
+                      .containsEntry("modelKey", "example");
+
+                  database.writeTheNewNameIntoCars("toyota", "corolla", "Corolla", "New");
+
+                  assertThat(makeAndModel(open(member("anna"), car)))
+                      .containsEntry("modelKey", "corolla")
+                      .containsEntry("model", "New");
+                }));
+  }
+
   /** During a deploy it still runs, and it leaves the keys as they were. */
   @Test
   void whatTheVersionBeforeTheKeysWroteIsNotHiddenByOldKeys() {

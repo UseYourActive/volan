@@ -76,6 +76,32 @@ public class Database {
     }
   }
 
+  /** Corrects the name of a model, and nothing else, until the work is done. */
+  public void whileTheModelIsCalled(
+      final String makeKey, final String key, final String name, final Runnable work) {
+    final String before =
+        db.fetchOne("SELECT name FROM t_model WHERE make_key = ? AND model_key = ?", makeKey, key)
+            .get(0, String.class);
+    final String rename = "UPDATE t_model SET name = ? WHERE make_key = ? AND model_key = ?";
+    db.execute(rename, name, makeKey, key);
+    try {
+      work.run();
+    } finally {
+      db.execute(rename, before, makeKey, key);
+    }
+  }
+
+  /** As the playbook car-list says it for a script that corrects the name of a model. */
+  public void writeTheNewNameIntoCars(
+      final String makeKey, final String key, final String oldName, final String newName) {
+    db.execute(
+        "UPDATE t_car SET model = ? WHERE make_key = ? AND model_key = ? AND model = ?",
+        newName,
+        makeKey,
+        key,
+        oldName);
+  }
+
   /** Adds a model to the list until the work is done. */
   public void whileThereIsAModel(
       final String makeKey, final String key, final String name, final Runnable work) {
