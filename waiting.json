@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T03:31:10.947Z",
+  "at": "2027-01-01T03:34:15.489Z",
   "limit": null,
   "tickets": [
     {
@@ -241,12 +241,12 @@
       "issue": 292,
       "title": "An insurance and a tax know their parts and which of them are paid",
       "kind": "running",
-      "reason": "running: ui-tester on PR #488",
+      "reason": "running: code-reviewer on PR #488",
       "also": [
         "PR #488 is being changed"
       ],
-      "state": "[\"running\",null,null,488,null,null,null,\"ui-tester\",null]",
-      "since": "2027-01-01T03:26:00.057Z"
+      "state": "[\"running\",null,null,488,null,null,null,\"code-reviewer\",null]",
+      "since": "2027-01-01T03:34:15.489Z"
     },
     {
       "repo": "volan",
@@ -546,11 +546,11 @@
       "repo": "volan",
       "issue": 358,
       "title": "Decide who may see and change a shared car, and how somebody gets in",
-      "kind": "pr",
-      "reason": "PR #505 waits for its checks",
+      "kind": "next",
+      "reason": "next: examiner starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,505,null,null,null,null,null]",
-      "since": "2027-01-01T03:31:10.947Z"
+      "state": "[\"next\",null,null,505,null,null,null,\"examiner\",\"run\"]",
+      "since": "2027-01-01T03:34:15.489Z"
     },
     {
       "repo": "volan",
