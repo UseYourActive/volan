@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T03:12:25.094Z",
+  "at": "2027-01-01T03:13:19.463Z",
   "limit": null,
   "tickets": [
     {
@@ -230,13 +230,11 @@
       "repo": "volan",
       "issue": 286,
       "title": "The service saves only makes and models of the list",
-      "kind": "running",
-      "reason": "running: ui-tester on PR #487",
-      "also": [
-        "PR #487 is approved and waits to be merged; 7 tickets wait for its files"
-      ],
-      "state": "[\"running\",null,null,487,null,null,null,\"ui-tester\",null]",
-      "since": "2027-01-01T03:07:19.371Z"
+      "kind": "pr",
+      "reason": "PR #487 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,487,null,null,null,null,null]",
+      "since": "2027-01-01T03:13:19.463Z"
     },
     {
       "repo": "volan",
@@ -505,12 +503,12 @@
       "issue": 350,
       "title": "The service knows the parking zones of Sofia and Varna and the text of the message",
       "kind": "running",
-      "reason": "running: examiner on PR #453",
+      "reason": "running: code-reviewer on PR #453",
       "also": [
         "PR #453 is being changed"
       ],
-      "state": "[\"running\",null,null,453,null,null,null,\"examiner\",null]",
-      "since": "2027-01-01T03:09:28.433Z"
+      "state": "[\"running\",null,null,453,null,null,null,\"code-reviewer\",null]",
+      "since": "2027-01-01T03:13:19.463Z"
     },
     {
       "repo": "volan",
