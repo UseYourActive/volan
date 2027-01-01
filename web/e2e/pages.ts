@@ -35,6 +35,25 @@ export async function signIn(page: Page, person: string, to = 'cars'): Promise<v
   await expectSignedIn(page);
 }
 
+/**
+ * From the next sign-in on, this page has a person of its own, whose list of cars starts empty and gets no car of
+ * another test. Call it before `signIn`; the page still shows the name of the person chosen there.
+ * It works only with the played services: the changed token no longer fits its signature, which the played garage does
+ * not check and a real service refuses. So no test marked @project or @people may use it.
+ */
+export async function asNewPerson(page: Page): Promise<void> {
+  const sub = `new-${crypto.randomUUID()}`;
+  await page.route('**/token', async (route) => {
+    const response = await route.fetch();
+    if (!response.ok()) return route.fulfill({ response });
+    const tokens = (await response.json()) as { access_token: string };
+    const [head, payload = '', signature] = tokens.access_token.split('.');
+    const claims = JSON.parse(Buffer.from(payload, 'base64url').toString()) as Record<string, unknown>;
+    const changed = Buffer.from(JSON.stringify({ ...claims, sub })).toString('base64url');
+    return route.fulfill({ response, json: { ...tokens, access_token: `${head}.${changed}.${signature}` } });
+  });
+}
+
 /** The field with this name. The list that belongs to a field of make or model has the same name. */
 export const fieldOf = (page: Page, name: string, exact = false): Locator =>
   page.getByLabel(name, { exact }).and(page.locator(':not([role=listbox])'));

@@ -1,5 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 import {
+  asNewPerson,
   chooseLanguage,
   expectWholeNames,
   looksRight,
@@ -17,7 +18,10 @@ const REFUSED = /Failed to load resource/;
 
 test('somebody adds a car and reads its name in the list, with the keyboard alone', async ({ page }, info) => {
   const name = `Family car ${info.project.name} ${crypto.randomUUID().slice(0, 8)}`;
-  await signIn(page, 'Ben', 'cars');
+  // A place in the list means something only when no other test adds to it, and only with an older car in it
+  await asNewPerson(page);
+  await addCar(page, 'Older car');
+  await page.goto('/app/cars');
   await expect(page.getByRole('heading', { name: 'Your cars' })).toBeVisible();
   const toForm = page.getByRole('link', { name: 'Add a car' });
   await tabTo(page, toForm, 12);
@@ -52,6 +56,8 @@ test('somebody adds a car and reads its name in the list, with the keyboard alon
   await expect(page.getByRole('heading', { name: 'Your cars' })).toBeVisible();
   await expect(page.getByText(`The car "${name}" was added.`)).toBeVisible();
   await expect(page.getByRole('row').nth(1)).toHaveText(new RegExp(`${name}\\s*TEST 001`));
+  await expect(page.getByRole('row').nth(2)).toHaveText(/Older car/);
+  await expect(page.getByRole('row'), 'the head and the two cars of this test').toHaveCount(3);
   await looksRight(page);
 
   // The form is gone from the history, and the message is said once
