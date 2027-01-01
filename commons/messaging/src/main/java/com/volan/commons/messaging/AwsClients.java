@@ -42,7 +42,7 @@ class AwsClients {
       final B builder, final EventsConfig config, final Duration answer) {
     config.endpoint().ifPresent(builder::endpointOverride);
     return builder
-        .region(Region.of(config.region()))
+        .region(Region.of(config.region().orElseThrow()))
         .httpClientBuilder(
             UrlConnectionHttpClient.builder().connectionTimeout(CONNECT).socketTimeout(answer));
   }

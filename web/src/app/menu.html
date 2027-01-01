@@ -12,6 +12,10 @@
         >
           <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="page.icon" /></svg>
           {{ page.name(t()) }}
+          @if (page.counted && reminders(); as count) {
+            <span class="count" aria-hidden="true">{{ count }}</span>
+            <span class="cdk-visually-hidden">{{ t().reminders.open(count) }}</span>
+          }
         </a>
       }
     </nav>

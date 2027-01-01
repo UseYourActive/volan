@@ -414,6 +414,23 @@ public class Database {
         .getValues(0, String.class);
   }
 
+  /** The events about one thing that have a number, in the order other services will read them. */
+  public List<String> numberedEvents(final String key) {
+    return db.fetch(
+            "SELECT type FROM t_outbox WHERE event_key = ? AND feed_number IS NOT NULL"
+                + " ORDER BY feed_number",
+            key)
+        .getValues(0, String.class);
+  }
+
+  /** Whether somebody waits for a row or a table that another transaction holds. */
+  public boolean somebodyWaitsForALock() {
+    return db.fetchOne(
+            "SELECT count(*) > 0 FROM pg_stat_activity"
+                + " WHERE datname = current_database() AND wait_event_type = 'Lock'")
+        .get(0, Boolean.class);
+  }
+
   /** What the events about one thing tell, in the order they will be sent. */
   public List<String> payloads(final String key) {
     return db.fetch("SELECT payload FROM t_outbox WHERE event_key = ? ORDER BY position", key)

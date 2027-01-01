@@ -18,7 +18,7 @@ Reminders are made by a run that starts with the service and then every hour (`R
 
 A paper that fails does not stop the others, and the next run tries it again, but the run does not count as good. `reminders.run.age` measures the seconds since the last good run began, or since the service made its first turn when there was none; the alarm `reminders-are-not-made` rings above two hours. It is kept in memory, so a service that restarts more often than that does not ring.
 
-Whether a reminder is still open is never stored. `GET /garage/v1/reminders` compares the reminders with the deadlines of this moment (`OpenRemindersBA`), so renewing, changing, paying, deleting and archiving take them out of the list, and papers and cars know nothing about reminders. What is undone brings them back: a part marked as not paid again, or a car that was brought back. Of several steps of one deadline only the last one made counts; whoever did not look for a month finds one entry and not three. No page shows reminders yet (#47), and no app either (#82).
+Whether a reminder is still open is never stored. `GET /garage/v1/reminders` compares the reminders with the deadlines of this moment (`OpenRemindersBA`), so renewing, changing, paying, deleting and archiving take them out of the list, and papers and cars know nothing about reminders. What is undone brings them back: a part marked as not paid again, or a car that was brought back. Of several steps of one deadline only the last one made counts; whoever did not look for a month finds one entry and not three. The web client shows them on its first page; no app does yet (#82).
 
 Before a paper is saved, a client can ask for its days and, for a vignette, its price (`ProposalBF`). They follow from the kind, a chosen day and one or two choices, by rules that stand only here, one class for each; [paper-rules](paper-rules.md) has their sources and says which class to change. Nothing of it is stored, and saving a paper does not compare it with a proposal. Only the inspection looks at the car, at its year. `proposals.time-zone` says whose calendar decides whether the discount of the tax is over. The names of insurers (`InsurerBF`) only help with typing: a paper takes any other one.
 
@@ -82,11 +82,26 @@ The pause is 1 minute, then twice as long each time up to an hour, or longer whe
 flowchart LR
   member([Member]) -->|REST garage-v1| app
   app[garage] --> db[(PostgreSQL)]
-  app -->|CarAdded, CarChanged, CarArchived, CarRestored, ReminderDue| topic{{events topic}}
+  app -.->|only with EVENTS_WAY=aws: CarAdded, CarChanged, CarArchived, CarRestored, ReminderDue| topic{{events topic}}
   app -->|look| google[Messages of Google]
 ```
 
 The service reads no queue, and it has no switches: the file of `feature-flags` is mounted for the first one that needs it.
+
+## How events get their number
+
+Each event is a row of `t_outbox`, written in the transaction of its change ([decision 0001](decisions/0001-events-are-saved-with-the-data.md)). `OutboxSender` of `commons/messaging` looks every second for rows without a `feed_number` and gives them the next numbers, in the order of `position`. It does so in a transaction of its own, and the advisory lock 7001 lets only one copy of the service do it at a time. So a number is given only after the change has ended, and no event appears below one that has been read. `position` cannot promise that: it is given while the change still runs. Two changes of one car wait for each other at the row of the car before they write their events, so their numbers have the order of the changes. A number can be used again when the events with the largest ones were deleted: a reader remembers the `event_id`.
+
+The setting `EVENTS_WAY` says what else happens ([decision 0007](../../../docs/decisions/0007-readers-fetch-events-over-http.md)):
+
+| `EVENTS_WAY` | What happens | Needs | Where |
+| --- | --- | --- | --- |
+| `feed`, the default | Nothing else. `sent_at` is the moment of the number | Nothing | Test and production. Other services cannot read the events yet ([#318](https://github.com/UseYourActive/volan/issues/318)) |
+| `aws` | The event goes to the topic first and gets its number only when the topic accepted it. Until then it waits, and so do all behind it | `EVENTS_TOPIC_ARN` and `AWS_REGION`; without one of them the service does not start and names it | The local cluster and `localdeployment` |
+
+A row with `sent_at` and without a number was sent by a version before the numbers. It gets a number, keeps its `sent_at` and is not sent again. `events.waiting.age` is the age of the oldest event without a number.
+
+Events about a car are never deleted by age (`volan.events.kept-types`), because a new reader learns from them which cars there are. All others are deleted 30 days after `sent_at`, and none without a number is. A trigger on `t_car` deletes the events of a deleted car in the same transaction, also when somebody deletes it by hand.
 
 ## What happens while the sign-in is away
 
@@ -104,13 +119,13 @@ sequenceDiagram
   participant R as CarResource
   participant F as CarBF
   participant D as PostgreSQL
-  participant T as events topic
+  participant S as OutboxSender
   M->>R: POST /garage/v1/cars (Idempotency-Key)
   R->>F: add
   F->>D: one transaction: car + event
   F-->>M: 201
-  Note over D,T: within a second
-  D->>T: the sender takes waiting events in order
+  Note over D,S: about a second later
+  S->>D: the event gets its number
 ```
 
 ## Modules
