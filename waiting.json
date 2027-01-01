@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T01:48:30.862Z",
+  "at": "2027-01-01T01:49:25.758Z",
   "limit": null,
   "tickets": [
     {
@@ -26,21 +26,21 @@
       "repo": "volan",
       "issue": 53,
       "title": "Page: what the car costs",
-      "kind": "running",
-      "reason": "running: frontend-developer",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to solve a merge conflict",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2027-01-01T01:32:51.906Z"
+      "state": "[\"next\",null,null,485,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2027-01-01T01:49:25.758Z"
     },
     {
       "repo": "volan",
       "issue": 56,
       "title": "Add and open attachments in the client",
       "kind": "same-file",
-      "reason": "same file as ticket #294: `web/src/app/features/papers`",
+      "reason": "same file as PR #485: `web/src/app/core/api/api.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/features/papers\",null,294,null,null,null,null]",
-      "since": "2027-01-01T01:47:39.534Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",485,null,null,null,null,null]",
+      "since": "2027-01-01T01:49:25.758Z"
     },
     {
       "repo": "volan",
@@ -291,10 +291,10 @@
       "issue": 300,
       "title": "The page of a car: the days until something ends, and a line of twelve months",
       "kind": "same-file",
-      "reason": "same file as ticket #53: `web/src/app/features/cars/car-page.html`",
+      "reason": "same file as PR #485: `web/src/app/features/cars/car-page.html`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/features/cars/car-page.html\",null,53,null,null,null,null]",
-      "since": "2026-12-31T23:39:30.074Z"
+      "state": "[\"same-file\",null,\"web/src/app/features/cars/car-page.html\",485,null,null,null,null,null]",
+      "since": "2027-01-01T01:49:25.758Z"
     },
     {
       "repo": "volan",
@@ -440,11 +440,13 @@
       "repo": "volan",
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
-      "kind": "next",
-      "reason": "next: backend-developer starts to solve a merge conflict",
-      "also": [],
-      "state": "[\"next\",null,null,449,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2027-01-01T01:48:30.862Z"
+      "kind": "running",
+      "reason": "running: backend-developer on PR #449",
+      "also": [
+        "PR #449 is being changed"
+      ],
+      "state": "[\"running\",null,null,449,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T01:49:25.758Z"
     },
     {
       "repo": "volan",
@@ -733,10 +735,10 @@
       "issue": 389,
       "title": "Stay signed in when the connection comes back only some seconds after the page woke up",
       "kind": "same-file",
-      "reason": "same file as PR #476: `web/src/app/core/sign-in/sign-in.ts`",
+      "reason": "same file as PR #485: `web/src/app/core/api/api.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/core/sign-in/sign-in.ts\",476,null,null,null,null,null]",
-      "since": "2027-01-01T01:00:05.309Z"
+      "state": "[\"same-file\",null,\"web/src/app/core/api/api.ts\",485,null,null,null,null,null]",
+      "since": "2027-01-01T01:49:25.758Z"
     },
     {
       "repo": "volan",
@@ -754,11 +756,11 @@
       "repo": "volan",
       "issue": 414,
       "title": "Buttons and checkboxes show the focus of the keyboard with a clear ring",
-      "kind": "same-file",
-      "reason": "same file as ticket #53: `web/src/styles.scss`",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/styles.scss\",null,53,null,null,null,null]",
-      "since": "2027-01-01T01:00:05.309Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2027-01-01T01:49:25.758Z"
     },
     {
       "repo": "volan",
@@ -795,10 +797,10 @@
       "issue": 466,
       "title": "A slipped digit in the kilometres of a new fill is asked about, and the entry that blocks it is named",
       "kind": "same-file",
-      "reason": "same file as ticket #294: `web/src/app/shared/draft.ts`",
+      "reason": "same file as PR #485: `web/e2e/pictures.spec.ts`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/shared/draft.ts\",null,294,null,null,null,null]",
-      "since": "2027-01-01T01:32:51.906Z"
+      "state": "[\"same-file\",null,\"web/e2e/pictures.spec.ts\",485,null,null,null,null,null]",
+      "since": "2027-01-01T01:49:25.758Z"
     },
     {
       "repo": "volan",
