@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:03:34.193Z",
+  "at": "2027-01-01T10:04:25.373Z",
   "limit": null,
   "tickets": [
     {
@@ -26,11 +26,11 @@
       "repo": "volan",
       "issue": 72,
       "title": "Add, change and archive a car in the app",
-      "kind": "next",
-      "reason": "next: designer starts for its mockup",
+      "kind": "running",
+      "reason": "running: designer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"designer\",\"run\"]",
-      "since": "2027-01-01T10:03:34.193Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"designer\",null]",
+      "since": "2027-01-01T10:04:25.373Z"
     },
     {
       "repo": "volan",
@@ -66,11 +66,11 @@
       "repo": "volan",
       "issue": 76,
       "title": "What a car costs, in the app",
-      "kind": "same-kind",
-      "reason": "no files named, and a frontend-developer is already at work",
+      "kind": "next",
+      "reason": "next: designer starts for its mockup",
       "also": [],
-      "state": "[\"same-kind\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T23:39:30.074Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"designer\",\"run\"]",
+      "since": "2027-01-01T10:04:25.373Z"
     },
     {
       "repo": "volan",
@@ -605,12 +605,12 @@
       "issue": 444,
       "title": "The speed of our pages is measured in every pull request of the client",
       "kind": "running",
-      "reason": "running: examiner on PR #459",
+      "reason": "running: code-reviewer on PR #459",
       "also": [
         "PR #459 is being changed"
       ],
-      "state": "[\"running\",null,null,459,null,null,null,\"examiner\",null]",
-      "since": "2027-01-01T10:00:38.455Z"
+      "state": "[\"running\",null,null,459,null,null,null,\"code-reviewer\",null]",
+      "since": "2027-01-01T10:04:25.373Z"
     },
     {
       "repo": "volan",
