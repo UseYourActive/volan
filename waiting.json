@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:54:14.316Z",
+  "at": "2027-01-01T10:54:55.896Z",
   "limit": null,
   "tickets": [
     {
@@ -670,11 +670,11 @@
       "repo": "volan",
       "issue": 556,
       "title": "Reminders by e-mail and SMS",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
       "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T10:40:02.405Z"
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T10:54:55.896Z"
     },
     {
       "repo": "volan",
@@ -790,11 +790,11 @@
       "repo": "volan",
       "issue": 575,
       "title": "How far has the car driven? Readings and an estimate, in the service",
-      "kind": "not-ready",
-      "reason": "not ready: no `agent:ready` label",
+      "kind": "same-file",
+      "reason": "same file as PR #559: `services/garage/app/src/main/java/com/volan/garage/bm/cost/control/CostPartsBA.java`",
       "also": [],
-      "state": "[\"not-ready\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T10:54:14.316Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/cost/control/CostPartsBA.java\",559,null,null,null,null,null]",
+      "since": "2027-01-01T10:54:55.896Z"
     },
     {
       "repo": "volan",
@@ -915,6 +915,16 @@
       "also": [],
       "state": "[\"waits-for\",null,null,null,null,[580,586,584,78],null,null,null]",
       "since": "2027-01-01T10:54:14.316Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 588,
+      "title": "Volan tells people through a service of its own, made from the owner's Notification-Microservice",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
+      "also": [],
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T10:54:55.896Z"
     }
   ]
 }
