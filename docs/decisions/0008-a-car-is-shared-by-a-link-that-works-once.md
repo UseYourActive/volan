@@ -11,7 +11,7 @@ A car has one owner, and everybody else gets 404. In a family one person looks a
 What limits the choice, read in the code on 2027-01-01:
 
 - Garage knows a person only by the claim `sub`. The access token carries no name and no address, and only `invite.mjs` reads the list of invited people in Keycloak.
-- Every question about one car goes through `CarBF.get` or `CarBF.getForChange`, and both ask for the owner.
+- Every question about a car goes through `CarBF`, and each of its queries asks for the owner. Papers, fills, expenses, costs, attachments and imports ask `CarBF.get` or `CarBF.getForChange` first.
 
 ## What matters
 
@@ -55,7 +55,7 @@ The owner chooses one of two rights, "looks only" or "may add entries", and can 
 
 - **New ways in are closed at first.** An operation that says nothing about sharing MUST be for the owner only, with 404 for everybody else. So `CarBF.get` and `getForChange` stay for the owner, and sharing gets questions of its own beside them.
 - **403 or 404:** 403 is only for changing something that the person may read; it tells them nothing new. Everything that is not offered to them answers 404, as it does to a stranger. That is why the list of sharings answers 404: who else has the car is not their business.
-- An archived car stays readable for those who have it. Nobody adds or changes an entry until the owner brings it back.
+- An archived car stays readable for those who have it. Nobody adds, changes or deletes an entry until the owner brings it back.
 - Attachments stay with the owner for two reasons: nothing scans them for viruses, because only the person who uploaded a file gets it, and a photo can hold the position where it was taken.
 - Every operation with `{carId}` MUST have its row in one test, for a stranger, both rights and an ended sharing. The test MUST fail when the contract has an operation without a row ([#360](https://github.com/UseYourActive/volan/issues/360)).
 
@@ -73,7 +73,7 @@ Not at all for now: sharing, changing a right and ending write no event. When an
 
 ### How it ends
 
-The owner ends a sharing, or the person leaves the car. Every request that begins after that MUST get 404. So the right MUST be read from the database at each request, never from a token or a cache. Ending and every change of an entry lock the row of the car: an entry is saved before the end, or not at all.
+The owner ends a sharing, or the person leaves the car. Every request for the car that begins after that MUST get 404, and no list has the car any more. So the right MUST be read from the database at each request, never from a token or a cache. Ending and every change of an entry lock the row of the car: an entry is saved before the end, or not at all.
 
 Entries stay with the car and keep the name. The same person can be let in again with a new link; all their entries then show the newest name.
 
@@ -106,7 +106,7 @@ Nothing else is kept: no real name, no address, and not when somebody looked at 
 
 ## Rejected
 
-- **A list of all members to choose from.** Good, because it is the wish of idea #334, and nobody can forward it. Bad, because every member would see who else is invited, and a fault in garage would open the sign-in of everybody.
+- **A list of all members to choose from.** Good, because it is the wish of idea #334, and nobody can forward it. Bad, because every member would see who else is invited, and garage would hold rights of an administrator in Keycloak only to fill a list.
 - **Typing the mail address.** Good, because people know it from other apps, and it names exactly one person. Bad, because garage has to ask Keycloak and handle addresses, and the answer tells whether an address is invited.
 - **One account for the family, as today.** Good, because nothing has to be built. Bad, because nobody knows who made an entry, and ending it means taking the account from everybody.
 - **One right only, for reading and adding.** Good, because there is less to explain and to test. Bad, because somebody who should only know the dates could change the consumption.
@@ -115,7 +115,7 @@ Nothing else is kept: no real name, no address, and not when somebody looked at 
 ## Price
 
 - Whoever forwards the link lets another member in. The owner sees that the link was used, but not by which account, and can end it.
-- Who has the car reads everything in the table, also notes, the number of a policy, and the names of stations and workshops. Those can tell where the owner was on a day.
+- Who has the car reads all its papers, fills and expenses, also notes, the number of a policy, and the names of stations and workshops. Those can tell where the owner was on a day.
 - People who share one car see the typed names of each other at entries.
 - What somebody saw, copied or photographed cannot be taken back.
 - A person who deletes their own entry also deletes what the owner attached to it, and does not see that there was something.
