@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T07:29:19.482Z",
+  "at": "2027-01-01T07:30:49.012Z",
   "limit": null,
   "tickets": [
     {
@@ -106,11 +106,13 @@
       "repo": "volan",
       "issue": 81,
       "title": "The service wakes phones through Google",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,532,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T07:29:19.482Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #532",
+      "also": [
+        "PR #532 is being changed"
+      ],
+      "state": "[\"running\",null,null,532,null,null,null,\"security-reviewer\",null]",
+      "since": "2027-01-01T07:30:49.012Z"
     },
     {
       "repo": "volan",
@@ -208,21 +210,23 @@
       "repo": "volan",
       "issue": 287,
       "title": "Choose make and model from lists in the client",
-      "kind": "pr",
-      "reason": "PR #529 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,529,null,null,null,null,null]",
-      "since": "2027-01-01T07:17:50.976Z"
+      "state": "[\"next\",null,null,529,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T07:30:49.012Z"
     },
     {
       "repo": "volan",
       "issue": 295,
       "title": "Forms of their own for insurance and tax, with their parts",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,530,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T07:29:19.482Z"
+      "kind": "running",
+      "reason": "running: designer on PR #530",
+      "also": [
+        "PR #530 is being changed"
+      ],
+      "state": "[\"running\",null,null,530,null,null,null,\"designer\",null]",
+      "since": "2027-01-01T07:30:49.012Z"
     },
     {
       "repo": "volan",
@@ -478,11 +482,11 @@
       "repo": "volan",
       "issue": 359,
       "title": "The owner shares a car by a link that works once, and ends it, in the service",
-      "kind": "pr",
-      "reason": "PR #536 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,536,null,null,null,null,null]",
-      "since": "2027-01-01T07:17:50.976Z"
+      "state": "[\"next\",null,null,536,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T07:30:49.012Z"
     },
     {
       "repo": "volan",
