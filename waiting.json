@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T02:19:52.123Z",
+  "at": "2027-01-01T02:21:05.766Z",
   "limit": null,
   "tickets": [
     {
@@ -230,11 +230,11 @@
       "repo": "volan",
       "issue": 286,
       "title": "The service saves only makes and models of the list",
-      "kind": "pr",
-      "reason": "PR #487 waits for its checks",
+      "kind": "next",
+      "reason": "next: backend-developer starts to repair failed checks",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,487,null,null,null,null,null]",
-      "since": "2027-01-01T02:06:05.969Z"
+      "state": "[\"next\",null,null,487,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2027-01-01T02:21:05.766Z"
     },
     {
       "repo": "volan",
@@ -736,11 +736,11 @@
       "repo": "volan",
       "issue": 414,
       "title": "Buttons and checkboxes show the focus of the keyboard with a clear ring",
-      "kind": "pr",
-      "reason": "PR #490 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,490,null,null,null,null,null]",
-      "since": "2027-01-01T02:07:47.966Z"
+      "state": "[\"next\",null,null,490,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T02:21:05.766Z"
     },
     {
       "repo": "volan",
