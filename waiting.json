@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:02:31.212Z",
+  "at": "2027-01-01T10:03:34.193Z",
   "limit": null,
   "tickets": [
     {
@@ -26,11 +26,11 @@
       "repo": "volan",
       "issue": 72,
       "title": "Add, change and archive a car in the app",
-      "kind": "same-kind",
-      "reason": "no files named, and a frontend-developer is already at work",
+      "kind": "next",
+      "reason": "next: designer starts for its mockup",
       "also": [],
-      "state": "[\"same-kind\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2027-01-01T03:27:19.193Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"designer\",\"run\"]",
+      "since": "2027-01-01T10:03:34.193Z"
     },
     {
       "repo": "volan",
@@ -199,12 +199,12 @@
       "issue": 295,
       "title": "Forms of their own for insurance and tax, with their parts",
       "kind": "running",
-      "reason": "running: designer on PR #530",
+      "reason": "running: ui-tester on PR #530",
       "also": [
         "PR #530 is being changed"
       ],
-      "state": "[\"running\",null,null,530,null,null,null,\"designer\",null]",
-      "since": "2027-01-01T10:00:38.455Z"
+      "state": "[\"running\",null,null,530,null,null,null,\"ui-tester\",null]",
+      "since": "2027-01-01T10:03:34.193Z"
     },
     {
       "repo": "volan",
