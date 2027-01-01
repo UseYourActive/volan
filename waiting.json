@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:03:56.106Z",
+  "at": "2027-01-01T00:04:47.260Z",
   "limit": null,
   "tickets": [
     {
@@ -36,13 +36,11 @@
       "repo": "volan",
       "issue": 55,
       "title": "Attachments: keep a photo or PDF of a paper or bill",
-      "kind": "running",
-      "reason": "running: backend-developer",
-      "also": [
-        "PR #456 is being changed"
-      ],
-      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
-      "since": "2026-12-31T23:34:11.462Z"
+      "kind": "next",
+      "reason": "next: backend-developer starts to solve a merge conflict",
+      "also": [],
+      "state": "[\"next\",null,null,456,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2027-01-01T00:04:47.260Z"
     },
     {
       "repo": "volan",
@@ -260,11 +258,11 @@
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2027-01-01T00:03:56.106Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T00:04:47.260Z"
     },
     {
       "repo": "volan",
@@ -786,13 +784,11 @@
       "repo": "volan",
       "issue": 403,
       "title": "Signing out of the app ends its lasting session at Keycloak, also for a copied token",
-      "kind": "running",
-      "reason": "running: frontend-developer",
-      "also": [
-        "PR #455 is being changed"
-      ],
-      "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
-      "since": "2026-12-31T23:41:00.177Z"
+      "kind": "pr",
+      "reason": "PR #455 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,455,null,null,null,null,null]",
+      "since": "2027-01-01T00:04:47.260Z"
     },
     {
       "repo": "volan",
@@ -828,11 +824,13 @@
       "repo": "volan",
       "issue": 442,
       "title": "Trial: agents for the app look things up with the Android command line",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,450,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T00:03:56.106Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #450",
+      "also": [
+        "PR #450 is being changed"
+      ],
+      "state": "[\"running\",null,null,450,null,null,null,\"security-reviewer\",null]",
+      "since": "2027-01-01T00:04:47.260Z"
     },
     {
       "repo": "volan",
