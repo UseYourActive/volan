@@ -6,7 +6,7 @@
 
 ## Steps
 
-1. The member opens the car. Under "Papers" they see the current paper of each kind, what ends first on top, with the day it ends and how far away that is.
+1. The member opens the car, from "Your cars" or from [what ends next](see-what-ends-next.md). Under "Papers" they see the current paper of each kind, what ends first on top, with the day it ends and how far away that is.
 2. They choose "Renew the insurance". For a kind that has no paper yet it is "Add an insurance", for a tax "Add the next tax".
 3. The form is filled in: the same kind, beginning on the day after the old paper ends, and good for a year. They change what is different, and can add the price and a note.
 4. They choose "Add the paper".
@@ -31,4 +31,5 @@ PAP-001 and PAP-002 of `services/garage`; WEB-002, WEB-004, WEB-016, WEB-017, WE
 
 ## Not part of it
 
-- What ends next over all cars, and reminders before a paper ends
+- [What ends next over all cars](see-what-ends-next.md)
+- Reminders before a paper ends

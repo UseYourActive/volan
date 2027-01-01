@@ -20,7 +20,7 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | WEB-014 | A car MUST be archived only after a clear yes, and MUST be found among the archived cars and brought back from there | `cars` |
 | WEB-015 | A phone MUST be able to put the client on its home screen, where it opens without the bar of the browser | `frame`, `home-screen` |
 | WEB-016 | What was typed into a form for something new MUST be there again after the sign-in ran out, and only for the same person | `cars`, `draft` |
-| WEB-017 | "Today", "tomorrow" and the number of days to the end of a paper MUST count the days on the calendar of the person, also just before and after midnight | `papers`, `papers-section`, `day` |
+| WEB-017 | On the page of a car, "today", "tomorrow" and the number of days to the end of a paper MUST count the days on the calendar of the person, also just before and after midnight | `papers`, `papers-section`, `day` |
 | WEB-018 | A member MUST be able to add, renew, change and delete the papers of their car, and MUST be asked before one is deleted | `papers` |
 | WEB-019 | Papers that could not be read MUST NOT look like missing papers | `papers`, `papers-section` |
 | WEB-020 | A member MUST be able to note, change and delete the fills of their car with a phone and with the keyboard alone, and an amount MUST be understood with a comma and with a point | `fuel`, `new-fill-page`, `decimal` |
@@ -31,5 +31,8 @@ One sentence, one number, one thing. MUST has no exception; SHOULD needs a writt
 | WEB-025 | A month whose expenses are not all shown yet MUST say so and MUST NOT show a sum | `expenses-page` |
 | WEB-026 | Somebody MUST stay signed in when the access token ends, as long as the sign-in still knows them | `renewal`, `sign-in` |
 | WEB-027 | The pages, the language, the name of the person and signing out MUST be reachable from every page for somebody who is signed in, at the left of a wide window and at the bottom of a phone, and the end of every page MUST be free of the menu | `menu` |
+| WEB-028 | The first page after signing in MUST show the papers of all cars, what ends soonest first, and MUST say in a word, not by colour alone, what has ended and what ends within 30 days | `deadlines`, `deadlines-page`, `frame` |
+| WEB-029 | A car MUST be named with the kinds of which it has no paper, and somebody without cars MUST read what to do first | `deadlines`, `deadlines-page` |
+| WEB-030 | The days left on the page of what ends next MUST be those of the service, and MUST be asked for again when the page is looked at on a new day | `deadlines-page` |
 
 Before you add one, ask: can I imagine the test? If not, the sentence is not finished.

@@ -146,7 +146,7 @@ flowchart LR
   Update -- both changed them --> Join{Can be joined} -- yes --> PR
   Join -- no --> Ticket[Ticket for a builder]
   PR -- red --> Ticket
-  Lesson[New lesson, or a better shared file] --> Keeper{Blueprint keeper}
+  Lesson[New lesson, a better shared file, or a new tool, check or playbook] --> Keeper{Blueprint keeper}
   Keeper -- helps others --> Back[Pull request in the blueprint] -- reviewed, green --> Release
   Keeper -- only ours --> Stays[Stays here]
 ```
@@ -191,4 +191,20 @@ Every run leaves a record on the branch `agent-runs`: role, repository, ticket, 
 
 ## Changing the agents
 
-Roles are in `agents/roles/`, one file each; tools they may use are named there and defined in `agents/mcp.json`. A change here affects every repository at once, so it goes through a pull request like any other, with the tests in `tools/`.
+Roles are in `agents/roles/`, one file each; tools they may use are named there and defined in `agents/mcp.json`. The extra tools, all free:
+
+| Tool | What for | Roles |
+| --- | --- | --- |
+| `angular` | The rules and documents of the Angular version in `web/` | Frontend developer |
+| `context7` | Documents of every other library; its free plan has 1,000 calls a month | Builders, architect, debugger, writers of documents and tests, domain specialist, improver |
+| `devtools` | Why a page is slow or keeps memory | UI tester |
+| `likec4` | The model of the architecture | Architect, writers of documents |
+| `playwright` | Uses the pages in a browser | UI tester, designer |
+| `quarkus` (a trial) | Searches the documents of our Quarkus version, gives rules for its extensions, starts a service and reads its log | Backend developer |
+| `sonarqube` | What SonarQube found; only when the project has a token for it | Backend and frontend developer, debugger |
+
+`devtools` sends no usage statistics and no addresses of pages to Google. A new tool also goes into both lists of `.github/workflows/agent.yml`; a test compares them.
+
+`quarkus` is tried until the day in [open question Q5](open-questions.md). `"trials": { "quarkus": false }` in `settings.json` takes it away at the next run. Its program is fetched before the model starts and must have the SHA-256 in `agents/mcp.json`; its search also fetches an image of 316 MB while the model already works, so it answers about half a minute later. When something of this fails, the run goes on without it. Only its tools that search, start, stop and read are allowed; those made to write into a project are refused. One exception stays: `quarkus_start` writes an `AGENTS.md` into a folder that has none, and the role deletes it again. The server learns our version from the property `quarkus.platform.version` in `commons/parent/pom.xml`. Under another name it would list no rules for our extensions and search the documents of its own default version without a warning; a test holds the name.
+
+A change here affects every repository at once, so it goes through a pull request like any other, with the tests in `tools/`.

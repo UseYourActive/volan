@@ -1,6 +1,18 @@
 // The rules for database scripts that people forget. Scripts live in db-migration/common (runs everywhere) and
-// db-migration/<environment> (data for one environment).
-import { changedOrRemoved, files, read } from './lib.mjs';
+// db-migration/<environment> (data for one environment); db-migration/callbacks holds no scripts, but what Flyway runs on
+// each connection. Scripts that are new since base are also read by squawk, which knows what blocks a table in use.
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { docker, reasonOf } from './actionlint.mjs';
+import { added, changedOrRemoved, files, read } from './lib.mjs';
+
+// Version 2.77.0. Which rules are on stands in squawk.toml.
+const SQUAWK = 'ghcr.io/sbdchd/squawk@sha256:e309ddcd78a866a98fedcc959b61ea5b48ec35f60a5fd48c0dc20f17e4cb3061';
+const SETTINGS = join(dirname(fileURLToPath(import.meta.url)), 'squawk.toml');
+
+const SCRIPT = /^db-migration\/(?!callbacks\/)[^/]+\/[^/]+\.sql$/;
+// Flyway also runs what lies deeper
+const AT_ANY_DEPTH = /^db-migration\/(?!callbacks\/).+\.sql$/;
 
 const NAME = /^V(\d+)\.(\d+)__[a-z0-9_]+\.sql$/;
 const NEEDS_GUARD = /\b(CREATE\s+TABLE|CREATE\s+(?:UNIQUE\s+)?INDEX(?:\s+CONCURRENTLY)?|ADD\s+COLUMN|DROP\s+(?:TABLE|COLUMN|INDEX|VIEW))\b(?!\s+(?:CONCURRENTLY\s+)?IF\s+(?:NOT\s+)?EXISTS)/gi;
@@ -9,11 +21,34 @@ const NOT_NULL = /\bADD\s+COLUMN\b[^,;]*\bNOT\s+NULL\b[^,;]*/gi;
 const withoutComments = (sql) => sql.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, '')).replace(/--[^\n]*/g, '');
 const lineAt = (text, index) => text.slice(0, index).split('\n').length;
 
+// "squawk-ignore <rule> -- <reason>" is how squawk itself reads it. Its other words switch off more than one place.
+const EXCEPTION = /squawk-(?:ignore|disable)/i;
+const WITH_REASON = /^\s*-- squawk-ignore [a-z-]+(?:, ?[a-z-]+)* -- \S.{9,}$/;
+
+/**
+ * What squawk finds in the scripts.
+ * @param {string} root
+ * @param {string[]} scripts paths below root
+ * @param {typeof docker} start starts docker
+ * @throws when squawk did not run to its end, so that this is never a pass
+ */
+export function squawk(root, scripts, start = docker) {
+  // As the owner of the files, who can read them wherever they are
+  const user = process.getuid ? ['--user', `${process.getuid()}:${process.getgid()}`] : [];
+  const run = start(['run', '--rm', '--network', 'none', ...user, '-v', `${resolve(root, 'db-migration')}:/repo/db-migration:ro`,
+    '-v', `${SETTINGS}:/squawk.toml:ro`, '-w', '/repo', SQUAWK, '--config', '/squawk.toml', '--reporter', 'json', ...scripts]);
+  let found = null;
+  try { found = JSON.parse(run.stdout); } catch { /* said below */ }
+  if (run.error || !Array.isArray(found) || run.status !== (found.length ? 1 : 0)) throw new Error(`squawk: ${reasonOf(run)}`);
+  // It counts lines from 0
+  return found.map((f) => ({ file: f.file, line: f.line + 1, text: `${f.rule_name}: ${f.message}${f.help ? `; ${f.help}` : ''}` }));
+}
+
 /** Also looked at in every part, when the repository holds the whole project. */
 export const IN_PARTS = true;
 
-export function check(root, { base } = {}) {
-  const all = files(root, /^db-migration\/[^/]+\/[^/]+\.sql$/);
+export function check(root, { base, start } = {}) {
+  const all = files(root, SCRIPT);
   if (!all.length) return { skipped: 'no db-migration folder with scripts' };
   const problems = [];
   const versions = new Map();
@@ -34,13 +69,20 @@ export function check(root, { base } = {}) {
     const code = withoutComments(text);
     for (const m of code.matchAll(NEEDS_GUARD)) say(`${m[0].replace(/\s+/g, ' ').toUpperCase()} needs IF [NOT] EXISTS, so that it can run twice`, lineAt(code, m.index));
     for (const m of code.matchAll(NOT_NULL)) {
-      if (!/\bDEFAULT\b|\bGENERATED\b/i.test(m[0])) say('a new NOT NULL column without DEFAULT fails on a table with rows: add it, fill it, then SET NOT NULL', lineAt(code, m.index));
+      if (!/\bDEFAULT\b|\bGENERATED\b/i.test(m[0])) say('a new NOT NULL column without DEFAULT fails on a table with rows: add it, fill it, then add CHECK (... IS NOT NULL) NOT VALID and validate it', lineAt(code, m.index));
     }
   }
   if (base) {
-    for (const file of changedOrRemoved(root, base).filter((f) => /^db-migration\/.+\.sql$/.test(f))) {
+    for (const file of changedOrRemoved(root, base).filter((f) => AT_ANY_DEPTH.test(f))) {
       problems.push({ file, text: 'is already merged: add a new script instead of changing this one' });
     }
+    const fresh = added(root, base, AT_ANY_DEPTH).filter((f) => read(root, f) !== null);
+    for (const file of fresh) {
+      (read(root, file) ?? '').split('\n').forEach((text, i) => {
+        if (EXCEPTION.test(text) && !WITH_REASON.test(text)) problems.push({ file, line: i + 1, text: 'an exception is written "-- squawk-ignore <rule> -- <reason>", in the line above the statement' });
+      });
+    }
+    if (fresh.length) problems.push(...squawk(root, fresh, start));
   }
   return { problems, looked: all.length };
 }

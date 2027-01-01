@@ -16,13 +16,13 @@ describe('Menu', () => {
   };
 
   it.each([
-    ['en', 'Main menu', 'Your cars', 'Account', 'Sign out'],
-    ['bg', 'Главно меню', 'Вашите коли', 'Профил', 'Изход'],
-  ])('%s: shows the pages that exist, and names everything', (language, menu, cars, account, leave) => {
+    ['en', 'Main menu', 'What ends next', 'Your cars', 'Account', 'Sign out'],
+    ['bg', 'Главно меню', 'Срокове', 'Вашите коли', 'Профил', 'Изход'],
+  ])('%s: shows the pages that exist, and names everything', (language, menu, next, cars, account, leave) => {
     const page = show(language);
     const nav = page.querySelector('nav');
     expect(nav?.getAttribute('aria-label')).toBe(menu);
-    expect([...(nav?.querySelectorAll('a') ?? [])].map((a) => a.textContent.trim())).toEqual([cars]);
+    expect([...(nav?.querySelectorAll('a') ?? [])].map((a) => a.textContent.trim())).toEqual([next, cars]);
     expect([...page.querySelectorAll('button')].map((b) => b.textContent.trim())).toEqual([account, leave]);
   });
 

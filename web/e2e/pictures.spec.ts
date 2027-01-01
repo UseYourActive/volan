@@ -1,5 +1,6 @@
 import { expect, type Page, type TestInfo } from '@playwright/test';
 import { measure, test } from './design';
+import { answerWith, DEADLINES, PAPERS } from './deadlines';
 import { chooseLanguage, expectTheLook, openAccount, signIn } from './pages';
 
 /** The pictures a person or the designer looks at: npm run pictures, then test-results/pictures */
@@ -55,6 +56,40 @@ test('pictures of the cars', async ({ page, devtools }, info) => {
   await take('cars');
   await page.emulateMedia({ colorScheme: 'dark' });
   await take('cars-dark');
+});
+
+test('pictures of what ends next', async ({ page, devtools, allowed }, info) => {
+  allowed.push(/Failed to load resource/); // the refused list
+  const take = camera(page, devtools, info);
+  await signIn(page, 'Anna', '');
+  await expect(page.getByText('20 papers')).toBeVisible();
+  await take('next-many', true);
+  for (const [state, papers] of Object.entries(PAPERS)) {
+    await answerWith(page, papers);
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Your cars' })).toBeVisible();
+    await take(`next-${state}`, true);
+  }
+  await answerWith(page, PAPERS.ended);
+  await page.reload();
+  await expect(page.getByText('4 papers')).toBeVisible();
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await take('next-ended-dark', true);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await chooseLanguage(page, 'Български');
+  await take('next-ended-bg', true);
+  await chooseLanguage(page, 'English');
+  await answerWith(page, [], []);
+  await page.reload();
+  await expect(page.getByRole('link', { name: 'Add a car' })).toBeVisible();
+  await take('next-no-cars');
+  await page.unroute(DEADLINES);
+  await page.route(DEADLINES, (route) =>
+    route.fulfill({ status: 503, contentType: 'application/problem+json', body: '{"code":"SYSTEM_UNAVAILABLE"}' }),
+  );
+  await page.reload();
+  await expect(page.getByRole('alert')).toBeVisible();
+  await take('next-failed');
 });
 
 test('pictures of the menu and of a list without cars', async ({ page, devtools }, info) => {
