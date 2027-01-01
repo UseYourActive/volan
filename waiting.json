@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:41:12.864Z",
+  "at": "2027-01-01T00:42:23.505Z",
   "limit": null,
   "tickets": [
     {
@@ -261,12 +261,12 @@
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
       "kind": "running",
-      "reason": "running: security-reviewer on PR #461",
+      "reason": "running: code-reviewer on PR #461",
       "also": [
         "PR #461 is being changed"
       ],
-      "state": "[\"running\",null,null,461,null,null,null,\"security-reviewer\",null]",
-      "since": "2027-01-01T00:38:00.900Z"
+      "state": "[\"running\",null,null,461,null,null,null,\"code-reviewer\",null]",
+      "since": "2027-01-01T00:42:23.505Z"
     },
     {
       "repo": "volan",
@@ -472,13 +472,11 @@
       "repo": "volan",
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #449",
-      "also": [
-        "PR #449 is being changed"
-      ],
-      "state": "[\"running\",null,null,449,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T00:26:41.658Z"
+      "kind": "pr",
+      "reason": "PR #449 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,449,null,null,null,null,null]",
+      "since": "2027-01-01T00:42:23.505Z"
     },
     {
       "repo": "volan",
@@ -554,11 +552,11 @@
       "repo": "volan",
       "issue": 350,
       "title": "The service knows the parking zones of Sofia and Varna and the text of the message",
-      "kind": "resting",
-      "reason": "plan limit or a stop: rests until about 00:41 UTC",
+      "kind": "next",
+      "reason": "next: backend-developer starts to repair failed checks",
       "also": [],
-      "state": "[\"resting\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T00:11:35.400Z"
+      "state": "[\"next\",null,null,453,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2027-01-01T00:42:23.505Z"
     },
     {
       "repo": "volan",
@@ -786,11 +784,13 @@
       "repo": "volan",
       "issue": 403,
       "title": "Signing out of the app ends its lasting session at Keycloak, also for a copied token",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,455,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T00:41:12.864Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #455",
+      "also": [
+        "PR #455 is being changed"
+      ],
+      "state": "[\"running\",null,null,455,null,null,null,\"security-reviewer\",null]",
+      "since": "2027-01-01T00:42:23.505Z"
     },
     {
       "repo": "volan",
@@ -816,35 +816,33 @@
       "repo": "volan",
       "issue": 441,
       "title": "Trial: the backend developer works with the Quarkus agent server",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,457,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T00:41:12.864Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #457",
+      "also": [
+        "PR #457 is being changed"
+      ],
+      "state": "[\"running\",null,null,457,null,null,null,\"security-reviewer\",null]",
+      "since": "2027-01-01T00:42:23.505Z"
     },
     {
       "repo": "volan",
       "issue": 442,
       "title": "Trial: agents for the app look things up with the Android command line",
-      "kind": "running",
-      "reason": "running: platform-engineer on PR #450",
-      "also": [
-        "PR #450 is being changed"
-      ],
-      "state": "[\"running\",null,null,450,null,null,null,\"platform-engineer\",null]",
-      "since": "2027-01-01T00:38:48.685Z"
+      "kind": "pr",
+      "reason": "PR #450 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,450,null,null,null,null,null]",
+      "since": "2027-01-01T00:42:23.505Z"
     },
     {
       "repo": "volan",
       "issue": 444,
       "title": "The speed of our pages is measured in every pull request of the client",
-      "kind": "running",
-      "reason": "running: platform-engineer on PR #459",
-      "also": [
-        "PR #459 is being changed"
-      ],
-      "state": "[\"running\",null,null,459,null,null,null,\"platform-engineer\",null]",
-      "since": "2027-01-01T00:36:41.597Z"
+      "kind": "next",
+      "reason": "next: platform-engineer starts to repair failed checks",
+      "also": [],
+      "state": "[\"next\",null,null,459,null,null,null,\"platform-engineer\",\"run\"]",
+      "since": "2027-01-01T00:42:23.505Z"
     },
     {
       "repo": "volan",
@@ -878,13 +876,23 @@
     },
     {
       "repo": "volan",
-      "issue": 464,
-      "title": "A slipped digit in the kilometres is asked about before it is saved, and the entry that blocks later fills is named",
-      "kind": "running",
-      "reason": "running: ticket-writer",
+      "issue": 465,
+      "title": "A later run of the builder also corrects the text of an open pull request",
+      "kind": "idea",
+      "reason": "idea: waits for its turn, one idea at a time",
       "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2027-01-01T00:38:48.685Z"
+      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-01T00:42:23.505Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 466,
+      "title": "A slipped digit in the kilometres of a new fill is asked about, and the entry that blocks it is named",
+      "kind": "same-file",
+      "reason": "same file as PR #449: `web/src/app/core/texts/en.ts`",
+      "also": [],
+      "state": "[\"same-file\",null,\"web/src/app/core/texts/en.ts\",449,null,null,null,null,null]",
+      "since": "2027-01-01T00:42:23.505Z"
     }
   ]
 }
