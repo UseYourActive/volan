@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:19:21.905Z",
+  "at": "2027-01-01T00:21:18.526Z",
   "limit": null,
   "tickets": [
     {
@@ -36,13 +36,11 @@
       "repo": "volan",
       "issue": 55,
       "title": "Attachments: keep a photo or PDF of a paper or bill",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #456",
-      "also": [
-        "PR #456 is being changed"
-      ],
-      "state": "[\"running\",null,null,456,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T00:05:30.920Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [],
+      "state": "[\"next\",null,null,456,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T00:21:18.526Z"
     },
     {
       "repo": "volan",
@@ -797,12 +795,12 @@
       "issue": 412,
       "title": "Page: what ends next, over all cars",
       "kind": "running",
-      "reason": "running: designer on PR #427",
+      "reason": "running: ui-tester on PR #427",
       "also": [
         "PR #427 is being changed"
       ],
-      "state": "[\"running\",null,null,427,null,null,null,\"designer\",null]",
-      "since": "2027-01-01T00:18:36.764Z"
+      "state": "[\"running\",null,null,427,null,null,null,\"ui-tester\",null]",
+      "since": "2027-01-01T00:21:18.526Z"
     },
     {
       "repo": "volan",
@@ -842,11 +840,11 @@
       "repo": "volan",
       "issue": 443,
       "title": "A database script that could block the running service is refused",
-      "kind": "pr",
-      "reason": "PR #451 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,451,null,null,null,null,null]",
-      "since": "2027-01-01T00:18:36.764Z"
+      "state": "[\"next\",null,null,451,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T00:21:18.526Z"
     },
     {
       "repo": "volan",
