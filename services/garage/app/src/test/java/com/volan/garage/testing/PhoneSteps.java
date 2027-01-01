@@ -9,6 +9,7 @@ import java.util.Map;
 public final class PhoneSteps {
 
   public static final String PHONES = "/garage/v1/phones";
+  public static final String PHONE_MESSAGES = "/garage/v1/phone-messages";
 
   private PhoneSteps() {}
 
@@ -17,6 +18,13 @@ public final class PhoneSteps {
     return who.contentType(ContentType.JSON)
         .body(Map.of("address", address))
         .put(PHONES + "/" + phoneId)
+        .then();
+  }
+
+  public static ValidatableResponse choose(final RequestSpecification who, final boolean wanted) {
+    return who.contentType(ContentType.JSON)
+        .body(Map.of("wanted", wanted))
+        .put(PHONE_MESSAGES)
         .then();
   }
 

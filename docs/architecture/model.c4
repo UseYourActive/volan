@@ -36,7 +36,7 @@ model {
     }
     garage = service 'Garage' {
       technology 'Java, Quarkus'
-      description 'Keeps the cars of members, their fills, papers and expenses, with whom a car is shared, and which phones they use; makes reminders before a paper ends and has phones woken for them'
+      description 'Keeps the cars of members, their fills, papers and expenses, with whom a car is shared, which phones they use and whether these are woken; makes reminders before a paper ends and has phones woken for them'
       metadata { repository 'volan-garage' }
     }
     garageDb = store 'Garage database' { technology 'PostgreSQL' }

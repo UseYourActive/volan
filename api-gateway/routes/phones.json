@@ -1,4 +1,5 @@
 [
   { "name": "phone", "service": "garage", "methods": ["PUT", "DELETE"], "path": "/garage/v1/phones/{phoneId}" },
-  { "name": "alert-settings", "service": "garage", "methods": ["GET"], "path": "/garage/v1/alert-settings" }
+  { "name": "alert-settings", "service": "garage", "methods": ["GET"], "path": "/garage/v1/alert-settings" },
+  { "name": "phone-messages", "service": "garage", "methods": ["GET", "PUT"], "path": "/garage/v1/phone-messages" }
 ]

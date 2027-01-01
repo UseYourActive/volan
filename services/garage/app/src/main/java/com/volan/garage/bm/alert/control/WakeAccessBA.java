@@ -58,6 +58,10 @@ public class WakeAccessBA {
     db.deleteFrom(T_WAKE).where(T_WAKE.WAKE_ID.eq(wakeId)).execute();
   }
 
+  public void deleteOf(final String ownerId) {
+    db.deleteFrom(T_WAKE).where(T_WAKE.OWNER_ID.eq(ownerId)).execute();
+  }
+
   /**
    * @return how many were deleted
    */

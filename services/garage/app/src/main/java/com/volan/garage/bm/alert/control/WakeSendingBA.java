@@ -31,6 +31,7 @@ public class WakeSendingBA {
   private final FirebaseSettingsBA settings;
   private final WakeChangesBA changes;
   private final WakeAccessBA access;
+  private final PhoneMessagesAccessBA choices;
   private final PhoneBF phones;
   private final GoogleMessagesESI google;
   private final Clock clock;
@@ -43,6 +44,7 @@ public class WakeSendingBA {
       final FirebaseSettingsBA settings,
       final WakeChangesBA changes,
       final WakeAccessBA access,
+      final PhoneMessagesAccessBA choices,
       final PhoneBF phones,
       final GoogleMessagesESI google,
       final Clock clock,
@@ -50,6 +52,7 @@ public class WakeSendingBA {
     this.settings = settings;
     this.changes = changes;
     this.access = access;
+    this.choices = choices;
     this.phones = phones;
     this.google = google;
     this.clock = clock;
@@ -92,6 +95,11 @@ public class WakeSendingBA {
    * @return false when the others have to wait for the next turn
    */
   private boolean send(final WakeBE wake) {
+    // A reminder that was being made while its owner switched off can note a phone after that
+    if (!choices.wantedBy(wake.ownerId())) {
+      changes.drop(wake);
+      return true;
+    }
     final Optional<PhoneBE> phone = phones.find(wake.phoneId(), wake.ownerId());
     if (phone.isEmpty()) {
       changes.drop(wake);

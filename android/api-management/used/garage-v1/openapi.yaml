@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: Garage
   version: 1.0.0
-  description: The cars of a person with a picture of each, their fills, papers, expenses, the photos and PDFs of them, and what they cost, taking over many fills at once, what ends next over all cars, the reminders of it, the phones that hear about them, sharing a car with another member by a code that works once, the makes and models a car can have, what the law says about a new paper, and how parking is paid by message. Every operation needs the role member and shows only what belongs to the caller, also when a car is shared with them; the makes, models, insurers and parking zones are the same for everybody.
+  description: The cars of a person with a picture of each, their fills, papers, expenses, the photos and PDFs of them, and what they cost, taking over many fills at once, what ends next over all cars, the reminders of it, the phones that hear about them and whether they do, sharing a car with another member by a code that works once, the makes and models a car can have, what the law says about a new paper, and how parking is paid by message. Every operation needs the role member and shows only what belongs to the caller, also when a car is shared with them; the makes, models, insurers and parking zones are the same for everybody.
 tags:
   - name: Cars
   - name: CarPhotos
@@ -19,6 +19,7 @@ tags:
   - name: Parking
   - name: Phones
   - name: AlertSettings
+  - name: PhoneMessages
   - name: Shares
   - name: Makes
 security:
@@ -1106,6 +1107,47 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/AlertSettings' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /garage/v1/phone-messages:
+    get:
+      tags: [PhoneMessages]
+      operationId: getPhoneMessages
+      summary: Whether the caller wants to be told about reminders on their phones
+      description: >-
+        It is for all phones of the caller, and true for whoever never chose. An app that shows reminders by itself has
+        to ask here first.
+      responses:
+        '200':
+          description: The choice
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PhoneMessages' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    put:
+      tags: [PhoneMessages]
+      operationId: setPhoneMessages
+      summary: Switch the messages on all phones of the caller on or off
+      description: >-
+        It is safe to repeat, and works also where messages through Google are not set up. After switching off no phone
+        is woken for a reminder, and what waited to be sent is dropped; only a message that is being sent at that moment
+        can still arrive. Reminders are still made and listed. After switching on, the next reminder wakes the phones
+        again; those made meanwhile do not.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PhoneMessages' }
+      responses:
+        '200':
+          description: The choice as it is now
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PhoneMessages' }
+        '400': { $ref: '#/components/responses/Problem' }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
@@ -2246,6 +2288,11 @@ components:
       properties:
         googleSetUp: { type: boolean, description: false when messages through Google are not set up here }
         firebase: { $ref: '#/components/schemas/FirebaseSettings' }
+    PhoneMessages:
+      type: object
+      required: [wanted]
+      properties:
+        wanted: { type: boolean, description: true when the phones of the person are told about reminders }
     FirebaseSettings:
       type: object
       description: The public values with which an app starts Firebase. Absent when Google is not set up

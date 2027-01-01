@@ -30,7 +30,8 @@ public class Database {
   public void clean() {
     db.execute(
         "TRUNCATE t_outbox, t_inbox, t_car, t_import, t_fill, t_paper, t_paper_payment, t_expense,"
-            + " t_attachment, t_car_photo, t_phone, t_reminder, t_wake, t_car_share");
+            + " t_attachment, t_car_photo, t_phone, t_reminder, t_wake, t_car_share,"
+            + " t_phone_messages");
   }
 
   public int count(final String table) {

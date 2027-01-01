@@ -5,17 +5,20 @@ import static com.volan.garage.testing.CarSteps.member;
 import static com.volan.garage.testing.GoogleStandIn.refusal;
 import static com.volan.garage.testing.PaperSteps.addPaper;
 import static com.volan.garage.testing.PaperSteps.paper;
+import static com.volan.garage.testing.PhoneSteps.choose;
 import static com.volan.garage.testing.PhoneSteps.forget;
 import static com.volan.garage.testing.PhoneSteps.register;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.awaitility.Awaitility.await;
+import static org.hamcrest.Matchers.hasSize;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.tomakehurst.wiremock.http.Fault;
 import com.volan.commons.test.TestIdentity;
+import com.volan.garage.bm.alert.entity.WakeBE;
 import com.volan.garage.bm.phone.boundary.PhoneBF;
 import com.volan.garage.bm.reminder.control.ReminderRunBA;
 import com.volan.garage.integration.google.boundary.GoogleMessagesESI;
@@ -64,6 +67,7 @@ class WakeSendingBATest {
   @Inject WakeSendingBA sending;
   @Inject WakeChangesBA changes;
   @Inject WakeAccessBA access;
+  @Inject PhoneMessagesAccessBA choices;
   @Inject FirebaseSettingsBA settings;
   @Inject PhoneBF phones;
   @Inject GoogleMessagesESI google;
@@ -99,6 +103,17 @@ class WakeSendingBATest {
             "click-0002",
             paper("INSPECTION", end.minusYears(1).toString(), end.toString()))
         .statusCode(201);
+  }
+
+  private String anotherPaperThatEndsSoon() {
+    return addPaper(
+            member("anna"),
+            addedCar("anna", "click-0003"),
+            "click-0004",
+            paper("INSPECTION", end.minusYears(1).toString(), end.toString()))
+        .statusCode(201)
+        .extract()
+        .path("paperId");
   }
 
   private void annaHasPhoneAndTablet() {
@@ -183,6 +198,94 @@ class WakeSendingBATest {
 
     assertThat(GoogleStandIn.messages()).isEmpty();
     assertThat(database.count("t_wake")).isZero();
+  }
+
+  @Test
+  void whoeverSwitchedOffGetsTheReminderInTheListAndNoMessage() {
+    annaHasPhoneAndTablet();
+    choose(member("anna"), false).statusCode(200);
+    paperThatEndsSoon("anna");
+
+    reminders.run();
+    assertThat(database.count("t_wake")).isZero();
+    sending.sendWaiting();
+
+    final List<Map<String, Object>> made = database.reminders();
+    assertThat(made).hasSize(1);
+    member("anna").get("/garage/v1/reminders").then().statusCode(200).body("reminders", hasSize(1));
+    assertThat(database.events(made.getFirst().get("car_id").toString())).contains("ReminderDue");
+    assertThat(GoogleStandIn.messages()).isEmpty();
+    assertThat(database.phones()).hasSize(2);
+  }
+
+  @Test
+  void aMessageThatWaitsForItsNextTryIsNotSentAfterSwitchingOff() {
+    annaHasAPhone();
+    paperThatEndsSoon("anna");
+    reminders.run();
+    GoogleStandIn.answerFirst(1, refusal(503, "UNAVAILABLE", ""));
+    sending.sendWaiting();
+    assertThat(GoogleStandIn.messages()).hasSize(1);
+    assertThat(database.count("t_wake")).isEqualTo(1);
+
+    choose(member("anna"), false).statusCode(200);
+    assertThat(database.count("t_wake")).isZero();
+    // Also not after switching on again
+    choose(member("anna"), true).statusCode(200);
+    later(Duration.ofHours(2));
+    sending.sendWaiting();
+
+    assertThat(GoogleStandIn.messages()).hasSize(1);
+  }
+
+  @Test
+  void whatIsNotedWhileSomebodySwitchesOffIsDroppedAndTheOthersAreTold() {
+    annaHasAPhone();
+    register(member("ben"), TABLET, "address-of-ben").statusCode(204);
+    choose(member("anna"), false).statusCode(200);
+    // As a reminder does that read the choice before and is saved after it
+    access.insert(new WakeBE(UUID.randomUUID(), PHONE, "anna", 0), now.minusSeconds(1));
+    access.insert(new WakeBE(UUID.randomUUID(), TABLET, "ben", 0), now);
+
+    sending.sendWaiting();
+
+    assertThat(addresses()).containsExactly("address-of-ben");
+    assertThat(database.count("t_wake")).isZero();
+  }
+
+  @Test
+  void afterSwitchingOnOnlyTheNextReminderWakesThePhones() {
+    annaHasAPhone();
+    choose(member("anna"), false).statusCode(200);
+    paperThatEndsSoon("anna");
+    reminders.run();
+    choose(member("anna"), true).statusCode(200);
+
+    reminders.run();
+    sending.sendWaiting();
+    assertThat(database.reminders()).hasSize(1);
+    assertThat(GoogleStandIn.messages()).isEmpty();
+
+    final String next = anotherPaperThatEndsSoon();
+    reminders.run();
+    sending.sendWaiting();
+    assertThat(database.steps(next)).hasSize(1);
+    assertThat(addresses()).containsExactly("address-of-the-phone");
+  }
+
+  @Test
+  void theChoiceOfOnePersonChangesNothingForAnother() {
+    annaHasAPhone();
+    register(member("ben"), TABLET, "address-of-ben").statusCode(204);
+    paperThatEndsSoon("anna");
+    paperThatEndsSoon("ben");
+    reminders.run();
+    assertThat(database.count("t_wake")).isEqualTo(2);
+
+    choose(member("anna"), false).statusCode(200);
+    sending.sendWaiting();
+
+    assertThat(addresses()).containsExactly("address-of-ben");
   }
 
   @Test
@@ -450,7 +553,8 @@ class WakeSendingBATest {
     reminders.run();
     try (Measurements measured = new Measurements()) {
       final WakeSendingBA copy =
-          new WakeSendingBA(settings, changes, access, phones, google, clock, measured.meter());
+          new WakeSendingBA(
+              settings, changes, access, choices, phones, google, clock, measured.meter());
       GoogleStandIn.answer(refusal(503, "UNAVAILABLE", ""));
       copy.sendWaiting();
       later(Duration.ofMinutes(61));
