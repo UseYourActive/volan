@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T02:15:33.613Z",
+  "at": "2027-01-01T02:16:17.721Z",
   "limit": null,
   "tickets": [
     {
@@ -435,10 +435,10 @@
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
       "kind": "pr",
-      "reason": "PR #449 is approved and waits to be merged; 4 tickets wait for its files",
+      "reason": "PR #449 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,449,null,null,null,null,null]",
-      "since": "2027-01-01T02:15:33.613Z"
+      "state": "[\"pr\",\"checks\",null,449,null,null,null,null,null]",
+      "since": "2027-01-01T02:16:17.721Z"
     },
     {
       "repo": "volan",
