@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:17:28.284Z",
+  "at": "2027-01-01T00:18:36.764Z",
   "limit": null,
   "tickets": [
     {
@@ -260,11 +260,11 @@
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
-      "kind": "next",
-      "reason": "next: backend-developer starts to continue",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2027-01-01T00:17:28.284Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T00:18:36.764Z"
     },
     {
       "repo": "volan",
@@ -784,21 +784,25 @@
       "repo": "volan",
       "issue": 403,
       "title": "Signing out of the app ends its lasting session at Keycloak, also for a copied token",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,455,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T00:17:28.284Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #455",
+      "also": [
+        "PR #455 is being changed"
+      ],
+      "state": "[\"running\",null,null,455,null,null,null,\"security-reviewer\",null]",
+      "since": "2027-01-01T00:18:36.764Z"
     },
     {
       "repo": "volan",
       "issue": 412,
       "title": "Page: what ends next, over all cars",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,427,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T00:17:28.284Z"
+      "kind": "running",
+      "reason": "running: designer on PR #427",
+      "also": [
+        "PR #427 is being changed"
+      ],
+      "state": "[\"running\",null,null,427,null,null,null,\"designer\",null]",
+      "since": "2027-01-01T00:18:36.764Z"
     },
     {
       "repo": "volan",
@@ -814,13 +818,11 @@
       "repo": "volan",
       "issue": 441,
       "title": "Trial: the backend developer works with the Quarkus agent server",
-      "kind": "running",
-      "reason": "running: platform-engineer on PR #457",
-      "also": [
-        "PR #457 is being changed"
-      ],
-      "state": "[\"running\",null,null,457,null,null,null,\"platform-engineer\",null]",
-      "since": "2027-01-01T00:11:35.400Z"
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
+      "also": [],
+      "state": "[\"next\",null,null,457,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T00:18:36.764Z"
     },
     {
       "repo": "volan",
@@ -838,13 +840,11 @@
       "repo": "volan",
       "issue": 443,
       "title": "A database script that could block the running service is refused",
-      "kind": "running",
-      "reason": "running: platform-engineer on PR #451",
-      "also": [
-        "PR #451 is being changed"
-      ],
-      "state": "[\"running\",null,null,451,null,null,null,\"platform-engineer\",null]",
-      "since": "2027-01-01T00:12:27.586Z"
+      "kind": "pr",
+      "reason": "PR #451 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,451,null,null,null,null,null]",
+      "since": "2027-01-01T00:18:36.764Z"
     },
     {
       "repo": "volan",
