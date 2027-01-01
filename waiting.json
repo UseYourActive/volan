@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T05:15:43.480Z",
+  "at": "2027-01-01T05:17:25.351Z",
   "limit": null,
   "tickets": [
     {
@@ -712,11 +712,11 @@
       "repo": "volan",
       "issue": 479,
       "title": "Improvements of the blueprint to look at (0.14.0)",
-      "kind": "pr",
-      "reason": "PR #518 waits for its checks",
+      "kind": "next",
+      "reason": "next: examiner starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,518,null,null,null,null,null]",
-      "since": "2027-01-01T05:15:43.480Z"
+      "state": "[\"next\",null,null,518,null,null,null,\"examiner\",\"run\"]",
+      "since": "2027-01-01T05:17:25.351Z"
     },
     {
       "repo": "volan",
