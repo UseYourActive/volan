@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:45:51.611Z",
+  "at": "2027-01-01T00:47:17.024Z",
   "limit": null,
   "tickets": [
     {
@@ -26,11 +26,11 @@
       "repo": "volan",
       "issue": 53,
       "title": "Page: what the car costs",
-      "kind": "same-file",
-      "reason": "same file as PR #427: `web/src/app/app.routes.ts`",
+      "kind": "next",
+      "reason": "next: designer starts for its mockup",
       "also": [],
-      "state": "[\"same-file\",null,\"web/src/app/app.routes.ts\",427,null,null,null,null,null]",
-      "since": "2026-12-31T22:16:05.234Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"designer\",\"run\"]",
+      "since": "2027-01-01T00:47:17.024Z"
     },
     {
       "repo": "volan",
@@ -250,11 +250,11 @@
       "repo": "volan",
       "issue": 212,
       "title": "The icon of the web client shows a car, not a cup",
-      "kind": "same-file",
-      "reason": "same file as PR #427: `web/e2e/frame.spec.ts`",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"same-file\",null,\"web/e2e/frame.spec.ts\",427,null,null,null,null,null]",
-      "since": "2026-12-31T22:16:05.234Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2027-01-01T00:47:17.024Z"
     },
     {
       "repo": "volan",
@@ -271,10 +271,10 @@
       "issue": 286,
       "title": "The service saves only makes and models of the list",
       "kind": "same-file",
-      "reason": "same file as PR #427: `web/localdeployment/stand-ins/garage.mjs`",
+      "reason": "same file as ticket #53: `web/localdeployment/stand-ins/garage.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",427,null,null,null,null,null]",
-      "since": "2026-12-31T22:16:05.234Z"
+      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",null,53,null,null,null,null]",
+      "since": "2027-01-01T00:47:17.024Z"
     },
     {
       "repo": "volan",
@@ -301,10 +301,10 @@
       "issue": 294,
       "title": "Forms of their own for vignette and inspection",
       "kind": "same-file",
-      "reason": "same file as PR #427: `web/localdeployment/stand-ins/garage.mjs`",
+      "reason": "same file as ticket #53: `web/localdeployment/stand-ins/garage.mjs`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",427,null,null,null,null,null]",
-      "since": "2026-12-31T22:16:05.234Z"
+      "state": "[\"same-file\",null,\"web/localdeployment/stand-ins/garage.mjs\",null,53,null,null,null,null]",
+      "since": "2027-01-01T00:47:17.024Z"
     },
     {
       "repo": "volan",
@@ -774,11 +774,11 @@
       "repo": "volan",
       "issue": 402,
       "title": "After a reload, one press of \"back\" leads to the page before",
-      "kind": "same-file",
-      "reason": "same file as PR #427: `web/e2e/pages.ts`",
+      "kind": "next",
+      "reason": "next: frontend-developer starts to start",
       "also": [],
-      "state": "[\"same-file\",null,\"web/e2e/pages.ts\",427,null,null,null,null,null]",
-      "since": "2026-12-31T22:32:51.129Z"
+      "state": "[\"next\",null,null,null,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2027-01-01T00:47:17.024Z"
     },
     {
       "repo": "volan",
@@ -794,35 +794,23 @@
     },
     {
       "repo": "volan",
-      "issue": 412,
-      "title": "Page: what ends next, over all cars",
-      "kind": "pr",
-      "reason": "PR #427 waits for its checks",
-      "also": [],
-      "state": "[\"pr\",\"checks\",null,427,null,null,null,null,null]",
-      "since": "2027-01-01T00:35:30.524Z"
-    },
-    {
-      "repo": "volan",
       "issue": 414,
       "title": "Buttons and checkboxes show the focus of the keyboard with a clear ring",
       "kind": "same-file",
-      "reason": "same file as PR #427: `web/e2e/pages.ts`",
+      "reason": "same file as ticket #53: `web/src/styles.scss`",
       "also": [],
-      "state": "[\"same-file\",null,\"web/e2e/pages.ts\",427,null,null,null,null,null]",
-      "since": "2026-12-31T23:39:30.074Z"
+      "state": "[\"same-file\",null,\"web/src/styles.scss\",null,53,null,null,null,null]",
+      "since": "2027-01-01T00:47:17.024Z"
     },
     {
       "repo": "volan",
       "issue": 441,
       "title": "Trial: the backend developer works with the Quarkus agent server",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #457",
-      "also": [
-        "PR #457 is being changed"
-      ],
-      "state": "[\"running\",null,null,457,null,null,null,\"security-reviewer\",null]",
-      "since": "2027-01-01T00:42:23.505Z"
+      "kind": "pr",
+      "reason": "PR #457 is approved and waits to be merged; 1 ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,457,null,null,null,null,null]",
+      "since": "2027-01-01T00:47:17.024Z"
     },
     {
       "repo": "volan",
@@ -878,16 +866,6 @@
     },
     {
       "repo": "volan",
-      "issue": 465,
-      "title": "A later run of the builder also corrects the text of an open pull request",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2027-01-01T00:44:34.489Z"
-    },
-    {
-      "repo": "volan",
       "issue": 466,
       "title": "A slipped digit in the kilometres of a new fill is asked about, and the entry that blocks it is named",
       "kind": "same-file",
@@ -900,11 +878,11 @@
       "repo": "volan",
       "issue": 468,
       "title": "The page of features describes the app of version 0.2.0",
-      "kind": "idea",
-      "reason": "idea: waits for its turn, one idea at a time",
+      "kind": "running",
+      "reason": "running: ticket-writer",
       "also": [],
-      "state": "[\"idea\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-01T00:44:34.489Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
+      "since": "2027-01-01T00:47:17.024Z"
     },
     {
       "repo": "volan",
