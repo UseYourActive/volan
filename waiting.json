@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T05:10:14.841Z",
+  "at": "2027-01-01T05:11:00.470Z",
   "limit": null,
   "tickets": [
     {
@@ -750,13 +750,11 @@
       "repo": "volan",
       "issue": 507,
       "title": "A pull request with an old copy of a contract is refused",
-      "kind": "running",
-      "reason": "running: security-reviewer on PR #516",
-      "also": [
-        "PR #516 is being changed"
-      ],
-      "state": "[\"running\",null,null,516,null,null,null,\"security-reviewer\",null]",
-      "since": "2027-01-01T05:09:13.630Z"
+      "kind": "pr",
+      "reason": "PR #516 is approved and waits to be merged; no ticket waits for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,516,null,null,null,null,null]",
+      "since": "2027-01-01T05:11:00.470Z"
     },
     {
       "repo": "volan",
