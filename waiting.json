@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T07:36:01.193Z",
+  "at": "2027-01-01T07:36:44.592Z",
   "limit": null,
   "tickets": [
     {
@@ -106,13 +106,11 @@
       "repo": "volan",
       "issue": 81,
       "title": "The service wakes phones through Google",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #532",
-      "also": [
-        "PR #532 is being changed"
-      ],
-      "state": "[\"running\",null,null,532,null,null,null,\"code-reviewer\",null]",
-      "since": "2027-01-01T07:35:02.208Z"
+      "kind": "pr",
+      "reason": "PR #532 is approved and waits to be merged; 3 tickets wait for its files",
+      "also": [],
+      "state": "[\"pr\",\"approved\",null,532,null,null,null,null,null]",
+      "since": "2027-01-01T07:36:44.592Z"
     },
     {
       "repo": "volan",
@@ -244,11 +242,13 @@
       "repo": "volan",
       "issue": 302,
       "title": "One picture of each car in the service, for its owner only",
-      "kind": "next",
-      "reason": "next: code-reviewer starts for a review",
-      "also": [],
-      "state": "[\"next\",null,null,531,null,null,null,\"code-reviewer\",\"run\"]",
-      "since": "2027-01-01T07:36:01.193Z"
+      "kind": "running",
+      "reason": "running: security-reviewer on PR #531",
+      "also": [
+        "PR #531 is being changed"
+      ],
+      "state": "[\"running\",null,null,531,null,null,null,\"security-reviewer\",null]",
+      "since": "2027-01-01T07:36:44.592Z"
     },
     {
       "repo": "volan",
