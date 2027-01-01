@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:04:25.373Z",
+  "at": "2027-01-01T10:05:06.069Z",
   "limit": null,
   "tickets": [
     {
@@ -66,11 +66,11 @@
       "repo": "volan",
       "issue": 76,
       "title": "What a car costs, in the app",
-      "kind": "next",
-      "reason": "next: designer starts for its mockup",
+      "kind": "running",
+      "reason": "running: designer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"designer\",\"run\"]",
-      "since": "2027-01-01T10:04:25.373Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"designer\",null]",
+      "since": "2027-01-01T10:05:06.069Z"
     },
     {
       "repo": "volan",
