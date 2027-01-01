@@ -14,7 +14,7 @@ npm test             # components
 npm run browser      # once: gets the browser of the tests
 npm run e2e          # the real image in a real browser, desktop and phone
 npm run pictures     # a picture of every page, in test-results/pictures, and what the design detector measured there
-npm run speed        # how quick the pages are on a phone, against the limits in tools/speed/limits.mjs: about three minutes, needs the browser and Docker
+npm run speed        # how quick the pages are on a phone, against the limits in tools/speed/limits.mjs: about four minutes, needs the browser and Docker
 npm run icons        # after a change of public/icon.svg: the pictures for the home screen
 ```
 
