@@ -339,6 +339,22 @@ class CarFormTest {
     }
 
     @Test
+    fun whatWasTypedStaysWhenTheProcessEndsBeforeThePersonIsKnown() {
+        person = null
+        openForm()
+        type("Name", "Family car")
+        val kept = KeptGarage(RuntimeEnvironment.getApplication())
+        // A new process without a connection: the sign-in has not said yet who it is
+        compose.runOnUiThread { garage = service.garage(kept) }
+        sees(KEPT)
+        sees("Family car")
+        person = "anna"
+        compose.waitForIdle()
+        sees(KEPT)
+        sees("Family car")
+    }
+
+    @Test
     fun goingBackAsksOnlyWhenSomethingWouldBeLost() {
         openForm()
         back()
