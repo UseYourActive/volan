@@ -78,6 +78,9 @@ class SignIn(
     private var refreshing: Deferred<Tokens>? = null
 
     val step = shown.asStateFlow()
+
+    /** The number of whoever is signed in; null when nobody is, and until the sign-in said it once. */
+    val person get() = kept.person
     val toOpen = Channel<Intent>(Channel.UNLIMITED)
 
     /** Shows at once what is known without a call, and then asks the sign-in. */
@@ -308,6 +311,7 @@ class SignIn(
     private fun accept(tokens: Tokens) {
         tokens.refresh?.let { kept.refreshToken = it }
         tokens.name?.let { kept.name = it }
+        tokens.person?.let { kept.person = it }
         fresh = Fresh(tokens, now() + tokens.lasts - SPARE)
     }
 

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The parts of every form (shared/). The same words as in the web client, where it has them -->
+<resources>
+    <string name="form_optional">%1$s (optional)</string>
+    <string name="form_more">More</string>
+    <string name="form_no_connection">There is no connection. You can fill in the form, but it can only be saved when the connection is back.</string>
+    <string name="form_kept">We kept what you typed. Check it and save.</string>
+    <string name="form_discard_title">Discard what you typed?</string>
+    <string name="form_discard_text">It is not saved, and you cannot get it back.</string>
+    <string name="form_discard">Discard what you typed</string>
+    <string name="form_discard_no">Keep it</string>
+    <string name="list_loading">The list is loading.</string>
+    <string name="list_nothing">Nothing in the list fits.</string>
+    <string name="list_not_chosen">Choose from the list, or leave the field empty.</string>
+    <string name="list_old">This is not in the list. It may stay as it is.</string>
+    <string name="list_failed">The list could not be loaded. The rest can be filled in and saved.</string>
+    <string name="list_failed_typed">The list could not be loaded, so nothing can be chosen now. Leave the field empty, or try again.</string>
+</resources>

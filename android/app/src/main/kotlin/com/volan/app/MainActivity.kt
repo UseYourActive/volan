@@ -9,6 +9,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import com.volan.app.garage.GaragePages
+import com.volan.app.shared.Place
 import com.volan.app.signin.SignInPages
 import com.volan.app.theme.AppTheme
 
@@ -24,7 +25,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             val step by signIn.step.collectAsState()
             LaunchedEffect(signIn) { for (page in signIn.toOpen) browser.launch(page) }
-            AppTheme { SignInPages(step, signIn) { GaragePages(it, app.garage, app.days, signIn::signOut) } }
+            // Above the way into Volan: what somebody typed is still there when they have to sign in again
+            val place = Place.remembered()
+            AppTheme { SignInPages(step, signIn) { GaragePages(it, app.garage, app.days, signIn::signOut, place, signIn.person) } }
         }
     }
 }

@@ -38,6 +38,7 @@ import com.volan.app.shared.Problem
 import com.volan.app.shared.SecondButton
 import com.volan.app.shared.Sides
 import com.volan.app.shared.SmallButton
+import com.volan.app.shared.Told
 import com.volan.app.shared.YearAhead
 import com.volan.app.shared.count
 import com.volan.app.shared.date
@@ -65,6 +66,8 @@ internal class HomeActions(
     /** Once more after it failed, or by itself on scrolling. */
     val moreCars: (again: Boolean) -> Unit = {},
     val open: (carId: String) -> Unit = {},
+    val add: () -> Unit = {},
+    val archived: () -> Unit = {},
 )
 
 /**
@@ -72,6 +75,7 @@ internal class HomeActions(
  *
  * @param home null as long as nobody knows what the phone kept
  * @param allPapers whether the person asked for those that end later, too
+ * @param added the name of the car that was just added
  */
 @Composable
 internal fun HomePage(
@@ -81,6 +85,7 @@ internal fun HomePage(
     allPapers: Boolean,
     actions: HomeActions,
     state: LazyListState = rememberLazyListState(),
+    added: String? = null,
 ) {
     val signingOut = step.doing == Doing.SIGNING_OUT
     val failed = home?.papers?.problem != null || home?.cars?.problem != null
@@ -93,6 +98,7 @@ internal fun HomePage(
         state = if (signingOut || first) rememberLazyListState() else state,
         rows = true,
     ) {
+        if (added != null && !signingOut) spaced { Told(stringResource(R.string.car_added, added)) }
         when {
             signingOut -> item { Loading(stringResource(R.string.signout_running)) }
             home == null || first -> item { Loading(stringResource(R.string.home_loading)) }
@@ -136,7 +142,8 @@ private fun LazyListScope.lists(
     }
     if (cars.all?.isEmpty() == true && papers.all.isNullOrEmpty()) {
         if (!both) notReadAgain(cars.problem, cars.readAt, actions.again)
-        item { Empty(stringResource(R.string.home_no_cars)) }
+        item { Empty(stringResource(R.string.home_no_cars), action = stringResource(R.string.cars_add), onAction = actions.add) }
+        item { SmallButton(stringResource(R.string.cars_archived), actions.archived, Modifier.padding(top = Sizes.Space1)) }
         return
     }
     if (!both) notReadAgain(papers.problem, papers.readAt, actions.again)
@@ -150,6 +157,13 @@ private fun LazyListScope.lists(
             Modifier.padding(top = Sizes.Space3, bottom = Sizes.Space2).semantics { heading() },
             style = MaterialTheme.typography.titleLarge,
         )
+    }
+    // Above the list: it grows on scrolling, and a button below it would run away
+    spaced {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(Sizes.Space1)) {
+            SecondButton(stringResource(R.string.cars_add), actions.add)
+            SmallButton(stringResource(R.string.cars_archived), actions.archived)
+        }
     }
     notReadAgain(problem, cars.readAt, actions.again)
     cars.all?.let { carsOf(it, home, actions) }
@@ -258,7 +272,8 @@ private fun PaperRow(
     }
 }
 
-private fun LazyListScope.carsOf(
+/** Also for the archived ones. */
+internal fun LazyListScope.carsOf(
     cars: List<Car>,
     home: Home,
     actions: HomeActions,

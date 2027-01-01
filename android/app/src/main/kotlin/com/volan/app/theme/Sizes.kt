@@ -13,6 +13,9 @@ object Sizes {
     val Edge = Space3
     val Round = 4.dp
 
+    /** The border of an open list. */
+    val Line = 1.dp
+
     /** The stripe at the start of a row that stands out, and the dots of the year ahead. */
     val Mark = 3.dp
     val Dot = 10.dp

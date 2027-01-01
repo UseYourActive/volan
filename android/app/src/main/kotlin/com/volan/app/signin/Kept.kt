@@ -42,7 +42,7 @@ class Kept(
     private val key: () -> SecretKey = ::keyOfThePhone,
 ) {
     private val server get() = context.getSharedPreferences("server", Context.MODE_PRIVATE)
-    private val person get() = context.getSharedPreferences("person", Context.MODE_PRIVATE)
+    private val about get() = context.getSharedPreferences("person", Context.MODE_PRIVATE)
 
     var address: String?
         get() = server.getString("address", null)
@@ -61,18 +61,23 @@ class Kept(
     var refreshToken: String?
         get() =
             try {
-                person.getString("token", null)?.let(::open)
+                about.getString("token", null)?.let(::open)
             } catch (_: GeneralSecurityException) {
                 null
             } catch (_: IllegalArgumentException) {
                 null
             }
-        set(value) = person.edit(commit = true) { putString("token", value?.let(::lock)) }
+        set(value) = about.edit(commit = true) { putString("token", value?.let(::lock)) }
 
     /** Shown at a start without a connection, when the sign-in cannot say it. */
     var name: String?
-        get() = person.getString("name", null)
-        set(value) = person.edit(commit = true) { putString("name", value) }
+        get() = about.getString("name", null)
+        set(value) = about.edit(commit = true) { putString("name", value) }
+
+    /** The number of the person at the sign-in: it says whether what somebody typed belongs to whoever is signed in now. */
+    var person: String?
+        get() = about.getString("person", null)
+        set(value) = about.edit(commit = true) { putString("person", value) }
 
     /**
      * Removes the files, not only what is in them. The token goes last: when Android ends the app in between, the person is still

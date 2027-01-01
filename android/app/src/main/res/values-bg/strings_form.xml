@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The parts of every form (shared/). The same words as in the web client, where it has them -->
+<resources>
+    <string name="form_optional">%1$s (по желание)</string>
+    <string name="form_more">Още</string>
+    <string name="form_no_connection">Няма връзка. Можете да попълните формата, но ще може да се запази едва когато връзката се възстанови.</string>
+    <string name="form_kept">Запазихме въведеното. Проверете го и го запишете.</string>
+    <string name="form_discard_title">Да бъде ли изтрито въведеното?</string>
+    <string name="form_discard_text">То не е запазено и не може да се върне.</string>
+    <string name="form_discard">Изтрий въведеното</string>
+    <string name="form_discard_no">Остави го</string>
+    <string name="list_loading">Списъкът се зарежда.</string>
+    <string name="list_nothing">Нищо в списъка не съвпада.</string>
+    <string name="list_not_chosen">Изберете от списъка или оставете полето празно.</string>
+    <string name="list_old">Това го няма в списъка. Може да остане така.</string>
+    <string name="list_failed">Списъкът не можа да се зареди. Останалото може да се попълни и запази.</string>
+    <string name="list_failed_typed">Списъкът не можа да се зареди и сега не може да се избере. Оставете полето празно или опитайте отново.</string>
+</resources>

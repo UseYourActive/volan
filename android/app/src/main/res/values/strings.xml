@@ -47,8 +47,8 @@
     <string name="problem_share_not_found">This car is no longer shared this way.</string>
     <string name="problem_too_many_shares">This car is already shared 10 times, counting links that nobody has used yet. End one to share it again.</string>
     <string name="problem_make_not_found">This make is not in the list.</string>
-    <string name="problem_make_not_in_list">This make is not in the list. Write one from the list, or leave make and model empty.</string>
-    <string name="problem_model_not_of_make">This model is not in the list of its make. Write one from the list, or leave the model empty.</string>
+    <string name="problem_make_not_in_list">This make is not in the list. Choose one from the list, or leave make and model empty.</string>
+    <string name="problem_model_not_of_make">This model is not in the list of its make. Choose one from the list, or leave the model empty.</string>
 
     <string name="today">Today</string>
     <string name="ends_today">Ends today, on %1$s</string>
@@ -81,7 +81,7 @@
     <string name="home_title">What ends next</string>
     <string name="home_loading">Loading your cars</string>
     <string name="home_nothing_kept">Your cars could not be read, and nothing is kept on this phone yet.</string>
-    <string name="home_no_cars">There is no car in your list. Add one in the browser.</string>
+    <string name="home_no_cars">There is no car in your list. Add one.</string>
     <string name="home_no_papers">Nothing ends and no payment is due. Add papers in the browser, and you see here what ends next.</string>
     <string name="paper_of_car">%1$s, %2$s</string>
     <string name="paper_ended_on">Ended, on %1$s</string>
@@ -127,8 +127,7 @@
     <string name="fuel_lpg">LPG</string>
     <string name="fuel_cng">CNG</string>
     <string name="fuel_electric">Electric</string>
-    <string name="car_only_name">Only the name is known so far.</string>
-    <string name="car_archived">Archived on %1$s</string>
+    <string name="car_only_name">Only the name is known so far. Choose \"Change the car\" to add the rest.</string>
 
     <!-- Signing in (signin/) -->
     <!-- What the app proposes as address. Only the test build has one (src/debug) -->
