@@ -35,7 +35,7 @@ class PaperDeadlinesBATest {
     return new CarBE(
         UUID.randomUUID(),
         "anna",
-        new CarDetailsDO(name, null, null, null, null, null),
+        new CarDetailsDO(name, null, null, null, null, null, null, null),
         NOON,
         null);
   }
