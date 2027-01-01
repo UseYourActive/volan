@@ -37,6 +37,9 @@ class PlayedVolan : ExternalResource() {
     /** What was sent to the token address, the oldest first. */
     val asked: List<Map<String, String>> get() = given
 
+    /** What was sent to the address that takes a refresh token back, the oldest first. */
+    val revoked = CopyOnWriteArrayList<Map<String, String>>()
+
     @Volatile
     var config: () -> MockResponse = { json("""{"signIn":{"authority":"$address/login","clientId":"web"}}""") }
 
@@ -46,15 +49,35 @@ class PlayedVolan : ExternalResource() {
     @Volatile
     var token: (Map<String, String>) -> MockResponse = { tokens() }
 
+    @Volatile
+    var revoke: () -> MockResponse = { MockResponse(200) }
+
     override fun before() {
         server.dispatcher =
             object : Dispatcher() {
                 override fun dispatch(request: RecordedRequest) =
                     when (request.url.encodedPath) {
-                        "/app/config.json" -> config()
-                        "/login/.well-known/openid-configuration" -> json(metadata())
-                        "/login/token" -> token(formOf(request).also(given::add))
-                        else -> MockResponse(404)
+                        "/app/config.json" -> {
+                            config()
+                        }
+
+                        "/login/.well-known/openid-configuration" -> {
+                            json(metadata())
+                        }
+
+                        "/login/token" -> {
+                            token(formOf(request).also(given::add))
+                        }
+
+                        "/login/revoke" -> {
+                            check(request.method == "POST" && request.url.query == null) { "The token belongs into the body of a POST" }
+                            revoked += formOf(request)
+                            revoke()
+                        }
+
+                        else -> {
+                            MockResponse(404)
+                        }
                     }
             }
         server.start()
@@ -64,7 +87,10 @@ class PlayedVolan : ExternalResource() {
 
     fun switchOff() = server.close()
 
-    fun signIn(now: () -> Duration = { Duration.ZERO }) = SignIn(kept, Servers { true }, Provider(context), now).apply { start() }
+    fun signIn(
+        provider: Provider = Provider(context),
+        now: () -> Duration = { Duration.ZERO },
+    ) = SignIn(kept, Servers { true }, provider, now).apply { start() }
 
     fun json(
         body: String,
@@ -76,11 +102,14 @@ class PlayedVolan : ExternalResource() {
         .body(body)
         .build()
 
-    fun addresses(signOut: Boolean = true) =
-        """{"issuer":"$address/login","authorization_endpoint":"$address/login/authorize","token_endpoint":"$address/login/token",""" +
-            (if (signOut) """"end_session_endpoint":"$address/login/sign-out",""" else "") +
-            """"jwks_uri":"$address/login/keys","response_types_supported":["code"],"subject_types_supported":["public"],""" +
-            """"id_token_signing_alg_values_supported":["RS256"]}"""
+    fun addresses(
+        signOut: Boolean = true,
+        revoke: Boolean = true,
+    ) = """{"issuer":"$address/login","authorization_endpoint":"$address/login/authorize","token_endpoint":"$address/login/token",""" +
+        (if (signOut) """"end_session_endpoint":"$address/login/sign-out",""" else "") +
+        (if (revoke) """"revocation_endpoint":"$address/login/revoke",""" else "") +
+        """"jwks_uri":"$address/login/keys","response_types_supported":["code"],"subject_types_supported":["public"],""" +
+        """"id_token_signing_alg_values_supported":["RS256"]}"""
 
     fun tokens(
         number: Int = given.size,

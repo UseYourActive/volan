@@ -18,6 +18,7 @@ import java.net.HttpURLConnection.HTTP_OK
 import java.time.Duration
 
 private const val HTTP_SERVER_FAULT = 500
+private const val REVOCATION = "revocation_endpoint"
 
 /** Why an address cannot be used. The page has a sentence for each. */
 enum class AddressFault { EMPTY, NO_ADDRESS, NOT_SAFE, NO_VOLAN }
@@ -26,9 +27,15 @@ class WrongAddress(
     val fault: AddressFault,
 ) : Exception(fault.name)
 
-/** Where the sign-in of a Volan is. [provider] leads straight to one way to sign in, as in the web client. */
+/**
+ * Where the sign-in of a Volan is.
+ *
+ * @param revocation takes a refresh token back; null when the sign-in cannot. The library has no field for it
+ * @param provider leads straight to one way to sign in, as in the web client
+ */
 class SignInPlace(
     val addresses: AuthorizationServiceConfiguration,
+    val revocation: HttpUrl?,
     val provider: String?,
 )
 
@@ -70,7 +77,8 @@ class Servers(
                 val signIn = read("$address/app/config.json").getJSONObject("signIn")
                 val authority = signIn.getString("authority").removeSuffix("/")
                 val metadata = signIn.optJSONObject("metadata") ?: read("$authority/.well-known/openid-configuration")
-                SignInPlace(addressesIn(metadata), signIn.optString("provider").ifEmpty { null })
+                val revocation = if (metadata.has(REVOCATION)) addressIn(metadata.getString(REVOCATION)) else null
+                SignInPlace(addressesIn(metadata), revocation, signIn.optString("provider").ifEmpty { null })
             } catch (_: InterruptedIOException) {
                 throw ApiProblem(OwnCode.NO_ANSWER_IN_TIME, againHelps = true)
             } catch (_: IOException) {

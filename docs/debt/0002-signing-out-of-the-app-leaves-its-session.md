@@ -1,5 +1,5 @@
 ---
-status: open
+status: paid
 date: 2026-12-31
 ---
 # Signing out of the app leaves its session at Keycloak
@@ -43,3 +43,5 @@ The app gives its refresh token back at the `revocation_endpoint` of the sign-in
 ## Paid when
 
 A test of the app shows that signing out gives the token back, and a refresh with it is refused.
+
+**Paid on 2026-12-31:** `SignInTest.signingOutGivesTheNewestRefreshTokenBackBeforeTheBrowserOpens` shows the first, `gitops/tools/sign-in/try.mjs` the second with the real Keycloak. What stays: without a connection nothing can be given back, and the app says so.
