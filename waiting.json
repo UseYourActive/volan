@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T00:15:29.045Z",
+  "at": "2027-01-01T00:17:28.284Z",
   "limit": null,
   "tickets": [
     {
@@ -260,13 +260,11 @@
       "repo": "volan",
       "issue": 233,
       "title": "Property tests: rule, libraries and licence check say the same",
-      "kind": "running",
-      "reason": "running: ticket-writer",
-      "also": [
-        "blocked: waits for the ticket writer to correct it"
-      ],
-      "state": "[\"running\",null,null,null,null,null,null,\"ticket-writer\",null]",
-      "since": "2027-01-01T00:15:29.045Z"
+      "kind": "next",
+      "reason": "next: backend-developer starts to continue",
+      "also": [],
+      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2027-01-01T00:17:28.284Z"
     },
     {
       "repo": "volan",
@@ -786,21 +784,21 @@
       "repo": "volan",
       "issue": 403,
       "title": "Signing out of the app ends its lasting session at Keycloak, also for a copied token",
-      "kind": "pr",
-      "reason": "PR #455 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,455,null,null,null,null,null]",
-      "since": "2027-01-01T00:04:47.260Z"
+      "state": "[\"next\",null,null,455,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T00:17:28.284Z"
     },
     {
       "repo": "volan",
       "issue": 412,
       "title": "Page: what ends next, over all cars",
-      "kind": "pr",
-      "reason": "PR #427 waits for its checks",
+      "kind": "next",
+      "reason": "next: code-reviewer starts for a review",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,427,null,null,null,null,null]",
-      "since": "2027-01-01T00:03:56.106Z"
+      "state": "[\"next\",null,null,427,null,null,null,\"code-reviewer\",\"run\"]",
+      "since": "2027-01-01T00:17:28.284Z"
     },
     {
       "repo": "volan",
@@ -828,11 +826,13 @@
       "repo": "volan",
       "issue": 442,
       "title": "Trial: agents for the app look things up with the Android command line",
-      "kind": "next",
-      "reason": "next: platform-engineer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,450,null,null,null,\"platform-engineer\",\"run\"]",
-      "since": "2027-01-01T00:15:29.045Z"
+      "kind": "running",
+      "reason": "running: platform-engineer on PR #450",
+      "also": [
+        "PR #450 is being changed"
+      ],
+      "state": "[\"running\",null,null,450,null,null,null,\"platform-engineer\",null]",
+      "since": "2027-01-01T00:17:28.284Z"
     },
     {
       "repo": "volan",
