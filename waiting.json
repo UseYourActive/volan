@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T02:04:21.514Z",
+  "at": "2027-01-01T02:06:05.969Z",
   "limit": null,
   "tickets": [
     {
@@ -238,13 +238,11 @@
       "repo": "volan",
       "issue": 286,
       "title": "The service saves only makes and models of the list",
-      "kind": "running",
-      "reason": "running: backend-developer on PR #487",
-      "also": [
-        "PR #487 is being changed"
-      ],
-      "state": "[\"running\",null,null,487,null,null,null,\"backend-developer\",null]",
-      "since": "2027-01-01T01:56:42.428Z"
+      "kind": "pr",
+      "reason": "PR #487 waits for its checks",
+      "also": [],
+      "state": "[\"pr\",\"checks\",null,487,null,null,null,null,null]",
+      "since": "2027-01-01T02:06:05.969Z"
     },
     {
       "repo": "volan",
@@ -758,7 +756,9 @@
       "title": "Buttons and checkboxes show the focus of the keyboard with a clear ring",
       "kind": "running",
       "reason": "running: frontend-developer",
-      "also": [],
+      "also": [
+        "PR #490 is being changed"
+      ],
       "state": "[\"running\",null,null,null,null,null,null,\"frontend-developer\",null]",
       "since": "2027-01-01T01:50:15.354Z"
     },
