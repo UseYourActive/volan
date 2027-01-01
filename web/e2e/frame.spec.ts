@@ -25,7 +25,8 @@ test('whoever signs in at the start page lands on what ends next, with the keybo
   await expect(page.getByText('20 papers')).toBeVisible();
   expect(new URL(page.url()).pathname).toBe('/app/');
   const menu = page.getByRole('navigation').getByRole('link');
-  await expect(menu).toHaveText(['What ends next', 'Your cars']);
+  // Behind the first name stands the number of her open reminders
+  await expect(menu).toHaveText([/^\s*What ends next\s*\d+\s*\d+ reminders\s*$/, 'Your cars']);
   await expect(menu.first()).toHaveAttribute('aria-current', 'page');
   await looksRight(page);
 

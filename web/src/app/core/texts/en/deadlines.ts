@@ -62,4 +62,23 @@ export const texts = {
       },
     },
   },
+  reminders: {
+    title: 'Reminders',
+    loading: 'Loading the reminders',
+    failed: 'The reminders could not be read, so there may be some that you do not see here.',
+    /** Beside the menu, for a screen reader. */
+    open: (count: number) => (count === 1 ? '1 reminder' : `${count} reminders`),
+    shown: (shown: number, all: number) => `${shown} of ${all} reminders`,
+    more: 'Show more reminders',
+    /** The name of a button with the reminder it belongs to. */
+    button: (does: string, reminder: string) => `${does}: ${reminder}`,
+    seen: 'Seen',
+    isSeen: (reminder: string) => `Marked as seen: ${reminder}`,
+    isPaid: (reminder: string) => `Marked as paid: ${reminder}`,
+  },
+};
+
+/** What a person reads for a code of the contract. */
+export const codes = {
+  REMINDER_NOT_FOUND: 'This reminder does not exist any more.',
 };

@@ -1,5 +1,8 @@
+<app-reminders-section (paid)="deadlines.reload()" />
 <h1>{{ t().deadlines.title }}</h1>
-@if (deadlines.hasValue()) {
+@if (waiting()) {
+  <app-loading [text]="t().deadlines.loading" />
+} @else if (deadlines.hasValue()) {
   @if (!hasCars()) {
     <p class="sentence">{{ t().deadlines.noCars }}</p>
     <a matButton="filled" routerLink="/cars/new">{{ t().cars.create }}</a>

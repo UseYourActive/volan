@@ -4,10 +4,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.awaitility.Awaitility.await;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.volan.commons.web.RequestId;
+import io.opentelemetry.api.metrics.Meter;
 import io.quarkus.narayana.jta.QuarkusTransaction;
 import io.quarkus.test.common.WithTestResource;
 import io.quarkus.test.junit.QuarkusTest;
+import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
 import java.time.Duration;
 import java.util.List;
@@ -19,6 +22,7 @@ import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.jooq.DSLContext;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import software.amazon.awssdk.services.sns.SnsClient;
 import software.amazon.awssdk.services.sqs.SqsClient;
 import software.amazon.awssdk.services.sqs.model.QueueAttributeName;
 
@@ -34,6 +38,10 @@ class MessagingTest {
   @Inject DSLContext db;
   @Inject DeadLetters deadLetters;
   @Inject SqsClient sqs;
+  @Inject SnsClient sns;
+  @Inject ObjectMapper json;
+  @Inject EventsConfig config;
+  @Inject Instance<Meter> meter;
 
   @ConfigProperty(name = "test.queue-url")
   String queueUrl;
@@ -71,6 +79,7 @@ class MessagingTest {
     assertThat(handled).extracting(EventEnvelope::type).containsExactly("CarAdded", "CarArchived");
     assertThat(handled).extracting(EventEnvelope::requestId).containsOnly("complaint-4711");
     assertThat(waiting()).isZero();
+    assertThat(withoutANumber()).isZero();
   }
 
   @Test
@@ -106,6 +115,25 @@ class MessagingTest {
             });
 
     assertThat(waiting()).isEqualTo(1);
+  }
+
+  @Test
+  void anEventHasItsNumberOnlyWhenTheTopicAcceptedIt() {
+    // GIVEN a topic that is not there
+    append("CarAdded");
+    final EventsConfig elsewhere =
+        TestEventsConfig.with(
+            EventsConfig.Way.AWS, config.topicArn().orElseThrow().replace("events", "none"), null);
+    final OutboxSender refused =
+        new OutboxSender(
+            db, outbox, new SnsEventPublisher(sns, json, elsewhere), json, elsewhere, meter);
+
+    // WHEN
+    refused.sendWaiting();
+
+    // THEN
+    assertThat(waiting()).isEqualTo(1);
+    assertThat(withoutANumber()).isEqualTo(1);
   }
 
   @Test
@@ -151,6 +179,10 @@ class MessagingTest {
 
   private void append(final String type) {
     QuarkusTransaction.requiringNew().run(() -> outbox.append(type, "car-1", Map.of("doors", 5)));
+  }
+
+  private int withoutANumber() {
+    return db.fetchCount(Outbox.TABLE, Outbox.FEED_NUMBER.isNull());
   }
 
   private int waiting() {

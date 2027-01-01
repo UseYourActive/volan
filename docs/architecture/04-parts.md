@@ -10,7 +10,7 @@ flowchart LR
   garage --> db[(Garage database)]
   garage --> flags[Feature flags]
   web & garage --> login[Sign-in]
-  garage -. events .-> queue[[Events]]
+  garage -. "events, only with EVENTS_WAY=aws" .-> queue[[Events]]
   garage -- look --> google[Messages of Google]
   garage & gateway & web --> observe[OpenObserve]
   android[Android app] -- where is the sign-in --> gateway

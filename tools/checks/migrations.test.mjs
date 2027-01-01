@@ -74,7 +74,12 @@ test('an exception without a reason, or for a whole script, is refused', () => {
 
 test('only new scripts are looked at, committed or not and at any depth, and nothing starts without one', () => {
   const seen = [];
-  const start = (args) => { seen.push(args.filter((a) => a.endsWith('.sql'))); return { status: 0, stdout: '[]' }; };
+  const asked = [];
+  const start = (args) => {
+    asked.push(args[0]);
+    if (args[0] === 'run') seen.push(args.filter((a) => a.endsWith('.sql')));
+    return { status: 0, stdout: '[]' };
+  };
   const dir = branch({ 'V003.00__a.sql': 'SELECT 1;', [`${COMMON}/deeper/V004.00__b.sql`]: 'SELECT 1;', 'db-migration/callbacks/afterConnect.sql': "SET lock_timeout = '5s';" });
   git(dir, 'add', `${COMMON}/V003.00__a.sql`);
   git(dir, 'commit', '-qm', 'two');
@@ -83,11 +88,12 @@ test('only new scripts are looked at, committed or not and at any depth, and not
   check(dir, { start });
   check(branch({}), { base: 'main', start });
   assert.equal(seen.length, 1);
+  assert.deepEqual(asked, ['image', 'run'], 'asked for an image without a new script');
 });
 
 test('squawk that does not run to its end is never a pass', () => {
   const scripts = [`${COMMON}/V003.00__a.sql`];
-  const ends = (run, reason) => assert.throws(() => squawk('.', scripts, () => ({ status: 0, signal: null, stdout: '', stderr: '', ...run })), reason);
+  const ends = (run, reason) => assert.throws(() => squawk('.', scripts, (args) => ({ status: 0, signal: null, stdout: '', stderr: '', ...(args[0] === 'run' ? run : {}) })), reason);
   assert.throws(() => squawk('.', scripts, (args) => docker(args, ['/nonexistent/docker'])), /squawk: docker does not start: not found as \/nonexistent\/docker/);
   ends({}, /exit 0/);
   ends({ status: 1, stderr: 'failed to connect to the docker API\n' }, /failed to connect to the docker API/);
@@ -95,6 +101,23 @@ test('squawk that does not run to its end is never a pass', () => {
   ends({ status: 0, stdout: '[{"file":"a"}]' }, /exit 0/);
   ends({ status: null, signal: 'SIGKILL', stdout: null, stderr: null }, /SIGKILL/);
   ends({ status: 125, stderr: "docker: no such host\n\nRun 'docker run --help' for more information\n" }, /no such host$/);
+});
+
+test('the image of squawk is fetched with patience, and a finding starts squawk once', () => {
+  const calls = [];
+  const pauses = [];
+  const start = ([name]) => {
+    calls.push(name);
+    if (name === 'run') return { status: 1, stdout: JSON.stringify([{ file: 'a.sql', line: 1, rule_name: 'some-rule', message: 'no' }]) };
+    return calls.filter((c) => c === 'pull').length === 2 ? { status: 0 } : { status: 1, stderr: 'unexpected status: 502 Bad Gateway' };
+  };
+  const dir = branch({ 'V003.00__a.sql': 'SELECT 1;' });
+  const { problems } = check(dir, { base: 'main', start, time: { now: () => 0, pause: (s) => pauses.push(s) } });
+  assert.deepEqual(problems, [{ file: 'a.sql', line: 2, text: 'some-rule: no' }]);
+  assert.deepEqual(calls, ['image', 'pull', 'pull', 'run']);
+  assert.deepEqual(pauses, [5]);
+  const away = (args) => ({ status: 1, stderr: `${args[0]}: pull access denied for squawk` });
+  assert.throws(() => check(dir, { base: 'main', start: away }), /^Error: squawk: pull: pull access denied for squawk$/);
 });
 
 test('run.mjs says that squawk could not start and ends with 2', () => {

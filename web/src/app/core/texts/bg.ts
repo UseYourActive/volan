@@ -28,6 +28,7 @@ export const bg: Texts = {
     codes: {
       ...app.codes,
       ...cars.codes,
+      ...deadlines.codes,
       ...expenses.codes,
       ...fuel.codes,
       ...imports.codes,
