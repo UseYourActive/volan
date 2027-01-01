@@ -4,9 +4,22 @@ import type { FormControl, FormGroup } from '@angular/forms';
 import { answer, Api, type PaperProposal, type ProposalQuestion } from '../../core/api/api';
 import { KindForm } from './kind-form';
 
-/** The fields that a proposal fills, each with the one that says that the person typed something else there. */
-const OWN = { validUntil: 'lastIsOwn', price: 'priceIsOwn' } as const;
-type Filled = keyof typeof OWN;
+/** The days of the parts, in the order they are paid. */
+export const PARTS = ['part1', 'part2', 'part3', 'part4'] as const;
+export type Part = (typeof PARTS)[number];
+/** The fields that the person can change too, each with the one that says that they typed something else there. */
+const OWN = {
+  validUntil: 'lastIsOwn',
+  price: 'priceIsOwn',
+  part1: 'part1IsOwn',
+  part2: 'part2IsOwn',
+  part3: 'part3IsOwn',
+  part4: 'part4IsOwn',
+} as const;
+type Typed = keyof typeof OWN;
+/** What a proposal fills. Of the discount a form only tells. */
+export type Filled = Typed | 'discountUntil' | 'discountPercent';
+const canBeTyped = (name: Filled): name is Typed => name in OWN;
 /** An answer that comes sooner is not announced: the sentence would only make the page jump. */
 const SOON = 300;
 
@@ -14,7 +27,7 @@ const textOf = (question: ProposalQuestion | undefined) => (question ? JSON.stri
 
 /**
  * A form that asks the service what follows from the choices of the person, after every change of one. The answer fills
- * the last day, and the price of a vignette, until the person has typed something there. That, and which question is
+ * the last day, the price of a vignette and the days of the parts, until the person has typed something there. That, and which question is
  * answered, is kept in the form itself, so a draft knows it too: one that was left before the answer came asks again.
  */
 @Directive()
@@ -69,7 +82,7 @@ export abstract class ProposingForm extends KindForm {
     this.form.valueChanges.pipe(takeUntilDestroyed(this.leaving)).subscribe(() => this.follow());
   }
 
-  protected typed(field: Filled): void {
+  protected typed(field: Typed): void {
     this.form.get(OWN[field])?.setValue(true);
   }
 
@@ -97,7 +110,7 @@ export abstract class ProposingForm extends KindForm {
    */
   protected fill(question: ProposalQuestion, proposal: PaperProposal | undefined): void {
     this.offer(
-      this.opened?.values ?? this.valuesOf(proposal),
+      this.opened?.values ?? this.valuesOf(proposal, question),
       proposal?.validFrom === question.from ? textOf(question) : '',
     );
   }
@@ -139,13 +152,18 @@ export abstract class ProposingForm extends KindForm {
   /** A known paper is not changed by that. What stands in one for which nothing can be asked was typed by the person. */
   private open(): void {
     const question = this.question();
-    const { validUntil = '', price = '' } = this.form.getRawValue() as Partial<Record<Filled, string>>;
-    const values = { validUntil, price };
+    const typed = this.form.getRawValue() as Partial<Record<Filled, string>>;
+    const values = this.valuesOf(undefined);
+    for (const name of this.filled) values[name] = typed[name] ?? '';
     this.asked = textOf(question);
     if (question) {
       this.opened = { question, values };
       this.comparing = this.compare(this.opened);
-    } else this.filled.filter((name) => values[name]).forEach((name) => this.typed(name));
+    } else
+      this.filled
+        .filter(canBeTyped)
+        .filter((name) => values[name])
+        .forEach((name) => this.typed(name));
   }
 
   /**
@@ -157,9 +175,21 @@ export abstract class ProposingForm extends KindForm {
     this.comparing = undefined;
     if (!proposal) return;
     this.opened = undefined;
-    const proposed = this.valuesOf(proposal);
-    for (const name of this.toFill().filter((name) => values[name] !== proposed[name]))
-      this.form.patchValue({ [name]: values[name], [OWN[name]]: true });
+    const proposed = this.valuesOf(proposal, question);
+    for (const name of this.toFill().filter(canBeTyped))
+      if (values[name] !== proposed[name] && !this.wasProposed(name, values[name], proposal))
+        this.form.patchValue({ [name]: values[name], [OWN[name]]: true });
+    this.compared(proposal, question);
+  }
+
+  /** Whether a stored value that is not proposed today can have been proposed on an earlier day. */
+  protected wasProposed(_name: Filled, _stored: string, _proposal: PaperProposal): boolean {
+    return false;
+  }
+
+  /** What the form takes from the proposal of a known paper that nobody changed. */
+  protected compared(_proposal: PaperProposal, _question: ProposalQuestion): void {
+    // Nothing, unless a form says so
   }
 
   /** Nothing when it did not work: the person can type everything. */
@@ -172,8 +202,17 @@ export abstract class ProposingForm extends KindForm {
     }
   }
 
-  private valuesOf(proposal: PaperProposal | undefined): Record<Filled, string> {
-    return { validUntil: proposal?.validUntil ?? '', price: this.priceToType(proposal?.priceCents) };
+  /** Without a chosen number of parts nothing is said about them, although the service answers for one. */
+  protected valuesOf(proposal: PaperProposal | undefined, question?: ProposalQuestion): Record<Filled, string> {
+    const { payments = [], discountUntil, discountPercent } = (question?.parts && proposal) || {};
+    const [part1 = '', part2 = '', part3 = '', part4 = ''] = payments;
+    return {
+      validUntil: proposal?.validUntil ?? '',
+      price: this.priceToType(proposal?.priceCents),
+      ...{ part1, part2, part3, part4 },
+      discountUntil: discountUntil ?? '',
+      discountPercent: discountPercent ? String(discountPercent) : '',
+    };
   }
 
   /** What the person has not typed. */
@@ -182,6 +221,6 @@ export abstract class ProposingForm extends KindForm {
   }
 
   private isOwn(name: Filled): boolean {
-    return (this.form.get(OWN[name]) as FormControl<boolean>).value;
+    return canBeTyped(name) && this.form.get(OWN[name])?.value === true;
   }
 }

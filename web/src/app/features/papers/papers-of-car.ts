@@ -4,6 +4,7 @@ import {
   type InspectionResult,
   type Paper,
   type PaperKind,
+  type Payment,
   type VignetteSort,
 } from '../../core/api/api';
 import { refuseWhatIsNoCar } from '../../shared/unknown-car';
@@ -20,6 +21,10 @@ export const isKind = (text: string | undefined): text is PaperKind => KINDS.som
 export const SORTS: readonly VignetteSort[] = ['DAY', 'WEEKEND', 'WEEK', 'MONTH', 'QUARTER', 'YEAR'];
 export const isSort = (text: string | undefined): text is VignetteSort => SORTS.some((sort) => sort === text);
 export const RESULTS: readonly InspectionResult[] = ['PASSED', 'FAILED', 'NOT_YET_INSPECTED'];
+
+/** Of an insurance or a tax, the earliest first. Older ones, and the other kinds, have none. */
+export const partsOf = ({ insurance, tax }: Pick<Paper, 'insurance' | 'tax'>): readonly Payment[] =>
+  (insurance ?? tax)?.payments ?? [];
 
 /**
  * Every paper of the car, what ends last first. All pages, because they are sorted over all kinds: a kind that is not on

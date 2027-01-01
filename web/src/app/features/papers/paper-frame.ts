@@ -75,6 +75,8 @@ export class PaperFrame implements OnInit {
   readonly problem = input<unknown>();
   /** The names of the fields behind "More". */
   readonly behind = input<readonly string[]>([]);
+  /** With a value in one of these, "More" is open from the beginning. Without them, with one in a field behind it. */
+  readonly opening = input<readonly string[]>();
   /** What has to be over before the fields are looked at, such as an answer that fills some of them. With false nothing is sent. */
   readonly ready = input<() => Promise<boolean>>(() => Promise.resolve(true));
   /** Every field is right. */
@@ -87,7 +89,7 @@ export class PaperFrame implements OnInit {
   protected readonly waiting = signal(false);
 
   ngOnInit(): void {
-    this.open.set(this.behind().some((name) => !!this.shown.control.get(name)?.value));
+    this.open.set((this.opening() ?? this.behind()).some((name) => !!this.shown.control.get(name)?.value));
   }
 
   protected empty(): void {

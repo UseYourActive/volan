@@ -21,6 +21,8 @@ export type InspectionResult = components['schemas']['InspectionResult'];
 export type Paper = components['schemas']['Paper'];
 export type PaperDetails = components['schemas']['PaperDetails'];
 export type PaperKind = components['schemas']['PaperKind'];
+/** A part of an insurance or a tax. */
+export type Payment = components['schemas']['Payment'];
 export type PaperProposal = components['schemas']['PaperProposal'];
 /** What the service needs to know before it proposes the days and the price of a paper. */
 export type ProposalQuestion = operations['proposePaper']['parameters']['query'];
