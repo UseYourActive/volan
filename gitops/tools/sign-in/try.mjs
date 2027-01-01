@@ -538,6 +538,20 @@ async function main() {
       await refused(lasting(got.refresh_token), 'invalid_grant');
       await refused(lasting(newest.refresh_token), 'invalid_grant');
     });
+    await check('after giving its refresh token back the app cannot refresh any more, the page for signing out still leads back to it, and a second phone stays signed in', async () => {
+      const phone = jar();
+      const [mine, second] = [await signInApp(phone), await signInApp()];
+      const revoke = (client_id, value) => call(`${realm}/protocol/openid-connect/revoke`, { method: 'POST', body: new URLSearchParams({ client_id, token: value }) });
+      const { revocation_endpoint: named } = JSON.parse((await call(`${realm}/.well-known/openid-configuration`)).text);
+      assert.equal(named, `${realm}/protocol/openid-connect/revoke`);
+      assert.equal((await revoke('web', mine.refresh_token)).status, 400);
+      const newest = await renewApp(mine.refresh_token); // another client ended nothing
+      assert.equal((await revoke('android', newest.refresh_token)).status, 200);
+      await refused(lasting(newest.refresh_token), 'invalid_grant');
+      const page = `${realm}/protocol/openid-connect/logout?${new URLSearchParams({ id_token_hint: newest.id_token, post_logout_redirect_uri: asApp.redirect_uri, state: 'state-2' })}`;
+      assert.equal((await browse(page, phone)).back?.href, `${asApp.redirect_uri}?state=state-2`);
+      await renewApp(second.refresh_token);
+    });
     await check('web cannot get offline_access, and its refresh token is one that ends with the session', async () => {
       const { back: to } = await browse(question(secret() + secret(), { scope: 'openid profile offline_access' }), cookies);
       assert.deepEqual([to?.searchParams.get('code'), to?.searchParams.get('error')], [null, 'invalid_scope']);

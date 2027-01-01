@@ -1,0 +1,73 @@
+export const texts = {
+  paperKinds: { INSURANCE: 'Insurance', INSPECTION: 'Inspection', VIGNETTE: 'Vignette', TAX: 'Tax' },
+  papers: {
+    title: 'Papers',
+    loading: 'Loading the papers',
+    empty: 'There are no papers yet. Add the one you have at hand.',
+    emptyArchived: 'This car has no papers.',
+    none: 'Not added yet',
+    add: {
+      INSURANCE: 'Add an insurance',
+      INSPECTION: 'Add an inspection',
+      VIGNETTE: 'Add a vignette',
+      TAX: 'Add a tax',
+    },
+    renew: {
+      INSURANCE: 'Renew the insurance',
+      INSPECTION: 'Renew the inspection',
+      VIGNETTE: 'Renew the vignette',
+      TAX: 'Add the next tax',
+    },
+    /** @param days from today to the last day; below 0 it has passed */
+    ends: (days: number, date: string) => {
+      if (days === 0) return `Ends today, on ${date}`;
+      if (days === 1) return `Ends tomorrow, on ${date}`;
+      if (days === -1) return `Ended yesterday, on ${date}`;
+      return days > 0 ? `Ends in ${days} days, on ${date}` : `Ended ${-days} days ago, on ${date}`;
+    },
+    begins: (date: string) => `Begins on ${date}`,
+    earlier: (count: number) => `Earlier papers (${count})`,
+    paper: 'Paper',
+    price: 'Price',
+    named: (kind: string, first: string, last: string) => `${kind}, ${first} to ${last}`,
+    shown: (count: number) => (count === 1 ? '1 paper' : `${count} papers`),
+    more: 'Show more',
+  },
+  newPaper: { title: 'Add a paper', renew: 'Renew a paper', add: 'Add the paper', adding: 'Adding the paper' },
+  editPaper: {
+    title: 'Change a paper',
+    loading: 'Loading the paper',
+    save: 'Save the changes',
+    saving: 'Saving the changes',
+    delete: 'Delete the paper',
+    deleteTitle: 'Delete this paper?',
+    deleteText: (paper: string) => `${paper}. It is deleted for good and cannot be brought back.`,
+    keep: 'Keep it',
+  },
+  paperForm: {
+    kind: 'Kind',
+    kindMissing: 'Choose what kind of paper it is.',
+    first: 'First day',
+    firstMissing: 'Choose the first day.',
+    last: 'Last day',
+    lastHint: 'For a tax, the last day to pay',
+    lastMissing: 'Choose the last day.',
+    lastTooEarly: (first: string) => `Choose ${first} or a later day.`,
+    yearWrong: 'Write a year from 1900 to 9999.',
+    price: 'Price in euro',
+    priceHint: 'Such as 250.00',
+    priceWrong: 'Write an amount from 0 to 100,000, such as 250.00.',
+    note: 'Note',
+    noteHint: 'Such as where you bought it',
+    noteTooLong: 'Write at most 200 characters.',
+  },
+};
+
+/** What a person reads for a code of the contract. */
+export const codes = {
+  PAPER_NOT_FOUND: 'This paper does not exist.',
+  PAPER_ENDS_BEFORE_IT_BEGINS: 'The last day is before the first day. Choose a later last day.',
+  FAILED_INSPECTION_ENDS_THE_SAME_DAY:
+    'A failed inspection ends on the day it was done. Choose the same day as the last day.',
+  PAPER_KIND_IS_FIXED: 'The kind of a paper cannot be changed. Delete the paper and add a new one.',
+};
