@@ -41,7 +41,6 @@ export function judge(measured, pages) {
   const warnings = [];
   const rows = pages.map((page) => {
     const load = measured[page.name];
-    if (!load && page.comesWith) return { page, cells: null, note: `not a page yet, it comes with ${page.comesWith}` };
     if (!load || load.missed) {
       const note = `was not reached: ${load?.missed ?? 'nobody measured it'}`;
       refusals.push(`${page.name} ${note}`);

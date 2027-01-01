@@ -4,14 +4,13 @@
 // Writes test-results/speed/speed.md and the full results of Lighthouse next to it. Nothing leaves this computer.
 // Exit: 0 no hard limit is passed, 1 one is, or a page was not reached
 import { spawn } from 'node:child_process';
-import { appendFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { chromium } from '@playwright/test';
 import lighthouse from 'lighthouse';
 import { launch } from 'puppeteer-core';
-import { routesOf } from '../design/report.mjs';
 import { judge, middle, numbersOf, summary } from './judge.mjs';
 import { PAGES } from './limits.mjs';
 
@@ -122,8 +121,6 @@ async function main(args) {
   const { values } = parseArgs({ args, options: { times: { type: 'string', default: '1' } } });
   const times = Number(values.times);
   if (!Number.isInteger(times) || times < 1) throw new Error('--times takes a whole number from 1');
-  const routes = routesOf(readFileSync(join(root, 'src/app/app.routes.ts'), 'utf8'));
-  const pages = PAGES.filter((page) => !page.comesWith || routes.includes(page.route));
   rmSync(FOLDER, { recursive: true, force: true });
   mkdirSync(FOLDER, { recursive: true });
   const stop = await start();
@@ -133,7 +130,7 @@ async function main(args) {
       // The sandbox needs rights that the machines of GitHub do not give; Playwright leaves it out too. Only our own pages are opened.
       const browser = await launch({ executablePath: chromium.executablePath(), headless: true, args: ['--lang=en-GB', '--no-sandbox'] });
       try {
-        const judged = judge(await measure(browser, pages, time), PAGES);
+        const judged = judge(await measure(browser, PAGES, time), PAGES);
         const text = summary(judged);
         appendFileSync(join(FOLDER, 'speed.md'), text);
         if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, text);

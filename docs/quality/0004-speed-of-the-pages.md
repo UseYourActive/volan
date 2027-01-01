@@ -43,8 +43,6 @@ The build has a limit of its own for the first scripts and styles, before compre
 4. After each load the address and a part that only this page has are compared with what was wanted. Another page, a page without its content or a missing number refuses the pull request.
 5. `web/tools/speed/judge.mjs` compares the numbers with the limits.
 
-**What ends next** is not a page of the web client yet: [#412](https://github.com/UseYourActive/volan/issues/412) builds it. It is measured from the moment its route is in `app.routes.ts`; until then the summary says that it is missing.
-
 **The tool:** `lighthouse` and `puppeteer-core`, which drives the browser for it, are pinned to one version, because another one can measure differently. Both are only for tests, licence Apache 2.0, and are in no image. The browser is the one of the browser tests.
 
 **What it does not see:** the time of the real services and of the real sign-in, clicks after the page is there, and pages that are not in the list.

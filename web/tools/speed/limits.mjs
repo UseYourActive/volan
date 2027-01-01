@@ -14,9 +14,8 @@ export const NUMBERS = {
 
 /**
  * `route` is the path in app.routes.ts, `path` the address that is opened, `shows` what only this page has once its content is there.
- * `comesWith` names the ticket of a page that is still being built: it is measured from the moment its route exists.
  * A number in `onlyWarns` was not below its limit in ten measurements in a row, so it refuses nothing.
- * @typedef {{ name: string, route: string, path: string, shows: string, signedIn: boolean, comesWith?: string,
+ * @typedef {{ name: string, route: string, path: string, shows: string, signedIn: boolean,
  *   limits: { scripts: number, largest: number, blocking: number, shift: number }, onlyWarns?: string[] }} Page
  * @type {Page[]}
  */
@@ -26,7 +25,7 @@ export const PAGES = [
     limits: { scripts: 195_000, largest: 3800, blocking: 200, shift: 0.1 },
   },
   {
-    name: 'what ends next', route: '', path: '/app/', shows: 'app-deadlines-page tbody a', signedIn: true, comesWith: '#412',
+    name: 'what ends next', route: '', path: '/app/', shows: 'app-deadlines-page tbody a', signedIn: true,
     limits: { scripts: 195_000, largest: 6000, blocking: 200, shift: 0.1 },
   },
   {
