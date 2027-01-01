@@ -1,0 +1,36 @@
+{
+  "role": "designer",
+  "repo": "volan",
+  "issue": 53,
+  "pr": null,
+  "reason": "mockup",
+  "mode": "mockup",
+  "runId": 53064482290,
+  "attempt": 1,
+  "key": "plan",
+  "startedAt": "2027-01-01T00:47:28.000Z",
+  "finishedAt": "2027-01-01T00:50:33.972Z",
+  "durationMs": 185972,
+  "turns": 30,
+  "modelMs": 162114,
+  "tokens": {
+    "input": 20,
+    "output": 11619,
+    "cacheRead": 521772,
+    "cacheWrite": 96116,
+    "total": 629527
+  },
+  "costUsd": 1.1060084,
+  "model": "claude-opus-5-6",
+  "phasesMs": {
+    "preparation": 6000,
+    "reading": 66926,
+    "changing": 0,
+    "checking": 52512,
+    "handingIn": 34901
+  },
+  "failedCommands": 0,
+  "repeatedCommands": 0,
+  "timelineEstimated": false,
+  "result": "done"
+}
