@@ -1,0 +1,36 @@
+{
+  "role": "ui-tester",
+  "repo": "volan",
+  "issue": 292,
+  "pr": 488,
+  "reason": "review-needed",
+  "mode": "review",
+  "runId": 53074031163,
+  "attempt": 1,
+  "key": "plan",
+  "startedAt": "2027-01-01T02:11:19.000Z",
+  "finishedAt": "2027-01-01T02:19:08.252Z",
+  "durationMs": 469252,
+  "turns": 27,
+  "modelMs": 450238,
+  "tokens": {
+    "input": 24,
+    "output": 11868,
+    "cacheRead": 679568,
+    "cacheWrite": 82008,
+    "total": 773468
+  },
+  "costUsd": 1.0296221,
+  "model": "claude-opus-5-6",
+  "phasesMs": {
+    "preparation": 4000,
+    "reading": 439398,
+    "changing": 2461,
+    "checking": 198079,
+    "handingIn": 18941
+  },
+  "failedCommands": 0,
+  "repeatedCommands": 0,
+  "timelineEstimated": false,
+  "result": "approved"
+}
