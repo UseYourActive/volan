@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T11:04:38.648Z",
+  "at": "2027-01-01T11:05:19.809Z",
   "limit": null,
   "tickets": [
     {
@@ -440,11 +440,13 @@
       "repo": "volan",
       "issue": 360,
       "title": "Somebody a car is shared with reads it, and a stranger still gets nothing",
-      "kind": "next",
-      "reason": "next: backend-developer starts for requested changes",
-      "also": [],
-      "state": "[\"next\",null,null,559,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2027-01-01T11:04:38.648Z"
+      "kind": "running",
+      "reason": "running: backend-developer on PR #559",
+      "also": [
+        "PR #559 is being changed"
+      ],
+      "state": "[\"running\",null,null,559,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T11:05:19.809Z"
     },
     {
       "repo": "volan",
@@ -912,11 +914,11 @@
       "repo": "volan",
       "issue": 590,
       "title": "Each person switches the messages on their phones on and off, in the service",
-      "kind": "next",
-      "reason": "next: backend-developer starts to start",
+      "kind": "running",
+      "reason": "running: backend-developer",
       "also": [],
-      "state": "[\"next\",null,null,null,null,null,null,\"backend-developer\",\"run\"]",
-      "since": "2027-01-01T11:04:38.648Z"
+      "state": "[\"running\",null,null,null,null,null,null,\"backend-developer\",null]",
+      "since": "2027-01-01T11:05:19.809Z"
     },
     {
       "repo": "volan",
