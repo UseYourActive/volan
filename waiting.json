@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T08:33:28.208Z",
+  "at": "2027-01-01T08:37:06.639Z",
   "limit": null,
   "tickets": [
     {
@@ -198,13 +198,11 @@
       "repo": "volan",
       "issue": 295,
       "title": "Forms of their own for insurance and tax, with their parts",
-      "kind": "running",
-      "reason": "running: examiner on PR #530",
-      "also": [
-        "PR #530 is being changed"
-      ],
-      "state": "[\"running\",null,null,530,null,null,null,\"examiner\",null]",
-      "since": "2027-01-01T08:33:28.208Z"
+      "kind": "next",
+      "reason": "next: frontend-developer starts for requested changes",
+      "also": [],
+      "state": "[\"next\",null,null,530,null,null,null,\"frontend-developer\",\"run\"]",
+      "since": "2027-01-01T08:37:06.639Z"
     },
     {
       "repo": "volan",
