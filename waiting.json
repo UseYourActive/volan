@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T01:47:39.534Z",
+  "at": "2027-01-01T01:48:30.862Z",
   "limit": null,
   "tickets": [
     {
@@ -440,11 +440,11 @@
       "repo": "volan",
       "issue": 338,
       "title": "The service checks and saves many fills of a car at once, without doubles",
-      "kind": "pr",
-      "reason": "PR #449 waits for its checks",
+      "kind": "next",
+      "reason": "next: backend-developer starts to solve a merge conflict",
       "also": [],
-      "state": "[\"pr\",\"checks\",null,449,null,null,null,null,null]",
-      "since": "2027-01-01T01:47:39.534Z"
+      "state": "[\"next\",null,null,449,null,null,null,\"backend-developer\",\"run\"]",
+      "since": "2027-01-01T01:48:30.862Z"
     },
     {
       "repo": "volan",
