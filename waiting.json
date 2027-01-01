@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T10:50:21.124Z",
+  "at": "2027-01-01T10:51:10.553Z",
   "limit": null,
   "tickets": [
     {
@@ -202,11 +202,13 @@
       "repo": "volan",
       "issue": 300,
       "title": "The page of a car: the days until something ends, and a line of twelve months",
-      "kind": "next",
-      "reason": "next: frontend-developer starts to repair failed checks",
-      "also": [],
-      "state": "[\"next\",null,null,561,null,null,null,\"frontend-developer\",\"run\"]",
-      "since": "2027-01-01T10:50:21.124Z"
+      "kind": "running",
+      "reason": "running: frontend-developer on PR #561",
+      "also": [
+        "PR #561 is being changed"
+      ],
+      "state": "[\"running\",null,null,561,null,null,null,\"frontend-developer\",null]",
+      "since": "2027-01-01T10:51:10.553Z"
     },
     {
       "repo": "volan",
@@ -253,10 +255,10 @@
       "issue": 316,
       "title": "Garage sends its events without AWS, each with a number, and keeps those about cars",
       "kind": "pr",
-      "reason": "PR #544 is approved and waits to be merged; 3 tickets wait for its files",
+      "reason": "PR #544 waits for its checks",
       "also": [],
-      "state": "[\"pr\",\"approved\",null,544,null,null,null,null,null]",
-      "since": "2027-01-01T10:36:36.636Z"
+      "state": "[\"pr\",\"checks\",null,544,null,null,null,null,null]",
+      "since": "2027-01-01T10:51:10.553Z"
     },
     {
       "repo": "volan",
