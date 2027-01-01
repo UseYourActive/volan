@@ -25,6 +25,6 @@ Choose the cheapest level that proves the behaviour.
 | Tests never see real passwords or real partners | They could change something real | test settings |
 | Silent features (audit, alarms, scheduled jobs) have a test that they are heard | Nothing else turns red | review |
 | Lines and branches that tests run may only rise | New code without a test is seen | JaCoCo, gate guard |
-| Property tests use jqwik 1.9, not newer | From 1.10 on its authors ask that agents do not use it | `.github/dependabot.yml` |
+| Property tests use JUnit with fixed seeds, and a failed one names its seed | It can be repeated, and needs no further library | review |
 | Every check has an example that breaks it on purpose | A check nobody saw fail may check nothing | tests of the checks |
 | A test that fails now and then is a fault with high priority | People stop believing red | unreliable tests become tickets |

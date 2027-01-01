@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fullName, inRepo, repo, repoName } from './gh.mjs';
 import { serversOf, SERVERS, ROLES } from './roles.mjs';
-import { builderOf, byPart, EPICS_IN, kindOf, partsOf, pathIn, REPOSITORIES, requiredReviews, SETTINGS } from './settings.mjs';
+import { builderOf, byPart, EPICS_IN, kindOf, PARTS, partsOf, pathIn, REPOSITORIES, requiredReviews, SETTINGS } from './settings.mjs';
 import { closedTickets, share } from './share.mjs';
 
 const action = (role, issue, reason = 'start') => ({ type: 'run', role, issue, pr: null, reason });
@@ -67,7 +67,67 @@ test('every role can be loaded, and names only tools that are defined', () => {
   assert.ok(ROLES.length >= 20);
   for (const role of ROLES) for (const server of Object.keys(serversOf(role).mcpServers)) assert.ok(SERVERS[server], `${role}: ${server}`);
   const yaml = readFileSync('.github/workflows/agent.yml', 'utf8');
-  for (const server of Object.keys(SERVERS)) assert.match(yaml, new RegExp(`mcp__${server}\\b`), `${server} is not allowed in agent.yml`);
+  const lists = [...yaml.matchAll(/^ +tools: (.+)$/gm)].map((m) => m[1].split(','));
+  assert.equal(lists.length, 2, 'agent.yml lists the tools once for each plan');
+  const whole = Object.keys(SERVERS).filter((server) => server !== 'quarkus'); // its tools are allowed one by one, see below
+  for (const server of whole) for (const list of lists) assert.ok(list.includes(`mcp__${server}`), `${server} is not allowed everywhere in agent.yml`);
+});
+
+test('the browser that measures tells nobody outside what it measured, and stays at its version', () => {
+  const { args, env } = SERVERS.devtools;
+  for (const flag of ['--headless', '--isolated', '--no-usage-statistics', '--no-performance-crux']) assert.ok(args.includes(flag), `devtools without ${flag}`);
+  assert.ok(args.some((a) => /^chrome-devtools-mcp@\d+\.\d+\.\d+$/.test(a)), 'devtools without a fixed version');
+  assert.equal(env.CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS, 'true');
+});
+
+test('the rules of Angular come from the major version of the web client, and only for reading', () => {
+  const { args } = SERVERS.angular;
+  const [, major] = args.map((a) => /^@angular\/cli@(\d+)\.\d+\.\d+$/.exec(a)).find(Boolean) ?? [];
+  const wanted = JSON.parse(readFileSync('web/package.json', 'utf8')).devDependencies['@angular/cli'];
+  assert.equal(major, /\d+/.exec(wanted)[0], `agents/mcp.json has another Angular than web/package.json (${wanted})`);
+  assert.ok(args.includes('--read-only'));
+});
+
+test('only the role that needs it gets the tools of Angular or the browser that measures', () => {
+  const rolesWith = (server) => ROLES.filter((role) => server in serversOf(role).mcpServers);
+  assert.deepEqual(rolesWith('angular'), ['frontend-developer']);
+  assert.deepEqual(rolesWith('devtools'), ['ui-tester']);
+});
+
+test('of the Quarkus tools only those that search, start, stop and read are allowed, and those that write are refused', () => {
+  const yaml = readFileSync('.github/workflows/agent.yml', 'utf8');
+  const listsOf = (key) => [...yaml.matchAll(new RegExp(`^ +${key}: (.+)$`, 'gm'))].map((m) => m[1].split(',').filter((t) => t.includes('quarkus')));
+  const named = (...tools) => tools.map((t) => `mcp__quarkus__quarkus_${t}`);
+  const allowed = named('list', 'logs', 'restart', 'searchDocs', 'skills', 'start', 'status', 'stop');
+  assert.deepEqual(listsOf('tools'), [allowed, allowed]);
+  const refused = named('callTool', 'create', 'saveSkill', 'update', 'updateSkill');
+  assert.deepEqual(listsOf('forbidden'), [refused, refused]);
+});
+
+test('the Quarkus server is at a fixed version, only for the backend developer, and a switch takes it away', () => {
+  const { file, args, env } = SERVERS.quarkus;
+  assert.match(file.url, /^https:\/\/repo1\.maven\.org\/.+\/(\d+\.\d+\.\d+)\/quarkus-agent-mcp-\1-runner\.jar$/);
+  assert.match(file.sha256, /^[0-9a-f]{64}$/);
+  assert.match(env.AGENT_MCP_DOC_SEARCH_IMAGE, /@sha256:[0-9a-f]{64}$/);
+  const key = { SONARQUBE_TOKEN: 'x' };
+  const names = (role, on) => Object.keys(serversOf(role, key, { quarkus: on }).mcpServers);
+  assert.deepEqual(ROLES.filter((role) => names(role, true).includes('quarkus')), ['backend-developer']);
+  assert.deepEqual(serversOf('backend-developer', key, { quarkus: true }).mcpServers.quarkus, { command: 'java', args, env });
+  assert.deepEqual(names('backend-developer', false), ['context7', 'sonarqube']);
+  for (const name of Object.keys(SETTINGS.trials)) assert.ok(SERVERS[name], `settings.json tries ${name}, which agents/mcp.json does not have`);
+});
+
+test('the Quarkus server finds our version under the one name it knows', () => {
+  const pom = readFileSync('commons/parent/pom.xml', 'utf8');
+  assert.match(pom, /<quarkus\.platform\.version>\d+(\.\d+)+<\/quarkus\.platform\.version>/);
+  assert.equal(pom.match(/<version>\$\{quarkus\.platform\.version\}<\/version>/g)?.length, 2, 'the BOM and the plugin use the same number');
+});
+
+test('the daily look for long-term versions finds the version of everything it names', () => {
+  for (const { name, where } of SETTINGS.longTerm) for (const { file, pattern } of where) {
+    const files = PARTS.map((part) => pathIn(part, file)).filter((path) => existsSync(path));
+    assert.ok(files.some((path) => new RegExp(pattern).test(readFileSync(path, 'utf8'))), `${name}: no ${file} has a version that fits ${pattern}`);
+  }
 });
 
 test('the workflow learns the repositories from one place and refuses others', () => {
@@ -87,7 +147,7 @@ test('every document a role names by its path in this repository exists', () => 
 });
 
 test('a tool that needs a key is left out while the project has none', () => {
-  assert.deepEqual(Object.keys(serversOf('backend-developer', {}).mcpServers), ['context7']);
+  assert.deepEqual(Object.keys(serversOf('backend-developer', {}, { quarkus: false }).mcpServers), ['context7']);
   const { sonarqube } = serversOf('backend-developer', { SONARQUBE_TOKEN: 'x' }).mcpServers;
   assert.equal(sonarqube.command, 'docker');
   assert.equal('needs' in sonarqube, false);

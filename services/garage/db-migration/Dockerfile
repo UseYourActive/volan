@@ -4,6 +4,8 @@ FROM flyway/flyway:13.15.0-alpine
 # Flyway loads some of them at its start.
 RUN apk upgrade --no-cache && rm -r /flyway/drivers/gcp /flyway/drivers/mssql-jdbc-*.jar
 COPY common/ /flyway/sql/common/
+COPY callbacks/ /flyway/sql/callbacks/
+COPY flyway.conf /flyway/conf/flyway.conf
 USER 10000
 ENV FLYWAY_LOCATIONS=filesystem:/flyway/sql/common FLYWAY_CONNECT_RETRIES=30
 ENTRYPOINT ["flyway", "migrate"]

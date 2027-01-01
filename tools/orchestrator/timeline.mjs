@@ -93,7 +93,7 @@ const CHANGE = /^(git (commit|add|mv|rm|restore|stash|checkout -b|switch -c)|mv|
 export function phaseOf(name, input) {
   if (name === 'StructuredOutput') return 'handingIn';
   if (['Edit', 'Write', 'MultiEdit', 'NotebookEdit'].includes(name)) return 'changing';
-  if (/^mcp__(playwright|sonarqube)/.test(name)) return 'checking';
+  if (/^mcp__(devtools|playwright|sonarqube|quarkus__quarkus_(list|logs|restart|start|status|stop)$)/.test(name)) return 'checking';
   if (name === 'Bash') {
     const command = typeof input?.command === 'string' ? input.command.replace(/^\s*cd\s+\S+\s*&&\s*/, '') : '';
     if (CHECK.test(command)) return 'checking';

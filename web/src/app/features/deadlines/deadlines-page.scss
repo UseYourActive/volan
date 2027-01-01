@@ -1,0 +1,106 @@
+.sentence {
+  max-width: var(--reading);
+  margin: 0 0 var(--space-3);
+}
+
+/* The number and its words are one sentence, and stand below each other */
+.next {
+  margin: 0;
+
+  span {
+    display: block;
+  }
+}
+
+.large {
+  font: var(--mat-sys-display-large);
+
+  &.soon {
+    color: var(--mat-sys-primary);
+  }
+}
+
+.words {
+  margin-top: var(--space-1);
+  font: var(--mat-sys-title-large);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+/* The name of a car can be one word of 60 letters */
+.where {
+  margin: var(--space-1) 0 var(--space-4);
+  overflow-wrap: anywhere;
+}
+
+section {
+  margin-top: var(--space-4);
+}
+
+h2 {
+  font: var(--mat-sys-title-large);
+  margin: 0 0 var(--space-1);
+}
+
+/* Both tables have the same columns, whatever stands in them */
+table {
+  table-layout: fixed;
+}
+
+th:first-child {
+  width: 60%;
+}
+
+.table-frame :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+
+.table-frame :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+td {
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+/* The whole height of a finger; what stands beside it begins on the line of the name */
+td a {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: var(--touch);
+  min-height: var(--touch);
+  padding-block: var(--space-1);
+}
+
+.table-frame .value {
+  padding-top: var(--space-2);
+}
+
+/* The accent beside the words: as a text it is too pale in this size. Without it the words stand at the same place */
+.ends {
+  padding-inline-start: var(--space-1);
+  border-inline-start: var(--line-of-urgent);
+
+  &:not(.urgent) {
+    border-color: transparent;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.none {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+/* A day such as "28 декември 2026 г." stays in one line; the names give way */
+@media (width < 600px) {
+  .table-frame :is(th, td) {
+    padding-inline: var(--space-1);
+  }
+
+  th:first-child {
+    width: 44%;
+  }
+}

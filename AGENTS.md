@@ -35,7 +35,7 @@ This page is read at the start of every session. Everything else is opened when 
 | `docs/business/` | Other apps feature by feature, SWOT, processes in BPMN, what to build first and why |
 | `docs/quality/`, `docs/debt/` | Measurable targets, and what we know is not right |
 | `docs/open-questions.md` | Questions without an answer and the value used meanwhile |
-| `docs/lessons/` | What went wrong in this project |
+| `docs/lessons/` | What went wrong in this project, and what worked better |
 | `agents/playbooks/` | Steps for one kind of work, with its known mistakes and the check at the end; open one when it fits |
 | `docs/blueprint/` | Rules, templates and general lessons; they come from the blueprint and are not edited here |
 
@@ -72,4 +72,4 @@ Read the file of your kind of work before you start.
 8. When a rule and the code disagree, say so. Old code is not automatically an example.
 9. **The owner follows the progress in the documents.** Something people can do is new, changed or gone? Then the same pull request changes `docs/features.md`, the use case, the diagrams in `docs/architecture/`, and in `docs/business/` the row of Volan in the comparison, the SWOT, and the text and colours of the BPMN process.
 10. Done means: the commands above are green, and you ran them. Say what you did not check.
-11. Something failed that could happen again? Add a lesson, and a check where possible.
+11. Something failed that could happen again, or a new way of working proved better? Add a lesson, and a check where possible.
