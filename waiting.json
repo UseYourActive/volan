@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T00:36:47.589Z",
+  "at": "2027-01-02T00:47:00.732Z",
   "limit": {
     "since": "2027-01-01T11:28:35.703Z",
     "nextTry": "2027-01-02T00:55:41.119Z",
@@ -1126,11 +1126,11 @@
       "repo": "volan",
       "issue": 624,
       "title": "Alarm in test: whole-project (the cluster)",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 00:55 UTC, with one run",
       "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-02T00:36:47.589Z"
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-02T00:47:00.732Z"
     }
   ]
 }
