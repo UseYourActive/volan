@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T01:40:13.638Z",
+  "at": "2027-01-02T01:40:59.985Z",
   "limit": {
     "since": "2027-01-01T11:28:35.703Z",
     "nextTry": "2027-01-02T01:59:15.658Z",
@@ -1126,21 +1126,21 @@
       "repo": "volan",
       "issue": 624,
       "title": "Alarm in test: whole-project (the cluster)",
-      "kind": "limit",
-      "reason": "the plan has no capacity: the next try is about 01:59 UTC, with one run",
+      "kind": "same-kind",
+      "reason": "no files named, and a debugger is already at work",
       "also": [],
-      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-02T00:47:00.732Z"
+      "state": "[\"same-kind\",null,null,null,null,null,null,\"debugger\",null]",
+      "since": "2027-01-02T01:40:59.985Z"
     },
     {
       "repo": "volan",
       "issue": 625,
       "title": "Fix the workflow \"Whole project\" on main",
-      "kind": "no-epic",
-      "reason": "no epic yet: ticket upkeep gives it one",
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 01:59 UTC, with one run",
       "also": [],
-      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
-      "since": "2027-01-02T01:40:13.638Z"
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-02T01:40:59.985Z"
     }
   ]
 }
