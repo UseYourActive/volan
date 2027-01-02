@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T11:35:47.083Z",
+  "at": "2027-01-02T11:36:32.281Z",
   "limit": {
     "since": "2027-01-01T11:28:35.703Z",
     "nextTry": "2027-01-02T12:05:30.140Z",
@@ -63,14 +63,14 @@
       "repo": "volan",
       "issue": 76,
       "title": "What a car costs, in the app",
-      "kind": "running",
-      "reason": "running: code-reviewer on PR #550",
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 12:05 UTC, with one run",
       "also": [
         "the plan has no capacity: the next try is about 12:05 UTC, with one run",
         "the plan has no capacity: the next try is about 12:05 UTC, with one run"
       ],
-      "state": "[\"running\",null,null,550,null,null,null,\"code-reviewer\",null]",
-      "since": "2027-01-02T11:35:47.083Z"
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-02T11:36:32.281Z"
     },
     {
       "repo": "volan",
