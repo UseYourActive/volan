@@ -1,8 +1,14 @@
 {
   "since": "2027-01-01T11:28:35.703Z",
   "seenAt": "2027-01-02T10:32:02.426Z",
-  "nextTry": "2027-01-02T11:02:02.426Z",
+  "nextTry": "2027-01-02T11:18:18.258Z",
   "reset": "2027-01-03T21:00:00.000Z",
-  "trying": null,
+  "trying": {
+    "role": "code-reviewer",
+    "repo": "volan",
+    "issue": 76,
+    "pr": 550,
+    "at": "2027-01-02T11:03:18.258Z"
+  },
   "endedAt": null
 }
