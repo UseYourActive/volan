@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T00:26:44.923Z",
+  "at": "2027-01-02T00:36:47.589Z",
   "limit": {
     "since": "2027-01-01T11:28:35.703Z",
     "nextTry": "2027-01-02T00:55:41.119Z",
@@ -1121,6 +1121,16 @@
       "also": [],
       "state": "[\"limit\",null,null,null,null,null,null,null,null]",
       "since": "2027-01-01T18:34:17.066Z"
+    },
+    {
+      "repo": "volan",
+      "issue": 624,
+      "title": "Alarm in test: whole-project (the cluster)",
+      "kind": "no-epic",
+      "reason": "no epic yet: ticket upkeep gives it one",
+      "also": [],
+      "state": "[\"no-epic\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-02T00:36:47.589Z"
     }
   ]
 }
