@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T09:29:19.794Z",
+  "at": "2027-01-02T09:43:42.987Z",
   "limit": {
     "since": "2027-01-01T11:28:35.703Z",
     "nextTry": "2027-01-02T09:58:20.625Z",
@@ -613,7 +613,7 @@
     {
       "repo": "volan",
       "issue": 543,
-      "title": "Improvements of the blueprint to look at (0.16.0)",
+      "title": "Improvements of the blueprint to look at (0.17.0)",
       "kind": "same-file",
       "reason": "same file as PR #559: `services/garage/app/pom.xml`",
       "also": [],
