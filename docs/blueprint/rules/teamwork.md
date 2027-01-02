@@ -25,7 +25,7 @@ All three share the rules, checks and lessons, so a project can change its way l
 
 | Rule | Why |
 | --- | --- |
-| Commit after every working step, in the form `feat(orders): what it does` | An interrupted run loses nothing |
+| Commit after every working step, in the form `feat(orders): what it does`; the hook `.githooks/commit-msg` refuses another one | An interrupted run loses nothing |
 | Whoever writes the code does not review it | Reviews found real faults that tests missed |
 | A finding says file, line, what goes wrong with which input, and how to repair it | It can be checked |
 | A repair loop ends when the same finding returns or their number does not fall, not after a fixed number | Progress may take longer |
