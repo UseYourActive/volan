@@ -6,6 +6,7 @@ Java: the newest long-term version that all needed libraries support, proven by 
 | --- | --- | --- |
 | Constructor injection and `final` fields | A test creates the class without a framework | architecture test |
 | Data is a `record` | Short, and nobody changes it on the way | review |
+| A `record` with an array has its own `equals` and `hashCode`, and a `toString` that names the size | The ones Java writes compare the address of the array, not its content | architecture test for the first two, review |
 | No Lombok and no generated mappers; mapping is a class with plain methods | What runs can be read and debugged | build |
 | One method level says what happens, the next how | The use case reads like a list | review |
 | A refusal is a `BusinessException` with a code that never changes; one place turns it into an answer | Clients act on the code, and no Resource decides about statuses | test |
