@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T10:32:48.756Z",
+  "at": "2027-01-02T10:33:34.258Z",
   "limit": {
     "since": "2027-01-01T11:28:35.703Z",
     "nextTry": "2027-01-02T11:02:02.426Z",
@@ -249,20 +249,20 @@
       "issue": 317,
       "title": "Every car has its CarAdded again, also when it was deleted",
       "kind": "same-file",
-      "reason": "same file as PR #559: `services/garage/db-migration/common`",
+      "reason": "same file as ticket #566: `services/garage/db-migration/common`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",559,null,null,null,null,null]",
-      "since": "2027-01-01T18:34:17.066Z"
+      "state": "[\"same-file\",null,\"services/garage/db-migration/common\",null,566,null,null,null,null]",
+      "since": "2027-01-02T10:33:34.258Z"
     },
     {
       "repo": "volan",
       "issue": 318,
       "title": "Other services read the events of garage in order over HTTP",
-      "kind": "same-file",
-      "reason": "same file as PR #559: `commons/core/src/main/java/com/volan/commons/web/ExceptionMappers.java`",
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 11:02 UTC, with one run",
       "also": [],
-      "state": "[\"same-file\",null,\"commons/core/src/main/java/com/volan/commons/web/ExceptionMappers.java\",559,null,null,null,null,null]",
-      "since": "2027-01-01T18:34:17.066Z"
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-02T10:33:34.258Z"
     },
     {
       "repo": "volan",
@@ -329,10 +329,10 @@
       "issue": 339,
       "title": "See the imports of a car and take one back, in the service",
       "kind": "same-file",
-      "reason": "same file as PR #559: `services/garage/app`",
+      "reason": "same file as ticket #566: `services/garage/app`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app\",559,null,null,null,null,null]",
-      "since": "2027-01-01T18:34:17.066Z"
+      "state": "[\"same-file\",null,\"services/garage/app\",null,566,null,null,null,null]",
+      "since": "2027-01-02T10:33:34.258Z"
     },
     {
       "repo": "volan",
@@ -512,11 +512,11 @@
       "repo": "volan",
       "issue": 369,
       "title": "A car knows its ecological group, in the service",
-      "kind": "same-file",
-      "reason": "same file as PR #559: `services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java`",
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 11:02 UTC, with one run",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/car/control/CarAccessBA.java\",559,null,null,null,null,null]",
-      "since": "2027-01-01T18:34:17.066Z"
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-02T10:33:34.258Z"
     },
     {
       "repo": "volan",
@@ -585,10 +585,10 @@
       "issue": 454,
       "title": "An index that gave up while it was built is cleared away and built again by the next run",
       "kind": "same-file",
-      "reason": "same file as PR #559: `services/garage/db-migration`",
+      "reason": "same file as ticket #566: `services/garage/localdeployment/compose.yaml`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/db-migration\",559,null,null,null,null,null]",
-      "since": "2027-01-01T18:34:17.066Z"
+      "state": "[\"same-file\",null,\"services/garage/localdeployment/compose.yaml\",null,566,null,null,null,null]",
+      "since": "2027-01-02T10:33:34.258Z"
     },
     {
       "repo": "volan",
@@ -615,20 +615,20 @@
       "issue": 543,
       "title": "Improvements of the blueprint to look at (0.17.0)",
       "kind": "same-file",
-      "reason": "same file as PR #559: `services/garage/app/pom.xml`",
+      "reason": "same file as ticket #566: `services/garage/localdeployment/compose.yaml`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/pom.xml\",559,null,null,null,null,null]",
-      "since": "2027-01-01T18:34:17.066Z"
+      "state": "[\"same-file\",null,\"services/garage/localdeployment/compose.yaml\",null,566,null,null,null,null]",
+      "since": "2027-01-02T10:33:34.258Z"
     },
     {
       "repo": "volan",
       "issue": 562,
       "title": "Каско beside the liability insurance, in the service",
       "kind": "same-file",
-      "reason": "same file as PR #559: `services/garage/app/src/main/java/com/volan/garage/bm/paper/control/PaperChangesBA.java`",
+      "reason": "same file as ticket #566: `services/garage/app/src/main/java/com/volan/garage/bm/reminder/control/ReminderChangesBA.java`",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/paper/control/PaperChangesBA.java\",559,null,null,null,null,null]",
-      "since": "2027-01-01T18:34:17.066Z"
+      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/reminder/control/ReminderChangesBA.java\",null,566,null,null,null,null]",
+      "since": "2027-01-02T10:33:34.258Z"
     },
     {
       "repo": "volan",
@@ -724,11 +724,11 @@
       "repo": "volan",
       "issue": 575,
       "title": "How far has the car driven? Readings and an estimate, in the service",
-      "kind": "same-file",
-      "reason": "same file as PR #559: `services/garage/app/src/main/java/com/volan/garage/bm/cost/control/CostPartsBA.java`",
+      "kind": "limit",
+      "reason": "the plan has no capacity: the next try is about 11:02 UTC, with one run",
       "also": [],
-      "state": "[\"same-file\",null,\"services/garage/app/src/main/java/com/volan/garage/bm/cost/control/CostPartsBA.java\",559,null,null,null,null,null]",
-      "since": "2027-01-01T18:34:17.066Z"
+      "state": "[\"limit\",null,null,null,null,null,null,null,null]",
+      "since": "2027-01-02T10:33:34.258Z"
     },
     {
       "repo": "volan",
